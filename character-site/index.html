@@ -116,9 +116,14 @@ h2 { font-size: 1.05rem; font-weight: 700; margin: 0 0 16px; padding-left: 12px;
 .col .level .level .chip { background: #0a2040; color: #8fb6e6; }
 .col .level .level .chip:hover { color: #fff; }
 .col .level .level .chip[aria-pressed="true"] { background: #2563c9; color: #fff; }
-.reset-row { margin-top: 16px; min-height: 40px; }
+.reset-row { margin-top: 16px; }
 /* 분류를 열고 닫아도 아래 캐릭터 목록이 밀리지 않도록 분류 영역의 높이를 고정(내용이 많으면 영역 안에서 스크롤) */
-.group-row { height: 316px; overflow-y: auto; overflow-x: hidden; align-content: start; scrollbar-width: thin; overscroll-behavior: contain; padding-right: 4px; }
+/* 분류를 열면 항목 목록이 캐릭터 목록 위에 뜨고(목록이 밀리지 않음), 분류 영역 이외는 어둡게 처리 */
+.col { position: relative; }
+body.dim::after { content: ""; position: fixed; inset: 0; background: rgba(2, 5, 12, .74); z-index: 30; pointer-events: none; }
+body.dim #filters { position: relative; z-index: 35; }
+.col.open > .level { position: absolute; top: 100%; left: 0; right: 0; margin-top: 6px; z-index: 40; padding: 10px; background: var(--surface);
+  border: 1px solid var(--line); border-top: 2px solid var(--accent2); max-height: 60vh; overflow-y: auto; scrollbar-width: thin; box-shadow: 0 18px 44px rgba(0, 0, 0, .6); }
 
 /* 홈 */
 .home { min-height: 100vh; min-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
@@ -429,6 +434,7 @@ h2 { font-size: 1.05rem; font-weight: 700; margin: 0 0 16px; padding-left: 12px;
       return out + '</div>';
     }).join('');
     $('reset-row').innerHTML = any ? '<button type="button" class="chip reset" data-reset="1">분류 초기화</button>' : '';
+    document.body.classList.toggle('dim', open.some(Boolean));
   }
 
   $('filters').addEventListener('click', function (e) {
@@ -458,7 +464,13 @@ h2 { font-size: 1.05rem; font-weight: 700; margin: 0 0 16px; padding-left: 12px;
     render();
   });
 
+  // 분류 영역 밖을 누르거나 Esc를 누르면 열려 있는 분류를 닫아요(선택은 그대로 유지)
+  function closeGroups() { if (open.some(Boolean)) { open = GROUPS.map(function () { return false; }); render(); } }
+  document.addEventListener('click', function (e) { if (document.body.classList.contains('dim') && e.composedPath().indexOf($('filters')) < 0) closeGroups(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeGroups(); });
+
   function route(noScroll) {
+    closeGroups();
     var h = location.hash.slice(1);
     var m = /^character-([A-Za-z0-9-]+)$/.exec(h);
     var home = (h === '' || h === 'home');
