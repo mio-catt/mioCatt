@@ -1,0 +1,31 @@
+이 폴더(images)에 캐릭터 그림을 아래 이름으로 넣어주세요.
+(.webp가 아니라 .png나 .jpg라면 data.js 안의 파일 이름도 똑같이 바꿔주세요.)
+
+zero.webp        감정사
+nanally.webp     나나리
+sakiri.webp      사키리
+daffodill.webp   다포딜
+lacrimosa.webp   라크리모사
+fadia.webp       파디아
+baicang.webp     백장
+jiuyuan.webp     구원
+hathor.webp      하토르
+chiz.webp        치즈
+hotori.webp      호토리
+edgar.webp       에드가
+adler.webp       아들러
+mint.webp        민트
+skia.webp        스키아
+haniel.webp      하니엘
+chaos.webp       카오스
+shinku.webp      신쿠
+iroi.webp        일로이
+elyms.webp       엘림
+akane-rin.webp   아카네 린
+blackbird.webp   레이븐
+zankou.webp      잔홍
+linko.webp       링코
+aurelia.webp     우미츠키
+exe.webp         Exe
+
+(앨리, 니샤는 아직 그림이 없어요. 그림이 생기면 data.js에서 "image":"images/파일이름" 을 추가하세요.)

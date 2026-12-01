@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>캐릭터 정보</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section id="home-view" class="home" aria-label="홈">
+  <p class="home-name">사이트 이름</p>
+  <a class="enter" href="#list">들어가기</a>
+</section>
+
+<header class="site" id="site-header">
+  <p class="site-name"><a href="#home" style="color: inherit; text-decoration: none;">사이트 이름</a></p>
+  <nav aria-label="메뉴">
+    <a href="#list">캐릭터 목록</a>
+    <div class="has-menu">
+      <button type="button" class="menu-btn" aria-haspopup="true">사이트맵</button>
+      <ul class="sitemap-menu">
+        <li><a href="#home">홈</a></li>
+        <li><a href="#list">캐릭터 목록</a>
+          <ul>
+            <li><a href="#filters">분류</a></li>
+            <li><a href="#list">캐릭터 상세 (목록에서 선택)</a></li>
+          </ul>
+        </li>
+      </ul>
+    </div>
+    <button type="button" class="theme-btn" id="dark-toggle" aria-pressed="false">
+      <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+      <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <span class="theme-label">Dark</span>
+    </button>
+  </nav>
+</header>
+
+<main id="site-main">
+  <section id="list-view" aria-labelledby="list-title">
+    <div id="filters">
+      <h2>분류</h2>
+      <div class="group-row" id="groups"></div>
+      <div class="reset-row" id="reset-row"></div>
+    </div>
+    <h2 id="list-title">캐릭터 목록</h2>
+    <p class="count" id="count"></p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="detail-view" aria-label="캐릭터 상세" hidden>
+    <div class="detail-wrap">
+      <a class="back" href="#list">← 캐릭터 목록</a>
+      <p class="detail-msg" id="detail-msg"></p>
+      <article class="infobox" id="infobox" hidden></article>
+    </div>
+  </section>
+</main>
+
+<script src="icons.js"></script>
+<script src="data.js"></script>
+<script>
+(function () {
+  function flat(list) { return list.map(function (n) { return { n: n }; }); }
+  // 분류 4개. 새 써클이나 가문이 생기면 해당 c 배열에 { n: '이름' }만 추가하면 됩니다.
+  var GROUPS = [
+    { name: '속성', field: 'element', tree: flat(['빛', '령', '주', '암', '혼', '상']) },
+    { name: '아크', field: 'ark', tree: flat(['고체', '액체', '기체', '결합', '플라스마']) },
+    { name: '포지션', field: 'positions', tree: flat(['메인 딜러', '서브 딜러', '버프형', '생존형']) },
+    { name: '소속', field: 'affiliation', other: '기타', tree: [
+      { n: '에이본 골동품 가게' },
+      { n: '스테리 익스프레스' },
+      { n: '써클', c: [
+        { n: '이상 관리국', c: [
+          { n: '연합 기동 부대/J.T.F', hidden: true },
+          { n: '수용 행동팀/C.S.U', c: [{ n: 'C.S.U 2팀' }, { n: 'C.S.U 9팀', hidden: true }] },
+          { n: '단속 기동대/E.T.D', c: flat(['E.T.D 4팀', 'E.T.D 6팀']) }
+        ] },
+        { n: '우카슈홀' },
+        { n: '영도 실험실', hidden: true }
+      ] },
+      { n: '6대 가문', c: flat(['드보르자크 가문', '코델라인 가문']) },
+      { n: '비취 거리 주민 협회', c: [{ n: 'StarSign' }] },
+      { n: '소속 없음' },
+      { n: '기타' }
+    ] }
+  ];
+  GROUPS.forEach(function (grp) {
+    grp.paths = {};
+    (function walk(nodes, path) {
+      nodes.forEach(function (nd) {
+        var p = path.concat(nd.n);
+        if (!grp.paths[nd.n]) grp.paths[nd.n] = p;
+        if (nd.c) walk(nd.c, p);
+      });
+    })(grp.tree, []);
+  });
+
+  // 캐릭터 데이터는 data.js 파일에서 읽어옵니다.
+  var store = (window.CHARACTERS || []).slice().sort(function (a, b) {
+    return (a.order || 0) - (b.order || 0) || (a.id < b.id ? -1 : 1);
+  });
+  var ELEMENT_ICONS = window.ELEMENT_ICONS || {};
+  var sel = GROUPS.map(function () { return []; });
+  var open = GROUPS.map(function () { return false; });
+  var $ = function (id) { return document.getElementById(id); };
+
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (ch) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
+    });
+  }
+  function levelHtml(g, nodes, parent, s) {
+    var out = '<div class="level">';
+    nodes.forEach(function (nd) {
+      if (nd.hidden) return;
+      var key = parent ? parent + '>' + nd.n : nd.n;
+      var on = s.indexOf(key) >= 0;
+      out += '<button type="button" class="chip" data-g="' + g + '" data-key="' + esc(key) + '" aria-pressed="' + on + '">' + esc(nd.n).replace(/\//g, ' / ') + '</button>';
+      if (on && nd.c) out += levelHtml(g, nd.c, key, s);
+    });
+    return out + '</div>';
+  }
+  function pathsOf(c, grp) {
+    if (grp.field === 'affiliation' && Array.isArray(c.affiliationPath) && c.affiliationPath.length) return [c.affiliationPath];
+    var v = c[grp.field];
+    var list = Array.isArray(v) ? v : (typeof v === 'string' && v ? v.split(/[|,]/) : []);
+    var out = [];
+    list.forEach(function (x) {
+      x = String(x).trim();
+      if (!x) return;
+      if (grp.paths[x]) out.push(grp.paths[x]);
+      else if (grp.other) out.push([grp.other]);
+    });
+    return out;
+  }
+  function matches(c) {
+    for (var g = 0; g < GROUPS.length; g++) {
+      var s = sel[g];
+      if (!s.length) continue;
+      var front = s.filter(function (k) { return !s.some(function (o) { return o !== k && o.indexOf(k + '>') === 0; }); });
+      var ok = pathsOf(c, GROUPS[g]).some(function (p) {
+        var pk = p.join('>');
+        return front.some(function (f) { return pk === f || pk.indexOf(f + '>') === 0; });
+      });
+      if (!ok) return false;
+    }
+    return true;
+  }
+  function iconSvg(el) { return ELEMENT_ICONS[el] || ''; }
+
+  function artStyle(c) {
+    var map = [['cardZoom', '--cz', ''], ['cardX', '--cx', '%'], ['cardY', '--cy', '%'], ['zoom', '--dz', ''], ['zoomX', '--dx', '%'], ['zoomY', '--dy', '%']], out = '';
+    map.forEach(function (r) { var n = parseFloat(c[r[0]]); if (isFinite(n)) out += r[1] + ':' + n + r[2] + ';'; });
+    return out ? ' style="' + out + '"' : '';
+  }
+  function artHtml(c, card) {
+    var src = (card && c.cardImage) ? c.cardImage : c.image;
+    return '<div class="art"' + artStyle(c) + '>' + (src ? '<img src="' + esc(src) + '" alt="' + esc(c.name) + '" loading="lazy">' : '') + '</div>';
+  }
+  function nameHtml(c) { return c.name ? esc(c.name) : '<span class="ph"></span>'; }
+  function cardHtml(c) {
+    return '<a class="mini" href="#character-' + esc(c.id) + '" aria-label="' +
+      esc(c.name || '캐릭터') + ' 상세 보기">' + artHtml(c, true) +
+      '<div class="mini-head"><span class="avatar">' + iconSvg(c.element) + '</span><div class="mini-txt"><div class="nm">' + nameHtml(c) + '</div>' +
+      (c.nameAlt ? '<div class="sub">' + esc(c.nameAlt) + '</div>' : '') + '</div></div></a>';
+  }
+
+  function val(x) { var t = Array.isArray(x) ? x.join(' | ') : x; return t ? esc(t) : '—'; }
+  function pill(name, x, wide) { return '<div class="pill' + (wide ? ' wide' : '') + '"><span><b>' + name + '</b>: ' + val(x) + '</span></div>'; }
+  function realPill(c) {
+    var rows = [['한국어', c.realName], ['영어', c.realNameEn], ['중국어', c.realNameCn], ['일본어', c.realNameJp]].filter(function (r) { return r[1]; }).map(function (r) {
+      return '<span class="rl"><em class="lg">' + r[0] + '</em>' + esc(r[1]) + '</span>';
+    }).join('');
+    return '<div class="pill wide real" tabindex="0" role="button" aria-label="본명 (스포일러: 누르거나 마우스를 올리면 표시)" onclick="this.classList.toggle(\'on\')"><span><b>본명</b><i class="rv">' + rows + '</i></span></div>';
+  }
+  function voice(lang, x) { return '<div><span class="lang">' + lang + '</span>' + val(x) + '</div>'; }
+  function altNames(c) { return [c.nameAlt, c.nameCn, c.nameJp].filter(Boolean).join(' / '); }
+  function detailHtml(c) {
+    return artHtml(c) +
+      '<div class="ib-head"><span class="ib-avatar">' + iconSvg(c.element) + '</span><div><h2 class="ib-name">' + nameHtml(c) + '</h2>' +
+      (altNames(c) ? '<p class="ib-sub">' + esc(altNames(c)) + '</p>' : '') + '</div></div>' +
+      '<div class="ib-body"><div class="banner">이능력: ' + (c.ability ? '「' + esc(c.ability) + '」' : '—') + '</div>' +
+      '<p class="tags">' + val(c.summary) + '</p>' +
+      '<div class="pills">' + pill('소속', c.affiliation || ((c.affiliationPath || []).slice(-1)[0] || '').replace(/\//g, ' / '), true) + pill('생일', c.birthday) + pill('이능력 속성', c.element) +
+      pill('아크', c.ark) + pill('전투 포지션', c.positions, true) + (c.realName ? realPill(c) : '') + '</div>' +
+      '<div class="voice"><h3>성우 정보</h3><div class="voice-grid">' +
+      voice('한국어', c.voiceKr) + voice('영어', c.voiceEn) + voice('중국어', c.voiceCn) + voice('일본어', c.voiceJp) +
+      '</div></div></div>';
+  }
+
+  function render() {
+    var shown = store.filter(matches);
+    $('count').textContent = '총 ' + shown.length + '명';
+    $('grid').innerHTML = shown.length ? shown.map(cardHtml).join('') :
+      '<p class="empty">' + (store.length ? '선택한 분류에 해당하는 캐릭터가 없어요.' : '아직 등록된 캐릭터가 없어요.') + '</p>';
+    var any = false;
+    $('groups').innerHTML = GROUPS.map(function (grp, g) {
+      var s = sel[g];
+      if (s.length) any = true;
+      var out = '<div class="col' + (open[g] ? ' open' : '') + '"><button type="button" class="chip" data-toggle="' + g + '" aria-expanded="' + open[g] + '">' + esc(grp.name) + '</button>';
+      if (open[g]) out += levelHtml(g, GROUPS[g].tree, '', s);
+      return out + '</div>';
+    }).join('');
+    $('reset-row').innerHTML = any ? '<button type="button" class="chip reset" data-reset="1">분류 초기화</button>' : '';
+  }
+
+  $('filters').addEventListener('click', function (e) {
+    var b = e.target.closest('button');
+    if (!b) return;
+    if (b.dataset.reset) {
+      sel = GROUPS.map(function () { return []; });
+    } else if (b.dataset.toggle !== undefined) {
+      var t = +b.dataset.toggle, was = open[t];
+      open = GROUPS.map(function () { return false; });
+      if (was) sel = GROUPS.map(function () { return []; });
+      else sel = GROUPS.map(function (n, i) { return i === t ? sel[i] : []; });
+      open[t] = !was;
+    } else {
+      var g = +b.dataset.g, key = b.dataset.key;
+      sel[g] = sel[g].indexOf(key) >= 0 ?
+        sel[g].filter(function (x) { return x !== key && x.indexOf(key + '>') !== 0; }) : sel[g].concat(key);
+      if (GROUPS[g].tree.every(function (nd) { return nd.hidden || sel[g].indexOf(nd.n) >= 0; })) sel[g] = [];
+    }
+    render();
+  });
+
+  function route(noScroll) {
+    var h = location.hash.slice(1);
+    var m = /^character-([A-Za-z0-9-]+)$/.exec(h);
+    var home = (h === '' || h === 'home');
+    $('home-view').hidden = !home;
+    $('site-header').hidden = home;
+    $('site-main').hidden = home;
+    $('list-view').hidden = !!m;
+    $('detail-view').hidden = !m;
+    if (m) {
+      var c = store.filter(function (x) { return x.id === m[1]; })[0];
+      $('infobox').hidden = !c;
+      $('infobox').innerHTML = c ? detailHtml(c) : '';
+      $('detail-msg').textContent = c ? '' : '캐릭터를 찾을 수 없어요.';
+    }
+    if (!noScroll && (m || home || h === 'list')) window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', function () { route(); });
+
+  var darkToggle = $('dark-toggle');
+  function applyTheme(dark) {
+    if (dark) document.documentElement.setAttribute('data-theme', 'dark');
+    else document.documentElement.removeAttribute('data-theme');
+    darkToggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
+    darkToggle.querySelector('.theme-label').textContent = dark ? 'Light' : 'Dark';
+  }
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem('theme'); } catch (e) {}
+  applyTheme(savedTheme === 'dark');
+  darkToggle.addEventListener('click', function () {
+    var dark = darkToggle.getAttribute('aria-pressed') !== 'true';
+    applyTheme(dark);
+    try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
+  });
+
+  render();
+  route();
+})();
+</script>
+</body>
+</html>
