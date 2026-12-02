@@ -24384,6 +24384,16 @@
     ],
     "resonance1": "만물의 화음 — 「일반 공격: 아카펠라」, 「바이레일 스킬: 아리아의 카덴차」, 「울티메이트: 카논 합창」의 스킬 레벨이 1레벨 상승한다.",
     "resonance2": "우리의 하모니 — 「카덴차」 상태에 돌입하거나 「카덴차」 상태의 지속 시간이 연장될 경우, 전체 파티원의 혼속성 이능력 피해가 8% 증가한다. (15초간 지속, 중복 획득 시 지속 시간 갱신)",
+    "skillIcons": {
+      "bile": "/_blob/81e85369777a398a2b41f7cdbc0ab903",
+      "city": "/_blob/012bdd391fb7bc84a8b0794b71685eaa",
+      "normal": "/_blob/ecb8d23f53b0607e1fe67a11e63a9796",
+      "ps0": "/_blob/1b8a77d0412743a7f527eaa89f2d5cd5",
+      "ps1": "/_blob/b2350c8c4a98fe62f2949ce92be0a204",
+      "support": "/_blob/367a0d7687253fa54661b2d976f0047b",
+      "trait": "/_blob/07181292f7f719d1c940a6a1f832b725",
+      "ult": "/_blob/5150c5115099f1e8ddcaef81b22a3aa3"
+    },
     "skills": {
       "bile": {
         "coef": [
