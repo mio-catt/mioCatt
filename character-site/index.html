@@ -920,6 +920,11 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
   // ── 영상 모음 / 테마곡 ──
   // 캐릭터 데이터 항목: videos = [{ title: 'PV', url: '유튜브 링크 또는 영상 파일(/_blob/...)' }, ...], themeUrl = '음원 파일 주소(/_blob/... 또는 https://...)', themeTitle = '곡 제목'
   function safeUrl(u) { return typeof u === 'string' && /^(https:\/\/|\/_blob\/)/.test(u) ? u : ''; }
+  // 썸네일: 한 주소가 막히면 다른 주소로 차례로 시도
+  window.ytThumbFail = function (im) {
+    var id = im.getAttribute('data-id'), n = +(im.getAttribute('data-n') || 0), alt = ['https://img.youtube.com/vi/' + id + '/hqdefault.jpg', 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg', 'https://i.ytimg.com/vi_webp/' + id + '/hqdefault.webp'];
+    if (n < alt.length) { im.setAttribute('data-n', n + 1); im.src = alt[n]; } else im.remove();
+  };
   function ytId(u) { var m = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/.exec(u || ''); return m ? m[1] : ''; }
   function mediaHtml(c) {
     var list = Array.isArray(c.videos) ? c.videos : [];
@@ -929,7 +934,7 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
       var url = safeUrl(v.url);
       if (!url) return '';
       var t = v.title ? esc(v.title) : '영상', id = ytId(url), body;
-      if (id) body = '<a class="vframe" href="https://www.youtube.com/watch?v=' + id + '" target="_blank" rel="noopener noreferrer" aria-label="' + t + ' YouTube에서 보기"><img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="vplay"></span><span class="vyt">YouTube에서 보기 ↗</span></a><button type="button" class="vcopy" data-copy="https://www.youtube.com/watch?v=' + id + '">링크 복사</button>';
+      if (id) body = '<a class="vframe" href="https://www.youtube.com/watch?v=' + id + '" target="_blank" rel="noopener noreferrer" aria-label="' + t + ' YouTube에서 보기"><img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" referrerpolicy="no-referrer" data-id="' + id + '" onerror="ytThumbFail(this)"><span class="vplay"></span><span class="vyt">YouTube에서 보기 ↗</span></a><button type="button" class="vcopy" data-copy="https://www.youtube.com/watch?v=' + id + '">링크 복사</button>';
       else if (/^\/_blob\//.test(url) || /\.(mp4|webm|mov)(\?|$)/i.test(url)) body = '<button type="button" class="vframe" data-vid="' + esc(url) + '" aria-label="' + t + ' 재생"><video src="' + esc(url) + '#t=0.1" preload="metadata" muted playsinline></video><span class="vplay"></span></button>';
       else body = '<a class="vlink" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(url) + '</a>';
       return '<div class="mv"><p class="vt">' + t + '</p>' + body + '</div>';
