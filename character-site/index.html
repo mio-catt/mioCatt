@@ -420,7 +420,7 @@ body.vm-open { overflow: hidden; }
 .em-av img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; }
 .em-av svg { width: 76%; height: 76%; }
 .em-bar { margin: 12px 0 4px; padding: 10px 12px; border-radius: 12px; background: #e6e8f6; border: 1px solid #c4c9e6; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: .88rem; }
-.em-chip { padding: 3px 11px; border-radius: 999px; background: color-mix(in srgb, var(--pc, var(--cc)) 16%, #fff); color: color-mix(in srgb, var(--pc, var(--cc)) 75%, #000) !important; border: 1px solid color-mix(in srgb, var(--pc, var(--cc)) 45%, #fff); font-weight: 800; font-size: .85rem; }
+.em-chip { padding: 3px 11px; border-radius: 999px; background: var(--pc, var(--cc)); color: #fff !important; border: 1px solid var(--pc, var(--cc)); font-weight: 800; font-size: .85rem; }
 .em-light-body { max-width: 460px; margin-left: auto; margin-right: auto; }
 .em-map.em-light { background: transparent; max-width: none; width: 100%; margin: 6px 0 0; }
 .em-light .em-ic { background: #e6e8f0; border: 3px solid #d9dce6; filter: none; }
@@ -439,7 +439,7 @@ body.vm-open { overflow: hidden; }
 .em-arc.on { stroke: var(--cc); stroke-width: 5; }
 .em-rule .em-elb { position: static; transform: none; }
 .em-light .em-elb, .em-light .em-elb.dim { background: #fff; color: #9aa0b0; border: 1px solid #d9dce6; font-weight: 700; }
-.em-light .em-elb:not(.dim) { background: color-mix(in srgb, var(--pc, var(--cc)) 16%, #fff) !important; text-shadow: none; color: color-mix(in srgb, var(--pc, var(--cc)) 75%, #000) !important; border-color: color-mix(in srgb, var(--pc, var(--cc)) 45%, #fff) !important; font-weight: 800; }
+.em-light .em-elb:not(.dim) { background: var(--pc, var(--cc)) !important; text-shadow: none; color: #fff !important; border-color: var(--pc, var(--cc)) !important; font-weight: 800; }
 .media-empty { margin: 0; color: #6a7080; }
 /* 테마곡 플레이어: 화면 하단에 고정 */
 .player { position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; display: flex; align-items: center; gap: 12px;
@@ -1223,7 +1223,7 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     EME.forEach(function (e) {
       var a = pt(e[0]), b = pt(e[1]), role = sm[e[2]];
       svg += '<linearGradient id="emg-' + e[2] + '" gradientUnits="userSpaceOnUse" x1="' + a[0] + '" y1="' + a[1] + '" x2="' + b[0] + '" y2="' + b[1] + '"><stop offset="0" stop-color="' + EMV[EMK[e[0]][0]] + '"/><stop offset="1" stop-color="' + EMV[EMK[e[1]][0]] + '"/></linearGradient>';
-      edgesSvg += '<path class="em-edge' + (role ? ' on' : '') + (role === '강화' ? ' up' : '') + '" style="' + syVars(e[2]) + (role ? ';stroke:' + (EMV[curEl] || 'url(#emg-' + e[2] + ')') : '') + '" d="M' + a[0] + ' ' + a[1] + ' L' + b[0] + ' ' + b[1] + '"/>';
+      edgesSvg += '<path class="em-edge' + (role ? ' on' : '') + (role === '강화' ? ' up' : '') + '" style="' + syVars(e[2]) + (role ? ';stroke:' + (EMV[curEl] ? 'color-mix(in srgb,' + EMV[curEl] + ' 42%,#fff)' : 'url(#emg-' + e[2] + ')') : '') + '" d="M' + a[0] + ' ' + a[1] + ' L' + b[0] + ' ' + b[1] + '"/>';
       lab += lb((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, e[2], role, false);
     });
     // 차지(상-빛-령) · 디스코드(혼-암-주): 이음줄 대신 해당 영역 전체에 적용된다는 은은한 띠로 표시
@@ -1236,7 +1236,7 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     [['차지', 'M8.4 26 A48 48 0 0 1 91.6 26'], ['디스코드', 'M8.4 74 A48 48 0 0 0 91.6 74']].forEach(function (k) {
       var role = sm[k[0]];
       svg += '<linearGradient id="emg-' + k[0] + '" gradientUnits="userSpaceOnUse" x1="8.4" y1="0" x2="91.6" y2="0">' + SYE[k[0]].map(function (e, i, a) { return '<stop offset="' + (i / (a.length - 1)) + '" stop-color="' + EMV[e] + '"/>'; }).join('') + '</linearGradient>';
-      band += '<path class="em-arc' + (role ? ' on' : '') + (role === '강화' ? ' up' : '') + '" style="' + syVars(k[0]) + (role ? ';stroke:' + (EMV[curEl] || 'url(#emg-' + k[0] + ')') : '') + '" d="' + k[1] + '"/>';
+      band += '<path class="em-arc' + (role ? ' on' : '') + (role === '강화' ? ' up' : '') + '" style="' + syVars(k[0]) + (role ? ';stroke:' + (EMV[curEl] ? 'color-mix(in srgb,' + EMV[curEl] + ' 42%,#fff)' : 'url(#emg-' + k[0] + ')') : '') + '" d="' + k[1] + '"/>';
     });
     svg += '</defs>' + edgesSvg + band;
     return svg + '</svg>' + lab;
