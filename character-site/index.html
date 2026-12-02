@@ -538,30 +538,41 @@ body.vm-open { overflow: hidden; }
 .em-light .em-elb.up:not(.dim) { background: var(--pc, var(--cc)) !important; color: #fff !important; border-color: var(--pc, var(--cc)) !important; box-shadow: 0 0 0 2px color-mix(in srgb, var(--pc, var(--cc)) 30%, #fff), 0 2px 8px color-mix(in srgb, var(--pc, var(--cc)) 55%, transparent); font-weight: 900; }
 .media-empty { margin: 0; color: #6a7080; }
 /* 테마곡 플레이어: 화면 하단에 고정 */
-.player { position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; display: flex; align-items: center; gap: 12px;
-  padding: 8px 16px calc(8px + env(safe-area-inset-bottom, 0px)); background: rgba(8, 12, 24, .97); color: #e9eefc;
-  border-top: 2px solid var(--accent2); box-shadow: 0 -8px 24px rgba(0,0,0,.45); }
-body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
-.pl-btn { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255,255,255,.1); color: #fff; cursor: pointer; }
-.pl-btn:hover { background: rgba(255,255,255,.2); }
-#pl-play { background: var(--accent); color: #04121a; }
+.player { position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; display: grid; grid-template-columns: 1fr minmax(0, 1.4fr) 1fr; align-items: center; gap: 16px;
+  padding: 10px 20px calc(10px + env(safe-area-inset-bottom, 0px)); background: #212121; color: #f1f1f1; box-shadow: 0 -8px 24px rgba(0,0,0,.45); }
+body.has-player { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+.pl-left, .pl-right { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.pl-right { justify-content: flex-end; }
+.pl-mid { display: flex; align-items: center; justify-content: center; gap: 14px; min-width: 0; }
+.pl-btn { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: #f1f1f1; cursor: pointer; }
+.pl-btn:hover { background: rgba(255,255,255,.12); }
+.pl-btn.big { width: 52px; height: 52px; }
 .pl-btn .i-pause, .pl-btn .i-mute { display: none; }
 .player.playing #pl-play .i-play { display: none; }
 .player.playing #pl-play .i-pause { display: block; }
 #pl-mute[aria-pressed="true"] .i-vol { display: none; }
-#pl-mute[aria-pressed="true"] .i-mute { display: block; color: var(--accent2); }
-.pl-info { display: flex; flex-direction: column; min-width: 0; flex: 0 1 220px; line-height: 1.25; }
-.pl-info b { font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pl-info span { font-size: .75rem; opacity: .65; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.pl-seek { flex: 1 1 auto; min-width: 60px; accent-color: var(--accent); }
-.pl-vol { flex: none; width: 90px; accent-color: var(--accent); }
-.pl-time { flex: none; font-size: .78rem; opacity: .75; font-variant-numeric: tabular-nums; min-width: 2.6em; text-align: right; }
-@media (max-width: 600px) {
-  .player { gap: 8px; padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px)); }
-  .pl-vol, .pl-time { display: none; }
-  .pl-btn { width: 38px; height: 38px; }
-  .pl-info { flex: 1 1 auto; }
-  .pl-seek { display: none; }
+#pl-mute[aria-pressed="true"] .i-mute { display: block; }
+#pl-loop[aria-pressed="false"] { opacity: .45; }
+.pl-cover { flex: none; width: 56px; height: 56px; object-fit: cover; border-radius: 4px; }
+.pl-info { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
+.pl-info b { font-size: 1.05rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl-info span { font-size: .9rem; color: #aaa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl-seek { position: absolute; left: 0; right: 0; top: -7px; width: 100%; height: 14px; margin: 0; padding: 0; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.pl-seek::-webkit-slider-runnable-track { height: 3px; background: linear-gradient(90deg, #ff0033 var(--p, 0%), rgba(255,255,255,.25) var(--p, 0%)); }
+.pl-seek::-moz-range-track { height: 3px; background: rgba(255,255,255,.25); }
+.pl-seek::-moz-range-progress { height: 3px; background: #ff0033; }
+.pl-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 0; height: 0; }
+.pl-seek:hover::-webkit-slider-thumb { width: 12px; height: 12px; margin-top: -4.5px; border-radius: 50%; background: #ff0033; }
+.pl-seek::-moz-range-thumb { width: 0; height: 0; border: 0; }
+.pl-vol { flex: none; width: 90px; accent-color: #f1f1f1; }
+.pl-time { flex: none; font-size: .95rem; color: #aaa; font-variant-numeric: tabular-nums; margin-left: 8px; white-space: nowrap; }
+@media (max-width: 700px) {
+  .player { grid-template-columns: auto minmax(0, 1fr); gap: 10px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)); }
+  .pl-right, .pl-time, #pl-prev, .pl-cover { display: none; }
+  .pl-btn { width: 40px; height: 40px; } .pl-btn.big { width: 46px; height: 46px; }
+  .pl-mid { justify-content: flex-start; }
+  body.has-player { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+}
 }
 .lang { display: inline-block; margin-right: 8px; padding: 0 6px; font-size: .72rem; font-weight: 700; color: #484d59; background: rgba(40, 60, 100, .09); border: 0; border-radius: 4px; }
 
@@ -763,19 +774,29 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
   </div>
 </div>
 <div class="player" id="player" role="region" aria-label="테마곡 플레이어" hidden>
-  <audio id="bgm" loop preload="none"></audio>
-  <button type="button" class="pl-btn" id="pl-play" aria-label="재생">
-    <svg class="i-play" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
-    <svg class="i-pause" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>
-  </button>
-  <div class="pl-info"><b id="pl-title"></b><span id="pl-sub"></span></div>
+  <audio id="bgm" preload="none"></audio>
   <input type="range" class="pl-seek" id="pl-seek" min="0" max="1000" value="0" aria-label="재생 위치">
-  <span class="pl-time" id="pl-time">0:00</span>
-  <button type="button" class="pl-btn" id="pl-mute" aria-label="음소거" aria-pressed="false">
-    <svg class="i-vol" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
-    <svg class="i-mute" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path d="M17 9.5l5 5M22 9.5l-5 5"/></svg>
-  </button>
-  <input type="range" class="pl-vol" id="pl-vol" min="0" max="100" value="60" aria-label="볼륨">
+  <div class="pl-left">
+    <button type="button" class="pl-btn" id="pl-prev" aria-label="처음부터"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
+    <button type="button" class="pl-btn big" id="pl-play" aria-label="재생">
+      <svg class="i-play" viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+      <svg class="i-pause" viewBox="0 0 24 24" width="34" height="34" fill="currentColor" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>
+    </button>
+    <button type="button" class="pl-btn" id="pl-next" aria-label="다음 테마곡"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
+    <span class="pl-time" id="pl-time">0:00 / 0:00</span>
+  </div>
+  <div class="pl-mid">
+    <img class="pl-cover" id="pl-cover" alt="" hidden>
+    <div class="pl-info"><b id="pl-title"></b><span id="pl-sub"></span></div>
+  </div>
+  <div class="pl-right">
+    <button type="button" class="pl-btn" id="pl-mute" aria-label="음소거" aria-pressed="false">
+      <svg class="i-vol" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+      <svg class="i-mute" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path d="M17 9.5l5 5M22 9.5l-5 5"/></svg>
+    </button>
+    <input type="range" class="pl-vol" id="pl-vol" min="0" max="100" value="60" aria-label="볼륨">
+    <button type="button" class="pl-btn" id="pl-loop" aria-label="반복" aria-pressed="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></button>
+  </div>
 </div>
 
 
@@ -1503,10 +1524,21 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
   $('pl-play').addEventListener('click', function () { if (bgm.paused) { var p = bgm.play(); if (p && p.catch) p.catch(playState); } else bgm.pause(); });
   bgm.addEventListener('play', playState); bgm.addEventListener('pause', playState);
   bgm.addEventListener('timeupdate', function () {
-    $('pl-time').textContent = fmt(bgm.currentTime);
-    if (!seeking && bgm.duration) $('pl-seek').value = Math.round(bgm.currentTime / bgm.duration * 1000);
+    $('pl-time').textContent = fmt(bgm.currentTime) + ' / ' + fmt(bgm.duration);
+    if (!seeking && bgm.duration) { var pv = Math.round(bgm.currentTime / bgm.duration * 1000); $('pl-seek').value = pv; $('pl-seek').style.setProperty('--p', (pv / 10) + '%'); }
   });
-  $('pl-seek').addEventListener('input', function () { seeking = true; if (bgm.duration) bgm.currentTime = this.value / 1000 * bgm.duration; });
+  bgm.addEventListener('loadedmetadata', function () { $('pl-time').textContent = fmt(bgm.currentTime) + ' / ' + fmt(bgm.duration); });
+  bgm.loop = load_('bgmLoop') !== '0'; $('pl-loop').setAttribute('aria-pressed', bgm.loop ? 'true' : 'false');
+  $('pl-loop').addEventListener('click', function () { bgm.loop = !bgm.loop; this.setAttribute('aria-pressed', bgm.loop ? 'true' : 'false'); store_('bgmLoop', bgm.loop ? '1' : '0'); });
+  $('pl-prev').addEventListener('click', function () { bgm.currentTime = 0; });
+  // 다음 테마곡: 테마곡이 등록된 다음 캐릭터의 상세 페이지로 이동
+  function themeStep(dir) {
+    var list = store.filter(function (x) { return safeUrl(x.themeUrl); }); if (list.length < 2) { bgm.currentTime = 0; return; }
+    var ix = 0; list.forEach(function (x, n) { if (curTheme.indexOf(x.id + '|') === 0) ix = n; });
+    location.hash = '#character-' + list[(ix + dir + list.length) % list.length].id;
+  }
+  $('pl-next').addEventListener('click', function () { themeStep(1); });
+  $('pl-seek').addEventListener('input', function () { seeking = true; this.style.setProperty('--p', (this.value / 10) + '%'); if (bgm.duration) bgm.currentTime = this.value / 1000 * bgm.duration; });
   $('pl-seek').addEventListener('change', function () { seeking = false; });
   bgm.addEventListener('error', function () { if (curTheme) { player.hidden = true; document.body.classList.remove('has-player'); } });
   function themeUpdate(c) {
@@ -1514,11 +1546,13 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     if (!url) { bgm.pause(); curTheme = ''; player.hidden = true; document.body.classList.remove('has-player'); return; }
     player.hidden = false; document.body.classList.add('has-player');
     $('pl-title').textContent = c.themeTitle || '테마곡';
-    $('pl-sub').textContent = c.name || '';
+    var cv = safeUrl(c.themeCover) || (c.listImage && /^(\/_blob\/|assets\/)/.test(c.listImage) ? c.listImage : '');
+    $('pl-cover').hidden = !cv; if (cv) $('pl-cover').src = cv;
+    $('pl-sub').textContent = [c.themeArtist || c.name || '', c.themeAlbum || ''].filter(Boolean).join(' • ');
     var key = c.id + '|' + url;
     if (key === curTheme) return;
     curTheme = key;
-    $('pl-seek').value = 0; $('pl-time').textContent = '0:00';
+    $('pl-seek').value = 0; $('pl-seek').style.setProperty('--p', '0%'); $('pl-time').textContent = '0:00 / 0:00';
     bgm.src = url;
     var p = bgm.play(); if (p && p.catch) p.catch(playState);
     playState();
