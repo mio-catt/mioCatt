@@ -1668,8 +1668,7 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
     '버프형': ['####.', '####.', '##.##', '.####', '.####'],
     '생존형': ['.....', '#####', '#####', '#####', '#####']
   };
-  var OPT_IC = { '공격력': 'attack', '공격력 %': 'attack', '방어력': 'shield', '치료 보너스': 'heal', '사이클 강도': 'psychic', '붕괴 강도': 'mag',
-    '령속성 이능력 피해 증강': 'nature', '암속성 이능력 피해 증강': 'chaos', '빛속성 이능력 피해 증강': 'cosmos', '주속성 이능력 피해 증강': 'incantation', '상속성 이능력 피해 증강': 'lakshana', '혼속성 이능력 피해 증강': 'psyche' };
+  var OPT_IC = { '음속 블루 고슴도치': 'efficiency', '잃어버린 빛': 'cosmos', '숲속 반딧불의 마음': 'nature', '디아볼로스': 'chaos', '스트리트 복서': 'lakshana', '진홍: 쌍둥이 나비': 'incantation', '악마의 피: 저주': 'psyche', '왕국 수호자': 'shield', '티아의 심야 선술집': 'heal' };
   function optChips(val, pc) {
     return String(val || '').split('/').map(function (grp) {
       return '<span class="opt-g">' + grp.split(',').map(function (t) {
@@ -1709,7 +1708,7 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
       out += consoleGrid(c);
       if (d.trait || d.traitText) out += '<div class="gr-trait"><span class="gr-tag">콘솔 특성</span>' + (d.trait ? '<b>' + esc(d.trait) + '</b>' : '') + (d.traitText ? '<p>' + esc(d.traitText) + '</p>' : '') + '</div>';
       var rows = (d.rows || []).filter(function (x) { return x && x.value; });
-      if (rows.length) out += '<ul class="gr-stats gr-rows" style="--pc:' + ((typeof EMV !== 'undefined' && c && EMV[c.element]) || '#6a7080') + '">' + rows.map(function (x) { return '<li><span>' + esc(x.label || '') + '</span>' + (/옵션/.test(x.label || '') ? '<b class="opt-b">' + optChips(x.value) + '</b>' : '<b>' + esc(x.value) + '</b>') + '</li>'; }).join('') + '</ul>';
+      if (rows.length) out += '<ul class="gr-stats gr-rows" style="--pc:' + ((typeof EMV !== 'undefined' && c && EMV[c.element]) || '#6a7080') + '">' + rows.map(function (x) { return '<li><span>' + esc(x.label || '') + '</span>' + (x.label === '카트리지' ? '<b class="opt-b">' + optChips(x.value) + '</b>' : '<b>' + esc(x.value) + '</b>') + '</li>'; }).join('') + '</ul>';
       var tips = (d.tips || []).filter(Boolean);
       if (tips.length) out += '<div class="gr-fx gr-tips"><h5>운용 메모</h5>' + tips.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div>';
     }
