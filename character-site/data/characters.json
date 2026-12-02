@@ -1309,6 +1309,20 @@
         "type": "디스코드",
         "text": "목표에 노바와 스코치 효과가 모두 적용 중일 때, 붕괴 수치를 일정 비율 차감한다."
       }
+    ],
+    "videos": [
+      {
+        "title": "Exe 영상 1",
+        "url": "https://www.youtube.com/watch?v=-HWX8YOe4vo"
+      },
+      {
+        "title": "Exe 영상 2",
+        "url": "https://www.youtube.com/watch?v=-dZqTYthVvo"
+      },
+      {
+        "title": "Exe 영상 3",
+        "url": "https://www.youtube.com/watch?v=ex-JoebggiE"
+      }
     ]
   }
 }
