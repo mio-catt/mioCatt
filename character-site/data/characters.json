@@ -7801,7 +7801,15 @@
         }
       ],
       "tips": []
-    }
+    },
+    "awakenIcons": [
+      "/_blob/b01372456c9e466f1be2fd176fd9aad5",
+      "/_blob/44a868b37277de86ac9d593c90ffd66c",
+      "/_blob/b11d0a53df926a5fa6125de1d41cd481",
+      "/_blob/c89770ed413a7ac0d3cbb6e11b111f36",
+      "/_blob/1df6cc4a878aca412291375bbd69783e",
+      "/_blob/384a41e2be340fc84943411831479a84"
+    ]
   },
   "p15": {
     "ability": "파우스트",
