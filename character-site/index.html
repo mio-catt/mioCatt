@@ -348,7 +348,10 @@ body.vm-open { overflow: hidden; }
 #media-list.fixh .mv .vframe { height: 220px; width: auto; aspect-ratio: 16 / 9; }
 #media-list.fixh .mv.short .vframe { aspect-ratio: 9 / 16; }
 #media-list.fixh .mv .vframe.empty { width: 340px; }
-#media-list.fixh .mv .vt { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#media-list .mv .vt { display: flex; align-items: center; gap: 6px; }
+#media-list .mv .vtt { flex: 1; min-width: 0; }
+#media-list.fixh .mv .vtt { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vav { flex: none; width: 22px; height: 22px; border-radius: 50%; object-fit: cover; margin-left: auto; }
 .vd { display: block; margin-top: 4px; text-align: right; font-size: .76rem; font-weight: 400; opacity: .75; white-space: nowrap; }
 .mv.short .vyt { font-size: .64rem; white-space: nowrap; right: 6px; padding: 3px 7px; }
 .mv.short { flex-basis: min(46%, 200px); }
@@ -943,6 +946,8 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     if (n < alt.length) { im.setAttribute('data-n', n + 1); im.src = alt[n]; } else im.remove();
   };
   function ytId(u) { var m = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/.exec(u || ''); return m ? m[1] : ''; }
+  // 이환 공식 계정 프로필 이미지(예: '/_blob/…'): 비어 있으면 표시하지 않습니다.
+  var OFFICIAL_AVATAR = '';
   function mediaHtml(c) {
     var list = Array.isArray(c.videos) ? c.videos.slice() : [];
     // 전체: 롱폼 먼저, 숏츠 나중(이전 배치). 각 그룹 안에서는 업로드 최신순(date가 있을 때)
@@ -957,7 +962,7 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
       if (id) body = '<a class="vframe" href="' + yl + '" target="_blank" rel="noopener noreferrer" aria-label="' + t + ' YouTube에서 보기"><img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" referrerpolicy="no-referrer" data-id="' + id + '" onerror="ytThumbFail(this)"><span class="vplay"></span><span class="vyt">YouTube에서 보기 ↗</span></a>' + (v.date ? '<span class="vd">' + esc(String(v.date).replace('T', ' ').slice(0, 16)) + '</span>' : '') + '<button type="button" class="vcopy" data-copy="' + yl + '">링크 복사</button>';
       else if (/^\/_blob\//.test(url) || /\.(mp4|webm|mov)(\?|$)/i.test(url)) body = '<button type="button" class="vframe" data-vid="' + esc(url) + '" aria-label="' + t + ' 재생"><video src="' + esc(url) + '#t=0.1" preload="metadata" muted playsinline></video><span class="vplay"></span></button>';
       else body = '<a class="vlink" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(url) + '</a>';
-      return '<div class="mv' + (kind === 'short' ? ' short' : '') + '" data-kind="' + kind + '"><p class="vt">' + t + '</p>' + body + '</div>';
+      return '<div class="mv' + (kind === 'short' ? ' short' : '') + '" data-kind="' + kind + '"><p class="vt"><span class="vtt">' + t + '</span>' + (OFFICIAL_AVATAR ? '<img class="vav" src="' + esc(OFFICIAL_AVATAR) + '" alt="이환 공식 계정" width="22" height="22">' : '') + '</p>' + body + '</div>';
     }).join('');
     // 영상이 아직 없으면 빈 칸만 보여줍니다(좌우로 넘기는 자리).
     var empty = '<div class="mv"><div class="vframe empty"></div></div>';
