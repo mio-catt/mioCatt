@@ -6322,6 +6322,15 @@
     ],
     "resonance1": "질서의 회복 — 「언행일치」, 「아낌없는 가르침」, 「가을 심판」의 스킬 레벨이 1레벨 오른다.",
     "resonance2": "머무는 곳 — 가끔은 대장답게 보호한다. 「가을 심판」 지속 시간 동안 영역 내 모든 파티원이 공격력 보너스를 20% 획득하고 모두 「즉결처형」 효과를 발동할 수 있다.",
+    "skillIcons": {
+      "bile": "/_blob/75fc3f2b56301cbcc8837daaec74598e",
+      "city": "/_blob/8017aaf733c1010ba27b548462e3d04a",
+      "normal": "/_blob/34b4aba4d07ecef86df52c3855b43d1e",
+      "ps0": "/_blob/8ba2f65ba19ec5362fd70674e3e6109a",
+      "ps1": "/_blob/6f76ecec465384db957d75b992088111",
+      "support": "/_blob/ffbddbac17ec55bd41cbd3ad131e24a5",
+      "ult": "/_blob/cb7f3925cfa3d1ec3044cfa18270d55d"
+    },
     "skills": {
       "bile": {
         "coef": [
