@@ -386,6 +386,15 @@ body.vm-open { overflow: hidden; }
 .em-lb { position: absolute; transform: translate(-50%, -50%); font-weight: 800; font-size: clamp(.9rem, 4.4vw, 1.25rem); color: #7a7f8c; line-height: 1; }
 .em-lb.on { color: var(--emc); }
 .em-core { position: absolute; left: 50%; top: 50%; width: 22%; transform: translate(-50%, -50%); opacity: .55; }
+
+/* 에스퍼 사이클 시너지 */
+.sy-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.sy-chip { padding: 6px 12px; border-radius: 999px; font-size: .85rem; font-weight: 700; background: #dfe2e8; color: #8a90a0; border: 1px solid #cdd1d9; }
+.sy-chip.on { background: #2a2b30; color: #fff; border-color: #2a2b30; }
+.sy-list { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.sy-list b.sy-t { display: block; font-size: .92rem; color: #0a7a85; margin-bottom: 4px; }
+.sy-list p { margin: 0; font-size: .9rem; line-height: 1.55; white-space: pre-line; }
+.sy-note { margin: 10px 0 0; font-size: .8rem; color: #6a7080; }
 .media-empty { margin: 0; color: #6a7080; }
 /* 테마곡 플레이어: 화면 하단에 고정 */
 .player { position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; display: flex; align-items: center; gap: 12px;
@@ -555,6 +564,7 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
       <section class="media gear" id="consolebox" aria-label="콘솔" hidden></section>
       <section class="media awaken" id="awaken" aria-label="각성" hidden></section>
       <section class="media skillbox" id="skillbox" aria-label="스킬" hidden></section>
+      <section class="media" id="synbox" aria-label="시너지" hidden></section>
       <section class="media bond" id="filebox" aria-label="파일" hidden></section>
       <section class="media" id="skins" aria-label="스킨" hidden></section>
       <section class="media bond" id="bond" aria-label="인연" hidden></section>
@@ -1161,8 +1171,23 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     return out + '</div></div>';
   }
   function elemapUpdate(c) { $('elemap').hidden = !c; $('elemap').innerHTML = c ? elemapHtml(c) : ''; }
+  // ── 시너지 (에스퍼 사이클: 이 캐릭터가 있어야만 가능한 것) ──
+  // 캐릭터 데이터(선택): synergy = [ {type:'레모라', text:'설명'}, … ]  (type 은 아래 8가지 중 하나, 문자열만 써도 됩니다)
+  var SYT = ['레모라', '블라썸', '헥스', '노바', '스코치', '스테인', '차지', '디스코드'];
+  function synergyHtml(c) {
+    var raw = Array.isArray(c.synergy) ? c.synergy : [], on = {}, rows = '';
+    raw.forEach(function (x) {
+      var t = typeof x === 'string' ? x : x && x.type, tx = x && typeof x === 'object' ? (x.text || '') : '';
+      if (SYT.indexOf(t) < 0) return;
+      on[t] = 1; rows += '<li class="sk-row"><b class="sy-t">' + esc(t) + '</b>' + (tx ? '<p>' + esc(tx) + '</p>' : '') + '</li>';
+    });
+    var chips = SYT.map(function (t) { return '<span class="sy-chip' + (on[t] ? ' on' : '') + '">' + t + '</span>'; }).join('');
+    return '<h3>시너지</h3><div class="media-body"><div class="sy-chips" role="list" aria-label="에스퍼 사이클 종류">' + chips + '</div>' +
+      (rows ? '<ul class="sy-list">' + rows + '</ul>' : '<p class="sy-note">이 캐릭터가 있어야만 가능한 시너지는 아직 공개되지 않았어요.</p>') + '</div>';
+  }
+  function synUpdate(c) { $('synbox').hidden = !c; $('synbox').innerHTML = c ? synergyHtml(c) : ''; }
   function mediaUpdate(c) {
-    elemapUpdate(c); gearUpdate(c); skUpdate(c); fileUpdate(c); bondUpdate(c);
+    synUpdate(c); elemapUpdate(c); gearUpdate(c); skUpdate(c); fileUpdate(c); bondUpdate(c);
     $('awaken').hidden = !c; $('awaken').innerHTML = c ? awakenHtml(c) : ''; if (c) awSync();
     $('media').hidden = !c; $('media').innerHTML = c ? mediaHtml(c) : '';
     $('skins').hidden = !c; $('skins').innerHTML = c ? skinsHtml(c) : '';
