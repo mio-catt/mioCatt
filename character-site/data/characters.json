@@ -340,7 +340,97 @@
    }
   ],
   "resonance1": "감식 — 「흔적 감정」, 「틈새 감정」, 「완벽 제거」 스킬이 1레벨 오른다.",
-  "resonance2": "제로 시야 — 제로가 빛 관련 에스퍼 사이클 발동 시, 전체 파티원의 공격력이 12% 증가한다. (20초간 지속)"
+  "resonance2": "제로 시야 — 제로가 빛 관련 에스퍼 사이클 발동 시, 전체 파티원의 공격력이 12% 증가한다. (20초간 지속)",
+  "skins": [
+   {
+    "title": "이야기의 시작",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1051_0.webp"
+   },
+   {
+    "title": "이야기의 시작 · 남성 제로",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1046_0.webp"
+   },
+   {
+    "title": "헌터는 휴가 중",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1051_2.webp"
+   },
+   {
+    "title": "「비일상적인 복장」",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1051_4.webp"
+   },
+   {
+    "title": "아카데미 단상",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1051_5.webp"
+   },
+   {
+    "title": "그래피티 타임",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1051_6.webp"
+   },
+   {
+    "title": "환상의 콤비",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1051_7.webp"
+   },
+   {
+    "title": "봉인된 칼날",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1051_rpg_level1.webp"
+   },
+   {
+    "title": "검사의 자태",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1051_rpg_level2.webp"
+   },
+   {
+    "title": "수훈의 날",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1051_rpg_level3.webp"
+   },
+   {
+    "title": "한여름의 푸른빛",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1051_swimsuit.webp"
+   },
+   {
+    "title": "유유자적한 일상",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1051_3.webp"
+   },
+   {
+    "title": "헌터는 휴가 중 · 남성 제로",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1046_2.webp"
+   },
+   {
+    "title": "유유자적한 일상 · 남성 제로",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1046_3.webp"
+   },
+   {
+    "title": "「비일상적인 복장」 · 남성 제로",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1046_4.webp"
+   },
+   {
+    "title": "아카데미 단상 · 남성 제로",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1046_5.webp"
+   },
+   {
+    "title": "그래피티 타임 · 남성 제로",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1046_6.webp"
+   },
+   {
+    "title": "환상의 콤비 · 남성 제로",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1046_7.webp"
+   },
+   {
+    "title": "봉인된 칼날 · 남성 제로",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1046_rpg_level1.webp"
+   },
+   {
+    "title": "검사의 자태 · 남성 제로",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1046_rpg_level2.webp"
+   },
+   {
+    "title": "수훈의 날 · 남성 제로",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1046_rpg_level3.webp"
+   },
+   {
+    "title": "한여름의 푸른빛 · 남성 제로",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1046_swimsuit.webp"
+   }
+  ]
  },
  "p02": {
   "ability": "천재 초대 가주: 세상을 뒤집자",
@@ -1004,7 +1094,33 @@
    }
   ],
   "resonance1": "「콜린스의 비밀·상」 — 「일반 공격: 콜린스 가문 비전 기술」, 「바이레일 스킬: 콜린스·어흥술」, 「울티메이트: 콜린스·궁극술」 스킬이 1레벨 오른다.",
-  "resonance2": "「콜린스의 비밀·하」 — 나나리가 주는 피해가 15% 추가 증가한다."
+  "resonance2": "「콜린스의 비밀·하」 — 나나리가 주는 피해가 15% 추가 증가한다.",
+  "skins": [
+   {
+    "title": "가문의 이미지",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1010_0.webp"
+   },
+   {
+    "title": "아카데미 스타",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1010_3.webp"
+   },
+   {
+    "title": "화려한 발차기",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1010_2.webp"
+   },
+   {
+    "title": "햇살의 파도타기",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1010_swimsuit.webp"
+   },
+   {
+    "title": "폭신폭신 날개 호랑이",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1010_nighty.webp"
+   },
+   {
+    "title": "반전 동화",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1010_1.webp"
+   }
+  ]
  },
  "p03": {
   "ability": "유령 잡기 게임",
@@ -1365,7 +1481,17 @@
    }
   ],
   "resonance1": "무한 식욕 — 「일반 공격: 키로마루 박치기」, 「바이레일 스킬: 집어삼키기」, 「울티메이트: 폭식의 연회」 스킬이 1레벨 오른다.",
-  "resonance2": "안개 관통 — 목표에 디버프 효과가 1개 있을 때마다 사키리가 목표에게 주는 피해가 3% 증가한다.(최대 12%까지 누적)"
+  "resonance2": "안개 관통 — 목표에 디버프 효과가 1개 있을 때마다 사키리가 목표에게 주는 피해가 3% 증가한다.(최대 12%까지 누적)",
+  "skins": [
+   {
+    "title": "곰돌이와 식탐귀신",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1003_0.webp"
+   },
+   {
+    "title": "펌킨 매직",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1003_1.webp"
+   }
+  ]
  },
  "p04": {
   "ability": "천 개의 날과 눈",
@@ -1750,7 +1876,21 @@
    }
   ],
   "resonance1": "비밀 행동 — 「일반 공격: 잔잔한 수면」, 「바이레일 스킬: 공명」, 「울티메이트: 피날레 장식」 스킬이 1레벨 오른다.",
-  "resonance2": "햇살과 돌아갈 곳 — 목표가 붕괴 상태가 되면 목표의 암속성 저항이 15% 감소한다."
+  "resonance2": "햇살과 돌아갈 곳 — 목표가 붕괴 상태가 되면 목표의 암속성 저항이 15% 감소한다.",
+  "skins": [
+   {
+    "title": "거울 앞에서",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1054_0.webp"
+   },
+   {
+    "title": "거울 앞에서",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1054_2.webp"
+   },
+   {
+    "title": "도시의 불빛",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1054_1.webp"
+   }
+  ]
  },
  "p05": {
   "ability": "안혼 미사",
@@ -2506,7 +2646,33 @@
    }
   ],
   "resonance1": "끓어오르는 피로 — 「일반 공격: 새콤달콤한 제재」, 「바이레일 스킬: 히스테릭 모닝」, 「바이레일 스킬: 악마의 선물」, 「울티메이트: 평일 최후의 심판」 스킬이 1레벨 오른다. 박쥐 상태에서 비행 시 소모되는 체력이 85%로 감소한다.",
-  "resonance2": "달콤한 꿈의 시간 — 라크리모사의 주는 피해가 목표 방어력의 20%를 무시한다. 박쥐 상태에서 비행 시 소모되는 체력이 70%로 감소한다."
+  "resonance2": "달콤한 꿈의 시간 — 라크리모사의 주는 피해가 목표 방어력의 20%를 무시한다. 박쥐 상태에서 비행 시 소모되는 체력이 70%로 감소한다.",
+  "skins": [
+   {
+    "title": "토마토 이야기",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1004_0.webp"
+   },
+   {
+    "title": "추억의 멜로디",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1004_2.webp"
+   },
+   {
+    "title": "흑백 소나타",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1004_3.webp"
+   },
+   {
+    "title": "금빛 교향시",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1004_1.webp"
+   },
+   {
+    "title": "초승달 자장가",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1004_nighty.webp"
+   },
+   {
+    "title": "노래하는 꾀꼬리",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1004_4.webp"
+   }
+  ]
  },
  "p06": {
   "ability": "신의 대적자",
@@ -3145,7 +3311,17 @@
    }
   ],
   "resonance1": "불경한 「신성」의 소유자 — 「일반 공격: 무언의 부정」, 「바이레일 스킬: 존재 증명의 체험」, 「울티메이트: 고통을 넘어선 환희」 스킬이 1레벨 오른다.",
-  "resonance2": "하나된 「신성」의 소유자 — 파디아가 파티에 있을 때, 파티 전체의 최대 HP가 10% 상승한다."
+  "resonance2": "하나된 「신성」의 소유자 — 파디아가 파티에 있을 때, 파티 전체의 최대 HP가 10% 상승한다.",
+  "skins": [
+   {
+    "title": "흐르는 욕망",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1039_0.webp"
+   },
+   {
+    "title": "숨겨진 밤 이야기",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1039_nighty.webp"
+   }
+  ]
  },
  "p07": {
   "ability": "판결과 가을",
@@ -3664,7 +3840,13 @@
    }
   ],
   "resonance1": "질서의 회복 — 「언행일치」, 「아낌없는 가르침」, 「가을 심판」의 스킬 레벨이 1레벨 오른다.",
-  "resonance2": "머무는 곳 — 가끔은 대장답게 보호한다. 「가을 심판」 지속 시간 동안 영역 내 모든 파티원이 공격력 보너스를 20% 획득하고 모두 「즉결처형」 효과를 발동할 수 있다."
+  "resonance2": "머무는 곳 — 가끔은 대장답게 보호한다. 「가을 심판」 지속 시간 동안 영역 내 모든 파티원이 공격력 보너스를 20% 획득하고 모두 「즉결처형」 효과를 발동할 수 있다.",
+  "skins": [
+   {
+    "title": "당직 근무",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1023_0.webp"
+   }
+  ]
  },
  "p08": {
   "ability": "쇠락과 번영의 조례",
@@ -4099,7 +4281,17 @@
    }
   ],
   "resonance1": "더블 캐파 — 「일반 공격: 비밀이 생겨날 때」, 「바이레일 스킬: 정보 사냥꾼」, 「울티메이트: 최종 결산」 스킬이 1레벨 오른다.",
-  "resonance2": "쾌속 통행 — 「위험한 장미의 약속」을 맺은 목표의 령속성 이능력 저항이 10% 감소한다."
+  "resonance2": "쾌속 통행 — 「위험한 장미의 약속」을 맺은 목표의 령속성 이능력 저항이 10% 감소한다.",
+  "skins": [
+   {
+    "title": "꾀꼬리의 노래",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1055_0.webp"
+   },
+   {
+    "title": "마인드 컨트롤",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1055_nighty.webp"
+   }
+  ]
  },
  "p09": {
   "ability": "얽매인 방랑자",
@@ -4616,7 +4808,13 @@
    }
   ],
   "resonance1": "더블 캐파 — 「일반 공격: 초스피드 배송」, 「바이레일 스킬: 공중 지령」, 「울티메이트: 라이더 익스프레스」 스킬이 1레벨 오른다.",
-  "resonance2": "쾌속 통행 — 「긴급 배송」 상태에서 하토르의 주는 피해가 목표 방어력의 10%를 무시한다."
+  "resonance2": "쾌속 통행 — 「긴급 배송」 상태에서 하토르의 주는 피해가 목표 방어력의 10%를 무시한다.",
+  "skins": [
+   {
+    "title": "하프톤 가시덤불",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1025_0.webp"
+   }
+  ]
  },
  "p10": {
   "ability": "이슬의 세계",
@@ -5132,7 +5330,21 @@
    }
   ],
   "resonance1": "친구이자 가족 — 「적자」 상태에서 「황금 곡식」 획득 효율이 추가로 50% 증가한다.",
-  "resonance2": "귀향 — 치즈가 목표에게 피해를 주면, 목표의 빛속성 이능력 피해 저항을 10% 감소시킨다."
+  "resonance2": "귀향 — 치즈가 목표에게 피해를 주면, 목표의 빛속성 이능력 피해 저항을 10% 감소시킨다.",
+  "skins": [
+   {
+    "title": "워킹 버블",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1073_0.webp"
+   },
+   {
+    "title": "몽글몽글한 봄날",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1073_nighty.webp"
+   },
+   {
+    "title": "청죽의 숨결",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1073_1.webp"
+   }
+  ]
  },
  "p11": {
   "ability": "두이노의 비가",
@@ -5645,7 +5857,21 @@
    }
   ],
   "resonance1": "흩어진 영원 — 「일반 공격: 유동하는 달빛」, 「바이레일 스킬: 현실 리플레이」, 「울티메이트: 밀려드는 세상」 스킬이 1레벨 오른다.",
-  "resonance2": "확신의 보물 — 호토리가 파티에 있고 생존 상태인 경우, 파티 전체 공격력이 30% 증가한다."
+  "resonance2": "확신의 보물 — 호토리가 파티에 있고 생존 상태인 경우, 파티 전체 공격력이 30% 증가한다.",
+  "skins": [
+   {
+    "title": "밝은 달 아래",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1052_0.webp"
+   },
+   {
+    "title": "한적한 정원",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1052_nighty.webp"
+   },
+   {
+    "title": "고급 난초",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1052_1.webp"
+   }
+  ]
  },
  "p12": {
   "ability": "피네간의 경야",
@@ -5966,7 +6192,13 @@
    }
   ],
   "resonance1": "강한 학구열 — 「바이레일 스킬: 광류」, 「울티메이트: 피네간의 경야」, 「서포트 스킬: 지식의 무게」 스킬이 1레벨 오른다.",
-  "resonance2": "예리한 통찰 — 팀원의 안위에 에드가는 온 마음을 기울인다. 임의의 팀원이 잃은 최대 HP의 3%가 「울티메이트: 피네간의 경야」 에너지 충전량 1P로 전환된다. (최대 20P, 「울티메이트: 피네간의 경야」 발동 후 리셋)"
+  "resonance2": "예리한 통찰 — 팀원의 안위에 에드가는 온 마음을 기울인다. 임의의 팀원이 잃은 최대 HP의 3%가 「울티메이트: 피네간의 경야」 에너지 충전량 1P로 전환된다. (최대 20P, 「울티메이트: 피네간의 경야」 발동 후 리셋)",
+  "skins": [
+   {
+    "title": "전지적 시점",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1021_0.webp"
+   }
+  ]
  },
  "p13": {
   "ability": "아야타나",
@@ -6323,7 +6555,13 @@
    }
   ],
   "resonance1": "깨달음의 정업 — 「일반 공격: 악업 초월」, 「바이레일 스킬: 처단의 가호」, 「울티메이트: 만물 정화」 스킬이 1레벨 오른다.",
-  "resonance2": "축복의 가호 — 「깨달음의 가호」로 보호받는 상태일 때, 파티 전체가 주는 주속성 이능력 피해가 10% 증가한다."
+  "resonance2": "축복의 가호 — 「깨달음의 가호」로 보호받는 상태일 때, 파티 전체가 주는 주속성 이능력 피해가 10% 증가한다.",
+  "skins": [
+   {
+    "title": "오온개공",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1033_0.webp"
+   }
+  ]
  },
  "p14": {
   "ability": "고양이 재채기",
@@ -6718,7 +6956,37 @@
    }
   ],
   "resonance1": "민트 버블티 — 「일반 공격: 만점 수용술」, 「바이레일 스킬: 오의·슈퍼 바람 할퀴기」, 「울티메이트: 오의·벽력 질풍참」 스킬이 1레벨 오른다.",
-  "resonance2": "폭신폭신 무스케이크 — 「바이레일 스킬: 오의·슈퍼 바람 할퀴기」 시전 시, 민트가 사이클 수치를 추가로 2P 획득한다."
+  "resonance2": "폭신폭신 무스케이크 — 「바이레일 스킬: 오의·슈퍼 바람 할퀴기」 시전 시, 민트가 사이클 수치를 추가로 2P 획득한다.",
+  "skins": [
+   {
+    "title": "빛나는 루키",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1019_0.webp"
+   },
+   {
+    "title": "씨솔트 별사탕",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1019_swimsuit.webp"
+   },
+   {
+    "title": "여유로운 휴일",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1019_nighty.webp"
+   },
+   {
+    "title": "무적의 야만인",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1019_rpg_level1.webp"
+   },
+   {
+    "title": "포레스트 헌터",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1019_rpg_level2.webp"
+   },
+   {
+    "title": "오로라색 불꽃",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1019_rpg_level3.webp"
+   },
+   {
+    "title": "마리에게",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1019_1.webp"
+   }
+  ]
  },
  "p15": {
   "ability": "파우스트",
@@ -7158,7 +7426,13 @@
    }
   ],
   "resonance1": "직장 생존 규칙 — 「일반 공격: 구속 격투술」, 「바이레일 스킬: 잠영 추격」, 「울티메이트: 울부짖는 개떼」 스킬이 1레벨 오른다.",
-  "resonance2": "표준 업무 지침 — 「그림자 송곳니」 1개당 각자 선택한 목표의 상속성 이능력 저항을 2%씩, 최대 6%까지 감소시킨다."
+  "resonance2": "표준 업무 지침 — 「그림자 송곳니」 1개당 각자 선택한 목표의 상속성 이능력 저항을 2%씩, 최대 6%까지 감소시킨다.",
+  "skins": [
+   {
+    "title": "근무시간",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1008_0.webp"
+   }
+  ]
  },
  "p16": {
   "ability": "기이한 은전",
@@ -7556,7 +7830,13 @@
    }
   ],
   "resonance1": "프리퀄 — 「일반 공격: 카이로세크 비술」, 「바이레일 스킬: 조용한 달밤 숲의 수호자」, 「울티메이트: '하니엘'이라는 이름의 선율」 스킬이 1레벨 오른다.",
-  "resonance2": "시퀄 — 「초이능학과 에이스」 상태일 때, 파티 전체의 치명 피해가 12% 증가한다."
+  "resonance2": "시퀄 — 「초이능학과 에이스」 상태일 때, 파티 전체의 치명 피해가 12% 증가한다.",
+  "skins": [
+   {
+    "title": "에이전트 대기조",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1020_0.webp"
+   }
+  ]
  },
  "p17": {
   "ability": "태초에 천지를 분간할 수 있는 자는 아무도 없었다",
@@ -7971,7 +8251,25 @@
    }
   ],
   "resonance1": "정의 / 정확 — 「일반 공격: 추적」, 「바이레일 스킬: 혐의점 포착」, 「울티메이트: 죄업 청산」 스킬이 1레벨 오른다.",
-  "resonance2": "빛 / 낮 — 「추격 허가」가 부여된 적의 상속성 이능력 피해 저항이 10% 감소한다."
+  "resonance2": "빛 / 낮 — 「추격 허가」가 부여된 적의 상속성 이능력 피해 저항이 10% 감소한다.",
+  "skins": [
+   {
+    "title": "추적자",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1071_0.webp"
+   },
+   {
+    "title": "길을 이끄는 파도",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1071_swimsuit.webp"
+   },
+   {
+    "title": "피트니스 타임",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1071_nighty.webp"
+   },
+   {
+    "title": "화창한 하루",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1071_1.webp"
+   }
+  ]
  },
  "p18": {
   "ability": "달밤의 적룡",
@@ -8575,7 +8873,33 @@
    }
   ],
   "resonance1": "변화의 결심 — 「일반 공격」, 「바이레일 스킬」, 「울티메이트」 스킬이 1레벨 오른다. 「적염 해방」 지속 기간 동안, 신쿠가 주는 피해가 추가로 30% 증가한다.",
-  "resonance2": "적염의 영웅 — 신쿠의 치명 확률이 10% 상승하고, 주는 피해가 목표 방어력의 15%를 무시한다."
+  "resonance2": "적염의 영웅 — 신쿠의 치명 확률이 10% 상승하고, 주는 피해가 목표 방어력의 15%를 무시한다.",
+  "skins": [
+   {
+    "title": "한여름의 적룡",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1076_0.webp"
+   },
+   {
+    "title": "드래곤 헌터",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1076_2.webp"
+   },
+   {
+    "title": "던브레이커",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1076_3.webp"
+   },
+   {
+    "title": "테라시 여고생",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1076_1.webp"
+   },
+   {
+    "title": "미궁의 주인",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1076_nighty.webp"
+   },
+   {
+    "title": "흔한 행인",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1076_rpg_level1.webp"
+   }
+  ]
  },
  "p19": {
   "ability": "태아의 꿈",
@@ -9188,7 +9512,33 @@
    }
   ],
   "resonance1": "만물의 영장으로서 — 「일반 공격: 분업 협동」, 「바이레일 스킬: 미래 자기 연속성 가설」, 「울티메이트: 38억 년의 신기루」 스킬이 1레벨 오른다. 일로이가 파티에 있을 때 파티 전체의 방어력이 30% 증가한다.",
-  "resonance2": "지상의 아름다움을 참칭하며 — 일로이가 파티에 있을 때, 파티 전체 치명 피해가 25% 증가한다. 파티 내 「퇴행」 상태의 팀원 1명마다 일로이의 주는 피해가 15% 증가하고 치명 확률이 5% 증가한다."
+  "resonance2": "지상의 아름다움을 참칭하며 — 일로이가 파티에 있을 때, 파티 전체 치명 피해가 25% 증가한다. 파티 내 「퇴행」 상태의 팀원 1명마다 일로이의 주는 피해가 15% 증가하고 치명 확률이 5% 증가한다.",
+  "skins": [
+   {
+    "title": "아기 양 떼",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1075_0.webp"
+   },
+   {
+    "title": "꿈을 엮는 자",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1075_rpg_level3.webp"
+   },
+   {
+    "title": "한여름의 꿈",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1075_1.webp"
+   },
+   {
+    "title": "아크메이지",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1075_rpg_level2.webp"
+   },
+   {
+    "title": "별과 달의 속삭임",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1075_nighty.webp"
+   },
+   {
+    "title": "영창의 선율",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1075_rpg_level1.webp"
+   }
+  ]
  },
  "p20": {
   "ability": "******",
@@ -9731,7 +10081,25 @@
    }
   ],
   "resonance1": "나의 오랜 친구, 잘 지냈어? — 「일반 공격」, 「바이레일 스킬」, 「울티메이트」 스킬 레벨이 1레벨 오른다. 「서포트 스킬: 난 여기 있어」 또는 「바이레일 스킬: 비연속적 존재」 발동 시, 「약한 신호」 상태라면 「강한 신호」 상태로 즉시 강화된다. 이때 「약한 신호」에서 「보통 신호」로, 「보통 신호」에서 「강한 신호」로 강화될 때의 관련 효과가 순차적으로 발동한다. 「신호 세기」가 「강한 신호」로 강화되면, 즉시 「바이레일 스킬: 너에게 안녕」을 발동할 수 있다.",
-  "resonance2": "나의 새로운 친구, 또 만나자~ — 엘림이 파티에 있고 생존해 있다면, 파티 전체 캐릭터가 주는 피해가 목표의 모든 속성 저항 12%를 무시한다. 「바이레일 스킬: 너에게 안녕」의 마지막 단으로 목표 명중 시, 이번 스킬에 「착시적 환각」을 소모했다면 추가로 빛속성 이능력 피해를 1회 준다."
+  "resonance2": "나의 새로운 친구, 또 만나자~ — 엘림이 파티에 있고 생존해 있다면, 파티 전체 캐릭터가 주는 피해가 목표의 모든 속성 저항 12%를 무시한다. 「바이레일 스킬: 너에게 안녕」의 마지막 단으로 목표 명중 시, 이번 스킬에 「착시적 환각」을 소모했다면 추가로 빛속성 이능력 피해를 1회 준다.",
+  "skins": [
+   {
+    "title": "보좌관의 정의",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1090_0.webp"
+   },
+   {
+    "title": "Y2K 미스터리",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1090_1.webp"
+   },
+   {
+    "title": "꽃밭의 추억",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1090_2.webp"
+   },
+   {
+    "title": "산들바람 요정",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1090_nighty.webp"
+   }
+  ]
  },
  "p21": {
   "ability": "이름 없는 별",
@@ -10185,7 +10553,33 @@
    }
   ],
   "resonance1": "온음계 — 아카네 린의 일반 공격, 바이레일 스킬, 울티메이트 스킬이 1레벨 오르고, 전투에 진입하면 즉시 「파워 코드」가 가득 찬다. 강화 바이레일 스킬 「레조넌스」에 800%의 고정 배율이 더해진다. 「울티메이트: 클라이맥스 임팩트」 2단계에 1,000%의 고정 배율이 더해진다.",
-  "resonance2": "폴리포니 — 강화 바이레일 스킬 「레조넌스」를 발동할 때마다 「파워 코드」가 10P 회복된다. 강화 바이레일 스킬 「레조넌스」를 발동하면 아카네 린의 치명 피해가 64% 증가한다. (25초 지속)"
+  "resonance2": "폴리포니 — 강화 바이레일 스킬 「레조넌스」를 발동할 때마다 「파워 코드」가 10P 회복된다. 강화 바이레일 스킬 「레조넌스」를 발동하면 아카네 린의 치명 피해가 64% 증가한다. (25초 지속)",
+  "skins": [
+   {
+    "title": "리듬 비트",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1057_0.webp"
+   },
+   {
+    "title": "노을빛 벨벳",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1057_1.webp"
+   },
+   {
+    "title": "바텐더 스페셜",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1057_2.webp"
+   },
+   {
+    "title": "슈퍼스타",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1057_3.webp"
+   },
+   {
+    "title": "풀 메탈 로커",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1057_4.webp"
+   },
+   {
+    "title": "에너지 절약",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1057_nighty.webp"
+   }
+  ]
  },
  "p22": {
   "ability": "재앙을 되뇌는 새",
@@ -10837,7 +11231,25 @@
    }
   ],
   "resonance1": "사죄라는 이름의 계시 — 「일반 공격: 스쳐가는 그림자」, 「일반 공격: 번제의 불길」, 「바이레일 스킬: 장송의 깃털」, 「바이레일 스킬: 저승의 화염」, 「울티메이트: 모든 영혼에 안식을」, 「울티메이트: 불꽃들을 하나로」의 스킬이 1레벨 오른다. 「울티메이트: 모든 영혼에 안식을」 피해 배율이 100% 증가하고, 「울티메이트: 불꽃들을 하나로」 피해 배율이 50% 증가한다. 레이븐이 「울티메이트: 모든 영혼에 안식을」을 발동하면 「악의」를 20P 획득한다.",
-  "resonance2": "뭇별의 추도사 — 레이븐이 파티에 있을 때 파티 전체의 치명 피해가 30% 증가한다."
+  "resonance2": "뭇별의 추도사 — 레이븐이 파티에 있을 때 파티 전체의 치명 피해가 30% 증가한다.",
+  "skins": [
+   {
+    "title": "검은 「마녀」",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1042_0.webp"
+   },
+   {
+    "title": "별지기",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1042_1.webp"
+   },
+   {
+    "title": "적과 흑",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1042_2.webp"
+   },
+   {
+    "title": "시들지 않는 깃털",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1042_nighty.webp"
+   }
+  ]
  },
  "p23": {
   "ability": "혹란의 눈",
@@ -11480,7 +11892,33 @@
    }
   ],
   "resonance1": "핏빛 연회 — 「일반 공격: 들불」, 「일반 공격: 악몽의 춤」, 「바이레일 스킬: 진홍빛 잔영」, 「바이레일 스킬: 갈라진 영혼」, 「울티메이트: 타버린 종말의 춤」, 「울티메이트: 핏기 어린 꿈」 스킬이 1레벨 오른다. 잔홍의 「울티메이트: 핏기 어린 꿈」과 「울티메이트: 타버린 종말의 춤」의 스킬 배율이 20% 증가한다.",
-  "resonance2": "파고드는 독염 — 잔홍이 목표에게 피해를 입힌 후, 자신의 공격력이 40% 증가한다.(20초 지속, 해당 효과 중첩 불가, 중복 발동 시 지속 시간 갱신) 「스코치」 상태의 목표가 처치되면 잔홍은 60초 동안 강화 효과를 얻는다. 강화 기간 동안 잔홍이 목표에게 지속 피해 효과를 부여하면, 해당 목표의 「스코치」가 즉시 최대 중첩까지 누적된다. 「스코치」 상태의 목표를 다시 처치하면 강화 효과의 지속 시간이 갱신된다."
+  "resonance2": "파고드는 독염 — 잔홍이 목표에게 피해를 입힌 후, 자신의 공격력이 40% 증가한다.(20초 지속, 해당 효과 중첩 불가, 중복 발동 시 지속 시간 갱신) 「스코치」 상태의 목표가 처치되면 잔홍은 60초 동안 강화 효과를 얻는다. 강화 기간 동안 잔홍이 목표에게 지속 피해 효과를 부여하면, 해당 목표의 「스코치」가 즉시 최대 중첩까지 누적된다. 「스코치」 상태의 목표를 다시 처치하면 강화 효과의 지속 시간이 갱신된다.",
+  "skins": [
+   {
+    "title": "찰나",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1036_0.webp"
+   },
+   {
+    "title": "「붉은 접시꽃」",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1036_1.webp"
+   },
+   {
+    "title": "보랏빛 불꽃",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1036_swimsuit.webp"
+   },
+   {
+    "title": "어둠으로 물든 꿈",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1036_2.webp"
+   },
+   {
+    "title": "가을의 여유",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1036_3.webp"
+   },
+   {
+    "title": "달빛 아래의 휴식",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1036_nighty.webp"
+   }
+  ]
  },
  "p24": {
   "ability": "텔레파시",
@@ -11974,7 +12412,25 @@
    }
   ],
   "resonance1": "마음이 하나 되는 순간! — 「서포트 스킬: 악령 레프트 잽!」, 「바이레일 스킬: 전대역 공진」, 「울티메이트: 과부하 공명」 스킬이 1레벨 오른다. 링코의 공격력이 20% 증가한다.",
-  "resonance2": "만물이 공명하는 순간! — 「공명 영역」의 지속 시간이 5초 연장되며, 지속 시간 동안 파티 전체는 30%의 령속성 및 주속성 피해 증가 효과를 얻는다."
+  "resonance2": "만물이 공명하는 순간! — 「공명 영역」의 지속 시간이 5초 연장되며, 지속 시간 동안 파티 전체는 30%의 령속성 및 주속성 피해 증가 효과를 얻는다.",
+  "skins": [
+   {
+    "title": "수신 불가",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1072_0.webp"
+   },
+   {
+    "title": "늦은 봄날",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1072_school.webp"
+   },
+   {
+    "title": "우주 여행",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1072_space.webp"
+   },
+   {
+    "title": "대기 모드",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1072_nighty.webp"
+   }
+  ]
  },
  "p25": {
   "ability": "청춘 콘플렉스",
@@ -12316,7 +12772,13 @@
    }
   ],
   "resonance1": "만물의 화음 — 「일반 공격: 아카펠라」, 「바이레일 스킬: 아리아의 카덴차」, 「울티메이트: 카논 합창」의 스킬 레벨이 1레벨 상승한다.",
-  "resonance2": "우리의 하모니 — 「카덴차」 상태에 돌입하거나 「카덴차」 상태의 지속 시간이 연장될 경우, 전체 파티원의 혼속성 이능력 피해가 8% 증가한다. (15초간 지속, 중복 획득 시 지속 시간 갱신)"
+  "resonance2": "우리의 하모니 — 「카덴차」 상태에 돌입하거나 「카덴차」 상태의 지속 시간이 연장될 경우, 전체 파티원의 혼속성 이능력 피해가 8% 증가한다. (15초간 지속, 중복 획득 시 지속 시간 갱신)",
+  "skins": [
+   {
+    "title": "푸른 바다의 메아리",
+    "image": "https://alkapa.gg/mockups/platform/assets/fashion-portrait-Fashion_1070_0.webp"
+   }
+  ]
  },
  "p26": {
   "affiliationPath": [
