@@ -1492,11 +1492,11 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
       if (rows) out += '<div class="sk-group"><h4>' + g["t"] + '</h4>' + rows + '</div>';
     });
     var ps = Array.isArray(c.passives) ? c.passives : [];
-    var detRow = function (dk, nm, sub, tx) { return '<div class="sk-row"><div class="sk-top"><span class="sk-ic">' + SKI.support + '</span><div class="sk-nm"><b>' + esc(nm) + '</b><em>' + sub + '</em></div></div>' + (tx ? '<div class="sk-tx"><div class="sk-det always">' + skFmt(tx) + '</div></div>' : '') + '</div>'; };
-    if (ps.length) { out += '<div class="sk-group"><h4>패시브</h4>'; ps.forEach(function (p, i) { if (!p) return; out += detRow(c.id + ':ps' + i, p.name || '패시브', '패시브 스킬', p.text); }); out += '</div>'; }
+    var detRow = function (dk, nm, sub, tx, ik) { return '<div class="sk-row"><div class="sk-top"><span class="sk-ic">' + (ik && safeUrl(ski[ik]) ? skIco(ik) : SKI.support) + '</span><div class="sk-nm"><b>' + esc(nm) + '</b><em>' + sub + '</em></div></div>' + (tx ? '<div class="sk-tx"><div class="sk-det always">' + skFmt(tx) + '</div></div>' : '') + '</div>'; };
+    if (ps.length) { out += '<div class="sk-group"><h4>패시브</h4>'; ps.forEach(function (p, i) { if (!p) return; out += detRow(c.id + ':ps' + i, p.name || '패시브', '패시브 스킬', p.text, 'ps' + i); }); out += '</div>'; }
     var tr = c.trait, tn = '', tt = '';
     if (typeof tr === 'string') tt = tr.trim(); else if (tr && typeof tr === 'object') { tn = String(tr.name || '').trim(); tt = String(tr.text || '').trim(); }
-    if (tn || tt) out += '<div class="sk-group"><h4>캐릭터 특성</h4>' + detRow(c.id + ':trait', tn || '캐릭터 특성', '특성', tt) + '</div>';
+    if (tn || tt) out += '<div class="sk-group"><h4>캐릭터 특성</h4>' + detRow(c.id + ':trait', tn || '캐릭터 특성', '특성', tt, 'trait') + '</div>';
     return out + '</div>';
   }
   function skUpdate(c) { $('skillbox').hidden = !c; $('skillbox').innerHTML = c ? skillsHtml(c) : ''; }
