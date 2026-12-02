@@ -959,6 +959,16 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;tr
 @keyframes cardPull{0%{transform:none}35%{transform:translateY(-14px) scale(1.05)}100%{transform:translateY(-70px) scale(1.14);opacity:.15}}
 #detail-view:not([hidden]) #infobox{animation:dtCard .65s .05s cubic-bezier(.2,.8,.2,1) both!important}
 @keyframes dtCard{from{opacity:0;transform:translateY(70px) scale(.94)}to{opacity:1;transform:none}}
+
+.pw2{position:fixed;inset:0;z-index:9999;pointer-events:none;background:#05070d;opacity:0;transition:opacity .45s cubic-bezier(.4,0,.2,1);will-change:opacity;transform:translateZ(0)}
+.pw2.on{opacity:1}
+.pw2.out{opacity:0;transition-duration:.6s}
+#grid.picking .mini{transition:opacity .45s ease,transform .45s ease!important;will-change:transform,opacity}
+#grid.picking .mini.picked{animation:cardPull .75s cubic-bezier(.25,.8,.25,1) forwards!important}
+@keyframes cardPull{0%{transform:translateZ(0)}40%{transform:translate3d(0,-16px,0) scale(1.05)}100%{transform:translate3d(0,-80px,0) scale(1.14);opacity:.1}}
+#detail-view:not([hidden]) #infobox{animation:dtCard .7s cubic-bezier(.16,.84,.3,1) both!important;will-change:transform,opacity}
+@keyframes dtCard{from{opacity:0;transform:translate3d(0,60px,0) scale(.96)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pw2{display:none}}
 </style>
 </head>
 <body>
@@ -2213,11 +2223,12 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;tr
     var g = $('grid'); if (g.classList.contains('picking')) return;
     var r = a.getBoundingClientRect(), href = a.getAttribute('href');
     g.classList.add('picking'); a.classList.add('picked');
-    var w = document.createElement('div'); w.className = 'pick-wipe';
-    w.style.setProperty('--x', (r.left + r.width / 2) + 'px'); w.style.setProperty('--y', (r.top + r.height / 2) + 'px');
-    document.body.appendChild(w);
-    setTimeout(function () { location.hash = href; g.classList.remove('picking'); a.classList.remove('picked'); }, 560);
-    setTimeout(function () { w.remove(); }, 1500);
+    var w = document.createElement('div'); w.className = 'pw2'; document.body.appendChild(w);
+    setTimeout(function () { w.classList.add('on'); }, 220);
+    setTimeout(function () {
+      location.hash = href; g.classList.remove('picking'); a.classList.remove('picked');
+      requestAnimationFrame(function () { requestAnimationFrame(function () { w.classList.add('out'); setTimeout(function () { w.remove(); }, 700); }); });
+    }, 760);
   });
 
   (function () {
