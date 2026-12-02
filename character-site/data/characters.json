@@ -23864,10 +23864,10 @@
         "url": "https://www.youtube.com/shorts/2tpgpVF6PXA"
       }
     ],
-    "voiceCn": "후잉자, 훙하이톈",
-    "voiceEn": "에미 로, 샐리 사피오티",
-    "voiceJp": "오구라 유이, 무라세 미치요",
-    "voiceKr": "김서현, 김예림",
+    "voiceCn": "후잉자",
+    "voiceEn": "에미 로",
+    "voiceJp": "오구라 유이",
+    "voiceKr": "김서현",
     "voiceLines": {
       "battle": [
         {
@@ -24253,6 +24253,13 @@
           "title": "선물 수령·IV"
         }
       ]
+    },
+    "voiceSub": {
+      "cn": "훙하이톈",
+      "en": "샐리 사피오티",
+      "jp": "무라세 미치요",
+      "kr": "김예림",
+      "label": "사다 성우"
     }
   },
   "p25": {

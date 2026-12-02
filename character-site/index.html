@@ -969,6 +969,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;tr
 #detail-view:not([hidden]) #infobox{animation:dtCard .7s cubic-bezier(.16,.84,.3,1) both!important;will-change:transform,opacity}
 @keyframes dtCard{from{opacity:0;transform:translate3d(0,60px,0) scale(.96)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.pw2{display:none}}
+.voice-grid .vsub{display:block;margin-top:3px;font-size:.8em;opacity:.78;font-weight:500}.voice-grid .vsub b{font-weight:700}
 </style>
 </head>
 <body>
@@ -1225,7 +1226,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;tr
     }).join('');
     return '<div class="pill wide real" tabindex="0" role="button" aria-label="본명 (스포일러: 누르거나 마우스를 올리면 표시)" onclick="this.classList.toggle(\'on\')"><span><b>본명</b><i class="rv">' + rows + '</i></span></div>';
   }
-  function voice(lang, x) { return '<div><span class="lang">' + lang + '</span>' + val(x) + '</div>'; }
+  function voice(lang, x, sub, subLabel) { return '<div><span class="lang">' + lang + '</span>' + val(x) + (sub ? '<span class="vsub">' + esc(subLabel || '') + ' · <b>' + esc(sub) + '</b></span>' : '') + '</div>'; }
   // 중국어 이름: nameCnPy(한자 글자 수와 같은 개수의 한어병음, 공백 구분) / 일본어 이름: nameJpRb(후리가나, 공백 구분 이름 단위)
   function rubyCn(c) {
     var n = c.nameCn || '', py = String(c.nameCnPy || '').trim().split(/\s+/).filter(Boolean), ch = Array.from(n);
@@ -1252,7 +1253,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;tr
       '<div class="pills">' + pill('소속', c.affiliation || ((c.affiliationPath || []).slice(-1)[0] || '').replace(/\//g, ' / '), true) + pill('생일', c.birthday) + pill('이능력 속성', c.element) +
       pill('아크', c.ark) + pill('전투 포지션', c.positionText || c.positions, true) + (c.realName ? realPill(c) : '') + '</div>' +
       '<div class="voice"><h3>성우 정보</h3><div class="voice-grid">' +
-      voice('한국어', c.voiceKr) + voice('영어', c.voiceEn) + voice('중국어', c.voiceCn) + voice('일본어', c.voiceJp) +
+      (function (vs) { var L = vs.label || ''; return voice('한국어', c.voiceKr, vs.kr, L) + voice('영어', c.voiceEn, vs.en, L) + voice('중국어', c.voiceCn, vs.cn, L) + voice('일본어', c.voiceJp, vs.jp, L); })(c.voiceSub && typeof c.voiceSub === 'object' ? c.voiceSub : {}) +
       '</div></div></div>';
   }
 
