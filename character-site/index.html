@@ -897,7 +897,7 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
 :root[data-theme="dark"] .em-light .em-ic:not(.on):not(.lk) img, :root[data-theme="dark"] .em-light .em-ic:not(.on):not(.lk) svg { opacity: .55; filter: grayscale(1) brightness(1.35); }
 .aw-btn .aw-ck, :root[data-theme="dark"] .aw-btn .aw-ck { left: -3px; top: -3px; width: 18px; height: 18px; background: #fff; color: #000; font-size: .72rem; font-weight: 800; line-height: 1; box-shadow: 0 0 0 1px rgba(0,0,0,.25); opacity: 1; z-index: 2; }
 .bd-say.bd-prof p { margin: 0 0 .9em; line-height: 1.75; } .bd-say.bd-prof p:last-child { margin-bottom: 0; }
-.gr-pct{flex:none;margin-left:6px;font-weight:800;font-size:.8rem;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,#3aa86b 18%,transparent);border:1px solid #3aa86b}.gr-note{font-size:.72rem;color:#6a7080;margin:8px 2px 0}.sk-ic{height:1.2em;width:auto;vertical-align:-.25em;margin-right:4px}.vi-v .sk-ic{height:1.15em}</style>
+.gr-pct{flex:none;margin-left:6px;font-weight:800;font-size:.8rem;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,#3aa86b 18%,transparent);border:1px solid #3aa86b}.gr-note{font-size:.72rem;color:#6a7080;margin:8px 2px 0}.sk-ic{height:1.2em;width:auto;vertical-align:-.25em;margin-right:4px}.vi-v .sk-ic{height:1.15em}.vm-info .vi-row .sk-ic{height:1.8em;margin:0}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="awYellow" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .973  0 0 0 0 .91  0 0 0 0 .22  0 0 0 1 0"/></filter></svg>
@@ -1298,8 +1298,9 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
       var t = esc(raw);
       var bond = v.bond === true || /인연/.test(String(v.acquire || ''));
       var acq = bond ? '' : String(v.acquire || ''), pr = bond ? '' : String(v.price || ''), ds = String(v.desc || '');
-      var cap = bond ? '<span class="sk-bond">' + skIc('bond') + '인연 Lv. 10 달성시 지급</span>' : ((acq ? '<span>' + esc(acq) + '</span>' : '') + (pr ? '<span class="sk-pr">' + skPrice(acq, pr) + '</span>' : ''));
-      return '<div class="mv sk" data-sg="' + (male ? 'm' : 'f') + '"' + (male ? ' hidden' : '') + '><p class="vt">' + t + '</p><button type="button" class="vframe skf" data-skin="' + esc(img) + '"' + (bond ? ' data-bond="1"' : '') + ' data-acq="' + esc(acq) + '" data-price="' + esc(pr) + '" data-desc="' + esc(ds) + '" aria-label="' + t + ' 크게 보기"><img src="' + esc(img) + '" alt="' + t + '" loading="lazy" referrerpolicy="no-referrer"></button>' + (cap ? '<div class="sk-cap">' + cap + '</div>' : '') + '</div>';
+      var prs = Array.isArray(v.prices) ? v.prices.filter(function (p) { return p && p.text; }) : [];
+      var cap = prs.length ? '<span>블라인드 박스 보상</span>' + prs.map(function (p) { return '<span class="sk-pr">' + skIc(p.cur) + esc(String(p.text).replace(/^확률 및 /, '')) + '</span>'; }).join('') : bond ? '<span class="sk-bond">' + skIc('bond') + '인연 Lv. 10 달성시 지급</span>' : ((acq ? '<span>' + esc(acq) + '</span>' : '') + (pr ? '<span class="sk-pr">' + skPrice(acq, pr) + '</span>' : ''));
+      return '<div class="mv sk" data-sg="' + (male ? 'm' : 'f') + '"' + (male ? ' hidden' : '') + '><p class="vt">' + t + '</p><button type="button" class="vframe skf" data-skin="' + esc(img) + '"' + (bond ? ' data-bond="1"' : '') + ' data-acq="' + esc(acq) + '" data-price="' + esc(pr) + (prs.length ? '" data-prices="' + esc(JSON.stringify(prs)) : '') + '" data-desc="' + esc(ds) + '" aria-label="' + t + ' 크게 보기"><img src="' + esc(img) + '" alt="' + t + '" loading="lazy" referrerpolicy="no-referrer"></button>' + (cap ? '<div class="sk-cap">' + cap + '</div>' : '') + '</div>';
     }).join('');
     var empty = '<div class="mv sk"><div class="vframe skf empty"></div></div>';
     var tabs = hasM ? '<div class="sk-tabs" role="tablist" aria-label="성별 선택"><button type="button" data-sg="m">남성</button><button type="button" class="on" data-sg="f">여성</button></div>' : '';
@@ -1794,7 +1795,10 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
     if (b.hasAttribute('data-bond')) h += '<p class="vi-bond">' + skIc('bond') + '인연 Lv. 10 달성시 지급</p>';
     else {
       if (acq) h += '<div class="vi-row"><span class="vi-k">획득 방법</span><span class="vi-v">' + esc(acq) + '</span></div>';
-      if (pr) h += '<div class="vi-row"><span class="vi-k">가격</span><span class="vi-v">' + skPrice(acq, pr) + '</span></div>';
+      var pj = b.getAttribute('data-prices'), pl = [];
+      try { pl = pj ? JSON.parse(pj) : []; } catch (e) { pl = []; }
+      if (!pl.length && pr) pl = [{ cur: skCur(acq, pr), text: pr }];
+      pl.forEach(function (p) { h += '<div class="vi-row">' + skIc(p.cur) + '<span class="vi-k">가격</span><span class="vi-v">' + esc(p.text) + '</span></div>'; });
     }
     if (ds) h += '<p class="vi-d">' + esc(ds) + '</p>';
     return h;
