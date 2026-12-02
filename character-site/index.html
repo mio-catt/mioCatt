@@ -522,9 +522,10 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
       <p class="detail-msg" id="detail-msg"></p>
       <article class="infobox" id="infobox" hidden></article>
       <section class="media" id="media" aria-label="영상 모음" hidden></section>
-      <section class="media" id="skins" aria-label="스킨" hidden></section>
-      <section class="media skillbox" id="skillbox" aria-label="스킬" hidden></section>
       <section class="media awaken" id="awaken" aria-label="각성" hidden></section>
+      <section class="media skillbox" id="skillbox" aria-label="스킬" hidden></section>
+      <section class="media bond" id="filebox" aria-label="파일" hidden></section>
+      <section class="media" id="skins" aria-label="스킨" hidden></section>
       <section class="media bond" id="bond" aria-label="인연" hidden></section>
     </div>
   </section>
@@ -987,15 +988,15 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     lv[key] = Math.min(max, Math.max(1, (lv[key] || 1) + (+b.getAttribute('data-sk'))));
     skLast = id + ':' + key; skUpdate(cur); skLast = '';
   });
-  // ── 인연 (각성 아래) ──
+  // ── 파일 (스킬 아래) ──
   // 캐릭터 데이터 항목(모두 선택): profileInfo = [ {title:'항목', text:'내용'}, … ], voiceLines = { daily: [ {title:'첫 만남', text:'대사', audio:'https://…(선택)'} ], battle: [ … ] }
-  var bdState = {}, bdAudio = null;
-  var BDI = { profile: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg>', voice: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 9v6M9 6v12M13 3v18M17 8v8M21 10v4"/></svg>' };
-  function bdGet(id) { return bdState[id] || (bdState[id] = { tab: 'profile', vt: 'daily', sel: null }); }
-  function bondHtml(c) {
-    var st = bdGet(c.id), out = '<h3>인연</h3><div class="media-body"><div class="bd-cards">' +
-      '<button type="button" class="bd-card' + (st.tab === 'profile' ? ' on' : '') + '" data-bd="profile"><span class="sk-ic">' + BDI.profile + '</span>프로필 정보</button>' +
-      '<button type="button" class="bd-card' + (st.tab === 'voice' ? ' on' : '') + '" data-bd="voice"><span class="sk-ic">' + BDI.voice + '</span>음성 기록</button></div>';
+  var flState = {}, flAudio = null;
+  var FLI = { profile: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg>', voice: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 9v6M9 6v12M13 3v18M17 8v8M21 10v4"/></svg>' };
+  function flGet(id) { return flState[id] || (flState[id] = { tab: 'profile', vt: 'daily', sel: null }); }
+  function fileHtml(c) {
+    var st = flGet(c.id), out = '<h3>파일</h3><div class="media-body"><div class="bd-cards">' +
+      '<button type="button" class="bd-card' + (st.tab === 'profile' ? ' on' : '') + '" data-bd="profile"><span class="sk-ic">' + FLI.profile + '</span>프로필 정보</button>' +
+      '<button type="button" class="bd-card' + (st.tab === 'voice' ? ' on' : '') + '" data-bd="voice"><span class="sk-ic">' + FLI.voice + '</span>음성 기록</button></div>';
     if (st.tab === 'profile') {
       var pi = Array.isArray(c.profileInfo) ? c.profileInfo : [], li = '';
       pi.forEach(function (p) {
@@ -1018,24 +1019,62 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     }
     return out + '</div>';
   }
-  function bondUpdate(c) { $('bond').hidden = !c; $('bond').innerHTML = c ? bondHtml(c) : ''; }
-  $('bond').addEventListener('click', function (e) {
+  function fileUpdate(c) { $('filebox').hidden = !c; $('filebox').innerHTML = c ? fileHtml(c) : ''; }
+  $('filebox').addEventListener('click', function (e) {
     var id = awCur(), t = e.target.closest ? e.target : null; if (!id || !t) return;
     var cur = store.filter(function (x) { return x.id === id; })[0]; if (!cur) return;
-    var st = bdGet(id), a = t.closest('[data-bd]'), v = t.closest('[data-bdv]'), l = t.closest('[data-bdl]');
+    var st = flGet(id), a = t.closest('[data-bd]'), v = t.closest('[data-bdv]'), l = t.closest('[data-bdl]');
     if (a) { st.tab = a.getAttribute('data-bd'); st.sel = null; }
     else if (v) { st.vt = v.getAttribute('data-bdv'); st.sel = null; }
     else if (l) {
       var i = +l.getAttribute('data-bdl'), arr = cur.voiceLines && Array.isArray(cur.voiceLines[st.vt]) ? cur.voiceLines[st.vt] : [], it = arr[i];
       st.sel = i;
-      if (bdAudio) { bdAudio.pause(); bdAudio = null; }
+      if (flAudio) { flAudio.pause(); flAudio = null; }
       var au = it && safeUrl(it.audio);
-      if (au) { bgm.pause(); bdAudio = new Audio(au); var pp = bdAudio.play(); if (pp && pp.catch) pp.catch(function () {}); }
+      if (au) { bgm.pause(); flAudio = new Audio(au); var pp = flAudio.play(); if (pp && pp.catch) pp.catch(function () {}); }
     } else return;
+    fileUpdate(cur);
+  });
+  // ── 인연 (스킨 아래) ──
+  // 캐릭터 데이터 항목(모두 선택): bondRole = '수용 행동팀 2팀 대원', bondText = '인연의 마음 글',
+  // hangout = { memories: [ {title, text} ], home: [ {title, text, extra: '초대 조건'} ], city: [ {title, text, extra: '데이트 장소'} ] }
+  var bnState = {};
+  var BNC = [['memories', '추억 상영관', ''], ['home', '집에 있는 시간', '초대 조건'], ['city', '도시 산책', '데이트 장소']];
+  var BNI = { info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1-3 9-3 10 0"/></svg>', talk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg>' };
+  function bnGet(id) { return bnState[id] || (bnState[id] = { tab: 'info', cat: 'memories', sel: null }); }
+  function bondHtml(c) {
+    var st = bnGet(c.id), out = '<h3>인연</h3><div class="media-body"><div class="bd-cards">' +
+      '<button type="button" class="bd-card' + (st.tab === 'info' ? ' on' : '') + '" data-bn="info"><span class="sk-ic">' + BNI.info + '</span>자료</button>' +
+      '<button type="button" class="bd-card' + (st.tab === 'talk' ? ' on' : '') + '" data-bn="talk"><span class="sk-ic">' + BNI.talk + '</span>교류</button></div>';
+    if (st.tab === 'info') {
+      var role = (c.bondRole || '').trim(), tx = (c.bondText || '').trim();
+      if (role || tx) out += '<div class="bd-say" style="margin-top:12px">' + '<b>' + esc(c.name || '') + '</b>' + (role ? '<p style="font-weight:700;margin-bottom:6px">' + esc(role) + '</p>' : '') + (tx ? '<p>' + esc(tx) + '</p>' : '') + '</div>';
+      else out += '<p class="bd-none">아직 공개되지 않았어요.</p>';
+    } else {
+      var hg = c.hangout && typeof c.hangout === 'object' ? c.hangout : {}, cat = BNC.filter(function (x) { return x[0] === st.cat; })[0] || BNC[0], arr = Array.isArray(hg[cat[0]]) ? hg[cat[0]] : [];
+      out += '<div class="bd-tabs bn-tabs" role="tablist">' + BNC.map(function (x) { return '<button type="button" data-bnc="' + x[0] + '" class="' + (x[0] === cat[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>';
+      if (arr.length) out += '<ul class="bd-list">' + arr.map(function (l, i) {
+        var open = st.sel === i, t = l && l.title ? l.title : '항목 ' + (i + 1);
+        return '<li style="padding:0;border:0;background:none"><button type="button" class="bd-line' + (open ? ' on' : '') + '" data-bnl="' + i + '">' + esc(t) + '</button>' +
+          (open && l && (l.text || l.extra) ? '<div class="bd-say" style="margin-top:6px">' + (l.text ? '<p>' + esc(l.text) + '</p>' : '') + (l.extra ? '<p class="bd-cv" style="margin-top:8px"><b style="all:unset;font-weight:700">' + (cat[2] ? esc(cat[2]) + ': ' : '') + '</b>' + esc(l.extra) + '</p>' : '') + '</div>' : '') + '</li>';
+      }).join('') + '</ul>';
+      else out += '<p class="bd-none">아직 공개되지 않았어요.</p>';
+    }
+    return out + '</div>';
+  }
+  function bondUpdate(c) { $('bond').hidden = !c; $('bond').innerHTML = c ? bondHtml(c) : ''; }
+  $('bond').addEventListener('click', function (e) {
+    var id = awCur(), t = e.target.closest ? e.target : null; if (!id || !t) return;
+    var cur = store.filter(function (x) { return x.id === id; })[0]; if (!cur) return;
+    var st = bnGet(id), a = t.closest('[data-bn]'), v = t.closest('[data-bnc]'), l = t.closest('[data-bnl]');
+    if (a) { st.tab = a.getAttribute('data-bn'); st.sel = null; }
+    else if (v) { st.cat = v.getAttribute('data-bnc'); st.sel = null; }
+    else if (l) { var i = +l.getAttribute('data-bnl'); st.sel = st.sel === i ? null : i; }
+    else return;
     bondUpdate(cur);
   });
   function mediaUpdate(c) {
-    skUpdate(c); bondUpdate(c);
+    skUpdate(c); fileUpdate(c); bondUpdate(c);
     $('awaken').hidden = !c; $('awaken').innerHTML = c ? awakenHtml(c) : ''; if (c) awSync();
     $('media').hidden = !c; $('media').innerHTML = c ? mediaHtml(c) : '';
     $('skins').hidden = !c; $('skins').innerHTML = c ? skinsHtml(c) : '';
