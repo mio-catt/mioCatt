@@ -691,7 +691,7 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
   function awakenHtml(c) {
     var img = safeUrl(c.awakenImage);
     awEffects = Array.isArray(c.awakenEffects) ? c.awakenEffects : [];
-    var W = 1240, H = 795, cx = 440, cy = 397, r = 290, ang = [250, 222, 194, 166, 138, 110], dots = '', pts = [];
+    var W = 1240, H = 795, cx = 412, cy = 397, r = 290, ang = [250, 222, 194, 166, 138, 110], dots = '', pts = [];
     for (var i = 0; i < 6; i++) {
       var px = cx + r * Math.cos(ang[i] * Math.PI / 180), py = cy + r * Math.sin(ang[i] * Math.PI / 180); pts.push([px, py]);
       dots += '<button type="button" class="aw-node" data-aw="' + i + '" style="left:' + (px / W * 100).toFixed(2) + '%;top:' + (py / H * 100).toFixed(2) + '%"></button>';
