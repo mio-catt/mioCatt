@@ -197,6 +197,12 @@ body.dim #filters { position: relative; z-index: 35; }
 .vm-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #fff; font-weight: 700; padding: 0 2px 8px; }
 .vm-bar button { background: rgba(255,255,255,.12); border: 0; color: #fff; width: 38px; height: 38px; border-radius: 50%; cursor: pointer; display: grid; place-items: center; }
 .vm-stage { aspect-ratio: 16 / 9; background: #000; border-radius: 8px; overflow: hidden; }
+.vm-stage.img { aspect-ratio: auto; background: transparent; max-height: 80vh; display: flex; justify-content: center; }
+.vm-stage.img img { max-width: 100%; max-height: 80vh; width: auto; height: auto; object-fit: contain; }
+.mv.sk { flex: 0 0 min(46%, 210px); }
+.vframe.skf { aspect-ratio: 3 / 4; background: #1b1d24; }
+.vframe.skf img { object-fit: contain; }
+.vframe.skf.empty { background: rgba(40, 60, 100, .06); }
 .vm-stage iframe, .vm-stage video { width: 100%; height: 100%; border: 0; display: block; }
 body.vm-open { overflow: hidden; }
 .vt { margin: 0 0 6px; font-weight: 700; font-size: .92rem; }
@@ -370,6 +376,7 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
       <p class="detail-msg" id="detail-msg"></p>
       <article class="infobox" id="infobox" hidden></article>
       <section class="media" id="media" aria-label="영상 모음" hidden></section>
+      <section class="media" id="skins" aria-label="스킨" hidden></section>
     </div>
   </section>
 </main>
@@ -628,19 +635,41 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
       '<div class="media-list" id="media-list">' + (items || empty + empty + empty) + '</div>' +
       '<button type="button" class="m-arrow next" data-dir="1" aria-label="다음 영상">&#8250;</button></div></div>';
   }
-  function mediaUpdate(c) { $('media').hidden = !c; $('media').innerHTML = c ? mediaHtml(c) : ''; }
+  // 스킨 데이터 항목: skins = [{ title: '스킨 이름', image: '/_blob/... 또는 https://...' }, ...]
+  function skinsHtml(c) {
+    var list = Array.isArray(c.skins) ? c.skins : [];
+    var items = list.map(function (v) {
+      if (typeof v === 'string') v = { image: v };
+      var img = v ? safeUrl(v.image) : '';
+      if (!img) return '';
+      var t = v.title ? esc(v.title) : '스킨';
+      return '<div class="mv sk"><p class="vt">' + t + '</p><button type="button" class="vframe skf" data-skin="' + esc(img) + '" aria-label="' + t + ' 크게 보기"><img src="' + esc(img) + '" alt="' + t + '" loading="lazy"></button></div>';
+    }).join('');
+    var empty = '<div class="mv sk"><div class="vframe skf empty"></div></div>';
+    return '<h3>스킨</h3><div class="media-body"><div class="media-scroller">' +
+      '<button type="button" class="m-arrow prev" data-dir="-1" aria-label="이전 스킨">&#8249;</button>' +
+      '<div class="media-list">' + (items || empty + empty + empty + empty) + '</div>' +
+      '<button type="button" class="m-arrow next" data-dir="1" aria-label="다음 스킨">&#8250;</button></div></div>';
+  }
+  function mediaUpdate(c) {
+    $('media').hidden = !c; $('media').innerHTML = c ? mediaHtml(c) : '';
+    $('skins').hidden = !c; $('skins').innerHTML = c ? skinsHtml(c) : '';
+  }
   function closeVideo() {
     var m = $('vmodal'); if (m.hidden) return;
-    m.hidden = true; $('vm-stage').innerHTML = ''; document.body.classList.remove('vm-open');
+    m.hidden = true; $('vm-stage').innerHTML = ''; $('vm-stage').classList.remove('img'); document.body.classList.remove('vm-open');
   }
   function openVideo(kind, ref, title) {
     bgm.pause();
-    var st = $('vm-stage'); st.innerHTML = '';
+    var st = $('vm-stage'); st.innerHTML = ''; st.classList.remove('img');
     if (kind === 'yt') {
       var f = document.createElement('iframe');
       f.src = 'https://www.youtube-nocookie.com/embed/' + ref + '?autoplay=1&rel=0';
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = title || '영상';
       st.appendChild(f);
+    } else if (kind === 'img') {
+      var im = document.createElement('img'); im.src = ref; im.alt = title || '';
+      st.appendChild(im); st.classList.add('img');
     } else {
       var v = document.createElement('video'); v.src = ref; v.controls = true; v.autoplay = true; v.playsInline = true;
       st.appendChild(v);
@@ -649,15 +678,17 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     $('vmodal').hidden = false; document.body.classList.add('vm-open');
     $('vm-close').focus();
   }
-  $('media').addEventListener('click', function (e) {
+  function mediaClick(e) {
     var ar = e.target.closest && e.target.closest('.m-arrow');
-    if (ar) { var l = $('media-list'); l.scrollBy({ left: (+ar.getAttribute('data-dir')) * l.clientWidth * 0.85, behavior: 'smooth' }); return; }
-    var btn = e.target.closest && e.target.closest('[data-yt],[data-vid]');
+    if (ar) { var l = ar.parentNode.querySelector('.media-list'); l.scrollBy({ left: (+ar.getAttribute('data-dir')) * l.clientWidth * 0.85, behavior: 'smooth' }); return; }
+    var btn = e.target.closest && e.target.closest('[data-yt],[data-vid],[data-skin]');
     if (!btn) return;
     var t = btn.parentNode.querySelector('.vt'); t = t ? t.textContent : '';
-    if (btn.hasAttribute('data-yt')) openVideo('yt', btn.getAttribute('data-yt'), t);
+    if (btn.hasAttribute('data-skin')) openVideo('img', btn.getAttribute('data-skin'), t);
+    else if (btn.hasAttribute('data-yt')) openVideo('yt', btn.getAttribute('data-yt'), t);
     else openVideo('file', btn.getAttribute('data-vid'), t);
-  });
+  }
+  $('media').addEventListener('click', mediaClick); $('skins').addEventListener('click', mediaClick);
   $('vm-close').addEventListener('click', closeVideo);
   $('vmodal').addEventListener('click', function (e) { if (e.target === this || e.target.id === 'vm-wrap') closeVideo(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeVideo(); });
