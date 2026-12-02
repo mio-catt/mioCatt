@@ -1242,7 +1242,15 @@
         }
       ],
       "tips": []
-    }
+    },
+    "awakenIcons": [
+      "/_blob/cd08b63194758b1ca69c9dddef734377",
+      "/_blob/bba70f07b8879bdfbf82edaeb195c37b",
+      "/_blob/2dee6049936c64be36fcd41ca5c521c5",
+      "/_blob/7acbbcdd755a4dfb5543b247daa347c3",
+      "/_blob/aac350de939f6ba2724edbbc01932944",
+      "/_blob/c3ad2d181aa15cd33d636efc5cb708d1"
+    ]
   },
   "p03": {
     "ability": "유령 잡기 게임",
