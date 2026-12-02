@@ -1613,9 +1613,9 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
       var k = calKey(y, m, d), w = i % 7;
       out += '<div class="cal-day' + (w === 0 ? ' sun' : w === 6 ? ' sat' : '') + (k === todayK ? ' today' : '') + (k >= ps && k <= pe ? '' : ' out') + '"><div class="cal-n">' + d + '</div>';
       svs.forEach(function (sv) {
-        if (k < sv.s || k > sv.e) { if (svs.some(function (o) { return k >= o.s && k <= o.e; })) out += '<span class="cal-ev" style="visibility:hidden">·</span>'; return; }
         var bl = calBound(k, sv.s, sv.e, calVer);
-        out += '<span class="cal-ev' + (bl.length ? ' vb' : ' mid') + '" style="--c:' + sv.color + '" title="' + esc(sv.name) + '">' + (bl.length ? bl.map(esc).join('<br>') : '·') + '</span>';
+        if (!bl.length) return;
+        out += '<span class="cal-ev vb" style="--c:' + sv.color + '" title="' + esc(sv.name) + '">' + bl.map(esc).join('<br>') + '</span>';
       });
       if (!svs.length) { var bl2 = calBound(k, ps, pe, calVer); if (bl2.length) out += '<span class="cal-ev vb" style="--c:#6a6fd0">' + bl2.map(esc).join('<br>') + '</span>'; }
       evs.forEach(function (x) {
