@@ -530,10 +530,23 @@ body.vm-open { overflow: hidden; }
   .detail-wrap > .back, .detail-wrap > .detail-msg { grid-column: 1 / -1; order: 0; margin-bottom: 0; }
   .gear-pair { display: contents; }
   .detail-wrap .media, .detail-wrap .infobox, .detail-wrap .gear-pair > .media { margin: 0; min-width: 0; }
+  #infobox, #elemap { align-self: stretch; }
+  #elemap { display: flex; flex-direction: column; }
+  #elemap > :last-child { flex: 1; }
   #infobox { order: 1; } #elemap { order: 2; } #media { order: 3; } #skins { order: 4; }
-  #arkbox { order: 5; } #consolebox { order: 6; } #awaken { order: 7; } #synbox { order: 8; }
-  #skillbox { order: 9; grid-column: 1 / -1; }
-  #filebox { order: 10; } #bond { order: 11; }
+  #arkbox { order: 5; } #consolebox { order: 6; }
+  #awaken { order: 7; grid-column: 1 / -1; }
+  #skillbox { order: 8; grid-column: 1 / -1; }
+  /* 스킬: 내부 분류(전투·도시·패시브·특성)를 2열로 나란히 */
+  #skillbox .media-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 22px; align-items: start; }
+  #skillbox .sk-group + .sk-group { margin-top: 0; }
+  #synbox { order: 9; } #filebox { order: 10; }
+  #bond { order: 11; grid-column: 1 / -1; }
+  /* 각성: 활성화하면 효과 패널(각성 효과·공명 효과 탭)이 이미지 오른쪽에 나란히 표시됩니다 */
+  .awaken .media-body:has(.aw-panel:not([hidden])) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 22px; align-items: start; }
+  .awaken .media-body:has(.aw-panel:not([hidden])) .aw-stage { grid-column: 1; grid-row: 1; width: 100%; }
+  .awaken .media-body:has(.aw-panel:not([hidden])) .aw-hint { grid-column: 1; grid-row: 2; margin: 0; }
+  .awaken .media-body:has(.aw-panel:not([hidden])) .aw-panel { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
 }
 .gr-body { display: grid; gap: 10px; }
 .gr-list { display: grid; gap: 10px; }
@@ -552,6 +565,16 @@ body.vm-open { overflow: hidden; }
 .gr-rows li span { flex: none; font-weight: 700; color: #484d59; }
 .gr-rows li b { text-align: right; word-break: keep-all; line-height: 1.45; }
 .gr-card p { white-space: pre-line; }
+.gr-card.own { background: #fff; border-color: #e8892b; box-shadow: 0 0 0 1px #e8892b inset; }
+.gr-card.common { background: #dcdfe5; border-color: #c3c8d1; }
+.gr-card.common p { color: #3d424d; }
+.gr-own, .gr-com { margin-left: auto; flex: none; padding: 2px 9px; border-radius: 999px; font-size: .72rem; font-weight: 800; letter-spacing: .02em; }
+.gr-own { background: #fff1e0; color: #b45f0c; border: 1px solid #e8892b; }
+.gr-com { background: #cdd1d9; color: #4a505c; }
+:root[data-theme="dark"] .gr-card.own { background: #26304a; border-color: #e8892b; box-shadow: 0 0 0 1px #e8892b inset; }
+:root[data-theme="dark"] .gr-card.common { background: #171b25; border-color: #2a3042; }
+:root[data-theme="dark"] .gr-own { background: rgba(232,137,43,.18); color: #ffb35c; border-color: #e8892b; }
+:root[data-theme="dark"] .gr-com { background: #262c3b; color: #9aa3b8; }
 .gr-body .gr-tips { margin: 0; padding: 12px 14px; border-radius: 12px; border: 1px dashed #cdd1d9; }
 .gr-tips p { margin: 0 0 8px; font-size: .86rem; line-height: 1.6; color: #484d59; }
 .gr-tips p:last-child { margin-bottom: 0; }
@@ -1525,7 +1548,7 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
     if (kind === 'ark') {
       out += '<div class="gr-list">' + d.items.map(function (x) {
         var tr = x.tier ? String(x.tier) : '';
-        return '<div class="gr-card"><div class="gr-ch">' + (tr ? '<span class="gr-tier t-' + esc(tr.charAt(0)) + '">' + esc(tr) + '</span>' : '') + '<b>' + esc(x.name || '') + '</b></div>' +
+        return '<div class="gr-card' + (x.own ? ' own' : ' common') + '"><div class="gr-ch">' + (tr ? '<span class="gr-tier t-' + esc(tr.charAt(0)) + '">' + esc(tr) + '</span>' : '') + '<b>' + esc(x.name || '') + '</b>' + (x.own ? '<span class="gr-own" title="이 캐릭터 전용 아크">★ 전용</span>' : '<span class="gr-com">공용·대체</span>') + '</div>' +
           (x.text ? '<p>' + esc(x.text) + '</p>' : '') + '</div>';
       }).join('') + '</div>';
     } else {
