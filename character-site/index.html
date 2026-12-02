@@ -941,9 +941,9 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
         var txt = d.text ? esc(d.text).replace(/\{(\d+)\}/g, function (m, n) { var v = skVal(vals[+n - 1], cur); return v === '' ? m : '<b class="sk-v">' + esc(v) + '</b>'; }) : '아직 공개되지 않았어요.';
         out += '<div class="sk-row' + (skLast === c.id + ':' + key ? ' bump' : '') + '" data-k="' + key + '"><div class="sk-top"><span class="sk-ic">' + SKI[key] + '</span>' +
           '<div class="sk-nm"><b>' + esc(d.name || it[1]) + '</b>' + (d.name ? '<em>' + it[1] + '</em>' : '') + '</div>' +
-          '<div class="sk-ctl"><button type="button" data-sk="-1" aria-label="' + it[1] + ' 레벨 낮추기"' + (cur <= 1 ? ' disabled' : '') + '>−</button>' +
+          (key === 'support2' || key === 'support3' ? '' : '<div class="sk-ctl"><button type="button" data-sk="-1" aria-label="' + it[1] + ' 레벨 낮추기"' + (cur <= 1 ? ' disabled' : '') + '>−</button>' +
           '<span class="sk-lv" aria-live="polite">Lv.' + cur + '<small>/' + max + '</small></span>' +
-          '<button type="button" data-sk="1" aria-label="' + it[1] + ' 레벨 올리기"' + (cur >= max ? ' disabled' : '') + '>+</button></div></div>' +
+          '<button type="button" data-sk="1" aria-label="' + it[1] + ' 레벨 올리기"' + (cur >= max ? ' disabled' : '') + '>+</button></div>') + '</div>' +
           '<p class="sk-tx' + (d.text ? '' : ' none') + '">' + txt + '</p></div>';
       });
       out += '</div>';
