@@ -22,12 +22,7 @@
 html { scroll-padding-top: env(safe-area-inset-top, 0px); overflow-y: scroll; scrollbar-gutter: stable; }
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; color: var(--ink); line-height: 1.6;
-  background:
-    radial-gradient(900px 500px at 85% -10%, rgba(47,230,255,.16), transparent 60%),
-    radial-gradient(700px 500px at 0% 25%, rgba(255,61,154,.12), transparent 60%),
-    repeating-linear-gradient(0deg, rgba(255,255,255,.025) 0 1px, transparent 1px 4px),
-    var(--bg);
-  background-attachment: fixed;
+  background: var(--bg);
   font-family: "Noto Sans KR", system-ui, -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; }
 a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 [hidden] { display: none !important; }
@@ -747,7 +742,6 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
   .group-row { grid-template-columns: repeat(2, 1fr); }
   .col.open { grid-column: 1 / -1; }
   .col .chip { padding: 8px 12px; }
-  body { background-attachment: scroll; }
   header.site { padding: 14px 16px; }
   main { padding: 24px 16px 48px; }
 }
@@ -948,6 +942,14 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
 #detail-view:not([hidden]) #infobox{animation:dtIn .6s .05s cubic-bezier(.2,.8,.2,1) both}
 @keyframes dtIn{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.pick-wipe{display:none}#detail-view #infobox{animation:none!important}}
+
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;transform:translateZ(0);will-change:transform;contain:strict;
+  background:radial-gradient(900px 500px at 85% -10%,rgba(47,230,255,.16),transparent 60%),radial-gradient(700px 500px at 0% 25%,rgba(255,61,154,.12),transparent 60%),repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px)}
+#grid.picking .mini:not(.picked){filter:none!important}
+.mini{content-visibility:auto;contain-intrinsic-size:auto 290px}
+.pick-wipe,.enter-wipe{will-change:clip-path,opacity;transform:translateZ(0)}
+.enter-wipe::before,.enter-wipe::after{will-change:transform}
+.player{contain:layout paint}
 </style>
 </head>
 <body>
