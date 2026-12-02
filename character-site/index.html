@@ -420,7 +420,7 @@ body.vm-open { overflow: hidden; }
 .em-chip { padding: 3px 11px; border-radius: 999px; background: var(--cc); color: #fff; font-weight: 800; font-size: .85rem; }
 .em-map.em-light { background: transparent; max-width: 360px; margin: 6px auto 0; }
 .em-light .em-ic { background: #e6e8f0; border: 3px solid #d9dce6; filter: none; }
-.em-light .em-ic svg { opacity: .3; filter: grayscale(1); }
+.em-light .em-ic svg { opacity: .62; filter: grayscale(1) brightness(.5); }
 .em-light .em-ic.on { background: #1d2033; border-color: var(--emc); box-shadow: 0 0 0 6px rgba(106,111,208,.12), 0 0 0 6px color-mix(in srgb, var(--emc) 18%, transparent); }
 .em-light .em-ic.on svg { opacity: 1; filter: none; }
 .em-light .em-lb { color: #a9aebd; font-size: clamp(.78rem, 3.6vw, 1rem); }
@@ -430,9 +430,9 @@ body.vm-open { overflow: hidden; }
 .em-light .em-edge { stroke: #d9dce6; stroke-width: 3; stroke-dasharray: none; opacity: 1; filter: none; }
 .em-light .em-edge.on, .em-light .em-edge.on.tri, .em-light .em-edge.on.up { stroke: var(--cc); stroke-width: 5; filter: none; }
 .em-light .em-edge.big { stroke-width: 3; } .em-light .em-edge.big.on { stroke-width: 5; }
-.em-rule { position: absolute; left: 3%; right: 3%; transform: translateY(-50%); display: flex; align-items: center; gap: 8px; z-index: 3; }
-.em-rule::before, .em-rule::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: #d9dce6; }
-.em-rule.on::before, .em-rule.on::after { background: var(--cc); }
+.em-rule { position: absolute; left: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; z-index: 3; }
+.em-arc { fill: none; stroke: #d9dce6; stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.em-arc.on { stroke: var(--cc); stroke-width: 5; }
 .em-rule .em-elb { position: static; transform: none; }
 .em-light .em-elb, .em-light .em-elb.dim { background: #fff; color: #9aa0b0; border: 1px solid #d9dce6; font-weight: 700; }
 .em-light .em-elb:not(.dim) { background: var(--cc) !important; color: #fff !important; border-color: var(--cc) !important; font-weight: 800; }
@@ -1217,10 +1217,15 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     });
     // 차지(상-빛-령) · 디스코드(혼-암-주): 이음줄 대신 해당 영역 전체에 적용된다는 은은한 띠로 표시
     var band = '';
-    [['차지', [5, 0, 1], 6], ['디스코드', [4, 3, 2], 96]].forEach(function (k) {
+    [['차지', [5, 0, 1], 4], ['디스코드', [4, 3, 2], 98]].forEach(function (k) {
       var role = sm[k[0]], p = k[1].map(pt);
       if (role) band += '<path class="em-band' + (role === '강화' ? ' up' : '') + '" style="--cc:' + SYC[k[0]] + '" d="M' + p[0][0] + ' ' + p[0][1] + ' L' + p[1][0] + ' ' + p[1][1] + ' L' + p[2][0] + ' ' + p[2][1] + '"/>';
       lab += '<div class="em-rule' + (role ? ' on' : '') + '" style="--cc:' + SYC[k[0]] + ';top:' + (k[2] / 1.02).toFixed(1) + '%"><span class="em-elb' + (role ? '' : ' dim') + (role === '강화' ? ' up' : '') + '">' + k[0] + (role === '강화' ? ' ▲' : '') + '</span></div>';
+    });
+    // 차지·디스코드: 세 칸을 감싸는 둥근 호(원을 덮는 형태)
+    [['차지', 'M7.9 32 A46 46 0 0 1 92.1 32'], ['디스코드', 'M7.9 70 A46 46 0 0 0 92.1 70']].forEach(function (k) {
+      var role = sm[k[0]];
+      band += '<path class="em-arc' + (role ? ' on' : '') + (role === '강화' ? ' up' : '') + '" style="--cc:' + SYC[k[0]] + '" d="' + k[1] + '"/>';
     });
     svg += band;
     return svg + '</svg>' + lab;
