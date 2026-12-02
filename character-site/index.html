@@ -344,6 +344,12 @@ body.vm-open { overflow: hidden; }
 .mv-tabs button { flex: 1; border: 0; border-radius: 999px; padding: 6px 0; background: none; font: inherit; font-weight: 700; font-size: .88rem; color: #484d59; cursor: pointer; }
 .mv-tabs button.on { background: #2a2b30; color: #fff; }
 .mv-none { margin: 4px 0 10px; color: #6a7080; font-size: .9rem; }
+#media-list.fixh .mv { flex: 0 0 auto; }
+#media-list.fixh .mv .vframe { height: 220px; width: auto; aspect-ratio: 16 / 9; }
+#media-list.fixh .mv.short .vframe { aspect-ratio: 9 / 16; }
+#media-list.fixh .mv .vframe.empty { width: 340px; }
+#media-list.fixh .mv .vt { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mv.short .vyt { font-size: .64rem; white-space: nowrap; right: 6px; padding: 3px 7px; }
 .mv.short { flex-basis: min(46%, 200px); }
 .mv.short .vframe { aspect-ratio: 9 / 16; }
 :root[data-theme="dark"] .mv-tabs { background: #11141b; }
@@ -937,7 +943,9 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
   };
   function ytId(u) { var m = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/.exec(u || ''); return m ? m[1] : ''; }
   function mediaHtml(c) {
-    var list = Array.isArray(c.videos) ? c.videos : [];
+    var list = Array.isArray(c.videos) ? c.videos.slice() : [];
+    // 업로드 순(최신 먼저): 영상에 date(YYYY-MM-DD)가 있으면 그 순서로, 없으면 저장된 순서 그대로
+    if (list.some(function (v) { return v && v.date; })) list = list.map(function (v, i) { return [v, i]; }).sort(function (x, y) { var a = (x[0] && x[0].date) || '', b = (y[0] && y[0].date) || ''; return a < b ? 1 : a > b ? -1 : x[1] - y[1]; }).map(function (x) { return x[0]; });
     var items = list.map(function (v) {
       if (typeof v === 'string') v = { url: v };
       if (!v) return '';
@@ -955,7 +963,7 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
       '<div class="mv-tabs" role="tablist" aria-label="영상 종류"><button type="button" class="on" data-vf="all">전체</button><button type="button" data-vf="long">롱폼</button><button type="button" data-vf="short">숏츠</button></div>' +
       '<p class="mv-none" hidden>해당하는 영상이 아직 없어요.</p>' +
       '<div class="media-scroller"><button type="button" class="m-arrow prev" data-dir="-1" aria-label="이전 영상">&#8249;</button>' +
-      '<div class="media-list" id="media-list">' + (items || empty + empty + empty) + '</div>' +
+      '<div class="media-list fixh" id="media-list">' + (items || empty + empty + empty) + '</div>' +
       '<button type="button" class="m-arrow next" data-dir="1" aria-label="다음 영상">&#8250;</button></div></div>';
   }
   // 스킨 데이터 항목: skins = [{ title: '스킨 이름', image: '/_blob/... 또는 https://...' }, ...]
@@ -1581,6 +1589,7 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     var emp = list.querySelector('.mv:not([data-kind])');
     box.querySelector('.mv-none').hidden = !(items.length && n === 0);
     list.hidden = items.length > 0 && n === 0; box.querySelector('.m-arrow.prev').hidden = box.querySelector('.m-arrow.next').hidden = list.hidden;
+    list.classList.toggle('fixh', f === 'all');
     list.scrollLeft = 0;
   });
 </script>
