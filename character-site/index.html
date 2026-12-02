@@ -1804,17 +1804,21 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;tr
   };
   // 배치 그리드: g = 그 외 블록, . = 장착 불가 칸, 숫자 = 같은 숫자끼리 한 드라이브(시너지 필수 블록)
   function pieceGrid(rows, sz, cls) {
-    var R = rows.length, C = rows[0].length, o = '<div class="pg ' + (cls || '') + '" style="--sz:' + sz + 'px;grid-template-columns:repeat(' + C + ',var(--sz))">';
+    var R = rows.length, C = rows[0].length, sw = cls === 'sm' ? 1.2 : 2, h = sw / 2, fill = '', line = '';
+    var at = function (rr, qq) { return rr >= 0 && rr < R && qq >= 0 && qq < C ? rows[rr].charAt(qq) : '.'; };
     for (var r = 0; r < R; r++) for (var q = 0; q < C; q++) {
-      var ch = rows[r].charAt(q);
-      if (ch === '.') { o += '<i class="pc x"></i>'; continue; }
-      var num = /\d/.test(ch), at = function (rr, qq) { return rr >= 0 && rr < R && qq >= 0 && qq < C ? rows[rr].charAt(qq) : '.'; };
-      var sm = function (rr, qq) { return num && at(rr, qq) === ch; };
-      var t = sm(r - 1, q), rt = sm(r, q + 1), b = sm(r + 1, q), l = sm(r, q - 1);
-      var ins = function (v) { return v ? '0px' : 'var(--p)'; }, rd = function (a, c2) { return a || c2 ? '0px' : 'var(--r)'; };
-      o += '<i class="pc ' + (num ? 'o' : 'g') + '"><u' + (t || rt || b || l ? ' class="mg" style="inset:' + ins(t) + ' ' + ins(rt) + ' ' + ins(b) + ' ' + ins(l) + ';border-radius:' + rd(t, l) + ' ' + rd(t, rt) + ' ' + rd(b, rt) + ' ' + rd(b, l) + ';border-width:' + (t ? 1 : 'var(--bw)') + (t ? 'px' : '') + ' ' + (rt ? '1px' : 'var(--bw)') + ' ' + (b ? '1px' : 'var(--bw)') + ' ' + (l ? '1px' : 'var(--bw)') + '"' : '') + '></u></i>';
+      var ch = rows[r].charAt(q), x = q * sz, y = r * sz;
+      if (ch === '.') { if (cls !== 'sm') fill += '<rect x="' + (x + 1.5) + '" y="' + (y + 1.5) + '" width="' + (sz - 3) + '" height="' + (sz - 3) + '" fill="#ece6ec"/>'; continue; }
+      var num = /\d/.test(ch), st = num ? '#8a5415' : '#6f6a74';
+      fill += '<rect x="' + x + '" y="' + y + '" width="' + (sz + .6) + '" height="' + (sz + .6) + '" fill="' + (num ? '#e9a32f' : '#928e96') + '"/>';
+      var ln = function (ax, ay, bx, by) { line += '<path d="M' + ax + ' ' + ay + 'L' + bx + ' ' + by + '" stroke="' + st + '"/>'; };
+      var same = function (rr, qq) { return num ? at(rr, qq) === ch : false; };
+      if (!same(r - 1, q)) ln(x, y, x + sz, y);
+      if (!same(r + 1, q)) ln(x, y + sz, x + sz, y + sz);
+      if (!same(r, q - 1)) ln(x, y, x, y + sz);
+      if (!same(r, q + 1)) ln(x + sz, y, x + sz, y + sz);
     }
-    return o + '</div>';
+    return '<svg class="pg ' + (cls || '') + '" width="' + (C * sz + sw) + '" height="' + (R * sz + sw) + '" viewBox="' + (-h) + ' ' + (-h) + ' ' + (C * sz + sw) + ' ' + (R * sz + sw) + '" role="img" aria-hidden="true">' + fill + '<g fill="none" stroke-width="' + sw + '" stroke-linecap="square" shape-rendering="crispEdges">' + line + '</g></svg>';
   }
   function synHtml(cart, syn) {
     syn = syn || CART_SYN[cart];
