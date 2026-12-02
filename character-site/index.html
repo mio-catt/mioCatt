@@ -1595,7 +1595,7 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
   // 캐릭터 데이터 항목(모두 선택): bondRole = '수용 행동팀 2팀 대원', bondText = '인연의 마음 글',
   // hangout = { memories: [ {title, text} ], missions: [ {title, text, extra} ], home: [ {title, text, extra: '초대 조건'} ], city: [ {title, text, extra: '데이트 장소'} ] }
   var bnState = {};
-  var BNC = [['memories', '추억 상영관', ''], ['missions', '인연 임무', '해금 조건'], ['city', '도시 산책', '해금 조건'], ['home', '집에 있는 시간', '초대 조건']];
+  var BNC = [['memories', '추억 상영관', ''], ['missions', '인연 임무', '해금 조건'], ['city', '도시 산책', '해금 조건']];
   var BNI = { info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1-3 9-3 10 0"/></svg>', talk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg>' };
   function bnGet(id) { return bnState[id] || (bnState[id] = { tab: 'info', cat: 'memories', sel: null }); }
   function bondHtml(c) {
