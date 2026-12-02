@@ -1282,7 +1282,7 @@ body.has-player { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
       out += '<div class="sk-group"><h4>' + g["t"] + '</h4>';
       g.items.forEach(function (it) {
         var key = it[0], d = sk[key] && typeof sk[key] === 'object' ? sk[key] : {}, max = +d.max > 0 ? +d.max : it[2];
-        var bn = key === 'city' || key === 'city2' || max >= 13 ? 0 : skBonus(c.id), cur = Math.min(max, Math.max(1, lv[key] || +d.def || 1)), eff = cur + bn, vals = Array.isArray(d.vals) ? d.vals : [];
+        var bn = key === 'city' || key === 'city2' ? 0 : skBonus(c.id), cur = Math.min(max, Math.max(1, lv[key] || +d.def || 1)), eff = cur + bn, vals = Array.isArray(d.vals) ? d.vals : [];
         var coefH = Array.isArray(d.coef) && d.coef.length ? '<div class="sk-coef"><h6>스킬 계수 · Lv.' + eff + '</h6>' + d.coef.map(function (r) { var a = r && r[1] || [], v = a[Math.min(eff, a.length) - 1]; return '<div class="sk-cr"><span>' + esc(String(r[0])) + '</span><b>' + esc(v == null ? '' : v) + '</b></div>'; }).join('') + '</div>' : '';
         var txt = d.text ? skFmt(d.text).replace(/\{(\d+)\}/g, function (m, n) { var v = skVal(vals[+n - 1], eff); return v === '' ? m : '<b class="sk-v">' + esc(v) + '</b>'; }) : '아직 공개되지 않았어요.';
         var cityL = (key === 'city' || key === 'city2') && vals[0] && Array.isArray(vals[0]) ? '<div class="sk-cl-list">' + vals[0].map(function (t, i) { return '<div class="sk-cl ' + (i + 1 <= cur ? 'on' : 'off') + '" data-cl="' + (i + 1) + '" role="button" tabindex="0"><b>Lv.' + (i + 1) + '</b><span>' + esc(t) + '</span></div>'; }).join('') + '</div>' : '';
