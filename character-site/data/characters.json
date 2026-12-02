@@ -1679,7 +1679,15 @@
         "그 외에는 붕괴 강도 옵션을 우선적으로 챙긴다. 다만 스코치의 경우 딜러를 기준으로 터트리는 것이 유리하므로 사이클 강도는 챙기지 않는다.",
         "궁극기의 공격력 비례 버프는 캐릭터와 아크의 기본 공격력에만 영향을 받는다."
       ]
-    }
+    },
+    "awakenIcons": [
+      "/_blob/d2cebdedfb5bc117e8fbbee5a03101af",
+      "/_blob/0dc1ef2e5d1d9dc768045cf0d63f563f",
+      "/_blob/fef2180d7adf1c7c4ab49aa73a76dfe3",
+      "/_blob/700287cd20baee22a166d2d84efa0a68",
+      "/_blob/d0938190f8ab16c5ae3bed95f7ca593e",
+      "/_blob/6135d9e7c2c8ce2686a77928dfb01681"
+    ]
   },
   "p04": {
     "ability": "천 개의 날과 눈",
