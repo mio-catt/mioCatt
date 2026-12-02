@@ -443,8 +443,8 @@
     "imageFile": "skia_image.webp",
     "name": "스키아",
     "nameAlt": "Skia",
-    "nameCn": "翼",
-    "nameJp": "翼",
+    "nameCn": "翳",
+    "nameJp": "翳",
     "order": 7,
     "positions": [
       "메인 딜러",
@@ -456,7 +456,8 @@
     "voiceEn": "빌 버츠",
     "voiceJp": "스기타 토모카즈",
     "voiceKr": "이동훈",
-    "nameCnPy": "yì"
+    "nameCnPy": "yì",
+    "nameJpRb": "えい"
   },
   "p16": {
     "ability": "기이한 은전",
