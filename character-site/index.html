@@ -358,6 +358,24 @@ body.vm-open { overflow: hidden; }
 .bd-say p { margin: 0; font-size: .92rem; line-height: 1.6; white-space: pre-line; }
 .bd-cv { margin: 10px 0 0; font-size: .8rem; color: #6a7080; }
 .bd-none { margin: 12px 0 0; color: #6a7080; }
+
+/* 아크·콘솔 */
+.gr-top { display: flex; gap: 12px; align-items: center; }
+.gr-pic { flex: none; width: 38%; max-width: 150px; aspect-ratio: 1; border-radius: 14px; background: rgba(40,60,100,.06); border: 1px solid #cdd1d9; display: grid; place-items: center; overflow: hidden; }
+.gr-pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.gr-pic svg { width: 42%; height: 42%; color: #9aa1b0; }
+.gr-hd { flex: 1; min-width: 0; }
+.gr-hd h4 { margin: 0; font-size: 1.05rem; word-break: keep-all; }
+.gr-hd p { margin: 4px 0 0; font-size: .85rem; color: #484d59; font-variant-numeric: tabular-nums; }
+.gr-hd p.gr-star { color: #e8892b; letter-spacing: 2px; font-size: .95rem; }
+.gr-stats { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.gr-stats li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 10px; background: #f4f5f8; border: 1px solid #cdd1d9; font-size: .9rem; }
+.gr-stats li b { font-variant-numeric: tabular-nums; }
+.gr-fx { margin-top: 12px; }
+.gr-fx h5 { margin: 0 0 6px; font-size: .82rem; letter-spacing: .06em; color: #484d59; }
+.gr-fx .sk-row + .sk-row { margin-top: 8px; }
+.gr-fx .sk-row b.gr-t { display: block; font-size: .88rem; color: #0a7a85; margin-bottom: 4px; }
+.gr-fx .sk-row p { margin: 0; font-size: .9rem; line-height: 1.55; white-space: pre-line; }
 .media-empty { margin: 0; color: #6a7080; }
 /* 테마곡 플레이어: 화면 하단에 고정 */
 .player { position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; display: flex; align-items: center; gap: 12px;
@@ -522,6 +540,8 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
       <p class="detail-msg" id="detail-msg"></p>
       <article class="infobox" id="infobox" hidden></article>
       <section class="media" id="media" aria-label="영상 모음" hidden></section>
+      <section class="media gear" id="arkbox" aria-label="아크" hidden></section>
+      <section class="media gear" id="consolebox" aria-label="콘솔" hidden></section>
       <section class="media awaken" id="awaken" aria-label="각성" hidden></section>
       <section class="media skillbox" id="skillbox" aria-label="스킬" hidden></section>
       <section class="media bond" id="filebox" aria-label="파일" hidden></section>
@@ -1073,8 +1093,36 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     else return;
     bondUpdate(cur);
   });
+  // ── 아크 · 콘솔 (각성 위) ──
+  // 캐릭터 데이터(모두 선택): arkInfo = { name, image, level:'80/80', stars:6, stats:[{label,value}], effectName:'아크 효과 이름', effects:[{title, text}] }
+  //                          consoleInfo = { name, image, level:'진급 등 부제', stats:[{label,value}], effectName:'세트 효과 이름', effects:[{title, text}] }
+  // (※ 기존 ark 필드는 필터용 '아크' 분류라서 이름을 따로 썼어요.)
+  var GRI = {
+    ark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="12" height="16" rx="2"/><path d="M9 21h10a1 1 0 0 0 1-1V8M9 7h4M9 11h4"/></svg>',
+    console: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><rect x="8.500" y="5" width="7" height="7" rx="1"/><circle cx="12" cy="16.500" r="1.800"/></svg>'
+  };
+  function gearHtml(kind, title, c) {
+    var d = c[kind === 'ark' ? 'arkInfo' : 'consoleInfo'];
+    d = d && typeof d === 'object' ? d : {};
+    var has = d.name || d.image || (d.stats && d.stats.length) || (d.effects && d.effects.length);
+    var out = '<h3>' + title + '</h3><div class="media-body">';
+    if (!has) return out + '<p class="media-empty">아직 공개되지 않았어요.</p></div>';
+    var img = safeUrl(d.image), n = Math.max(0, Math.min(6, parseInt(d.stars, 10) || 0));
+    out += '<div class="gr-top"><div class="gr-pic">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(d.name || title) + '" loading="lazy">' : GRI[kind]) + '</div><div class="gr-hd"><h4>' + esc(d.name || title) + '</h4>' +
+      (d.level ? '<p>' + (kind === 'ark' ? 'Lv. ' : '') + esc(d.level) + '</p>' : '') + (n ? '<p class="gr-star" aria-label="' + n + '성">' + '★'.repeat(n) + '</p>' : '') + '</div></div>';
+    var st = Array.isArray(d.stats) ? d.stats.filter(function (x) { return x && (x.label || x.value); }) : [];
+    if (st.length) out += '<ul class="gr-stats">' + st.map(function (x) { return '<li><span>' + esc(x.label || '') + '</span><b>' + esc(x.value || '') + '</b></li>'; }).join('') + '</ul>';
+    var fx = Array.isArray(d.effects) ? d.effects.filter(function (x) { return x && (x.title || x.text); }) : [];
+    if (fx.length || d.effectName) out += '<div class="gr-fx"><h5>' + (kind === 'ark' ? '아크 효과' : '콘솔 효과') + (d.effectName ? ' · ' + esc(d.effectName) : '') + '</h5>' +
+      fx.map(function (x) { return '<div class="sk-row">' + (x.title ? '<b class="gr-t">' + esc(x.title) + '</b>' : '') + (x.text ? '<p>' + esc(x.text) + '</p>' : '') + '</div>'; }).join('') + '</div>';
+    return out + '</div>';
+  }
+  function gearUpdate(c) {
+    $('arkbox').hidden = !c; $('arkbox').innerHTML = c ? gearHtml('ark', '아크', c) : '';
+    $('consolebox').hidden = !c; $('consolebox').innerHTML = c ? gearHtml('console', '콘솔', c) : '';
+  }
   function mediaUpdate(c) {
-    skUpdate(c); fileUpdate(c); bondUpdate(c);
+    gearUpdate(c); skUpdate(c); fileUpdate(c); bondUpdate(c);
     $('awaken').hidden = !c; $('awaken').innerHTML = c ? awakenHtml(c) : ''; if (c) awSync();
     $('media').hidden = !c; $('media').innerHTML = c ? mediaHtml(c) : '';
     $('skins').hidden = !c; $('skins').innerHTML = c ? skinsHtml(c) : '';
