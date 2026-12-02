@@ -208,6 +208,13 @@ body.dim #filters { position: relative; z-index: 35; }
 .aw-node { position: absolute; width: 9.4%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 0; border-radius: 50%; background: radial-gradient(#2a2c33, #15161b); color: #fff; cursor: pointer; display: grid; place-items: center; padding: 0;
   box-shadow: 0 0 0 2px rgba(255,255,255,.14), 0 3px 8px rgba(0,0,0,.55); }
 .aw-node svg { width: 48%; height: 48%; }
+.aw-node.on svg { width: 56%; height: 56%; }
+.aw-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: min(100%, 270px); margin: 16px auto 0; padding: 14px; border-radius: 16px; background: rgba(0, 0, 0, .35); border: 1px solid rgba(255, 255, 255, .1); }
+.aw-btn { aspect-ratio: 1; border: 0; border-radius: 50%; padding: 0; display: grid; place-items: center; cursor: pointer; color: #8f98b0;
+  background: radial-gradient(#2a2c33, #15161b); box-shadow: 0 0 0 2px rgba(255, 255, 255, .12); transition: box-shadow .15s, color .15s; }
+.aw-btn svg { width: 52%; height: 52%; }
+.aw-btn:hover { color: #fff; }
+.aw-btn.on { color: var(--awc, var(--accent)); box-shadow: 0 0 0 3px var(--awc, var(--accent2)), 0 0 14px var(--awc, var(--accent)); }
 .aw-node b { font-size: clamp(.7rem, 2.6vw, 1.15rem); }
 .aw-node.on { background: radial-gradient(var(--awc, var(--accent)), var(--awd, #0aa5c2)); color: #101218; box-shadow: 0 0 0 2px #fff, 0 0 12px var(--awc, var(--accent)); }
 .aw-no { position: absolute; left: -4%; top: -6%; width: 34%; aspect-ratio: 1; border-radius: 50%; background: #fff; color: #15161b; font-size: clamp(.45rem, 1.6vw, .72rem); font-weight: 800; display: grid; place-items: center; box-shadow: 0 0 0 2px #15161b; }
@@ -686,6 +693,15 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
   // 자물쇠 6개를 눌러 해금합니다: 3개 해금 → 첫 번째 공명 효과, 6개 모두 해금 → 두 번째 공명 효과 (해금 상태는 이 화면에서만 유지)
   var LOCK = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z"/></svg>';
   var awState = {}, awEffects = [];
+  // 각성 버튼/자물쇠가 공유하는 아이콘(순서대로 1~6)
+  var AWI = [
+    '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.3 6.4 6.7 2.6-6.7 2.6L12 20.5l-2.3-6.4L3 11.5l6.7-2.6z"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l8 3v6.2c0 4.6-3.2 8-8 9.8-4.8-1.8-8-5.2-8-9.8V5.5z"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 2L4.5 13.5H10L9 22l10-12.5h-6z"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8.5-5.3-8.5-11.2A4.6 4.6 0 0 1 12 7.4a4.6 4.6 0 0 1 8.5 2.4C20.5 15.7 12 21 12 21z"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>',
+    '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.8 4 5.5 5.6 5.5 10.3A5.5 5.5 0 0 1 12 18a5.5 5.5 0 0 1-5.5-5.7c0-2.3 1.1-3.6 2.4-4.8.1 1.9.9 3 2 3.4C10.4 7.6 10.6 4.8 12 2zM12 22a3.2 3.2 0 0 1-3.2-3.2h6.4A3.2 3.2 0 0 1 12 22z"/></svg>'
+  ];
   // 각성 데이터 항목(추가): awakenEffects = ['1단계 각성 효과', '2단계 ...', ... 최대 6개] — 해금한 단계의 효과가 아래에 차례로 쌓입니다.
   function awCur() { var m = /^character-(.+)$/.exec(location.hash.slice(1)); return m ? m[1] : ''; }
   function awakenHtml(c) {
@@ -709,7 +725,8 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
       '<span class="aw-cap tl">AWAKEN</span><span class="aw-cap bl">' + esc(c.nameAlt || c.name || '') + '</span><span class="aw-cap bc">SPECIAL FILE</span></div>' +
       '<svg class="aw-arc" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true"><path d="M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1) + ' A' + r + ' ' + r + ' 0 0 0 ' + pts[5][0].toFixed(1) + ' ' + pts[5][1].toFixed(1) + '" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round"/></svg>' +
       dots + '</div>' +
-      '<p class="aw-hint">자물쇠를 눌러 해금해 보세요 · 해금 <b id="aw-cnt">0 / 6</b></p>' +
+      '<div class="aw-btns" role="group" aria-label="각성 효과 선택">' + AWI.map(function (ic, k) { return '<button type="button" class="aw-btn" data-awb="' + k + '" aria-pressed="false" aria-label="각성 ' + (k + 1) + '">' + ic + '</button>'; }).join('') + '</div>' +
+      '<p class="aw-hint">버튼이나 자물쇠를 눌러 해금해 보세요 · 해금 <b id="aw-cnt">0 / 6</b></p>' +
       '<div class="aw-sec"><h4>각성 효과</h4><ul class="aw-eff" id="aw-eff"></ul></div>' +
       '<div class="aw-sec res" id="aw-sec-res" hidden><h4>공명 효과</h4><div class="aw-res">' + res('aw-r1', 1, ['첫 번째 공명 효과', c.resonance1]) + res('aw-r2', 2, ['두 번째 공명 효과', c.resonance2]) + '</div></div></div>';
   }
@@ -721,8 +738,10 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
       nodes[i].classList.toggle('on', on);
       nodes[i].setAttribute('aria-pressed', on ? 'true' : 'false');
       nodes[i].setAttribute('aria-label', '각성 ' + (i + 1) + (on ? ' (해금됨)' : ' (잠김)'));
-      nodes[i].innerHTML = '<span class="aw-no">' + (i + 1) + '</span>' + (on ? '<b>' + (i + 1) + '</b>' : LOCK);
+      nodes[i].innerHTML = '<span class="aw-no">' + (i + 1) + '</span>' + (on ? AWI[i] : LOCK);
     }
+    var bts = document.querySelectorAll('#awaken .aw-btn');
+    for (var j = 0; j < bts.length; j++) { bts[j].classList.toggle('on', !!st[j]); bts[j].setAttribute('aria-pressed', st[j] ? 'true' : 'false'); }
     var eff = $('aw-eff');
     if (eff) {
       var li = '';
@@ -736,10 +755,11 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     if (cnt) cnt.textContent = n + ' / 6';
   }
   function awakenClick(e) {
-    var nd = e.target.closest && e.target.closest('.aw-node');
+    var nd = e.target.closest && e.target.closest('.aw-node, .aw-btn');
     if (!nd) return;
     var id = awCur(); if (!id) return;
-    var st = awState[id] || (awState[id] = [false, false, false, false, false, false]), i = +nd.getAttribute('data-aw');
+    var st = awState[id] || (awState[id] = [false, false, false, false, false, false]);
+    var i = +(nd.getAttribute('data-aw') != null ? nd.getAttribute('data-aw') : nd.getAttribute('data-awb'));
     st[i] = !st[i];
     awSync();
   }
