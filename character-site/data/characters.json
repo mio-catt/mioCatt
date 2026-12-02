@@ -1976,6 +1976,15 @@
           "title": "선물 수령·IV"
         }
       ]
+    },
+    "skillIcons": {
+      "normal": "assets/cf62d4616d7c93f29258ac7fd628fae9.webp",
+      "bile": "assets/458502e0730ab1b0b9cf19a9a773d77d.webp",
+      "ult": "assets/b2291d645b373499f28f0e8e36bb5493.webp",
+      "support": "assets/4ff7f622350ebb4158733343f1c784ce.webp",
+      "ps0": "assets/f36129d8b458c93d4c3ad653886e8b85.webp",
+      "ps1": "assets/7fb6407403d4a215c3931ebf7979c05e.webp",
+      "city": "assets/82018def5264079f79d541104214d843.webp"
     }
   },
   "p03": {
