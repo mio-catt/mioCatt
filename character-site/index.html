@@ -367,6 +367,13 @@ body.dim #filters { position: relative; z-index: 35; }
 :root[data-theme="dark"] .sk-sub b { color: #eef1f8; } :root[data-theme="dark"] .sk-sub em, :root[data-theme="dark"] .sk-ln.fl { color: #9aa3b5; }
 :root[data-theme="dark"] .sk-kw { color: #7cc9e0; } :root[data-theme="dark"] .sk-coef { border-color: #2c3242; }
 :root[data-theme="dark"] .sk-cr span { color: #c5cad6; } :root[data-theme="dark"] .sk-cr b { color: #5fd4e0; } :root[data-theme="dark"] .sk-cr:nth-child(even) { background: rgba(200, 215, 255, .05); }
+.sk-cl-list { display: flex; flex-direction: column; gap: 6px; }
+.sk-cl { display: flex; gap: 10px; align-items: baseline; padding: 7px 10px; border-radius: 8px; border-left: 3px solid transparent; cursor: pointer; line-height: 1.55; }
+.sk-cl b { flex: none; font-size: .82rem; min-width: 38px; }
+.sk-cl.on { background: rgba(31, 143, 176, .13); border-left-color: #1f8fb0; color: #0a5f7a; }
+.sk-cl.on b { color: #0a7a85; }
+.sk-cl.off { opacity: .38; }
+:root[data-theme="dark"] .sk-cl.on { background: rgba(95, 212, 224, .14); color: #bfeaf0; } :root[data-theme="dark"] .sk-cl.on b { color: #5fd4e0; }
 .sk-tx.none { color: #6a7080; }
 .sk-v { color: #0a7a85; font-weight: 800; }
 .aw-hint { color: #6a7080; } .aw-hint b { color: #2a2b30; }
@@ -1275,14 +1282,17 @@ body.has-player { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
       out += '<div class="sk-group"><h4>' + g["t"] + '</h4>';
       g.items.forEach(function (it) {
         var key = it[0], d = sk[key] && typeof sk[key] === 'object' ? sk[key] : {}, max = +d.max > 0 ? +d.max : it[2];
-        var bn = key === 'city' || key === 'city2' ? 0 : skBonus(c.id), cur = Math.min(max, Math.max(1, lv[key] || 1)), eff = cur + bn, vals = Array.isArray(d.vals) ? d.vals : [];
+        var bn = key === 'city' || key === 'city2' || max >= 13 ? 0 : skBonus(c.id), cur = Math.min(max, Math.max(1, lv[key] || +d.def || 1)), eff = cur + bn, vals = Array.isArray(d.vals) ? d.vals : [];
+        var coefH = Array.isArray(d.coef) && d.coef.length ? '<div class="sk-coef"><h6>스킬 계수 · Lv.' + eff + '</h6>' + d.coef.map(function (r) { var a = r && r[1] || [], v = a[Math.min(eff, a.length) - 1]; return '<div class="sk-cr"><span>' + esc(String(r[0])) + '</span><b>' + esc(v == null ? '' : v) + '</b></div>'; }).join('') + '</div>' : '';
         var txt = d.text ? skFmt(d.text).replace(/\{(\d+)\}/g, function (m, n) { var v = skVal(vals[+n - 1], eff); return v === '' ? m : '<b class="sk-v">' + esc(v) + '</b>'; }) : '아직 공개되지 않았어요.';
+        var cityL = (key === 'city' || key === 'city2') && vals[0] && Array.isArray(vals[0]) ? '<div class="sk-cl-list">' + vals[0].map(function (t, i) { return '<div class="sk-cl ' + (i + 1 <= cur ? 'on' : 'off') + '" data-cl="' + (i + 1) + '" role="button" tabindex="0"><b>Lv.' + (i + 1) + '</b><span>' + esc(t) + '</span></div>'; }).join('') + '</div>' : '';
+        if (cityL) { txt = cityL; }
         out += '<div class="sk-row' + (skLast === c.id + ':' + key ? ' bump' : '') + '" data-k="' + key + '"><div class="sk-top"><span class="sk-ic">' + SKI[key] + '</span>' +
           '<div class="sk-nm"><b>' + esc(d.name || it[1]) + '</b>' + (d.name ? '<em>' + it[1] + '</em>' : '') + '</div>' +
-          (key === 'support2' || key === 'support3' ? '' : '<div class="sk-ctl"><button type="button" data-sk="-1" aria-label="' + it[1] + ' 레벨 낮추기"' + (cur <= 1 ? ' disabled' : '') + '>−</button>' +
+          (key === 'support2' || key === 'support3' || key === 'city' || key === 'city2' ? '' : '<div class="sk-ctl"><button type="button" data-sk="-1" aria-label="' + it[1] + ' 레벨 낮추기"' + (cur <= 1 ? ' disabled' : '') + '>−</button>' +
           '<span class="sk-lv' + (bn ? ' up' : '') + '" aria-live="polite">Lv.' + eff + '<small>/' + (max + bn) + '</small></span>' +
           '<button type="button" data-sk="1" aria-label="' + it[1] + ' 레벨 올리기"' + (cur >= max ? ' disabled' : '') + '>+</button></div>') + '</div>' +
-          '<div class="sk-tx' + (d.text ? '' : ' none') + '">' + txt + '</div></div>';
+          '<div class="sk-tx' + (d.text ? '' : ' none') + '">' + txt + coefH + '</div></div>';
       });
       out += '</div>';
     });
@@ -1295,11 +1305,13 @@ body.has-player { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
   }
   function skUpdate(c) { $('skillbox').hidden = !c; $('skillbox').innerHTML = c ? skillsHtml(c) : ''; }
   $('skillbox').addEventListener('click', function (e) {
+    var cl = e.target.closest && e.target.closest('[data-cl]');
+    if (cl) { var id0 = awCur(), row0 = cl.closest('.sk-row'), cur0 = store.filter(function (x) { return x.id === id0; })[0]; if (id0 && row0 && cur0) { var lv0 = skGet(id0), k0 = row0.getAttribute('data-k'), n0 = +cl.getAttribute('data-cl'); lv0[k0] = (lv0[k0] || 1) === n0 && n0 > 1 ? n0 - 1 : n0; skLast = id0 + ':' + k0; skUpdate(cur0); skLast = ''; } return; }
     var b = e.target.closest && e.target.closest('[data-sk]'); if (!b || b.disabled) return;
     var id = awCur(), row = b.closest('.sk-row'); if (!id || !row) return;
     var cur = store.filter(function (x) { return x.id === id; })[0]; if (!cur) return;
     var key = row.getAttribute('data-k'), lv = skGet(id), sk = cur.skills && cur.skills[key] ? cur.skills[key] : {}, max = +sk.max > 0 ? +sk.max : (key === 'city' ? 5 : key === 'city2' ? 2 : 10);
-    lv[key] = Math.min(max, Math.max(1, (lv[key] || 1) + (+b.getAttribute('data-sk'))));
+    lv[key] = Math.min(max, Math.max(1, (lv[key] || +sk.def || 1) + (+b.getAttribute('data-sk'))));
     skLast = id + ':' + key; skUpdate(cur); skLast = '';
   });
   // ── 파일 (스킬 아래) ──
