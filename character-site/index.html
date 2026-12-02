@@ -540,8 +540,8 @@ body.vm-open { overflow: hidden; }
   /* 스킬: 내부 분류(전투·도시·패시브·특성)를 2열로 나란히 */
   #skillbox .media-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 22px; align-items: start; }
   #skillbox .sk-group + .sk-group { margin-top: 0; }
-  #synbox { order: 9; } #filebox { order: 10; }
-  #bond { order: 11; grid-column: 1 / -1; }
+  #synbox { order: 9; grid-column: 1 / -1; }
+  #filebox { order: 10; } #bond { order: 11; }
   /* 각성: 활성화하면 효과 패널(각성 효과·공명 효과 탭)이 이미지 오른쪽에 나란히 표시됩니다 */
   .awaken .media-body:has(.aw-panel:not([hidden])) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 22px; align-items: start; }
   .awaken .media-body:has(.aw-panel:not([hidden])) .aw-stage { grid-column: 1; grid-row: 1; width: 100%; }
