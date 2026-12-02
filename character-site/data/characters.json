@@ -8316,7 +8316,15 @@
       "/_blob/83753ccd2592945efab28cb21d34e63e",
       "/_blob/af92c944d3d90d24548739622c7f2fa3",
       "/_blob/3b3392093d69906769bb2a505fce9658"
-    ]
+    ],
+    "skillIcons": {
+      "normal": "/_blob/d67455f8a94318ffaffa169223817410",
+      "bile": "/_blob/f765b41ed660734c648e79a1c72e05b7",
+      "ult": "/_blob/48246bd8f30a1416bd54ffe54c47315d",
+      "support": "/_blob/d3236175e9b2f84c7755dee06b0244c1",
+      "city": "/_blob/62977f0938384b5a78150cf4a9e95635",
+      "city2": "/_blob/826f1e390892289fef1219a1b0a11170"
+    }
   },
   "p16": {
     "ability": "기이한 은전",
