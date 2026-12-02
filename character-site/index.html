@@ -940,9 +940,9 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
 
 #grid.picking .mini{transition:opacity .35s,transform .35s,filter .35s}
 #grid.picking .mini:not(.picked){opacity:.15;filter:blur(3px);transform:scale(.96)}
-#grid.picking .mini.picked{transform:scale(1.06);box-shadow:0 0 30px rgba(47,230,255,.6),0 0 30px rgba(255,61,154,.4);z-index:2;position:relative}
+#grid.picking .mini.picked{transform:scale(1.06);box-shadow:0 0 24px rgba(255,255,255,.22);z-index:2;position:relative}
 .pick-wipe{position:fixed;inset:0;z-index:9999;pointer-events:none;background:#05070d;clip-path:circle(0 at var(--x,50%) var(--y,50%));animation:pickIn .55s .12s cubic-bezier(.6,0,.3,1) forwards,pickOut .6s .75s ease-out forwards}
-.pick-wipe::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(47,230,255,.35),transparent 45%)}
+.pick-wipe::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(255,255,255,.07),transparent 45%)}
 @keyframes pickIn{to{clip-path:circle(150% at var(--x,50%) var(--y,50%))}}
 @keyframes pickOut{to{opacity:0}}
 #detail-view:not([hidden]) #infobox{animation:dtIn .6s .05s cubic-bezier(.2,.8,.2,1) both}
