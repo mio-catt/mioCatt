@@ -850,6 +850,18 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
 .aw-btn.sel::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--awc, var(--accent)); pointer-events: none; animation: awBtnRing .5s ease-out forwards; }
 @keyframes awBtnPop { 0% { transform: scale(.86); } 55% { transform: scale(1.12); } 100% { transform: scale(1); } }
 @keyframes awBtnRing { 0% { opacity: .9; transform: scale(1); } 100% { opacity: 0; transform: scale(1.7); } }
+
+/* 각성 연출: 일러스트 점등(플래시·줌) + 활성 노드 링 펄스 */
+.aw-pic img:not(.aw-anim) { transform-origin: 50% 40%; }
+.aw-pic.flash img:not(.aw-anim) { animation: awArt .9s cubic-bezier(.2,.8,.3,1); }
+@keyframes awArt { 0% { filter: grayscale(.9) brightness(.8); transform: scale(1.06); } 35% { filter: grayscale(0) brightness(1.55) saturate(1.3); transform: scale(1.035); } 100% { filter: none; transform: scale(1); } }
+.aw-pic.flash::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; background: radial-gradient(circle at 50% 45%, rgba(255,255,255,.55), rgba(255,255,255,0) 65%); animation: awGlare .9s ease-out forwards; }
+@keyframes awGlare { 0% { opacity: 0; } 25% { opacity: 1; } 100% { opacity: 0; } }
+.aw-node.on::after { content: ""; position: absolute; inset: -9%; border-radius: 50%; border: 2px solid var(--awc, var(--accent)); opacity: 0; pointer-events: none; animation: awRing 2.6s ease-out infinite; }
+@keyframes awRing { 0% { opacity: .85; transform: scale(1); } 70%, 100% { opacity: 0; transform: scale(1.55); } }
+.aw-node.unlock::before { content: ""; position: absolute; inset: -6%; border-radius: 50%; background: radial-gradient(var(--awc, var(--accent)), transparent 70%); opacity: 0; pointer-events: none; animation: awBurst .6s ease-out; }
+@keyframes awBurst { 0% { opacity: .9; transform: scale(.8); } 100% { opacity: 0; transform: scale(2.4); } }
+@media (prefers-reduced-motion: reduce) { .aw-pic.flash img, .aw-pic.flash::after, .aw-node.on::after, .aw-node.unlock::before { animation: none; } }
 @media (prefers-reduced-motion: reduce) { .aw-btn.sel, .aw-btn.sel::after { animation: none; } .aw-btn:not(.used):active { transform: none; } }
 :root[data-theme="dark"] .aw-btn { background: #2a3040; }
 :root[data-theme="dark"] .aw-btn.used { background: #1a1e28; }
@@ -1386,7 +1398,7 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
       nodes[i].setAttribute('aria-label', '각성 ' + (i + 1) + (on ? ' (활성화됨)' : ' (잠김)'));
       nodes[i].innerHTML = '<span class="aw-no">' + (i + 1) + '</span>' + (on ? awIco(ic[i]) : LOCK);
     }
-    var stage = $('aw-stage'); if (stage) stage.classList.toggle('act', n > 0);
+    var stage = $('aw-stage'); if (stage) { stage.classList.toggle('act', n > 0); var pn = +stage.getAttribute('data-n'); if (stage.hasAttribute('data-n') && n > pn) { var pic = stage.querySelector('.aw-pic'); if (pic) { pic.classList.remove('flash'); void pic.offsetWidth; pic.classList.add('flash'); setTimeout(function () { pic.classList.remove('flash'); }, 1000); } } stage.setAttribute('data-n', n); }
     var an = document.querySelector('#aw-stage .aw-anim'); // 각성 6개를 모두 열어 공명 2단계가 되면 연출 재생
     if (an) { var full = n >= 6; if (full && an.hidden) { an.src = ''; an.src = an.getAttribute('data-src'); an.hidden = false; } else if (!full && !an.hidden) { an.hidden = true; an.removeAttribute('src'); } }
     var cnt = $('aw-cnt'); if (cnt) cnt.textContent = n + ' / 6';
