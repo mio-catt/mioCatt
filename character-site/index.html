@@ -328,6 +328,8 @@ body.dim #filters { position: relative; z-index: 35; }
 .aw-act:disabled { opacity: .45; cursor: not-allowed; }
 .aw-pbody .aw-r { margin-top: 0; } .aw-pbody .aw-r + .aw-r { margin-top: 10px; }
 .aw-r.lock { opacity: .6; filter: grayscale(.6); }
+.aw-r:not(.lock) > div > b { color: color-mix(in srgb, var(--awc, var(--accent)) 55%, #000); }
+:root[data-theme="dark"] .aw-r:not(.lock) > div > b { color: var(--awc, var(--accent)); }
 .aw-need { margin-left: 8px; font-size: .72rem; font-weight: 700; opacity: .75; }
 .aw-r.lock { filter: none; opacity: .85; }
 .aw-toast { position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%) translateY(10px); z-index: 130; max-width: 88vw; padding: 10px 18px; border-radius: 10px;
