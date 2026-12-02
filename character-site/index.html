@@ -332,6 +332,8 @@ body.dim #filters { position: relative; z-index: 35; }
 .vframe.skf { aspect-ratio: 3 / 4; background: #1b1d24; }
 .vframe.skf img { object-fit: contain; }
 .vframe.skf.empty { background: rgba(40, 60, 100, .06); }
+.vm-ext { display: block; margin-top: 10px; text-align: center; color: #cfd6e4; font-size: .85rem; text-decoration: underline; }
+.vm-stage.vshort { aspect-ratio: 9 / 16; height: min(78vh, 640px); width: auto; margin: 0 auto; }
 .vm-stage iframe, .vm-stage video { width: 100%; height: 100%; border: 0; display: block; }
 body.vm-open { overflow: hidden; }
 .vt { margin: 0 0 6px; font-weight: 700; font-size: .92rem; }
@@ -695,6 +697,7 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
   <div class="vm-wrap" id="vm-wrap">
     <div class="vm-bar"><span id="vm-title"></span><button type="button" id="vm-close" aria-label="닫기"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
     <div class="vm-stage" id="vm-stage"></div>
+    <a id="vm-ext" class="vm-ext" href="#" target="_blank" rel="noopener noreferrer" hidden>재생이 안 되면 YouTube에서 열기 ↗</a>
   </div>
 </div>
 <div class="player" id="player" role="region" aria-label="테마곡 플레이어" hidden>
@@ -960,7 +963,7 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
       var url = safeUrl(v.url);
       if (!url) return '';
       var t = v.title ? esc(v.title) : '영상', id = ytId(url), body, kind = (v.type === 'short' || /youtube\.com\/shorts\//.test(url)) ? 'short' : 'long', yl = id ? (kind === 'short' ? 'https://www.youtube.com/shorts/' : 'https://www.youtube.com/watch?v=') + id : '';
-      if (id) body = '<a class="vframe" href="' + yl + '" target="_blank" rel="noopener noreferrer" aria-label="' + t + ' YouTube에서 보기"><img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" referrerpolicy="no-referrer" data-id="' + id + '" onerror="ytThumbFail(this)"><span class="vplay"></span><span class="vyt">YouTube에서 보기 ↗</span></a>' + (v.date ? '<span class="vd">' + esc(String(v.date).replace('T', ' ').slice(0, 16)) + '</span>' : '') + '<button type="button" class="vcopy" data-copy="' + yl + '">링크 복사</button>';
+      if (id) body = '<a class="vframe" data-yt="' + id + '" data-ytk="' + kind + '" href="' + yl + '" target="_blank" rel="noopener noreferrer" aria-label="' + t + ' YouTube에서 보기"><img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" referrerpolicy="no-referrer" data-id="' + id + '" onerror="ytThumbFail(this)"><span class="vplay"></span><span class="vyt">YouTube에서 보기 ↗</span></a>' + (v.date ? '<span class="vd">' + esc(String(v.date).replace('T', ' ').slice(0, 16)) + '</span>' : '') + '<button type="button" class="vcopy" data-copy="' + yl + '">링크 복사</button>';
       else if (/^\/_blob\//.test(url) || /\.(mp4|webm|mov)(\?|$)/i.test(url)) body = '<button type="button" class="vframe" data-vid="' + esc(url) + '" aria-label="' + t + ' 재생"><video src="' + esc(url) + '#t=0.1" preload="metadata" muted playsinline></video><span class="vplay"></span></button>';
       else body = '<a class="vlink" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(url) + '</a>';
       return '<div class="mv' + (kind === 'short' ? ' short' : '') + '" data-kind="' + kind + '"><p class="vt"><span class="vtt">' + t + '</span>' + (OFFICIAL_AVATAR ? '<img class="vav" src="' + esc(OFFICIAL_AVATAR) + '" alt="이환 공식 계정" width="22" height="22">' : '') + '</p>' + body + '</div>';
@@ -1385,16 +1388,17 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
   }
   function closeVideo() {
     var m = $('vmodal'); if (m.hidden) return;
-    m.hidden = true; $('vm-stage').innerHTML = ''; $('vm-stage').classList.remove('img'); document.body.classList.remove('vm-open');
+    m.hidden = true; $('vm-stage').innerHTML = ''; $('vm-stage').classList.remove('img', 'vshort'); document.body.classList.remove('vm-open');
   }
-  function openVideo(kind, ref, title) {
+  function openVideo(kind, ref, title, yk) {
     bgm.pause();
-    var st = $('vm-stage'); st.innerHTML = ''; st.classList.remove('img');
+    var st = $('vm-stage'); st.innerHTML = ''; st.classList.remove('img', 'vshort'); var ex = $('vm-ext'); ex.hidden = true;
     if (kind === 'yt') {
       var f = document.createElement('iframe');
       f.src = 'https://www.youtube-nocookie.com/embed/' + ref + '?autoplay=1&rel=0';
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = title || '영상';
-      st.appendChild(f);
+      st.appendChild(f); if (yk === 'short') st.classList.add('vshort');
+      ex.href = (yk === 'short' ? 'https://www.youtube.com/shorts/' : 'https://www.youtube.com/watch?v=') + ref; ex.hidden = false;
     } else if (kind === 'img') {
       var im = document.createElement('img'); im.src = ref; im.alt = title || '';
       st.appendChild(im); st.classList.add('img');
@@ -1413,7 +1417,7 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     if (!btn) return;
     var t = btn.parentNode.querySelector('.vt'); t = t ? t.textContent : '';
     if (btn.hasAttribute('data-skin')) openVideo('img', btn.getAttribute('data-skin'), t);
-    else if (btn.hasAttribute('data-yt')) { var w = window.open('https://www.youtube.com/watch?v=' + encodeURIComponent(btn.getAttribute('data-yt')), '_blank', 'noopener'); if (!w) location.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(btn.getAttribute('data-yt')); }
+    else if (btn.hasAttribute('data-yt')) { if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return; e.preventDefault(); openVideo('yt', btn.getAttribute('data-yt'), t, btn.getAttribute('data-ytk')); }
     else openVideo('file', btn.getAttribute('data-vid'), t);
   }
   $('media').addEventListener('click', mediaClick); $('skins').addEventListener('click', mediaClick); $('awaken').addEventListener('click', awakenClick);
