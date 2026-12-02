@@ -1288,6 +1288,7 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
   function skinsHtml(c) {
     var list = Array.isArray(c.skins) ? c.skins : [];
     var MS = ' · 남성 제로', hasM = false;
+    var anyM = list.some(function (v) { return v && typeof v === 'object' && (v.gender === 'm' || String(v.title || '').slice(-MS.length) === MS); });
     var items = list.map(function (v) {
       if (typeof v === 'string') v = { image: v };
       var img = v ? safeUrl(v.image) : '';
@@ -1301,10 +1302,10 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
       var dflt = !bond && acq === '기본'; if (dflt) pr = '';
       var prs = Array.isArray(v.prices) ? v.prices.filter(function (p) { return p && p.text; }) : [];
       var cap = dflt ? '<span class="sk-pr">기본</span>' : prs.length ? '<span class="sk-pr">블라인드 천장 보상</span>' : bond ? '<span class="sk-bond">인연 Lv. 10 달성시 지급' + skIc('bond') + '</span>' : ((acq ? '<span>' + esc(acq) + '</span>' : '') + (pr ? '<span class="sk-pr">' + skPrice(acq, pr) + '</span>' : ''));
-      return '<div class="mv sk" data-sg="' + (male ? 'm' : 'f') + '"' + (male ? ' hidden' : '') + '><p class="vt">' + t + '</p><button type="button" class="vframe skf" data-skin="' + esc(img) + '"' + (bond ? ' data-bond="1"' : '') + ' data-acq="' + esc(acq) + '" data-price="' + esc(pr) + (prs.length ? '" data-prices="' + esc(JSON.stringify(prs)) : '') + '" data-desc="' + esc(ds) + '" aria-label="' + t + ' 크게 보기"><img src="' + esc(img) + '" alt="' + t + '" loading="lazy" referrerpolicy="no-referrer"></button>' + (cap ? '<div class="sk-cap">' + cap + '</div>' : '') + '</div>';
+      return '<div class="mv sk" data-sg="' + (male ? 'm' : 'f') + '"' + (anyM && !male ? ' hidden' : '') + '><p class="vt">' + t + '</p><button type="button" class="vframe skf" data-skin="' + esc(img) + '"' + (bond ? ' data-bond="1"' : '') + ' data-acq="' + esc(acq) + '" data-price="' + esc(pr) + (prs.length ? '" data-prices="' + esc(JSON.stringify(prs)) : '') + '" data-desc="' + esc(ds) + '" aria-label="' + t + ' 크게 보기"><img src="' + esc(img) + '" alt="' + t + '" loading="lazy" referrerpolicy="no-referrer"></button>' + (cap ? '<div class="sk-cap">' + cap + '</div>' : '') + '</div>';
     }).join('');
     var empty = '<div class="mv sk"><div class="vframe skf empty"></div></div>';
-    var tabs = hasM ? '<div class="sk-tabs" role="tablist" aria-label="성별 선택"><button type="button" data-sg="m">남성</button><button type="button" class="on" data-sg="f">여성</button></div>' : '';
+    var tabs = hasM ? '<div class="sk-tabs" role="tablist" aria-label="성별 선택"><button type="button" class="on" data-sg="m">남성</button><button type="button" data-sg="f">여성</button></div>' : '';
     if (hasM) { items = list.length ? items : ''; }
     return '<h3>스킨</h3><div class="media-body">' + tabs + '<div class="media-scroller">' +
       '<button type="button" class="m-arrow prev" data-dir="-1" aria-label="이전 스킨">&#8249;</button>' +
