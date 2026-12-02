@@ -399,6 +399,8 @@ body.vm-open { overflow: hidden; }
 .sy-list.em-sylist { margin: 14px 0 0; display: block; background: none; border: 0; border-radius: 0; padding: 0; }
 .sy-list.em-sylist .sk-row { background: none; border: 0; border-radius: 0; padding: 12px 0; margin: 0; }
 .sy-list.em-sylist .sk-row + .sk-row { margin-top: 0; border-top: 1px solid #d9dce6; }
+.sy-list.em-sylist b.sy-t { font-weight: 400; }
+.sy-list.em-sylist b.sy-t.up { font-weight: 800; }
 .sy-list b.sy-t { display: block; font-size: .92rem; color: #0a7a85; margin-bottom: 4px; }
 .sy-list p { margin: 0; font-size: .9rem; line-height: 1.55; white-space: pre-line; }
 .sy-note { margin: 10px 0 0; font-size: .8rem; color: #6a7080; }
@@ -1281,7 +1283,7 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     SYT.forEach(function (t) {
       raw.forEach(function (x) {
         if (!x || typeof x !== 'object' || x.type !== t) return;
-        rows += '<li class="sk-row"><b class="sy-t">' + esc(t) + (on[t] === '강화' ? ' · 강화' : '') + '</b>' + (x.text ? '<p>' + esc(x.text) + '</p>' : '') + '</li>';
+        rows += '<li class="sk-row"><b class="sy-t' + (on[t] === '강화' ? ' up' : '') + '">' + esc(t) + '</b>' + (x.text ? '<p>' + esc(x.text) + '</p>' : '') + '</li>';
       });
     });
     return rows ? '<ul class="sy-list em-sylist">' + rows + '</ul>' : '';
