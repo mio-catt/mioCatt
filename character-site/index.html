@@ -1359,7 +1359,7 @@ input, select, textarea { font-size: max(16px, 1em); }
   function cardHtml(c) {
     var nw = isNewChar(c), rr = !nw && isRerun(c);
     return '<a class="mini' + (fresh[c.id] ? ' new' : '') + (nw ? ' is-new' : '') + (rr ? ' is-rerun' : '') + '" href="#character-' + esc(c.id) + '" aria-label="' +
-      esc(c.name || '캐릭터') + (nw ? ' (신규 캐릭터)' : rr ? ' (복각)' : '') + ' 상세 보기">' + (nw ? '<span class="new-tag" aria-hidden="true">New!</span>' : rr ? '<span class="new-tag rerun-tag" aria-hidden="true">복각</span>' : '') + artHtml(c, true) +
+      esc(c.name || '캐릭터') + (nw ? ' (신규 캐릭터)' : rr ? ' (복각 캐릭터)' : '') + ' 상세 보기">' + (nw ? '<span class="new-tag" aria-hidden="true">New!</span>' : rr ? '<span class="new-tag rerun-tag" aria-hidden="true">복각 캐릭터</span>' : '') + artHtml(c, true) +
       '<div class="mini-head"><span class="avatar">' + iconSvg(c.element) + '</span><div class="mini-txt"><div class="nm">' + nameHtml(c) + '</div>' +
       (c.nameAlt ? '<div class="sub">' + esc(c.nameAlt) + '</div>' : '') + '</div></div></a>';
   }
@@ -2525,7 +2525,7 @@ input, select, textarea { font-size: max(16px, 1em); }
     ver.forEach(function (v) {
       CALD[v].ev.forEach(function (x) {
         var st = x[2], en = x[3]; if (bnD(en) < t || bnD(st) > t + 21) return;
-        if (x[0] === 'c') { var ch = bnFind(x[1]); out.push({ k: 0, tag: ch && isRerun(ch) ? '복각' : '신규 캐릭터', title: (ch ? ch.name : x[1].replace(/\s*\(.*$/, '')) + ' 픽업', sub: x[1].replace(/\s*\(.*$/, '') + ' · ' + v + ' 버전', when: bnWhen(st, en, t), href: ch ? '#character-' + ch.id : '#calendar', art: ch }); }
+        if (x[0] === 'c') { var ch = bnFind(x[1]); out.push({ k: 0, tag: ch && isRerun(ch) ? '복각 캐릭터' : '신규 캐릭터', title: (ch ? ch.name : x[1].replace(/\s*\(.*$/, '')) + ' 픽업', sub: x[1].replace(/\s*\(.*$/, '') + ' · ' + v + ' 버전', when: bnWhen(st, en, t), href: ch ? '#character-' + ch.id : '#calendar', art: ch }); }
         else if (x[0] === 'e' && bnD(st) <= t + 7) out.push({ k: 2, tag: '이벤트', title: x[1], sub: v + ' 버전 이벤트', when: bnWhen(st, en, t), href: '#calendar' });
       });
     });
