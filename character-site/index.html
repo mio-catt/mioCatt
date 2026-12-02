@@ -1220,7 +1220,6 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     var band = '';
     [['차지', [5, 0, 1], 2], ['디스코드', [4, 3, 2], 98]].forEach(function (k) {
       var role = sm[k[0]], p = k[1].map(pt);
-      if (role) band += '<ellipse class="em-band' + (role === '강화' ? ' up' : '') + '" style="--cc:' + SYC[k[0]] + '" cx="50" cy="' + (k[0] === '차지' ? 30.5 : 69.5) + '" rx="43" ry="21.5"/>';
       lab += '<div class="em-rule' + (role ? ' on' : '') + '" style="--cc:' + SYC[k[0]] + ';top:' + (k[2] / 1.02).toFixed(1) + '%"><span class="em-elb' + (role ? '' : ' dim') + (role === '강화' ? ' up' : '') + '">' + k[0] + (role === '강화' ? ' ▲' : '') + '</span></div>';
     });
     // 차지·디스코드: 세 칸을 감싸는 둥근 호(원을 덮는 형태)
