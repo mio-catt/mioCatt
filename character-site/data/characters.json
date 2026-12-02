@@ -1,2488 +1,2608 @@
 {
-  "p01": {
-    "ability": "제로 센스",
-    "affiliation": "에이본 골동품 가게",
-    "ark": "고체",
-    "birthday": "불명",
-    "cardX": 50,
-    "cardY": -5.1,
-    "cardZoom": 1.7,
-    "detailimagefh": "/_blob/d5554e8e334b25fbc80eb89a2ab1b969",
-    "detailimagefhFile": "zero_detailimagefh.webp",
-    "element": "빛",
-    "listImage": "/_blob/8cea8259d5566d8a7a2f58a37813ed4b",
-    "listImageFile": "zero_listImage.webp",
-    "name": "감정사",
-    "nameAlt": "Zero",
-    "nameCn": "零",
-    "nameJp": "零",
-    "order": 1,
-    "positions": [
-      "서브 딜러"
-    ],
-    "summary": "베르트하이머 수치가 측정되지 않는 유일한 이능력자",
-    "version": "최초 출시",
-    "voiceCn": "마양, 쩡퉁",
-    "voiceEn": "헌터 매코이, 수지 영",
-    "voiceJp": "우치다 유우마, 우치다 마아야",
-    "voiceKr": "박기욱, 이은조",
-    "nameCnPy": "líng",
-    "nameJpRb": "ぜろ",
-    "synergy": [
-      {
-        "type": "레모라",
-        "text": "에스퍼 사이클 발동 시 목표가 5초간 레모라 상태에 빠지고, 이동 및 공격 속도가 감소한다. 속도는 시간이 지나며 점차 회복되며, 레모라 상태에 자주 진입할수록 정상 상태로의 회복이 빨라진다."
-      },
-      {
-        "type": "블라썸",
-        "text": "에스퍼 사이클 발동 시 목표 근처에 「창조의 줄기」가 1개 생겨나 「창조의 꽃」 5송이를 피운다. 2초마다 「창조의 꽃」이 사정거리 내의 목표를 향해 차례로 날아가 폭발해 광역 피해를 입힌다. 필드에는 최대 3개의 「창조의 줄기」가 동시에 존재할 수 있다."
-      },
-      {
-        "type": "차지",
-        "text": "「창조의 꽃」이 레모라 상태의 목표 명중 시, 현재 출전한 캐릭터가 울트에너지를 10만큼 추가로 획득한다.",
-        "role": "강화"
-      }
-    ],
-    "videos": [
-      {
-        "title": "감정사 영상 1",
-        "url": "https://www.youtube.com/shorts/Wf7IPiRYdfU",
-        "type": "short",
-        "date": "2025-12-30"
-      },
-      {
-        "title": "감정사 영상 2",
-        "url": "https://www.youtube.com/shorts/IIcJQT6JAuU",
-        "type": "short",
-        "date": "2025-12-30"
-      }
-    ]
-  },
-  "p02": {
-    "ability": "천재 초대 가주: 세상을 뒤집자",
-    "affiliation": "에이본 골동품 가게",
-    "ark": "플라스마",
-    "birthday": "8월 20일",
-    "cardX": 49.8,
-    "cardY": 0.9,
-    "cardZoom": 2,
-    "element": "령",
-    "image": "/_blob/86a4f8c22ef6c4f13da00615badae937",
-    "imageFile": "nanally_image.webp",
-    "name": "나나리",
-    "nameAlt": "Nanally",
-    "nameCn": "娜娜莉",
-    "nameJp": "ナナリ",
-    "order": 15,
-    "positions": [
-      "메인 딜러"
-    ],
-    "realName": "나나리 콜린스",
-    "realNameCn": "娜娜莉·柯林斯",
-    "realNameEn": "Nanally Colucci",
-    "realNameJp": "ナナリー・コリンス",
-    "summary": "콜린스 가문의 초대 가주",
-    "version": "1.0",
-    "voiceCn": "쑹위안위안",
-    "voiceEn": "브리트니 라우다",
-    "voiceJp": "타케타츠 아야나",
-    "voiceKr": "강새봄",
-    "nameCnPy": "nà nà lì",
-    "synergy": [
-      {
-        "type": "블라썸",
-        "text": "에스퍼 사이클 발동 시 목표 근처에 「창조의 줄기」가 1개 생겨나 「창조의 꽃」 5송이를 피운다. 2초마다 「창조의 꽃」이 사정거리 내의 목표를 향해 차례로 날아가 폭발해 광역 피해를 입힌다. 필드에는 최대 3개의 「창조의 줄기」가 동시에 존재할 수 있다.",
-        "role": "강화"
-      },
-      {
-        "type": "헥스",
-        "text": "에스퍼 사이클 발동 후 12초 내에 목표가 령속성 혹은 주속성 이능력 피해를 받으면, 기존 피해 20%에 해당하는 추가 공격 피해를 1회 추가로 입는다."
-      },
-      {
-        "type": "차지",
-        "text": "「창조의 꽃」이 레모라 상태의 목표 명중 시, 현재 출전한 캐릭터가 울트에너지를 10만큼 추가로 획득한다."
-      }
-    ],
-    "videos": [
-      {
-        "title": "나나리 EP · Magical Lights",
-        "url": "https://www.youtube.com/watch?v=089JZUQqsWE",
-        "date": "2026-04-23"
-      },
-      {
-        "title": "나나리 캐릭터 PV · 호랑이의 기운",
-        "url": "https://www.youtube.com/watch?v=zAqFk-nYMR8",
-        "date": "2026-04-21"
-      },
-      {
-        "title": "나나리 캐릭터 애니메이션 · 어느 '보스'의 초대",
-        "url": "https://www.youtube.com/watch?v=fTIEfFZNOJA",
-        "date": "2026-04-22"
-      },
-      {
-        "title": "캐릭터 쇼케이스 · 나나리",
-        "url": "https://www.youtube.com/watch?v=uQ9OHmwG94Y",
-        "date": "2026-04-19"
-      },
-      {
-        "title": "PV",
-        "url": "https://www.youtube.com/shorts/VQD_GVlXZs0",
-        "type": "short",
-        "date": "2026-04-27"
-      },
-      {
-        "title": "캐릭터 애니메이션 Short Ver.",
-        "url": "https://www.youtube.com/shorts/5rG1H7qofDE",
-        "type": "short",
-        "date": "2026-04-27"
-      },
-      {
-        "title": "첫인상",
-        "url": "https://www.youtube.com/shorts/mk2K5gnq5lg",
-        "type": "short",
-        "date": "2026-04-19"
-      },
-      {
-        "title": "수용 훈련",
-        "url": "https://www.youtube.com/shorts/ih_ZKzUGu5s",
-        "type": "short",
-        "date": "2026-04-19"
-      },
-      {
-        "title": "코스튬 쇼츠",
-        "url": "https://www.youtube.com/shorts/McCOM0FXots",
-        "type": "short",
-        "date": "2026-05-02"
-      },
-      {
-        "title": "헤테로 시티의 일상",
-        "url": "https://www.youtube.com/shorts/BcHmgrsmS9s",
-        "type": "short",
-        "date": "2024-12-21"
-      }
-    ]
-  },
-  "p03": {
-    "ability": "유령 잡기 게임",
-    "affiliation": "에이본 골동품 가게",
-    "ark": "기체",
-    "birthday": "11월 7일",
-    "cardX": 45.5,
-    "cardY": 3.1,
-    "cardZoom": 1.8,
-    "element": "주",
-    "image": "/_blob/6bdda25f6de1ec657ad36a5f902055c9",
-    "imageFile": "sakiri_image.webp",
-    "name": "사키리",
-    "nameAlt": "Sakiri",
-    "nameCn": "早霧",
-    "nameJp": "早霧",
-    "order": 6,
-    "positions": [
-      "버프형"
-    ],
-    "summary": "곉보기에도 실제로도 만만치 않은 에이본의 독보적 존재",
-    "version": "최초 출시",
-    "voiceCn": "차이수진",
-    "voiceEn": "브리아나 니커바커",
-    "voiceJp": "이토 미쿠",
-    "voiceKr": "김나율",
-    "nameCnPy": "zǎo wù",
-    "nameJpRb": "さきり",
-    "synergy": [
-      {
-        "type": "헥스",
-        "text": "에스퍼 사이클 발동 후 12초 내에 목표가 령속성 혹은 주속성 이능력 피해를 받으면, 기존 피해 20%에 해당하는 추가 공격 피해를 1회 추가로 입는다."
-      },
-      {
-        "type": "스코치",
-        "text": "에스퍼 사이클 발동 시 목표가 15초간 스코치 상태에 빠지고, 지속 시간 동안 지속 피해를 입는다.",
-        "role": "강화"
-      },
-      {
-        "type": "디스코드",
-        "text": "목표에 노바와 스코치 효과가 모두 적용 중일 때, 붕괴 수치를 일정 비율 차감한다."
-      }
-    ],
-    "videos": [
-      {
-        "title": "사키리 캐릭터 PV · 꼬마 대식가의 등장",
-        "url": "https://www.youtube.com/watch?v=Z7ct_4Kji7E",
-        "date": "2026-04-03"
-      },
-      {
-        "title": "PV Ver.1",
-        "url": "https://www.youtube.com/shorts/_VyUDbDZSvA",
-        "type": "short",
-        "date": "2026-04-03"
-      },
-      {
-        "title": "PV Ver.2",
-        "url": "https://www.youtube.com/shorts/AKk-hbqthXU",
-        "type": "short",
-        "date": "2026-04-03"
-      },
-      {
-        "title": "첫인상",
-        "url": "https://www.youtube.com/shorts/QB0HUjrQty8",
-        "type": "short",
-        "date": "2026-04-05"
-      },
-      {
-        "title": "수용 훈련",
-        "url": "https://www.youtube.com/shorts/mKd_HcwSDkw",
-        "type": "short",
-        "date": "2026-04-05"
-      },
-      {
-        "title": "캐릭터 영상 · 공생 테스트",
-        "url": "https://www.youtube.com/shorts/RhM2Mj49JaE",
-        "type": "short",
-        "date": "2026-01-08"
-      },
-      {
-        "title": "헤테로 시티의 일상",
-        "url": "https://www.youtube.com/shorts/-CFAhR6F0nE",
-        "type": "short",
-        "date": "2025-01-08"
-      }
-    ]
-  },
-  "p04": {
-    "ability": "천 개의 날과 눈",
-    "affiliation": "에이본 골동품 가게",
-    "ark": "액체",
-    "birthday": "1월 19일",
-    "cardX": 36.3,
-    "cardY": -3.3,
-    "cardZoom": 1.75,
-    "element": "암",
-    "image": "/_blob/829a9685ed7c83d96d4f740f21af7670",
-    "imageFile": "daffodill_image.webp",
-    "name": "다포딜",
-    "nameAlt": "Daffodill",
-    "nameCn": "達芬蒂爾",
-    "nameJp": "ダフォディール",
-    "order": 3,
-    "positions": [
-      "서브 딜러"
-    ],
-    "summary": "말수 적고 무뚝뚝한 「에이본」 전속 보디가드",
-    "version": "최초 출시",
-    "voiceCn": "천옌이",
-    "voiceEn": "나탈리 반시스틴",
-    "voiceJp": "오오하라 사야카",
-    "nameCnPy": "dá fēn dì ěr",
-    "voiceKr": "이명호",
-    "synergy": [
-      {
-        "type": "스코치",
-        "text": "에스퍼 사이클 발동 시 목표가 15초간 스코치 상태에 빠지고, 지속 시간 동안 지속 피해를 입는다."
-      },
-      {
-        "type": "노바",
-        "text": "에스퍼 사이클 발동 시 목표가 5초간 노바 상태에 빠진다. 해당 상태 종료 시 목표는 강력한 정신 피해를 1회 입는다."
-      },
-      {
-        "type": "디스코드",
-        "text": "목표에 노바와 스코치 효과가 모두 적용 중일 때, 붕괴 수치를 일정 비율 차감한다.",
-        "role": "강화"
-      }
-    ],
-    "videos": [
-      {
-        "title": "첫인상",
-        "url": "https://www.youtube.com/shorts/X9vxa1gjYV8",
-        "type": "short",
-        "date": "2026-04-09"
-      },
-      {
-        "title": "수용 훈련",
-        "url": "https://www.youtube.com/shorts/HtxsFsgyrR0",
-        "type": "short",
-        "date": "2026-04-09"
-      },
-      {
-        "title": "캐릭터 영상 · 공생 테스트",
-        "url": "https://www.youtube.com/shorts/wKXMmi_Av-A",
-        "type": "short",
-        "date": "2026-01-04"
-      }
-    ]
-  },
-  "p05": {
-    "ability": "안혼 미사",
-    "affiliationPath": [
-      "써클",
-      "이상 관리국",
-      "단속 기동대/E.T.D",
-      "E.T.D 4팀"
-    ],
-    "ark": "액체",
-    "birthday": "6월 26일",
-    "cardX": 55.8,
-    "cardY": 14.6,
-    "cardZoom": 1.99,
-    "element": "암",
-    "image": "/_blob/19cbc922995a76f61f73995fe5e0ca14",
-    "imageFile": "lacrimosa_image.webp",
-    "name": "라크리모사",
-    "nameAlt": "Lacrimosa",
-    "nameCn": "安魂曲",
-    "nameJp": "レクイエム",
-    "order": 17,
-    "positions": [
-      "메인 딜러"
-    ],
-    "summary": "이상 관리국 직원 중 시설 보수 요청 최다 기록 보유자",
-    "version": "1.1",
-    "voiceCn": "옌닝",
-    "voiceEn": "바라카 메이",
-    "voiceJp": "나가나와 마리아",
-    "voiceKr": "김보나",
-    "zoom": 1.2,
-    "zoomX": 57,
-    "zoomY": 30,
-    "nameCnPy": "ān hún qǔ",
-    "synergy": [
-      {
-        "type": "스코치",
-        "text": "에스퍼 사이클 발동 시 목표가 15초간 스코치 상태에 빠지고, 지속 시간 동안 지속 피해를 입는다."
-      },
-      {
-        "type": "노바",
-        "text": "에스퍼 사이클 발동 시 목표가 5초간 노바 상태에 빠진다. 해당 상태 종료 시 목표는 강력한 정신 피해를 1회 입는다."
-      },
-      {
-        "type": "디스코드",
-        "text": "목표에 노바와 스코치 효과가 모두 적용 중일 때, 붕괴 수치를 일정 비율 차감한다.",
-        "role": "강화"
-      }
-    ],
-    "videos": [
-      {
-        "title": "라크리모사 EP · 100% Crimson Solver",
-        "url": "https://www.youtube.com/watch?v=JDDFo49_tQE",
-        "date": "2026-06-03"
-      },
-      {
-        "title": "라크리모사 캐릭터 PV · 광고 촬영 중!",
-        "url": "https://www.youtube.com/watch?v=NHOBpU_X04w",
-        "date": "2026-05-31"
-      },
-      {
-        "title": "라크리모사 캐릭터 애니메이션 · 잘 자요, 나의 다정한 별빛",
-        "url": "https://www.youtube.com/watch?v=BB61OsdgHlI",
-        "date": "2026-06-02"
-      },
-      {
-        "title": "캐릭터 쇼케이스 · 라크리모사",
-        "url": "https://www.youtube.com/watch?v=KmVGrJIQ1VQ",
-        "date": "2026-05-30"
-      },
-      {
-        "title": "헤테로 기록 · 라크리모사 코스튬 전시",
-        "url": "https://www.youtube.com/watch?v=eX6VqMPhZ2Y",
-        "date": "2026-06-05"
-      },
-      {
-        "title": "첫인상",
-        "url": "https://www.youtube.com/shorts/IRJ-9EehXNs",
-        "type": "short",
-        "date": "2026-05-30"
-      },
-      {
-        "title": "수용 훈련",
-        "url": "https://www.youtube.com/shorts/VtfMyyUq8xI",
-        "type": "short",
-        "date": "2026-05-30"
-      },
-      {
-        "title": "코스튬 쇼츠",
-        "url": "https://www.youtube.com/shorts/eq16L37PTVk",
-        "type": "short",
-        "date": "2026-06-10"
-      },
-      {
-        "title": "헤테로 시티의 일상",
-        "url": "https://www.youtube.com/shorts/c8DFV0Mhw2E",
-        "type": "short",
-        "date": "2025-01-06"
-      },
-      {
-        "title": "토마토~ 100%~ 맛있는~ 100%",
-        "url": "https://www.youtube.com/shorts/9akSYS-ej2A",
-        "type": "short",
-        "date": "2026-05-31"
-      }
-    ]
-  },
-  "p06": {
-    "ability": "신의 대적자",
-    "affiliationPath": [
-      "써클",
-      "이상 관리국",
-      "단속 기동대/E.T.D",
-      "E.T.D 4팀"
-    ],
-    "ark": "결합",
-    "birthday": "10월 31일",
-    "cardX": 48,
-    "cardY": 4.4,
-    "cardZoom": 2.1,
-    "element": "혼",
-    "image": "/_blob/c3217256649feadecb84bb6e9bc30583",
-    "imageFile": "fadia_image.webp",
-    "name": "파디아",
-    "nameAlt": "Fadia",
-    "nameCn": "法帝娅",
-    "nameJp": "ファルディーヤ",
-    "order": 12,
-    "positions": [
-      "생존형"
-    ],
-    "realName": "파디아 리에니에 → 파디아·DD",
-    "realNameCn": "法帝娅·利尔尼亚 → 法帝娅·DD",
-    "realNameEn": "Fadia Lirnia → Fadia DD",
-    "realNameJp": "ファルディーヤ・リルニア → ファルディーヤ・DD",
-    "summary": "위험하면서도 매력적인 E.T.D 멤버, 국장의 알 수 없는 인선 기준을 보여주는 대표적 인물",
-    "version": "최초 출시",
-    "voiceCn": "페이즈잉",
-    "voiceEn": "앤버 리 코너스",
-    "voiceJp": "신도 케이",
-    "voiceKr": "조현정",
-    "nameCnPy": "fǎ dì yà",
-    "synergy": [
-      {
-        "type": "노바",
-        "text": "에스퍼 사이클 발동 시 목표가 5초간 노바 상태에 빠진다. 해당 상태 종료 시 목표는 강력한 정신 피해를 1회 입는다.",
-        "role": "강화"
-      },
-      {
-        "type": "스테인",
-        "text": "에스퍼 사이클 발동 후 12초 내에 목표가 혼속성 또는 상속성 이능력 피해를 받으면, 받는 피해량이 20% 증가한다."
-      },
-      {
-        "type": "디스코드",
-        "text": "목표에 노바와 스코치 효과가 모두 적용 중일 때, 붕괴 수치를 일정 비율 차감한다."
-      }
-    ],
-    "videos": [
-      {
-        "title": "파디아 캐릭터 PV · 욕망의 사육자",
-        "url": "https://www.youtube.com/watch?v=yzpAYsANXpY",
-        "date": "2026-04-10"
-      },
-      {
-        "title": "PV Ver.1",
-        "url": "https://www.youtube.com/shorts/X6azp0F5vwI",
-        "type": "short",
-        "date": "2026-04-10"
-      },
-      {
-        "title": "PV Ver.2",
-        "url": "https://www.youtube.com/shorts/aPTtUniu63E",
-        "type": "short",
-        "date": "2026-04-10"
-      },
-      {
-        "title": "첫인상",
-        "url": "https://www.youtube.com/shorts/cR-BOnMBJww",
-        "type": "short",
-        "date": "2026-04-11"
-      },
-      {
-        "title": "수용 훈련",
-        "url": "https://www.youtube.com/shorts/uUdOXT2E5sc",
-        "type": "short",
-        "date": "2026-04-11"
-      },
-      {
-        "title": "캐릭터 영상 · 공생 테스트",
-        "url": "https://www.youtube.com/shorts/3-4rDhlGuzY",
-        "type": "short",
-        "date": "2026-01-12"
-      }
-    ]
-  },
-  "p07": {
-    "ability": "판결과 가을",
-    "affiliationPath": [
-      "써클",
-      "이상 관리국",
-      "단속 기동대/E.T.D",
-      "E.T.D 4팀"
-    ],
-    "ark": "결합",
-    "birthday": "11월 23일",
-    "cardX": 63,
-    "cardY": 2.1,
-    "cardZoom": 1.6,
-    "element": "주",
-    "image": "/_blob/4c3a90a95d3ef42e5fab0c7818767a95",
-    "imageFile": "baicang_image.webp",
-    "name": "백장",
-    "nameAlt": "Baicang",
-    "nameCn": "白藏",
-    "nameJp": "白藏",
-    "order": 5,
-    "positions": [
-      "메인 딜러"
-    ],
-    "summary": "「가장 대장 같지 않은 대장」 순위 상위권에 있는 E.T.D 4팀 대장",
-    "version": "최초 출시",
-    "voiceCn": "쌍위쩌",
-    "voiceEn": "그리핀 번",
-    "voiceJp": "나카무라 유이치",
-    "voiceKr": "이명호",
-    "nameCnPy": "bái cāng",
-    "nameJpRb": "ばいざん",
-    "synergy": [
-      {
-        "type": "헥스",
-        "text": "에스퍼 사이클 발동 후 12초 내에 목표가 령속성 혹은 주속성 이능력 피해를 받으면, 기존 피해 20%에 해당하는 추가 공격 피해를 1회 추가로 입는다."
-      },
-      {
-        "type": "스코치",
-        "text": "에스퍼 사이클 발동 시 목표가 15초간 스코치 상태에 빠지고, 지속 시간 동안 지속 피해를 입는다.",
-        "role": "강화"
-      },
-      {
-        "type": "디스코드",
-        "text": "목표에 노바와 스코치 효과가 모두 적용 중일 때, 붕괴 수치를 일정 비율 차감한다."
-      }
-    ],
-    "videos": [
-      {
-        "title": "첫인상",
-        "url": "https://www.youtube.com/shorts/tM9gZiy4Nqg",
-        "type": "short",
-        "date": "2026-04-08"
-      },
-      {
-        "title": "수용 훈련",
-        "url": "https://www.youtube.com/shorts/oNc8iJptPsU",
-        "type": "short",
-        "date": "2026-04-08"
-      },
-      {
-        "title": "캐릭터 영상 · 공생 테스트",
-        "url": "https://www.youtube.com/shorts/Nhc3kJiTZYQ",
-        "type": "short",
-        "date": "2026-01-06"
-      }
-    ]
-  },
-  "p08": {
-    "ability": "쇠락과 번영의 조례",
-    "affiliation": "스테리 익스프레스",
-    "ark": "고체",
-    "birthday": "7월 24일",
-    "cardX": 36.4,
-    "cardY": 1.7,
-    "cardZoom": 2.1,
-    "element": "령",
-    "image": "/_blob/80b74b3af3bb647d715dcc85bdfeac91",
-    "imageFile": "jiuyuan_image.webp",
-    "name": "구원",
-    "nameAlt": "Jiuyuan",
-    "nameCn": "九原",
-    "nameJp": "九原",
-    "order": 2,
-    "positions": [
-      "서브 딜러"
-    ],
-    "summary": "다재다능하고 예측 불허한 스테리 엘리트 배송원 겸 「점장 대리」",
-    "version": "최초 출시",
-    "voiceCn": "장안치",
-    "voiceEn": "바라카 메이",
-    "voiceJp": "타나카 리에",
-    "voiceKr": "방시우",
-    "nameCnPy": "jiǔ yuán",
-    "nameJpRb": "じょえん",
-    "synergy": [
-      {
-        "type": "블라썸",
-        "text": "에스퍼 사이클 발동 시 목표 근처에 「창조의 줄기」가 1개 생겨나 「창조의 꽃」 5송이를 피운다. 2초마다 「창조의 꽃」이 사정거리 내의 목표를 향해 차례로 날아가 폭발해 광역 피해를 입힌다. 필드에는 최대 3개의 「창조의 줄기」가 동시에 존재할 수 있다.",
-        "role": "강화"
-      },
-      {
-        "type": "헥스",
-        "text": "에스퍼 사이클 발동 후 12초 내에 목표가 령속성 혹은 주속성 이능력 피해를 받으면, 기존 피해 20%에 해당하는 추가 공격 피해를 1회 추가로 입는다."
-      },
-      {
-        "type": "차지",
-        "text": "「창조의 꽃」이 레모라 상태의 목표 명중 시, 현재 출전한 캐릭터가 울트에너지를 10만큼 추가로 획득한다."
-      }
-    ],
-    "videos": [
-      {
-        "title": "구원 캐릭터 PV · 임무 완수",
-        "url": "https://www.youtube.com/watch?v=wfo4JGfCfv0",
-        "date": "2026-03-26"
-      },
-      {
-        "title": "PV Ver.1",
-        "url": "https://www.youtube.com/shorts/0hOdpPS8u8w",
-        "type": "short",
-        "date": "2026-03-26"
-      },
-      {
-        "title": "PV Ver.2",
-        "url": "https://www.youtube.com/shorts/eEXwYdq9U4Y",
-        "type": "short",
-        "date": "2026-03-26"
-      },
-      {
-        "title": "첫인상",
-        "url": "https://www.youtube.com/shorts/9_LDo28yN1w",
-        "type": "short",
-        "date": "2026-03-27"
-      },
-      {
-        "title": "수용 훈련",
-        "url": "https://www.youtube.com/shorts/RJykNfjDzwY",
-        "type": "short",
-        "date": "2026-03-27"
-      },
-      {
-        "title": "캐릭터 영상 · 공생 테스트",
-        "url": "https://www.youtube.com/shorts/deDb5-bnuVc",
-        "type": "short",
-        "date": "2026-01-14"
-      }
-    ]
-  },
-  "p09": {
-    "ability": "얽매인 방랑자",
-    "affiliation": "스테리 익스프레스",
-    "ark": "플라스마",
-    "birthday": "8월 29일",
-    "cardX": 37.3,
-    "cardY": 0,
-    "cardZoom": 2.05,
-    "element": "상",
-    "image": "/_blob/88125d6d73bb1b876c81b5b68c42b0e5",
-    "imageFile": "hathor_image.webp",
-    "name": "하토르",
-    "nameAlt": "Hathor",
-    "nameCn": "哈索尔",
-    "nameJp": "ハソール",
-    "order": 14,
-    "positions": [
-      "서브 딜러"
-    ],
-    "summary": "스테리의 엘리트 배송원, 말수 적고 무뚝뚝한 라이더, 긴급 배송 담당 1순위",
-    "version": "최초 출시",
-    "voiceCn": "훙하이톈",
-    "voiceEn": "알레그라 클라크",
-    "voiceJp": "이치노세 카나",
-    "voiceKr": "이다은",
-    "nameCnPy": "hā suǒ ěr",
-    "synergy": [
-      {
-        "type": "레모라",
-        "text": "에스퍼 사이클 발동 시 목표가 5초간 레모라 상태에 빠지고, 이동 및 공격 속도가 감소한다. 속도는 시간이 지나며 점차 회복되며, 레모라 상태에 자주 진입할수록 정상 상태로의 회복이 빨라진다.",
-        "role": "강화"
-      },
-      {
-        "type": "스테인",
-        "text": "에스퍼 사이클 발동 후 12초 내에 목표가 혼속성 또는 상속성 이능력 피해를 받으면, 받는 피해량이 20% 증가한다."
-      },
-      {
-        "type": "차지",
-        "text": "「창조의 꽃」이 레모라 상태의 목표 명중 시, 현재 출전한 캐릭터가 울트에너지를 10만큼 추가로 획득한다."
-      }
-    ],
-    "videos": [
-      {
-        "title": "첫인상",
-        "url": "https://www.youtube.com/shorts/VjneSgqFFkk",
-        "type": "short",
-        "date": "2026-03-28"
-      },
-      {
-        "title": "수용 훈련",
-        "url": "https://www.youtube.com/shorts/lFlnmMo67Mg",
-        "type": "short",
-        "date": "2026-03-28"
-      },
-      {
-        "title": "캐릭터 영상 · 공생 테스트",
-        "url": "https://www.youtube.com/shorts/DeMPmNUyMKA",
-        "type": "short",
-        "date": "2026-01-20"
-      }
-    ]
-  },
-  "p10": {
-    "ability": "이슬의 세계",
-    "affiliationPath": [
-      "6대 가문",
-      "드보르자크 가문"
-    ],
-    "ark": "기체",
-    "birthday": "2월 28일",
-    "cardX": 44.2,
-    "cardY": -1.5,
-    "cardZoom": 1.8,
-    "element": "빛",
-    "image": "/_blob/5f8e327bf732a9139d5c32b575507f2c",
-    "imageFile": "chiz_image.webp",
-    "name": "치즈",
-    "nameAlt": "Chiz",
-    "nameCn": "小吱",
-    "nameJp": "ちぃちゃん",
-    "order": 11,
-    "positions": [
-      "메인 딜러"
-    ],
-    "summary": "「핑크퍼스 은행」의 홀 매니저",
-    "version": "최초 출시",
-    "voiceCn": "쩌링",
-    "voiceEn": "앨리스 히모라",
-    "voiceJp": "코하라 코노미",
-    "voiceKr": "권다예",
-    "nameCnPy": "xiǎo zī",
-    "synergy": [
-      {
-        "type": "레모라",
-        "text": "에스퍼 사이클 발동 시 목표가 5초간 레모라 상태에 빠지고, 이동 및 공격 속도가 감소한다. 속도는 시간이 지나며 점차 회복되며, 레모라 상태에 자주 진입할수록 정상 상태로의 회복이 빨라진다."
-      },
-      {
-        "type": "블라썸",
-        "text": "에스퍼 사이클 발동 시 목표 근처에 「창조의 줄기」가 1개 생겨나 「창조의 꽃」 5송이를 피운다. 2초마다 「창조의 꽃」이 사정거리 내의 목표를 향해 차례로 날아가 폭발해 광역 피해를 입힌다. 필드에는 최대 3개의 「창조의 줄기」가 동시에 존재할 수 있다."
-      },
-      {
-        "type": "차지",
-        "text": "「창조의 꽃」이 레모라 상태의 목표 명중 시, 현재 출전한 캐릭터가 울트에너지를 10만큼 추가로 획득한다.",
-        "role": "강화"
-      }
-    ],
-    "videos": [
-      {
-        "title": "치즈 EP · Afterglow",
-        "url": "https://www.youtube.com/watch?v=e7xuybqWwBQ",
-        "date": "2026-04-13"
-      },
-      {
-        "title": "수용 훈련",
-        "url": "https://www.youtube.com/shorts/SKCo186702Y",
-        "type": "short",
-        "date": "2026-04-14"
-      },
-      {
-        "title": "캐릭터 영상 · 공생 테스트",
-        "url": "https://www.youtube.com/shorts/Ggeu5yMk2f8",
-        "type": "short",
-        "date": "2026-01-23"
-      }
-    ]
-  },
-  "p11": {
-    "ability": "두이노의 비가",
-    "affiliation": "에이본 골동품 가게",
-    "ark": "고체",
-    "birthday": "12월 20일",
-    "cardX": 29.4,
-    "cardY": -3,
-    "cardZoom": 1.85,
-    "element": "빛",
-    "image": "/_blob/2b99d37f7521b4de7cb775d62b2c70c1",
-    "imageFile": "hotori_image.webp",
-    "name": "호토리",
-    "nameAlt": "Hotori",
-    "nameCn": "浔",
-    "nameJp": "潯",
-    "order": 16,
-    "positions": [
-      "서브 딜러"
-    ],
-    "realName": "츠키노키 호토리",
-    "realNameCn": "月退 浔",
-    "realNameEn": "Tsukinoki Hotori",
-    "realNameJp": "月退 潯",
-    "summary": "안목이 그리 뛰어나지는 않은 것 같은, 하루 종일 술에 젖어 있는 에이본 점주",
-    "version": "1.0",
-    "voiceCn": "두칭칭",
-    "voiceEn": "린지 셸퍼드",
-    "voiceJp": "이토 시즈카",
-    "voiceKr": "이지현",
-    "nameCnPy": "xún",
-    "nameJpRb": "ほとり",
-    "synergy": [
-      {
-        "type": "레모라",
-        "text": "에스퍼 사이클 발동 시 목표가 5초간 레모라 상태에 빠지고, 이동 및 공격 속도가 감소한다. 속도는 시간이 지나며 점차 회복되며, 레모라 상태에 자주 진입할수록 정상 상태로의 회복이 빨라진다."
-      },
-      {
-        "type": "블라썸",
-        "text": "에스퍼 사이클 발동 시 목표 근처에 「창조의 줄기」가 1개 생겨나 「창조의 꽃」 5송이를 피운다. 2초마다 「창조의 꽃」이 사정거리 내의 목표를 향해 차례로 날아가 폭발해 광역 피해를 입힌다. 필드에는 최대 3개의 「창조의 줄기」가 동시에 존재할 수 있다.",
-        "role": "강화"
-      },
-      {
-        "type": "차지",
-        "text": "「창조의 꽃」이 레모라 상태의 목표 명중 시, 현재 출전한 캐릭터가 울트에너지를 10만큼 추가로 획득한다."
-      }
-    ],
-    "videos": [
-      {
-        "title": "호토리 EP · 어긋난 시간",
-        "url": "https://www.youtube.com/watch?v=9e5E90IkP_0",
-        "date": "2026-05-13"
-      },
-      {
-        "title": "호토리 캐릭터 PV · 잔에 깃든 추억",
-        "url": "https://www.youtube.com/watch?v=9FeTzU6aa3Q",
-        "date": "2026-05-11"
-      },
-      {
-        "title": "호토리 캐릭터 애니메이션 · 회중시계 하나로 내다보는 시간의 전경",
-        "url": "https://www.youtube.com/watch?v=prGdqBWoOg0",
-        "date": "2026-05-06"
-      },
-      {
-        "title": "캐릭터 쇼케이스 · 호토리",
-        "url": "https://www.youtube.com/watch?v=Mgb3VAz9PS0",
-        "date": "2026-05-08"
-      },
-      {
-        "title": "헤테로 리포트 · 호토리 캐릭터 코스튬 전시",
-        "url": "https://www.youtube.com/watch?v=wc7Q77Jq4K0",
-        "date": "2026-05-14"
-      },
-      {
-        "title": "PV Ver.1",
-        "url": "https://www.youtube.com/shorts/xYjP8dxeBnA",
-        "type": "short",
-        "date": "2026-05-15"
-      },
-      {
-        "title": "PV Ver.2",
-        "url": "https://www.youtube.com/shorts/GNrNWAC8JrA",
-        "type": "short",
-        "date": "2026-05-15"
-      },
-      {
-        "title": "PV Ver.3",
-        "url": "https://www.youtube.com/shorts/KQVqi3P8gDg",
-        "type": "short",
-        "date": "2026-05-15"
-      },
-      {
-        "title": "PV Ver.4",
-        "url": "https://www.youtube.com/shorts/O53Sr5WEmpA",
-        "type": "short",
-        "date": "2026-05-15"
-      },
-      {
-        "title": "첫인상",
-        "url": "https://www.youtube.com/shorts/KpgzZA00BlI",
-        "type": "short",
-        "date": "2026-05-09"
-      },
-      {
-        "title": "수용 훈련",
-        "url": "https://www.youtube.com/shorts/yr0AFlNr-xw",
-        "type": "short",
-        "date": "2026-05-09"
-      },
-      {
-        "title": "흐르는 시간, 흩날리는 눈꽃 · 인게임 영상",
-        "url": "https://www.youtube.com/shorts/O3cshg7XSw0",
-        "type": "short",
-        "date": "2026-05-14"
-      }
-    ]
-  },
-  "p12": {
-    "ability": "피네간의 경야",
-    "affiliation": "에이본 골동품 가게",
-    "ark": "액체",
-    "birthday": "10월 7일",
-    "cardX": 49.5,
-    "cardY": 0,
-    "cardZoom": 1.85,
-    "element": "빛",
-    "image": "/_blob/9b83541e35d28190523fcde3256b05cd",
-    "imageFile": "edgar_image.webp",
-    "name": "에드가",
-    "nameAlt": "Edgar",
-    "nameCn": "埃德嘉",
-    "nameJp": "エドガー",
-    "order": 9,
-    "positions": [
-      "생존형"
-    ],
-    "summary": "머리가 비상하며 어린아이처럼 보인다. 실제로도 아직 어리다.",
-    "version": "최초 출시",
-    "voiceCn": "쓰바이",
-    "voiceEn": "케이시 몬질로",
-    "voiceJp": "산페이 유코",
-    "voiceKr": "장채연",
-    "nameCnPy": "āi dé jiā",
-    "synergy": [
-      {
-        "type": "레모라",
-        "text": "에스퍼 사이클 발동 시 목표가 5초간 레모라 상태에 빠지고, 이동 및 공격 속도가 감소한다. 속도는 시간이 지나며 점차 회복되며, 레모라 상태에 자주 진입할수록 정상 상태로의 회복이 빨라진다."
-      },
-      {
-        "type": "블라썸",
-        "text": "에스퍼 사이클 발동 시 목표 근처에 「창조의 줄기」가 1개 생겨나 「창조의 꽃」 5송이를 피운다. 2초마다 「창조의 꽃」이 사정거리 내의 목표를 향해 차례로 날아가 폭발해 광역 피해를 입힌다. 필드에는 최대 3개의 「창조의 줄기」가 동시에 존재할 수 있다."
-      },
-      {
-        "type": "차지",
-        "text": "「창조의 꽃」이 레모라 상태의 목표 명중 시, 현재 출전한 캐릭터가 울트에너지를 10만큼 추가로 획득한다.",
-        "role": "강화"
-      }
-    ],
-    "videos": [
-      {
-        "title": "첫인상",
-        "url": "https://www.youtube.com/shorts/awKuIGgeAj8",
-        "type": "short",
-        "date": "2026-03-31"
-      },
-      {
-        "title": "수용 훈련",
-        "url": "https://www.youtube.com/shorts/stClLR6vPGs",
-        "type": "short",
-        "date": "2026-03-31"
-      },
-      {
-        "title": "캐릭터 영상 · 공생 테스트",
-        "url": "https://www.youtube.com/shorts/62VlunY7E84",
-        "type": "short",
-        "date": "2026-01-26"
-      }
-    ]
-  },
-  "p13": {
-    "ability": "아야타나",
-    "affiliation": "에이본 골동품 가게",
-    "ark": "결합",
-    "birthday": "9월 25일",
-    "cardX": 46.2,
-    "cardY": 6.4,
-    "cardZoom": 2.1,
-    "element": "주",
-    "image": "/_blob/d09d5d2a16de52152bb0f759fd35603a",
-    "imageFile": "adler_image.webp",
-    "name": "아들러",
-    "nameAlt": "Adler",
-    "nameCn": "阿德勒",
-    "nameJp": "アドレー",
-    "order": 8,
-    "positions": [
-      "생존형"
-    ],
-    "realName": "알로이스 V. 아들러",
-    "realNameCn": "阿洛伊斯·V·阿德勒",
-    "realNameEn": "Alois V. Adler",
-    "realNameJp": "アロイス・V・アドレー",
-    "summary": "에이본 사람들과 이웃의 신뢰를 한 몸에 받는 완벽한 집사",
-    "version": "최초 출시",
-    "voiceCn": "왕위항",
-    "voiceEn": "제이콩 크레이너",
-    "voiceJp": "모리카와 토시유키",
-    "voiceKr": "심규혁",
-    "nameCnPy": "ā dé lè",
-    "synergy": [
-      {
-        "type": "헥스",
-        "text": "에스퍼 사이클 발동 후 12초 내에 목표가 령속성 혹은 주속성 이능력 피해를 받으면, 기존 피해 20%에 해당하는 추가 공격 피해를 1회 추가로 입는다."
-      },
-      {
-        "type": "스코치",
-        "text": "에스퍼 사이클 발동 시 목표가 15초간 스코치 상태에 빠지고, 지속 시간 동안 지속 피해를 입는다.",
-        "role": "강화"
-      },
-      {
-        "type": "디스코드",
-        "text": "목표에 노바와 스코치 효과가 모두 적용 중일 때, 붕괴 수치를 일정 비율 차감한다."
-      }
-    ],
-    "videos": [
-      {
-        "title": "첫인상",
-        "url": "https://www.youtube.com/shorts/VRWvj8r3VGQ",
-        "type": "short",
-        "date": "2026-03-30"
-      },
-      {
-        "title": "수용 훈련",
-        "url": "https://www.youtube.com/shorts/F-vdEmlQFyc",
-        "type": "short",
-        "date": "2026-03-30"
-      },
-      {
-        "title": "캐릭터 영상 · 공생 테스트",
-        "url": "https://www.youtube.com/shorts/RADD4Nob2hY",
-        "type": "short",
-        "date": "2026-01-31"
-      }
-    ]
-  },
-  "p14": {
-    "ability": "고양이 재채기",
-    "affiliationPath": [
-      "써클",
-      "이상 관리국",
-      "수용 행동팀/C.S.U",
-      "C.S.U 2팀"
-    ],
-    "ark": "액체",
-    "birthday": "6월 1일",
-    "cardX": 56.4,
-    "cardY": -1.3,
-    "cardZoom": 1.6,
-    "element": "령",
-    "image": "/_blob/a9056395b8587a849a3c94812bef4ef7",
-    "imageFile": "mint_image.webp",
-    "name": "민트",
-    "nameAlt": "Mint",
-    "nameCn": "薄荷",
-    "nameJp": "ミント",
-    "order": 4,
-    "positions": [
-      "메인 딜러"
-    ],
-    "summary": "평가를 매길 수 있다면, 수용팀 내에서 「이상에게 가장 많이 속은」 사람",
-    "version": "최초 출시",
-    "voiceCn": "천위",
-    "voiceEn": "브리아나 니커바커",
-    "voiceJp": "키토 아카리",
-    "voiceKr": "성예원",
-    "nameCnPy": "bò hé",
-    "synergy": [
-      {
-        "type": "블라썸",
-        "text": "에스퍼 사이클 발동 시 목표 근처에 「창조의 줄기」가 1개 생겨나 「창조의 꽃」 5송이를 피운다. 2초마다 「창조의 꽃」이 사정거리 내의 목표를 향해 차례로 날아가 폭발해 광역 피해를 입힌다. 필드에는 최대 3개의 「창조의 줄기」가 동시에 존재할 수 있다.",
-        "role": "강화"
-      },
-      {
-        "type": "헥스",
-        "text": "에스퍼 사이클 발동 후 12초 내에 목표가 령속성 혹은 주속성 이능력 피해를 받으면, 기존 피해 20%에 해당하는 추가 공격 피해를 1회 추가로 입는다."
-      },
-      {
-        "type": "차지",
-        "text": "「창조의 꽃」이 레모라 상태의 목표 명중 시, 현재 출전한 캐릭터가 울트에너지를 10만큼 추가로 획득한다."
-      }
-    ],
-    "videos": [
-      {
-        "title": "민트 캐릭터 PV · 완벽한 하루는 잠(못) 깨는 아침부터",
-        "url": "https://www.youtube.com/watch?v=ujcTbDDb3W4",
-        "date": "2026-02-06"
-      },
-      {
-        "title": "첫인상",
-        "url": "https://www.youtube.com/shorts/mwnhGn5khHk",
-        "type": "short",
-        "date": "2026-04-01"
-      },
-      {
-        "title": "수용 훈련",
-        "url": "https://www.youtube.com/shorts/87JjAZaSmko",
-        "type": "short",
-        "date": "2026-04-01"
-      },
-      {
-        "title": "캐릭터 영상 · 공생 테스트",
-        "url": "https://www.youtube.com/shorts/oDQdUMFkkBs",
-        "type": "short",
-        "date": "2026-02-02"
-      }
-    ]
-  },
-  "p15": {
-    "ability": "파우스트",
-    "affiliationPath": [
-      "써클",
-      "이상 관리국",
-      "단속 기동대/E.T.D",
-      "E.T.D 4팀"
-    ],
-    "ark": "기체",
-    "birthday": "1월 10일",
-    "cardX": 41.2,
-    "cardY": 0,
-    "cardZoom": 1.6,
-    "element": "상",
-    "image": "/_blob/5048d8b7f2fe29cde4c03b493c524966",
-    "imageFile": "skia_image.webp",
-    "name": "스키아",
-    "nameAlt": "Skia",
-    "nameCn": "翳",
-    "nameJp": "翳",
-    "order": 7,
-    "positions": [
-      "메인 딜러",
-      "서브 딜러"
-    ],
-    "summary": "항상 E.T.D 4팀의 대장으로 오해받는 부대장",
-    "version": "최초 출시",
-    "voiceCn": "류위쉬안",
-    "voiceEn": "빌 버츠",
-    "voiceJp": "스기타 토모카즈",
-    "voiceKr": "이동훈",
-    "nameCnPy": "yì",
-    "nameJpRb": "えい",
-    "synergy": [
-      {
-        "type": "레모라",
-        "text": "에스퍼 사이클 발동 시 목표가 5초간 레모라 상태에 빠지고, 이동 및 공격 속도가 감소한다. 속도는 시간이 지나며 점차 회복되며, 레모라 상태에 자주 진입할수록 정상 상태로의 회복이 빨라진다.",
-        "role": "강화"
-      },
-      {
-        "type": "스테인",
-        "text": "에스퍼 사이클 발동 후 12초 내에 목표가 혼속성 또는 상속성 이능력 피해를 받으면, 받는 피해량이 20% 증가한다."
-      },
-      {
-        "type": "차지",
-        "text": "「창조의 꽃」이 레모라 상태의 목표 명중 시, 현재 출전한 캐릭터가 울트에너지를 10만큼 추가로 획득한다."
-      }
-    ],
-    "videos": [
-      {
-        "title": "첫인상",
-        "url": "https://www.youtube.com/shorts/fELWGMpzNE4",
-        "type": "short",
-        "date": "2026-04-06"
-      },
-      {
-        "title": "수용 훈련",
-        "url": "https://www.youtube.com/shorts/q5NUCiCQho8",
-        "type": "short",
-        "date": "2026-04-06"
-      },
-      {
-        "title": "캐릭터 영상 · 공생 테스트",
-        "url": "https://www.youtube.com/shorts/LmWzNPSSMMk",
-        "type": "short",
-        "date": "2026-01-30"
-      }
-    ]
-  },
-  "p16": {
-    "ability": "기이한 은전",
-    "affiliation": "스테리 익스프레스",
-    "ark": "고체",
-    "birthday": "3월 27일",
-    "cardX": 39.4,
-    "cardY": 3,
-    "cardZoom": 2,
-    "element": "혼",
-    "image": "/_blob/a0451d5c016de5bf82be004baea48140",
-    "imageFile": "haniel_image.webp",
-    "name": "하니엘",
-    "nameAlt": "Haniel",
-    "nameCn": "哈尼娅",
-    "nameJp": "ハニア",
-    "order": 13,
-    "positions": [
-      "버프형"
-    ],
-    "realName": "하니엘 크레스웰",
-    "realNameCn": "哈尼娅·克雷斯维尔",
-    "realNameEn": "Haniel Cresswell",
-    "realNameJp": "ハニア・クレースウィル",
-    "summary": "세상을 구하는 미소녀가 되고 싶은 고등학생",
-    "version": "최초 출시",
-    "voiceCn": "쑤쯔우",
-    "voiceEn": "알렉시스 팁턴",
-    "voiceJp": "이와미 마나카",
-    "voiceKr": "김가령",
-    "nameCnPy": "hā ní yà",
-    "synergy": [
-      {
-        "type": "노바",
-        "text": "에스퍼 사이클 발동 시 목표가 5초간 노바 상태에 빠진다. 해당 상태 종료 시 목표는 강력한 정신 피해를 1회 입는다.",
-        "role": "강화"
-      },
-      {
-        "type": "스테인",
-        "text": "에스퍼 사이클 발동 후 12초 내에 목표가 혼속성 또는 상속성 이능력 피해를 받으면, 받는 피해량이 20% 증가한다."
-      },
-      {
-        "type": "디스코드",
-        "text": "목표에 노바와 스코치 효과가 모두 적용 중일 때, 붕괴 수치를 일정 비율 차감한다."
-      }
-    ],
-    "videos": [
-      {
-        "title": "첫인상",
-        "url": "https://www.youtube.com/shorts/P3_Z5drtbdA",
-        "type": "short",
-        "date": "2026-04-02"
-      },
-      {
-        "title": "수용 훈련",
-        "url": "https://www.youtube.com/shorts/OUW7Ac9zF5g",
-        "type": "short",
-        "date": "2026-04-02"
-      },
-      {
-        "title": "캐릭터 영상 · 공생 테스트",
-        "url": "https://www.youtube.com/shorts/3PbRyjjU7Qw",
-        "type": "short",
-        "date": "2026-01-30"
-      }
-    ]
-  },
-  "p17": {
-    "ability": "태초에 천지를 분간할 수 있는 자는 아무도 없었다",
-    "affiliationPath": [
-      "써클",
-      "이상 관리국",
-      "단속 기동대/E.T.D",
-      "E.T.D 6팀"
-    ],
-    "ark": "결합",
-    "birthday": "1월 1일",
-    "cardX": 44.1,
-    "cardY": 5.7,
-    "cardZoom": 2.3,
-    "element": "상",
-    "image": "/_blob/521036a07c4d0ee74242d65cf54b4244",
-    "imageFile": "chaos_image.webp",
-    "name": "카오스",
-    "nameAlt": "Chaos",
-    "nameCn": "卡厄斯",
-    "nameJp": "カオス",
-    "order": 18,
-    "positions": [
-      "메인 딜러"
-    ],
-    "realName": "칸라크",
-    "realNameCn": "康拉克",
-    "realNameEn": "Conrak",
-    "realNameJp": "コンラック",
-    "summary": "E.T.D 6팀 현직 대원이자 가장 정직하고 믿음직한 친구",
-    "version": "1.1",
-    "voiceCn": "간쯔치",
-    "voiceEn": "릭 쿠마자와",
-    "voiceJp": "코니시 카츠유키",
-    "voiceKr": "원종준",
-    "nameCnPy": "kǎ è sī",
-    "synergy": [
-      {
-        "type": "레모라",
-        "text": "에스퍼 사이클 발동 시 목표가 5초간 레모라 상태에 빠지고, 이동 및 공격 속도가 감소한다. 속도는 시간이 지나며 점차 회복되며, 레모라 상태에 자주 진입할수록 정상 상태로의 회복이 빨라진다.",
-        "role": "강화"
-      },
-      {
-        "type": "스테인",
-        "text": "에스퍼 사이클 발동 후 12초 내에 목표가 혼속성 또는 상속성 이능력 피해를 받으면, 받는 피해량이 20% 증가한다."
-      },
-      {
-        "type": "차지",
-        "text": "「창조의 꽃」이 레모라 상태의 목표 명중 시, 현재 출전한 캐릭터가 울트에너지를 10만큼 추가로 획득한다."
-      }
-    ],
-    "videos": [
-      {
-        "title": "카오스 EP · Chains of the Dark",
-        "url": "https://www.youtube.com/watch?v=P5nVjvK77L8",
-        "date": "2026-06-24"
-      },
-      {
-        "title": "카오스 캐릭터 PV · 남겨진 선택",
-        "url": "https://www.youtube.com/watch?v=h-9aYm_pHpg",
-        "date": "2026-06-23"
-      },
-      {
-        "title": "캐릭터 쇼케이스 · 카오스",
-        "url": "https://www.youtube.com/watch?v=ZSCYV5nwKEI",
-        "date": "2026-06-19"
-      },
-      {
-        "title": "헤테로 기록 · 카오스 코스튬 전시",
-        "url": "https://www.youtube.com/watch?v=QOI-Eu4SBSM",
-        "date": "2026-06-25"
-      },
-      {
-        "title": "캐릭터 PV Short Ver.1",
-        "url": "https://www.youtube.com/shorts/RqdswFiZRYw",
-        "type": "short",
-        "date": "2026-06-24"
-      },
-      {
-        "title": "캐릭터 PV Short Ver.2",
-        "url": "https://www.youtube.com/shorts/3DgG5i4u6p0",
-        "type": "short",
-        "date": "2026-06-24"
-      },
-      {
-        "title": "첫인상",
-        "url": "https://www.youtube.com/shorts/4t_eU57nfM4",
-        "type": "short",
-        "date": "2026-06-20"
-      },
-      {
-        "title": "수용 훈련",
-        "url": "https://www.youtube.com/shorts/yoHfYLlH8CU",
-        "type": "short",
-        "date": "2026-06-20"
-      },
-      {
-        "title": "코스튬 쇼츠",
-        "url": "https://www.youtube.com/shorts/QhAv1ZJMEMU",
-        "type": "short",
-        "date": "2026-06-29"
-      }
-    ]
-  },
-  "p18": {
-    "ability": "달밤의 적룡",
-    "affiliationPath": [
-      "써클",
-      "이상 관리국",
-      "수용 행동팀/C.S.U",
-      "C.S.U 2팀"
-    ],
-    "ark": "결합",
-    "birthday": "8월 13일",
-    "cardX": 55,
-    "cardY": 9.5,
-    "cardZoom": 1.85,
-    "element": "빛",
-    "image": "/_blob/630d57c813398975e7b6c7a8e62ec657",
-    "imageFile": "shinku_image.webp",
-    "name": "신쿠",
-    "nameAlt": "Shinku",
-    "nameCn": "真紅",
-    "nameJp": "真紅",
-    "order": 19,
-    "positions": [
-      "메인 딜러"
-    ],
-    "summary": "남들과 거리를 두는 무뚝뚝한 행동파",
-    "version": "1.2",
-    "voiceCn": "탕샤팡",
-    "voiceEn": "앤 얇코",
-    "voiceJp": "타도코로 아즈사",
-    "voiceKr": "차영희",
-    "nameCnPy": "zhēn hóng",
-    "nameJpRb": "しんく",
-    "synergy": [
-      {
-        "type": "레모라",
-        "text": "에스퍼 사이클 발동 시 목표가 5초간 레모라 상태에 빠지고, 이동 및 공격 속도가 감소한다. 속도는 시간이 지나며 점차 회복되며, 레모라 상태에 자주 진입할수록 정상 상태로의 회복이 빨라진다."
-      },
-      {
-        "type": "블라썸",
-        "text": "에스퍼 사이클 발동 시 목표 근처에 「창조의 줄기」가 1개 생겨나 「창조의 꽃」 5송이를 피운다. 2초마다 「창조의 꽃」이 사정거리 내의 목표를 향해 차례로 날아가 폭발해 광역 피해를 입힌다. 필드에는 최대 3개의 「창조의 줄기」가 동시에 존재할 수 있다."
-      },
-      {
-        "type": "차지",
-        "text": "「창조의 꽃」이 레모라 상태의 목표 명중 시, 현재 출전한 캐릭터가 울트에너지를 10만큼 추가로 획득한다.",
-        "role": "강화"
-      }
-    ],
-    "videos": [
-      {
-        "title": "신쿠 EP · Whatever It Says",
-        "url": "https://www.youtube.com/watch?v=4JzkNFYx84U",
-        "date": "2026-07-08"
-      },
-      {
-        "title": "신쿠 캐릭터 PV · 꿈의 끝자락",
-        "url": "https://www.youtube.com/watch?v=_58_RuRkIBc",
-        "date": "2026-07-06"
-      },
-      {
-        "title": "신쿠 캐릭터 애니메이션 · 적룡의 휴일",
-        "url": "https://www.youtube.com/watch?v=X-hhjWvGREY",
-        "date": "2026-07-05"
-      },
-      {
-        "title": "캐릭터 쇼케이스 · 신쿠",
-        "url": "https://www.youtube.com/watch?v=gCEDmvPYIDQ",
-        "date": "2026-07-03"
-      },
-      {
-        "title": "헤테로 기록 · 신쿠 코스튬 전시",
-        "url": "https://www.youtube.com/watch?v=RJphqmmSZpI",
-        "date": "2026-07-11"
-      },
-      {
-        "title": "캐릭터 PV Short Ver.1",
-        "url": "https://www.youtube.com/shorts/3-30M12Ckvk",
-        "type": "short",
-        "date": "2026-07-06"
-      },
-      {
-        "title": "캐릭터 PV Short Ver.2",
-        "url": "https://www.youtube.com/shorts/itOZVuHGVaw",
-        "type": "short",
-        "date": "2026-07-06"
-      },
-      {
-        "title": "캐릭터 PV Short Ver.3",
-        "url": "https://www.youtube.com/shorts/4rJjrYuOkVI",
-        "type": "short",
-        "date": "2026-07-06"
-      },
-      {
-        "title": "캐릭터 PV Short Ver.1 (2번째 업로드)",
-        "url": "https://www.youtube.com/shorts/Q_xh7dslqOw",
-        "type": "short",
-        "date": "2026-07-06"
-      },
-      {
-        "title": "캐릭터 PV Short Ver.2 (2번째 업로드)",
-        "url": "https://www.youtube.com/shorts/i-wEgfmua7M",
-        "type": "short",
-        "date": "2026-07-06"
-      },
-      {
-        "title": "캐릭터 PV Short Ver.3 (2번째 업로드)",
-        "url": "https://www.youtube.com/shorts/rV62fggKB7A",
-        "type": "short",
-        "date": "2026-07-06"
-      },
-      {
-        "title": "첫인상",
-        "url": "https://www.youtube.com/shorts/tJ-xezV3k1I",
-        "type": "short",
-        "date": "2026-07-03"
-      },
-      {
-        "title": "수용 훈련",
-        "url": "https://www.youtube.com/shorts/3JThFfEpK7c",
-        "type": "short",
-        "date": "2026-07-03"
-      },
-      {
-        "title": "추억의 파편",
-        "url": "https://www.youtube.com/shorts/kJWDh5ZLiPc",
-        "type": "short",
-        "date": "2026-07-11"
-      },
-      {
-        "title": "코스튬 쇼츠",
-        "url": "https://www.youtube.com/shorts/c0k3CVlX-_A",
-        "type": "short",
-        "date": "2026-07-15"
-      },
-      {
-        "title": "헤테로 특별 소식",
-        "url": "https://www.youtube.com/shorts/iOgStqkRUww",
-        "type": "short",
-        "date": "2026-06-05"
-      },
-      {
-        "title": "1.2 특별 방송 되돌아보기 · 신쿠의 여유 시간",
-        "url": "https://www.youtube.com/shorts/NzQtYxUHsBk",
-        "type": "short",
-        "date": "2026-07-01"
-      }
-    ]
-  },
-  "p19": {
-    "ability": "태아의 꿈",
-    "affiliationPath": [
-      "써클",
-      "이상 관리국",
-      "수용 행동팀/C.S.U",
-      "C.S.U 2팀"
-    ],
-    "ark": "액체",
-    "birthday": "12월 21일",
-    "cardX": 58.9,
-    "cardY": 14.6,
-    "cardZoom": 2.05,
-    "element": "령",
-    "image": "/_blob/99d4431ad58c9b3e1e8947ee95b1e8c0",
-    "imageFile": "iroi_image.webp",
-    "name": "일로이",
-    "nameAlt": "Iroi",
-    "nameCn": "伊洛伊",
-    "nameJp": "イロヒ",
-    "order": 20,
-    "positions": [
-      "버프형",
-      "생존형"
-    ],
-    "realName": "오그네스 일로이",
-    "realNameCn": "奥涅伊洛伊",
-    "realNameEn": "Oneiroi",
-    "realNameJp": "オネイロヒ",
-    "summary": "처음 만났는데도 오래 알고 지낸 사이처럼 편안한 사람이다.",
-    "version": "1.2",
-    "voiceCn": "왕웨",
-    "voiceEn": "레이철 르포어",
-    "voiceJp": "히다카 리나",
-    "voiceKr": "이주은",
-    "nameCnPy": "yī luò yī",
-    "synergy": [
-      {
-        "type": "블라썸",
-        "text": "에스퍼 사이클 발동 시 목표 근처에 「창조의 줄기」가 1개 생겨나 「창조의 꽃」 5송이를 피운다. 2초마다 「창조의 꽃」이 사정거리 내의 목표를 향해 차례로 날아가 폭발해 광역 피해를 입힌다. 필드에는 최대 3개의 「창조의 줄기」가 동시에 존재할 수 있다.",
-        "role": "강화"
-      },
-      {
-        "type": "헥스",
-        "text": "에스퍼 사이클 발동 후 12초 내에 목표가 령속성 혹은 주속성 이능력 피해를 받으면, 기존 피해 20%에 해당하는 추가 공격 피해를 1회 추가로 입는다."
-      },
-      {
-        "type": "차지",
-        "text": "「창조의 꽃」이 레모라 상태의 목표 명중 시, 현재 출전한 캐릭터가 울트에너지를 10만큼 추가로 획득한다."
-      }
-    ],
-    "videos": [
-      {
-        "title": "일로이 EP · Lullaby",
-        "url": "https://www.youtube.com/watch?v=R1KM6gL_A6E",
-        "date": "2026-07-29"
-      },
-      {
-        "title": "일로이 캐릭터 PV · 어떤 꿈을 꾸고 싶나요?",
-        "url": "https://www.youtube.com/watch?v=jS6v2Mc83QI",
-        "date": "2026-07-28"
-      },
-      {
-        "title": "캐릭터 쇼케이스 · 일로이",
-        "url": "https://www.youtube.com/watch?v=TPaCG_IOqiA",
-        "date": "2026-07-24"
-      },
-      {
-        "title": "헤테로 기록 · 일로이 코스튬 전시",
-        "url": "https://www.youtube.com/watch?v=yQ3xwPbQLcA",
-        "date": "2026-07-31"
-      },
-      {
-        "title": "캐릭터 PV Short Ver.1",
-        "url": "https://www.youtube.com/shorts/k6nHowNxluU",
-        "type": "short",
-        "date": "2026-07-28"
-      },
-      {
-        "title": "캐릭터 PV Short Ver.2",
-        "url": "https://www.youtube.com/shorts/HBeOni6JEG8",
-        "type": "short",
-        "date": "2026-07-28"
-      },
-      {
-        "title": "캐릭터 PV Short Ver.3",
-        "url": "https://www.youtube.com/shorts/1lF-pMsDfv8",
-        "type": "short",
-        "date": "2026-07-28"
-      },
-      {
-        "title": "첫인상",
-        "url": "https://www.youtube.com/shorts/sqvrc_tuRvM",
-        "type": "short",
-        "date": "2026-07-25"
-      },
-      {
-        "title": "수용 훈련",
-        "url": "https://www.youtube.com/shorts/fRpSB1gbsBc",
-        "type": "short",
-        "date": "2026-07-25"
-      },
-      {
-        "title": "추억의 파편",
-        "url": "https://www.youtube.com/shorts/ZTFm6hh-8n4",
-        "type": "short",
-        "date": "2026-07-31"
-      },
-      {
-        "title": "코스튬 쇼츠",
-        "url": "https://www.youtube.com/shorts/6-OQjLa12JA",
-        "type": "short",
-        "date": "2026-08-02"
-      },
-      {
-        "title": "헤테로 클로젯 코스튬 전시",
-        "url": "https://www.youtube.com/shorts/KK7XyGQPnc4",
-        "type": "short",
-        "date": "2026-07-30"
-      },
-      {
-        "title": "헤테로 특별 소식",
-        "url": "https://www.youtube.com/shorts/WID0f5Ky_J8",
-        "type": "short",
-        "date": "2026-06-07"
-      },
-      {
-        "title": "헤테로의 목소리 · 일로이의 토이 룸",
-        "url": "https://www.youtube.com/shorts/jxs8D_39dNE",
-        "type": "short",
-        "date": "2026-08-05"
-      },
-      {
-        "title": "1.2 특별 방송 되돌아보기 · 일로이의 새로운 취미",
-        "url": "https://www.youtube.com/shorts/Nk1KF_ZUaW0",
-        "type": "short",
-        "date": "2026-07-01"
-      }
-    ]
-  },
-  "p20": {
-    "ability": "******",
-    "affiliationPath": [
-      "써클",
-      "이상 관리국",
-      "단속 기동대/E.T.D",
-      "E.T.D 6팀"
-    ],
-    "ark": "고체",
-    "birthday": "9월 3일",
-    "cardX": 58.1,
-    "cardY": 9,
-    "cardZoom": 2.1,
-    "element": "빛",
-    "image": "/_blob/e3e4581f074fc8c56b4052c7b6200327",
-    "imageFile": "elyms_image.webp",
-    "name": "엘림",
-    "nameAlt": "Elyms",
-    "nameCn": "曳爾沐",
-    "nameJp": "イェルム",
-    "order": 25,
-    "positions": [
-      "버프형"
-    ],
-    "summary": "여보세요~ 너도 친구들이랑 자주 연락해!",
-    "version": "1.5",
-    "voiceCn": "천장",
-    "voiceEn": "크리스털 리",
-    "voiceJp": "아마미야 소라",
-    "voiceKr": "손선영",
-    "nameCnPy": "yè ěr mù",
-    "synergy": [
-      {
-        "type": "레모라",
-        "text": "에스퍼 사이클 발동 시 목표가 5초간 레모라 상태에 빠지고, 이동 및 공격 속도가 감소한다. 속도는 시간이 지나며 점차 회복되며, 레모라 상태에 자주 진입할수록 정상 상태로의 회복이 빨라진다.",
-        "role": "강화"
-      },
-      {
-        "type": "블라썸",
-        "text": "에스퍼 사이클 발동 시 목표 근처에 「창조의 줄기」가 1개 생겨나 「창조의 꽃」 5송이를 피운다. 2초마다 「창조의 꽃」이 사정거리 내의 목표를 향해 차례로 날아가 폭발해 광역 피해를 입힌다. 필드에는 최대 3개의 「창조의 줄기」가 동시에 존재할 수 있다."
-      },
-      {
-        "type": "차지",
-        "text": "「창조의 꽃」이 레모라 상태의 목표 명중 시, 현재 출전한 캐릭터가 울트에너지를 10만큼 추가로 획득한다.",
-        "role": "강화"
-      }
-    ],
-    "videos": [
-      {
-        "title": "엘림 EP · Here we are again",
-        "url": "https://www.youtube.com/watch?v=iPElQlsQnnU",
-        "date": "2026-11-11"
-      },
-      {
-        "title": "엘림 캐릭터 PV · 우리 다시 사이좋게 지내자",
-        "url": "https://www.youtube.com/watch?v=ioTHCpW4RSo",
-        "date": "2026-11-08"
-      },
-      {
-        "title": "캐릭터 쇼케이스 · 엘림",
-        "url": "https://www.youtube.com/watch?v=MK4bIOILTHM",
-        "date": "2026-11-05"
-      },
-      {
-        "title": "캐릭터 PV Short Ver.1",
-        "url": "https://www.youtube.com/shorts/jO_C38oKEs8",
-        "type": "short",
-        "date": "2026-11-08"
-      },
-      {
-        "title": "캐릭터 PV Short Ver.2",
-        "url": "https://www.youtube.com/shorts/bYtIdD8_Kq8",
-        "type": "short",
-        "date": "2026-11-08"
-      },
-      {
-        "title": "캐릭터 PV Short Ver.3",
-        "url": "https://www.youtube.com/shorts/jVxR-Xj_CtY",
-        "type": "short",
-        "date": "2026-11-08"
-      },
-      {
-        "title": "첫인상",
-        "url": "https://www.youtube.com/shorts/CkhRniDbPqQ",
-        "type": "short",
-        "date": "2026-11-06"
-      },
-      {
-        "title": "수용 훈련",
-        "url": "https://www.youtube.com/shorts/06kzx6f_2O8",
-        "type": "short",
-        "date": "2026-11-06"
-      },
-      {
-        "title": "추억의 파편",
-        "url": "https://www.youtube.com/shorts/QIqSKj7EKT0",
-        "type": "short",
-        "date": "2026-11-13"
-      },
-      {
-        "title": "코스튬 쇼츠",
-        "url": "https://www.youtube.com/shorts/4kABfXzc-NM",
-        "type": "short",
-        "date": "2026-11-13"
-      },
-      {
-        "title": "헤테로 클로젯 코스튬 전시",
-        "url": "https://www.youtube.com/shorts/w1GBfMzH8zI",
-        "type": "short",
-        "date": "2026-11-12"
-      },
-      {
-        "title": "헤테로 특별 소식",
-        "url": "https://www.youtube.com/shorts/wPh8jqiUhVg",
-        "type": "short",
-        "date": "2026-10-04"
-      }
-    ]
-  },
-  "p21": {
-    "ability": "이름 없는 별",
-    "affiliation": "StarSign",
-    "ark": "액체",
-    "birthday": "5월 27일",
-    "cardX": 50,
-    "cardY": 11.3,
-    "cardZoom": 1.94,
-    "element": "상",
-    "image": "/_blob/7215898d6631c1e665d01c1c984dff76",
-    "imageFile": "akane_image.webp",
-    "name": "아카네 린",
-    "nameAlt": "Akane Rin",
-    "nameCn": "明音凛",
-    "nameJp": "明音 凛",
-    "order": 24,
-    "positions": [
-      "메인 딜러"
-    ],
-    "summary": "무대 아래에서는 절약 모드를 켜야 돼.",
-    "version": "1.4",
-    "voiceCn": "천이쉬안",
-    "voiceEn": "크리스티나 발렌주엘라",
-    "voiceJp": "하세가와 이쿠미",
-    "voiceKr": "김하루",
-    "nameCnPy": "míng yīn lǐn",
-    "nameJpRb": "あかね りん",
-    "synergy": [
-      {
-        "type": "레모라",
-        "text": "에스퍼 사이클 발동 시 목표가 5초간 레모라 상태에 빠지고, 이동 및 공격 속도가 감소한다. 속도는 시간이 지나며 점차 회복되며, 레모라 상태에 자주 진입할수록 정상 상태로의 회복이 빨라진다.",
-        "role": "강화"
-      },
-      {
-        "type": "스테인",
-        "text": "에스퍼 사이클 발동 후 12초 내에 목표가 혼속성 또는 상속성 이능력 피해를 받으면, 받는 피해량이 20% 증가한다."
-      },
-      {
-        "type": "차지",
-        "text": "「창조의 꽃」이 레모라 상태의 목표 명중 시, 현재 출전한 캐릭터가 울트에너지를 10만큼 추가로 획득한다."
-      }
-    ],
-    "videos": [
-      {
-        "title": "아카네 린 EP · 샛별과 바다",
-        "url": "https://www.youtube.com/watch?v=ogUombqWqeE",
-        "date": "2026-10-21"
-      },
-      {
-        "title": "아카네 린 캐릭터 PV · Letters to me",
-        "url": "https://www.youtube.com/watch?v=8GmaLu9VmDg",
-        "date": "2026-10-20"
-      },
-      {
-        "title": "캐릭터 쇼케이스 · 아카네 린",
-        "url": "https://www.youtube.com/watch?v=SXUIicY-g2c",
-        "date": "2026-10-18"
-      },
-      {
-        "title": "캐릭터 PV Short Ver.1",
-        "url": "https://www.youtube.com/shorts/I9m_AygxWYk",
-        "type": "short",
-        "date": "2026-10-20"
-      },
-      {
-        "title": "캐릭터 PV Short Ver.2",
-        "url": "https://www.youtube.com/shorts/6_LcHejXAvI",
-        "type": "short",
-        "date": "2026-10-20"
-      },
-      {
-        "title": "캐릭터 PV Short Ver.3",
-        "url": "https://www.youtube.com/shorts/_SgFxHs0Z_Q",
-        "type": "short",
-        "date": "2026-10-20"
-      },
-      {
-        "title": "첫인상",
-        "url": "https://www.youtube.com/shorts/aWv64VR1IDI",
-        "type": "short",
-        "date": "2026-10-16"
-      },
-      {
-        "title": "수용 훈련",
-        "url": "https://www.youtube.com/shorts/fdpVHIOnlkY",
-        "type": "short",
-        "date": "2026-10-17"
-      },
-      {
-        "title": "추억의 파편",
-        "url": "https://www.youtube.com/shorts/u18Hzpy9-vw",
-        "type": "short",
-        "date": "2026-10-30"
-      },
-      {
-        "title": "코스튬 쇼츠",
-        "url": "https://www.youtube.com/shorts/shbEGuimL5c",
-        "type": "short",
-        "date": "2026-10-26"
-      },
-      {
-        "title": "헤테로 클로젯 코스튬 전시",
-        "url": "https://www.youtube.com/shorts/hVqnTHIn8F8",
-        "type": "short",
-        "date": "2026-10-24"
-      },
-      {
-        "title": "헤테로 특별 소식",
-        "url": "https://www.youtube.com/shorts/hOPONN3Ynqk",
-        "type": "short",
-        "date": "2026-08-24"
-      }
-    ]
-  },
-  "p22": {
-    "ability": "재앙을 되뇌는 새",
-    "affiliationPath": [
-      "써클",
-      "우카슈홀"
-    ],
-    "ark": "기체",
-    "birthday": "1월 20일",
-    "cardX": 50,
-    "cardY": 5.8,
-    "cardZoom": 1.8,
-    "element": "혼",
-    "image": "/_blob/8535053a60bdf0f027c376337aafce9d",
-    "imageFile": "blackbird_image.webp",
-    "name": "레이븐",
-    "nameAlt": "Blackbird",
-    "nameCn": "黑羽",
-    "nameJp": "クロバネ",
-    "order": 23,
-    "positions": [
-      "메인 딜러",
-      "버프형"
-    ],
-    "summary": "마녀의 집 주인.",
-    "version": "1.4",
-    "voiceCn": "징류",
-    "voiceEn": "잔시 후인",
-    "voiceJp": "노토 마미코",
-    "voiceKr": "문유정",
-    "nameCnPy": "hēi yǔ",
-    "synergy": [
-      {
-        "type": "노바",
-        "text": "에스퍼 사이클 발동 시 목표가 5초간 노바 상태에 빠진다. 해당 상태 종료 시 목표는 강력한 정신 피해를 1회 입는다.",
-        "role": "강화"
-      },
-      {
-        "type": "스테인",
-        "text": "에스퍼 사이클 발동 후 12초 내에 목표가 혼속성 또는 상속성 이능력 피해를 받으면, 받는 피해량이 20% 증가한다.",
-        "role": "강화"
-      },
-      {
-        "type": "디스코드",
-        "text": "목표에 노바와 스코치 효과가 모두 적용 중일 때, 붕괴 수치를 일정 비율 차감한다."
-      }
-    ],
-    "videos": [
-      {
-        "title": "레이븐 EP · Timetrial",
-        "url": "https://www.youtube.com/watch?v=AmYVv9CMm-w",
-        "date": "2026-09-30"
-      },
-      {
-        "title": "레이븐 캐릭터 PV · 마녀의 업무",
-        "url": "https://www.youtube.com/watch?v=SwDeva636H8",
-        "date": "2026-09-25"
-      },
-      {
-        "title": "레이븐 캐릭터 애니메이션 · 구세주의 향연",
-        "url": "https://www.youtube.com/watch?v=rn7p0yAm00I",
-        "date": "2026-09-29"
-      },
-      {
-        "title": "캐릭터 쇼케이스 · 레이븐",
-        "url": "https://www.youtube.com/watch?v=0XMRCUtrN5k",
-        "date": "2026-09-23"
-      },
-      {
-        "title": "캐릭터 PV Short Ver.1",
-        "url": "https://www.youtube.com/shorts/3hD0Wz4n9fQ",
-        "type": "short",
-        "date": "2026-09-25"
-      },
-      {
-        "title": "캐릭터 PV Short Ver.2",
-        "url": "https://www.youtube.com/shorts/5xSYOZPmvHY",
-        "type": "short",
-        "date": "2026-09-25"
-      },
-      {
-        "title": "캐릭터 PV Short Ver.3",
-        "url": "https://www.youtube.com/shorts/43pRZgDpekY",
-        "type": "short",
-        "date": "2026-09-25"
-      },
-      {
-        "title": "캐릭터 애니메이션 Short Ver.1",
-        "url": "https://www.youtube.com/shorts/OyAIEHozbDM",
-        "type": "short",
-        "date": "2026-09-29"
-      },
-      {
-        "title": "캐릭터 애니메이션 Short Ver.2",
-        "url": "https://www.youtube.com/shorts/IOyz73oMS0E",
-        "type": "short",
-        "date": "2026-09-29"
-      },
-      {
-        "title": "캐릭터 애니메이션 Short Ver.3",
-        "url": "https://www.youtube.com/shorts/yT2sG_tosBg",
-        "type": "short",
-        "date": "2026-09-29"
-      },
-      {
-        "title": "첫인상",
-        "url": "https://www.youtube.com/shorts/9WXl7WRoW5c",
-        "type": "short",
-        "date": "2026-09-26"
-      },
-      {
-        "title": "수용 훈련",
-        "url": "https://www.youtube.com/shorts/7p3PLgNvlY0",
-        "type": "short",
-        "date": "2026-09-26"
-      },
-      {
-        "title": "추억의 파편 1",
-        "url": "https://www.youtube.com/shorts/Xtothb9t2zc",
-        "type": "short",
-        "date": "2026-10-12"
-      },
-      {
-        "title": "추억의 파편 2",
-        "url": "https://www.youtube.com/shorts/31C7xRVaOeU",
-        "type": "short",
-        "date": "2026-10-02"
-      },
-      {
-        "title": "코스튬 쇼츠",
-        "url": "https://www.youtube.com/shorts/NxOD_eGwa_k",
-        "type": "short",
-        "date": "2026-10-13"
-      },
-      {
-        "title": "헤테로 클로젯 코스튬 전시",
-        "url": "https://www.youtube.com/shorts/_jzUeO0pDRI",
-        "type": "short",
-        "date": "2026-10-02"
-      },
-      {
-        "title": "헤테로 특별 소식",
-        "url": "https://www.youtube.com/shorts/v6SDjsbpKYA",
-        "type": "short",
-        "date": "2026-08-23"
-      }
-    ]
-  },
-  "p23": {
-    "ability": "혹란의 눈",
-    "affiliation": "소속 없음",
-    "ark": "기체",
-    "birthday": "11월 13일",
-    "cardX": 50.1,
-    "cardY": 4.6,
-    "cardZoom": 2.05,
-    "element": "주",
-    "image": "/_blob/7bbc790911923dc41d742986a266b60d",
-    "imageFile": "zankou_image.webp",
-    "name": "잔홍",
-    "nameAlt": "Zankou",
-    "nameCn": "残虹",
-    "nameJp": "残虹",
-    "order": 21,
-    "positions": [
-      "메인 딜러"
-    ],
-    "summary": "비밀조직 「주홍글씨」의 전 조직원, 코드네임 「붉은 접시꽃」, 현재 게흐로스 섬 수감자.",
-    "version": "1.3",
-    "voiceCn": "천팅팅",
-    "voiceEn": "스테퍼니 웡",
-    "voiceJp": "이노우에 키쿠코",
-    "voiceKr": "허예은",
-    "nameCnPy": "cán hóng",
-    "nameJpRb": "ざんこう",
-    "synergy": [
-      {
-        "type": "헥스",
-        "text": "에스퍼 사이클 발동 후 12초 내에 목표가 령속성 혹은 주속성 이능력 피해를 받으면, 기존 피해 20%에 해당하는 추가 공격 피해를 1회 추가로 입는다."
-      },
-      {
-        "type": "스코치",
-        "text": "에스퍼 사이클 발동 시 목표가 15초간 스코치 상태에 빠지고, 지속 시간 동안 지속 피해를 입는다.",
-        "role": "강화"
-      },
-      {
-        "type": "디스코드",
-        "text": "목표에 노바와 스코치 효과가 모두 적용 중일 때, 붕괴 수치를 일정 비율 차감한다."
-      }
-    ],
-    "videos": [
-      {
-        "title": "잔홍 EP · Seven Shades of Red",
-        "url": "https://www.youtube.com/watch?v=pAxHS7mEGU0",
-        "date": "2026-08-19"
-      },
-      {
-        "title": "잔홍 캐릭터 PV · 현혹의 그림자",
-        "url": "https://www.youtube.com/watch?v=YsQ3xPhoHAA",
-        "date": "2026-08-18"
-      },
-      {
-        "title": "잔홍 캐릭터 애니메이션 · 영혼의 색",
-        "url": "https://www.youtube.com/watch?v=j9puYrNOeQE",
-        "date": "2026-08-08"
-      },
-      {
-        "title": "캐릭터 쇼케이스 · 잔홍",
-        "url": "https://www.youtube.com/watch?v=b7XDjnBiLn0",
-        "date": "2026-08-14"
-      },
-      {
-        "title": "헤테로 실록 · 잔홍 코스튬 전시",
-        "url": "https://www.youtube.com/watch?v=NN8uKmDWpfo",
-        "date": "2026-08-21"
-      },
-      {
-        "title": "캐릭터 PV Short Ver.1",
-        "url": "https://www.youtube.com/shorts/cm4iHp5Nl5E",
-        "type": "short",
-        "date": "2026-08-18"
-      },
-      {
-        "title": "캐릭터 PV Short Ver.2",
-        "url": "https://www.youtube.com/shorts/AyZ55K5wz5E",
-        "type": "short",
-        "date": "2026-08-18"
-      },
-      {
-        "title": "캐릭터 PV Short Ver.3",
-        "url": "https://www.youtube.com/shorts/EHrwyVbZSAo",
-        "type": "short",
-        "date": "2026-08-18"
-      },
-      {
-        "title": "캐릭터 애니메이션 Short Ver.1",
-        "url": "https://www.youtube.com/shorts/qgFp22vGdro",
-        "type": "short",
-        "date": "2026-08-11"
-      },
-      {
-        "title": "캐릭터 애니메이션 Short Ver.2",
-        "url": "https://www.youtube.com/shorts/jEHQy0TFmy0",
-        "type": "short",
-        "date": "2026-08-11"
-      },
-      {
-        "title": "캐릭터 애니메이션 Short Ver.3",
-        "url": "https://www.youtube.com/shorts/kgfqCYynz6s",
-        "type": "short",
-        "date": "2026-08-11"
-      },
-      {
-        "title": "첫인상",
-        "url": "https://www.youtube.com/shorts/tWW65-aBFv8",
-        "type": "short",
-        "date": "2026-08-14"
-      },
-      {
-        "title": "수용 훈련",
-        "url": "https://www.youtube.com/shorts/SOAmOou5k2Q",
-        "type": "short",
-        "date": "2026-08-14"
-      },
-      {
-        "title": "추억의 파편 1",
-        "url": "https://www.youtube.com/shorts/SLyeS_r9MOE",
-        "type": "short",
-        "date": "2026-08-31"
-      },
-      {
-        "title": "추억의 파편 2",
-        "url": "https://www.youtube.com/shorts/MDuHgBkL_jk",
-        "type": "short",
-        "date": "2026-08-24"
-      },
-      {
-        "title": "코스튬 쇼츠",
-        "url": "https://www.youtube.com/shorts/nSW16yBOuos",
-        "type": "short",
-        "date": "2026-08-25"
-      },
-      {
-        "title": "헤테로 실록 보랏빛 불꽃 코스튬 전시",
-        "url": "https://www.youtube.com/shorts/0br7G1ta6kg",
-        "type": "short",
-        "date": "2026-08-26"
-      },
-      {
-        "title": "헤테로 클로젯 코스튬 전시",
-        "url": "https://www.youtube.com/shorts/yn3eA1g3RBc",
-        "type": "short",
-        "date": "2026-08-21"
-      },
-      {
-        "title": "헤테로 특별 소식",
-        "url": "https://www.youtube.com/shorts/Adrah3YyABc",
-        "type": "short",
-        "date": "2026-07-09"
-      }
-    ]
-  },
-  "p24": {
-    "ability": "텔레파시",
-    "affiliationPath": [
-      "써클",
-      "이상 관리국",
-      "단속 기동대/E.T.D",
-      "E.T.D 6팀"
-    ],
-    "ark": "플라스마",
-    "birthday": "2월 14일",
-    "cardX": 38.6,
-    "cardY": 13.3,
-    "cardZoom": 1.94,
-    "element": "령",
-    "image": "/_blob/3ad88a812e07e59aaaa7f54a421f1595",
-    "imageFile": "linko_image.webp",
-    "name": "링코",
-    "nameAlt": "Linko",
-    "nameCn": "灵可",
-    "nameJp": "リンコ",
-    "order": 22,
-    "positions": [
-      "서브 딜러"
-    ],
-    "summary": "만물의 「전파」를 들을 수 있는 소녀, 줄여서 전파계 소녀다.",
-    "version": "1.3",
-    "voiceCn": "후잉자, 훙하이톈",
-    "voiceEn": "에미 로, 샐리 사피오티",
-    "voiceJp": "오구라 유이, 무라세 미치요",
-    "voiceKr": "김서현, 김예림",
-    "nameCnPy": "líng kě",
-    "synergy": [
-      {
-        "type": "블라썸",
-        "text": "에스퍼 사이클 발동 시 목표 근처에 「창조의 줄기」가 1개 생겨나 「창조의 꽃」 5송이를 피운다. 2초마다 「창조의 꽃」이 사정거리 내의 목표를 향해 차례로 날아가 폭발해 광역 피해를 입힌다. 필드에는 최대 3개의 「창조의 줄기」가 동시에 존재할 수 있다."
-      },
-      {
-        "type": "헥스",
-        "text": "에스퍼 사이클 발동 후 12초 내에 목표가 령속성 혹은 주속성 이능력 피해를 받으면, 기존 피해 20%에 해당하는 추가 공격 피해를 1회 추가로 입는다.",
-        "role": "강화"
-      },
-      {
-        "type": "차지",
-        "text": "「창조의 꽃」이 레모라 상태의 목표 명중 시, 현재 출전한 캐릭터가 울트에너지를 10만큼 추가로 획득한다."
-      }
-    ],
-    "videos": [
-      {
-        "title": "링코 EP · Frequency☆Finder",
-        "url": "https://www.youtube.com/watch?v=Qj-WzFGj8_E",
-        "date": "2026-09-09"
-      },
-      {
-        "title": "링코 캐릭터 PV · 우주의 주파수",
-        "url": "https://www.youtube.com/watch?v=vRA5-KTBh4Q",
-        "date": "2026-09-08"
-      },
-      {
-        "title": "캐릭터 쇼케이스 · 링코",
-        "url": "https://www.youtube.com/watch?v=0qNrlJxgoIg",
-        "date": "2026-09-04"
-      },
-      {
-        "title": "헤테로 실록 · 링코 코스튬 전시",
-        "url": "https://www.youtube.com/watch?v=ln3fhJWFeMA",
-        "date": "2026-09-12"
-      },
-      {
-        "title": "캐릭터 PV Short Ver.1",
-        "url": "https://www.youtube.com/shorts/JXRXK8RGbuQ",
-        "type": "short",
-        "date": "2026-09-08"
-      },
-      {
-        "title": "캐릭터 PV Short Ver.2",
-        "url": "https://www.youtube.com/shorts/gfVQ5SZjdDY",
-        "type": "short",
-        "date": "2026-09-08"
-      },
-      {
-        "title": "캐릭터 PV Short Ver.3",
-        "url": "https://www.youtube.com/shorts/9DWJGIfyuvQ",
-        "type": "short",
-        "date": "2026-09-08"
-      },
-      {
-        "title": "첫인상",
-        "url": "https://www.youtube.com/shorts/1KdgibhsNsY",
-        "type": "short",
-        "date": "2026-09-05"
-      },
-      {
-        "title": "수용 훈련",
-        "url": "https://www.youtube.com/shorts/AZOBmA2H74g",
-        "type": "short",
-        "date": "2026-09-05"
-      },
-      {
-        "title": "코스튬 쇼츠",
-        "url": "https://www.youtube.com/shorts/DkGU2tScBcI",
-        "type": "short",
-        "date": "2026-09-13"
-      },
-      {
-        "title": "헤테로 클로젯 코스튬 전시",
-        "url": "https://www.youtube.com/shorts/Cy_NWwVIXSk",
-        "type": "short",
-        "date": "2026-09-10"
-      },
-      {
-        "title": "헤테로 특별 소식",
-        "url": "https://www.youtube.com/shorts/2tpgpVF6PXA",
-        "type": "short",
-        "date": "2026-07-10"
-      }
-    ]
-  },
-  "p25": {
-    "ability": "청춘 콘플렉스",
-    "affiliation": "비취 거리 주민 협회",
-    "ark": "플라스마",
-    "birthday": "3월 9일",
-    "cardX": 43.7,
-    "cardY": 0.4,
-    "cardZoom": 1.7,
-    "element": "혼",
-    "image": "/_blob/60d037e4deb9842ecba08ddb3aceef89",
-    "imageFile": "umitsuki_image.webp",
-    "name": "우미츠키",
-    "nameAlt": "Aurelia",
-    "nameCn": "海月",
-    "nameJp": "海月",
-    "order": 10,
-    "positions": [
-      "메인 딜러"
-    ],
-    "summary": "우미츠키를 만난 뒤 알게 된 헤테로 시티의 흥미로운 사실: 도로에서 해파리를 타고 다니는 건 교통 위반이 아니다.",
-    "version": "최초 출시",
-    "voiceCn": "거쯔루이",
-    "voiceEn": "키라 버클랜드",
-    "voiceJp": "타카하시 카린",
-    "voiceKr": "정해은",
-    "nameCnPy": "hǎi yuè",
-    "nameJpRb": "みつき",
-    "synergy": [
-      {
-        "type": "노바",
-        "text": "에스퍼 사이클 발동 시 목표가 5초간 노바 상태에 빠진다. 해당 상태 종료 시 목표는 강력한 정신 피해를 1회 입는다.",
-        "role": "강화"
-      },
-      {
-        "type": "스테인",
-        "text": "에스퍼 사이클 발동 후 12초 내에 목표가 혼속성 또는 상속성 이능력 피해를 받으면, 받는 피해량이 20% 증가한다."
-      },
-      {
-        "type": "디스코드",
-        "text": "목표에 노바와 스코치 효과가 모두 적용 중일 때, 붕괴 수치를 일정 비율 차감한다."
-      }
-    ],
-    "videos": [
-      {
-        "title": "첫인상",
-        "url": "https://www.youtube.com/shorts/Bp0bKmyzD8Q",
-        "type": "short",
-        "date": "2026-04-20"
-      },
-      {
-        "title": "수용 훈련",
-        "url": "https://www.youtube.com/shorts/vx161-sedvU",
-        "type": "short",
-        "date": "2026-04-20"
-      }
-    ]
-  },
-  "p26": {
-    "affiliationPath": [
-      "6대 가문",
-      "코델라인 가문"
-    ],
-    "element": "주",
-    "name": "앨리",
-    "nameAlt": "Ellie",
-    "nameCn": "绘莉",
-    "nameJp": "エリ",
-    "order": 27,
-    "realName": "앨리 코델라인",
-    "realNameCn": "绘莉·柯德莱茵",
-    "realNameEn": "Ellie Cordelein",
-    "realNameJp": "エリ・コルドレイン",
-    "version": "1.6",
-    "nameCnPy": "huì lì",
-    "synergy": [],
-    "videos": [
-      {
-        "title": "헤테로 특별 소식",
-        "url": "https://www.youtube.com/shorts/q1F4Zjb8YE0",
-        "type": "short",
-        "date": "2026-11-15"
-      }
-    ]
-  },
-  "p27": {
-    "affiliationPath": [
-      "써클",
-      "이상 관리국",
-      "단속 기동대/E.T.D",
-      "E.T.D 6팀"
-    ],
-    "element": "혼",
-    "name": "니샤",
-    "nameAlt": "Nitsa",
-    "nameCn": "妮夏",
-    "nameJp": "ニーシャ",
-    "order": 26,
-    "version": "1.6",
-    "nameCnPy": "nī xià",
-    "synergy": [],
-    "videos": [
-      {
-        "title": "헤테로 특별 소식",
-        "url": "https://www.youtube.com/shorts/dwt-MKfMblI",
-        "type": "short",
-        "date": "2026-11-14"
-      }
-    ]
-  },
-  "p28": {
-    "ability": "마탄",
-    "affiliationPath": [
-      "써클",
-      "이상 관리국",
-      "단속 기동대/E.T.D",
-      "E.T.D 6팀"
-    ],
-    "ark": "플라스마",
-    "birthday": "12월 9일",
-    "cardX": 49,
-    "cardY": 3.9,
-    "cardZoom": 2.1,
-    "element": "암",
-    "image": "/_blob/78eea0f183670820fc4b03b44f47e6a0",
-    "imageFile": "exe_image.webp",
-    "name": "Exe",
-    "nameAlt": "Exe",
-    "nameCn": "Exe",
-    "nameJp": "Exe",
-    "order": 25.5,
-    "positions": [
-      "메인 딜러"
-    ],
-    "summary": "남들과 거리를 두는 무뚝뚝한 행동파",
-    "version": "1.5",
-    "voiceCn": "양차오란",
-    "voiceEn": "존 패트너드",
-    "voiceJp": "마츠오카 요시츠구",
-    "voiceKr": "김민주",
-    "synergy": [
-      {
-        "type": "스코치",
-        "text": "에스퍼 사이클 발동 시 목표가 15초간 스코치 상태에 빠지고, 지속 시간 동안 지속 피해를 입는다."
-      },
-      {
-        "type": "노바",
-        "text": "에스퍼 사이클 발동 시 목표가 5초간 노바 상태에 빠진다. 해당 상태 종료 시 목표는 강력한 정신 피해를 1회 입는다.",
-        "role": "강화"
-      },
-      {
-        "type": "디스코드",
-        "text": "목표에 노바와 스코치 효과가 모두 적용 중일 때, 붕괴 수치를 일정 비율 차감한다."
-      }
-    ],
-    "videos": [
-      {
-        "title": "Exe EP · Blue Light",
-        "url": "https://www.youtube.com/watch?v=-HWX8YOe4vo",
-        "date": "2026-12-02"
-      },
-      {
-        "title": "Exe 캐릭터 PV · 킬 카운트",
-        "url": "https://www.youtube.com/watch?v=-dZqTYthVvo",
-        "date": "2026-11-29"
-      },
-      {
-        "title": "캐릭터 쇼케이스 · Exe",
-        "url": "https://www.youtube.com/watch?v=ex-JoebggiE",
-        "date": "2026-11-26"
-      },
-      {
-        "title": "캐릭터 PV Short Ver.1",
-        "url": "https://www.youtube.com/shorts/Ad6ixwgajSk",
-        "type": "short",
-        "date": "2026-11-29"
-      },
-      {
-        "title": "캐릭터 PV Short Ver.2",
-        "url": "https://www.youtube.com/shorts/AzCw-hxInT4",
-        "type": "short",
-        "date": "2026-11-29"
-      },
-      {
-        "title": "캐릭터 PV Short Ver.3",
-        "url": "https://www.youtube.com/shorts/U8EvaLotW9U",
-        "type": "short",
-        "date": "2026-11-29"
-      },
-      {
-        "title": "첫인상",
-        "url": "https://www.youtube.com/shorts/M56LfaXFdGg",
-        "type": "short",
-        "date": "2026-11-27"
-      },
-      {
-        "title": "수용 훈련",
-        "url": "https://www.youtube.com/shorts/eKgzFPnn0Zs",
-        "type": "short",
-        "date": "2026-11-27"
-      },
-      {
-        "title": "추억의 파편",
-        "url": "https://www.youtube.com/shorts/03cM7Dx7TRk",
-        "type": "short",
-        "date": "2026-11-30"
-      },
-      {
-        "title": "헤테로 특별 소식",
-        "url": "https://www.youtube.com/shorts/6D2uSqNKmUM",
-        "type": "short",
-        "date": "2026-10-05"
-      }
-    ]
-  }
+ "p01": {
+  "ability": "제로 센스",
+  "affiliation": "에이본 골동품 가게",
+  "ark": "고체",
+  "birthday": "불명",
+  "cardX": 50,
+  "cardY": -5.1,
+  "cardZoom": 1.7,
+  "detailimagefh": "/_blob/d5554e8e334b25fbc80eb89a2ab1b969",
+  "detailimagefhFile": "zero_detailimagefh.webp",
+  "element": "빛",
+  "listImage": "/_blob/8cea8259d5566d8a7a2f58a37813ed4b",
+  "listImageFile": "zero_listImage.webp",
+  "name": "감정사",
+  "nameAlt": "Zero",
+  "nameCn": "零",
+  "nameJp": "零",
+  "order": 1,
+  "positions": [
+   "서브 딜러"
+  ],
+  "summary": "베르트하이머 수치가 측정되지 않는 유일한 이능력자",
+  "version": "최초 출시",
+  "voiceCn": "마양, 쩡퉁",
+  "voiceEn": "헌터 매코이, 수지 영",
+  "voiceJp": "우치다 유우마, 우치다 마아야",
+  "voiceKr": "박기욱, 이은조",
+  "nameCnPy": "líng",
+  "nameJpRb": "ぜろ",
+  "synergy": [
+   {
+    "type": "레모라",
+    "text": "에스퍼 사이클 발동 시 목표가 5초간 레모라 상태에 빠지고, 이동 및 공격 속도가 감소한다. 속도는 시간이 지나며 점차 회복되며, 레모라 상태에 자주 진입할수록 정상 상태로의 회복이 빨라진다."
+   },
+   {
+    "type": "블라썸",
+    "text": "에스퍼 사이클 발동 시 목표 근처에 「창조의 줄기」가 1개 생겨나 「창조의 꽃」 5송이를 피운다. 2초마다 「창조의 꽃」이 사정거리 내의 목표를 향해 차례로 날아가 폭발해 광역 피해를 입힌다. 필드에는 최대 3개의 「창조의 줄기」가 동시에 존재할 수 있다."
+   },
+   {
+    "type": "차지",
+    "text": "「창조의 꽃」이 레모라 상태의 목표 명중 시, 현재 출전한 캐릭터가 울트에너지를 10만큼 추가로 획득한다.",
+    "role": "강화"
+   }
+  ],
+  "videos": [
+   {
+    "title": "감정사 영상 1",
+    "url": "https://www.youtube.com/shorts/Wf7IPiRYdfU",
+    "type": "short",
+    "date": "2025-12-30"
+   },
+   {
+    "title": "감정사 영상 2",
+    "url": "https://www.youtube.com/shorts/IIcJQT6JAuU",
+    "type": "short",
+    "date": "2025-12-30"
+   }
+  ],
+  "themes": [
+   {
+    "title": "Mayoiuta (迷星叫)(이환 버전)"
+   },
+   {
+    "title": "God knows…",
+    "yt": "elrNHEs1ulU"
+   }
+  ]
+ },
+ "p02": {
+  "ability": "천재 초대 가주: 세상을 뒤집자",
+  "affiliation": "에이본 골동품 가게",
+  "ark": "플라스마",
+  "birthday": "8월 20일",
+  "cardX": 49.8,
+  "cardY": 0.9,
+  "cardZoom": 2,
+  "element": "령",
+  "image": "/_blob/86a4f8c22ef6c4f13da00615badae937",
+  "imageFile": "nanally_image.webp",
+  "name": "나나리",
+  "nameAlt": "Nanally",
+  "nameCn": "娜娜莉",
+  "nameJp": "ナナリ",
+  "order": 15,
+  "positions": [
+   "메인 딜러"
+  ],
+  "realName": "나나리 콜린스",
+  "realNameCn": "娜娜莉·柯林斯",
+  "realNameEn": "Nanally Colucci",
+  "realNameJp": "ナナリー・コリンス",
+  "summary": "콜린스 가문의 초대 가주",
+  "version": "1.0",
+  "voiceCn": "쑹위안위안",
+  "voiceEn": "브리트니 라우다",
+  "voiceJp": "타케타츠 아야나",
+  "voiceKr": "강새봄",
+  "nameCnPy": "nà nà lì",
+  "synergy": [
+   {
+    "type": "블라썸",
+    "text": "에스퍼 사이클 발동 시 목표 근처에 「창조의 줄기」가 1개 생겨나 「창조의 꽃」 5송이를 피운다. 2초마다 「창조의 꽃」이 사정거리 내의 목표를 향해 차례로 날아가 폭발해 광역 피해를 입힌다. 필드에는 최대 3개의 「창조의 줄기」가 동시에 존재할 수 있다.",
+    "role": "강화"
+   },
+   {
+    "type": "헥스",
+    "text": "에스퍼 사이클 발동 후 12초 내에 목표가 령속성 혹은 주속성 이능력 피해를 받으면, 기존 피해 20%에 해당하는 추가 공격 피해를 1회 추가로 입는다."
+   },
+   {
+    "type": "차지",
+    "text": "「창조의 꽃」이 레모라 상태의 목표 명중 시, 현재 출전한 캐릭터가 울트에너지를 10만큼 추가로 획득한다."
+   }
+  ],
+  "videos": [
+   {
+    "title": "나나리 EP · Magical Lights",
+    "url": "https://www.youtube.com/watch?v=089JZUQqsWE",
+    "date": "2026-04-23"
+   },
+   {
+    "title": "나나리 캐릭터 PV · 호랑이의 기운",
+    "url": "https://www.youtube.com/watch?v=zAqFk-nYMR8",
+    "date": "2026-04-21"
+   },
+   {
+    "title": "나나리 캐릭터 애니메이션 · 어느 '보스'의 초대",
+    "url": "https://www.youtube.com/watch?v=fTIEfFZNOJA",
+    "date": "2026-04-22"
+   },
+   {
+    "title": "캐릭터 쇼케이스 · 나나리",
+    "url": "https://www.youtube.com/watch?v=uQ9OHmwG94Y",
+    "date": "2026-04-19"
+   },
+   {
+    "title": "PV",
+    "url": "https://www.youtube.com/shorts/VQD_GVlXZs0",
+    "type": "short",
+    "date": "2026-04-27"
+   },
+   {
+    "title": "캐릭터 애니메이션 Short Ver.",
+    "url": "https://www.youtube.com/shorts/5rG1H7qofDE",
+    "type": "short",
+    "date": "2026-04-27"
+   },
+   {
+    "title": "첫인상",
+    "url": "https://www.youtube.com/shorts/mk2K5gnq5lg",
+    "type": "short",
+    "date": "2026-04-19"
+   },
+   {
+    "title": "수용 훈련",
+    "url": "https://www.youtube.com/shorts/ih_ZKzUGu5s",
+    "type": "short",
+    "date": "2026-04-19"
+   },
+   {
+    "title": "코스튬 쇼츠",
+    "url": "https://www.youtube.com/shorts/McCOM0FXots",
+    "type": "short",
+    "date": "2026-05-02"
+   },
+   {
+    "title": "헤테로 시티의 일상",
+    "url": "https://www.youtube.com/shorts/BcHmgrsmS9s",
+    "type": "short",
+    "date": "2024-12-21"
+   }
+  ],
+  "themes": [
+   {
+    "title": "Mayoiuta (迷星叫)(이환 버전)"
+   },
+   {
+    "title": "God knows…",
+    "yt": "elrNHEs1ulU"
+   },
+   {
+    "title": "나나리 EP | Magical Lights",
+    "yt": "089JZUQqsWE"
+   }
+  ]
+ },
+ "p03": {
+  "ability": "유령 잡기 게임",
+  "affiliation": "에이본 골동품 가게",
+  "ark": "기체",
+  "birthday": "11월 7일",
+  "cardX": 45.5,
+  "cardY": 3.1,
+  "cardZoom": 1.8,
+  "element": "주",
+  "image": "/_blob/6bdda25f6de1ec657ad36a5f902055c9",
+  "imageFile": "sakiri_image.webp",
+  "name": "사키리",
+  "nameAlt": "Sakiri",
+  "nameCn": "早霧",
+  "nameJp": "早霧",
+  "order": 6,
+  "positions": [
+   "버프형"
+  ],
+  "summary": "곉보기에도 실제로도 만만치 않은 에이본의 독보적 존재",
+  "version": "최초 출시",
+  "voiceCn": "차이수진",
+  "voiceEn": "브리아나 니커바커",
+  "voiceJp": "이토 미쿠",
+  "voiceKr": "김나율",
+  "nameCnPy": "zǎo wù",
+  "nameJpRb": "さきり",
+  "synergy": [
+   {
+    "type": "헥스",
+    "text": "에스퍼 사이클 발동 후 12초 내에 목표가 령속성 혹은 주속성 이능력 피해를 받으면, 기존 피해 20%에 해당하는 추가 공격 피해를 1회 추가로 입는다."
+   },
+   {
+    "type": "스코치",
+    "text": "에스퍼 사이클 발동 시 목표가 15초간 스코치 상태에 빠지고, 지속 시간 동안 지속 피해를 입는다.",
+    "role": "강화"
+   },
+   {
+    "type": "디스코드",
+    "text": "목표에 노바와 스코치 효과가 모두 적용 중일 때, 붕괴 수치를 일정 비율 차감한다."
+   }
+  ],
+  "videos": [
+   {
+    "title": "사키리 캐릭터 PV · 꼬마 대식가의 등장",
+    "url": "https://www.youtube.com/watch?v=Z7ct_4Kji7E",
+    "date": "2026-04-03"
+   },
+   {
+    "title": "PV Ver.1",
+    "url": "https://www.youtube.com/shorts/_VyUDbDZSvA",
+    "type": "short",
+    "date": "2026-04-03"
+   },
+   {
+    "title": "PV Ver.2",
+    "url": "https://www.youtube.com/shorts/AKk-hbqthXU",
+    "type": "short",
+    "date": "2026-04-03"
+   },
+   {
+    "title": "첫인상",
+    "url": "https://www.youtube.com/shorts/QB0HUjrQty8",
+    "type": "short",
+    "date": "2026-04-05"
+   },
+   {
+    "title": "수용 훈련",
+    "url": "https://www.youtube.com/shorts/mKd_HcwSDkw",
+    "type": "short",
+    "date": "2026-04-05"
+   },
+   {
+    "title": "캐릭터 영상 · 공생 테스트",
+    "url": "https://www.youtube.com/shorts/RhM2Mj49JaE",
+    "type": "short",
+    "date": "2026-01-08"
+   },
+   {
+    "title": "헤테로 시티의 일상",
+    "url": "https://www.youtube.com/shorts/-CFAhR6F0nE",
+    "type": "short",
+    "date": "2025-01-08"
+   }
+  ]
+ },
+ "p04": {
+  "ability": "천 개의 날과 눈",
+  "affiliation": "에이본 골동품 가게",
+  "ark": "액체",
+  "birthday": "1월 19일",
+  "cardX": 36.3,
+  "cardY": -3.3,
+  "cardZoom": 1.75,
+  "element": "암",
+  "image": "/_blob/829a9685ed7c83d96d4f740f21af7670",
+  "imageFile": "daffodill_image.webp",
+  "name": "다포딜",
+  "nameAlt": "Daffodill",
+  "nameCn": "達芬蒂爾",
+  "nameJp": "ダフォディール",
+  "order": 3,
+  "positions": [
+   "서브 딜러"
+  ],
+  "summary": "말수 적고 무뚝뚝한 「에이본」 전속 보디가드",
+  "version": "최초 출시",
+  "voiceCn": "천옌이",
+  "voiceEn": "나탈리 반시스틴",
+  "voiceJp": "오오하라 사야카",
+  "nameCnPy": "dá fēn dì ěr",
+  "voiceKr": "이명호",
+  "synergy": [
+   {
+    "type": "스코치",
+    "text": "에스퍼 사이클 발동 시 목표가 15초간 스코치 상태에 빠지고, 지속 시간 동안 지속 피해를 입는다."
+   },
+   {
+    "type": "노바",
+    "text": "에스퍼 사이클 발동 시 목표가 5초간 노바 상태에 빠진다. 해당 상태 종료 시 목표는 강력한 정신 피해를 1회 입는다."
+   },
+   {
+    "type": "디스코드",
+    "text": "목표에 노바와 스코치 효과가 모두 적용 중일 때, 붕괴 수치를 일정 비율 차감한다.",
+    "role": "강화"
+   }
+  ],
+  "videos": [
+   {
+    "title": "첫인상",
+    "url": "https://www.youtube.com/shorts/X9vxa1gjYV8",
+    "type": "short",
+    "date": "2026-04-09"
+   },
+   {
+    "title": "수용 훈련",
+    "url": "https://www.youtube.com/shorts/HtxsFsgyrR0",
+    "type": "short",
+    "date": "2026-04-09"
+   },
+   {
+    "title": "캐릭터 영상 · 공생 테스트",
+    "url": "https://www.youtube.com/shorts/wKXMmi_Av-A",
+    "type": "short",
+    "date": "2026-01-04"
+   }
+  ]
+ },
+ "p05": {
+  "ability": "안혼 미사",
+  "affiliationPath": [
+   "써클",
+   "이상 관리국",
+   "단속 기동대/E.T.D",
+   "E.T.D 4팀"
+  ],
+  "ark": "액체",
+  "birthday": "6월 26일",
+  "cardX": 55.8,
+  "cardY": 14.6,
+  "cardZoom": 1.99,
+  "element": "암",
+  "image": "/_blob/19cbc922995a76f61f73995fe5e0ca14",
+  "imageFile": "lacrimosa_image.webp",
+  "name": "라크리모사",
+  "nameAlt": "Lacrimosa",
+  "nameCn": "安魂曲",
+  "nameJp": "レクイエム",
+  "order": 17,
+  "positions": [
+   "메인 딜러"
+  ],
+  "summary": "이상 관리국 직원 중 시설 보수 요청 최다 기록 보유자",
+  "version": "1.1",
+  "voiceCn": "옌닝",
+  "voiceEn": "바라카 메이",
+  "voiceJp": "나가나와 마리아",
+  "voiceKr": "김보나",
+  "zoom": 1.2,
+  "zoomX": 57,
+  "zoomY": 30,
+  "nameCnPy": "ān hún qǔ",
+  "synergy": [
+   {
+    "type": "스코치",
+    "text": "에스퍼 사이클 발동 시 목표가 15초간 스코치 상태에 빠지고, 지속 시간 동안 지속 피해를 입는다."
+   },
+   {
+    "type": "노바",
+    "text": "에스퍼 사이클 발동 시 목표가 5초간 노바 상태에 빠진다. 해당 상태 종료 시 목표는 강력한 정신 피해를 1회 입는다."
+   },
+   {
+    "type": "디스코드",
+    "text": "목표에 노바와 스코치 효과가 모두 적용 중일 때, 붕괴 수치를 일정 비율 차감한다.",
+    "role": "강화"
+   }
+  ],
+  "videos": [
+   {
+    "title": "라크리모사 EP · 100% Crimson Solver",
+    "url": "https://www.youtube.com/watch?v=JDDFo49_tQE",
+    "date": "2026-06-03"
+   },
+   {
+    "title": "라크리모사 캐릭터 PV · 광고 촬영 중!",
+    "url": "https://www.youtube.com/watch?v=NHOBpU_X04w",
+    "date": "2026-05-31"
+   },
+   {
+    "title": "라크리모사 캐릭터 애니메이션 · 잘 자요, 나의 다정한 별빛",
+    "url": "https://www.youtube.com/watch?v=BB61OsdgHlI",
+    "date": "2026-06-02"
+   },
+   {
+    "title": "캐릭터 쇼케이스 · 라크리모사",
+    "url": "https://www.youtube.com/watch?v=KmVGrJIQ1VQ",
+    "date": "2026-05-30"
+   },
+   {
+    "title": "헤테로 기록 · 라크리모사 코스튬 전시",
+    "url": "https://www.youtube.com/watch?v=eX6VqMPhZ2Y",
+    "date": "2026-06-05"
+   },
+   {
+    "title": "첫인상",
+    "url": "https://www.youtube.com/shorts/IRJ-9EehXNs",
+    "type": "short",
+    "date": "2026-05-30"
+   },
+   {
+    "title": "수용 훈련",
+    "url": "https://www.youtube.com/shorts/VtfMyyUq8xI",
+    "type": "short",
+    "date": "2026-05-30"
+   },
+   {
+    "title": "코스튬 쇼츠",
+    "url": "https://www.youtube.com/shorts/eq16L37PTVk",
+    "type": "short",
+    "date": "2026-06-10"
+   },
+   {
+    "title": "헤테로 시티의 일상",
+    "url": "https://www.youtube.com/shorts/c8DFV0Mhw2E",
+    "type": "short",
+    "date": "2025-01-06"
+   },
+   {
+    "title": "토마토~ 100%~ 맛있는~ 100%",
+    "url": "https://www.youtube.com/shorts/9akSYS-ej2A",
+    "type": "short",
+    "date": "2026-05-31"
+   }
+  ],
+  "themes": [
+   {
+    "title": "라크리모사 EP | 100% Crimson Solver",
+    "yt": "JDDFo49_tQE"
+   }
+  ]
+ },
+ "p06": {
+  "ability": "신의 대적자",
+  "affiliationPath": [
+   "써클",
+   "이상 관리국",
+   "단속 기동대/E.T.D",
+   "E.T.D 4팀"
+  ],
+  "ark": "결합",
+  "birthday": "10월 31일",
+  "cardX": 48,
+  "cardY": 4.4,
+  "cardZoom": 2.1,
+  "element": "혼",
+  "image": "/_blob/c3217256649feadecb84bb6e9bc30583",
+  "imageFile": "fadia_image.webp",
+  "name": "파디아",
+  "nameAlt": "Fadia",
+  "nameCn": "法帝娅",
+  "nameJp": "ファルディーヤ",
+  "order": 12,
+  "positions": [
+   "생존형"
+  ],
+  "realName": "파디아 리에니에 → 파디아·DD",
+  "realNameCn": "法帝娅·利尔尼亚 → 法帝娅·DD",
+  "realNameEn": "Fadia Lirnia → Fadia DD",
+  "realNameJp": "ファルディーヤ・リルニア → ファルディーヤ・DD",
+  "summary": "위험하면서도 매력적인 E.T.D 멤버, 국장의 알 수 없는 인선 기준을 보여주는 대표적 인물",
+  "version": "최초 출시",
+  "voiceCn": "페이즈잉",
+  "voiceEn": "앤버 리 코너스",
+  "voiceJp": "신도 케이",
+  "voiceKr": "조현정",
+  "nameCnPy": "fǎ dì yà",
+  "synergy": [
+   {
+    "type": "노바",
+    "text": "에스퍼 사이클 발동 시 목표가 5초간 노바 상태에 빠진다. 해당 상태 종료 시 목표는 강력한 정신 피해를 1회 입는다.",
+    "role": "강화"
+   },
+   {
+    "type": "스테인",
+    "text": "에스퍼 사이클 발동 후 12초 내에 목표가 혼속성 또는 상속성 이능력 피해를 받으면, 받는 피해량이 20% 증가한다."
+   },
+   {
+    "type": "디스코드",
+    "text": "목표에 노바와 스코치 효과가 모두 적용 중일 때, 붕괴 수치를 일정 비율 차감한다."
+   }
+  ],
+  "videos": [
+   {
+    "title": "파디아 캐릭터 PV · 욕망의 사육자",
+    "url": "https://www.youtube.com/watch?v=yzpAYsANXpY",
+    "date": "2026-04-10"
+   },
+   {
+    "title": "PV Ver.1",
+    "url": "https://www.youtube.com/shorts/X6azp0F5vwI",
+    "type": "short",
+    "date": "2026-04-10"
+   },
+   {
+    "title": "PV Ver.2",
+    "url": "https://www.youtube.com/shorts/aPTtUniu63E",
+    "type": "short",
+    "date": "2026-04-10"
+   },
+   {
+    "title": "첫인상",
+    "url": "https://www.youtube.com/shorts/cR-BOnMBJww",
+    "type": "short",
+    "date": "2026-04-11"
+   },
+   {
+    "title": "수용 훈련",
+    "url": "https://www.youtube.com/shorts/uUdOXT2E5sc",
+    "type": "short",
+    "date": "2026-04-11"
+   },
+   {
+    "title": "캐릭터 영상 · 공생 테스트",
+    "url": "https://www.youtube.com/shorts/3-4rDhlGuzY",
+    "type": "short",
+    "date": "2026-01-12"
+   }
+  ]
+ },
+ "p07": {
+  "ability": "판결과 가을",
+  "affiliationPath": [
+   "써클",
+   "이상 관리국",
+   "단속 기동대/E.T.D",
+   "E.T.D 4팀"
+  ],
+  "ark": "결합",
+  "birthday": "11월 23일",
+  "cardX": 63,
+  "cardY": 2.1,
+  "cardZoom": 1.6,
+  "element": "주",
+  "image": "/_blob/4c3a90a95d3ef42e5fab0c7818767a95",
+  "imageFile": "baicang_image.webp",
+  "name": "백장",
+  "nameAlt": "Baicang",
+  "nameCn": "白藏",
+  "nameJp": "白藏",
+  "order": 5,
+  "positions": [
+   "메인 딜러"
+  ],
+  "summary": "「가장 대장 같지 않은 대장」 순위 상위권에 있는 E.T.D 4팀 대장",
+  "version": "최초 출시",
+  "voiceCn": "쌍위쩌",
+  "voiceEn": "그리핀 번",
+  "voiceJp": "나카무라 유이치",
+  "voiceKr": "이명호",
+  "nameCnPy": "bái cāng",
+  "nameJpRb": "ばいざん",
+  "synergy": [
+   {
+    "type": "헥스",
+    "text": "에스퍼 사이클 발동 후 12초 내에 목표가 령속성 혹은 주속성 이능력 피해를 받으면, 기존 피해 20%에 해당하는 추가 공격 피해를 1회 추가로 입는다."
+   },
+   {
+    "type": "스코치",
+    "text": "에스퍼 사이클 발동 시 목표가 15초간 스코치 상태에 빠지고, 지속 시간 동안 지속 피해를 입는다.",
+    "role": "강화"
+   },
+   {
+    "type": "디스코드",
+    "text": "목표에 노바와 스코치 효과가 모두 적용 중일 때, 붕괴 수치를 일정 비율 차감한다."
+   }
+  ],
+  "videos": [
+   {
+    "title": "첫인상",
+    "url": "https://www.youtube.com/shorts/tM9gZiy4Nqg",
+    "type": "short",
+    "date": "2026-04-08"
+   },
+   {
+    "title": "수용 훈련",
+    "url": "https://www.youtube.com/shorts/oNc8iJptPsU",
+    "type": "short",
+    "date": "2026-04-08"
+   },
+   {
+    "title": "캐릭터 영상 · 공생 테스트",
+    "url": "https://www.youtube.com/shorts/Nhc3kJiTZYQ",
+    "type": "short",
+    "date": "2026-01-06"
+   }
+  ]
+ },
+ "p08": {
+  "ability": "쇠락과 번영의 조례",
+  "affiliation": "스테리 익스프레스",
+  "ark": "고체",
+  "birthday": "7월 24일",
+  "cardX": 36.4,
+  "cardY": 1.7,
+  "cardZoom": 2.1,
+  "element": "령",
+  "image": "/_blob/80b74b3af3bb647d715dcc85bdfeac91",
+  "imageFile": "jiuyuan_image.webp",
+  "name": "구원",
+  "nameAlt": "Jiuyuan",
+  "nameCn": "九原",
+  "nameJp": "九原",
+  "order": 2,
+  "positions": [
+   "서브 딜러"
+  ],
+  "summary": "다재다능하고 예측 불허한 스테리 엘리트 배송원 겸 「점장 대리」",
+  "version": "최초 출시",
+  "voiceCn": "장안치",
+  "voiceEn": "바라카 메이",
+  "voiceJp": "타나카 리에",
+  "voiceKr": "방시우",
+  "nameCnPy": "jiǔ yuán",
+  "nameJpRb": "じょえん",
+  "synergy": [
+   {
+    "type": "블라썸",
+    "text": "에스퍼 사이클 발동 시 목표 근처에 「창조의 줄기」가 1개 생겨나 「창조의 꽃」 5송이를 피운다. 2초마다 「창조의 꽃」이 사정거리 내의 목표를 향해 차례로 날아가 폭발해 광역 피해를 입힌다. 필드에는 최대 3개의 「창조의 줄기」가 동시에 존재할 수 있다.",
+    "role": "강화"
+   },
+   {
+    "type": "헥스",
+    "text": "에스퍼 사이클 발동 후 12초 내에 목표가 령속성 혹은 주속성 이능력 피해를 받으면, 기존 피해 20%에 해당하는 추가 공격 피해를 1회 추가로 입는다."
+   },
+   {
+    "type": "차지",
+    "text": "「창조의 꽃」이 레모라 상태의 목표 명중 시, 현재 출전한 캐릭터가 울트에너지를 10만큼 추가로 획득한다."
+   }
+  ],
+  "videos": [
+   {
+    "title": "구원 캐릭터 PV · 임무 완수",
+    "url": "https://www.youtube.com/watch?v=wfo4JGfCfv0",
+    "date": "2026-03-26"
+   },
+   {
+    "title": "PV Ver.1",
+    "url": "https://www.youtube.com/shorts/0hOdpPS8u8w",
+    "type": "short",
+    "date": "2026-03-26"
+   },
+   {
+    "title": "PV Ver.2",
+    "url": "https://www.youtube.com/shorts/eEXwYdq9U4Y",
+    "type": "short",
+    "date": "2026-03-26"
+   },
+   {
+    "title": "첫인상",
+    "url": "https://www.youtube.com/shorts/9_LDo28yN1w",
+    "type": "short",
+    "date": "2026-03-27"
+   },
+   {
+    "title": "수용 훈련",
+    "url": "https://www.youtube.com/shorts/RJykNfjDzwY",
+    "type": "short",
+    "date": "2026-03-27"
+   },
+   {
+    "title": "캐릭터 영상 · 공생 테스트",
+    "url": "https://www.youtube.com/shorts/deDb5-bnuVc",
+    "type": "short",
+    "date": "2026-01-14"
+   }
+  ]
+ },
+ "p09": {
+  "ability": "얽매인 방랑자",
+  "affiliation": "스테리 익스프레스",
+  "ark": "플라스마",
+  "birthday": "8월 29일",
+  "cardX": 37.3,
+  "cardY": 0,
+  "cardZoom": 2.05,
+  "element": "상",
+  "image": "/_blob/88125d6d73bb1b876c81b5b68c42b0e5",
+  "imageFile": "hathor_image.webp",
+  "name": "하토르",
+  "nameAlt": "Hathor",
+  "nameCn": "哈索尔",
+  "nameJp": "ハソール",
+  "order": 14,
+  "positions": [
+   "서브 딜러"
+  ],
+  "summary": "스테리의 엘리트 배송원, 말수 적고 무뚝뚝한 라이더, 긴급 배송 담당 1순위",
+  "version": "최초 출시",
+  "voiceCn": "훙하이톈",
+  "voiceEn": "알레그라 클라크",
+  "voiceJp": "이치노세 카나",
+  "voiceKr": "이다은",
+  "nameCnPy": "hā suǒ ěr",
+  "synergy": [
+   {
+    "type": "레모라",
+    "text": "에스퍼 사이클 발동 시 목표가 5초간 레모라 상태에 빠지고, 이동 및 공격 속도가 감소한다. 속도는 시간이 지나며 점차 회복되며, 레모라 상태에 자주 진입할수록 정상 상태로의 회복이 빨라진다.",
+    "role": "강화"
+   },
+   {
+    "type": "스테인",
+    "text": "에스퍼 사이클 발동 후 12초 내에 목표가 혼속성 또는 상속성 이능력 피해를 받으면, 받는 피해량이 20% 증가한다."
+   },
+   {
+    "type": "차지",
+    "text": "「창조의 꽃」이 레모라 상태의 목표 명중 시, 현재 출전한 캐릭터가 울트에너지를 10만큼 추가로 획득한다."
+   }
+  ],
+  "videos": [
+   {
+    "title": "첫인상",
+    "url": "https://www.youtube.com/shorts/VjneSgqFFkk",
+    "type": "short",
+    "date": "2026-03-28"
+   },
+   {
+    "title": "수용 훈련",
+    "url": "https://www.youtube.com/shorts/lFlnmMo67Mg",
+    "type": "short",
+    "date": "2026-03-28"
+   },
+   {
+    "title": "캐릭터 영상 · 공생 테스트",
+    "url": "https://www.youtube.com/shorts/DeMPmNUyMKA",
+    "type": "short",
+    "date": "2026-01-20"
+   }
+  ]
+ },
+ "p10": {
+  "ability": "이슬의 세계",
+  "affiliationPath": [
+   "6대 가문",
+   "드보르자크 가문"
+  ],
+  "ark": "기체",
+  "birthday": "2월 28일",
+  "cardX": 44.2,
+  "cardY": -1.5,
+  "cardZoom": 1.8,
+  "element": "빛",
+  "image": "/_blob/5f8e327bf732a9139d5c32b575507f2c",
+  "imageFile": "chiz_image.webp",
+  "name": "치즈",
+  "nameAlt": "Chiz",
+  "nameCn": "小吱",
+  "nameJp": "ちぃちゃん",
+  "order": 11,
+  "positions": [
+   "메인 딜러"
+  ],
+  "summary": "「핑크퍼스 은행」의 홀 매니저",
+  "version": "최초 출시",
+  "voiceCn": "쩌링",
+  "voiceEn": "앨리스 히모라",
+  "voiceJp": "코하라 코노미",
+  "voiceKr": "권다예",
+  "nameCnPy": "xiǎo zī",
+  "synergy": [
+   {
+    "type": "레모라",
+    "text": "에스퍼 사이클 발동 시 목표가 5초간 레모라 상태에 빠지고, 이동 및 공격 속도가 감소한다. 속도는 시간이 지나며 점차 회복되며, 레모라 상태에 자주 진입할수록 정상 상태로의 회복이 빨라진다."
+   },
+   {
+    "type": "블라썸",
+    "text": "에스퍼 사이클 발동 시 목표 근처에 「창조의 줄기」가 1개 생겨나 「창조의 꽃」 5송이를 피운다. 2초마다 「창조의 꽃」이 사정거리 내의 목표를 향해 차례로 날아가 폭발해 광역 피해를 입힌다. 필드에는 최대 3개의 「창조의 줄기」가 동시에 존재할 수 있다."
+   },
+   {
+    "type": "차지",
+    "text": "「창조의 꽃」이 레모라 상태의 목표 명중 시, 현재 출전한 캐릭터가 울트에너지를 10만큼 추가로 획득한다.",
+    "role": "강화"
+   }
+  ],
+  "videos": [
+   {
+    "title": "치즈 EP · Afterglow",
+    "url": "https://www.youtube.com/watch?v=e7xuybqWwBQ",
+    "date": "2026-04-13"
+   },
+   {
+    "title": "수용 훈련",
+    "url": "https://www.youtube.com/shorts/SKCo186702Y",
+    "type": "short",
+    "date": "2026-04-14"
+   },
+   {
+    "title": "캐릭터 영상 · 공생 테스트",
+    "url": "https://www.youtube.com/shorts/Ggeu5yMk2f8",
+    "type": "short",
+    "date": "2026-01-23"
+   }
+  ],
+  "themes": [
+   {
+    "title": "치즈 EP | Afterglow",
+    "yt": "e7xuybqWwBQ"
+   }
+  ]
+ },
+ "p11": {
+  "ability": "두이노의 비가",
+  "affiliation": "에이본 골동품 가게",
+  "ark": "고체",
+  "birthday": "12월 20일",
+  "cardX": 29.4,
+  "cardY": -3,
+  "cardZoom": 1.85,
+  "element": "빛",
+  "image": "/_blob/2b99d37f7521b4de7cb775d62b2c70c1",
+  "imageFile": "hotori_image.webp",
+  "name": "호토리",
+  "nameAlt": "Hotori",
+  "nameCn": "浔",
+  "nameJp": "潯",
+  "order": 16,
+  "positions": [
+   "서브 딜러"
+  ],
+  "realName": "츠키노키 호토리",
+  "realNameCn": "月退 浔",
+  "realNameEn": "Tsukinoki Hotori",
+  "realNameJp": "月退 潯",
+  "summary": "안목이 그리 뛰어나지는 않은 것 같은, 하루 종일 술에 젖어 있는 에이본 점주",
+  "version": "1.0",
+  "voiceCn": "두칭칭",
+  "voiceEn": "린지 셸퍼드",
+  "voiceJp": "이토 시즈카",
+  "voiceKr": "이지현",
+  "nameCnPy": "xún",
+  "nameJpRb": "ほとり",
+  "synergy": [
+   {
+    "type": "레모라",
+    "text": "에스퍼 사이클 발동 시 목표가 5초간 레모라 상태에 빠지고, 이동 및 공격 속도가 감소한다. 속도는 시간이 지나며 점차 회복되며, 레모라 상태에 자주 진입할수록 정상 상태로의 회복이 빨라진다."
+   },
+   {
+    "type": "블라썸",
+    "text": "에스퍼 사이클 발동 시 목표 근처에 「창조의 줄기」가 1개 생겨나 「창조의 꽃」 5송이를 피운다. 2초마다 「창조의 꽃」이 사정거리 내의 목표를 향해 차례로 날아가 폭발해 광역 피해를 입힌다. 필드에는 최대 3개의 「창조의 줄기」가 동시에 존재할 수 있다.",
+    "role": "강화"
+   },
+   {
+    "type": "차지",
+    "text": "「창조의 꽃」이 레모라 상태의 목표 명중 시, 현재 출전한 캐릭터가 울트에너지를 10만큼 추가로 획득한다."
+   }
+  ],
+  "videos": [
+   {
+    "title": "호토리 EP · 어긋난 시간",
+    "url": "https://www.youtube.com/watch?v=9e5E90IkP_0",
+    "date": "2026-05-13"
+   },
+   {
+    "title": "호토리 캐릭터 PV · 잔에 깃든 추억",
+    "url": "https://www.youtube.com/watch?v=9FeTzU6aa3Q",
+    "date": "2026-05-11"
+   },
+   {
+    "title": "호토리 캐릭터 애니메이션 · 회중시계 하나로 내다보는 시간의 전경",
+    "url": "https://www.youtube.com/watch?v=prGdqBWoOg0",
+    "date": "2026-05-06"
+   },
+   {
+    "title": "캐릭터 쇼케이스 · 호토리",
+    "url": "https://www.youtube.com/watch?v=Mgb3VAz9PS0",
+    "date": "2026-05-08"
+   },
+   {
+    "title": "헤테로 리포트 · 호토리 캐릭터 코스튬 전시",
+    "url": "https://www.youtube.com/watch?v=wc7Q77Jq4K0",
+    "date": "2026-05-14"
+   },
+   {
+    "title": "PV Ver.1",
+    "url": "https://www.youtube.com/shorts/xYjP8dxeBnA",
+    "type": "short",
+    "date": "2026-05-15"
+   },
+   {
+    "title": "PV Ver.2",
+    "url": "https://www.youtube.com/shorts/GNrNWAC8JrA",
+    "type": "short",
+    "date": "2026-05-15"
+   },
+   {
+    "title": "PV Ver.3",
+    "url": "https://www.youtube.com/shorts/KQVqi3P8gDg",
+    "type": "short",
+    "date": "2026-05-15"
+   },
+   {
+    "title": "PV Ver.4",
+    "url": "https://www.youtube.com/shorts/O53Sr5WEmpA",
+    "type": "short",
+    "date": "2026-05-15"
+   },
+   {
+    "title": "첫인상",
+    "url": "https://www.youtube.com/shorts/KpgzZA00BlI",
+    "type": "short",
+    "date": "2026-05-09"
+   },
+   {
+    "title": "수용 훈련",
+    "url": "https://www.youtube.com/shorts/yr0AFlNr-xw",
+    "type": "short",
+    "date": "2026-05-09"
+   },
+   {
+    "title": "흐르는 시간, 흩날리는 눈꽃 · 인게임 영상",
+    "url": "https://www.youtube.com/shorts/O3cshg7XSw0",
+    "type": "short",
+    "date": "2026-05-14"
+   }
+  ],
+  "themes": [
+   {
+    "title": "호토리 EP | 어긋난 시간",
+    "yt": "9e5E90IkP_0"
+   }
+  ]
+ },
+ "p12": {
+  "ability": "피네간의 경야",
+  "affiliation": "에이본 골동품 가게",
+  "ark": "액체",
+  "birthday": "10월 7일",
+  "cardX": 49.5,
+  "cardY": 0,
+  "cardZoom": 1.85,
+  "element": "빛",
+  "image": "/_blob/9b83541e35d28190523fcde3256b05cd",
+  "imageFile": "edgar_image.webp",
+  "name": "에드가",
+  "nameAlt": "Edgar",
+  "nameCn": "埃德嘉",
+  "nameJp": "エドガー",
+  "order": 9,
+  "positions": [
+   "생존형"
+  ],
+  "summary": "머리가 비상하며 어린아이처럼 보인다. 실제로도 아직 어리다.",
+  "version": "최초 출시",
+  "voiceCn": "쓰바이",
+  "voiceEn": "케이시 몬질로",
+  "voiceJp": "산페이 유코",
+  "voiceKr": "장채연",
+  "nameCnPy": "āi dé jiā",
+  "synergy": [
+   {
+    "type": "레모라",
+    "text": "에스퍼 사이클 발동 시 목표가 5초간 레모라 상태에 빠지고, 이동 및 공격 속도가 감소한다. 속도는 시간이 지나며 점차 회복되며, 레모라 상태에 자주 진입할수록 정상 상태로의 회복이 빨라진다."
+   },
+   {
+    "type": "블라썸",
+    "text": "에스퍼 사이클 발동 시 목표 근처에 「창조의 줄기」가 1개 생겨나 「창조의 꽃」 5송이를 피운다. 2초마다 「창조의 꽃」이 사정거리 내의 목표를 향해 차례로 날아가 폭발해 광역 피해를 입힌다. 필드에는 최대 3개의 「창조의 줄기」가 동시에 존재할 수 있다."
+   },
+   {
+    "type": "차지",
+    "text": "「창조의 꽃」이 레모라 상태의 목표 명중 시, 현재 출전한 캐릭터가 울트에너지를 10만큼 추가로 획득한다.",
+    "role": "강화"
+   }
+  ],
+  "videos": [
+   {
+    "title": "첫인상",
+    "url": "https://www.youtube.com/shorts/awKuIGgeAj8",
+    "type": "short",
+    "date": "2026-03-31"
+   },
+   {
+    "title": "수용 훈련",
+    "url": "https://www.youtube.com/shorts/stClLR6vPGs",
+    "type": "short",
+    "date": "2026-03-31"
+   },
+   {
+    "title": "캐릭터 영상 · 공생 테스트",
+    "url": "https://www.youtube.com/shorts/62VlunY7E84",
+    "type": "short",
+    "date": "2026-01-26"
+   }
+  ]
+ },
+ "p13": {
+  "ability": "아야타나",
+  "affiliation": "에이본 골동품 가게",
+  "ark": "결합",
+  "birthday": "9월 25일",
+  "cardX": 46.2,
+  "cardY": 6.4,
+  "cardZoom": 2.1,
+  "element": "주",
+  "image": "/_blob/d09d5d2a16de52152bb0f759fd35603a",
+  "imageFile": "adler_image.webp",
+  "name": "아들러",
+  "nameAlt": "Adler",
+  "nameCn": "阿德勒",
+  "nameJp": "アドレー",
+  "order": 8,
+  "positions": [
+   "생존형"
+  ],
+  "realName": "알로이스 V. 아들러",
+  "realNameCn": "阿洛伊斯·V·阿德勒",
+  "realNameEn": "Alois V. Adler",
+  "realNameJp": "アロイス・V・アドレー",
+  "summary": "에이본 사람들과 이웃의 신뢰를 한 몸에 받는 완벽한 집사",
+  "version": "최초 출시",
+  "voiceCn": "왕위항",
+  "voiceEn": "제이콩 크레이너",
+  "voiceJp": "모리카와 토시유키",
+  "voiceKr": "심규혁",
+  "nameCnPy": "ā dé lè",
+  "synergy": [
+   {
+    "type": "헥스",
+    "text": "에스퍼 사이클 발동 후 12초 내에 목표가 령속성 혹은 주속성 이능력 피해를 받으면, 기존 피해 20%에 해당하는 추가 공격 피해를 1회 추가로 입는다."
+   },
+   {
+    "type": "스코치",
+    "text": "에스퍼 사이클 발동 시 목표가 15초간 스코치 상태에 빠지고, 지속 시간 동안 지속 피해를 입는다.",
+    "role": "강화"
+   },
+   {
+    "type": "디스코드",
+    "text": "목표에 노바와 스코치 효과가 모두 적용 중일 때, 붕괴 수치를 일정 비율 차감한다."
+   }
+  ],
+  "videos": [
+   {
+    "title": "첫인상",
+    "url": "https://www.youtube.com/shorts/VRWvj8r3VGQ",
+    "type": "short",
+    "date": "2026-03-30"
+   },
+   {
+    "title": "수용 훈련",
+    "url": "https://www.youtube.com/shorts/F-vdEmlQFyc",
+    "type": "short",
+    "date": "2026-03-30"
+   },
+   {
+    "title": "캐릭터 영상 · 공생 테스트",
+    "url": "https://www.youtube.com/shorts/RADD4Nob2hY",
+    "type": "short",
+    "date": "2026-01-31"
+   }
+  ]
+ },
+ "p14": {
+  "ability": "고양이 재채기",
+  "affiliationPath": [
+   "써클",
+   "이상 관리국",
+   "수용 행동팀/C.S.U",
+   "C.S.U 2팀"
+  ],
+  "ark": "액체",
+  "birthday": "6월 1일",
+  "cardX": 56.4,
+  "cardY": -1.3,
+  "cardZoom": 1.6,
+  "element": "령",
+  "image": "/_blob/a9056395b8587a849a3c94812bef4ef7",
+  "imageFile": "mint_image.webp",
+  "name": "민트",
+  "nameAlt": "Mint",
+  "nameCn": "薄荷",
+  "nameJp": "ミント",
+  "order": 4,
+  "positions": [
+   "메인 딜러"
+  ],
+  "summary": "평가를 매길 수 있다면, 수용팀 내에서 「이상에게 가장 많이 속은」 사람",
+  "version": "최초 출시",
+  "voiceCn": "천위",
+  "voiceEn": "브리아나 니커바커",
+  "voiceJp": "키토 아카리",
+  "voiceKr": "성예원",
+  "nameCnPy": "bò hé",
+  "synergy": [
+   {
+    "type": "블라썸",
+    "text": "에스퍼 사이클 발동 시 목표 근처에 「창조의 줄기」가 1개 생겨나 「창조의 꽃」 5송이를 피운다. 2초마다 「창조의 꽃」이 사정거리 내의 목표를 향해 차례로 날아가 폭발해 광역 피해를 입힌다. 필드에는 최대 3개의 「창조의 줄기」가 동시에 존재할 수 있다.",
+    "role": "강화"
+   },
+   {
+    "type": "헥스",
+    "text": "에스퍼 사이클 발동 후 12초 내에 목표가 령속성 혹은 주속성 이능력 피해를 받으면, 기존 피해 20%에 해당하는 추가 공격 피해를 1회 추가로 입는다."
+   },
+   {
+    "type": "차지",
+    "text": "「창조의 꽃」이 레모라 상태의 목표 명중 시, 현재 출전한 캐릭터가 울트에너지를 10만큼 추가로 획득한다."
+   }
+  ],
+  "videos": [
+   {
+    "title": "민트 캐릭터 PV · 완벽한 하루는 잠(못) 깨는 아침부터",
+    "url": "https://www.youtube.com/watch?v=ujcTbDDb3W4",
+    "date": "2026-02-06"
+   },
+   {
+    "title": "첫인상",
+    "url": "https://www.youtube.com/shorts/mwnhGn5khHk",
+    "type": "short",
+    "date": "2026-04-01"
+   },
+   {
+    "title": "수용 훈련",
+    "url": "https://www.youtube.com/shorts/87JjAZaSmko",
+    "type": "short",
+    "date": "2026-04-01"
+   },
+   {
+    "title": "캐릭터 영상 · 공생 테스트",
+    "url": "https://www.youtube.com/shorts/oDQdUMFkkBs",
+    "type": "short",
+    "date": "2026-02-02"
+   }
+  ]
+ },
+ "p15": {
+  "ability": "파우스트",
+  "affiliationPath": [
+   "써클",
+   "이상 관리국",
+   "단속 기동대/E.T.D",
+   "E.T.D 4팀"
+  ],
+  "ark": "기체",
+  "birthday": "1월 10일",
+  "cardX": 41.2,
+  "cardY": 0,
+  "cardZoom": 1.6,
+  "element": "상",
+  "image": "/_blob/5048d8b7f2fe29cde4c03b493c524966",
+  "imageFile": "skia_image.webp",
+  "name": "스키아",
+  "nameAlt": "Skia",
+  "nameCn": "翳",
+  "nameJp": "翳",
+  "order": 7,
+  "positions": [
+   "메인 딜러",
+   "서브 딜러"
+  ],
+  "summary": "항상 E.T.D 4팀의 대장으로 오해받는 부대장",
+  "version": "최초 출시",
+  "voiceCn": "류위쉬안",
+  "voiceEn": "빌 버츠",
+  "voiceJp": "스기타 토모카즈",
+  "voiceKr": "이동훈",
+  "nameCnPy": "yì",
+  "nameJpRb": "えい",
+  "synergy": [
+   {
+    "type": "레모라",
+    "text": "에스퍼 사이클 발동 시 목표가 5초간 레모라 상태에 빠지고, 이동 및 공격 속도가 감소한다. 속도는 시간이 지나며 점차 회복되며, 레모라 상태에 자주 진입할수록 정상 상태로의 회복이 빨라진다.",
+    "role": "강화"
+   },
+   {
+    "type": "스테인",
+    "text": "에스퍼 사이클 발동 후 12초 내에 목표가 혼속성 또는 상속성 이능력 피해를 받으면, 받는 피해량이 20% 증가한다."
+   },
+   {
+    "type": "차지",
+    "text": "「창조의 꽃」이 레모라 상태의 목표 명중 시, 현재 출전한 캐릭터가 울트에너지를 10만큼 추가로 획득한다."
+   }
+  ],
+  "videos": [
+   {
+    "title": "첫인상",
+    "url": "https://www.youtube.com/shorts/fELWGMpzNE4",
+    "type": "short",
+    "date": "2026-04-06"
+   },
+   {
+    "title": "수용 훈련",
+    "url": "https://www.youtube.com/shorts/q5NUCiCQho8",
+    "type": "short",
+    "date": "2026-04-06"
+   },
+   {
+    "title": "캐릭터 영상 · 공생 테스트",
+    "url": "https://www.youtube.com/shorts/LmWzNPSSMMk",
+    "type": "short",
+    "date": "2026-01-30"
+   }
+  ]
+ },
+ "p16": {
+  "ability": "기이한 은전",
+  "affiliation": "스테리 익스프레스",
+  "ark": "고체",
+  "birthday": "3월 27일",
+  "cardX": 39.4,
+  "cardY": 3,
+  "cardZoom": 2,
+  "element": "혼",
+  "image": "/_blob/a0451d5c016de5bf82be004baea48140",
+  "imageFile": "haniel_image.webp",
+  "name": "하니엘",
+  "nameAlt": "Haniel",
+  "nameCn": "哈尼娅",
+  "nameJp": "ハニア",
+  "order": 13,
+  "positions": [
+   "버프형"
+  ],
+  "realName": "하니엘 크레스웰",
+  "realNameCn": "哈尼娅·克雷斯维尔",
+  "realNameEn": "Haniel Cresswell",
+  "realNameJp": "ハニア・クレースウィル",
+  "summary": "세상을 구하는 미소녀가 되고 싶은 고등학생",
+  "version": "최초 출시",
+  "voiceCn": "쑤쯔우",
+  "voiceEn": "알렉시스 팁턴",
+  "voiceJp": "이와미 마나카",
+  "voiceKr": "김가령",
+  "nameCnPy": "hā ní yà",
+  "synergy": [
+   {
+    "type": "노바",
+    "text": "에스퍼 사이클 발동 시 목표가 5초간 노바 상태에 빠진다. 해당 상태 종료 시 목표는 강력한 정신 피해를 1회 입는다.",
+    "role": "강화"
+   },
+   {
+    "type": "스테인",
+    "text": "에스퍼 사이클 발동 후 12초 내에 목표가 혼속성 또는 상속성 이능력 피해를 받으면, 받는 피해량이 20% 증가한다."
+   },
+   {
+    "type": "디스코드",
+    "text": "목표에 노바와 스코치 효과가 모두 적용 중일 때, 붕괴 수치를 일정 비율 차감한다."
+   }
+  ],
+  "videos": [
+   {
+    "title": "첫인상",
+    "url": "https://www.youtube.com/shorts/P3_Z5drtbdA",
+    "type": "short",
+    "date": "2026-04-02"
+   },
+   {
+    "title": "수용 훈련",
+    "url": "https://www.youtube.com/shorts/OUW7Ac9zF5g",
+    "type": "short",
+    "date": "2026-04-02"
+   },
+   {
+    "title": "캐릭터 영상 · 공생 테스트",
+    "url": "https://www.youtube.com/shorts/3PbRyjjU7Qw",
+    "type": "short",
+    "date": "2026-01-30"
+   }
+  ],
+  "themes": [
+   {
+    "title": "Mayoiuta (迷星叫)(이환 버전)"
+   },
+   {
+    "title": "God knows…",
+    "yt": "elrNHEs1ulU"
+   }
+  ]
+ },
+ "p17": {
+  "ability": "태초에 천지를 분간할 수 있는 자는 아무도 없었다",
+  "affiliationPath": [
+   "써클",
+   "이상 관리국",
+   "단속 기동대/E.T.D",
+   "E.T.D 6팀"
+  ],
+  "ark": "결합",
+  "birthday": "1월 1일",
+  "cardX": 44.1,
+  "cardY": 5.7,
+  "cardZoom": 2.3,
+  "element": "상",
+  "image": "/_blob/521036a07c4d0ee74242d65cf54b4244",
+  "imageFile": "chaos_image.webp",
+  "name": "카오스",
+  "nameAlt": "Chaos",
+  "nameCn": "卡厄斯",
+  "nameJp": "カオス",
+  "order": 18,
+  "positions": [
+   "메인 딜러"
+  ],
+  "realName": "칸라크",
+  "realNameCn": "康拉克",
+  "realNameEn": "Conrak",
+  "realNameJp": "コンラック",
+  "summary": "E.T.D 6팀 현직 대원이자 가장 정직하고 믿음직한 친구",
+  "version": "1.1",
+  "voiceCn": "간쯔치",
+  "voiceEn": "릭 쿠마자와",
+  "voiceJp": "코니시 카츠유키",
+  "voiceKr": "원종준",
+  "nameCnPy": "kǎ è sī",
+  "synergy": [
+   {
+    "type": "레모라",
+    "text": "에스퍼 사이클 발동 시 목표가 5초간 레모라 상태에 빠지고, 이동 및 공격 속도가 감소한다. 속도는 시간이 지나며 점차 회복되며, 레모라 상태에 자주 진입할수록 정상 상태로의 회복이 빨라진다.",
+    "role": "강화"
+   },
+   {
+    "type": "스테인",
+    "text": "에스퍼 사이클 발동 후 12초 내에 목표가 혼속성 또는 상속성 이능력 피해를 받으면, 받는 피해량이 20% 증가한다."
+   },
+   {
+    "type": "차지",
+    "text": "「창조의 꽃」이 레모라 상태의 목표 명중 시, 현재 출전한 캐릭터가 울트에너지를 10만큼 추가로 획득한다."
+   }
+  ],
+  "videos": [
+   {
+    "title": "카오스 EP · Chains of the Dark",
+    "url": "https://www.youtube.com/watch?v=P5nVjvK77L8",
+    "date": "2026-06-24"
+   },
+   {
+    "title": "카오스 캐릭터 PV · 남겨진 선택",
+    "url": "https://www.youtube.com/watch?v=h-9aYm_pHpg",
+    "date": "2026-06-23"
+   },
+   {
+    "title": "캐릭터 쇼케이스 · 카오스",
+    "url": "https://www.youtube.com/watch?v=ZSCYV5nwKEI",
+    "date": "2026-06-19"
+   },
+   {
+    "title": "헤테로 기록 · 카오스 코스튬 전시",
+    "url": "https://www.youtube.com/watch?v=QOI-Eu4SBSM",
+    "date": "2026-06-25"
+   },
+   {
+    "title": "캐릭터 PV Short Ver.1",
+    "url": "https://www.youtube.com/shorts/RqdswFiZRYw",
+    "type": "short",
+    "date": "2026-06-24"
+   },
+   {
+    "title": "캐릭터 PV Short Ver.2",
+    "url": "https://www.youtube.com/shorts/3DgG5i4u6p0",
+    "type": "short",
+    "date": "2026-06-24"
+   },
+   {
+    "title": "첫인상",
+    "url": "https://www.youtube.com/shorts/4t_eU57nfM4",
+    "type": "short",
+    "date": "2026-06-20"
+   },
+   {
+    "title": "수용 훈련",
+    "url": "https://www.youtube.com/shorts/yoHfYLlH8CU",
+    "type": "short",
+    "date": "2026-06-20"
+   },
+   {
+    "title": "코스튬 쇼츠",
+    "url": "https://www.youtube.com/shorts/QhAv1ZJMEMU",
+    "type": "short",
+    "date": "2026-06-29"
+   }
+  ],
+  "themes": [
+   {
+    "title": "카오스 EP | Chains of the Dark",
+    "yt": "P5nVjvK77L8"
+   }
+  ]
+ },
+ "p18": {
+  "ability": "달밤의 적룡",
+  "affiliationPath": [
+   "써클",
+   "이상 관리국",
+   "수용 행동팀/C.S.U",
+   "C.S.U 2팀"
+  ],
+  "ark": "결합",
+  "birthday": "8월 13일",
+  "cardX": 55,
+  "cardY": 9.5,
+  "cardZoom": 1.85,
+  "element": "빛",
+  "image": "/_blob/630d57c813398975e7b6c7a8e62ec657",
+  "imageFile": "shinku_image.webp",
+  "name": "신쿠",
+  "nameAlt": "Shinku",
+  "nameCn": "真紅",
+  "nameJp": "真紅",
+  "order": 19,
+  "positions": [
+   "메인 딜러"
+  ],
+  "summary": "남들과 거리를 두는 무뚝뚝한 행동파",
+  "version": "1.2",
+  "voiceCn": "탕샤팡",
+  "voiceEn": "앤 얇코",
+  "voiceJp": "타도코로 아즈사",
+  "voiceKr": "차영희",
+  "nameCnPy": "zhēn hóng",
+  "nameJpRb": "しんく",
+  "synergy": [
+   {
+    "type": "레모라",
+    "text": "에스퍼 사이클 발동 시 목표가 5초간 레모라 상태에 빠지고, 이동 및 공격 속도가 감소한다. 속도는 시간이 지나며 점차 회복되며, 레모라 상태에 자주 진입할수록 정상 상태로의 회복이 빨라진다."
+   },
+   {
+    "type": "블라썸",
+    "text": "에스퍼 사이클 발동 시 목표 근처에 「창조의 줄기」가 1개 생겨나 「창조의 꽃」 5송이를 피운다. 2초마다 「창조의 꽃」이 사정거리 내의 목표를 향해 차례로 날아가 폭발해 광역 피해를 입힌다. 필드에는 최대 3개의 「창조의 줄기」가 동시에 존재할 수 있다."
+   },
+   {
+    "type": "차지",
+    "text": "「창조의 꽃」이 레모라 상태의 목표 명중 시, 현재 출전한 캐릭터가 울트에너지를 10만큼 추가로 획득한다.",
+    "role": "강화"
+   }
+  ],
+  "videos": [
+   {
+    "title": "신쿠 EP · Whatever It Says",
+    "url": "https://www.youtube.com/watch?v=4JzkNFYx84U",
+    "date": "2026-07-08"
+   },
+   {
+    "title": "신쿠 캐릭터 PV · 꿈의 끝자락",
+    "url": "https://www.youtube.com/watch?v=_58_RuRkIBc",
+    "date": "2026-07-06"
+   },
+   {
+    "title": "신쿠 캐릭터 애니메이션 · 적룡의 휴일",
+    "url": "https://www.youtube.com/watch?v=X-hhjWvGREY",
+    "date": "2026-07-05"
+   },
+   {
+    "title": "캐릭터 쇼케이스 · 신쿠",
+    "url": "https://www.youtube.com/watch?v=gCEDmvPYIDQ",
+    "date": "2026-07-03"
+   },
+   {
+    "title": "헤테로 기록 · 신쿠 코스튬 전시",
+    "url": "https://www.youtube.com/watch?v=RJphqmmSZpI",
+    "date": "2026-07-11"
+   },
+   {
+    "title": "캐릭터 PV Short Ver.1",
+    "url": "https://www.youtube.com/shorts/3-30M12Ckvk",
+    "type": "short",
+    "date": "2026-07-06"
+   },
+   {
+    "title": "캐릭터 PV Short Ver.2",
+    "url": "https://www.youtube.com/shorts/itOZVuHGVaw",
+    "type": "short",
+    "date": "2026-07-06"
+   },
+   {
+    "title": "캐릭터 PV Short Ver.3",
+    "url": "https://www.youtube.com/shorts/4rJjrYuOkVI",
+    "type": "short",
+    "date": "2026-07-06"
+   },
+   {
+    "title": "캐릭터 PV Short Ver.1 (2번째 업로드)",
+    "url": "https://www.youtube.com/shorts/Q_xh7dslqOw",
+    "type": "short",
+    "date": "2026-07-06"
+   },
+   {
+    "title": "캐릭터 PV Short Ver.2 (2번째 업로드)",
+    "url": "https://www.youtube.com/shorts/i-wEgfmua7M",
+    "type": "short",
+    "date": "2026-07-06"
+   },
+   {
+    "title": "캐릭터 PV Short Ver.3 (2번째 업로드)",
+    "url": "https://www.youtube.com/shorts/rV62fggKB7A",
+    "type": "short",
+    "date": "2026-07-06"
+   },
+   {
+    "title": "첫인상",
+    "url": "https://www.youtube.com/shorts/tJ-xezV3k1I",
+    "type": "short",
+    "date": "2026-07-03"
+   },
+   {
+    "title": "수용 훈련",
+    "url": "https://www.youtube.com/shorts/3JThFfEpK7c",
+    "type": "short",
+    "date": "2026-07-03"
+   },
+   {
+    "title": "추억의 파편",
+    "url": "https://www.youtube.com/shorts/kJWDh5ZLiPc",
+    "type": "short",
+    "date": "2026-07-11"
+   },
+   {
+    "title": "코스튬 쇼츠",
+    "url": "https://www.youtube.com/shorts/c0k3CVlX-_A",
+    "type": "short",
+    "date": "2026-07-15"
+   },
+   {
+    "title": "헤테로 특별 소식",
+    "url": "https://www.youtube.com/shorts/iOgStqkRUww",
+    "type": "short",
+    "date": "2026-06-05"
+   },
+   {
+    "title": "1.2 특별 방송 되돌아보기 · 신쿠의 여유 시간",
+    "url": "https://www.youtube.com/shorts/NzQtYxUHsBk",
+    "type": "short",
+    "date": "2026-07-01"
+   }
+  ],
+  "themes": [
+   {
+    "title": "신쿠 EP | Whatever It Says",
+    "yt": "4JzkNFYx84U"
+   }
+  ]
+ },
+ "p19": {
+  "ability": "태아의 꿈",
+  "affiliationPath": [
+   "써클",
+   "이상 관리국",
+   "수용 행동팀/C.S.U",
+   "C.S.U 2팀"
+  ],
+  "ark": "액체",
+  "birthday": "12월 21일",
+  "cardX": 58.9,
+  "cardY": 14.6,
+  "cardZoom": 2.05,
+  "element": "령",
+  "image": "/_blob/99d4431ad58c9b3e1e8947ee95b1e8c0",
+  "imageFile": "iroi_image.webp",
+  "name": "일로이",
+  "nameAlt": "Iroi",
+  "nameCn": "伊洛伊",
+  "nameJp": "イロヒ",
+  "order": 20,
+  "positions": [
+   "버프형",
+   "생존형"
+  ],
+  "realName": "오그네스 일로이",
+  "realNameCn": "奥涅伊洛伊",
+  "realNameEn": "Oneiroi",
+  "realNameJp": "オネイロヒ",
+  "summary": "처음 만났는데도 오래 알고 지낸 사이처럼 편안한 사람이다.",
+  "version": "1.2",
+  "voiceCn": "왕웨",
+  "voiceEn": "레이철 르포어",
+  "voiceJp": "히다카 리나",
+  "voiceKr": "이주은",
+  "nameCnPy": "yī luò yī",
+  "synergy": [
+   {
+    "type": "블라썸",
+    "text": "에스퍼 사이클 발동 시 목표 근처에 「창조의 줄기」가 1개 생겨나 「창조의 꽃」 5송이를 피운다. 2초마다 「창조의 꽃」이 사정거리 내의 목표를 향해 차례로 날아가 폭발해 광역 피해를 입힌다. 필드에는 최대 3개의 「창조의 줄기」가 동시에 존재할 수 있다.",
+    "role": "강화"
+   },
+   {
+    "type": "헥스",
+    "text": "에스퍼 사이클 발동 후 12초 내에 목표가 령속성 혹은 주속성 이능력 피해를 받으면, 기존 피해 20%에 해당하는 추가 공격 피해를 1회 추가로 입는다."
+   },
+   {
+    "type": "차지",
+    "text": "「창조의 꽃」이 레모라 상태의 목표 명중 시, 현재 출전한 캐릭터가 울트에너지를 10만큼 추가로 획득한다."
+   }
+  ],
+  "videos": [
+   {
+    "title": "일로이 EP · Lullaby",
+    "url": "https://www.youtube.com/watch?v=R1KM6gL_A6E",
+    "date": "2026-07-29"
+   },
+   {
+    "title": "일로이 캐릭터 PV · 어떤 꿈을 꾸고 싶나요?",
+    "url": "https://www.youtube.com/watch?v=jS6v2Mc83QI",
+    "date": "2026-07-28"
+   },
+   {
+    "title": "캐릭터 쇼케이스 · 일로이",
+    "url": "https://www.youtube.com/watch?v=TPaCG_IOqiA",
+    "date": "2026-07-24"
+   },
+   {
+    "title": "헤테로 기록 · 일로이 코스튬 전시",
+    "url": "https://www.youtube.com/watch?v=yQ3xwPbQLcA",
+    "date": "2026-07-31"
+   },
+   {
+    "title": "캐릭터 PV Short Ver.1",
+    "url": "https://www.youtube.com/shorts/k6nHowNxluU",
+    "type": "short",
+    "date": "2026-07-28"
+   },
+   {
+    "title": "캐릭터 PV Short Ver.2",
+    "url": "https://www.youtube.com/shorts/HBeOni6JEG8",
+    "type": "short",
+    "date": "2026-07-28"
+   },
+   {
+    "title": "캐릭터 PV Short Ver.3",
+    "url": "https://www.youtube.com/shorts/1lF-pMsDfv8",
+    "type": "short",
+    "date": "2026-07-28"
+   },
+   {
+    "title": "첫인상",
+    "url": "https://www.youtube.com/shorts/sqvrc_tuRvM",
+    "type": "short",
+    "date": "2026-07-25"
+   },
+   {
+    "title": "수용 훈련",
+    "url": "https://www.youtube.com/shorts/fRpSB1gbsBc",
+    "type": "short",
+    "date": "2026-07-25"
+   },
+   {
+    "title": "추억의 파편",
+    "url": "https://www.youtube.com/shorts/ZTFm6hh-8n4",
+    "type": "short",
+    "date": "2026-07-31"
+   },
+   {
+    "title": "코스튬 쇼츠",
+    "url": "https://www.youtube.com/shorts/6-OQjLa12JA",
+    "type": "short",
+    "date": "2026-08-02"
+   },
+   {
+    "title": "헤테로 클로젯 코스튬 전시",
+    "url": "https://www.youtube.com/shorts/KK7XyGQPnc4",
+    "type": "short",
+    "date": "2026-07-30"
+   },
+   {
+    "title": "헤테로 특별 소식",
+    "url": "https://www.youtube.com/shorts/WID0f5Ky_J8",
+    "type": "short",
+    "date": "2026-06-07"
+   },
+   {
+    "title": "헤테로의 목소리 · 일로이의 토이 룸",
+    "url": "https://www.youtube.com/shorts/jxs8D_39dNE",
+    "type": "short",
+    "date": "2026-08-05"
+   },
+   {
+    "title": "1.2 특별 방송 되돌아보기 · 일로이의 새로운 취미",
+    "url": "https://www.youtube.com/shorts/Nk1KF_ZUaW0",
+    "type": "short",
+    "date": "2026-07-01"
+   }
+  ],
+  "themes": [
+   {
+    "title": "일로이 EP | Lullaby",
+    "yt": "R1KM6gL_A6E"
+   }
+  ]
+ },
+ "p20": {
+  "ability": "******",
+  "affiliationPath": [
+   "써클",
+   "이상 관리국",
+   "단속 기동대/E.T.D",
+   "E.T.D 6팀"
+  ],
+  "ark": "고체",
+  "birthday": "9월 3일",
+  "cardX": 58.1,
+  "cardY": 9,
+  "cardZoom": 2.1,
+  "element": "빛",
+  "image": "/_blob/e3e4581f074fc8c56b4052c7b6200327",
+  "imageFile": "elyms_image.webp",
+  "name": "엘림",
+  "nameAlt": "Elyms",
+  "nameCn": "曳爾沐",
+  "nameJp": "イェルム",
+  "order": 25,
+  "positions": [
+   "버프형"
+  ],
+  "summary": "여보세요~ 너도 친구들이랑 자주 연락해!",
+  "version": "1.5",
+  "voiceCn": "천장",
+  "voiceEn": "크리스털 리",
+  "voiceJp": "아마미야 소라",
+  "voiceKr": "손선영",
+  "nameCnPy": "yè ěr mù",
+  "synergy": [
+   {
+    "type": "레모라",
+    "text": "에스퍼 사이클 발동 시 목표가 5초간 레모라 상태에 빠지고, 이동 및 공격 속도가 감소한다. 속도는 시간이 지나며 점차 회복되며, 레모라 상태에 자주 진입할수록 정상 상태로의 회복이 빨라진다.",
+    "role": "강화"
+   },
+   {
+    "type": "블라썸",
+    "text": "에스퍼 사이클 발동 시 목표 근처에 「창조의 줄기」가 1개 생겨나 「창조의 꽃」 5송이를 피운다. 2초마다 「창조의 꽃」이 사정거리 내의 목표를 향해 차례로 날아가 폭발해 광역 피해를 입힌다. 필드에는 최대 3개의 「창조의 줄기」가 동시에 존재할 수 있다."
+   },
+   {
+    "type": "차지",
+    "text": "「창조의 꽃」이 레모라 상태의 목표 명중 시, 현재 출전한 캐릭터가 울트에너지를 10만큼 추가로 획득한다.",
+    "role": "강화"
+   }
+  ],
+  "videos": [
+   {
+    "title": "엘림 EP · Here we are again",
+    "url": "https://www.youtube.com/watch?v=iPElQlsQnnU",
+    "date": "2026-11-11"
+   },
+   {
+    "title": "엘림 캐릭터 PV · 우리 다시 사이좋게 지내자",
+    "url": "https://www.youtube.com/watch?v=ioTHCpW4RSo",
+    "date": "2026-11-08"
+   },
+   {
+    "title": "캐릭터 쇼케이스 · 엘림",
+    "url": "https://www.youtube.com/watch?v=MK4bIOILTHM",
+    "date": "2026-11-05"
+   },
+   {
+    "title": "캐릭터 PV Short Ver.1",
+    "url": "https://www.youtube.com/shorts/jO_C38oKEs8",
+    "type": "short",
+    "date": "2026-11-08"
+   },
+   {
+    "title": "캐릭터 PV Short Ver.2",
+    "url": "https://www.youtube.com/shorts/bYtIdD8_Kq8",
+    "type": "short",
+    "date": "2026-11-08"
+   },
+   {
+    "title": "캐릭터 PV Short Ver.3",
+    "url": "https://www.youtube.com/shorts/jVxR-Xj_CtY",
+    "type": "short",
+    "date": "2026-11-08"
+   },
+   {
+    "title": "첫인상",
+    "url": "https://www.youtube.com/shorts/CkhRniDbPqQ",
+    "type": "short",
+    "date": "2026-11-06"
+   },
+   {
+    "title": "수용 훈련",
+    "url": "https://www.youtube.com/shorts/06kzx6f_2O8",
+    "type": "short",
+    "date": "2026-11-06"
+   },
+   {
+    "title": "추억의 파편",
+    "url": "https://www.youtube.com/shorts/QIqSKj7EKT0",
+    "type": "short",
+    "date": "2026-11-13"
+   },
+   {
+    "title": "코스튬 쇼츠",
+    "url": "https://www.youtube.com/shorts/4kABfXzc-NM",
+    "type": "short",
+    "date": "2026-11-13"
+   },
+   {
+    "title": "헤테로 클로젯 코스튬 전시",
+    "url": "https://www.youtube.com/shorts/w1GBfMzH8zI",
+    "type": "short",
+    "date": "2026-11-12"
+   },
+   {
+    "title": "헤테로 특별 소식",
+    "url": "https://www.youtube.com/shorts/wPh8jqiUhVg",
+    "type": "short",
+    "date": "2026-10-04"
+   }
+  ],
+  "themes": [
+   {
+    "title": "엘림 EP | Here we are again",
+    "yt": "iPElQlsQnnU"
+   }
+  ]
+ },
+ "p21": {
+  "ability": "이름 없는 별",
+  "affiliation": "StarSign",
+  "ark": "액체",
+  "birthday": "5월 27일",
+  "cardX": 50,
+  "cardY": 11.3,
+  "cardZoom": 1.94,
+  "element": "상",
+  "image": "/_blob/7215898d6631c1e665d01c1c984dff76",
+  "imageFile": "akane_image.webp",
+  "name": "아카네 린",
+  "nameAlt": "Akane Rin",
+  "nameCn": "明音凛",
+  "nameJp": "明音 凛",
+  "order": 24,
+  "positions": [
+   "메인 딜러"
+  ],
+  "summary": "무대 아래에서는 절약 모드를 켜야 돼.",
+  "version": "1.4",
+  "voiceCn": "천이쉬안",
+  "voiceEn": "크리스티나 발렌주엘라",
+  "voiceJp": "하세가와 이쿠미",
+  "voiceKr": "김하루",
+  "nameCnPy": "míng yīn lǐn",
+  "nameJpRb": "あかね りん",
+  "synergy": [
+   {
+    "type": "레모라",
+    "text": "에스퍼 사이클 발동 시 목표가 5초간 레모라 상태에 빠지고, 이동 및 공격 속도가 감소한다. 속도는 시간이 지나며 점차 회복되며, 레모라 상태에 자주 진입할수록 정상 상태로의 회복이 빨라진다.",
+    "role": "강화"
+   },
+   {
+    "type": "스테인",
+    "text": "에스퍼 사이클 발동 후 12초 내에 목표가 혼속성 또는 상속성 이능력 피해를 받으면, 받는 피해량이 20% 증가한다."
+   },
+   {
+    "type": "차지",
+    "text": "「창조의 꽃」이 레모라 상태의 목표 명중 시, 현재 출전한 캐릭터가 울트에너지를 10만큼 추가로 획득한다."
+   }
+  ],
+  "videos": [
+   {
+    "title": "아카네 린 EP · 샛별과 바다",
+    "url": "https://www.youtube.com/watch?v=ogUombqWqeE",
+    "date": "2026-10-21"
+   },
+   {
+    "title": "아카네 린 캐릭터 PV · Letters to me",
+    "url": "https://www.youtube.com/watch?v=8GmaLu9VmDg",
+    "date": "2026-10-20"
+   },
+   {
+    "title": "캐릭터 쇼케이스 · 아카네 린",
+    "url": "https://www.youtube.com/watch?v=SXUIicY-g2c",
+    "date": "2026-10-18"
+   },
+   {
+    "title": "캐릭터 PV Short Ver.1",
+    "url": "https://www.youtube.com/shorts/I9m_AygxWYk",
+    "type": "short",
+    "date": "2026-10-20"
+   },
+   {
+    "title": "캐릭터 PV Short Ver.2",
+    "url": "https://www.youtube.com/shorts/6_LcHejXAvI",
+    "type": "short",
+    "date": "2026-10-20"
+   },
+   {
+    "title": "캐릭터 PV Short Ver.3",
+    "url": "https://www.youtube.com/shorts/_SgFxHs0Z_Q",
+    "type": "short",
+    "date": "2026-10-20"
+   },
+   {
+    "title": "첫인상",
+    "url": "https://www.youtube.com/shorts/aWv64VR1IDI",
+    "type": "short",
+    "date": "2026-10-16"
+   },
+   {
+    "title": "수용 훈련",
+    "url": "https://www.youtube.com/shorts/fdpVHIOnlkY",
+    "type": "short",
+    "date": "2026-10-17"
+   },
+   {
+    "title": "추억의 파편",
+    "url": "https://www.youtube.com/shorts/u18Hzpy9-vw",
+    "type": "short",
+    "date": "2026-10-30"
+   },
+   {
+    "title": "코스튬 쇼츠",
+    "url": "https://www.youtube.com/shorts/shbEGuimL5c",
+    "type": "short",
+    "date": "2026-10-26"
+   },
+   {
+    "title": "헤테로 클로젯 코스튬 전시",
+    "url": "https://www.youtube.com/shorts/hVqnTHIn8F8",
+    "type": "short",
+    "date": "2026-10-24"
+   },
+   {
+    "title": "헤테로 특별 소식",
+    "url": "https://www.youtube.com/shorts/hOPONN3Ynqk",
+    "type": "short",
+    "date": "2026-08-24"
+   }
+  ],
+  "themes": [
+   {
+    "title": "Mayoiuta (迷星叫)(이환 버전)"
+   },
+   {
+    "title": "God knows…",
+    "yt": "elrNHEs1ulU"
+   },
+   {
+    "title": "Letters to me",
+    "yt": "8GmaLu9VmDg"
+   },
+   {
+    "title": "아카네 린 EP | 샛별과 바다",
+    "yt": "ogUombqWqeE"
+   }
+  ]
+ },
+ "p22": {
+  "ability": "재앙을 되뇌는 새",
+  "affiliationPath": [
+   "써클",
+   "우카슈홀"
+  ],
+  "ark": "기체",
+  "birthday": "1월 20일",
+  "cardX": 50,
+  "cardY": 5.8,
+  "cardZoom": 1.8,
+  "element": "혼",
+  "image": "/_blob/8535053a60bdf0f027c376337aafce9d",
+  "imageFile": "blackbird_image.webp",
+  "name": "레이븐",
+  "nameAlt": "Blackbird",
+  "nameCn": "黑羽",
+  "nameJp": "クロバネ",
+  "order": 23,
+  "positions": [
+   "메인 딜러",
+   "버프형"
+  ],
+  "summary": "마녀의 집 주인.",
+  "version": "1.4",
+  "voiceCn": "징류",
+  "voiceEn": "잔시 후인",
+  "voiceJp": "노토 마미코",
+  "voiceKr": "문유정",
+  "nameCnPy": "hēi yǔ",
+  "synergy": [
+   {
+    "type": "노바",
+    "text": "에스퍼 사이클 발동 시 목표가 5초간 노바 상태에 빠진다. 해당 상태 종료 시 목표는 강력한 정신 피해를 1회 입는다.",
+    "role": "강화"
+   },
+   {
+    "type": "스테인",
+    "text": "에스퍼 사이클 발동 후 12초 내에 목표가 혼속성 또는 상속성 이능력 피해를 받으면, 받는 피해량이 20% 증가한다.",
+    "role": "강화"
+   },
+   {
+    "type": "디스코드",
+    "text": "목표에 노바와 스코치 효과가 모두 적용 중일 때, 붕괴 수치를 일정 비율 차감한다."
+   }
+  ],
+  "videos": [
+   {
+    "title": "레이븐 EP · Timetrial",
+    "url": "https://www.youtube.com/watch?v=AmYVv9CMm-w",
+    "date": "2026-09-30"
+   },
+   {
+    "title": "레이븐 캐릭터 PV · 마녀의 업무",
+    "url": "https://www.youtube.com/watch?v=SwDeva636H8",
+    "date": "2026-09-25"
+   },
+   {
+    "title": "레이븐 캐릭터 애니메이션 · 구세주의 향연",
+    "url": "https://www.youtube.com/watch?v=rn7p0yAm00I",
+    "date": "2026-09-29"
+   },
+   {
+    "title": "캐릭터 쇼케이스 · 레이븐",
+    "url": "https://www.youtube.com/watch?v=0XMRCUtrN5k",
+    "date": "2026-09-23"
+   },
+   {
+    "title": "캐릭터 PV Short Ver.1",
+    "url": "https://www.youtube.com/shorts/3hD0Wz4n9fQ",
+    "type": "short",
+    "date": "2026-09-25"
+   },
+   {
+    "title": "캐릭터 PV Short Ver.2",
+    "url": "https://www.youtube.com/shorts/5xSYOZPmvHY",
+    "type": "short",
+    "date": "2026-09-25"
+   },
+   {
+    "title": "캐릭터 PV Short Ver.3",
+    "url": "https://www.youtube.com/shorts/43pRZgDpekY",
+    "type": "short",
+    "date": "2026-09-25"
+   },
+   {
+    "title": "캐릭터 애니메이션 Short Ver.1",
+    "url": "https://www.youtube.com/shorts/OyAIEHozbDM",
+    "type": "short",
+    "date": "2026-09-29"
+   },
+   {
+    "title": "캐릭터 애니메이션 Short Ver.2",
+    "url": "https://www.youtube.com/shorts/IOyz73oMS0E",
+    "type": "short",
+    "date": "2026-09-29"
+   },
+   {
+    "title": "캐릭터 애니메이션 Short Ver.3",
+    "url": "https://www.youtube.com/shorts/yT2sG_tosBg",
+    "type": "short",
+    "date": "2026-09-29"
+   },
+   {
+    "title": "첫인상",
+    "url": "https://www.youtube.com/shorts/9WXl7WRoW5c",
+    "type": "short",
+    "date": "2026-09-26"
+   },
+   {
+    "title": "수용 훈련",
+    "url": "https://www.youtube.com/shorts/7p3PLgNvlY0",
+    "type": "short",
+    "date": "2026-09-26"
+   },
+   {
+    "title": "추억의 파편 1",
+    "url": "https://www.youtube.com/shorts/Xtothb9t2zc",
+    "type": "short",
+    "date": "2026-10-12"
+   },
+   {
+    "title": "추억의 파편 2",
+    "url": "https://www.youtube.com/shorts/31C7xRVaOeU",
+    "type": "short",
+    "date": "2026-10-02"
+   },
+   {
+    "title": "코스튬 쇼츠",
+    "url": "https://www.youtube.com/shorts/NxOD_eGwa_k",
+    "type": "short",
+    "date": "2026-10-13"
+   },
+   {
+    "title": "헤테로 클로젯 코스튬 전시",
+    "url": "https://www.youtube.com/shorts/_jzUeO0pDRI",
+    "type": "short",
+    "date": "2026-10-02"
+   },
+   {
+    "title": "헤테로 특별 소식",
+    "url": "https://www.youtube.com/shorts/v6SDjsbpKYA",
+    "type": "short",
+    "date": "2026-08-23"
+   }
+  ],
+  "themes": [
+   {
+    "title": "레이븐 EP | Timetrial",
+    "yt": "AmYVv9CMm-w"
+   }
+  ]
+ },
+ "p23": {
+  "ability": "혹란의 눈",
+  "affiliation": "소속 없음",
+  "ark": "기체",
+  "birthday": "11월 13일",
+  "cardX": 50.1,
+  "cardY": 4.6,
+  "cardZoom": 2.05,
+  "element": "주",
+  "image": "/_blob/7bbc790911923dc41d742986a266b60d",
+  "imageFile": "zankou_image.webp",
+  "name": "잔홍",
+  "nameAlt": "Zankou",
+  "nameCn": "残虹",
+  "nameJp": "残虹",
+  "order": 21,
+  "positions": [
+   "메인 딜러"
+  ],
+  "summary": "비밀조직 「주홍글씨」의 전 조직원, 코드네임 「붉은 접시꽃」, 현재 게흐로스 섬 수감자.",
+  "version": "1.3",
+  "voiceCn": "천팅팅",
+  "voiceEn": "스테퍼니 웡",
+  "voiceJp": "이노우에 키쿠코",
+  "voiceKr": "허예은",
+  "nameCnPy": "cán hóng",
+  "nameJpRb": "ざんこう",
+  "synergy": [
+   {
+    "type": "헥스",
+    "text": "에스퍼 사이클 발동 후 12초 내에 목표가 령속성 혹은 주속성 이능력 피해를 받으면, 기존 피해 20%에 해당하는 추가 공격 피해를 1회 추가로 입는다."
+   },
+   {
+    "type": "스코치",
+    "text": "에스퍼 사이클 발동 시 목표가 15초간 스코치 상태에 빠지고, 지속 시간 동안 지속 피해를 입는다.",
+    "role": "강화"
+   },
+   {
+    "type": "디스코드",
+    "text": "목표에 노바와 스코치 효과가 모두 적용 중일 때, 붕괴 수치를 일정 비율 차감한다."
+   }
+  ],
+  "videos": [
+   {
+    "title": "잔홍 EP · Seven Shades of Red",
+    "url": "https://www.youtube.com/watch?v=pAxHS7mEGU0",
+    "date": "2026-08-19"
+   },
+   {
+    "title": "잔홍 캐릭터 PV · 현혹의 그림자",
+    "url": "https://www.youtube.com/watch?v=YsQ3xPhoHAA",
+    "date": "2026-08-18"
+   },
+   {
+    "title": "잔홍 캐릭터 애니메이션 · 영혼의 색",
+    "url": "https://www.youtube.com/watch?v=j9puYrNOeQE",
+    "date": "2026-08-08"
+   },
+   {
+    "title": "캐릭터 쇼케이스 · 잔홍",
+    "url": "https://www.youtube.com/watch?v=b7XDjnBiLn0",
+    "date": "2026-08-14"
+   },
+   {
+    "title": "헤테로 실록 · 잔홍 코스튬 전시",
+    "url": "https://www.youtube.com/watch?v=NN8uKmDWpfo",
+    "date": "2026-08-21"
+   },
+   {
+    "title": "캐릭터 PV Short Ver.1",
+    "url": "https://www.youtube.com/shorts/cm4iHp5Nl5E",
+    "type": "short",
+    "date": "2026-08-18"
+   },
+   {
+    "title": "캐릭터 PV Short Ver.2",
+    "url": "https://www.youtube.com/shorts/AyZ55K5wz5E",
+    "type": "short",
+    "date": "2026-08-18"
+   },
+   {
+    "title": "캐릭터 PV Short Ver.3",
+    "url": "https://www.youtube.com/shorts/EHrwyVbZSAo",
+    "type": "short",
+    "date": "2026-08-18"
+   },
+   {
+    "title": "캐릭터 애니메이션 Short Ver.1",
+    "url": "https://www.youtube.com/shorts/qgFp22vGdro",
+    "type": "short",
+    "date": "2026-08-11"
+   },
+   {
+    "title": "캐릭터 애니메이션 Short Ver.2",
+    "url": "https://www.youtube.com/shorts/jEHQy0TFmy0",
+    "type": "short",
+    "date": "2026-08-11"
+   },
+   {
+    "title": "캐릭터 애니메이션 Short Ver.3",
+    "url": "https://www.youtube.com/shorts/kgfqCYynz6s",
+    "type": "short",
+    "date": "2026-08-11"
+   },
+   {
+    "title": "첫인상",
+    "url": "https://www.youtube.com/shorts/tWW65-aBFv8",
+    "type": "short",
+    "date": "2026-08-14"
+   },
+   {
+    "title": "수용 훈련",
+    "url": "https://www.youtube.com/shorts/SOAmOou5k2Q",
+    "type": "short",
+    "date": "2026-08-14"
+   },
+   {
+    "title": "추억의 파편 1",
+    "url": "https://www.youtube.com/shorts/SLyeS_r9MOE",
+    "type": "short",
+    "date": "2026-08-31"
+   },
+   {
+    "title": "추억의 파편 2",
+    "url": "https://www.youtube.com/shorts/MDuHgBkL_jk",
+    "type": "short",
+    "date": "2026-08-24"
+   },
+   {
+    "title": "코스튬 쇼츠",
+    "url": "https://www.youtube.com/shorts/nSW16yBOuos",
+    "type": "short",
+    "date": "2026-08-25"
+   },
+   {
+    "title": "헤테로 실록 보랏빛 불꽃 코스튬 전시",
+    "url": "https://www.youtube.com/shorts/0br7G1ta6kg",
+    "type": "short",
+    "date": "2026-08-26"
+   },
+   {
+    "title": "헤테로 클로젯 코스튬 전시",
+    "url": "https://www.youtube.com/shorts/yn3eA1g3RBc",
+    "type": "short",
+    "date": "2026-08-21"
+   },
+   {
+    "title": "헤테로 특별 소식",
+    "url": "https://www.youtube.com/shorts/Adrah3YyABc",
+    "type": "short",
+    "date": "2026-07-09"
+   }
+  ],
+  "themes": [
+   {
+    "title": "잔홍 EP | Seven Shades of Red",
+    "yt": "pAxHS7mEGU0"
+   }
+  ]
+ },
+ "p24": {
+  "ability": "텔레파시",
+  "affiliationPath": [
+   "써클",
+   "이상 관리국",
+   "단속 기동대/E.T.D",
+   "E.T.D 6팀"
+  ],
+  "ark": "플라스마",
+  "birthday": "2월 14일",
+  "cardX": 38.6,
+  "cardY": 13.3,
+  "cardZoom": 1.94,
+  "element": "령",
+  "image": "/_blob/3ad88a812e07e59aaaa7f54a421f1595",
+  "imageFile": "linko_image.webp",
+  "name": "링코",
+  "nameAlt": "Linko",
+  "nameCn": "灵可",
+  "nameJp": "リンコ",
+  "order": 22,
+  "positions": [
+   "서브 딜러"
+  ],
+  "summary": "만물의 「전파」를 들을 수 있는 소녀, 줄여서 전파계 소녀다.",
+  "version": "1.3",
+  "voiceCn": "후잉자, 훙하이톈",
+  "voiceEn": "에미 로, 샐리 사피오티",
+  "voiceJp": "오구라 유이, 무라세 미치요",
+  "voiceKr": "김서현, 김예림",
+  "nameCnPy": "líng kě",
+  "synergy": [
+   {
+    "type": "블라썸",
+    "text": "에스퍼 사이클 발동 시 목표 근처에 「창조의 줄기」가 1개 생겨나 「창조의 꽃」 5송이를 피운다. 2초마다 「창조의 꽃」이 사정거리 내의 목표를 향해 차례로 날아가 폭발해 광역 피해를 입힌다. 필드에는 최대 3개의 「창조의 줄기」가 동시에 존재할 수 있다."
+   },
+   {
+    "type": "헥스",
+    "text": "에스퍼 사이클 발동 후 12초 내에 목표가 령속성 혹은 주속성 이능력 피해를 받으면, 기존 피해 20%에 해당하는 추가 공격 피해를 1회 추가로 입는다.",
+    "role": "강화"
+   },
+   {
+    "type": "차지",
+    "text": "「창조의 꽃」이 레모라 상태의 목표 명중 시, 현재 출전한 캐릭터가 울트에너지를 10만큼 추가로 획득한다."
+   }
+  ],
+  "videos": [
+   {
+    "title": "링코 EP · Frequency☆Finder",
+    "url": "https://www.youtube.com/watch?v=Qj-WzFGj8_E",
+    "date": "2026-09-09"
+   },
+   {
+    "title": "링코 캐릭터 PV · 우주의 주파수",
+    "url": "https://www.youtube.com/watch?v=vRA5-KTBh4Q",
+    "date": "2026-09-08"
+   },
+   {
+    "title": "캐릭터 쇼케이스 · 링코",
+    "url": "https://www.youtube.com/watch?v=0qNrlJxgoIg",
+    "date": "2026-09-04"
+   },
+   {
+    "title": "헤테로 실록 · 링코 코스튬 전시",
+    "url": "https://www.youtube.com/watch?v=ln3fhJWFeMA",
+    "date": "2026-09-12"
+   },
+   {
+    "title": "캐릭터 PV Short Ver.1",
+    "url": "https://www.youtube.com/shorts/JXRXK8RGbuQ",
+    "type": "short",
+    "date": "2026-09-08"
+   },
+   {
+    "title": "캐릭터 PV Short Ver.2",
+    "url": "https://www.youtube.com/shorts/gfVQ5SZjdDY",
+    "type": "short",
+    "date": "2026-09-08"
+   },
+   {
+    "title": "캐릭터 PV Short Ver.3",
+    "url": "https://www.youtube.com/shorts/9DWJGIfyuvQ",
+    "type": "short",
+    "date": "2026-09-08"
+   },
+   {
+    "title": "첫인상",
+    "url": "https://www.youtube.com/shorts/1KdgibhsNsY",
+    "type": "short",
+    "date": "2026-09-05"
+   },
+   {
+    "title": "수용 훈련",
+    "url": "https://www.youtube.com/shorts/AZOBmA2H74g",
+    "type": "short",
+    "date": "2026-09-05"
+   },
+   {
+    "title": "코스튬 쇼츠",
+    "url": "https://www.youtube.com/shorts/DkGU2tScBcI",
+    "type": "short",
+    "date": "2026-09-13"
+   },
+   {
+    "title": "헤테로 클로젯 코스튬 전시",
+    "url": "https://www.youtube.com/shorts/Cy_NWwVIXSk",
+    "type": "short",
+    "date": "2026-09-10"
+   },
+   {
+    "title": "헤테로 특별 소식",
+    "url": "https://www.youtube.com/shorts/2tpgpVF6PXA",
+    "type": "short",
+    "date": "2026-07-10"
+   }
+  ],
+  "themes": [
+   {
+    "title": "링코 EP | Frequency☆Finder",
+    "yt": "Qj-WzFGj8_E"
+   }
+  ]
+ },
+ "p25": {
+  "ability": "청춘 콘플렉스",
+  "affiliation": "비취 거리 주민 협회",
+  "ark": "플라스마",
+  "birthday": "3월 9일",
+  "cardX": 43.7,
+  "cardY": 0.4,
+  "cardZoom": 1.7,
+  "element": "혼",
+  "image": "/_blob/60d037e4deb9842ecba08ddb3aceef89",
+  "imageFile": "umitsuki_image.webp",
+  "name": "우미츠키",
+  "nameAlt": "Aurelia",
+  "nameCn": "海月",
+  "nameJp": "海月",
+  "order": 10,
+  "positions": [
+   "메인 딜러"
+  ],
+  "summary": "우미츠키를 만난 뒤 알게 된 헤테로 시티의 흥미로운 사실: 도로에서 해파리를 타고 다니는 건 교통 위반이 아니다.",
+  "version": "최초 출시",
+  "voiceCn": "거쯔루이",
+  "voiceEn": "키라 버클랜드",
+  "voiceJp": "타카하시 카린",
+  "voiceKr": "정해은",
+  "nameCnPy": "hǎi yuè",
+  "nameJpRb": "みつき",
+  "synergy": [
+   {
+    "type": "노바",
+    "text": "에스퍼 사이클 발동 시 목표가 5초간 노바 상태에 빠진다. 해당 상태 종료 시 목표는 강력한 정신 피해를 1회 입는다.",
+    "role": "강화"
+   },
+   {
+    "type": "스테인",
+    "text": "에스퍼 사이클 발동 후 12초 내에 목표가 혼속성 또는 상속성 이능력 피해를 받으면, 받는 피해량이 20% 증가한다."
+   },
+   {
+    "type": "디스코드",
+    "text": "목표에 노바와 스코치 효과가 모두 적용 중일 때, 붕괴 수치를 일정 비율 차감한다."
+   }
+  ],
+  "videos": [
+   {
+    "title": "첫인상",
+    "url": "https://www.youtube.com/shorts/Bp0bKmyzD8Q",
+    "type": "short",
+    "date": "2026-04-20"
+   },
+   {
+    "title": "수용 훈련",
+    "url": "https://www.youtube.com/shorts/vx161-sedvU",
+    "type": "short",
+    "date": "2026-04-20"
+   }
+  ],
+  "themes": [
+   {
+    "title": "Letters to me",
+    "yt": "8GmaLu9VmDg"
+   }
+  ]
+ },
+ "p26": {
+  "affiliationPath": [
+   "6대 가문",
+   "코델라인 가문"
+  ],
+  "element": "주",
+  "name": "앨리",
+  "nameAlt": "Ellie",
+  "nameCn": "绘莉",
+  "nameJp": "エリ",
+  "order": 27,
+  "realName": "앨리 코델라인",
+  "realNameCn": "绘莉·柯德莱茵",
+  "realNameEn": "Ellie Cordelein",
+  "realNameJp": "エリ・コルドレイン",
+  "version": "1.6",
+  "nameCnPy": "huì lì",
+  "synergy": [],
+  "videos": [
+   {
+    "title": "헤테로 특별 소식",
+    "url": "https://www.youtube.com/shorts/q1F4Zjb8YE0",
+    "type": "short",
+    "date": "2026-11-15"
+   }
+  ]
+ },
+ "p27": {
+  "affiliationPath": [
+   "써클",
+   "이상 관리국",
+   "단속 기동대/E.T.D",
+   "E.T.D 6팀"
+  ],
+  "element": "혼",
+  "name": "니샤",
+  "nameAlt": "Nitsa",
+  "nameCn": "妮夏",
+  "nameJp": "ニーシャ",
+  "order": 26,
+  "version": "1.6",
+  "nameCnPy": "nī xià",
+  "synergy": [],
+  "videos": [
+   {
+    "title": "헤테로 특별 소식",
+    "url": "https://www.youtube.com/shorts/dwt-MKfMblI",
+    "type": "short",
+    "date": "2026-11-14"
+   }
+  ]
+ },
+ "p28": {
+  "ability": "마탄",
+  "affiliationPath": [
+   "써클",
+   "이상 관리국",
+   "단속 기동대/E.T.D",
+   "E.T.D 6팀"
+  ],
+  "ark": "플라스마",
+  "birthday": "12월 9일",
+  "cardX": 49,
+  "cardY": 3.9,
+  "cardZoom": 2.1,
+  "element": "암",
+  "image": "/_blob/78eea0f183670820fc4b03b44f47e6a0",
+  "imageFile": "exe_image.webp",
+  "name": "Exe",
+  "nameAlt": "Exe",
+  "nameCn": "Exe",
+  "nameJp": "Exe",
+  "order": 25.5,
+  "positions": [
+   "메인 딜러"
+  ],
+  "summary": "남들과 거리를 두는 무뚝뚝한 행동파",
+  "version": "1.5",
+  "voiceCn": "양차오란",
+  "voiceEn": "존 패트너드",
+  "voiceJp": "마츠오카 요시츠구",
+  "voiceKr": "김민주",
+  "synergy": [
+   {
+    "type": "스코치",
+    "text": "에스퍼 사이클 발동 시 목표가 15초간 스코치 상태에 빠지고, 지속 시간 동안 지속 피해를 입는다."
+   },
+   {
+    "type": "노바",
+    "text": "에스퍼 사이클 발동 시 목표가 5초간 노바 상태에 빠진다. 해당 상태 종료 시 목표는 강력한 정신 피해를 1회 입는다.",
+    "role": "강화"
+   },
+   {
+    "type": "디스코드",
+    "text": "목표에 노바와 스코치 효과가 모두 적용 중일 때, 붕괴 수치를 일정 비율 차감한다."
+   }
+  ],
+  "videos": [
+   {
+    "title": "Exe EP · Blue Light",
+    "url": "https://www.youtube.com/watch?v=-HWX8YOe4vo",
+    "date": "2026-12-02"
+   },
+   {
+    "title": "Exe 캐릭터 PV · 킬 카운트",
+    "url": "https://www.youtube.com/watch?v=-dZqTYthVvo",
+    "date": "2026-11-29"
+   },
+   {
+    "title": "캐릭터 쇼케이스 · Exe",
+    "url": "https://www.youtube.com/watch?v=ex-JoebggiE",
+    "date": "2026-11-26"
+   },
+   {
+    "title": "캐릭터 PV Short Ver.1",
+    "url": "https://www.youtube.com/shorts/Ad6ixwgajSk",
+    "type": "short",
+    "date": "2026-11-29"
+   },
+   {
+    "title": "캐릭터 PV Short Ver.2",
+    "url": "https://www.youtube.com/shorts/AzCw-hxInT4",
+    "type": "short",
+    "date": "2026-11-29"
+   },
+   {
+    "title": "캐릭터 PV Short Ver.3",
+    "url": "https://www.youtube.com/shorts/U8EvaLotW9U",
+    "type": "short",
+    "date": "2026-11-29"
+   },
+   {
+    "title": "첫인상",
+    "url": "https://www.youtube.com/shorts/M56LfaXFdGg",
+    "type": "short",
+    "date": "2026-11-27"
+   },
+   {
+    "title": "수용 훈련",
+    "url": "https://www.youtube.com/shorts/eKgzFPnn0Zs",
+    "type": "short",
+    "date": "2026-11-27"
+   },
+   {
+    "title": "추억의 파편",
+    "url": "https://www.youtube.com/shorts/03cM7Dx7TRk",
+    "type": "short",
+    "date": "2026-11-30"
+   },
+   {
+    "title": "헤테로 특별 소식",
+    "url": "https://www.youtube.com/shorts/6D2uSqNKmUM",
+    "type": "short",
+    "date": "2026-10-05"
+   }
+  ],
+  "themes": [
+   {
+    "title": "Exe EP | Blue Light",
+    "yt": "-HWX8YOe4vo"
+   }
+  ]
+ }
 }
