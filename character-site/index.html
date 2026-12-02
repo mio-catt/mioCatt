@@ -1327,8 +1327,17 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
     h += '<button type="button" class="aw-act' + (label === '변경' ? ' pink' : '') + '" data-act="1"' + (c === null ? ' disabled' : '') + '>' + label + '</button></div>';
     return h;
   }
+  // 데스크톱: 자물쇠를 누르지 않아도 효과 패널이 오른쪽에 항상 보입니다(기본: 다음으로 열 단계 선택)
+  var awWide = window.matchMedia ? window.matchMedia('(min-width: 1000px)') : { matches: false };
+  function awEnsure(st) {
+    if (!awWide.matches || st.sel !== null) return;
+    var n = awN(st); st.sel = Math.min(n, 5); st.tab = 'eff'; st.choice = st.icons[st.sel];
+    if (st.choice === null) { for (var k = 0; k < 6; k++) if (st.icons.indexOf(k) < 0) { st.choice = k; break; } }
+  }
+  if (awWide.addEventListener) awWide.addEventListener('change', function () { if (awCur()) awSync(); });
   function awSync() {
     var id = awCur(), st = awGet(id), ic = st.icons, n = awN(st), i;
+    awEnsure(st);
     var nodes = document.querySelectorAll('#awaken .aw-node');
     for (i = 0; i < nodes.length; i++) {
       var on = ic[i] !== null;
@@ -1353,7 +1362,7 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
       var i = +nd.getAttribute('data-aw');
       if (i > n) { awToast((n + 1) + '번 각성부터 위에서 아래로 차례로 열어 주세요'); nd.classList.remove('shake'); void nd.offsetWidth; nd.classList.add('shake'); return; }
       animIdx = i; animCls = 'pop';
-      if (st.sel === i) { st.sel = null; }
+      if (st.sel === i) { if (!awWide.matches) st.sel = null; }
       else { st.sel = i; st.tab = 'eff'; st.choice = st.icons[i]; if (st.choice === null) { for (var k = 0; k < 6; k++) if (st.icons.indexOf(k) < 0) { st.choice = k; break; } } }
     } else if (tab) {
       st.tab = tab.getAttribute('data-tab');
