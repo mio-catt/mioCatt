@@ -897,7 +897,7 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
 :root[data-theme="dark"] .em-light .em-ic:not(.on):not(.lk) img, :root[data-theme="dark"] .em-light .em-ic:not(.on):not(.lk) svg { opacity: .55; filter: grayscale(1) brightness(1.35); }
 .aw-btn .aw-ck, :root[data-theme="dark"] .aw-btn .aw-ck { left: -3px; top: -3px; width: 18px; height: 18px; background: #fff; color: #000; font-size: .72rem; font-weight: 800; line-height: 1; box-shadow: 0 0 0 1px rgba(0,0,0,.25); opacity: 1; z-index: 2; }
 .bd-say.bd-prof p { margin: 0 0 .9em; line-height: 1.75; } .bd-say.bd-prof p:last-child { margin-bottom: 0; }
-.gr-pct{flex:none;margin-left:6px;font-weight:800;font-size:.8rem;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,#3aa86b 18%,transparent);border:1px solid #3aa86b}.gr-note{font-size:.72rem;color:#6a7080;margin:8px 2px 0}.sk-ic{height:1.2em;width:auto;vertical-align:-.25em;margin-left:4px}.vi-v .sk-ic{height:1.15em}.vm-info .vi-row .sk-ic{height:1.5em;vertical-align:-.4em}.vm-info .vi-multi{align-items:flex-start}.vm-info .vi-multi .vi-k{margin-top:2px}.vm-info .vi-v .vi-line{display:block;line-height:1.7}.vm-info .vi-v{padding-left:14px}.vm-info .vi-v .vi-line{display:flex;align-items:center;gap:12px;line-height:1.7;margin:2px 0}.vm-info .vi-ico{flex:none;width:1.9em;height:1.9em;display:inline-flex;align-items:center;justify-content:center}.vm-info .vi-ico .sk-ic{height:100%;width:auto;max-width:100%;margin:0;vertical-align:baseline}.vm-info .vi-row.vi-multi{align-items:flex-start}.vm-info .vi-multi .vi-k{margin-top:5px}</style>
+.gr-pct{flex:none;margin-left:6px;font-weight:800;font-size:.8rem;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,#3aa86b 18%,transparent);border:1px solid #3aa86b}.gr-note{font-size:.72rem;color:#6a7080;margin:8px 2px 0}.pr-ic{height:1.2em;width:auto;vertical-align:-.25em;margin-left:4px}.vm-info .vi-row.vi-multi{align-items:flex-start;gap:8px}.vm-info .vi-multi .vi-k{margin-top:3px}.vm-info .vi-v .vi-line{display:flex;align-items:center;gap:6px;min-height:30px}.vm-info .vi-ico{flex:none;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center}.vm-info .vi-ico .pr-ic{height:100%;width:100%;object-fit:contain;margin:0;vertical-align:baseline;background:none;border:0;border-radius:0}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="awYellow" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .973  0 0 0 0 .91  0 0 0 0 .22  0 0 0 1 0"/></filter></svg>
@@ -1279,7 +1279,7 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
     if (acq.indexOf('쇼핑몰') >= 0) return /\d,\d{3},\d{3}/.test(pr) ? 'fonz' : (/^\d/.test(pr) ? 'hwan' : '');
     return '';
   }
-  function skIc(k) { return PIC[k] ? '<img class="sk-ic" src="' + PIC[k] + '" alt="">' : ''; }
+  function skIc(k) { return PIC[k] ? '<img class="pr-ic" src="' + PIC[k] + '" alt="">' : ''; }
   function skPrice(acq, pr) {
     var k = skCur(acq, pr), s = esc(pr);
     return k ? s.replace(/(\d[\d,]*)/, '$1' + skIc(k)) : s;
