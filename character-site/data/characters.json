@@ -17712,6 +17712,17 @@
     "realNameJp": "オネイロヒ",
     "resonance1": "만물의 영장으로서 — 「일반 공격: 분업 협동」, 「바이레일 스킬: 미래 자기 연속성 가설」, 「울티메이트: 38억 년의 신기루」 스킬이 1레벨 오른다. 일로이가 파티에 있을 때 파티 전체의 방어력이 30% 증가한다.",
     "resonance2": "지상의 아름다움을 참칭하며 — 일로이가 파티에 있을 때, 파티 전체 치명 피해가 25% 증가한다. 파티 내 「퇴행」 상태의 팀원 1명마다 일로이의 주는 피해가 15% 증가하고 치명 확률이 5% 증가한다.",
+    "skillIcons": {
+      "bile": "/_blob/0faf20687b11e2753850e2ee4ccb5e7c",
+      "city": "/_blob/fe6b9b8baf68aed625b60d05bea897f3",
+      "city2": "/_blob/92e9d13f61877529897842d52f711fb0",
+      "normal": "/_blob/1d3a4cb133ed20ecd405960e57074b28",
+      "ps0": "/_blob/ad876ff892905b43603363c35a847e50",
+      "ps1": "/_blob/0c04c19bf7eed043433c909a8e00184c",
+      "support": "/_blob/0755f3f4b21ebcb379e34626de465e96",
+      "trait": "/_blob/9ddf0a957ca19cd064c16c8dc49d19b8",
+      "ult": "/_blob/e66b307eed59c5655447e7f6b12c47a1"
+    },
     "skills": {
       "bile": {
         "coef": [
