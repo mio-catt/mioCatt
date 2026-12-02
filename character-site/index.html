@@ -1017,7 +1017,7 @@ body.has-player { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
       '<div class="ib-body"><div class="banner">이능력: ' + (c.ability ? '「' + esc(c.ability) + '」' : '—') + '</div>' +
       '<p class="tags">' + val(c.summary) + '</p>' +
       '<div class="pills">' + pill('소속', c.affiliation || ((c.affiliationPath || []).slice(-1)[0] || '').replace(/\//g, ' / '), true) + pill('생일', c.birthday) + pill('이능력 속성', c.element) +
-      pill('아크', c.ark) + pill('전투 포지션', c.positions, true) + (c.realName ? realPill(c) : '') + '</div>' +
+      pill('아크', c.ark) + pill('전투 포지션', c.positionText || c.positions, true) + (c.realName ? realPill(c) : '') + '</div>' +
       '<div class="voice"><h3>성우 정보</h3><div class="voice-grid">' +
       voice('한국어', c.voiceKr) + voice('영어', c.voiceEn) + voice('중국어', c.voiceCn) + voice('일본어', c.voiceJp) +
       '</div></div></div>';
