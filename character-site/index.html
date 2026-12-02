@@ -165,21 +165,18 @@ body.dim #filters { position: relative; z-index: 35; }
 .cal-nav button { font: inherit; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; font-size: 1.1rem; }
 .cal-nav button:disabled { opacity: .35; cursor: default; }
 .cal-nav h3 { margin: 0; min-width: 9em; text-align: center; font-size: 1.1rem; }
-.cal-dowrow { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
-.cal-grid { border-left: 1px solid var(--line); }
-.cal-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); row-gap: 3px; min-height: 88px; }
+.cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
 .cal-dow, .cal-day { border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); min-width: 0; }
 .cal-dow { padding: 6px 0; text-align: center; font-size: .8rem; font-weight: 700; color: var(--muted); background: var(--surface); }
 .cal-dow:first-child, .cal-day.sun .cal-n { color: #e5677f; }
 .cal-dow:nth-child(7), .cal-day.sat .cal-n { color: #5c9cf0; }
-.cal-day { padding: 4px 4px 6px; background: var(--surface); }
+.cal-day { min-height: 92px; padding: 4px 4px 6px; background: var(--surface); }
 .cal-day.off { background: transparent; opacity: .45; }
 .cal-day.today { box-shadow: inset 0 0 0 2px var(--accent); }
-.cal-n { font-size: .8rem; font-weight: 700; }
-.cal-ev { position: relative; z-index: 1; align-self: start; margin: 0 2px; padding: 2px 6px; border-radius: 4px; font-size: .68rem; font-weight: 700; line-height: 1.3; color: #fff; background: var(--c); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
-.cal-ev.cl { margin-left: -1px; border-top-left-radius: 0; border-bottom-left-radius: 0; }
-.cal-ev.cr { margin-right: -1px; border-top-right-radius: 0; border-bottom-right-radius: 0; }
-@media (max-width: 600px) { .cal-week { min-height: 70px; } .cal-day { padding: 3px 2px 4px; } .cal-ev { font-size: .58rem; padding: 2px 3px; } .cal-nav h3 { min-width: 7em; } }
+.cal-n { font-size: .8rem; font-weight: 700; margin-bottom: 4px; }
+.cal-ev { display: block; margin-top: 3px; padding: 2px 5px; border-radius: 4px; font-size: .68rem; font-weight: 700; line-height: 1.3; color: #fff; background: var(--c); overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.cal-ev.mid { opacity: .55; color: transparent; }
+@media (max-width: 600px) { .cal-day { min-height: 70px; padding: 3px 2px 4px; } .cal-ev { font-size: .58rem; padding: 2px 3px; } .cal-nav h3 { min-width: 7em; } }
 
 /* 홈 */
 .home { min-height: 100vh; min-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
@@ -1605,41 +1602,24 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     var out = verBar + '<p class="cal-per"><b>' + calVer + ' 버전</b> ' + calLabel(ps) + ' ~ ' + calLabel(pe) + ' <span>(UTC+8 기준)</span></p><ul class="cal-legend">';
     svs.forEach(function (sv) { out += '<li><i style="--c:' + sv.color + '"></i><span><b>' + calVer + ' ' + esc(sv.name) + '</b> ' + calLabel(sv.s) + ' ~ ' + calLabel(sv.e) + '</span></li>'; });
     Object.keys(CALT).forEach(function (k) { if (evs.some(function (x) { return x.t === k; })) out += '<li><i style="--c:' + CALT[k][1] + '"></i><span>' + CALT[k][0] + '</span></li>'; });
-    out += '</ul><div class="cal-nav"><button type="button" data-cal="-1" aria-label="이전 달"' + (calMonth <= minM ? ' disabled' : '') + '>&#8249;</button><h3>' + y + '년 ' + (m + 1) + '월</h3><button type="button" data-cal="1" aria-label="다음 달"' + (calMonth >= maxM ? ' disabled' : '') + '>&#8250;</button></div>';
-    var weeks = Math.ceil((dow + dim) / 7), mk = function (d) { return calKey(y, m, d); };
-    // 이 달에 그릴 막대(연속 일정은 한 줄로 이어짐)
-    var items = [];
-    for (var dd = 1; dd <= dim; dd++) {
-      var kk2 = mk(dd);
-      if (svs.length) svs.forEach(function (sv) { var bl = calBound(kk2, sv.s, sv.e, calVer); if (bl.length) items.push({ a: dd, b: dd, lines: bl, color: sv.color, pr: 0 }); });
-      else { var bl3 = calBound(kk2, ps, pe, calVer); if (bl3.length) items.push({ a: dd, b: dd, lines: bl3, color: '#6a6fd0', pr: 0 }); }
-    }
-    svs.forEach(function (sv) { var a1 = Math.max(1, calDay(sv.s) - calDay(mk(1)) + 1), b1 = Math.min(dim, calDay(sv.e) - calDay(mk(1)) + 1); if (a1 <= b1) items.push({ a: a1, b: b1, lines: [sv.name], color: sv.color, pr: 1, cs: calDay(sv.s) < calDay(mk(1)), ce: calDay(sv.e) > calDay(mk(dim)) }); });
-    evs.forEach(function (x) { var a1 = Math.max(1, calDay(x.s) - calDay(mk(1)) + 1), b1 = Math.min(dim, calDay(x.e) - calDay(mk(1)) + 1); if (a1 <= b1) items.push({ a: a1, b: b1, lines: [x.n], color: CALT[x.t][1], pr: 2, cs: calDay(x.s) < calDay(mk(1)), ce: calDay(x.e) > calDay(mk(dim)), ds: x.s, de: x.e }); });
-    out += '<div class="cal-dowrow">';
+    out += '</ul><div class="cal-nav"><button type="button" data-cal="-1" aria-label="이전 달"' + (calMonth <= minM ? ' disabled' : '') + '>&#8249;</button><h3>' + y + '년 ' + (m + 1) + '월</h3><button type="button" data-cal="1" aria-label="다음 달"' + (calMonth >= maxM ? ' disabled' : '') + '>&#8250;</button></div><div class="cal-grid">';
     ['일', '월', '화', '수', '목', '금', '토'].forEach(function (d) { out += '<div class="cal-dow">' + d + '</div>'; });
-    out += '</div><div class="cal-grid">';
-    for (var wk = 0; wk < weeks; wk++) {
-      var d0 = wk * 7 - dow + 1, parts = [];
-      items.forEach(function (it) {
-        var a2 = Math.max(it.a, d0), b2 = Math.min(it.b, d0 + 6);
-        if (a2 > b2) return;
-        parts.push({ it: it, a: a2, b: b2, l: it.a < d0 || it.cs && a2 === 1, r: it.b > d0 + 6 || it.ce && b2 === dim });
+    var i, cells = Math.ceil((dow + dim) / 7) * 7;
+    for (i = 0; i < cells; i++) {
+      var d = i - dow + 1;
+      if (d < 1 || d > dim) { out += '<div class="cal-day off"></div>'; continue; }
+      var k = calKey(y, m, d), w = i % 7;
+      out += '<div class="cal-day' + (w === 0 ? ' sun' : w === 6 ? ' sat' : '') + (k === todayK ? ' today' : '') + (k >= ps && k <= pe ? '' : ' out') + '"><div class="cal-n">' + d + '</div>';
+      svs.forEach(function (sv) {
+        if (k < sv.s || k > sv.e) { if (svs.some(function (o) { return k >= o.s && k <= o.e; })) out += '<span class="cal-ev" style="visibility:hidden">·</span>'; return; }
+        var bl = calBound(k, sv.s, sv.e, calVer);
+        out += '<span class="cal-ev' + (bl.length ? ' vb' : ' mid') + '" style="--c:' + sv.color + '" title="' + esc(sv.name) + '">' + (bl.length ? bl.map(esc).join('<br>') : '·') + '</span>';
       });
-      parts.sort(function (p1, p2) { return p1.it.pr - p2.it.pr || p1.a - p2.a || (p2.b - p2.a) - (p1.b - p1.a); });
-      var slots = [];
-      parts.forEach(function (pt) { var si = 0; while (slots[si] && slots[si].some(function (o) { return !(pt.b < o.a || pt.a > o.b); })) si++; (slots[si] = slots[si] || []).push(pt); pt.slot = si; });
-      var ns = Math.max(slots.length, 1);
-      out += '<div class="cal-week" style="grid-template-rows:28px repeat(' + ns + ',auto) 6px">';
-      for (var c = 0; c < 7; c++) {
-        var dn = d0 + c;
-        if (dn < 1 || dn > dim) { out += '<div class="cal-day off" style="grid-column:' + (c + 1) + ';grid-row:1/-1"></div>'; continue; }
-        var k = mk(dn);
-        out += '<div class="cal-day' + (c === 0 ? ' sun' : c === 6 ? ' sat' : '') + (k === todayK ? ' today' : '') + (k >= ps && k <= pe ? '' : ' out') + '" style="grid-column:' + (c + 1) + ';grid-row:1/-1"><div class="cal-n">' + dn + '</div></div>';
-      }
-      parts.forEach(function (pt) {
-        var lab = pt.it.lines.map(esc).join('<br>'), sd = '';
-        out += '<span class="cal-ev' + (pt.it.pr === 0 ? ' vb' : '') + (pt.l ? ' cl' : '') + (pt.r ? ' cr' : '') + '" style="--c:' + pt.it.color + ';grid-column:' + (pt.a - d0 + 1) + '/span ' + (pt.b - pt.a + 1) + ';grid-row:' + (pt.slot + 2) + '" title="' + esc(pt.it.lines.join(' ') + (pt.it.ds ? ' (' + calLabel(pt.it.ds) + ' ~ ' + calLabel(pt.it.de) + ')' : '')) + '">' + lab + '</span>';
+      if (!svs.length) { var bl2 = calBound(k, ps, pe, calVer); if (bl2.length) out += '<span class="cal-ev vb" style="--c:#6a6fd0">' + bl2.map(esc).join('<br>') + '</span>'; }
+      evs.forEach(function (x) {
+        var tag = k === x.s ? x.n : k === x.e ? x.n + ' 종료' : '';
+        if (!tag || (x.s === x.e && k !== x.s)) return;
+        out += '<span class="cal-ev ' + (k === x.s ? '' : 'end') + '" style="--c:' + CALT[x.t][1] + '" title="' + esc(tag) + '">' + esc(tag) + '</span>';
       });
       out += '</div>';
     }
