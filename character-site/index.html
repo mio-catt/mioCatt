@@ -201,7 +201,8 @@ body.dim #filters { position: relative; z-index: 35; }
 .aw-stage { position: relative; width: 100%; aspect-ratio: 1240 / 795; margin: 0 auto; max-width: 720px; }
 .aw-frame { position: absolute; inset: 0; border-radius: 3.2% / 5%; background: linear-gradient(#d3d6dc, #b9bdc6); padding: 2.6%; box-shadow: 0 6px 18px rgba(0,0,0,.5), inset 0 0 0 2px rgba(255,255,255,.55); }
 .aw-pic { position: absolute; inset: 4.2% 2.4% 6.5% 2.4%; border-radius: 2.2% / 3.5%; overflow: hidden; background: linear-gradient(var(--awd, #8a7d68), #4b4a50 85%, #2f2f36); box-shadow: inset 0 0 0 2px rgba(0,0,0,.35); }
-.aw-pic img { width: 100%; height: 100%; object-fit: contain; display: block; filter: grayscale(1); }
+.aw-pic img { width: 100%; height: 100%; object-fit: contain; display: block; filter: grayscale(1); transition: filter .5s; }
+.aw-stage.act .aw-pic img { filter: none; }
 .aw-cap { position: absolute; font-size: clamp(.45rem, 1.5vw, .72rem); font-weight: 800; letter-spacing: .12em; color: #8d929d; }
 .aw-cap.tl { left: 3.2%; top: 1.2%; } .aw-cap.bl { left: 3.2%; bottom: 1.4%; color: #fff; font-size: clamp(.55rem, 2.2vw, 1rem); letter-spacing: .06em; text-shadow: 0 1px 2px rgba(0,0,0,.4); } .aw-cap.bc { left: 50%; bottom: 1.4%; transform: translateX(-50%); }
 .aw-arc { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
@@ -238,6 +239,37 @@ body.dim #filters { position: relative; z-index: 35; }
   background: linear-gradient(90deg, rgba(0, 229, 255, .16), rgba(255, 255, 255, .06)); border-left: 3px solid var(--awc, var(--accent2)); }
 .aw-rn { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--awc, var(--accent)); color: #101218; font-weight: 800; font-size: .85rem; }
 .aw-r b { display: block; } .aw-r p { margin: 4px 0 0; font-size: .9rem; line-height: 1.5; opacity: .92; }
+/* 각성 패널(Lv.N 각성) */
+.aw-panel { margin-top: 14px; border-radius: 14px; overflow: hidden; background: #1d1e24; border: 1px solid rgba(255, 255, 255, .12); color: #e9eefc; }
+.aw-ph { display: flex; align-items: center; justify-content: space-between; padding: 10px 14px; background: linear-gradient(90deg, var(--awd, #6b2a3a), rgba(0, 0, 0, .1)); }
+.aw-ph b { font-size: 1.05rem; }
+.aw-badge { font-size: .74rem; font-style: italic; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: rgba(255, 255, 255, .1); color: #aab3c9; }
+.aw-badge.on { color: var(--awc, var(--accent)); background: rgba(0, 0, 0, .4); }
+.aw-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin: 10px 12px 0; padding: 3px; border-radius: 999px; background: #0d0e12; }
+.aw-tabs button { border: 0; border-radius: 999px; padding: 7px 0; font: inherit; font-size: .88rem; font-weight: 700; background: none; color: #8f98b0; cursor: pointer; }
+.aw-tabs button.on { background: #e6e8ee; color: #1a1c22; }
+.aw-pbody { padding: 12px 12px 14px; }
+.aw-pbody .aw-btns { margin: 0; background: rgba(0, 0, 0, .3); }
+.aw-btn { position: relative; }
+.aw-btn.sel { color: #fff; box-shadow: 0 0 0 3px #fff; }
+.aw-btn.used { color: var(--awc, var(--accent)); box-shadow: 0 0 0 2px var(--awc, var(--accent2)); opacity: .55; cursor: not-allowed; }
+.aw-btn.cur { color: var(--awc, var(--accent)); box-shadow: 0 0 0 3px var(--awc, var(--accent2)), 0 0 12px var(--awc, var(--accent)); }
+.aw-btn.cur.sel { box-shadow: 0 0 0 3px #fff, 0 0 12px var(--awc, var(--accent)); }
+.aw-ck { position: absolute; left: -2px; top: -2px; width: 16px; height: 16px; border-radius: 50%; background: #fff; color: #15161b; font-size: .6rem; font-style: normal; font-weight: 800; display: grid; place-items: center; }
+.aw-note { margin: 10px 0 0; text-align: center; font-size: .78rem; color: #8f98b0; }
+.aw-detail { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, .06); }
+.aw-detail h5 { margin: 0 0 6px; display: flex; align-items: center; gap: 8px; font-size: .95rem; }
+.aw-detail p { margin: 0; font-size: .9rem; line-height: 1.55; opacity: .92; }
+.aw-detail .aw-none { color: #8f98b0; }
+.aw-curtag { font-style: normal; margin-left: auto; font-size: .7rem; font-weight: 800; padding: 1px 8px; border-radius: 999px; background: var(--awc, var(--accent)); color: #101218; }
+.aw-act { width: 100%; margin-top: 12px; border: 0; border-radius: 999px; padding: 11px 0; font: inherit; font-weight: 800; font-size: 1rem; background: #e6e8ee; color: #1a1c22; cursor: pointer; }
+.aw-act.pink { background: #f0468f; color: #fff; }
+.aw-act:disabled { opacity: .45; cursor: not-allowed; }
+.aw-pbody .aw-r { margin-top: 0; } .aw-pbody .aw-r + .aw-r { margin-top: 10px; }
+.aw-r.lock { opacity: .6; filter: grayscale(.6); }
+.aw-toast { position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%) translateY(10px); z-index: 130; max-width: 88vw; padding: 10px 18px; border-radius: 10px;
+  background: rgba(10, 12, 20, .94); color: #fff; font-size: .9rem; font-weight: 600; text-align: center; border: 1px solid rgba(255, 255, 255, .18); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
+.aw-toast.show { opacity: 1; transform: translateX(-50%); }
 .vm-stage.img { aspect-ratio: auto; background: transparent; max-height: 80vh; display: flex; justify-content: center; }
 .vm-stage.img img { max-width: 100%; max-height: 80vh; width: auto; height: auto; object-fit: contain; }
 .mv.sk { flex: 0 0 min(46%, 210px); }
@@ -696,7 +728,12 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
   // 각성 데이터 항목: awakenImage = '이미지 주소', resonance1 = '첫 번째 공명 효과 설명', resonance2 = '두 번째 공명 효과 설명'
   // 자물쇠 6개를 눌러 해금합니다: 3개 해금 → 첫 번째 공명 효과, 6개 모두 해금 → 두 번째 공명 효과 (해금 상태는 이 화면에서만 유지)
   var LOCK = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z"/></svg>';
-  var awState = {}, awEffects = [];
+  var awState = {}, awEffects = [], awRes = [], awTimer = null;
+  // 각성 데이터 항목(모두 선택): awakenImage = 일러스트 주소,
+  //   awakenEffects = [ '1번 아이콘 효과 설명' 또는 { title: '효과 이름', text: '설명' }, ... 최대 6개 ] (3×2 아이콘 순서),
+  //   resonance1 / resonance2 = 첫 번째 / 두 번째 공명 효과 설명
+  // 작동 방식: 자물쇠(위→아래 순서)를 누르면 'Lv.N 각성' 패널이 열리고, 아이콘(효과)을 고른 뒤 [활성화] → 자물쇠에 아이콘이 적용됩니다.
+  //   활성화한 단계는 [변경](다른 효과로 교체), 마지막 단계는 [해제]할 수 있어요. 3개 활성화 시 첫 번째, 6개 시 두 번째 공명 효과가 열립니다.
   // 각성 버튼/자물쇠가 공유하는 아이콘(순서대로 1~6)
   var AWI = [
     '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.3 6.4 6.7 2.6-6.7 2.6L12 20.5l-2.3-6.4L3 11.5l6.7-2.6z"/></svg>',
@@ -706,91 +743,112 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>',
     '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.8 4 5.5 5.6 5.5 10.3A5.5 5.5 0 0 1 12 18a5.5 5.5 0 0 1-5.5-5.7c0-2.3 1.1-3.6 2.4-4.8.1 1.9.9 3 2 3.4C10.4 7.6 10.6 4.8 12 2zM12 22a3.2 3.2 0 0 1-3.2-3.2h6.4A3.2 3.2 0 0 1 12 22z"/></svg>'
   ];
-  // 각성 데이터 항목(추가): awakenEffects = ['1번 아이콘의 효과', '2번 아이콘의 효과', ... 최대 6개(3×2 아이콘 순서)] — 해금하며 고른 아이콘의 효과가 아래에 차례로 쌓입니다.
   function awCur() { var m = /^character-(.+)$/.exec(location.hash.slice(1)); return m ? m[1] : ''; }
   function awakenHtml(c) {
     var img = safeUrl(c.awakenImage);
     awEffects = Array.isArray(c.awakenEffects) ? c.awakenEffects : [];
-    var W = 1240, H = 795, cx = 412, cy = 397, r = 290, ang = [250, 222, 194, 166, 138, 110], dots = '', pts = [];
+    awRes = [c.resonance1, c.resonance2];
+    var W = 1240, H = 795, cx = 412, cy = 397, r = 290, ang = [250, 222, 194, 166, 138, 110], dots = '';
     for (var i = 0; i < 6; i++) {
-      var px = cx + r * Math.cos(ang[i] * Math.PI / 180), py = cy + r * Math.sin(ang[i] * Math.PI / 180); pts.push([px, py]);
+      var px = cx + r * Math.cos(ang[i] * Math.PI / 180), py = cy + r * Math.sin(ang[i] * Math.PI / 180);
       dots += '<button type="button" class="aw-node" data-aw="' + i + '" style="left:' + (px / W * 100).toFixed(2) + '%;top:' + (py / H * 100).toFixed(2) + '%"></button>';
     }
-    var res = function (id, n, t) {
-      return '<div class="aw-r" id="' + id + '" hidden><span class="aw-rn">' + n + '</span><div><b>' + t[0] + '</b><p>' + (t[1] ? esc(t[1]) : '아직 공개되지 않았어요.') + '</p></div></div>';
-    };
+    var pts = ang.map(function (a) { return [cx + r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180)]; });
     // 속성별 색(속성 아이콘 색과 같은 계열)을 각성 디자인의 그라데이션과 강조색에 반영합니다.
     var EC = { '빛': '#dee9de', '령': '#9ae7cc', '주': '#d8576b', '암': '#bdb9ed', '혼': '#9bcfe9', '상': '#ede983' };
     var ec = EC[c.element] || '', dk = '';
     if (ec) { var rgb = [1, 3, 5].map(function (k) { return parseInt(ec.substr(k, 2), 16); }), base = [34, 34, 42];
       dk = '#' + rgb.map(function (v, k) { return ('0' + Math.round(v * 0.5 + base[k] * 0.5).toString(16)).slice(-2); }).join(''); }
-    return '<h3>각성</h3><div class="media-body"' + (ec ? ' style="--awc:' + ec + ';--awd:' + dk + '"' : '') + '><div class="aw-stage">' +
+    return '<h3>각성</h3><div class="media-body"' + (ec ? ' style="--awc:' + ec + ';--awd:' + dk + '"' : '') + '><div class="aw-stage" id="aw-stage">' +
       '<div class="aw-frame"><div class="aw-pic">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(c.name || '') + ' 각성" loading="lazy">' : '') + '</div>' +
       '<span class="aw-cap tl">AWAKEN</span><span class="aw-cap bl">' + esc(c.nameAlt || c.name || '') + '</span><span class="aw-cap bc">SPECIAL FILE</span></div>' +
       '<svg class="aw-arc" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true"><path d="M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1) + ' A' + r + ' ' + r + ' 0 0 0 ' + pts[5][0].toFixed(1) + ' ' + pts[5][1].toFixed(1) + '" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round"/></svg>' +
       dots + '</div>' +
-      '<div class="aw-btns" role="group" aria-label="각성 효과 선택">' + AWI.map(function (ic, k) { return '<button type="button" class="aw-btn" data-awb="' + k + '" aria-pressed="false" aria-label="각성 ' + (k + 1) + '">' + ic + '</button>'; }).join('') + '</div>' +
-      '<p class="aw-hint"><span id="aw-msg"></span> · 해금 <b id="aw-cnt">0 / 6</b></p>' +
-      '<div class="aw-sec"><h4>각성 효과</h4><ul class="aw-eff" id="aw-eff"></ul></div>' +
-      '<div class="aw-sec res" id="aw-sec-res" hidden><h4>공명 효과</h4><div class="aw-res">' + res('aw-r1', 1, ['첫 번째 공명 효과', c.resonance1]) + res('aw-r2', 2, ['두 번째 공명 효과', c.resonance2]) + '</div></div></div>';
+      '<p class="aw-hint"><span>자물쇠를 위에서부터 눌러 각성을 시작하세요</span> · 활성화 <b id="aw-cnt">0 / 6</b></p>' +
+      '<div class="aw-panel" id="aw-panel" hidden></div></div>';
   }
-  // 해금 규칙: 자물쇠는 위(1번)에서 아래(6번) 순서대로만 누를 수 있고, 자물쇠를 누른 뒤 3×2 아이콘 중 하나를 고르면 그 아이콘이 자물쇠에 적용됩니다.
-  // 아이콘은 한 번에 하나의 자물쇠에만 쓸 수 있고, 마지막으로 해금한 자물쇠를 다시 누르면 잠기며 아이콘이 풀립니다.
-  function awGet(id) { return awState[id] || (awState[id] = { icons: [null, null, null, null, null, null], pick: null, msg: '' }); }
+  function awGet(id) { return awState[id] || (awState[id] = { icons: [null, null, null, null, null, null], sel: null, choice: null, tab: 'eff' }); }
   function awN(st) { return st.icons.filter(function (x) { return x !== null; }).length; }
+  function awEff(k) {
+    var e = awEffects[k];
+    if (e && typeof e === 'object') return { t: e.title || ('효과 ' + (k + 1)), x: e.text || '' };
+    return { t: '효과 ' + (k + 1), x: typeof e === 'string' ? e : '' };
+  }
+  function awToast(msg) {
+    var t = $('aw-toast');
+    if (!t) { t = document.createElement('div'); t.id = 'aw-toast'; t.className = 'aw-toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
+    t.textContent = msg; t.classList.add('show');
+    clearTimeout(awTimer); awTimer = setTimeout(function () { t.classList.remove('show'); }, 1700);
+  }
+  function awPanel(st, n) {
+    var i = st.sel, ic = st.icons, cur = ic[i], on = cur !== null, c = st.choice, j;
+    var h = '<div class="aw-ph"><b>Lv.' + (i + 1) + ' 각성</b><span class="aw-badge' + (on ? ' on' : '') + '">' + (on ? '활성화 중' : '비활성화') + '</span></div>' +
+      '<div class="aw-tabs" role="tablist"><button type="button" role="tab" class="' + (st.tab === 'eff' ? 'on' : '') + '" data-tab="eff">각성 효과</button><button type="button" role="tab" class="' + (st.tab === 'res' ? 'on' : '') + '" data-tab="res">공명 효과</button></div>';
+    if (st.tab === 'res') {
+      var need = [3, 6], names = ['첫 번째 공명 효과', '두 번째 공명 효과'];
+      h += '<div class="aw-pbody">';
+      for (j = 0; j < 2; j++) {
+        var open = n >= need[j];
+        h += '<div class="aw-r' + (open ? '' : ' lock') + '"><span class="aw-rn">' + (j + 1) + '</span><div><b>' + names[j] + '</b><p>' +
+          (open ? (awRes[j] ? esc(awRes[j]) : '아직 공개되지 않았어요.') : need[j] + '단계까지 활성화하면 열려요 (' + n + ' / ' + need[j] + ')') + '</p></div></div>';
+      }
+      return h + '</div>';
+    }
+    h += '<div class="aw-pbody"><div class="aw-btns" role="group" aria-label="각성 효과 선택">';
+    for (j = 0; j < 6; j++) {
+      var usedOther = ic.indexOf(j) >= 0 && ic.indexOf(j) !== i;
+      h += '<button type="button" class="aw-btn' + (c === j ? ' sel' : '') + (cur === j ? ' cur' : '') + (usedOther ? ' used' : '') + '" data-awb="' + j + '" aria-pressed="' + (c === j) + '" aria-label="효과 ' + (j + 1) + (cur === j ? ' (현재)' : '') + '">' + AWI[j] + (cur === j ? '<i class="aw-ck">✓</i>' : '') + '</button>';
+    }
+    h += '</div><p class="aw-note">활성화 후 다른 효과로 자유롭게 변경할 수 있어요</p>';
+    if (c !== null) {
+      var e = awEff(c);
+      h += '<div class="aw-detail"><h5><span class="aw-ei">' + AWI[c] + '</span>' + esc(e.t) + (cur === c ? '<em class="aw-curtag">현재</em>' : '') + '</h5><p>' + (e.x ? esc(e.x) : '아직 공개되지 않았어요.') + '</p></div>';
+    } else h += '<div class="aw-detail"><p class="aw-none">효과를 선택해 주세요.</p></div>';
+    var label = !on ? '활성화' : (c === cur ? '해제' : '변경');
+    h += '<button type="button" class="aw-act' + (label === '변경' ? ' pink' : '') + '" data-act="1"' + (c === null ? ' disabled' : '') + '>' + label + '</button></div>';
+    return h;
+  }
   function awSync() {
-    var id = awCur(), st = awGet(id), ic = st.icons, n = awN(st), i, j;
+    var id = awCur(), st = awGet(id), ic = st.icons, n = awN(st), i;
     var nodes = document.querySelectorAll('#awaken .aw-node');
     for (i = 0; i < nodes.length; i++) {
       var on = ic[i] !== null;
       nodes[i].classList.toggle('on', on);
-      nodes[i].classList.toggle('pend', st.pick === i);
+      nodes[i].classList.toggle('pend', st.sel === i);
       nodes[i].classList.toggle('next', !on && i === n);
-      nodes[i].setAttribute('aria-pressed', on ? 'true' : 'false');
-      nodes[i].setAttribute('aria-label', '각성 ' + (i + 1) + (on ? ' (해금됨)' : ' (잠김)'));
+      nodes[i].setAttribute('aria-label', '각성 ' + (i + 1) + (on ? ' (활성화됨)' : ' (잠김)'));
       nodes[i].innerHTML = '<span class="aw-no">' + (i + 1) + '</span>' + (on ? AWI[ic[i]] : LOCK);
     }
-    var bts = document.querySelectorAll('#awaken .aw-btn');
-    for (j = 0; j < bts.length; j++) {
-      var used = ic.indexOf(j) >= 0;
-      bts[j].classList.toggle('on', used);
-      bts[j].classList.toggle('pick', st.pick !== null && !used);
-      bts[j].setAttribute('aria-pressed', used ? 'true' : 'false');
-    }
-    var eff = $('aw-eff');
-    if (eff) {
-      var li = '';
-      for (var k = 0; k < 6; k++) if (ic[k] !== null) li += '<li><span class="aw-en">' + (k + 1) + '</span><span class="aw-ei">' + AWI[ic[k]] + '</span><p>' + (awEffects[ic[k]] ? esc(awEffects[ic[k]]) : '아직 공개되지 않았어요.') + '</p></li>';
-      eff.innerHTML = li || '<li class="none">자물쇠를 해금하고 아이콘을 고르면 각성 효과가 하나씩 쌓여요.</li>';
-    }
-    if ($('aw-sec-res')) $('aw-sec-res').hidden = n < 3;
-    var r1 = $('aw-r1'), r2 = $('aw-r2'), cnt = $('aw-cnt'), msg = $('aw-msg');
-    if (r1) r1.hidden = n < 3;
-    if (r2) r2.hidden = n < 6;
-    if (cnt) cnt.textContent = n + ' / 6';
-    if (msg) msg.textContent = st.msg || (st.pick !== null ? (st.pick + 1) + '번 자물쇠에 적용할 아이콘을 골라 주세요' : (n >= 6 ? '모든 자물쇠를 해금했어요' : (n + 1) + '번 자물쇠를 눌러 해금하세요'));
+    var stage = $('aw-stage'); if (stage) stage.classList.toggle('act', n > 0);
+    var cnt = $('aw-cnt'); if (cnt) cnt.textContent = n + ' / 6';
+    var p = $('aw-panel');
+    if (p) { p.hidden = st.sel === null; if (st.sel !== null) p.innerHTML = awPanel(st, n); }
   }
   function awakenClick(e) {
-    var nd = e.target.closest && e.target.closest('.aw-node'), bt = e.target.closest && e.target.closest('.aw-btn');
-    if (!nd && !bt) return;
+    var t = e.target, q = function (s) { return t.closest && t.closest(s); };
+    var nd = q('.aw-node'), bt = q('.aw-btn'), tab = q('[data-tab]'), act = q('.aw-act');
+    if (!nd && !bt && !tab && !act) return;
     var id = awCur(); if (!id) return;
     var st = awGet(id), n = awN(st);
-    st.msg = '';
     if (nd) {
       var i = +nd.getAttribute('data-aw');
-      if (st.icons[i] !== null) {
-        if (i === n - 1) { st.icons[i] = null; st.pick = null; }
-        else st.msg = '마지막으로 해금한 자물쇠만 다시 잠글 수 있어요';
-      } else if (i !== n) {
-        st.msg = (n + 1) + '번 자물쇠부터 위에서 아래로 차례로 해금해 주세요';
-      } else {
-        st.pick = st.pick === i ? null : i;
-      }
-    } else {
+      if (i > n) { awToast((n + 1) + '번 각성부터 위에서 아래로 차례로 열어 주세요'); return; }
+      if (st.sel === i) { st.sel = null; }
+      else { st.sel = i; st.tab = 'eff'; st.choice = st.icons[i]; if (st.choice === null) { for (var k = 0; k < 6; k++) if (st.icons.indexOf(k) < 0) { st.choice = k; break; } } }
+    } else if (tab) {
+      st.tab = tab.getAttribute('data-tab');
+    } else if (bt) {
       var j = +bt.getAttribute('data-awb');
-      if (st.icons.indexOf(j) >= 0) st.msg = '이미 다른 자물쇠에 쓴 아이콘이에요';
-      else if (st.pick === null) st.msg = '먼저 해금할 자물쇠를 눌러 주세요';
-      else { st.icons[st.pick] = j; st.pick = null; }
+      if (st.icons.indexOf(j) >= 0 && st.icons.indexOf(j) !== st.sel) { awToast('다른 단계에서 사용 중인 효과예요'); return; }
+      st.choice = j;
+    } else if (act) {
+      var s = st.sel, ch = st.choice, curIc = st.icons[s];
+      if (s === null || ch === null) return;
+      if (curIc === null) { st.icons[s] = ch; awToast('각성이 활성화되었습니다.'); }
+      else if (ch === curIc) {
+        if (s !== n - 1) { awToast('마지막으로 활성화한 단계만 해제할 수 있어요'); return; }
+        st.icons[s] = null; awToast('각성이 해제되었습니다.');
+      } else { st.icons[s] = ch; awToast('효과가 변경되었습니다.'); }
     }
     awSync();
   }
