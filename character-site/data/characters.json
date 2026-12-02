@@ -9134,7 +9134,15 @@
       "tips": [
         "카트리지 효과와 하토르의 패시브를 통해 전투 중 치명 확률을 추가로 확보할 수 있으므로, 메인 옵션으로 피해 증가나 치명 피해를 사용한다."
       ]
-    }
+    },
+    "awakenIcons": [
+      "/_blob/09715d00118326d04ec35c796112597e",
+      "/_blob/c980dffa4e13f349e6502643d398c83a",
+      "/_blob/2de760461bbb10df62a3be84bbdeee0e",
+      "/_blob/b2da76a513e8cc99dee71c47937ccf4f",
+      "/_blob/57f3f2f9d47215f8091929349d6dccea",
+      "/_blob/39a2beb39ce3015acff99e25c0cb5194"
+    ]
   },
   "p18": {
     "ability": "달밤의 적룡",
