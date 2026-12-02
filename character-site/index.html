@@ -112,7 +112,8 @@ h2 { font-size: 1.05rem; font-weight: 700; margin: 0 0 16px; padding-left: 12px;
 .chip[aria-pressed="true"], .chip[aria-expanded="true"] { color: #04121a; background: var(--accent); font-weight: 500; }
 /* 대분류 버튼 왼쪽 4px 마젠타(버튼의 기울어진 모서리를 따라감) */
 .group-row > .col > .chip { position: relative; }
-.group-row > .col > .chip::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: var(--accent2); clip-path: polygon(10px 0, 14px 0, 4px 100%, 0 100%); pointer-events: none; }
+.group-row > .col > .chip::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 14px; background: var(--accent2); clip-path: polygon(10px 0, 14px 0, 4px 100%, 0 100%); pointer-events: none; display: none; }
+.group-row > .col > .chip[aria-pressed="true"]::before, .group-row > .col > .chip[aria-expanded="true"]::before { display: block; }
 .chip[aria-expanded="true"] { box-shadow: inset 0 -1px 0 var(--line); }
 .chip.reset { color: var(--accent2); }
 .col { display: flex; flex-direction: column; gap: 8px; }
