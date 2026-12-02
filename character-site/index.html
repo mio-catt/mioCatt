@@ -1804,7 +1804,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;tr
   };
   // 배치 그리드: g = 그 외 블록, . = 장착 불가 칸, 숫자 = 같은 숫자끼리 한 드라이브(시너지 필수 블록)
   function pieceGrid(rows, sz, cls) {
-    var R = rows.length, C = rows[0].length, sw = cls === 'sm' ? 1.2 : 2, h = sw / 2, fill = '', line = '';
+    var R = rows.length, C = rows[0].length, sw = cls === 'sm' ? 1.2 : 2, h = sw / 2, fill = '', line = '', inner = '';
     var at = function (rr, qq) { return rr >= 0 && rr < R && qq >= 0 && qq < C ? rows[rr].charAt(qq) : '.'; };
     for (var r = 0; r < R; r++) for (var q = 0; q < C; q++) {
       var ch = rows[r].charAt(q), x = q * sz, y = r * sz;
@@ -1813,12 +1813,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;tr
       fill += '<rect x="' + x + '" y="' + y + '" width="' + (sz + .6) + '" height="' + (sz + .6) + '" fill="' + (num ? '#e9a32f' : '#928e96') + '"/>';
       var ln = function (ax, ay, bx, by) { line += '<path d="M' + ax + ' ' + ay + 'L' + bx + ' ' + by + '" stroke="' + st + '"/>'; };
       var same = function (rr, qq) { return num ? at(rr, qq) === ch : false; };
+      if (num && same(r, q + 1)) inner += '<path d="M' + (x + sz) + ' ' + y + 'L' + (x + sz) + ' ' + (y + sz) + '"/>';
+      if (num && same(r + 1, q)) inner += '<path d="M' + x + ' ' + (y + sz) + 'L' + (x + sz) + ' ' + (y + sz) + '"/>';
       if (!same(r - 1, q)) ln(x, y, x + sz, y);
       if (!same(r + 1, q)) ln(x, y + sz, x + sz, y + sz);
       if (!same(r, q - 1)) ln(x, y, x, y + sz);
       if (!same(r, q + 1)) ln(x + sz, y, x + sz, y + sz);
     }
-    return '<svg class="pg ' + (cls || '') + '" width="' + (C * sz + sw) + '" height="' + (R * sz + sw) + '" viewBox="' + (-h) + ' ' + (-h) + ' ' + (C * sz + sw) + ' ' + (R * sz + sw) + '" role="img" aria-hidden="true">' + fill + '<g fill="none" stroke-width="' + sw + '" stroke-linecap="square" shape-rendering="crispEdges">' + line + '</g></svg>';
+    return '<svg class="pg ' + (cls || '') + '" width="' + (C * sz + sw) + '" height="' + (R * sz + sw) + '" viewBox="' + (-h) + ' ' + (-h) + ' ' + (C * sz + sw) + ' ' + (R * sz + sw) + '" role="img" aria-hidden="true">' + fill + '<g fill="none" stroke="#b87a1e" stroke-width="' + (cls === 'sm' ? .7 : 1) + '" shape-rendering="crispEdges">' + inner + '</g><g fill="none" stroke-width="' + sw + '" stroke-linecap="square" shape-rendering="crispEdges">' + line + '</g></svg>';
   }
   function synHtml(cart, syn) {
     syn = syn || CART_SYN[cart];
