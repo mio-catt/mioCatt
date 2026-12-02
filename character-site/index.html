@@ -425,6 +425,7 @@ body.vm-open { overflow: hidden; }
 .em-map.em-light { background: transparent; max-width: none; width: 100%; margin: 6px 0 0; }
 .em-light .em-ic { background: #e6e8f0; border: 3px solid #d9dce6; filter: none; }
 .em-light .em-ic svg, .em-light .em-ic img { opacity: .62; filter: grayscale(1) brightness(.5); }
+.em-light .em-ic.lk:not(.on) { border-color: var(--lc); }
 .em-light .em-ic.on { background: #1d2033; border-color: var(--emc); box-shadow: 0 0 0 6px rgba(106,111,208,.12), 0 0 0 6px color-mix(in srgb, var(--emc) 18%, transparent); }
 .em-light .em-ic.on svg, .em-light .em-ic.on img { opacity: 1; filter: none; }
 .em-light .em-lb { color: #a9aebd; font-size: clamp(.78rem, 3.6vw, 1rem); }
@@ -1250,8 +1251,8 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     out += '<div class="em-bar">' + (ups.length ? '<b>' + esc(c.name || '') + ' 패시브로 강화되는 사이클</b>' + ups.map(chip).join('') : eff.length ? '<b>' + esc(c.name || '') + '이(가) 영향을 주는 사이클</b>' + eff.map(chip).join('') : '<b>시너지 정보가 아직 공개되지 않았어요.</b>') + '</div>';
     out += '<div class="em-map em-light" role="img" aria-label="속성 도표' + (el ? ': ' + esc(el) + ' 속성' : '') + '">' + emEdges(sm);
     EMK.forEach(function (k) {
-      var on = k[0] === el, st = 'left:' + k[1] + '%;top:' + k[2] + '%;--emc:' + EMV[k[0]];
-      out += '<span class="em-ic' + (on ? ' on' : '') + '" style="' + st + '"><img src="' + EMIMG[k[0]] + '" alt="" draggable="false"></span>';
+      var on = k[0] === el, lk = SYT.some(function (t) { return sm[t] && SYE[t].indexOf(k[0]) >= 0; }), st = (lk ? '--lc:color-mix(in srgb,' + EMV[k[0]] + ' 45%,#fff);' : '') + 'left:' + k[1] + '%;top:' + k[2] + '%;--emc:' + EMV[k[0]];
+      out += '<span class="em-ic' + (on ? ' on' : '') + (lk ? ' lk' : '') + '" style="' + st + '"><img src="' + EMIMG[k[0]] + '" alt="" draggable="false"></span>';
     });
     EMK.forEach(function (k) { out += '<span class="em-lb' + (k[0] === el ? ' on' : '') + '" style="left:' + k[4] + '%;top:' + k[5] + '%;--emc:' + EMV[k[0]] + '">' + k[0] + '</span>'; });
     return out + '</div></div>';
