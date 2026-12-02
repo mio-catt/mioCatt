@@ -6,6 +6,10 @@
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'none'; form-action 'none'; frame-src https://www.youtube-nocookie.com https://www.youtube.com; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="format-detection" content="telephone=no">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070b16">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <title>NTE Directory Archive</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <style>
@@ -985,6 +989,70 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;tr
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cg-chip{background:#2a303d;border-color:#3a4252}:root:not([data-theme="light"]) .syn-one{background:#222836;border-color:#343c4e}}
 .gr-lab{display:block;font-size:.74rem;font-weight:800;letter-spacing:.04em;color:var(--pc,#6a7080);margin:0 0 4px 2px}
 .gr-rank{flex:none;margin-left:6px;font-weight:800;font-size:.74rem;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,#c9a000 20%,transparent);border:1px solid #c9a000}
+
+/* ===== 후처리: 가독성 · 모바일 · 색상 호환 ===== */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+body { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px);
+  word-break: keep-all; overflow-wrap: break-word; line-break: strict; letter-spacing: -.012em; line-height: 1.65; font-kerning: normal; }
+img, video { max-width: 100%; }
+pre, code { max-width: 100%; overflow-x: auto; }
+b, strong, .sk-cr b, .gr-rows li b, .gr-pct, .gr-rank, .cal-n { font-variant-numeric: tabular-nums; }
+/* 제목 · 부제목 위계 */
+h1, h2, h3, h4, h5, h6 { word-break: keep-all; text-wrap: balance; line-height: 1.3; }
+h2 { letter-spacing: -.01em; font-size: 1.1rem; }
+.infobox .ib-name { font-size: clamp(1.45rem, 5.6vw, 1.85rem); letter-spacing: -.025em; line-height: 1.2; }
+.ib-sub { font-weight: 500; font-size: .95rem; letter-spacing: 0; line-height: 2.1; }
+.gr-hd h4 { font-size: 1.08rem; letter-spacing: -.02em; }
+.gr-fx h5, .sk-group h4, .aw-sec h4 { font-size: .82rem; font-weight: 700; letter-spacing: .02em; }
+/* 스킬명 - 스킬 설명 */
+.sk-nm { gap: 2px; }
+.sk-nm b { font-size: 1rem; font-weight: 700; letter-spacing: -.02em; line-height: 1.3; }
+.sk-nm em { font-size: .76rem; font-weight: 500; letter-spacing: 0; line-height: 1.3; }
+.sk-tx, .sk-ln, .sk-det p, .sk-cl, .gr-card p, .gr-tips p, .gr-fx .sk-row p, .gr-trait p, .aw-eff p, .aw-r p, .aw-detail p, .bd-list li p, .bd-say p, .sy-list p, .vm-info .vi-d {
+  font-size: .92rem; line-height: 1.72; letter-spacing: -.012em; word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
+.sk-tx { margin-top: 10px; padding-top: 10px; }
+.gr-card p, .gr-trait p { margin-top: 8px; }
+/* 항목명 - 수치 */
+.gr-rows li { align-items: baseline; gap: 12px; }
+.gr-rows li span { font-size: .82rem; font-weight: 500; letter-spacing: 0; flex: none; white-space: nowrap; }
+.gr-rows li b { font-size: .96rem; font-weight: 700; letter-spacing: -.015em; line-height: 1.5; min-width: 0; }
+.sk-cr span { letter-spacing: -.01em; } .sk-cr b { font-weight: 700; letter-spacing: 0; }
+.gr-note, .gr-lab, .syn-h { letter-spacing: -.005em; line-height: 1.55; }
+.gr-note { font-size: .78rem; }
+/* 터치 · 모바일 */
+@media (pointer: coarse) {
+  .chip, .menu-btn, .theme-btn, .sk-tabs button, .mv-tabs button, .sk-det-btn, .burger, .nav-close { min-height: 40px; }
+  .sk-ctl button { position: relative; } .sk-ctl button::after { content: ""; position: absolute; inset: -7px; }
+}
+@media (max-width: 480px) {
+  .gr-rows li { flex-wrap: wrap; row-gap: 2px; } .gr-rows li b { text-align: left; flex: 1 1 100%; }
+  .gr-rows li span { white-space: normal; }
+  .sk-tx, .sk-ln, .gr-card p, .gr-tips p, .gr-fx .sk-row p { font-size: .9rem; line-height: 1.7; }
+  .cal-ev { font-size: .7rem; }
+}
+@media (min-width: 481px) and (max-width: 700px) { .gr-rows li b { text-align: right; } }
+/* 색상 호환: 시스템 대비 · 강제 색상 · 구형 브라우저 */
+@media (prefers-contrast: more) {
+  :root { --muted: #b9c5e0; --line: #3d4d75; }
+  .sk-nm em, .vm-info .vi-d, .gr-card p, .gr-tips p, .sk-cap, .gr-fx h5, .sk-group h4 { color: #23262e; }
+  :root[data-theme="dark"] .sk-nm em, :root[data-theme="dark"] .vm-info .vi-d, :root[data-theme="dark"] .gr-card p, :root[data-theme="dark"] .gr-tips p, :root[data-theme="dark"] .sk-cap, :root[data-theme="dark"] .gr-fx h5, :root[data-theme="dark"] .sk-group h4 { color: #eef1f8; }
+}
+@media (forced-colors: active) {
+  .gr-card, .gr-set, .sk-row, .infobox, .gr-trait, .chip, .cg-chip { border: 1px solid CanvasText; forced-color-adjust: auto; }
+  .gr-own, .gr-com, .gr-rank, .gr-pct, .gr-tier { border: 1px solid CanvasText; }
+}
+@supports not (background: color-mix(in srgb, red 50%, blue)) {
+  .gr-rank { background: rgba(201, 160, 0, .2); } .gr-pct { background: rgba(58, 168, 107, .18); }
+}
+.sk-cr { flex-wrap: wrap; align-items: baseline; row-gap: 2px; }
+.sk-cr span { flex: 1 1 8em; min-width: 0; }
+.sk-cr b { flex: 0 1 auto; margin-left: auto; max-width: 100%; overflow-wrap: anywhere; word-break: normal; }
+/* ■ 소제목 블록도 일반 설명 줄(우정이란 등)과 같은 모양: 점 + 보통 굵기 + 한 문단 */
+.sk-sub, .sk-sub:first-child { display: block; margin: 5px 0; padding: 0 0 0 14px; border-left: 0; position: relative; }
+.sk-sub::before { content: ""; position: absolute; left: 3px; top: .72em; width: 5px; height: 5px; border-radius: 50%; background: #9aa3b5; }
+.sk-sub b, :root[data-theme="dark"] .sk-sub b { display: inline; font-size: inherit; font-weight: 400; color: inherit; }
+.sk-sub em, :root[data-theme="dark"] .sk-sub em { display: inline; font-size: inherit; font-weight: 400; font-style: normal; color: inherit; }
+.sk-sub em::before { content: " "; }
 </style>
 </head>
 <body>
@@ -2363,7 +2431,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;tr
   // 아티팩트 밖(GitHub Pages 등)에서는 data/characters.json 을 읽어 같은 화면을 보여 줍니다.
   function loadStatic() {
     isStaticMode = true; AW_RES = 'assets/' + AW_RES_ID + '.webp';
-    fetch('data/characters.json?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (obj) {
+    fetch('data/characters.json', { cache: 'no-cache' }).then(function (r) { return r.json(); }).then(function (obj) {
       var txt = JSON.stringify(obj).replace(/\/_blob\/([0-9a-f]{32})/g, 'assets/$1.webp');
       obj = JSON.parse(txt);
       onData({ docs: Object.keys(obj).map(function (id) { return { id: id, data: function () { return obj[id]; } }; }) });
@@ -2380,15 +2448,25 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;tr
   }
   var savedTheme = null;
   try { savedTheme = localStorage.getItem('theme'); } catch (e) {}
-  applyTheme(savedTheme === 'dark');
+  var sysDark = false;
+  try { sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) {}
+  applyTheme(savedTheme === 'dark' || (savedTheme === null && sysDark));
   darkToggle.addEventListener('click', function () {
     var dark = darkToggle.getAttribute('aria-pressed') !== 'true';
     applyTheme(dark);
     try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch (e) {}
   });
 
+  // 이미지 최적화: 화면 밖 이미지는 늦게 불러오고 디코딩은 비동기로
+  function tuneImgs(root) {
+    var im = (root || document).querySelectorAll('img:not([loading])');
+    for (var i = 0; i < im.length; i++) { im[i].loading = 'lazy'; im[i].decoding = 'async'; }
+  }
+  try { new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (n) { if (n.nodeType === 1) { if (n.tagName === 'IMG' && !n.loading) { n.loading = 'lazy'; n.decoding = 'async'; } else tuneImgs(n); } }); }); }).observe(document.body, { childList: true, subtree: true }); } catch (e) {}
+
   render();
   route();
+  tuneImgs();
 })();
 </script>
 <script>
