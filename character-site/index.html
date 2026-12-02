@@ -2126,7 +2126,7 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
   // 아티팩트 밖(GitHub Pages 등)에서는 data/characters.json 을 읽어 같은 화면을 보여 줍니다.
   function loadStatic() {
     isStaticMode = true; AW_RES = 'assets/' + AW_RES_ID + '.webp';
-    fetch('data/characters.json').then(function (r) { return r.json(); }).then(function (obj) {
+    fetch('data/characters.json?v=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (obj) {
       var txt = JSON.stringify(obj).replace(/\/_blob\/([0-9a-f]{32})/g, 'assets/$1.webp');
       obj = JSON.parse(txt);
       onData({ docs: Object.keys(obj).map(function (id) { return { id: id, data: function () { return obj[id]; } }; }) });
