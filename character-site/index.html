@@ -522,6 +522,9 @@ body.vm-open { overflow: hidden; }
 .bd-say b { display: inline-block; padding: 3px 12px; border-radius: 999px; background: #2a2b30; color: #fff; font-size: .82rem; margin-bottom: 8px; }
 .bd-say p { margin: 0; font-size: .92rem; line-height: 1.6; white-space: pre-line; }
 .bd-say.bd-pc .bd-role { margin-top: 12px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--pc); border-left-width: 5px; background: color-mix(in srgb, var(--pc) 16%, transparent); font-weight: 700; }
+.bd-list li.bd-mis { display: flex; flex-direction: column; gap: 6px; }
+.bd-mis .bd-mt { font-weight: 700; font-size: .92rem; line-height: 1.5; }
+.bd-mis .bd-ml { align-self: flex-end; font-size: .72rem; color: #6a7080; }
 .bd-cv { margin: 10px 0 0; font-size: .8rem; color: #6a7080; }
 .bd-none { margin: 12px 0 0; color: #6a7080; }
 
@@ -1606,7 +1609,10 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
     } else {
       var hg = c.hangout && typeof c.hangout === 'object' ? c.hangout : {}, cat = BNC.filter(function (x) { return x[0] === st.cat; })[0] || BNC[0], arr = Array.isArray(hg[cat[0]]) ? hg[cat[0]] : [];
       out += '<div class="bd-tabs bn-tabs" role="tablist">' + BNC.map(function (x) { return '<button type="button" data-bnc="' + x[0] + '" class="' + (x[0] === cat[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>';
-      if (arr.length) out += '<ul class="bd-list">' + arr.map(function (l, i) {
+      if (arr.length && cat[0] === 'missions') out += '<ul class="bd-list">' + arr.map(function (l) {
+        return '<li class="bd-mis"><span class="bd-mt">' + esc(l && l.title ? l.title : '') + '</span>' + (l && l.extra ? '<small class="bd-ml">' + esc(l.extra) + '</small>' : '') + '</li>';
+      }).join('') + '</ul>';
+      else if (arr.length) out += '<ul class="bd-list">' + arr.map(function (l, i) {
         var open = st.sel === i, t = l && l.title ? l.title : '항목 ' + (i + 1);
         return '<li style="padding:0;border:0;background:none"><button type="button" class="bd-line' + (open ? ' on' : '') + '" data-bnl="' + i + '">' + esc(t) + '</button>' +
           (open && l && (l.text || l.extra) ? '<div class="bd-say" style="margin-top:6px">' + (l.text ? '<p>' + esc(l.text) + '</p>' : '') + (l.extra ? '<p class="bd-cv" style="margin-top:8px"><b style="all:unset;font-weight:700">' + (cat[2] ? esc(cat[2]) + ': ' : '') + '</b>' + esc(l.extra) + '</p>' : '') + '</div>' : '') + '</li>';
