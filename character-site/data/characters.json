@@ -12436,7 +12436,15 @@
         }
       ],
       "tips": []
-    }
+    },
+    "awakenIcons": [
+      "/_blob/741f2de1bd464ed620a11b97c6ce2429",
+      "/_blob/0ac7048fde3c75b48fa1ed7c4d4a672c",
+      "/_blob/689c0c8ca1fa962cbb0b93855f4207aa",
+      "/_blob/92454a6b0c3724aabb0ef75b47604abe",
+      "/_blob/7fc39e3af29b2ce76da0884c9cd2baf2",
+      "/_blob/57c098267e94f6030443719b2798c599"
+    ]
   },
   "p23": {
     "ability": "혹란의 눈",
