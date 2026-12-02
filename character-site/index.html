@@ -430,7 +430,8 @@ body.vm-open { overflow: hidden; }
 .em-bar { margin: 12px 0 4px; padding: 10px 12px; border-radius: 12px; background: #e6e8f6; border: 1px solid #c4c9e6; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: .88rem; }
 .em-chip.up { background: var(--pc, var(--cc)); color: #fff !important; border-color: var(--pc, var(--cc)); box-shadow: 0 2px 8px color-mix(in srgb, var(--pc, var(--cc)) 50%, transparent); }
 .em-chip { padding: 3px 11px; border-radius: 999px; background: color-mix(in srgb, var(--pc, var(--cc)) 14%, #fff); color: color-mix(in srgb, var(--pc, var(--cc)) 70%, #000) !important; border: 1px solid color-mix(in srgb, var(--pc, var(--cc)) 40%, #fff); font-weight: 800; font-size: .85rem; }
-.em-light-body { max-width: none; }
+.em-light-body { max-width: none; padding-left: 32px; padding-right: 32px; }
+@media (max-width: 600px) { .em-light-body { padding-left: 22px; padding-right: 22px; } }
 .em-map.em-light { background: transparent; max-width: 460px; width: 100%; margin: 6px auto 0; }
 .em-light .em-ic { background: #e6e8f0; border: 3px solid #d9dce6; filter: none; }
 .em-light .em-ic svg, .em-light .em-ic img { opacity: .62; filter: grayscale(1) brightness(.5); }
