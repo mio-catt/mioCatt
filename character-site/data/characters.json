@@ -16531,6 +16531,17 @@
     ],
     "resonance1": "변화의 결심 — 「일반 공격」, 「바이레일 스킬」, 「울티메이트」 스킬이 1레벨 오른다. 「적염 해방」 지속 기간 동안, 신쿠가 주는 피해가 추가로 30% 증가한다.",
     "resonance2": "적염의 영웅 — 신쿠의 치명 확률이 10% 상승하고, 주는 피해가 목표 방어력의 15%를 무시한다.",
+    "skillIcons": {
+      "bile": "/_blob/6d87cfae238d26b451477cdd68adf6f2",
+      "city": "/_blob/21c2309b310aa2c70a7117ea959029e1",
+      "city2": "/_blob/9350302e2f40eb5ec62bad27c768e969",
+      "normal": "/_blob/36899dd3021a67e68a4a34c54c04275a",
+      "ps0": "/_blob/14172910861d0d6ec2982570b1243636",
+      "ps1": "/_blob/3c985783cc16dc6e37b033f644dfc9de",
+      "support": "/_blob/9959e746cd37806ec98ddb641257c461",
+      "trait": "/_blob/e0ca257c0fbe5cc7342098b54b1d1817",
+      "ult": "/_blob/13f65a145e566839323e177006a133ca"
+    },
     "skills": {
       "bile": {
         "coef": [
