@@ -1368,7 +1368,7 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
     }
     h += '<div class="aw-pbody"><div class="aw-btns" role="group" aria-label="각성 효과 선택">';
     for (j = 0; j < 6; j++) {
-      var usedOther = ic.indexOf(j) >= 0 && ic.indexOf(j) !== i;
+      var usedOther = on && false || (!on && ic.indexOf(j) >= 0 && ic.indexOf(j) !== i);
       h += '<button type="button" class="aw-btn' + (c === j ? ' sel' : '') + (cur === j ? ' cur' : '') + (usedOther ? ' used' : '') + '" data-awb="' + j + '" aria-pressed="' + (c === j) + '" aria-label="효과 ' + (j + 1) + (cur === j ? ' (현재)' : '') + '">' + awIco(j) + (cur === j ? '<i class="aw-ck">✓</i>' : '') + '</button>';
     }
     h += '</div><p class="aw-note">활성화 후 다른 효과로 자유롭게 변경할 수 있어요</p>';
@@ -1376,8 +1376,8 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
       var e = awEff(c);
       h += '<div class="aw-detail"><h5><span class="aw-ei">' + awIco(c) + '</span>' + esc(e.t) + (cur === c ? '<em class="aw-curtag">현재</em>' : '') + '</h5><p>' + (e.x ? esc(e.x) : '아직 공개되지 않았어요.') + '</p></div>';
     } else h += '<div class="aw-detail"><p class="aw-none">효과를 선택해 주세요.</p></div>';
-    var label = !on ? '활성화' : (c === cur ? '해제' : '변경');
-    h += '<button type="button" class="aw-act' + (label === '변경' ? ' pink' : '') + '" data-act="1"' + (c === null ? ' disabled' : '') + '>' + label + '</button></div>';
+    var label = !on ? '활성화' : (c === cur ? '해제' : (ic.indexOf(c) >= 0 ? '교체' : '변경'));
+    h += '<button type="button" class="aw-act' + (label === '변경' || label === '교체' ? ' pink' : '') + '" data-act="1"' + (c === null ? ' disabled' : '') + '>' + label + '</button></div>';
     return h;
   }
   // 데스크톱: 자물쇠를 누르지 않아도 효과 패널이 오른쪽에 항상 보입니다(기본: 다음으로 열 단계 선택)
@@ -1423,7 +1423,7 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
       st.tab = tab.getAttribute('data-tab');
     } else if (bt) {
       var j = +bt.getAttribute('data-awb');
-      if (st.icons.indexOf(j) >= 0 && st.icons.indexOf(j) !== st.sel) { awToast('다른 단계에서 사용 중인 효과예요'); return; }
+      if (st.icons.indexOf(j) >= 0 && st.icons.indexOf(j) !== st.sel && st.icons[st.sel] === null) { awToast('다른 단계에서 사용 중인 효과예요'); return; }
       st.choice = j;
     } else if (act) {
       var s = st.sel, ch = st.choice, curIc = st.icons[s];
@@ -1433,7 +1433,11 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
       else if (ch === curIc) {
         if (s !== n - 1) { awToast('마지막으로 활성화한 단계만 해제할 수 있어요'); return; }
         st.icons[s] = null; awToast('각성이 해제되었습니다.');
-      } else { st.icons[s] = ch; awToast('효과가 변경되었습니다.'); }
+      } else {
+        var oth = st.icons.indexOf(ch);
+        if (oth >= 0 && oth !== s) { st.icons[oth] = curIc; st.icons[s] = ch; awToast('효과가 서로 교체되었습니다.'); }
+        else { st.icons[s] = ch; awToast('효과가 변경되었습니다.'); }
+      }
     }
     awSync();
     if (animIdx >= 0) {
