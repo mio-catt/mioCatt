@@ -8701,7 +8701,15 @@
         }
       ],
       "tips": []
-    }
+    },
+    "awakenIcons": [
+      "/_blob/a2d0d96fd13d73de33c94898146cedd8",
+      "/_blob/acabb96b5fc8ebea34aace4ee211f8a1",
+      "/_blob/926c91503ea966be5b3be80d8cdffd2e",
+      "/_blob/2ef2e46c317673dffe89755e0ed70adc",
+      "/_blob/95e608151fd2bee1d9c6b2d3822e8c1c",
+      "/_blob/ef111dc8c0892018a16c6730c061c800"
+    ]
   },
   "p17": {
     "ability": "태초에 천지를 분간할 수 있는 자는 아무도 없었다",
