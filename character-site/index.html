@@ -891,6 +891,7 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
 :root[data-theme="dark"] .aw-hint { color: #98a0b3; }
 :root[data-theme="dark"] .aw-hint b { color: #e3e7f0; }
 :root[data-theme="dark"] .em-light .em-ic:not(.on):not(.lk) img, :root[data-theme="dark"] .em-light .em-ic:not(.on):not(.lk) svg { opacity: .55; filter: grayscale(1) brightness(1.35); }
+.aw-btn .aw-ck, :root[data-theme="dark"] .aw-btn .aw-ck { left: -3px; top: -3px; width: 18px; height: 18px; background: #fff; color: #000; font-size: .72rem; font-weight: 800; line-height: 1; box-shadow: 0 0 0 1px rgba(0,0,0,.25); opacity: 1; z-index: 2; }
 </style>
 </head>
 <body>
@@ -1369,7 +1370,7 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
     h += '<div class="aw-pbody"><div class="aw-btns" role="group" aria-label="각성 효과 선택">';
     for (j = 0; j < 6; j++) {
       var usedOther = on && false || (!on && ic.indexOf(j) >= 0 && ic.indexOf(j) !== i);
-      h += '<button type="button" class="aw-btn' + (c === j ? ' sel' : '') + (cur === j ? ' cur' : '') + (usedOther ? ' used' : '') + '" data-awb="' + j + '" aria-pressed="' + (c === j) + '" aria-label="효과 ' + (j + 1) + (cur === j ? ' (현재)' : '') + '">' + awIco(j) + (cur === j ? '<i class="aw-ck">✓</i>' : '') + '</button>';
+      h += '<button type="button" class="aw-btn' + (c === j ? ' sel' : '') + (cur === j ? ' cur' : '') + (usedOther ? ' used' : '') + '" data-awb="' + j + '" aria-pressed="' + (c === j) + '" aria-label="효과 ' + (j + 1) + (cur === j ? ' (현재)' : '') + (ic.indexOf(j) >= 0 ? ' (' + (ic.indexOf(j) + 1) + '번 각성)' : '') + '">' + awIco(j) + (ic.indexOf(j) >= 0 ? '<i class="aw-ck">' + (ic.indexOf(j) + 1) + '</i>' : '') + '</button>';
     }
     h += '</div><p class="aw-note">활성화 후 다른 효과로 자유롭게 변경할 수 있어요</p>';
     if (c !== null) {
