@@ -983,6 +983,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;tr
 .gr-syn{display:grid;gap:12px;margin:0 0 12px}.syn-one{padding:10px 12px;border-radius:14px;background:#e3e6ec;border:1px solid #cfd3dc}
 :root[data-theme="dark"] .cg-chip{background:#2a303d;border-color:#3a4252}:root[data-theme="dark"] .syn-one{background:#222836;border-color:#343c4e}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cg-chip{background:#2a303d;border-color:#3a4252}:root:not([data-theme="light"]) .syn-one{background:#222836;border-color:#343c4e}}
+.gr-lab{display:block;font-size:.74rem;font-weight:800;letter-spacing:.04em;color:var(--pc,#6a7080);margin:0 0 4px 2px}
 </style>
 </head>
 <body>
@@ -1824,7 +1825,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;tr
   }
   function synHtml(cart, syn) {
     syn = syn || CART_SYN[cart];
-    if (!syn) return '';
+    if (!syn) return '<div class="syn-h"><b>조합 시너지</b><span>아직 공개되지 않았어요</span></div>';
     return '<div class="syn-h"><b>조합 시너지</b><span>' + esc(syn.label) + '</span></div><div class="syn-shapes">' + syn.shapes.map(function (sh) { return pieceGrid(sh.map(function (rw) { return rw.replace(/1/g, '1'); }), 11, 'sm'); }).join('') + '</div>';
   }
   function layoutHtml(lays) {
@@ -1860,7 +1861,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;tr
       var others = (d.rows || []).filter(function (x) { return x && x.value && !/^(카트리지|메인 옵션|부옵션)$/.test(x.label || ''); });
       if (shared) out += '<ul class="gr-stats gr-rows" style="--pc:' + pcv + '"><li><span>주속성</span><b>' + esc(shared.main || '-') + '</b></li><li><span>부속성</span><b>' + esc(shared.sub || '-') + '</b></li></ul>';
       if (sets.length) out += '<div class="gr-sets" style="--pc:' + pcv + '">' + sets.map(function (st) {
-        return '<div class="gr-set"><div class="gr-set-h">' + optChips(st.cartridge) + '</div>' + (shared ? '' : '<ul class="gr-stats gr-rows"><li><span>주속성</span><b>' + esc(st.main || '-') + '</b></li><li><span>부속성</span><b>' + esc(st.sub || '-') + '</b></li></ul>') + synHtml(st.cartridge, st.syn) + layoutHtml(st.layouts) + '</div>';
+        return '<div class="gr-set"><div class="gr-set-h"><span class="gr-lab">카트리지</span>' + optChips(st.cartridge) + '</div>' + (shared ? '' : '<ul class="gr-stats gr-rows"><li><span>주속성</span><b>' + esc(st.main || '-') + '</b></li><li><span>부속성</span><b>' + esc(st.sub || '-') + '</b></li></ul>') + synHtml(st.cartridge, st.syn) + layoutHtml(st.layouts) + '</div>';
       }).join('') + '</div>';
       if (others.length) out += '<ul class="gr-stats gr-rows" style="--pc:' + pcv + '">' + others.map(function (x) { return '<li><span>' + esc(LB[x.label] || x.label || '') + '</span><b>' + esc(x.value) + '</b></li>'; }).join('') + '</ul>';
       var tips = (d.tips || []).filter(Boolean);
