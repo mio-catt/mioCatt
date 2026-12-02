@@ -974,6 +974,15 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;tr
 @keyframes dtCard{from{opacity:0;transform:translate3d(0,60px,0) scale(.96)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.pw2{display:none}}
 .voice-grid .vsub{display:block;margin-top:3px;font-size:.8em;opacity:.78;font-weight:500}.voice-grid .vsub b{font-weight:700}
+
+.cg-wrap.cg7 .cg-svg{width:150px;height:150px}.cg-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.cg-chip{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.78rem;font-weight:700;background:#d3d7df;border:1px solid #bfc4ce;color:inherit;text-decoration:none}a.cg-chip:hover{border-color:var(--pc,#6a7080)}.cg-chip.me{background:color-mix(in srgb,var(--pc,#6a7080) 22%,transparent);border-color:var(--pc,#6a7080)}.cg-cap small{font-weight:600;opacity:.7}
+.pg{display:inline-grid;grid-auto-rows:var(--sz);gap:0}.pc{display:block;width:var(--sz);height:var(--sz);padding:0;box-sizing:border-box;position:relative}.pc u{display:block;position:absolute;box-sizing:border-box;border-style:solid;border-color:transparent}.pc.o u{background:#e0991f;border-color:#7a4a14}.pc.g u{background:#928e96;border-color:#6f6a74}.pc.x{background:none}.pc.x::after{content:"";position:absolute;inset:var(--p,2px);background:#ece6ec;border-radius:5px}
+.pg.sm{--p:1px}.pg{--p:2px}.pg.sm .pc.o u{border-width:1px!important}
+.syn-h{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:12px 0 6px}.syn-h b{font-size:.9rem}.syn-h span{font-size:.74rem;opacity:.7}.syn-h .lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 3px 0 8px;vertical-align:-1px}.syn-h .lg i.o{background:#e0991f}.syn-h .lg i.g{background:#928e96}.syn-h .lg i.x{background:#ece6ec;border:1px solid #cfc8cf}
+.syn-shapes{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-start}.lay-row{display:flex;flex-wrap:wrap;gap:18px}.lay{margin:0;text-align:center}.lay figcaption{font-size:.74rem;opacity:.7;margin-top:4px}
+.gr-syn{display:grid;gap:12px;margin:0 0 12px}.syn-one{padding:10px 12px;border-radius:14px;background:#e3e6ec;border:1px solid #cfd3dc}
+:root[data-theme="dark"] .cg-chip{background:#2a303d;border-color:#3a4252}:root[data-theme="dark"] .syn-one{background:#222836;border-color:#343c4e}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .cg-chip{background:#2a303d;border-color:#3a4252}:root:not([data-theme="light"]) .syn-one{background:#222836;border-color:#343c4e}}
 </style>
 </head>
 <body>
@@ -1757,23 +1766,67 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;tr
       }).join('') + '</span>';
     }).join('<span class="opt-s">/</span>');
   }
-  function consoleGrid(c) {
+  // 나무위키 「이환/콘솔」 배치 유형: 7×7 콘솔 칸(# = 드라이브 장착 가능)과 유형별 캐릭터
+  var CTYPE = {
+    1: { g: ['.......', '.##.##.', '.#####.', '.#####.', '..###..', '..###..', '.......'], n: ['사키리', '아들러', '하니엘', '호토리', '일로이', 'Exe'] },
+    2: { g: ['.......', '..####.', '.#####.', '.###.#.', '.##..#.', '.####..', '.......'], n: ['민트', '백장', '스키아', '치즈', '카오스', '잔홍', '링코'] },
+    3: { g: ['.......', '.####..', '.####..', '.##.##.', '..####.', '..####.', '.......'], n: ['제로', '다포딜', '우미츠키', '파디아', '하토르'] },
+    4: { g: ['.......', '.......', '.#####.', '.#####.', '.#####.', '.#####.', '.......'], n: ['구원', '에드가', '나나리', '라크리모사', '신쿠'] }
+  };
+  var CROLE = { '메인 딜러': 1, '서브 딜러': 2, '버프형': 3, '생존형': 4 };
+  function consoleType(c) {
+    var nm = c && c.name, t, guess = false;
+    for (t in CTYPE) if (CTYPE[t].n.indexOf(nm) >= 0) return { t: +t, guess: false };
     var roles = [];
-    function add(p) { if (CGRID[p] && roles.indexOf(p) < 0) roles.push(p); }
-    if (c && Array.isArray(c.positions)) add(c.positions[0]);
-    ((c && c.positionText) || []).forEach(function (t) {
-      t = String(t);
-      if (/버프형$/.test(t)) add('버프형'); else if (/^생존형$/.test(t)) add('생존형'); else if (/^메인 딜러형$/.test(t)) add('메인 딜러'); else if (/^서브 딜러형$/.test(t)) add('서브 딜러');
+    if (c && Array.isArray(c.positions) && CROLE[c.positions[0]]) roles.push(c.positions[0]);
+    ((c && c.positionText) || []).forEach(function (x) {
+      x = String(x);
+      if (/버프형$/.test(x)) roles.push('버프형'); else if (/^생존형$/.test(x)) roles.push('생존형'); else if (/^메인 딜러형$/.test(x)) roles.push('메인 딜러'); else if (/^서브 딜러형$/.test(x)) roles.push('서브 딜러');
     });
-    roles = roles.slice(0, 2);
-    if (!roles.length) return '';
-    var pc = (typeof EMV !== 'undefined' && EMV[c.element]) || '#6a7080';
-    var one = roles.map(function (pos) {
-      var g = CGRID[pos], cells = '';
-      for (var r = 0; r < 5; r++) for (var q = 0; q < 5; q++) cells += '<rect class="cg-c' + (g[r].charAt(q) === '#' ? ' on' : '') + '" x="' + (q * 22 + 2) + '" y="' + (r * 22 + 2) + '" width="19" height="19" rx="4"/>';
-      return '<div class="cg-one"><svg class="cg-svg" viewBox="0 0 112 112" role="img" aria-label="' + esc(pos) + ' 콘솔 배치 칸">' + cells + '</svg><div class="cg-cap"><b>' + esc(pos) + '</b><span>콘솔 배치 가능 칸</span></div></div>';
+    return roles.length ? { t: CROLE[roles[0]], guess: true } : null;
+  }
+  function consoleGrid(c) {
+    var ty = consoleType(c);
+    if (!ty) return '';
+    var d = CTYPE[ty.t], pc = (typeof EMV !== 'undefined' && EMV[c.element]) || '#6a7080', cells = '';
+    for (var r = 0; r < 7; r++) for (var q = 0; q < 7; q++) cells += '<rect class="cg-c' + (d.g[r].charAt(q) === '#' ? ' on' : '') + '" x="' + (q * 20 + 2) + '" y="' + (r * 20 + 2) + '" width="17" height="17" rx="3.500"/>';
+    var chips = d.n.map(function (n) {
+      var o = store.filter(function (x) { return x.name === n; })[0];
+      var me = n === c.name;
+      return o && !me ? '<a class="cg-chip" href="#character-' + esc(o.id) + '">' + esc(n) + '</a>' : '<span class="cg-chip' + (me ? ' me' : '') + '">' + esc(n) + '</span>';
     }).join('');
-    return '<div class="cg-wrap" style="--pc:' + pc + '">' + one + '</div>';
+    return '<div class="cg-wrap cg7" style="--pc:' + pc + '"><div class="cg-one"><svg class="cg-svg" viewBox="0 0 144 144" role="img" aria-label="배치 유형 ' + ty.t + ' 콘솔 칸"><title>배치 유형 ' + ty.t + '</title>' + cells + '</svg><div class="cg-cap"><b>배치 유형 ' + ty.t + (ty.guess ? ' <small>(포지션 기준 추정)</small>' : '') + '</b><span>콘솔 드라이브 장착 가능 칸</span><div class="cg-chips">' + chips + '</div></div></div></div>';
+  }
+  // 카트리지 조합 시너지(필수 드라이브 형태): 1 = 블록, . = 빈칸
+  var CART_SYN = {
+    '음속 블루 고슴도치': { label: 'Ⅲ형 드라이브 ×4 (3칸)', shapes: [['1.', '11'], ['11', '1.'], ['11', '.1'], ['.1', '11']] },
+    '숲속 반딧불의 마음': { label: 'Ⅱ형(2칸) · Ⅲ형(3칸)×2 · Ⅳ형(4칸)', shapes: [['11'], ['1', '1', '1'], ['1.', '11'], ['.1', '11', '1.']] }
+  };
+  // 배치 그리드: g = 그 외 블록, . = 장착 불가 칸, 숫자 = 같은 숫자끼리 한 드라이브(시너지 필수 블록)
+  function pieceGrid(rows, sz, cls) {
+    var R = rows.length, C = rows[0].length, o = '<div class="pg ' + (cls || '') + '" style="--sz:' + sz + 'px;grid-template-columns:repeat(' + C + ',var(--sz))">';
+    for (var r = 0; r < R; r++) for (var q = 0; q < C; q++) {
+      var ch = rows[r].charAt(q);
+      if (ch === '.') { o += '<i class="pc x"></i>'; continue; }
+      var at = function (rr, qq) { return rr >= 0 && rr < R && qq >= 0 && qq < C ? rows[rr].charAt(qq) : '.'; };
+      var same = function (rr, qq) { return /\d/.test(ch) && at(rr, qq) === ch; };
+      var t = same(r - 1, q), b = same(r + 1, q), l = same(r, q - 1), rt = same(r, q + 1);
+      var bw = function (v) { return v ? 0 : 2; }, mg = function (v) { return v ? '0px' : 'var(--p)'; };
+      var rad = function (a, b2) { return a || b2 ? 0 : 5; };
+      o += '<i class="pc ' + (/\d/.test(ch) ? 'o' : 'g') + '"><u style="inset:' + mg(t) + ' ' + mg(rt) + ' ' + mg(b) + ' ' + mg(l) + ';border-width:' + bw(t) + 'px ' + bw(rt) + 'px ' + bw(b) + 'px ' + bw(l) + 'px;border-radius:' + rad(t, l) + 'px ' + rad(t, rt) + 'px ' + rad(b, rt) + 'px ' + rad(b, l) + 'px"></u></i>';
+    }
+    return o + '</div>';
+  }
+  function synHtml(cart, syn) {
+    syn = syn || CART_SYN[cart];
+    if (!syn) return '';
+    return '<div class="syn-h"><b>조합 시너지</b><span>' + esc(syn.label) + '</span></div><div class="syn-shapes">' + syn.shapes.map(function (sh) { return pieceGrid(sh.map(function (rw) { return rw.replace(/1/g, '1'); }), 11, 'sm'); }).join('') + '</div>';
+  }
+  function layoutHtml(lays) {
+    if (!Array.isArray(lays) || !lays.length) return '';
+    return '<div class="syn-h"><b>추천 배치</b><span class="lg"><i class="o"></i>시너지 필요 블록 <i class="g"></i>그 외 블록 <i class="x"></i>장착 불가 칸</span></div><div class="lay-row">' + lays.map(function (l) {
+      return '<figure class="lay">' + pieceGrid(l.rows, 26, '') + '<figcaption>' + esc(l.name || '배치') + '</figcaption></figure>';
+    }).join('') + '</div>';
   }
   function gearNew(kind, title, d, c) {
     var out = '<h3>' + title + '</h3><div class="media-body gr-body">';
@@ -1789,9 +1842,13 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;tr
       var sets = Array.isArray(d.sets) ? d.sets.filter(function (x) { return x && x.cartridge; }) : [];
       var rows = (d.rows || []).filter(function (x) { return x && x.value && !(sets.length > 1 && /^(카트리지|메인 옵션|부옵션)$/.test(x.label || '')); });
       if (sets.length > 1) out += '<div class="gr-sets" style="--pc:' + ((typeof EMV !== 'undefined' && c && EMV[c.element]) || '#6a7080') + '">' + sets.map(function (st) {
-        return '<div class="gr-set"><div class="gr-set-h">' + optChips(st.cartridge) + '</div><ul class="gr-stats gr-rows"><li><span>메인 옵션</span><b>' + esc(st.main || '-') + '</b></li><li><span>부옵션</span><b>' + esc(st.sub || '-') + '</b></li></ul></div>';
+        return '<div class="gr-set"><div class="gr-set-h">' + optChips(st.cartridge) + '</div><ul class="gr-stats gr-rows"><li><span>주속성</span><b>' + esc(st.main || '-') + '</b></li><li><span>부속성</span><b>' + esc(st.sub || '-') + '</b></li></ul>' + synHtml(st.cartridge, st.syn) + layoutHtml(st.layouts) + '</div>';
       }).join('') + '</div>';
-      if (rows.length) out += '<ul class="gr-stats gr-rows" style="--pc:' + ((typeof EMV !== 'undefined' && c && EMV[c.element]) || '#6a7080') + '">' + rows.map(function (x) { return '<li><span>' + esc(x.label || '') + '</span>' + (x.label === '카트리지' ? '<b class="opt-b">' + optChips(x.value) + '</b>' : '<b>' + esc(x.value) + '</b>') + '</li>'; }).join('') + '</ul>';
+      if (rows.length) out += '<ul class="gr-stats gr-rows" style="--pc:' + ((typeof EMV !== 'undefined' && c && EMV[c.element]) || '#6a7080') + '">' + rows.map(function (x) { return '<li><span>' + esc({ '메인 옵션': '주속성', '부옵션': '부속성' }[x.label] || x.label || '') + '</span>' + (x.label === '카트리지' ? '<b class="opt-b">' + optChips(x.value) + '</b>' : '<b>' + esc(x.value) + '</b>') + '</li>'; }).join('') + '</ul>';
+      if (sets.length <= 1) {
+        var cr = rows.filter(function (x) { return x.label === '카트리지'; })[0], syns = cr ? String(cr.value).split('/').map(function (x) { return x.trim(); }).filter(function (x) { return CART_SYN[x]; }) : [];
+        if (syns.length) out += '<div class="gr-syn">' + syns.map(function (x) { return '<div class="syn-one"><div class="syn-c">' + optChips(x) + '</div>' + synHtml(x) + '</div>'; }).join('') + '</div>';
+      }
       var tips = (d.tips || []).filter(Boolean);
       if (tips.length) out += '<div class="gr-fx gr-tips"><h5>운용 메모</h5>' + tips.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div>';
     }
