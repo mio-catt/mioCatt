@@ -188,6 +188,9 @@ body.dim #filters { position: relative; z-index: 35; }
 .media-scroller { position: relative; }
 .media-list { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch;
   padding: 2px 2px 10px; overscroll-behavior-x: contain; scrollbar-width: thin; }
+.media-list { cursor: grab; }
+.media-list.dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; user-select: none; }
+.media-list img, .media-list video { -webkit-user-drag: none; user-select: none; }
 .mv { flex: 0 0 min(78%, 340px); scroll-snap-align: start; }
 .vframe.empty { background: rgba(40, 60, 100, .06); border: 2px dashed #b6bcc7; cursor: default; }
 .m-arrow { position: absolute; top: 50%; z-index: 2; width: 36px; height: 36px; margin-top: -26px; border: 0; border-radius: 50%; background: rgba(20, 24, 34, .8); color: #fff; font-size: 1.5rem; line-height: 1; cursor: pointer; display: none; }
@@ -1472,6 +1475,35 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
   window.addEventListener('hashchange', function () { setNav(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setNav(false); });
 })();
+
+  // PC: 영상 모음 · 스킨 목록을 마우스로 끌어서 좌우로 이동
+  (function () {
+    var el = null, sx = 0, sl = 0, moved = false;
+    document.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      var l = e.target.closest && e.target.closest('.media-list'); if (!l) return;
+      el = l; sx = e.clientX; sl = l.scrollLeft; moved = false;
+    });
+    document.addEventListener('pointermove', function (e) {
+      if (!el) return;
+      var dx = e.clientX - sx;
+      if (!moved && Math.abs(dx) > 5) { moved = true; el.classList.add('dragging'); }
+      if (moved) { el.scrollLeft = sl - dx; e.preventDefault(); }
+    });
+    function end() {
+      if (!el) return; var l = el; el = null;
+      if (moved) {
+        var cur = l.scrollLeft; l.classList.remove('dragging');
+        // 가장 가까운 칸으로 부드럽게 맞춤
+        var best = null, bd = 1e9;
+        Array.prototype.forEach.call(l.children, function (ch) { var d = Math.abs(ch.offsetLeft - l.offsetLeft - cur); if (d < bd) { bd = d; best = ch; } });
+        if (best) l.scrollTo({ left: best.offsetLeft - l.offsetLeft, behavior: 'smooth' });
+      }
+    }
+    document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
+    // 끌고 난 뒤에는 클릭(영상 재생/크게 보기)이 실행되지 않게 함
+    document.addEventListener('click', function (e) { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  })();
 </script>
 </body>
 </html>
