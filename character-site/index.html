@@ -148,6 +148,7 @@ body.dim #filters { position: relative; z-index: 35; }
 .cal-vers button.on { background: var(--accent); border-color: var(--accent); color: #04121a; font-weight: 700; }
 .cal-empty { color: var(--muted); padding: 24px 0; margin: 0; }
 .cal-per { margin: 0 0 10px; font-size: .95rem; } .cal-per span { color: var(--muted); font-size: .8rem; }
+.cal-sv { color: var(--c); margin-left: 2px; } .cal-per em { font-style: normal; color: var(--muted); margin: 0 4px; }
 .cal-day.out { opacity: .55; }
 .cal-ev.vb { white-space: normal; line-height: 1.35; font-size: .7rem; }
 .cal-ev.end { opacity: .6; font-weight: 500; }
@@ -1601,7 +1602,7 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     if (calMonth === null || calMonth < minM || calMonth > maxM) { var n = new Date(), cur = n.getFullYear() * 12 + n.getMonth(); calMonth = Math.min(Math.max(cur, minM), maxM); }
     var y = Math.floor(calMonth / 12), m = calMonth % 12, dow = new Date(y, m, 1).getDay(), dim = new Date(y, m + 1, 0).getDate();
     var td = new Date(), todayK = calKey(td.getFullYear(), td.getMonth(), td.getDate());
-    var out = verBar + '<p class="cal-per"><b>' + calVer + ' 버전</b> ' + calLabel(ps) + ' ~ ' + calLabel(pe) + ' <span>(UTC+8 기준)</span></p><ul class="cal-legend">';
+    var out = verBar + '<p class="cal-per"><b>' + calVer + ' 버전</b> ' + (svs.length ? svs.map(function (sv) { return '<b class="cal-sv" style="--c:' + sv.color + '">' + esc(sv.name) + '</b> ' + calLabel(sv.s) + ' ~ ' + calLabel(sv.e); }).join(' <em>/</em> ') : calLabel(ps) + ' ~ ' + calLabel(pe)) + ' <span>(UTC+8 기준)</span></p><ul class="cal-legend">';
     svs.forEach(function (sv) { out += '<li><i style="--c:' + sv.color + '"></i><span><b>' + calVer + ' ' + esc(sv.name) + '</b> ' + calLabel(sv.s) + ' ~ ' + calLabel(sv.e) + '</span></li>'; });
     Object.keys(CALT).forEach(function (k) { if (evs.some(function (x) { return x.t === k; })) out += '<li><i style="--c:' + CALT[k][1] + '"></i><span>' + CALT[k][0] + '</span></li>'; });
     out += '</ul><div class="cal-nav"><button type="button" data-cal="-1" aria-label="이전 달"' + (calMonth <= minM ? ' disabled' : '') + '>&#8249;</button><h3>' + y + '년 ' + (m + 1) + '월</h3><button type="button" data-cal="1" aria-label="다음 달"' + (calMonth >= maxM ? ' disabled' : '') + '>&#8250;</button></div><div class="cal-grid">';
