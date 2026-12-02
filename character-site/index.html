@@ -14,6 +14,8 @@
   padding-bottom: env(safe-area-inset-bottom, 0px);
   color-scheme: dark;
 }
+/* 데스크톱: 글자 크기를 전체적으로 키움 */
+@media (min-width: 801px) { html { font-size: 112.5%; } }
 html { scroll-padding-top: env(safe-area-inset-top, 0px); overflow-y: scroll; scrollbar-gutter: stable; }
 *, *::before, *::after { box-sizing: border-box; }
 body { margin: 0; color: var(--ink); line-height: 1.6;
