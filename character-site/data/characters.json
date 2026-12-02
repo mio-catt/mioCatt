@@ -11998,6 +11998,15 @@
     "realNameJp": "アロイス・V・アドレー",
     "resonance1": "깨달음의 정업 — 「일반 공격: 악업 초월」, 「바이레일 스킬: 처단의 가호」, 「울티메이트: 만물 정화」 스킬이 1레벨 오른다.",
     "resonance2": "축복의 가호 — 「깨달음의 가호」로 보호받는 상태일 때, 파티 전체가 주는 주속성 이능력 피해가 10% 증가한다.",
+    "skillIcons": {
+      "bile": "/_blob/9cdc6abcf9e762194193ffeef1139570",
+      "city": "/_blob/9bf0cdf5bf06d58a0002ef03e3732890",
+      "normal": "/_blob/9ebb7f07d27fbb0a4eee4b7a394ead31",
+      "ps0": "/_blob/cf0889dd5ce8a813778fb30fcb62c64f",
+      "ps1": "/_blob/357c52ccfdce63de8e18328d30cc2f6c",
+      "support": "/_blob/e46eaf40645215fb0e88610fe390d9f5",
+      "ult": "/_blob/73cd67cf0ec30f9d084457bd223c4d48"
+    },
     "skills": {
       "bile": {
         "coef": [
