@@ -5050,7 +5050,17 @@
     },
     "zoom": 1.2,
     "zoomX": 57,
-    "zoomY": 30
+    "zoomY": 30,
+    "skillIcons": {
+      "normal": "assets/d101aa1e81d4ed572734e044f9dfa716.webp",
+      "bile": "assets/4605064b4696709a565e55d0eb9cc60d.webp",
+      "ult": "assets/d5c6f5bf2a2fdaaa42c1a1004d4b3a12.webp",
+      "support": "assets/7bcc2dc62b2ee862d8720302c5496b20.webp",
+      "ps0": "assets/c76425b3be7a7474530745ad65637c7c.webp",
+      "ps1": "assets/9d5e506af9c0c3d321422a7448a2ee66.webp",
+      "trait": "assets/5466f0a40f7cfbcfbc8a0fd62947eadc.webp",
+      "city": "assets/f51bcf940bdf9f9e4a077726dac4286e.webp"
+    }
   },
   "p06": {
     "ability": "신의 대적자",
