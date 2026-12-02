@@ -6835,7 +6835,15 @@
         }
       ],
       "tips": []
-    }
+    },
+    "awakenIcons": [
+      "/_blob/e083b615301ac8fb18248d805f742f37",
+      "/_blob/f4cd171797e1da9270cd672deca19e6a",
+      "/_blob/ecd51693b15b6ce7c658817df1d6d706",
+      "/_blob/f72e568ad63ca5eadf92c453ce11eea9",
+      "/_blob/7b23b5d68efd312235b95e07dacf9702",
+      "/_blob/56fd5f02d3cd5847d57392aeb38c96d8"
+    ]
   },
   "p13": {
     "ability": "아야타나",
