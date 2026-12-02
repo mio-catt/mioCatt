@@ -4754,7 +4754,15 @@
       "tips": [
         "블라썸 딜량은 구원의 세팅과 무관하고, 개인이 입히는 직접적인 피해량이 낮은 편이므로 폭발 현장 아크와 음속 블루 고슴도치를 활용해 서포터 세팅을 사용하기도 한다."
       ]
-    }
+    },
+    "awakenIcons": [
+      "/_blob/9ccf958f57d64148dc8c83c9bf5eb90f",
+      "/_blob/1573d2a158ef1e56da773080e1fe61ca",
+      "/_blob/b7a976ab6d44290a2f58bee4f7377c22",
+      "/_blob/ccc430081187d0da6fc7e81b44cf7830",
+      "/_blob/a26997da00acd9f2967e90e7629ec9e4",
+      "/_blob/68aa6fa7ec27f00a9de3ef73c53b8dbb"
+    ]
   },
   "p09": {
     "ability": "얽매인 방랑자",
