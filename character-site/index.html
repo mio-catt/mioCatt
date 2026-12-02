@@ -284,6 +284,8 @@ body.dim #filters { position: relative; z-index: 35; }
 .aw-pic { position: absolute; inset: 4.2% 2.4% 6.5% 2.4%; border-radius: 2.2% / 3.5%; overflow: hidden; background: linear-gradient(var(--awd, #8a7d68), #4b4a50 85%, #2f2f36); box-shadow: inset 0 0 0 2px rgba(0,0,0,.35); }
 .aw-pic img { width: 100%; height: 100%; object-fit: contain; display: block; filter: grayscale(1); transition: filter .5s; }
 .aw-stage.act .aw-pic img { filter: none; }
+.aw-pic .aw-anim { position: absolute; inset: 0; z-index: 1; filter: none; pointer-events: none; }
+.aw-pic .aw-anim[hidden] { display: none; }
 .aw-cap { position: absolute; font-size: clamp(.45rem, 1.5vw, .72rem); font-weight: 800; letter-spacing: .12em; color: #8d929d; }
 .aw-cap.tl { left: 3.2%; top: 1.2%; } .aw-cap.bl { left: 3.2%; bottom: 1.4%; color: #fff; font-size: clamp(.55rem, 2.2vw, 1rem); letter-spacing: .06em; text-shadow: 0 1px 2px rgba(0,0,0,.4); } .aw-cap.bc { left: 50%; bottom: 1.4%; transform: translateX(-50%); }
 .aw-arc { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
@@ -1317,7 +1319,7 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
     if (ec) { var rgb = [1, 3, 5].map(function (k) { return parseInt(ec.substr(k, 2), 16); }), base = [34, 34, 42];
       dk = '#' + rgb.map(function (v, k) { return ('0' + Math.round(v * 0.5 + base[k] * 0.5).toString(16)).slice(-2); }).join(''); }
     return '<h3>각성</h3><div class="media-body"' + (ec ? ' style="--awc:' + ec + ';--awd:' + dk + '"' : '') + '><div class="aw-stage" id="aw-stage">' +
-      '<div class="aw-frame"><div class="aw-pic">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(c.name || '') + ' 각성" loading="lazy">' : '') + '</div>' +
+      '<div class="aw-frame"><div class="aw-pic">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(c.name || '') + ' 각성" loading="lazy">' : '') + (safeUrl(c.awakenAnim) ? '<img class="aw-anim" data-src="' + esc(safeUrl(c.awakenAnim)) + '" alt="" hidden draggable="false">' : '') + '</div>' +
       '<span class="aw-cap tl">AWAKEN</span><span class="aw-cap bl">' + esc(c.nameAlt || c.name || '') + '</span><span class="aw-cap bc">SPECIAL FILE</span></div>' +
       '<svg class="aw-arc" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true"><path d="M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1) + ' A' + r + ' ' + r + ' 0 0 0 ' + pts[5][0].toFixed(1) + ' ' + pts[5][1].toFixed(1) + '" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round"/></svg>' +
       dots + '</div>' +
@@ -1385,6 +1387,8 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
       nodes[i].innerHTML = '<span class="aw-no">' + (i + 1) + '</span>' + (on ? awIco(ic[i]) : LOCK);
     }
     var stage = $('aw-stage'); if (stage) stage.classList.toggle('act', n > 0);
+    var an = document.querySelector('#aw-stage .aw-anim'); // 각성 6개를 모두 열어 공명 2단계가 되면 연출 재생
+    if (an) { var full = n >= 6; if (full && an.hidden) { an.src = ''; an.src = an.getAttribute('data-src'); an.hidden = false; } else if (!full && !an.hidden) { an.hidden = true; an.removeAttribute('src'); } }
     var cnt = $('aw-cnt'); if (cnt) cnt.textContent = n + ' / 6';
     var p = $('aw-panel');
     if (p) { p.hidden = st.sel === null; if (st.sel !== null) p.innerHTML = awPanel(st, n); }
