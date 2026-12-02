@@ -197,6 +197,22 @@ body.dim #filters { position: relative; z-index: 35; }
 .vm-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #fff; font-weight: 700; padding: 0 2px 8px; }
 .vm-bar button { background: rgba(255,255,255,.12); border: 0; color: #fff; width: 38px; height: 38px; border-radius: 50%; cursor: pointer; display: grid; place-items: center; }
 .vm-stage { aspect-ratio: 16 / 9; background: #000; border-radius: 8px; overflow: hidden; }
+.awaken .media-body { background: #2a2c33 repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 14px, transparent 14px 28px); padding: 14px; }
+.aw-stage { position: relative; width: 100%; aspect-ratio: 1240 / 795; margin: 0 auto; max-width: 720px; }
+.aw-frame { position: absolute; inset: 0; border-radius: 3.2% / 5%; background: linear-gradient(#d3d6dc, #b9bdc6); padding: 2.6%; box-shadow: 0 6px 18px rgba(0,0,0,.5), inset 0 0 0 2px rgba(255,255,255,.55); }
+.aw-pic { position: absolute; inset: 4.2% 2.4% 6.5% 2.4%; border-radius: 2.2% / 3.5%; overflow: hidden; background: linear-gradient(#8a7d68, #4b4a50 85%, #2f2f36); box-shadow: inset 0 0 0 2px rgba(0,0,0,.35); }
+.aw-pic img { width: 100%; height: 100%; object-fit: contain; display: block; filter: grayscale(1); }
+.aw-cap { position: absolute; font-size: clamp(.45rem, 1.5vw, .72rem); font-weight: 800; letter-spacing: .12em; color: #8d929d; }
+.aw-cap.tl { left: 3.2%; top: 1.2%; } .aw-cap.bl { left: 3.2%; bottom: 1.4%; color: #fff; font-size: clamp(.55rem, 2.2vw, 1rem); letter-spacing: .06em; text-shadow: 0 1px 2px rgba(0,0,0,.4); } .aw-cap.bc { left: 50%; bottom: 1.4%; transform: translateX(-50%); }
+.aw-arc { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.aw-node { position: absolute; width: 9.4%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 0; border-radius: 50%; background: radial-gradient(#2a2c33, #15161b); color: #fff; cursor: pointer; display: grid; place-items: center; padding: 0;
+  box-shadow: 0 0 0 2px rgba(255,255,255,.14), 0 3px 8px rgba(0,0,0,.55); }
+.aw-node svg { width: 48%; height: 48%; }
+.aw-node b { font-size: clamp(.7rem, 2.6vw, 1.15rem); }
+.aw-node.on { background: radial-gradient(var(--accent), #0aa5c2); color: #04121a; box-shadow: 0 0 0 2px #fff, 0 0 12px var(--accent); }
+.aw-no { position: absolute; left: -4%; top: -6%; width: 34%; aspect-ratio: 1; border-radius: 50%; background: #fff; color: #15161b; font-size: clamp(.45rem, 1.6vw, .72rem); font-weight: 800; display: grid; place-items: center; box-shadow: 0 0 0 2px #15161b; }
+.aw-info { margin-top: 12px; padding: 10px 14px; border-radius: 10px; background: rgba(255,255,255,.08); color: #e9eefc; border-left: 3px solid var(--accent2); }
+.aw-info b { display: block; } .aw-info p { margin: 4px 0 0; font-size: .9rem; line-height: 1.5; opacity: .9; }
 .vm-stage.img { aspect-ratio: auto; background: transparent; max-height: 80vh; display: flex; justify-content: center; }
 .vm-stage.img img { max-width: 100%; max-height: 80vh; width: auto; height: auto; object-fit: contain; }
 .mv.sk { flex: 0 0 min(46%, 210px); }
@@ -377,6 +393,7 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
       <article class="infobox" id="infobox" hidden></article>
       <section class="media" id="media" aria-label="영상 모음" hidden></section>
       <section class="media" id="skins" aria-label="스킨" hidden></section>
+      <section class="media awaken" id="awaken" aria-label="각성" hidden></section>
     </div>
   </section>
 </main>
@@ -651,7 +668,35 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
       '<div class="media-list">' + (items || empty + empty + empty + empty) + '</div>' +
       '<button type="button" class="m-arrow next" data-dir="1" aria-label="다음 스킨">&#8250;</button></div></div>';
   }
+  // 각성 데이터 항목: awakenImage = '이미지 주소', awakenNodes = [{ title: '1단계 이름', text: '설명' }, ... 최대 6개]
+  var LOCK = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z"/></svg>';
+  function awakenHtml(c) {
+    var img = safeUrl(c.awakenImage), nodes = Array.isArray(c.awakenNodes) ? c.awakenNodes : [];
+    var W = 1240, H = 795, cx = 340, cy = 390, r = 285, ang = [-86, -118, -154, -185, -220, -252], dots = '';
+    for (var i = 0; i < 6; i++) {
+      var n = nodes[i], on = n && (n.title || n.text);
+      var x = (cx + r * Math.cos(ang[i] * Math.PI / 180)) / W * 100, y = (cy + r * Math.sin(ang[i] * Math.PI / 180)) / H * 100;
+      dots += '<button type="button" class="aw-node' + (on ? ' on' : '') + '" data-aw="' + i + '" style="left:' + x.toFixed(2) + '%;top:' + y.toFixed(2) + '%" aria-label="각성 ' + (i + 1) + (on ? '' : ' (잠김)') + '">' +
+        '<span class="aw-no">' + (i + 1) + '</span>' + (on ? '<b>' + (i + 1) + '</b>' : LOCK) + '</button>';
+    }
+    return '<h3>각성</h3><div class="media-body"><div class="aw-stage">' +
+      '<div class="aw-frame"><div class="aw-pic">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(c.name || '') + ' 각성" loading="lazy">' : '') + '</div>' +
+      '<span class="aw-cap tl">AWAKEN</span><span class="aw-cap bl">' + esc(c.nameAlt || c.name || '') + '</span><span class="aw-cap bc">SPECIAL FILE</span></div>' +
+      '<svg class="aw-arc" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true"><circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round"/></svg>' +
+      dots + '</div><div class="aw-info" id="aw-info" hidden></div></div>';
+  }
+  function awakenClick(e) {
+    var nd = e.target.closest && e.target.closest('.aw-node');
+    if (!nd) return;
+    var i = +nd.getAttribute('data-aw'), box = $('aw-info');
+    var cur = store.filter(function (x) { return x.id === (/^character-(.+)$/.exec(location.hash.slice(1)) || [])[1]; })[0];
+    var n = cur && Array.isArray(cur.awakenNodes) ? cur.awakenNodes[i] : null;
+    if (box.getAttribute('data-i') === String(i) && !box.hidden) { box.hidden = true; box.removeAttribute('data-i'); return; }
+    box.setAttribute('data-i', i); box.hidden = false;
+    box.innerHTML = (n && (n.title || n.text)) ? '<b>' + (i + 1) + '. ' + esc(n.title || '') + '</b>' + (n.text ? '<p>' + esc(n.text) + '</p>' : '') : '<b>' + (i + 1) + '단계</b><p>아직 공개되지 않았어요.</p>';
+  }
   function mediaUpdate(c) {
+    $('awaken').hidden = !c; $('awaken').innerHTML = c ? awakenHtml(c) : '';
     $('media').hidden = !c; $('media').innerHTML = c ? mediaHtml(c) : '';
     $('skins').hidden = !c; $('skins').innerHTML = c ? skinsHtml(c) : '';
   }
@@ -688,7 +733,7 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     else if (btn.hasAttribute('data-yt')) openVideo('yt', btn.getAttribute('data-yt'), t);
     else openVideo('file', btn.getAttribute('data-vid'), t);
   }
-  $('media').addEventListener('click', mediaClick); $('skins').addEventListener('click', mediaClick);
+  $('media').addEventListener('click', mediaClick); $('skins').addEventListener('click', mediaClick); $('awaken').addEventListener('click', awakenClick);
   $('vm-close').addEventListener('click', closeVideo);
   $('vmodal').addEventListener('click', function (e) { if (e.target === this || e.target.id === 'vm-wrap') closeVideo(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeVideo(); });
