@@ -15601,11 +15601,12 @@
     "skillIcons": {
       "bile": "/_blob/4e7deb4e7a6c88a9b4057ff2e7c2b489",
       "city": "/_blob/59c465e43747cf71d4239fce611d783c",
+      "city2": "/_blob/77118094b0a1b90128f54e6c29649fde",
       "normal": "/_blob/ad272c1e76f56b651a9506c4d6bb0095",
       "ps0": "/_blob/d9cfb9f958b9ce21eeb5885fe1119bdc",
       "ps1": "/_blob/5f892c6a13885f469dd362b37344e2b0",
       "support": "/_blob/cafcfa0f1e5b3abd6ca739deabd5f2c0",
-      "trait": "/_blob/77118094b0a1b90128f54e6c29649fde",
+      "trait": "/_blob/0c3dbe0a8be7490ebfa6090db2b84fb1",
       "ult": "/_blob/1d3c45156377d0e997f616dbc28d0b35"
     },
     "skills": {
