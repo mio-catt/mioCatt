@@ -139,6 +139,12 @@ body.dim #filters { position: relative; z-index: 35; }
 
 
 /* 버전 캘린더 */
+.cal-vers { margin: 0 0 16px; display: flex; flex-direction: column; gap: 8px; }
+.cal-vrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.cal-vg { width: 38px; font-weight: 700; font-size: .85rem; color: var(--muted); }
+.cal-vers button { font: inherit; font-size: .9rem; padding: 6px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); cursor: pointer; }
+.cal-vers button.on { background: var(--accent); border-color: var(--accent); color: #04121a; font-weight: 700; }
+.cal-empty { color: var(--muted); padding: 24px 0; margin: 0; }
 .cal-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 14px; padding: 0; list-style: none; font-size: .88rem; }
 .cal-legend li { display: flex; align-items: center; gap: 8px; }
 .cal-legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; background: var(--c); }
@@ -1507,20 +1513,30 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
   var CAL = [{ ver: '1.5', servers: [
     { name: '중섭', start: '2026-11-05', end: '2026-12-17', color: '#d8397f' },
     { name: '그 외 서버', start: '2026-11-11', end: '2026-12-23', color: '#1f8fb0' } ] }];
-  var calMonth = null;
+  var CALV = [['1.n', ['1.0', '1.1', '1.2', '1.3', '1.4', '1.5', '1.6']], ['2.n', ['2.0']]];
+  var calVer = '1.5', calMonth = null;
   function calKey(y, m, d) { return y + '-' + (m < 9 ? '0' : '') + (m + 1) + '-' + (d < 10 ? '0' : '') + d; }
   function calLabel(k) { return +k.slice(5, 7) + '.' + (+k.slice(8, 10) < 10 ? '0' : '') + (+k.slice(8, 10)); }
   function calRender() {
     var box = $('cal-box'); if (!box) return;
-    var all = []; CAL.forEach(function (v) { v.servers.forEach(function (sv) { all.push({ ver: v.ver, sv: sv }); }); });
+    var verBar = '<div class="cal-vers">';
+    CALV.forEach(function (g) {
+      verBar += '<div class="cal-vrow"><span class="cal-vg">' + g[0] + '</span>';
+      g[1].forEach(function (v) { verBar += '<button type="button" data-calv="' + v + '" class="' + (v === calVer ? 'on' : '') + '" aria-pressed="' + (v === calVer) + '">' + v + '</button>'; });
+      verBar += '</div>';
+    });
+    verBar += '</div>';
+    var CALS = CAL.filter(function (v) { return v.ver === calVer; });
+    if (!CALS.length) { box.innerHTML = verBar + '<p class="cal-empty">' + calVer + ' 버전 일정이 아직 없어요.</p>'; return; }
+    var all = []; CALS.forEach(function (v) { v.servers.forEach(function (sv) { all.push({ ver: v.ver, sv: sv }); }); });
     var first = all.reduce(function (a, x) { return x.sv.start < a ? x.sv.start : a; }, '9999');
     var last = all.reduce(function (a, x) { return x.sv.end > a ? x.sv.end : a; }, '0000');
     var minM = +first.slice(0, 4) * 12 + (+first.slice(5, 7) - 1), maxM = +last.slice(0, 4) * 12 + (+last.slice(5, 7) - 1);
     if (calMonth === null) { var n = new Date(), cur = n.getFullYear() * 12 + n.getMonth(); calMonth = Math.min(Math.max(cur, minM), maxM); }
     var y = Math.floor(calMonth / 12), m = calMonth % 12, dow = new Date(y, m, 1).getDay(), dim = new Date(y, m + 1, 0).getDate();
     var td = new Date(), todayK = calKey(td.getFullYear(), td.getMonth(), td.getDate());
-    var out = '<ul class="cal-legend">';
-    CAL.forEach(function (v) { v.servers.forEach(function (sv) { out += '<li><i style="--c:' + sv.color + '"></i><span><b>' + esc(v.ver) + ' ' + esc(sv.name) + '</b> ' + calLabel(sv.start) + ' ~ ' + calLabel(sv.end) + '</span></li>'; }); });
+    var out = verBar + '<ul class="cal-legend">';
+    CALS.forEach(function (v) { v.servers.forEach(function (sv) { out += '<li><i style="--c:' + sv.color + '"></i><span><b>' + esc(v.ver) + ' ' + esc(sv.name) + '</b> ' + calLabel(sv.start) + ' ~ ' + calLabel(sv.end) + '</span></li>'; }); });
     out += '</ul><div class="cal-nav"><button type="button" data-cal="-1" aria-label="이전 달"' + (calMonth <= minM ? ' disabled' : '') + '>&#8249;</button><h3>' + y + '년 ' + (m + 1) + '월</h3><button type="button" data-cal="1" aria-label="다음 달"' + (calMonth >= maxM ? ' disabled' : '') + '>&#8250;</button></div><div class="cal-grid">';
     ['일', '월', '화', '수', '목', '금', '토'].forEach(function (d) { out += '<div class="cal-dow">' + d + '</div>'; });
     var i, cells = Math.ceil((dow + dim) / 7) * 7;
@@ -1538,7 +1554,7 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     }
     box.innerHTML = out + '</div>';
   }
-  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-cal]'); if (!b || b.disabled) return; calMonth += +b.getAttribute('data-cal'); calRender(); });
+  document.addEventListener('click', function (e) { var vb = e.target.closest && e.target.closest('[data-calv]'); if (vb) { calVer = vb.getAttribute('data-calv'); calMonth = null; calRender(); return; } var b = e.target.closest && e.target.closest('[data-cal]'); if (!b || b.disabled) return; calMonth += +b.getAttribute('data-cal'); calRender(); });
   function route(noScroll) {
     closeGroups();
     var h = location.hash.slice(1);
