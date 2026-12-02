@@ -27,7 +27,18 @@
     "voiceJp": "우치다 유우마, 우치다 마아야",
     "voiceKr": "박기욱, 이은조",
     "nameCnPy": "líng",
-    "nameJpRb": "ぜろ"
+    "nameJpRb": "ぜろ",
+    "synergy": [
+      {
+        "type": "레모라"
+      },
+      {
+        "type": "블라썸"
+      },
+      {
+        "type": "차지"
+      }
+    ]
   },
   "p02": {
     "ability": "천재 초대 가주: 세상을 뒤집자",
@@ -58,7 +69,19 @@
     "voiceEn": "브리트니 라우다",
     "voiceJp": "타케타츠 아야나",
     "voiceKr": "강새봄",
-    "nameCnPy": "nà nà lì"
+    "nameCnPy": "nà nà lì",
+    "synergy": [
+      {
+        "type": "블라썸",
+        "role": "강화"
+      },
+      {
+        "type": "헥스"
+      },
+      {
+        "type": "차지"
+      }
+    ]
   },
   "p03": {
     "ability": "유령 잡기 게임",
@@ -86,7 +109,19 @@
     "voiceJp": "이토 미쿠",
     "voiceKr": "김나율",
     "nameCnPy": "zǎo wù",
-    "nameJpRb": "さきり"
+    "nameJpRb": "さきり",
+    "synergy": [
+      {
+        "type": "헥스"
+      },
+      {
+        "type": "스코치",
+        "role": "강화"
+      },
+      {
+        "type": "디스코드"
+      }
+    ]
   },
   "p04": {
     "ability": "천 개의 날과 눈",
@@ -113,7 +148,19 @@
     "voiceEn": "나탈리 반시스틴",
     "voiceJp": "오오하라 사야카",
     "nameCnPy": "dá fēn dì ěr",
-    "voiceKr": "이명호"
+    "voiceKr": "이명호",
+    "synergy": [
+      {
+        "type": "스코치"
+      },
+      {
+        "type": "노바"
+      },
+      {
+        "type": "디스코드",
+        "role": "강화"
+      }
+    ]
   },
   "p05": {
     "ability": "안혼 미사",
@@ -148,7 +195,18 @@
     "zoom": 1.2,
     "zoomX": 57,
     "zoomY": 30,
-    "nameCnPy": "ān hún qǔ"
+    "nameCnPy": "ān hún qǔ",
+    "synergy": [
+      {
+        "type": "스코치"
+      },
+      {
+        "type": "노바"
+      },
+      {
+        "type": "디스코드"
+      }
+    ]
   },
   "p06": {
     "ability": "신의 대적자",
@@ -184,7 +242,18 @@
     "voiceEn": "앤버 리 코너스",
     "voiceJp": "신도 케이",
     "voiceKr": "조현정",
-    "nameCnPy": "fǎ dì yà"
+    "nameCnPy": "fǎ dì yà",
+    "synergy": [
+      {
+        "type": "노바"
+      },
+      {
+        "type": "스테인"
+      },
+      {
+        "type": "디스코드"
+      }
+    ]
   },
   "p07": {
     "ability": "판결과 가을",
@@ -217,7 +286,18 @@
     "voiceJp": "나카무라 유이치",
     "voiceKr": "이명호",
     "nameCnPy": "bái cāng",
-    "nameJpRb": "ばいざん"
+    "nameJpRb": "ばいざん",
+    "synergy": [
+      {
+        "type": "헥스"
+      },
+      {
+        "type": "스코치"
+      },
+      {
+        "type": "디스코드"
+      }
+    ]
   },
   "p08": {
     "ability": "쇠락과 번영의 조례",
@@ -245,7 +325,19 @@
     "voiceJp": "타나카 리에",
     "voiceKr": "방시우",
     "nameCnPy": "jiǔ yuán",
-    "nameJpRb": "じょえん"
+    "nameJpRb": "じょえん",
+    "synergy": [
+      {
+        "type": "블라썸",
+        "role": "강화"
+      },
+      {
+        "type": "헥스"
+      },
+      {
+        "type": "차지"
+      }
+    ]
   },
   "p09": {
     "ability": "얽매인 방랑자",
@@ -272,7 +364,19 @@
     "voiceEn": "알레그라 클라크",
     "voiceJp": "이치노세 카나",
     "voiceKr": "이다은",
-    "nameCnPy": "hā suǒ ěr"
+    "nameCnPy": "hā suǒ ěr",
+    "synergy": [
+      {
+        "type": "레모라",
+        "role": "강화"
+      },
+      {
+        "type": "스테인"
+      },
+      {
+        "type": "차지"
+      }
+    ]
   },
   "p10": {
     "ability": "이슬의 세계",
@@ -302,7 +406,18 @@
     "voiceEn": "앨리스 히모라",
     "voiceJp": "코하라 코노미",
     "voiceKr": "권다예",
-    "nameCnPy": "xiǎo zī"
+    "nameCnPy": "xiǎo zī",
+    "synergy": [
+      {
+        "type": "레모라"
+      },
+      {
+        "type": "블라썸"
+      },
+      {
+        "type": "차지"
+      }
+    ]
   },
   "p11": {
     "ability": "두이노의 비가",
@@ -334,7 +449,18 @@
     "voiceJp": "이토 시즈카",
     "voiceKr": "이지현",
     "nameCnPy": "xún",
-    "nameJpRb": "ほとり"
+    "nameJpRb": "ほとり",
+    "synergy": [
+      {
+        "type": "레모라"
+      },
+      {
+        "type": "블라썸"
+      },
+      {
+        "type": "차지"
+      }
+    ]
   },
   "p12": {
     "ability": "피네간의 경야",
@@ -361,7 +487,18 @@
     "voiceEn": "케이시 몬질로",
     "voiceJp": "산페이 유코",
     "voiceKr": "장채연",
-    "nameCnPy": "āi dé jiā"
+    "nameCnPy": "āi dé jiā",
+    "synergy": [
+      {
+        "type": "레모라"
+      },
+      {
+        "type": "블라썸"
+      },
+      {
+        "type": "차지"
+      }
+    ]
   },
   "p13": {
     "ability": "아야타나",
@@ -392,7 +529,18 @@
     "voiceEn": "제이콩 크레이너",
     "voiceJp": "모리카와 토시유키",
     "voiceKr": "심규혁",
-    "nameCnPy": "ā dé lè"
+    "nameCnPy": "ā dé lè",
+    "synergy": [
+      {
+        "type": "헥스"
+      },
+      {
+        "type": "스코치"
+      },
+      {
+        "type": "디스코드"
+      }
+    ]
   },
   "p14": {
     "ability": "고양이 재채기",
@@ -424,7 +572,18 @@
     "voiceEn": "브리아나 니커바커",
     "voiceJp": "키토 아카리",
     "voiceKr": "성예원",
-    "nameCnPy": "bò hé"
+    "nameCnPy": "bò hé",
+    "synergy": [
+      {
+        "type": "블라썸"
+      },
+      {
+        "type": "헥스"
+      },
+      {
+        "type": "차지"
+      }
+    ]
   },
   "p15": {
     "ability": "파우스트",
@@ -458,7 +617,19 @@
     "voiceJp": "스기타 토모카즈",
     "voiceKr": "이동훈",
     "nameCnPy": "yì",
-    "nameJpRb": "えい"
+    "nameJpRb": "えい",
+    "synergy": [
+      {
+        "type": "레모라",
+        "role": "강화"
+      },
+      {
+        "type": "스테인"
+      },
+      {
+        "type": "차지"
+      }
+    ]
   },
   "p16": {
     "ability": "기이한 은전",
@@ -489,7 +660,18 @@
     "voiceEn": "알렉시스 팁턴",
     "voiceJp": "이와미 마나카",
     "voiceKr": "김가령",
-    "nameCnPy": "hā ní yà"
+    "nameCnPy": "hā ní yà",
+    "synergy": [
+      {
+        "type": "노바"
+      },
+      {
+        "type": "스테인"
+      },
+      {
+        "type": "디스코드"
+      }
+    ]
   },
   "p17": {
     "ability": "태초에 천지를 분간할 수 있는 자는 아무도 없었다",
@@ -525,7 +707,19 @@
     "voiceEn": "릭 쿠마자와",
     "voiceJp": "코니시 카츠유키",
     "voiceKr": "원종준",
-    "nameCnPy": "kǎ è sī"
+    "nameCnPy": "kǎ è sī",
+    "synergy": [
+      {
+        "type": "레모라",
+        "role": "강화"
+      },
+      {
+        "type": "스테인"
+      },
+      {
+        "type": "차지"
+      }
+    ]
   },
   "p18": {
     "ability": "달밤의 적룡",
@@ -558,7 +752,18 @@
     "voiceJp": "타도코로 아즈사",
     "voiceKr": "차영희",
     "nameCnPy": "zhēn hóng",
-    "nameJpRb": "しんく"
+    "nameJpRb": "しんく",
+    "synergy": [
+      {
+        "type": "레모라"
+      },
+      {
+        "type": "블라썸"
+      },
+      {
+        "type": "차지"
+      }
+    ]
   },
   "p19": {
     "ability": "태아의 꿈",
@@ -595,7 +800,18 @@
     "voiceEn": "레이철 르포어",
     "voiceJp": "히다카 리나",
     "voiceKr": "이주은",
-    "nameCnPy": "yī luò yī"
+    "nameCnPy": "yī luò yī",
+    "synergy": [
+      {
+        "type": "블라썸"
+      },
+      {
+        "type": "헥스"
+      },
+      {
+        "type": "차지"
+      }
+    ]
   },
   "p20": {
     "ability": "******",
@@ -627,7 +843,20 @@
     "voiceEn": "크리스털 리",
     "voiceJp": "아마미야 소라",
     "voiceKr": "손선영",
-    "nameCnPy": "yè ěr mù"
+    "nameCnPy": "yè ěr mù",
+    "synergy": [
+      {
+        "type": "레모라",
+        "role": "강화"
+      },
+      {
+        "type": "블라썸"
+      },
+      {
+        "type": "차지",
+        "role": "강화"
+      }
+    ]
   },
   "p21": {
     "ability": "이름 없는 별",
@@ -655,7 +884,19 @@
     "voiceJp": "하세가와 이쿠미",
     "voiceKr": "김하루",
     "nameCnPy": "míng yīn lǐn",
-    "nameJpRb": "あかね りん"
+    "nameJpRb": "あかね りん",
+    "synergy": [
+      {
+        "type": "레모라",
+        "role": "강화"
+      },
+      {
+        "type": "스테인"
+      },
+      {
+        "type": "차지"
+      }
+    ]
   },
   "p22": {
     "ability": "재앙을 되뇌는 새",
@@ -686,7 +927,20 @@
     "voiceEn": "잔시 후인",
     "voiceJp": "노토 마미코",
     "voiceKr": "문유정",
-    "nameCnPy": "hēi yǔ"
+    "nameCnPy": "hēi yǔ",
+    "synergy": [
+      {
+        "type": "노바",
+        "role": "강화"
+      },
+      {
+        "type": "스테인",
+        "role": "강화"
+      },
+      {
+        "type": "디스코드"
+      }
+    ]
   },
   "p23": {
     "ability": "혹란의 눈",
@@ -714,7 +968,18 @@
     "voiceJp": "이노우에 키쿠코",
     "voiceKr": "허예은",
     "nameCnPy": "cán hóng",
-    "nameJpRb": "ざんこう"
+    "nameJpRb": "ざんこう",
+    "synergy": [
+      {
+        "type": "헥스"
+      },
+      {
+        "type": "스코치"
+      },
+      {
+        "type": "디스코드"
+      }
+    ]
   },
   "p24": {
     "ability": "텔레파시",
@@ -746,7 +1011,18 @@
     "voiceEn": "에미 로, 샐리 사피오티",
     "voiceJp": "오구라 유이, 무라세 미치요",
     "voiceKr": "김서현, 김예림",
-    "nameCnPy": "líng kě"
+    "nameCnPy": "líng kě",
+    "synergy": [
+      {
+        "type": "블라썸"
+      },
+      {
+        "type": "헥스"
+      },
+      {
+        "type": "차지"
+      }
+    ]
   },
   "p25": {
     "ability": "청춘 콘플렉스",
@@ -774,7 +1050,18 @@
     "voiceJp": "타카하시 카린",
     "voiceKr": "정해은",
     "nameCnPy": "hǎi yuè",
-    "nameJpRb": "みつき"
+    "nameJpRb": "みつき",
+    "synergy": [
+      {
+        "type": "노바"
+      },
+      {
+        "type": "스테인"
+      },
+      {
+        "type": "디스코드"
+      }
+    ]
   },
   "p26": {
     "affiliationPath": [
@@ -792,7 +1079,18 @@
     "realNameEn": "Ellie Cordelein",
     "realNameJp": "エリ・コルドレイン",
     "version": "1.6",
-    "nameCnPy": "huì lì"
+    "nameCnPy": "huì lì",
+    "synergy": [
+      {
+        "type": "헥스"
+      },
+      {
+        "type": "스코치"
+      },
+      {
+        "type": "디스코드"
+      }
+    ]
   },
   "p27": {
     "affiliationPath": [
@@ -808,7 +1106,18 @@
     "nameJp": "ニーシャ",
     "order": 26,
     "version": "1.6",
-    "nameCnPy": "nī xià"
+    "nameCnPy": "nī xià",
+    "synergy": [
+      {
+        "type": "노바"
+      },
+      {
+        "type": "스테인"
+      },
+      {
+        "type": "디스코드"
+      }
+    ]
   },
   "p28": {
     "ability": "마탄",
@@ -839,6 +1148,17 @@
     "voiceCn": "양차오란",
     "voiceEn": "존 패트너드",
     "voiceJp": "마츠오카 요시츠구",
-    "voiceKr": "김민주"
+    "voiceKr": "김민주",
+    "synergy": [
+      {
+        "type": "스코치"
+      },
+      {
+        "type": "노바"
+      },
+      {
+        "type": "디스코드"
+      }
+    ]
   }
 }
