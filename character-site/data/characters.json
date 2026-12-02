@@ -12949,6 +12949,24 @@
         "title": "Exe EP | Blue Light",
         "yt": "-HWX8YOe4vo"
       }
+    ],
+    "skins": [
+      {
+        "title": "실행 파일",
+        "image": "/_blob/e458cdf49fbe11d0792a6202f0e9a05e"
+      },
+      {
+        "title": "빛속의 영원",
+        "image": "/_blob/e8ab982c18e3a0cb4e7a3548a600971d"
+      },
+      {
+        "title": "푸른 눈",
+        "image": "/_blob/d3081aa921f345c1a9e51d354748cd8e"
+      },
+      {
+        "title": "X%",
+        "image": "/_blob/479eedea223a5258243bff3a0486d2de"
+      }
     ]
   }
 }
