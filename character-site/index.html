@@ -937,6 +937,17 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
 @keyframes wipeBg{0%{opacity:0}25%,50%{opacity:1}100%{opacity:0}}
 @keyframes wipeA{to{transform:rotate(-12deg) translateX(110%)}}
 @media (prefers-reduced-motion:reduce){.enter-wipe{display:none}}
+
+#grid.picking .mini{transition:opacity .35s,transform .35s,filter .35s}
+#grid.picking .mini:not(.picked){opacity:.15;filter:blur(3px);transform:scale(.96)}
+#grid.picking .mini.picked{transform:scale(1.06);box-shadow:0 0 30px rgba(47,230,255,.6),0 0 30px rgba(255,61,154,.4);z-index:2;position:relative}
+.pick-wipe{position:fixed;inset:0;z-index:9999;pointer-events:none;background:#05070d;clip-path:circle(0 at var(--x,50%) var(--y,50%));animation:pickIn .55s .12s cubic-bezier(.6,0,.3,1) forwards,pickOut .6s .75s ease-out forwards}
+.pick-wipe::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--x,50%) var(--y,50%),rgba(47,230,255,.35),transparent 45%)}
+@keyframes pickIn{to{clip-path:circle(150% at var(--x,50%) var(--y,50%))}}
+@keyframes pickOut{to{opacity:0}}
+#detail-view:not([hidden]) #infobox{animation:dtIn .6s .05s cubic-bezier(.2,.8,.2,1) both}
+@keyframes dtIn{from{opacity:0;transform:translateY(24px) scale(.98)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pick-wipe{display:none}#detail-view #infobox{animation:none!important}}
 </style>
 </head>
 <body>
@@ -2183,6 +2194,21 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
     }
   } catch (e) {}
   window.addEventListener('hashchange', function () { route(); });
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('#grid a.mini');
+    if (!a || ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    ev.preventDefault();
+    var g = $('grid'); if (g.classList.contains('picking')) return;
+    var r = a.getBoundingClientRect(), href = a.getAttribute('href');
+    g.classList.add('picking'); a.classList.add('picked');
+    var w = document.createElement('div'); w.className = 'pick-wipe';
+    w.style.setProperty('--x', (r.left + r.width / 2) + 'px'); w.style.setProperty('--y', (r.top + r.height / 2) + 'px');
+    document.body.appendChild(w);
+    setTimeout(function () { location.hash = href; g.classList.remove('picking'); a.classList.remove('picked'); }, 560);
+    setTimeout(function () { w.remove(); }, 1500);
+  });
+
   (function () {
     var en = document.querySelector('#home-view .enter'); if (!en) return;
     en.addEventListener('click', function (ev) {
