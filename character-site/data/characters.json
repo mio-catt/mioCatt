@@ -25871,6 +25871,14 @@
       "ps0": "assets/b11859f2b5ea8c46a626764512b289e3.webp",
       "ps1": "assets/cd023002bd07dde69c72f15d1e986a3c.webp",
       "trait": "assets/ba4838c5fdac464fb43a8db198744fab.webp"
-    }
+    },
+    "awakenIcons": [
+      "assets/19af9ea1a9eaf4c48ce2768770106283.webp",
+      "assets/2f166db81d985dd649bb2d1370179d2d.webp",
+      "assets/210189360cf1c696214ca6f5de2ff6b6.webp",
+      "assets/6bf822db8d8e4621046dc52afc0fd5c5.webp",
+      "assets/191ae15751b9742015e229ff84c1baab.webp",
+      "assets/8bd53821aa37f0da78f75184d1d70c0a.webp"
+    ]
   }
 }
