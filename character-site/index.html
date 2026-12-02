@@ -376,6 +376,7 @@ body.vm-open { overflow: hidden; }
 .gr-fx .sk-row + .sk-row { margin-top: 8px; }
 .gr-fx .sk-row b.gr-t { display: block; font-size: .88rem; color: #0a7a85; margin-bottom: 4px; }
 .gr-fx .sk-row p { margin: 0; font-size: .9rem; line-height: 1.55; white-space: pre-line; }
+.ib-sub { line-height: 2.1; } .ib-sub ruby rt { font-size: .55em; letter-spacing: .02em; color: inherit; opacity: .8; font-weight: 500; }
 .media-empty { margin: 0; color: #6a7080; }
 /* 테마곡 플레이어: 화면 하단에 고정 */
 .player { position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; display: flex; align-items: center; gap: 12px;
@@ -715,11 +716,27 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     return '<div class="pill wide real" tabindex="0" role="button" aria-label="본명 (스포일러: 누르거나 마우스를 올리면 표시)" onclick="this.classList.toggle(\'on\')"><span><b>본명</b><i class="rv">' + rows + '</i></span></div>';
   }
   function voice(lang, x) { return '<div><span class="lang">' + lang + '</span>' + val(x) + '</div>'; }
+  // 중국어 이름: nameCnPy(한자 글자 수와 같은 개수의 한어병음, 공백 구분) / 일본어 이름: nameJpRb(후리가나, 공백 구분 이름 단위)
+  function rubyCn(c) {
+    var n = c.nameCn || '', py = String(c.nameCnPy || '').trim().split(/\s+/).filter(Boolean), ch = Array.from(n);
+    if (!n) return '';
+    if (py.length && py.length === ch.length) return ch.map(function (x, i) { return '<ruby>' + esc(x) + '<rp>(</rp><rt>' + esc(py[i]) + '</rt><rp>)</rp></ruby>'; }).join('');
+    return esc(n);
+  }
+  function rubyJp(c) {
+    var n = c.nameJp || '', rb = String(c.nameJpRb || '').trim();
+    if (!n) return '';
+    if (!rb) return esc(n);
+    var a = n.split(/\s+/), b = rb.split(/\s+/);
+    if (a.length !== b.length) { a = [n]; b = [rb.replace(/\s+/g, '')]; }
+    return a.map(function (x, i) { return '<ruby>' + esc(x) + '<rp>(</rp><rt>' + esc(b[i]) + '</rt><rp>)</rp></ruby>'; }).join(' ');
+  }
+  function altNamesHtml(c) { return [c.nameAlt ? esc(c.nameAlt) : '', rubyCn(c), rubyJp(c)].filter(Boolean).join(' / '); }
   function altNames(c) { return [c.nameAlt, c.nameCn, c.nameJp].filter(Boolean).join(' / '); }
   function detailHtml(c) {
     return artHtml(c) +
       '<div class="ib-head"><span class="ib-avatar">' + iconSvg(c.element) + '</span><div><h2 class="ib-name">' + nameHtml(c) + '</h2>' +
-      (altNames(c) ? '<p class="ib-sub">' + esc(altNames(c)) + '</p>' : '') + '</div></div>' +
+      (altNames(c) ? '<p class="ib-sub">' + altNamesHtml(c) + '</p>' : '') + '</div></div>' +
       '<div class="ib-body"><div class="banner">이능력: ' + (c.ability ? '「' + esc(c.ability) + '」' : '—') + '</div>' +
       '<p class="tags">' + val(c.summary) + '</p>' +
       '<div class="pills">' + pill('소속', c.affiliation || ((c.affiliationPath || []).slice(-1)[0] || '').replace(/\//g, ' / '), true) + pill('생일', c.birthday) + pill('이능력 속성', c.element) +
