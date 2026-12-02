@@ -1118,7 +1118,7 @@ body.has-player { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
       var img = v ? safeUrl(v.image) : '';
       if (!img) return '';
       var t = v.title ? esc(v.title) : '스킨';
-      return '<div class="mv sk"><p class="vt">' + t + '</p><button type="button" class="vframe skf" data-skin="' + esc(img) + '" aria-label="' + t + ' 크게 보기"><img src="' + esc(img) + '" alt="' + t + '" loading="lazy"></button></div>';
+      return '<div class="mv sk"><p class="vt">' + t + '</p><button type="button" class="vframe skf" data-skin="' + esc(img) + '" aria-label="' + t + ' 크게 보기"><img src="' + esc(img) + '" alt="' + t + '" loading="lazy" referrerpolicy="no-referrer"></button></div>';
     }).join('');
     var empty = '<div class="mv sk"><div class="vframe skf empty"></div></div>';
     return '<h3>스킨</h3><div class="media-body"><div class="media-scroller">' +
@@ -1559,7 +1559,7 @@ body.has-player { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
       st.appendChild(f); if (yk === 'short') st.classList.add('vshort');
       
     } else if (kind === 'img') {
-      var im = document.createElement('img'); im.decoding = 'async'; im.src = ref; im.alt = title || '';
+      var im = document.createElement('img'); im.decoding = 'async'; im.referrerPolicy = 'no-referrer'; im.src = ref; im.alt = title || '';
       st.appendChild(im); st.classList.add('img');
     } else {
       var v = document.createElement('video'); v.src = ref; v.controls = true; v.autoplay = true; v.playsInline = true;
