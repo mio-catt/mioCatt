@@ -377,6 +377,15 @@ body.vm-open { overflow: hidden; }
 .gr-fx .sk-row b.gr-t { display: block; font-size: .88rem; color: #0a7a85; margin-bottom: 4px; }
 .gr-fx .sk-row p { margin: 0; font-size: .9rem; line-height: 1.55; white-space: pre-line; }
 .ib-sub { line-height: 2.1; } .ib-sub ruby rt { font-size: .55em; letter-spacing: .02em; color: inherit; opacity: .8; font-weight: 500; }
+
+/* 속성 도표 */
+.em-map { position: relative; width: 100%; max-width: 340px; aspect-ratio: 1 / 1.02; margin: 0 auto; border-radius: 18px; background: #2a2b30 repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 14px, transparent 14px 28px); }
+.em-ic { position: absolute; width: 27%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: #2b2d33; border: 3px solid #6b7080; display: grid; place-items: center; filter: grayscale(1); opacity: .5; }
+.em-ic svg { width: 76%; height: 76%; display: block; }
+.em-ic.on { filter: none; opacity: 1; border-color: var(--emc); box-shadow: 0 0 0 3px rgba(255,255,255,.08), 0 0 18px var(--emc); }
+.em-lb { position: absolute; transform: translate(-50%, -50%); font-weight: 800; font-size: clamp(.9rem, 4.4vw, 1.25rem); color: #7a7f8c; line-height: 1; }
+.em-lb.on { color: var(--emc); }
+.em-core { position: absolute; left: 50%; top: 50%; width: 22%; transform: translate(-50%, -50%); opacity: .55; }
 .media-empty { margin: 0; color: #6a7080; }
 /* 테마곡 플레이어: 화면 하단에 고정 */
 .player { position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; display: flex; align-items: center; gap: 12px;
@@ -540,6 +549,7 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
       <a class="back" href="#list">← 캐릭터 목록</a>
       <p class="detail-msg" id="detail-msg"></p>
       <article class="infobox" id="infobox" hidden></article>
+      <section class="media" id="elemap" aria-label="속성" hidden></section>
       <section class="media" id="media" aria-label="영상 모음" hidden></section>
       <section class="media gear" id="arkbox" aria-label="아크" hidden></section>
       <section class="media gear" id="consolebox" aria-label="콘솔" hidden></section>
@@ -1138,8 +1148,21 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     $('arkbox').hidden = !c; $('arkbox').innerHTML = c ? gearHtml('ark', '아크', c) : '';
     $('consolebox').hidden = !c; $('consolebox').innerHTML = c ? gearHtml('console', '콘솔', c) : '';
   }
+  // ── 속성 도표 (영상 모음 위): 캐릭터 속성 칸만 색, 나머지는 무채색 ──
+  var EMK = [['빛', 50, 14, '#dee9de', 50, 37], ['령', 83, 32, '#9ae7cc', 65, 45], ['주', 83, 68, '#d8576b', 65, 57], ['암', 50, 86, '#bdb9ed', 50, 65], ['혼', 17, 68, '#9bcfe9', 35, 57], ['상', 17, 32, '#ede983', 35, 45]];
+  function elemapHtml(c) {
+    var el = c.element, out = '<h3>속성</h3><div class="media-body"><div class="em-map" role="img" aria-label="속성 도표' + (el ? ': ' + esc(el) + ' 속성' : '') + '">';
+    EMK.forEach(function (k) {
+      var on = k[0] === el, st = 'left:' + k[1] + '%;top:' + k[2] + '%;--emc:' + k[3];
+      out += '<span class="em-ic' + (on ? ' on' : '') + '" style="' + st + '">' + iconSvg(k[0]) + '</span>';
+    });
+    EMK.forEach(function (k) { out += '<span class="em-lb' + (k[0] === el ? ' on' : '') + '" style="left:' + k[4] + '%;top:' + k[5] + '%;--emc:' + k[3] + '">' + k[0] + '</span>'; });
+    out += '<svg class="em-core" viewBox="0 0 100 100" fill="#e6e8ee" aria-hidden="true"><circle cx="50" cy="50" r="11"/><circle cx="50" cy="22" r="13"/><circle cx="76" cy="41" r="13"/><circle cx="66" cy="72" r="13"/><circle cx="34" cy="72" r="13"/><circle cx="24" cy="41" r="13"/></svg>';
+    return out + '</div></div>';
+  }
+  function elemapUpdate(c) { $('elemap').hidden = !c; $('elemap').innerHTML = c ? elemapHtml(c) : ''; }
   function mediaUpdate(c) {
-    gearUpdate(c); skUpdate(c); fileUpdate(c); bondUpdate(c);
+    elemapUpdate(c); gearUpdate(c); skUpdate(c); fileUpdate(c); bondUpdate(c);
     $('awaken').hidden = !c; $('awaken').innerHTML = c ? awakenHtml(c) : ''; if (c) awSync();
     $('media').hidden = !c; $('media').innerHTML = c ? mediaHtml(c) : '';
     $('skins').hidden = !c; $('skins').innerHTML = c ? skinsHtml(c) : '';
