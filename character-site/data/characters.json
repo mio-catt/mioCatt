@@ -3664,7 +3664,15 @@
       "tips": [
         "궁극기 피해와 패시브 모두 HP의 영향을 받기 때문에 HP 옵션을 우선적으로 챙긴다."
       ]
-    }
+    },
+    "awakenIcons": [
+      "/_blob/21b22f7e3089bd36dbf3fd1354b7f74f",
+      "/_blob/c0bb3c6143b9f745db018e68573de1a9",
+      "/_blob/eeb19dabea54c8077b74cf35347af1c3",
+      "/_blob/c24dad770c81fa015fb4eec52d769760",
+      "/_blob/d1f2976aa960d5194aff7b41246ebe41",
+      "/_blob/9b938248c2359d34b4f82a1de013b48a"
+    ]
   },
   "p07": {
     "ability": "판결과 가을",
