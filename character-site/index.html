@@ -380,7 +380,7 @@ body.vm-open { overflow: hidden; }
 
 /* 속성 도표 */
 .em-map { position: relative; width: 100%; max-width: 340px; aspect-ratio: 1 / 1.02; margin: 10px auto; border-radius: 18px; background: #2a2b30 repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 14px, transparent 14px 28px); }
-.em-ic { z-index: 2; position: absolute; width: 20%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: #2b2d33; border: 3px solid #6b7080; display: grid; place-items: center; filter: grayscale(1) brightness(.62); }
+.em-ic { z-index: 2; position: absolute; width: 18%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: #2b2d33; border: 3px solid #6b7080; display: grid; place-items: center; filter: grayscale(1) brightness(.62); }
 .em-ic svg { width: 76%; height: 76%; display: block; }
 .em-ic.on { filter: none; border-color: var(--emc); box-shadow: 0 0 0 3px rgba(255,255,255,.08), 0 0 18px var(--emc); }
 .em-lb { position: absolute; transform: translate(-50%, -50%); font-weight: 800; font-size: clamp(.9rem, 4.4vw, 1.25rem); color: #7a7f8c; line-height: 1; }
@@ -425,7 +425,7 @@ body.vm-open { overflow: hidden; }
 .em-light .em-ic.on svg { opacity: 1; filter: none; }
 .em-light .em-lb { color: #a9aebd; font-size: clamp(.78rem, 3.6vw, 1rem); }
 .em-light .em-lb.on { color: var(--emc); }
-.em-band { fill: none; stroke: var(--cc); stroke-width: 26; stroke-linecap: round; stroke-linejoin: round; opacity: .16; }
+.em-band { fill: none; stroke: var(--cc); stroke-width: 24; stroke-linecap: round; stroke-linejoin: round; opacity: .16; }
 .em-band.up { opacity: .28; }
 .em-light .em-edge { stroke: #d9dce6; stroke-width: 3; stroke-dasharray: none; opacity: 1; filter: none; }
 .em-light .em-edge.on, .em-light .em-edge.on.tri, .em-light .em-edge.on.up { stroke: var(--cc); stroke-width: 5; filter: none; }
@@ -1200,7 +1200,7 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     $('consolebox').hidden = !c; $('consolebox').innerHTML = c ? gearHtml('console', '콘솔', c) : '';
   }
   // ── 속성 도표 (영상 모음 위): 캐릭터 속성 칸만 색, 나머지는 무채색 ──
-  var EMK = [['빛', 50.0, 26.2, '#dee9de', 50.0, 40.5], ['령', 77.1, 38.1, '#9ae7cc', 60.8, 45.2], ['주', 77.1, 61.9, '#d8576b', 60.8, 54.8], ['암', 50.0, 73.8, '#bdb9ed', 50.0, 59.5], ['혼', 22.9, 61.9, '#9bcfe9', 39.2, 54.8], ['상', 22.9, 38.1, '#ede983', 39.2, 45.2]];
+  var EMK = [['빛', 50.0, 23.9, '#dee9de', 50.0, 39.6], ['령', 79.7, 37.0, '#9ae7cc', 61.9, 44.8], ['주', 79.7, 63.0, '#d8576b', 61.9, 55.2], ['암', 50.0, 76.1, '#bdb9ed', 50.0, 60.4], ['혼', 20.3, 63.0, '#9bcfe9', 38.1, 55.2], ['상', 20.3, 37.0, '#ede983', 38.1, 44.8]];
   // 이음줄: 도표의 인접한 두 속성 사이가 에스퍼 사이클 하나입니다(빛-령 블라썸, 령-주 헥스, 주-암 스코치, 암-혼 노바, 혼-상 스테인, 상-빛 레모라).
   // 차지 = 레모라+블라썸(빛 칸), 디스코드 = 노바+스코치(암 칸).
   var EMV = { '빛': '#6a6fd0', '령': '#1fa27a', '주': '#d8576b', '암': '#8a84d8', '혼': '#3a9ad0', '상': '#c9a000' };
@@ -1217,13 +1217,13 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     });
     // 차지(상-빛-령) · 디스코드(혼-암-주): 이음줄 대신 해당 영역 전체에 적용된다는 은은한 띠로 표시
     var band = '';
-    [['차지', [5, 0, 1], 5], ['디스코드', [4, 3, 2], 95]].forEach(function (k) {
+    [['차지', [5, 0, 1], 2], ['디스코드', [4, 3, 2], 98]].forEach(function (k) {
       var role = sm[k[0]], p = k[1].map(pt);
       if (role) band += '<path class="em-band' + (role === '강화' ? ' up' : '') + '" style="--cc:' + SYC[k[0]] + '" d="M' + p[0][0] + ' ' + p[0][1] + ' L' + p[1][0] + ' ' + p[1][1] + ' L' + p[2][0] + ' ' + p[2][1] + '"/>';
       lab += '<div class="em-rule' + (role ? ' on' : '') + '" style="--cc:' + SYC[k[0]] + ';top:' + (k[2] / 1.02).toFixed(1) + '%"><span class="em-elb' + (role ? '' : ' dim') + (role === '강화' ? ' up' : '') + '">' + k[0] + (role === '강화' ? ' ▲' : '') + '</span></div>';
     });
     // 차지·디스코드: 세 칸을 감싸는 둥근 호(원을 덮는 형태)
-    [['차지', 'M8.8 32 A45 45 0 0 1 91.2 32'], ['디스코드', 'M8.8 68 A45 45 0 0 0 91.2 68']].forEach(function (k) {
+    [['차지', 'M6.1 30.7 A48 48 0 0 1 93.9 30.7'], ['디스코드', 'M6.1 69.3 A48 48 0 0 0 93.9 69.3']].forEach(function (k) {
       var role = sm[k[0]];
       band += '<path class="em-arc' + (role ? ' on' : '') + (role === '강화' ? ' up' : '') + '" style="--cc:' + SYC[k[0]] + '" d="' + k[1] + '"/>';
     });
