@@ -3001,6 +3001,15 @@
     ],
     "resonance1": "비밀 행동 — 「일반 공격: 잔잔한 수면」, 「바이레일 스킬: 공명」, 「울티메이트: 피날레 장식」 스킬이 1레벨 오른다.",
     "resonance2": "햇살과 돌아갈 곳 — 목표가 붕괴 상태가 되면 목표의 암속성 저항이 15% 감소한다.",
+    "skillIcons": {
+      "bile": "/_blob/e687b24c9369b7b54c0447a6794a5f57",
+      "city": "/_blob/a42c7ef6f49f88333afc57470667cd03",
+      "normal": "/_blob/b0a3a154d52d54a3ff365ef54f659ae6",
+      "ps0": "/_blob/d851e0ddcc96ec1d0f69478046dfe0ed",
+      "ps1": "/_blob/729461f7e36334715dbeae994852d2b5",
+      "support": "/_blob/8586d4f6658ea3a996c25a4d43b81373",
+      "ult": "/_blob/57fd07b05a3425c49475a36f02f67239"
+    },
     "skills": {
       "bile": {
         "coef": [
