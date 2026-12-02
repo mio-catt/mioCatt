@@ -740,6 +740,15 @@
           "title": "캐릭터 돌파·Ⅲ"
         }
       ]
+    },
+    "skillIcons": {
+      "normal": "assets/fed8a5a714276c4fa17b3f33906dcea8.webp",
+      "bile": "assets/220d0b46a6f8a63b986c266e6bf72e6c.webp",
+      "ult": "assets/0849c842682207b4cd7ce5ba4c6444bb.webp",
+      "support": "assets/374bde82f146e681ba308e2d6b7eefd8.webp",
+      "ps0": "assets/a87ebc31816ee581e001264a209097bb.webp",
+      "ps1": "assets/80acf9713dd7c5d6d61209164d6919fb.webp",
+      "city": "assets/eab83b59d39ec60f35d4d1b03119524e.webp"
     }
   },
   "p02": {
