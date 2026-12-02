@@ -430,6 +430,10 @@ body.vm-open { overflow: hidden; }
 .em-light .em-edge { stroke: #d9dce6; stroke-width: 3; stroke-dasharray: none; opacity: 1; filter: none; }
 .em-light .em-edge.on, .em-light .em-edge.on.tri, .em-light .em-edge.on.up { stroke: var(--cc); stroke-width: 5; filter: none; }
 .em-light .em-edge.big { stroke-width: 3; } .em-light .em-edge.big.on { stroke-width: 5; }
+.em-rule { position: absolute; left: 3%; right: 3%; transform: translateY(-50%); display: flex; align-items: center; gap: 8px; z-index: 3; }
+.em-rule::before, .em-rule::after { content: ""; flex: 1; height: 2px; border-radius: 2px; background: #d9dce6; }
+.em-rule.on::before, .em-rule.on::after { background: var(--cc); }
+.em-rule .em-elb { position: static; transform: none; }
 .em-light .em-elb, .em-light .em-elb.dim { background: #fff; color: #9aa0b0; border: 1px solid #d9dce6; font-weight: 700; }
 .em-light .em-elb:not(.dim) { background: var(--cc) !important; color: #fff !important; border-color: var(--cc) !important; font-weight: 800; }
 .media-empty { margin: 0; color: #6a7080; }
@@ -1216,7 +1220,7 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     [['차지', [5, 0, 1], 6], ['디스코드', [4, 3, 2], 96]].forEach(function (k) {
       var role = sm[k[0]], p = k[1].map(pt);
       if (role) band += '<path class="em-band' + (role === '강화' ? ' up' : '') + '" style="--cc:' + SYC[k[0]] + '" d="M' + p[0][0] + ' ' + p[0][1] + ' L' + p[1][0] + ' ' + p[1][1] + ' L' + p[2][0] + ' ' + p[2][1] + '"/>';
-      lab += lb(50, k[2], k[0], role, true);
+      lab += '<div class="em-rule' + (role ? ' on' : '') + '" style="--cc:' + SYC[k[0]] + ';top:' + (k[2] / 1.02).toFixed(1) + '%"><span class="em-elb' + (role ? '' : ' dim') + (role === '강화' ? ' up' : '') + '">' + k[0] + (role === '강화' ? ' ▲' : '') + '</span></div>';
     });
     svg += band;
     return svg + '</svg>' + lab;
@@ -1224,7 +1228,7 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
   function elemapHtml(c) {
     var el = c.element, sm = synMap(c), vc = EMV[el] || '#6a7080', img = safeUrl(c.listImage || c.image), out = '<h3>에스퍼 사이클</h3><div class="media-body em-light-body">';
     out += '<div class="em-head"><div><p class="em-kick">에스퍼 사이클</p><h4 class="em-title">캐릭터 속성 : <span style="color:' + vc + '">' + esc(el || '—') + '</span></h4></div>' +
-      '<span class="em-av" style="--emc:' + vc + '">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(c.name || '') + '" loading="lazy">' : iconSvg(el)) + '</span></div>';
+      '</div>';
     var ups = SYT.filter(function (t) { return sm[t] === '강화'; }), eff = SYT.filter(function (t) { return sm[t] === '영향'; });
     var chip = function (t) { return '<span class="em-chip" style="--cc:' + SYC[t] + '">' + t + '</span>'; };
     out += '<div class="em-bar">' + (ups.length ? '<b>' + esc(c.name || '') + ' 패시브로 강화되는 사이클</b>' + ups.map(chip).join('') : eff.length ? '<b>' + esc(c.name || '') + '이(가) 영향을 주는 사이클</b>' + eff.map(chip).join('') : '<b>시너지 정보가 아직 공개되지 않았어요.</b>') + '</div>';
