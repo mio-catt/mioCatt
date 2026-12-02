@@ -905,11 +905,11 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     awSync();
   }
   // ── 스킬 (각성 위) ──
-  // 캐릭터 데이터 항목(모두 선택): skills = { normal / bile / ult / support / city / city2(도시 스킬 최대 2개): { name: '스킬명', text: '설명 {1}은 레벨에 따라 바뀝니다 {2}', vals: [ {base: 100, step: 10, unit: '%'}, [1, 2, 3, ...레벨별 배열] ], max: 10 } }
+  // 캐릭터 데이터 항목(모두 선택): skills = { normal / bile / ult / support / support2 / support3(서포트 최대 3개) / city / city2(도시 스킬 최대 2개): { name: '스킬명', text: '설명 {1}은 레벨에 따라 바뀝니다 {2}', vals: [ {base: 100, step: 10, unit: '%'}, [1, 2, 3, ...레벨별 배열] ], max: 10 } }
   // {1}, {2}… 자리에 vals 의 1번째, 2번째 값(현재 레벨 기준)이 들어갑니다. 기본 최고 레벨은 10(도시 스킬은 5)이고 시작은 Lv.1입니다.
   var SKG = [
     { t: '전투 스킬', items: [['normal', '일반 공격', 10], ['bile', '바이레일 스킬', 10], ['ult', '울티메이트', 10]] },
-    { t: '서포트', items: [['support', '서포트 스킬', 10]] },
+    { t: '서포트', items: [['support', '서포트 스킬 1', 10], ['support2', '서포트 스킬 2', 10], ['support3', '서포트 스킬 3', 10]] },
     { t: '도시 스킬', items: [['city', '도시 스킬 1', 5], ['city2', '도시 스킬 2', 5]] }
   ];
   var SKI = {
@@ -917,10 +917,10 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     bile: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 2L4.5 13.5H10L9 22l10-12.5h-6z"/></svg>',
     ult: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.3 6.4 6.7 2.6-6.7 2.6L12 20.5l-2.3-6.4L3 11.5l6.7-2.6z"/></svg>',
     support: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8.5-5.3-8.5-11.2A4.6 4.6 0 0 1 12 7.4a4.6 4.6 0 0 1 8.5 2.4C20.5 15.7 12 21 12 21z"/></svg>',
-    city2: null,
+    city2: null, support2: null, support3: null,
     city: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l6-3v15M10 21V4l10 4v13M2 21h20M14 11h2M14 15h2M6.5 12h1M6.5 16h1"/></svg>'
   };
-  SKI.city2 = SKI.city;
+  SKI.city2 = SKI.city; SKI.support2 = SKI.support; SKI.support3 = SKI.support;
   var skState = {}, skLast = '';
   function skGet(id) { return skState[id] || (skState[id] = {}); }
   function skVal(v, lv) {
