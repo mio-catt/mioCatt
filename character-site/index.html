@@ -897,7 +897,7 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
 :root[data-theme="dark"] .em-light .em-ic:not(.on):not(.lk) img, :root[data-theme="dark"] .em-light .em-ic:not(.on):not(.lk) svg { opacity: .55; filter: grayscale(1) brightness(1.35); }
 .aw-btn .aw-ck, :root[data-theme="dark"] .aw-btn .aw-ck { left: -3px; top: -3px; width: 18px; height: 18px; background: #fff; color: #000; font-size: .72rem; font-weight: 800; line-height: 1; box-shadow: 0 0 0 1px rgba(0,0,0,.25); opacity: 1; z-index: 2; }
 .bd-say.bd-prof p { margin: 0 0 .9em; line-height: 1.75; } .bd-say.bd-prof p:last-child { margin-bottom: 0; }
-</style>
+.gr-pct{margin-left:auto;font-weight:800;font-size:.8rem;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,#3aa86b 18%,transparent);border:1px solid #3aa86b}.gr-note{font-size:.72rem;color:#6a7080;margin:8px 2px 0}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="awYellow" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .973  0 0 0 0 .91  0 0 0 0 .22  0 0 0 1 0"/></filter></svg>
@@ -1646,9 +1646,9 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
     if (kind === 'ark') {
       out += '<div class="gr-list">' + d.items.map(function (x) {
         var tr = x.tier ? String(x.tier) : '';
-        return '<div class="gr-card' + (x.own ? ' own' : ' common') + '"><div class="gr-ch">' + (tr ? '<span class="gr-tier t-' + esc(tr.charAt(0)) + '">' + esc(tr) + '</span>' : '') + '<b>' + esc(x.name || '') + '</b>' + (x.own ? '<span class="gr-own" title="이 캐릭터 전용 아크">★ 전용</span>' : '<span class="gr-com">공용·대체</span>') + '</div>' +
+        return '<div class="gr-card' + (x.own ? ' own' : ' common') + '"><div class="gr-ch">' + (tr ? '<span class="gr-tier t-' + esc(tr.charAt(0)) + '">' + esc(tr) + '</span>' : '') + '<b>' + esc(x.name || '') + '</b>' + (x.pct ? '<span class="gr-pct" title="전용 아크 대비 효율">' + esc(x.pct) + '</span>' : '') + (x.own ? '<span class="gr-own" title="이 캐릭터 전용 아크">★ 전용</span>' : '<span class="gr-com">공용·대체</span>') + '</div>' +
           (x.text ? '<p>' + esc(x.text) + '</p>' : '') + '</div>';
-      }).join('') + '</div>';
+      }).join('') + '</div>' + (d.items.some(function (x) { return x.pct; }) ? '<p class="gr-note">전용 아크 = 100% 기준 · 출처에서 수치가 확인된 대체 아크만 효율순으로 표기</p>' : '');
     } else {
       if (d.trait || d.traitText) out += '<div class="gr-trait"><span class="gr-tag">콘솔 특성</span>' + (d.trait ? '<b>' + esc(d.trait) + '</b>' : '') + (d.traitText ? '<p>' + esc(d.traitText) + '</p>' : '') + '</div>';
       var rows = (d.rows || []).filter(function (x) { return x && x.value; });
