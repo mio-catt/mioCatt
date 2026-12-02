@@ -379,10 +379,10 @@ body.vm-open { overflow: hidden; }
 .ib-sub { line-height: 2.1; } .ib-sub ruby rt { font-size: .55em; letter-spacing: .02em; color: inherit; opacity: .8; font-weight: 500; }
 
 /* 속성 도표 */
-.em-map { position: relative; width: 100%; max-width: 340px; aspect-ratio: 1 / 1.02; margin: 0 auto; border-radius: 18px; background: #2a2b30 repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 14px, transparent 14px 28px); }
-.em-ic { position: absolute; width: 27%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: #2b2d33; border: 3px solid #6b7080; display: grid; place-items: center; filter: grayscale(1); opacity: .5; }
+.em-map { position: relative; width: 100%; max-width: 340px; aspect-ratio: 1 / 1.02; margin: 10px auto; border-radius: 18px; background: #2a2b30 repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 14px, transparent 14px 28px); }
+.em-ic { z-index: 2; position: absolute; width: 27%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: #2b2d33; border: 3px solid #6b7080; display: grid; place-items: center; filter: grayscale(1) brightness(.62); }
 .em-ic svg { width: 76%; height: 76%; display: block; }
-.em-ic.on { filter: none; opacity: 1; border-color: var(--emc); box-shadow: 0 0 0 3px rgba(255,255,255,.08), 0 0 18px var(--emc); }
+.em-ic.on { filter: none; border-color: var(--emc); box-shadow: 0 0 0 3px rgba(255,255,255,.08), 0 0 18px var(--emc); }
 .em-lb { position: absolute; transform: translate(-50%, -50%); font-weight: 800; font-size: clamp(.9rem, 4.4vw, 1.25rem); color: #7a7f8c; line-height: 1; }
 .em-lb.on { color: var(--emc); }
 .em-core { position: absolute; left: 50%; top: 50%; width: 22%; transform: translate(-50%, -50%); opacity: .55; }
@@ -391,10 +391,20 @@ body.vm-open { overflow: hidden; }
 .sy-chips { display: flex; flex-wrap: wrap; gap: 6px; }
 .sy-chip { padding: 6px 12px; border-radius: 999px; font-size: .85rem; font-weight: 700; background: #dfe2e8; color: #8a90a0; border: 1px solid #cdd1d9; }
 .sy-chip.on { background: #2a2b30; color: #fff; border-color: #2a2b30; }
+.sy-chip.up { background: #f5c451; color: #3a2c00; border-color: #f5c451; }
 .sy-list { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
 .sy-list b.sy-t { display: block; font-size: .92rem; color: #0a7a85; margin-bottom: 4px; }
 .sy-list p { margin: 0; font-size: .9rem; line-height: 1.55; white-space: pre-line; }
 .sy-note { margin: 10px 0 0; font-size: .8rem; color: #6a7080; }
+
+.em-edges { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.em-edge { fill: none; stroke: #5b6070; stroke-width: .8; stroke-dasharray: 1.6 1.6; vector-effect: non-scaling-stroke; opacity: .5; }
+.em-edge.on { stroke: #f2f4f8; stroke-width: 2.4; stroke-dasharray: none; opacity: 1; filter: drop-shadow(0 0 3px rgba(255,255,255,.55)); }
+.em-edge.tri { stroke: #5fd4e0; filter: drop-shadow(0 0 3px rgba(95,212,224,.7)); }
+.em-edge.up { stroke: #f5c451; stroke-width: 3.2; filter: drop-shadow(0 0 4px rgba(245,196,81,.8)); }
+.em-elb { position: absolute; transform: translate(-50%, -50%); padding: 2px 7px; border-radius: 999px; background: #1c1d22; color: #f2f4f8; font-size: .66rem; font-weight: 800; line-height: 1.3; border: 1px solid #6b7080; white-space: nowrap; z-index: 3; }
+.em-elb.tri { color: #5fd4e0; border-color: #5fd4e0; }
+.em-elb.up { color: #f5c451; border-color: #f5c451; }
 .media-empty { margin: 0; color: #6a7080; }
 /* 테마곡 플레이어: 화면 하단에 고정 */
 .player { position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; display: flex; align-items: center; gap: 12px;
@@ -1160,8 +1170,28 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
   }
   // ── 속성 도표 (영상 모음 위): 캐릭터 속성 칸만 색, 나머지는 무채색 ──
   var EMK = [['빛', 50, 14, '#dee9de', 50, 37], ['령', 83, 32, '#9ae7cc', 65, 45], ['주', 83, 68, '#d8576b', 65, 57], ['암', 50, 86, '#bdb9ed', 50, 65], ['혼', 17, 68, '#9bcfe9', 35, 57], ['상', 17, 32, '#ede983', 35, 45]];
+  // 이음줄: 도표의 인접한 두 속성 사이가 에스퍼 사이클 하나입니다(빛-령 블라썸, 령-주 헥스, 주-암 스코치, 암-혼 노바, 혼-상 스테인, 상-빛 레모라).
+  // 차지 = 레모라+블라썸(빛 칸), 디스코드 = 노바+스코치(암 칸).
+  var EME = [[0, 1, '블라썸'], [1, 2, '헥스'], [2, 3, '스코치'], [3, 4, '노바'], [4, 5, '스테인'], [5, 0, '레모라']];
+  function emEdges(sm) {
+    var cx = 50, cy = 51, svg = '<svg class="em-edges" viewBox="0 0 100 102" preserveAspectRatio="none" aria-hidden="true">', lab = '';
+    function pt(i) { return [EMK[i][1], EMK[i][2]]; }
+    EME.forEach(function (e) {
+      var a = pt(e[0]), b = pt(e[1]), mx = (a[0] + b[0]) / 2, my = (a[1] + b[1]) / 2, qx = mx + (mx - cx) * 0.85, qy = my + (my - cy) * 0.85;
+      var role = sm[e[2]], tri = (sm['차지'] && (e[2] === '블라썸' || e[2] === '레모라')) || (sm['디스코드'] && (e[2] === '노바' || e[2] === '스코치'));
+      var trk = (e[2] === '블라썸' || e[2] === '레모라') ? '차지' : (e[2] === '노바' || e[2] === '스코치') ? '디스코드' : '', up = role === '강화' || (!role && trk && sm[trk] === '강화');
+      var on = role || tri, cls = 'em-edge' + (on ? ' on' : '') + (on && (role === '강화' || (!role && up)) ? ' up' : '') + (!role && tri ? ' tri' : '');
+      svg += '<path class="' + cls + '" d="M' + a[0] + ' ' + a[1] + ' Q' + qx.toFixed(1) + ' ' + qy.toFixed(1) + ' ' + b[0] + ' ' + b[1] + '"/>';
+      if (role) lab += '<span class="em-elb' + (role === '강화' ? ' up' : '') + '" style="left:' + (0.25 * a[0] + 0.5 * qx + 0.25 * b[0]).toFixed(1) + '%;top:' + ((0.25 * a[1] + 0.5 * qy + 0.25 * b[1]) / 1.02).toFixed(1) + '%">' + e[2] + (role === '강화' ? '▲' : '') + '</span>';
+    });
+    [['차지', 0], ['디스코드', 3]].forEach(function (k) {
+      if (!sm[k[0]]) return; var p = pt(k[1]), dy = k[1] === 0 ? -15.5 : 15.5;
+      lab += '<span class="em-elb tri' + (sm[k[0]] === '강화' ? ' up' : '') + '" style="left:' + p[0] + '%;top:' + ((p[1] + dy) / 1.02).toFixed(1) + '%">' + k[0] + (sm[k[0]] === '강화' ? '▲' : '') + '</span>';
+    });
+    return svg + '</svg>' + lab;
+  }
   function elemapHtml(c) {
-    var el = c.element, out = '<h3>속성</h3><div class="media-body"><div class="em-map" role="img" aria-label="속성 도표' + (el ? ': ' + esc(el) + ' 속성' : '') + '">';
+    var el = c.element, sm = synMap(c), out = '<h3>속성</h3><div class="media-body"><div class="em-map" role="img" aria-label="속성 도표' + (el ? ': ' + esc(el) + ' 속성' : '') + '">' + emEdges(sm);
     EMK.forEach(function (k) {
       var on = k[0] === el, st = 'left:' + k[1] + '%;top:' + k[2] + '%;--emc:' + k[3];
       out += '<span class="em-ic' + (on ? ' on' : '') + '" style="' + st + '">' + iconSvg(k[0]) + '</span>';
@@ -1174,14 +1204,23 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
   // ── 시너지 (에스퍼 사이클: 이 캐릭터가 있어야만 가능한 것) ──
   // 캐릭터 데이터(선택): synergy = [ {type:'레모라', text:'설명'}, … ]  (type 은 아래 8가지 중 하나, 문자열만 써도 됩니다)
   var SYT = ['레모라', '블라썸', '헥스', '노바', '스코치', '스테인', '차지', '디스코드'];
+  // role: '영향'(기본) 또는 '강화' — 강화 캐릭터는 이음줄과 칩이 금색으로 표시됩니다. 예) 엘림: [{type:'레모라',role:'강화'},{type:'블라썸'},{type:'차지',role:'강화'}]
+  function synMap(c) {
+    var m = {};
+    (Array.isArray(c.synergy) ? c.synergy : []).forEach(function (x) {
+      var t = typeof x === 'string' ? x : x && x.type; if (SYT.indexOf(t) < 0) return;
+      m[t] = x && typeof x === 'object' && x.role === '강화' ? '강화' : (m[t] || '영향');
+    });
+    return m;
+  }
   function synergyHtml(c) {
-    var raw = Array.isArray(c.synergy) ? c.synergy : [], on = {}, rows = '';
+    var raw = Array.isArray(c.synergy) ? c.synergy : [], on = synMap(c), rows = '';
     raw.forEach(function (x) {
       var t = typeof x === 'string' ? x : x && x.type, tx = x && typeof x === 'object' ? (x.text || '') : '';
       if (SYT.indexOf(t) < 0) return;
-      on[t] = 1; rows += '<li class="sk-row"><b class="sy-t">' + esc(t) + '</b>' + (tx ? '<p>' + esc(tx) + '</p>' : '') + '</li>';
+      rows += '<li class="sk-row"><b class="sy-t">' + esc(t) + (on[t] === '강화' ? ' · 강화' : '') + '</b>' + (tx ? '<p>' + esc(tx) + '</p>' : '') + '</li>';
     });
-    var chips = SYT.map(function (t) { return '<span class="sy-chip' + (on[t] ? ' on' : '') + '">' + t + '</span>'; }).join('');
+    var chips = SYT.map(function (t) { return '<span class="sy-chip' + (on[t] ? ' on' : '') + (on[t] === '강화' ? ' up' : '') + '">' + t + (on[t] === '강화' ? ' ▲' : '') + '</span>'; }).join('');
     return '<h3>시너지</h3><div class="media-body"><div class="sy-chips" role="list" aria-label="에스퍼 사이클 종류">' + chips + '</div>' +
       (rows ? '<ul class="sy-list">' + rows + '</ul>' : '<p class="sy-note">이 캐릭터가 있어야만 가능한 시너지는 아직 공개되지 않았어요.</p>') + '</div>';
   }
