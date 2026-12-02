@@ -270,6 +270,36 @@ body.dim #filters { position: relative; z-index: 35; }
 .aw-toast { position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%) translateY(10px); z-index: 130; max-width: 88vw; padding: 10px 18px; border-radius: 10px;
   background: rgba(10, 12, 20, .94); color: #fff; font-size: .9rem; font-weight: 600; text-align: center; border: 1px solid rgba(255, 255, 255, .18); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
 .aw-toast.show { opacity: 1; transform: translateX(-50%); }
+/* 각성: 다른 섹션(상세 정보, 영상 모음, 스킨)과 같은 밝은 카드 + 어두운 제목 줄로 통일 */
+.awaken .media-body { background: none; padding: 12px 14px 14px; }
+.aw-hint { color: #6a7080; } .aw-hint b { color: #2a2b30; }
+.aw-panel { background: #f4f5f8; border: 1px solid #cdd1d9; color: #292d36; border-radius: 12px; }
+.aw-ph { background: #2a2b30; color: #fff; }
+.aw-ph b { font-size: 1rem; }
+.aw-badge { background: rgba(255, 255, 255, .14); color: #cfd3dc; }
+.aw-badge.on { background: var(--awc, var(--accent)); color: #101218; }
+.aw-tabs { background: #dfe2e8; }
+.aw-tabs button { color: #5b6170; }
+.aw-tabs button.on { background: #2a2b30; color: #fff; }
+.aw-pbody .aw-btns { background: #eceef2; border: 1px solid #cdd1d9; }
+.aw-btn { background: #fff; color: #484d59; box-shadow: 0 0 0 2px #cdd1d9; }
+.aw-btn:hover { color: #101218; }
+.aw-btn.sel { color: #101218; box-shadow: 0 0 0 3px #2a2b30; }
+.aw-btn.used { background: #e3e5ea; color: #8d929d; box-shadow: 0 0 0 2px #cdd1d9; opacity: .8; }
+.aw-btn.cur { background: var(--awc, var(--accent)); color: #101218; box-shadow: 0 0 0 2px #2a2b30; }
+.aw-btn.cur.sel { box-shadow: 0 0 0 3px #2a2b30; }
+.aw-ck { background: #2a2b30; color: #fff; }
+.aw-note { color: #6a7080; }
+.aw-detail { background: #eceef2; border: 1px solid #cdd1d9; }
+.aw-detail p { color: #292d36; opacity: 1; } .aw-detail .aw-none { color: #6a7080; }
+.aw-ei { color: #484d59; }
+.aw-curtag { background: #2a2b30; color: #fff; }
+.aw-act { background: #2a2b30; color: #fff; }
+.aw-act.pink { background: #f0468f; color: #fff; }
+.aw-pbody .aw-r { background: #eceef2; border: 1px solid #cdd1d9; border-left: 4px solid var(--awc, #2a2b30); color: #292d36; }
+.aw-pbody .aw-r p { opacity: 1; }
+.aw-rn { background: #2a2b30; color: #fff; }
+.aw-r.lock { opacity: .65; }
 .vm-stage.img { aspect-ratio: auto; background: transparent; max-height: 80vh; display: flex; justify-content: center; }
 .vm-stage.img img { max-width: 100%; max-height: 80vh; width: auto; height: auto; object-fit: contain; }
 .mv.sk { flex: 0 0 min(46%, 210px); }
