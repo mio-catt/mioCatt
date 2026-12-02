@@ -1844,16 +1844,25 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;tr
     } else {
       out += consoleGrid(c);
       if (d.trait || d.traitText) out += '<div class="gr-trait"><span class="gr-tag">콘솔 특성</span>' + (d.trait ? '<b>' + esc(d.trait) + '</b>' : '') + (d.traitText ? '<p>' + esc(d.traitText) + '</p>' : '') + '</div>';
-      var sets = Array.isArray(d.sets) ? d.sets.filter(function (x) { return x && x.cartridge; }) : [];
-      var rows = (d.rows || []).filter(function (x) { return x && x.value && !(sets.length > 1 && /^(카트리지|메인 옵션|부옵션)$/.test(x.label || '')); });
-      if (sets.length > 1) out += '<div class="gr-sets" style="--pc:' + ((typeof EMV !== 'undefined' && c && EMV[c.element]) || '#6a7080') + '">' + sets.map(function (st) {
-        return '<div class="gr-set"><div class="gr-set-h">' + optChips(st.cartridge) + '</div><ul class="gr-stats gr-rows"><li><span>주속성</span><b>' + esc(st.main || '-') + '</b></li><li><span>부속성</span><b>' + esc(st.sub || '-') + '</b></li></ul>' + synHtml(st.cartridge, st.syn) + layoutHtml(st.layouts) + '</div>';
-      }).join('') + '</div>';
-      if (rows.length) out += '<ul class="gr-stats gr-rows" style="--pc:' + ((typeof EMV !== 'undefined' && c && EMV[c.element]) || '#6a7080') + '">' + rows.map(function (x) { return '<li><span>' + esc({ '메인 옵션': '주속성', '부옵션': '부속성' }[x.label] || x.label || '') + '</span>' + (x.label === '카트리지' ? '<b class="opt-b">' + optChips(x.value) + '</b>' : '<b>' + esc(x.value) + '</b>') + '</li>'; }).join('') + '</ul>';
-      if (sets.length <= 1) {
-        var cr = rows.filter(function (x) { return x.label === '카트리지'; })[0], syns = cr ? String(cr.value).split('/').map(function (x) { return x.trim(); }).filter(function (x) { return CART_SYN[x]; }) : [];
-        if (syns.length) out += '<div class="gr-syn">' + syns.map(function (x) { return '<div class="syn-one"><div class="syn-c">' + optChips(x) + '</div>' + synHtml(x) + '</div>'; }).join('') + '</div>';
+      var pcv = (typeof EMV !== 'undefined' && c && EMV[c.element]) || '#6a7080', LB = { '메인 옵션': '주속성', '부옵션': '부속성' };
+      var rowOf = function (lb) { return (d.rows || []).filter(function (x) { return x && x.label === lb && x.value; })[0]; };
+      var sets = Array.isArray(d.sets) ? d.sets.filter(function (x) { return x && x.cartridge; }) : [], shared = null;
+      if (!sets.length) {
+        var cr = rowOf('카트리지'), mr = rowOf('메인 옵션'), sr = rowOf('부옵션');
+        if (cr) {
+          var cs = String(cr.value).split('/').map(function (x) { return x.trim(); }).filter(Boolean);
+          var ms = mr ? String(mr.value).split('/').map(function (x) { return x.trim(); }) : [], ss = sr ? String(sr.value).split('/').map(function (x) { return x.trim(); }) : [];
+          if (cs.length === 1) sets = [{ cartridge: cs[0], main: mr ? mr.value : '', sub: sr ? sr.value : '' }];
+          else if ((ms.length === cs.length || ms.length === 1) && (ss.length === cs.length || ss.length === 1)) sets = cs.map(function (x, i) { return { cartridge: x, main: ms[ms.length === 1 ? 0 : i] || '', sub: ss[ss.length === 1 ? 0 : i] || '' }; });
+          else { sets = cs.map(function (x) { return { cartridge: x }; }); shared = { main: mr ? mr.value : '', sub: sr ? sr.value : '' }; }
+        }
       }
+      var others = (d.rows || []).filter(function (x) { return x && x.value && !/^(카트리지|메인 옵션|부옵션)$/.test(x.label || ''); });
+      if (shared) out += '<ul class="gr-stats gr-rows" style="--pc:' + pcv + '"><li><span>주속성</span><b>' + esc(shared.main || '-') + '</b></li><li><span>부속성</span><b>' + esc(shared.sub || '-') + '</b></li></ul>';
+      if (sets.length) out += '<div class="gr-sets" style="--pc:' + pcv + '">' + sets.map(function (st) {
+        return '<div class="gr-set"><div class="gr-set-h">' + optChips(st.cartridge) + '</div>' + (shared ? '' : '<ul class="gr-stats gr-rows"><li><span>주속성</span><b>' + esc(st.main || '-') + '</b></li><li><span>부속성</span><b>' + esc(st.sub || '-') + '</b></li></ul>') + synHtml(st.cartridge, st.syn) + layoutHtml(st.layouts) + '</div>';
+      }).join('') + '</div>';
+      if (others.length) out += '<ul class="gr-stats gr-rows" style="--pc:' + pcv + '">' + others.map(function (x) { return '<li><span>' + esc(LB[x.label] || x.label || '') + '</span><b>' + esc(x.value) + '</b></li>'; }).join('') + '</ul>';
       var tips = (d.tips || []).filter(Boolean);
       if (tips.length) out += '<div class="gr-fx gr-tips"><h5>운용 메모</h5>' + tips.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div>';
     }
