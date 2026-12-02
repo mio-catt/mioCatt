@@ -367,6 +367,9 @@ body.dim #filters { position: relative; z-index: 35; }
 .awaken .media-body { background: none; padding: 12px 14px 14px; }
 /* 스킬 목록 */
 .sk-group + .sk-group { margin-top: 14px; }
+#skillbox .media-body { display: flex; flex-direction: column; gap: 14px; }
+#skillbox .sk-col { display: contents; }
+#skillbox .sk-group, #skillbox .sk-group + .sk-group { margin-top: 0; }
 .sk-group h4 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; font-size: .86rem; letter-spacing: .06em; color: #484d59; }
 .sk-group h4::before { content: ""; width: 4px; height: 14px; border-radius: 2px; background: #2a2b30; }
 .sk-row { padding: 10px 12px; border-radius: 12px; background: #f4f5f8; border: 1px solid #cdd1d9; }
@@ -551,7 +554,8 @@ body.vm-open { overflow: hidden; }
   #awaken { order: 7; grid-column: 1 / -1; }
   #skillbox { order: 8; grid-column: 1 / -1; }
   /* 스킬: 내부 분류(전투·도시·패시브·특성)를 2열로 나란히 */
-  #skillbox .media-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 22px; align-items: start; }
+  #skillbox .media-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
+  #skillbox .sk-col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
   #skillbox .sk-group + .sk-group { margin-top: 0; }
   #synbox { order: 9; grid-column: 1 / -1; }
   #filebox { order: 10; } #bond { order: 11; }
@@ -1593,7 +1597,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;tr
     var sk = c.skills && typeof c.skills === 'object' ? c.skills : {}, lv = skGet(c.id);
     var ski = c.skillIcons && typeof c.skillIcons === 'object' ? c.skillIcons : {};
     var skIco = function (k) { var u = safeUrl(ski[k]); return u ? '<img class="sk-img" src="' + esc(u) + '" alt="" loading="lazy" draggable="false">' : SKI[k]; };
-    var out = '<h3>스킬</h3><div class="media-body">';
+    var out = '', colL = '', colR = '';
     SKG.forEach(function (g) {
       var rows = '';
       g.items.forEach(function (it) {
@@ -1613,15 +1617,15 @@ body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;tr
           '<button type="button" data-sk="1" aria-label="' + it[1] + ' 레벨 올리기"' + (cur >= max ? ' disabled' : '') + '>+</button></div>') + '</div>' +
           '<div class="sk-tx' + (body.indexOf('none') === 12 ? ' none' : '') + '">' + body + '</div></div>';
       });
-      if (rows) out += '<div class="sk-group"><h4>' + g["t"] + '</h4>' + rows + '</div>';
+      if (rows) { var gi = g.t === '서포트' ? 2 : g.t === '도시 스킬' ? 4 : 1; var gh = '<div class="sk-group" style="order:' + gi + '"><h4>' + g["t"] + '</h4>' + rows + '</div>'; if (g.t === '서포트' || g.t === '도시 스킬') colR += gh; else colL += gh; }
     });
     var ps = Array.isArray(c.passives) ? c.passives : [];
     var detRow = function (dk, nm, sub, tx, ik) { return '<div class="sk-row"><div class="sk-top"><span class="sk-ic">' + (ik && safeUrl(ski[ik]) ? skIco(ik) : SKI.support) + '</span><div class="sk-nm"><b>' + esc(nm) + '</b><em>' + sub + '</em></div></div>' + (tx ? '<div class="sk-tx"><div class="sk-det always">' + skFmt(tx) + '</div></div>' : '') + '</div>'; };
-    if (ps.length) { out += '<div class="sk-group"><h4>패시브</h4>'; ps.forEach(function (p, i) { if (!p) return; out += detRow(c.id + ':ps' + i, p.name || '패시브', '패시브 스킬', p.text, 'ps' + i); }); out += '</div>'; }
+    if (ps.length) { var pg = '<div class="sk-group" style="order:3"><h4>패시브</h4>'; ps.forEach(function (p, i) { if (!p) return; pg += detRow(c.id + ':ps' + i, p.name || '패시브', '패시브 스킬', p.text, 'ps' + i); }); colR += pg + '</div>'; }
     var tr = c.trait, tn = '', tt = '';
     if (typeof tr === 'string') tt = tr.trim(); else if (tr && typeof tr === 'object') { tn = String(tr.name || '').trim(); tt = String(tr.text || '').trim(); }
-    if (tn || tt) out += '<div class="sk-group"><h4>캐릭터 특성</h4>' + detRow(c.id + ':trait', tn || '캐릭터 특성', '특성', tt, 'trait') + '</div>';
-    return out + '</div>';
+    if (tn || tt) colL += '<div class="sk-group" style="order:5"><h4>캐릭터 특성</h4>' + detRow(c.id + ':trait', tn || '캐릭터 특성', '특성', tt, 'trait') + '</div>';
+    return '<h3>스킬</h3><div class="media-body"><div class="sk-col">' + colL + '</div><div class="sk-col">' + colR + '</div></div>';
   }
   function skUpdate(c) { $('skillbox').hidden = !c; $('skillbox').innerHTML = c ? skillsHtml(c) : ''; }
   $('skillbox').addEventListener('click', function (e) {
