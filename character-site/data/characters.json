@@ -6802,7 +6802,7 @@
     "voiceCn": "쌍위쩌",
     "voiceEn": "그리핀 번",
     "voiceJp": "나카무라 유이치",
-    "voiceKr": "이명호",
+    "voiceKr": "심규혁",
     "voiceLines": {
       "battle": [
         {
@@ -9192,6 +9192,7 @@
     "skillIcons": {
       "bile": "/_blob/31996ddde99f7c8fc4f0ede91de86332",
       "city": "/_blob/bf250f2543c3e2837ba4357dd5075df5",
+      "city2": "/_blob/9e8239a2dc5184ede755602f362c7f8a",
       "normal": "/_blob/45c3007d8b4fa3cdd918f5fc9c592b8e",
       "ps0": "/_blob/a877a64d4a0f9dd3248de244989b0652",
       "ps1": "/_blob/2d2aba2a736f74a7045b6b2ae8513688",
