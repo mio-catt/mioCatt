@@ -49,6 +49,12 @@ nav a:hover { color: var(--accent); }
 .sitemap-menu a { color: var(--ink); text-decoration: none; }
 .sitemap-menu a:hover { color: var(--accent); text-decoration: underline; }
 .sitemap-menu li li a { color: var(--muted); }
+@media (min-width: 801px) {
+  nav { align-items: flex-start; }
+  nav > a, nav .menu-btn, nav .theme-btn { display: inline-flex; align-items: center; height: 24px; line-height: 1; }
+  nav .menu-btn .chev { display: none; }
+  nav .has-menu { display: flex; align-items: flex-start; }
+}
 /* 다크/라이트 모드 버튼(상단 메뉴) */
 nav .theme-btn { padding: 0; font-size: .95rem; font-weight: 400; gap: 6px; color: var(--muted); background: none; border: 0; border-radius: 0; }
 nav .theme-btn:hover { color: var(--accent); }
