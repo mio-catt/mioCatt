@@ -525,8 +525,15 @@ body.vm-open { overflow: hidden; }
 .gear-pair { display: block; }
 .gear-pair > .media[hidden] { display: none; }
 @media (min-width: 1000px) {
-  .gear-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; width: min(1040px, calc(100vw - 48px)); position: relative; left: 50%; transform: translateX(-50%); margin-bottom: 14px; }
-  .gear-pair > .media { margin: 0; }
+  /* 데스크톱: 상세 화면을 2열로 나란히 배치 (모바일은 기존 1열 유지) */
+  .detail-wrap { max-width: 1040px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .detail-wrap > .back, .detail-wrap > .detail-msg { grid-column: 1 / -1; order: 0; margin-bottom: 0; }
+  .gear-pair { display: contents; }
+  .detail-wrap .media, .detail-wrap .infobox, .detail-wrap .gear-pair > .media { margin: 0; min-width: 0; }
+  #infobox { order: 1; } #elemap { order: 2; } #media { order: 3; } #skins { order: 4; }
+  #arkbox { order: 5; } #consolebox { order: 6; } #awaken { order: 7; } #synbox { order: 8; }
+  #skillbox { order: 9; grid-column: 1 / -1; }
+  #filebox { order: 10; } #bond { order: 11; }
 }
 .gr-body { display: grid; gap: 10px; }
 .gr-list { display: grid; gap: 10px; }
