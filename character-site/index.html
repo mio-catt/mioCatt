@@ -272,6 +272,27 @@ body.dim #filters { position: relative; z-index: 35; }
 .aw-toast.show { opacity: 1; transform: translateX(-50%); }
 /* 각성: 다른 섹션(상세 정보, 영상 모음, 스킨)과 같은 밝은 카드 + 어두운 제목 줄로 통일 */
 .awaken .media-body { background: none; padding: 12px 14px 14px; }
+/* 스킬 목록 */
+.sk-group + .sk-group { margin-top: 14px; }
+.sk-group h4 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; font-size: .86rem; letter-spacing: .06em; color: #484d59; }
+.sk-group h4::before { content: ""; width: 4px; height: 14px; border-radius: 2px; background: #2a2b30; }
+.sk-row { padding: 10px 12px; border-radius: 12px; background: #f4f5f8; border: 1px solid #cdd1d9; }
+.sk-row + .sk-row { margin-top: 8px; }
+.sk-top { display: flex; align-items: center; gap: 10px; }
+.sk-ic { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: #2a2b30; color: #fff; }
+.sk-ic svg { width: 56%; height: 56%; }
+.sk-nm { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.sk-nm b { font-size: .95rem; word-break: keep-all; } .sk-nm em { font-style: normal; font-size: .72rem; color: #6a7080; }
+.sk-ctl { flex: none; display: flex; align-items: center; gap: 6px; }
+.sk-ctl button { width: 30px; height: 30px; border-radius: 50%; border: 0; background: #2a2b30; color: #fff; font-size: 1.1rem; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0; }
+.sk-ctl button:disabled { opacity: .3; cursor: not-allowed; }
+.sk-lv { min-width: 3.4em; text-align: center; font-weight: 800; font-size: .88rem; font-variant-numeric: tabular-nums; } .sk-lv small { font-weight: 600; color: #6a7080; margin-left: 1px; }
+.sk-tx { margin: 8px 0 0; padding-top: 8px; border-top: 1px dashed #cdd1d9; font-size: .9rem; line-height: 1.55; color: #292d36; }
+.sk-tx.none { color: #6a7080; }
+.sk-v { color: #0a7a85; font-weight: 800; }
+@keyframes skbump { 0% { background: #cfeff2; transform: scale(1.01); } 100% { background: #f4f5f8; transform: none; } }
+.sk-row.bump { animation: skbump .45s ease-out; } .sk-row.bump .sk-v { animation: skpop .45s ease-out; display: inline-block; }
+@keyframes skpop { 0% { transform: scale(1.5); } 100% { transform: none; } }
 .aw-hint { color: #6a7080; } .aw-hint b { color: #2a2b30; }
 .aw-panel { background: #f4f5f8; border: 1px solid #cdd1d9; color: #292d36; border-radius: 12px; }
 .aw-ph { background: #2a2b30; color: #fff; }
@@ -480,6 +501,7 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
       <article class="infobox" id="infobox" hidden></article>
       <section class="media" id="media" aria-label="영상 모음" hidden></section>
       <section class="media" id="skins" aria-label="스킨" hidden></section>
+      <section class="media skillbox" id="skillbox" aria-label="스킬" hidden></section>
       <section class="media awaken" id="awaken" aria-label="각성" hidden></section>
     </div>
   </section>
@@ -882,7 +904,66 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     }
     awSync();
   }
+  // ── 스킬 (각성 위) ──
+  // 캐릭터 데이터 항목(모두 선택): skills = { normal / bile / ult / support / city / city2(도시 스킬 최대 2개): { name: '스킬명', text: '설명 {1}은 레벨에 따라 바뀝니다 {2}', vals: [ {base: 100, step: 10, unit: '%'}, [1, 2, 3, ...레벨별 배열] ], max: 10 } }
+  // {1}, {2}… 자리에 vals 의 1번째, 2번째 값(현재 레벨 기준)이 들어갑니다. 기본 최고 레벨은 10(도시 스킬은 5)이고 시작은 Lv.1입니다.
+  var SKG = [
+    { t: '전투 스킬', items: [['normal', '일반 공격', 10], ['bile', '바이레일 스킬', 10], ['ult', '울티메이트', 10]] },
+    { t: '서포트', items: [['support', '서포트 스킬', 10]] },
+    { t: '도시 스킬', items: [['city', '도시 스킬 1', 5], ['city2', '도시 스킬 2', 5]] }
+  ];
+  var SKI = {
+    normal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L19 5M12 5h7v7M5 12v7h7"/></svg>',
+    bile: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 2L4.5 13.5H10L9 22l10-12.5h-6z"/></svg>',
+    ult: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2.5l2.3 6.4 6.7 2.6-6.7 2.6L12 20.5l-2.3-6.4L3 11.5l6.7-2.6z"/></svg>',
+    support: '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 21s-8.5-5.3-8.5-11.2A4.6 4.6 0 0 1 12 7.4a4.6 4.6 0 0 1 8.5 2.4C20.5 15.7 12 21 12 21z"/></svg>',
+    city2: null,
+    city: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V9l6-3v15M10 21V4l10 4v13M2 21h20M14 11h2M14 15h2M6.5 12h1M6.5 16h1"/></svg>'
+  };
+  SKI.city2 = SKI.city;
+  var skState = {}, skLast = '';
+  function skGet(id) { return skState[id] || (skState[id] = {}); }
+  function skVal(v, lv) {
+    var x;
+    if (Array.isArray(v)) x = v[Math.min(lv, v.length) - 1];
+    else if (v && typeof v === 'object') { x = (+v.base || 0) + (+v.step || 0) * (lv - 1); var d = v.dec != null ? +v.dec : ((String(v.step || '').split('.')[1] || '').length); x = x.toFixed(d); x = String(x) + (v.unit || ''); return x; }
+    else x = v;
+    return x == null ? '' : String(x);
+  }
+  function skillsHtml(c) {
+    var sk = c.skills && typeof c.skills === 'object' ? c.skills : {}, lv = skGet(c.id);
+    var out = '<h3>스킬</h3><div class="media-body">';
+    SKG.forEach(function (g) {
+      out += '<div class="sk-group"><h4>' + g["t"] + '</h4>';
+      g.items.forEach(function (it) {
+        var key = it[0], d = sk[key] && typeof sk[key] === 'object' ? sk[key] : {}, max = +d.max > 0 ? +d.max : it[2];
+        var cur = Math.min(max, Math.max(1, lv[key] || 1)), vals = Array.isArray(d.vals) ? d.vals : [];
+        var txt = d.text ? esc(d.text).replace(/\{(\d+)\}/g, function (m, n) { var v = skVal(vals[+n - 1], cur); return v === '' ? m : '<b class="sk-v">' + esc(v) + '</b>'; }) : '아직 공개되지 않았어요.';
+        out += '<div class="sk-row' + (skLast === c.id + ':' + key ? ' bump' : '') + '" data-k="' + key + '"><div class="sk-top"><span class="sk-ic">' + SKI[key] + '</span>' +
+          '<div class="sk-nm"><b>' + esc(d.name || it[1]) + '</b>' + (d.name ? '<em>' + it[1] + '</em>' : '') + '</div>' +
+          '<div class="sk-ctl"><button type="button" data-sk="-1" aria-label="' + it[1] + ' 레벨 낮추기"' + (cur <= 1 ? ' disabled' : '') + '>−</button>' +
+          '<span class="sk-lv" aria-live="polite">Lv.' + cur + '<small>/' + max + '</small></span>' +
+          '<button type="button" data-sk="1" aria-label="' + it[1] + ' 레벨 올리기"' + (cur >= max ? ' disabled' : '') + '>+</button></div></div>' +
+          '<p class="sk-tx' + (d.text ? '' : ' none') + '">' + txt + '</p></div>';
+      });
+      out += '</div>';
+    });
+    var tr = c.trait, tn = '', tt = '';
+    if (typeof tr === 'string') tt = tr.trim(); else if (tr && typeof tr === 'object') { tn = String(tr.name || '').trim(); tt = String(tr.text || '').trim(); }
+    if (tn || tt) out += '<div class="sk-group"><h4>캐릭터 특성</h4><div class="sk-row"><div class="sk-top"><span class="sk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><div class="sk-nm"><b>' + esc(tn || '캐릭터 특성') + '</b></div></div>' + (tt ? '<p class="sk-tx">' + esc(tt) + '</p>' : '') + '</div></div>';
+    return out + '</div>';
+  }
+  function skUpdate(c) { $('skillbox').hidden = !c; $('skillbox').innerHTML = c ? skillsHtml(c) : ''; }
+  $('skillbox').addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-sk]'); if (!b || b.disabled) return;
+    var id = awCur(), row = b.closest('.sk-row'); if (!id || !row) return;
+    var cur = store.filter(function (x) { return x.id === id; })[0]; if (!cur) return;
+    var key = row.getAttribute('data-k'), lv = skGet(id), sk = cur.skills && cur.skills[key] ? cur.skills[key] : {}, max = +sk.max > 0 ? +sk.max : (key === 'city' || key === 'city2' ? 5 : 10);
+    lv[key] = Math.min(max, Math.max(1, (lv[key] || 1) + (+b.getAttribute('data-sk'))));
+    skLast = id + ':' + key; skUpdate(cur); skLast = '';
+  });
   function mediaUpdate(c) {
+    skUpdate(c);
     $('awaken').hidden = !c; $('awaken').innerHTML = c ? awakenHtml(c) : ''; if (c) awSync();
     $('media').hidden = !c; $('media').innerHTML = c ? mediaHtml(c) : '';
     $('skins').hidden = !c; $('skins').innerHTML = c ? skinsHtml(c) : '';
