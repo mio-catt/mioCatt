@@ -179,6 +179,46 @@ body.dim #filters { position: relative; z-index: 35; }
 .voice { margin-top: 12px; border: 0; border-radius: 16px; overflow: hidden; background: #eceef2; }
 .voice h3 { margin: 0; padding: 10px 14px; background: #2a2b30; color: #fff; font-size: 1rem; }
 .voice-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; padding: 12px 14px; }
+/* 영상 모음 (상세 페이지 아래) */
+.media { margin-top: 14px; border-radius: 16px; overflow: hidden; background: #eceef2; color: #292d36; border: 1px solid #cdd1d9; }
+.media h3 { margin: 0; padding: 10px 14px; background: #2a2b30; color: #fff; font-size: 1rem; }
+.media-body { padding: 12px 14px 14px; }
+.media-list { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.vt { margin: 0 0 6px; font-weight: 700; font-size: .92rem; }
+.vframe { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; background: #111; border: 0; padding: 0; border-radius: 8px; overflow: hidden; cursor: pointer; }
+.vframe img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vframe iframe { width: 100%; height: 100%; border: 0; display: block; }
+.vplay { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: rgba(0, 0, 0, .68); box-shadow: 0 0 0 2px rgba(255,255,255,.7); }
+.vplay::after { content: ""; position: absolute; left: 21px; top: 15px; border-left: 18px solid #fff; border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
+.vlink { display: inline-block; color: #0a6c8a; word-break: break-all; }
+.media-empty { margin: 0; color: #6a7080; }
+/* 테마곡 플레이어: 화면 하단에 고정 */
+.player { position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; display: flex; align-items: center; gap: 12px;
+  padding: 8px 16px calc(8px + env(safe-area-inset-bottom, 0px)); background: rgba(8, 12, 24, .97); color: #e9eefc;
+  border-top: 2px solid var(--accent2); box-shadow: 0 -8px 24px rgba(0,0,0,.45); }
+body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px)); }
+.pl-btn { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255,255,255,.1); color: #fff; cursor: pointer; }
+.pl-btn:hover { background: rgba(255,255,255,.2); }
+#pl-play { background: var(--accent); color: #04121a; }
+.pl-btn .i-pause, .pl-btn .i-mute { display: none; }
+.player.playing #pl-play .i-play { display: none; }
+.player.playing #pl-play .i-pause { display: block; }
+#pl-mute[aria-pressed="true"] .i-vol { display: none; }
+#pl-mute[aria-pressed="true"] .i-mute { display: block; color: var(--accent2); }
+.pl-info { display: flex; flex-direction: column; min-width: 0; flex: 0 1 220px; line-height: 1.25; }
+.pl-info b { font-size: .92rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl-info span { font-size: .75rem; opacity: .65; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl-seek { flex: 1 1 auto; min-width: 60px; accent-color: var(--accent); }
+.pl-vol { flex: none; width: 90px; accent-color: var(--accent); }
+.pl-time { flex: none; font-size: .78rem; opacity: .75; font-variant-numeric: tabular-nums; min-width: 2.6em; text-align: right; }
+@media (max-width: 600px) {
+  .media-list { grid-template-columns: 1fr; }
+  .player { gap: 8px; padding: 6px 10px calc(6px + env(safe-area-inset-bottom, 0px)); }
+  .pl-vol, .pl-time { display: none; }
+  .pl-btn { width: 38px; height: 38px; }
+  .pl-info { flex: 1 1 auto; }
+  .pl-seek { display: none; }
+}
 .lang { display: inline-block; margin-right: 8px; padding: 0 6px; font-size: .72rem; font-weight: 700; color: #484d59; background: rgba(40, 60, 100, .09); border: 0; border-radius: 4px; }
 
 @media (max-width: 800px) {
@@ -315,9 +355,27 @@ body.dim #filters { position: relative; z-index: 35; }
       <a class="back" href="#list">← 캐릭터 목록</a>
       <p class="detail-msg" id="detail-msg"></p>
       <article class="infobox" id="infobox" hidden></article>
+      <section class="media" id="media" aria-label="영상 모음" hidden></section>
     </div>
   </section>
 </main>
+
+<div class="player" id="player" role="region" aria-label="테마곡 플레이어" hidden>
+  <audio id="bgm" loop preload="none"></audio>
+  <button type="button" class="pl-btn" id="pl-play" aria-label="재생">
+    <svg class="i-play" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg>
+    <svg class="i-pause" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>
+  </button>
+  <div class="pl-info"><b id="pl-title"></b><span id="pl-sub"></span></div>
+  <input type="range" class="pl-seek" id="pl-seek" min="0" max="1000" value="0" aria-label="재생 위치">
+  <span class="pl-time" id="pl-time">0:00</span>
+  <button type="button" class="pl-btn" id="pl-mute" aria-label="음소거" aria-pressed="false">
+    <svg class="i-vol" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>
+    <svg class="i-mute" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5v5h4l5 4v-13l-5 4z" fill="currentColor"/><path d="M17 9.5l5 5M22 9.5l-5 5"/></svg>
+  </button>
+  <input type="range" class="pl-vol" id="pl-vol" min="0" max="100" value="60" aria-label="볼륨">
+</div>
+
 
 <script>
 (function () {
@@ -526,6 +584,74 @@ body.dim #filters { position: relative; z-index: 35; }
   document.addEventListener('click', function (e) { if (document.body.classList.contains('dim') && e.composedPath().indexOf($('filters')) < 0) closeGroups(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeGroups(); });
 
+  // ── 영상 모음 / 테마곡 ──
+  // 캐릭터 데이터 항목: videos = [{ title: 'PV', url: '유튜브 링크 또는 영상 파일(/_blob/...)' }, ...], themeUrl = '음원 파일 주소(/_blob/... 또는 https://...)', themeTitle = '곡 제목'
+  function safeUrl(u) { return typeof u === 'string' && /^(https:\/\/|\/_blob\/)/.test(u) ? u : ''; }
+  function ytId(u) { var m = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/.exec(u || ''); return m ? m[1] : ''; }
+  function mediaHtml(c) {
+    var list = Array.isArray(c.videos) ? c.videos : [];
+    var items = list.map(function (v) {
+      if (typeof v === 'string') v = { url: v };
+      if (!v) return '';
+      var url = safeUrl(v.url);
+      if (!url) return '';
+      var t = v.title ? esc(v.title) : '영상', id = ytId(url), body;
+      if (id) body = '<button type="button" class="vframe" data-yt="' + id + '" aria-label="' + t + ' 재생"><img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="vplay"></span></button>';
+      else if (/^\/_blob\//.test(url) || /\.(mp4|webm|mov)(\?|$)/i.test(url)) body = '<video class="vframe" controls preload="metadata" playsinline src="' + esc(url) + '"></video>';
+      else body = '<a class="vlink" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(url) + '</a>';
+      return '<div class="mv"><p class="vt">' + t + '</p>' + body + '</div>';
+    }).join('');
+    return '<h3>영상 모음</h3><div class="media-body">' + (items ? '<div class="media-list">' + items + '</div>' : '<p class="media-empty">—</p>') + '</div>';
+  }
+  function mediaUpdate(c) { $('media').hidden = !c; $('media').innerHTML = c ? mediaHtml(c) : ''; }
+  $('media').addEventListener('click', function (e) {
+    var btn = e.target.closest && e.target.closest('[data-yt]');
+    if (!btn) return;
+    bgm.pause();
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube-nocookie.com/embed/' + btn.getAttribute('data-yt') + '?autoplay=1&rel=0';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = '영상';
+    var box = document.createElement('div'); box.className = 'vframe'; box.appendChild(f);
+    btn.parentNode.replaceChild(box, btn);
+  });
+  // 영상 파일을 재생하면 테마곡은 잠시 멈춥니다
+  document.addEventListener('play', function (e) { if (e.target && e.target.tagName === 'VIDEO') bgm.pause(); }, true);
+
+  var bgm = $('bgm'), player = $('player'), curTheme = '', seeking = false;
+  function fmt(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); }
+  function store_(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function load_(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function setMuted(m) { bgm.muted = m; $('pl-mute').setAttribute('aria-pressed', m ? 'true' : 'false'); $('pl-mute').setAttribute('aria-label', m ? '음소거 해제' : '음소거'); store_('bgmMuted', m ? '1' : '0'); }
+  function playState() { var on = !bgm.paused; player.classList.toggle('playing', on); $('pl-play').setAttribute('aria-label', on ? '일시정지' : '재생'); }
+  var v0 = parseInt(load_('bgmVol'), 10); if (!(v0 >= 0 && v0 <= 100)) v0 = 60;
+  $('pl-vol').value = v0; bgm.volume = v0 / 100;
+  setMuted(load_('bgmMuted') === '1');
+  $('pl-vol').addEventListener('input', function () { bgm.volume = this.value / 100; store_('bgmVol', this.value); if (bgm.muted && +this.value > 0) setMuted(false); });
+  $('pl-mute').addEventListener('click', function () { setMuted(!bgm.muted); });
+  $('pl-play').addEventListener('click', function () { if (bgm.paused) { var p = bgm.play(); if (p && p.catch) p.catch(playState); } else bgm.pause(); });
+  bgm.addEventListener('play', playState); bgm.addEventListener('pause', playState);
+  bgm.addEventListener('timeupdate', function () {
+    $('pl-time').textContent = fmt(bgm.currentTime);
+    if (!seeking && bgm.duration) $('pl-seek').value = Math.round(bgm.currentTime / bgm.duration * 1000);
+  });
+  $('pl-seek').addEventListener('input', function () { seeking = true; if (bgm.duration) bgm.currentTime = this.value / 1000 * bgm.duration; });
+  $('pl-seek').addEventListener('change', function () { seeking = false; });
+  bgm.addEventListener('error', function () { if (curTheme) { player.hidden = true; document.body.classList.remove('has-player'); } });
+  function themeUpdate(c) {
+    var url = c ? safeUrl(c.themeUrl) : '';
+    if (!url) { bgm.pause(); curTheme = ''; player.hidden = true; document.body.classList.remove('has-player'); return; }
+    player.hidden = false; document.body.classList.add('has-player');
+    $('pl-title').textContent = c.themeTitle || '테마곡';
+    $('pl-sub').textContent = c.name || '';
+    var key = c.id + '|' + url;
+    if (key === curTheme) return;
+    curTheme = key;
+    $('pl-seek').value = 0; $('pl-time').textContent = '0:00';
+    bgm.src = url;
+    var p = bgm.play(); if (p && p.catch) p.catch(playState);
+    playState();
+  }
+
   function route(noScroll) {
     closeGroups();
     var h = location.hash.slice(1);
@@ -536,12 +662,13 @@ body.dim #filters { position: relative; z-index: 35; }
     $('site-main').hidden = home;
     $('list-view').hidden = !!m;
     $('detail-view').hidden = !m;
+    var c = m ? store.filter(function (x) { return x.id === m[1]; })[0] : null;
     if (m) {
-      var c = store.filter(function (x) { return x.id === m[1]; })[0];
       $('infobox').hidden = !c;
       $('infobox').innerHTML = c ? detailHtml(c) : '';
       $('detail-msg').textContent = c ? '' : (loaded ? '캐릭터를 찾을 수 없어요.' : '불러오는 중…');
     }
+    mediaUpdate(c); themeUpdate(c);
     if (!noScroll && (m || home || h === 'list')) window.scrollTo(0, 0);
   }
   window.addEventListener('hashchange', function () { route(); });
