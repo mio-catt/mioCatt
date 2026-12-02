@@ -23382,6 +23382,17 @@
     ],
     "resonance1": "마음이 하나 되는 순간! — 「서포트 스킬: 악령 레프트 잽!」, 「바이레일 스킬: 전대역 공진」, 「울티메이트: 과부하 공명」 스킬이 1레벨 오른다. 링코의 공격력이 20% 증가한다.",
     "resonance2": "만물이 공명하는 순간! — 「공명 영역」의 지속 시간이 5초 연장되며, 지속 시간 동안 파티 전체는 30%의 령속성 및 주속성 피해 증가 효과를 얻는다.",
+    "skillIcons": {
+      "bile": "/_blob/3f6aa2779c176d181673798b4f8d9640",
+      "city": "/_blob/2e6ccffac502d0f1f02189c9c4f90553",
+      "city2": "/_blob/4e543a277ed63e45628af9ce55780e41",
+      "normal": "/_blob/3352debb6996853eaaa814a9377fc6b9",
+      "ps0": "/_blob/06a261103ccbfcd196fe4bff7da542aa",
+      "ps1": "/_blob/71f594d0cd13b34da6dec4625917efb7",
+      "support": "/_blob/d4a5f0e5aa9608c8db67a1df4251b2ca",
+      "trait": "/_blob/385644c8ffbda631a4a3529b1143fb89",
+      "ult": "/_blob/abad7d44bb5ee398689273e9e5471517"
+    },
     "skills": {
       "bile": {
         "coef": [
