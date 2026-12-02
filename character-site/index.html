@@ -834,6 +834,9 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
 .aw-ei { background: #23262e; color: #fff; border-radius: 6px; padding: 2px; box-sizing: border-box; }
 .aw-node.on { background: radial-gradient(#2f323b, #15161b); color: #fff; }
 .aw-node.on .aw-img { filter: none; }
+/* 활성화된 각성 칸: 속성 색 테두리 + 은은한 빛(효과 적용 표시) */
+.aw-node.on { box-shadow: 0 0 0 3px var(--awc, var(--accent)), 0 0 0 5px rgba(255,255,255,.9), 0 0 16px 2px var(--awc, var(--accent)); }
+.aw-node.on.pend { box-shadow: 0 0 0 3px #fff, 0 0 0 5px var(--awc, var(--accent)), 0 0 16px 2px var(--awc, var(--accent)); }
 :root[data-theme="dark"] .aw-btn { background: #2a3040; }
 :root[data-theme="dark"] .aw-btn.used { background: #1a1e28; }
 :root[data-theme="dark"] .aw-act { background: #2f3647; color: #e3e7f0; }
