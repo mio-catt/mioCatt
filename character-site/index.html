@@ -328,7 +328,8 @@ body.dim #filters { position: relative; z-index: 35; }
 .aw-act:disabled { opacity: .45; cursor: not-allowed; }
 .aw-pbody .aw-r { margin-top: 0; } .aw-pbody .aw-r + .aw-r { margin-top: 10px; }
 .aw-r.lock { opacity: .6; filter: grayscale(.6); }
-.aw-ressec { margin-top: 12px; }
+.aw-need { margin-left: 8px; font-size: .72rem; font-weight: 700; opacity: .75; }
+.aw-r.lock { filter: none; opacity: .85; }
 .aw-toast { position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%) translateY(10px); z-index: 130; max-width: 88vw; padding: 10px 18px; border-radius: 10px;
   background: rgba(10, 12, 20, .94); color: #fff; font-size: .9rem; font-weight: 600; text-align: center; border: 1px solid rgba(255, 255, 255, .18); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
 .aw-toast.show { opacity: 1; transform: translateX(-50%); }
@@ -1163,7 +1164,7 @@ body.has-player { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
       '<svg class="aw-arc" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true"><path d="M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1) + ' A' + r + ' ' + r + ' 0 0 0 ' + pts[5][0].toFixed(1) + ' ' + pts[5][1].toFixed(1) + '" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round"/></svg>' +
       dots + '</div>' +
       '<p class="aw-hint"><span>자물쇠를 위에서부터 눌러 각성을 시작하세요</span> · 활성화 <b id="aw-cnt">0 / 6</b></p>' +
-      '<div class="aw-panel" id="aw-panel" hidden></div><div class="aw-panel aw-ressec" id="aw-ressec"></div></div>';
+      '<div class="aw-panel" id="aw-panel" hidden></div></div>';
   }
   function awGet(id) { return awState[id] || (awState[id] = { icons: [null, null, null, null, null, null], sel: null, choice: null, tab: 'eff' }); }
   function awN(st) { return st.icons.filter(function (x) { return x !== null; }).length; }
@@ -1183,12 +1184,11 @@ body.has-player { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
     var h = '<div class="aw-ph"><b>Lv.' + (i + 1) + ' 각성</b><span class="aw-badge' + (on ? ' on' : '') + '">' + (on ? '활성화 중' : '비활성화') + '</span></div>' +
       '<div class="aw-tabs" role="tablist"><button type="button" role="tab" class="' + (st.tab === 'eff' ? 'on' : '') + '" data-tab="eff">각성 효과</button><button type="button" role="tab" class="' + (st.tab === 'res' ? 'on' : '') + '" data-tab="res">공명 효과</button></div>';
     if (st.tab === 'res') {
-      var need = [3, 6], names = ['첫 번째 공명 효과', '두 번째 공명 효과'];
+      var need = [3, 6];
       h += '<div class="aw-pbody">';
       for (j = 0; j < 2; j++) {
-        var open = n >= need[j];
-        h += '<div class="aw-r' + (open ? '' : ' lock') + '"><span class="aw-rn">' + (j + 1) + '</span><div><b>' + names[j] + '</b><p>' +
-          (open ? (awRes[j] ? esc(awRes[j]) : '아직 공개되지 않았어요.') : need[j] + '단계까지 활성화하면 열려요 (' + n + ' / ' + need[j] + ')') + '</p></div></div>';
+        var open = n >= need[j], rr = String(awRes[j] || ''), k = rr.indexOf(' — '), rn = k > 0 ? rr.slice(0, k) : (j ? '두 번째 공명 효과' : '첫 번째 공명 효과'), rt = k > 0 ? rr.slice(k + 3) : rr;
+        h += '<div class="aw-r' + (open ? '' : ' lock') + '"><span class="aw-rn">' + (j + 1) + '</span><div><b>' + esc(rn) + '<small class="aw-need">' + (open ? '활성화' : need[j] + '단계 활성화 시 (' + n + ' / ' + need[j] + ')') + '</small></b><p>' + (rt ? esc(rt) : '아직 공개되지 않았어요.') + '</p></div></div>';
       }
       return h + '</div>';
     }
@@ -1219,12 +1219,6 @@ body.has-player { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
     }
     var stage = $('aw-stage'); if (stage) stage.classList.toggle('act', n > 0);
     var cnt = $('aw-cnt'); if (cnt) cnt.textContent = n + ' / 6';
-    var rs = $('aw-ressec');
-    if (rs) {
-      var need = [3, 6], nm = ['공명 효과 1 (각성 3단계)', '공명 효과 2 (각성 6단계)'], hh = '<div class="aw-ph"><b>공명 효과</b><span class="aw-badge' + (n >= 3 ? ' on' : '') + '">' + (n >= 6 ? '2개 활성화' : n >= 3 ? '1개 활성화' : '비활성화') + '</span></div><div class="aw-pbody">';
-      for (i = 0; i < 2; i++) hh += '<div class="aw-r' + (n >= need[i] ? '' : ' lock') + '"><span class="aw-rn">' + (i + 1) + '</span><div><b>' + nm[i] + '</b><p>' + (awRes[i] ? esc(awRes[i]) : '아직 공개되지 않았어요.') + '</p></div></div>';
-      rs.innerHTML = hh + '</div>';
-    }
     var p = $('aw-panel');
     if (p) { p.hidden = st.sel === null; if (st.sel !== null) p.innerHTML = awPanel(st, n); }
   }
