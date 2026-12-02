@@ -443,6 +443,7 @@ body.vm-open { overflow: hidden; }
 .mv-tabs, .sk-tabs { display: flex; gap: 6px; margin: 0 0 10px; padding: 4px; border-radius: 999px; background: #dfe2e8; max-width: 360px; }
 .mv-tabs button, .sk-tabs button { flex: 1; border: 0; border-radius: 999px; padding: 6px 0; background: none; font: inherit; font-weight: 700; font-size: .88rem; color: #484d59; cursor: pointer; }
 .mv-tabs button.on, .sk-tabs button.on { background: #2a2b30; color: #fff; }
+.sk-tabs { margin: 0 auto 10px; max-width: 240px; }
 .mv-none { margin: 4px 0 10px; color: #6a7080; font-size: .9rem; }
 #media-list.fixh .mv { flex: 0 0 auto; }
 #media-list.fixh .mv .vframe { height: 220px; width: auto; aspect-ratio: 16 / 9; }
@@ -1125,7 +1126,7 @@ body.has-player { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
       return '<div class="mv sk" data-sg="' + (male ? 'm' : 'f') + '"' + (male ? ' hidden' : '') + '><p class="vt">' + t + '</p><button type="button" class="vframe skf" data-skin="' + esc(img) + '" aria-label="' + t + ' 크게 보기"><img src="' + esc(img) + '" alt="' + t + '" loading="lazy" referrerpolicy="no-referrer"></button></div>';
     }).join('');
     var empty = '<div class="mv sk"><div class="vframe skf empty"></div></div>';
-    var tabs = hasM ? '<div class="sk-tabs" role="tablist" aria-label="성별 선택"><button type="button" class="on" data-sg="f">여성</button><button type="button" data-sg="m">남성</button></div>' : '';
+    var tabs = hasM ? '<div class="sk-tabs" role="tablist" aria-label="성별 선택"><button type="button" data-sg="m">남성</button><button type="button" class="on" data-sg="f">여성</button></div>' : '';
     if (hasM) { items = list.length ? items : ''; }
     return '<h3>스킨</h3><div class="media-body">' + tabs + '<div class="media-scroller">' +
       '<button type="button" class="m-arrow prev" data-dir="-1" aria-label="이전 스킨">&#8249;</button>' +
