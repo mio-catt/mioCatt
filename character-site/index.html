@@ -286,7 +286,7 @@ body.dim #filters { position: relative; z-index: 35; }
 .sk-ctl { flex: none; display: flex; align-items: center; gap: 6px; }
 .sk-ctl button { width: 30px; height: 30px; border-radius: 50%; border: 0; background: #2a2b30; color: #fff; font-size: 1.1rem; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0; }
 .sk-ctl button:disabled { opacity: .3; cursor: not-allowed; }
-.sk-lv { min-width: 3.4em; text-align: center; font-weight: 800; font-size: .88rem; font-variant-numeric: tabular-nums; } .sk-lv small { font-weight: 600; color: #6a7080; margin-left: 1px; }
+.sk-lv { min-width: 3.4em; text-align: center; font-weight: 800; font-size: .88rem; font-variant-numeric: tabular-nums; } .sk-lv.up, .sk-lv.up small { color: #2f9e44; } .sk-lv small { font-weight: 600; color: #6a7080; margin-left: 1px; }
 .sk-tx { margin: 8px 0 0; padding-top: 8px; border-top: 1px dashed #cdd1d9; font-size: .9rem; line-height: 1.55; color: #292d36; }
 .sk-tx.none { color: #6a7080; }
 .sk-v { color: #0a7a85; font-weight: 800; }
@@ -903,6 +903,7 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
       } else { st.icons[s] = ch; awToast('효과가 변경되었습니다.'); }
     }
     awSync();
+    var skc = store.filter(function (x) { return x.id === awCur(); })[0]; if (skc) skUpdate(skc);
   }
   // ── 스킬 (각성 위) ──
   // 캐릭터 데이터 항목(모두 선택): skills = { normal / bile / ult / support / support2 / support3(서포트 최대 3개) / city / city2(도시 스킬 최대 2개): { name: '스킬명', text: '설명 {1}은 레벨에 따라 바뀝니다 {2}', vals: [ {base: 100, step: 10, unit: '%'}, [1, 2, 3, ...레벨별 배열] ], max: 10 } }
@@ -922,6 +923,7 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
   };
   SKI.city2 = SKI.city; SKI.support2 = SKI.support; SKI.support3 = SKI.support;
   var skState = {}, skLast = '';
+  function skBonus(id) { return awN(awGet(id)) >= 3 ? 1 : 0; } // 공명 효과 1(각성 3개) → 전투·서포트 스킬 +1레벨, 최대 11
   function skGet(id) { return skState[id] || (skState[id] = {}); }
   function skVal(v, lv) {
     var x;
@@ -937,12 +939,12 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
       out += '<div class="sk-group"><h4>' + g["t"] + '</h4>';
       g.items.forEach(function (it) {
         var key = it[0], d = sk[key] && typeof sk[key] === 'object' ? sk[key] : {}, max = +d.max > 0 ? +d.max : it[2];
-        var cur = Math.min(max, Math.max(1, lv[key] || 1)), vals = Array.isArray(d.vals) ? d.vals : [];
-        var txt = d.text ? esc(d.text).replace(/\{(\d+)\}/g, function (m, n) { var v = skVal(vals[+n - 1], cur); return v === '' ? m : '<b class="sk-v">' + esc(v) + '</b>'; }) : '아직 공개되지 않았어요.';
+        var bn = key === 'city' || key === 'city2' ? 0 : skBonus(c.id), cur = Math.min(max, Math.max(1, lv[key] || 1)), eff = cur + bn, vals = Array.isArray(d.vals) ? d.vals : [];
+        var txt = d.text ? esc(d.text).replace(/\{(\d+)\}/g, function (m, n) { var v = skVal(vals[+n - 1], eff); return v === '' ? m : '<b class="sk-v">' + esc(v) + '</b>'; }) : '아직 공개되지 않았어요.';
         out += '<div class="sk-row' + (skLast === c.id + ':' + key ? ' bump' : '') + '" data-k="' + key + '"><div class="sk-top"><span class="sk-ic">' + SKI[key] + '</span>' +
           '<div class="sk-nm"><b>' + esc(d.name || it[1]) + '</b>' + (d.name ? '<em>' + it[1] + '</em>' : '') + '</div>' +
           (key === 'support2' || key === 'support3' ? '' : '<div class="sk-ctl"><button type="button" data-sk="-1" aria-label="' + it[1] + ' 레벨 낮추기"' + (cur <= 1 ? ' disabled' : '') + '>−</button>' +
-          '<span class="sk-lv" aria-live="polite">Lv.' + cur + '<small>/' + max + '</small></span>' +
+          '<span class="sk-lv' + (bn ? ' up' : '') + '" aria-live="polite">Lv.' + eff + '<small>/' + (max + bn) + '</small></span>' +
           '<button type="button" data-sk="1" aria-label="' + it[1] + ' 레벨 올리기"' + (cur >= max ? ' disabled' : '') + '>+</button></div>') + '</div>' +
           '<p class="sk-tx' + (d.text ? '' : ' none') + '">' + txt + '</p></div>';
       });
