@@ -1547,7 +1547,7 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
       '<button type="button" class="bd-card' + (st.tab === 'voice' ? ' on' : '') + '" data-bd="voice"><span class="sk-ic">' + FLI.voice + '</span>음성 기록</button></div>';
     if (st.tab === 'profile') {
       var pi = Array.isArray(c.profileInfo) ? c.profileInfo : [], li = '', pn = 0;
-      var paras = function (t) { return String(t || '').split(/\n+/).filter(function (x) { return x.trim(); }).map(function (x) { return '<p>' + esc(x.trim()) + '</p>'; }).join(''); };
+      var paras = function (t) { return '<p style="white-space:pre-line">' + esc(String(t || '').trim()) + '</p>'; };
       pi.forEach(function (p, idx) {
         var ti = typeof p === 'string' ? '' : (p && p.title) || '', tx = typeof p === 'string' ? p : (p && p.text) || '';
         if (!ti && !String(tx).trim()) return;
