@@ -1238,6 +1238,14 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     closeVideo(); mediaUpdate(c); themeUpdate(c);
     if (!noScroll && (m || home || h === 'list')) window.scrollTo(0, 0);
   }
+  // 캐릭터 상세 주소로 바로 들어와도 뒤로가기를 누르면 캐릭터 목록으로 가도록, 기록에 목록을 한 칸 끼워 둡니다.
+  try {
+    var hh = location.hash.slice(1);
+    if (/^character-[A-Za-z0-9-]+$/.test(hh) && !(history.state && history.state.bk)) {
+      history.replaceState({ bk: 1 }, '', '#list');
+      history.pushState({ bk: 1 }, '', '#' + hh);
+    }
+  } catch (e) {}
   window.addEventListener('hashchange', function () { route(); });
 
   // 실시간 반영: 캐릭터가 추가·수정·삭제되면 목록과 상세 화면이 바로 갱신됩니다.
