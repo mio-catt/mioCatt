@@ -11146,7 +11146,17 @@
         }
       ],
       "tips": []
-    }
+    },
+    "awakenIcons": [
+      "/_blob/7f15c4276703a82a2f2da685c29a2f92",
+      "/_blob/5e0f2a9c97579d395fae200d97c01f8b",
+      "/_blob/d5f9df368811a3d9737dcacf31244327",
+      "/_blob/2d9f15a8e7ff0fae3c1ea8ea476b3139",
+      "/_blob/fb36a72304df45f3d675404f6a5eea30",
+      "/_blob/02439850c7936c1231af23c7c21a4517",
+      "/_blob/72c31ba2a4f79655e085f8bdecbfbd5c",
+      "/_blob/7b0bda0f7010a72dd988ade79ce72047"
+    ]
   },
   "p21": {
     "ability": "이름 없는 별",

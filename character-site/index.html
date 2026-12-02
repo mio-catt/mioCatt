@@ -290,6 +290,10 @@ body.dim #filters { position: relative; z-index: 35; }
 .aw-node { position: absolute; width: 9.4%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 0; border-radius: 50%; background: radial-gradient(#2a2c33, #15161b); color: #fff; cursor: pointer; display: grid; place-items: center; padding: 0;
   box-shadow: 0 0 0 2px rgba(255,255,255,.14), 0 3px 8px rgba(0,0,0,.55); }
 .aw-node svg { width: 48%; height: 48%; }
+.aw-img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
+.aw-node .aw-img { width: 64%; height: 64%; } .aw-btn .aw-img { width: 66%; height: 66%; opacity: .62; } .aw-btn:hover .aw-img, .aw-btn.pick .aw-img, .aw-btn.sel .aw-img, .aw-btn.on .aw-img { opacity: 1; }
+.aw-node.on .aw-img { filter: brightness(0); width: 70%; height: 70%; }
+.aw-rn.img { width: 34px; height: 34px; background: #23262e; } .aw-rn.img .aw-img { width: 78%; height: 78%; } .aw-ei .aw-img { width: 100%; height: 100%; }
 .aw-node.on svg { width: 56%; height: 56%; }
 .aw-btns { display: grid; grid-template-columns: repeat(3, 44px); justify-content: space-evenly; gap: 10px 0; width: 100%; box-sizing: border-box; margin: 14px 0 0; padding: 12px 14px; border-radius: 16px; background: rgba(0, 0, 0, .35); border: 1px solid rgba(255, 255, 255, .1); }
 .aw-btn { width: 44px; height: 44px; border: 0; border-radius: 50%; padding: 0; display: grid; place-items: center; cursor: pointer; color: #8f98b0;
@@ -1263,11 +1267,14 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 2v5M12 17v5M2 12h5M17 12h5"/></svg>',
     '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2c.8 4 5.5 5.6 5.5 10.3A5.5 5.5 0 0 1 12 18a5.5 5.5 0 0 1-5.5-5.7c0-2.3 1.1-3.6 2.4-4.8.1 1.9.9 3 2 3.4C10.4 7.6 10.6 4.8 12 2zM12 22a3.2 3.2 0 0 1-3.2-3.2h6.4A3.2 3.2 0 0 1 12 22z"/></svg>'
   ];
+  var awIcons = [];
+  function awIco(k) { var u = safeUrl(awIcons[k]); return u ? '<img class="aw-img" src="' + esc(u) + '" alt="" loading="lazy" draggable="false">' : (AWI[k] || ''); }
   function awCur() { var m = /^character-(.+)$/.exec(location.hash.slice(1)); return m ? m[1] : ''; }
   function awakenHtml(c) {
     var img = safeUrl(c.awakenImage);
     awEffects = Array.isArray(c.awakenEffects) ? c.awakenEffects : [];
     awRes = [c.resonance1, c.resonance2];
+    awIcons = Array.isArray(c.awakenIcons) ? c.awakenIcons : [];
     var W = 1240, H = 795, cx = 412, cy = 397, r = 290, ang = [250, 222, 194, 166, 138, 110], dots = '';
     for (var i = 0; i < 6; i++) {
       var px = cx + r * Math.cos(ang[i] * Math.PI / 180), py = cy + r * Math.sin(ang[i] * Math.PI / 180);
@@ -1309,19 +1316,19 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
       h += '<div class="aw-pbody">';
       for (j = 0; j < 2; j++) {
         var open = n >= need[j], rr = String(awRes[j] || ''), k = rr.indexOf(' — '), rn = k > 0 ? rr.slice(0, k) : (j ? '두 번째 공명 효과' : '첫 번째 공명 효과'), rt = k > 0 ? rr.slice(k + 3) : rr;
-        h += '<div class="aw-r' + (open ? '' : ' lock') + '"><span class="aw-rn">' + (j + 1) + '</span><div><b>' + esc(rn) + '<small class="aw-need">' + (open ? '활성화' : need[j] + '단계 활성화 시 (' + n + ' / ' + need[j] + ')') + '</small></b><p>' + (rt ? esc(rt) : '아직 공개되지 않았어요.') + '</p></div></div>';
+        h += '<div class="aw-r' + (open ? '' : ' lock') + '"><span class="aw-rn' + (safeUrl(awIcons[6 + j]) ? ' img' : '') + '">' + (safeUrl(awIcons[6 + j]) ? awIco(6 + j) : (j + 1)) + '</span><div><b>' + esc(rn) + '<small class="aw-need">' + (open ? '활성화' : need[j] + '단계 활성화 시 (' + n + ' / ' + need[j] + ')') + '</small></b><p>' + (rt ? esc(rt) : '아직 공개되지 않았어요.') + '</p></div></div>';
       }
       return h + '</div>';
     }
     h += '<div class="aw-pbody"><div class="aw-btns" role="group" aria-label="각성 효과 선택">';
     for (j = 0; j < 6; j++) {
       var usedOther = ic.indexOf(j) >= 0 && ic.indexOf(j) !== i;
-      h += '<button type="button" class="aw-btn' + (c === j ? ' sel' : '') + (cur === j ? ' cur' : '') + (usedOther ? ' used' : '') + '" data-awb="' + j + '" aria-pressed="' + (c === j) + '" aria-label="효과 ' + (j + 1) + (cur === j ? ' (현재)' : '') + '">' + AWI[j] + (cur === j ? '<i class="aw-ck">✓</i>' : '') + '</button>';
+      h += '<button type="button" class="aw-btn' + (c === j ? ' sel' : '') + (cur === j ? ' cur' : '') + (usedOther ? ' used' : '') + '" data-awb="' + j + '" aria-pressed="' + (c === j) + '" aria-label="효과 ' + (j + 1) + (cur === j ? ' (현재)' : '') + '">' + awIco(j) + (cur === j ? '<i class="aw-ck">✓</i>' : '') + '</button>';
     }
     h += '</div><p class="aw-note">활성화 후 다른 효과로 자유롭게 변경할 수 있어요</p>';
     if (c !== null) {
       var e = awEff(c);
-      h += '<div class="aw-detail"><h5><span class="aw-ei">' + AWI[c] + '</span>' + esc(e.t) + (cur === c ? '<em class="aw-curtag">현재</em>' : '') + '</h5><p>' + (e.x ? esc(e.x) : '아직 공개되지 않았어요.') + '</p></div>';
+      h += '<div class="aw-detail"><h5><span class="aw-ei">' + awIco(c) + '</span>' + esc(e.t) + (cur === c ? '<em class="aw-curtag">현재</em>' : '') + '</h5><p>' + (e.x ? esc(e.x) : '아직 공개되지 않았어요.') + '</p></div>';
     } else h += '<div class="aw-detail"><p class="aw-none">효과를 선택해 주세요.</p></div>';
     var label = !on ? '활성화' : (c === cur ? '해제' : '변경');
     h += '<button type="button" class="aw-act' + (label === '변경' ? ' pink' : '') + '" data-act="1"' + (c === null ? ' disabled' : '') + '>' + label + '</button></div>';
@@ -1345,7 +1352,7 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
       nodes[i].classList.toggle('pend', st.sel === i);
       nodes[i].classList.toggle('next', !on && i === n);
       nodes[i].setAttribute('aria-label', '각성 ' + (i + 1) + (on ? ' (활성화됨)' : ' (잠김)'));
-      nodes[i].innerHTML = '<span class="aw-no">' + (i + 1) + '</span>' + (on ? AWI[ic[i]] : LOCK);
+      nodes[i].innerHTML = '<span class="aw-no">' + (i + 1) + '</span>' + (on ? awIco(ic[i]) : LOCK);
     }
     var stage = $('aw-stage'); if (stage) stage.classList.toggle('act', n > 0);
     var cnt = $('aw-cnt'); if (cnt) cnt.textContent = n + ' / 6';
