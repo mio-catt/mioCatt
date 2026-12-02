@@ -337,6 +337,7 @@ body.vm-open { overflow: hidden; }
 .vt { margin: 0 0 6px; font-weight: 700; font-size: .92rem; }
 .vframe { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; background: #111; border: 0; padding: 0; border-radius: 8px; overflow: hidden; cursor: pointer; }
 .vframe img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.vyt { position: absolute; right: 10px; bottom: 8px; padding: 3px 9px; border-radius: 999px; background: rgba(0,0,0,.65); color: #fff; font-size: .72rem; font-weight: 700; pointer-events: none; }
 .vframe iframe { width: 100%; height: 100%; border: 0; display: block; }
 .vplay { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: rgba(0, 0, 0, .68); box-shadow: 0 0 0 2px rgba(255,255,255,.7); }
 .vplay::after { content: ""; position: absolute; left: 21px; top: 15px; border-left: 18px solid #fff; border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
@@ -563,6 +564,42 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
 :root[data-theme="dark"] .ib-avatar { border-color: #565b68; }
 :root[data-theme="dark"] .lang { color: #c5cad6; background: rgba(200, 215, 255, .1); }
 :root[data-theme="dark"] .pill span, :root[data-theme="dark"] .voice-grid div { color: #dfe2ea; }
+
+/* ── 다크 모드: 캐릭터 상세 페이지의 각 영역 ── */
+:root[data-theme="dark"] .media, :root[data-theme="dark"] .voice { background: #181c26; color: #e3e7f0; border-color: #2c3242; }
+:root[data-theme="dark"] .media h3, :root[data-theme="dark"] .voice h3 { background: #0f121a; }
+:root[data-theme="dark"] .sk-row, :root[data-theme="dark"] .aw-panel, :root[data-theme="dark"] .bd-card, :root[data-theme="dark"] .bd-list li, :root[data-theme="dark"] .bd-list button.bd-line, :root[data-theme="dark"] .gr-stats li, :root[data-theme="dark"] .aw-detail, :root[data-theme="dark"] .aw-pbody .aw-btns, :root[data-theme="dark"] .aw-pbody .aw-r, :root[data-theme="dark"] .bd-say { background: #202635; border-color: #323848; color: #e3e7f0; }
+:root[data-theme="dark"] .aw-pbody .aw-r { border-left-color: var(--awc, #7cc9e0); }
+:root[data-theme="dark"] .aw-tabs, :root[data-theme="dark"] .bd-tabs { background: #11141b; }
+:root[data-theme="dark"] .aw-tabs button, :root[data-theme="dark"] .bd-tabs button { color: #aab2c4; }
+:root[data-theme="dark"] .aw-tabs button.on, :root[data-theme="dark"] .bd-tabs button.on { background: #2f3647; color: #fff; }
+:root[data-theme="dark"] .aw-btn { background: #2a3040; color: #cfd5e3; box-shadow: 0 0 0 2px #3a4256; }
+:root[data-theme="dark"] .aw-btn.used { background: #1a1e28; color: #6f788c; box-shadow: 0 0 0 2px #2c3242; }
+:root[data-theme="dark"] .aw-act { background: #2f3647; color: #e3e7f0; }
+:root[data-theme="dark"] .aw-act.pink { background: #f0468f; color: #fff; }
+:root[data-theme="dark"] .bd-card.on { background: #2a3040; border-color: #7cc9e0; box-shadow: 0 0 0 2px #7cc9e0 inset; }
+:root[data-theme="dark"] .sy-chip { background: #202635; color: #7d869a; border-color: #323848; }
+:root[data-theme="dark"] .sy-chip.up { background: #f5c451; color: #3a2c00; border-color: #f5c451; }
+:root[data-theme="dark"] .em-bar { background: #1f2540; border-color: #34406b; color: #e3e7f0; }
+:root[data-theme="dark"] .em-light .em-ic { background: #262c3b; border-color: #3a4256; }
+:root[data-theme="dark"] .em-light .em-ic.lk:not(.on) { background: #5d6678; }
+:root[data-theme="dark"] .em-light .em-ic.on { background: #11141b; }
+:root[data-theme="dark"] .em-light .em-edge:not(.on), :root[data-theme="dark"] .em-arc:not(.on) { stroke: #343b4d; }
+:root[data-theme="dark"] .em-light .em-elb.dim { background: #202635; color: #7d869a; border-color: #3a4256; }
+:root[data-theme="dark"] .em-title, :root[data-theme="dark"] .em-kick { color: #e3e7f0; }
+:root[data-theme="dark"] .em-kick { color: #8fa0ff; }
+:root[data-theme="dark"] .sy-list.em-sylist .sk-row + .sk-row { border-top-color: #323848; }
+:root[data-theme="dark"] .sy-list b.sy-t, :root[data-theme="dark"] .gr-fx .sk-row b.gr-t { color: #5fd4e0; }
+:root[data-theme="dark"] .vframe.empty { background: rgba(255,255,255,.04); border-color: #3a4256; }
+:root[data-theme="dark"] .sk-lv, :root[data-theme="dark"] .sk-name, :root[data-theme="dark"] .sk-row p, :root[data-theme="dark"] .sy-list p, :root[data-theme="dark"] .bd-list p, :root[data-theme="dark"] .gr-fx .sk-row p { color: #d6dbe7; }
+:root[data-theme="dark"] .sk-ctl button { background: #2a3040; color: #e3e7f0; border-color: #3a4256; }
+
+:root[data-theme="dark"] .sk-group h4 { color: #aab3c9; }
+:root[data-theme="dark"] .sk-group h4::before { background: #7cc9e0; }
+:root[data-theme="dark"] .sk-v { color: #5fd4e0; }
+:root[data-theme="dark"] .aw-hint { color: #98a0b3; }
+:root[data-theme="dark"] .aw-hint b { color: #e3e7f0; }
+:root[data-theme="dark"] .em-light .em-ic:not(.on):not(.lk) img, :root[data-theme="dark"] .em-light .em-ic:not(.on):not(.lk) svg { opacity: .55; filter: grayscale(1) brightness(1.35); }
 </style>
 </head>
 <body>
@@ -889,7 +926,7 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
       var url = safeUrl(v.url);
       if (!url) return '';
       var t = v.title ? esc(v.title) : '영상', id = ytId(url), body;
-      if (id) body = '<button type="button" class="vframe" data-yt="' + id + '" aria-label="' + t + ' 재생"><img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="vplay"></span></button>';
+      if (id) body = '<button type="button" class="vframe" data-yt="' + id + '" aria-label="' + t + ' 재생"><img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"><span class="vplay"></span><span class="vyt">YouTube에서 보기 ↗</span></button>';
       else if (/^\/_blob\//.test(url) || /\.(mp4|webm|mov)(\?|$)/i.test(url)) body = '<button type="button" class="vframe" data-vid="' + esc(url) + '" aria-label="' + t + ' 재생"><video src="' + esc(url) + '#t=0.1" preload="metadata" muted playsinline></video><span class="vplay"></span></button>';
       else body = '<a class="vlink" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(url) + '</a>';
       return '<div class="mv"><p class="vt">' + t + '</p>' + body + '</div>';
@@ -1340,7 +1377,7 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     if (!btn) return;
     var t = btn.parentNode.querySelector('.vt'); t = t ? t.textContent : '';
     if (btn.hasAttribute('data-skin')) openVideo('img', btn.getAttribute('data-skin'), t);
-    else if (btn.hasAttribute('data-yt')) openVideo('yt', btn.getAttribute('data-yt'), t);
+    else if (btn.hasAttribute('data-yt')) { var w = window.open('https://www.youtube.com/watch?v=' + encodeURIComponent(btn.getAttribute('data-yt')), '_blank', 'noopener'); if (!w) location.href = 'https://www.youtube.com/watch?v=' + encodeURIComponent(btn.getAttribute('data-yt')); }
     else openVideo('file', btn.getAttribute('data-vid'), t);
   }
   $('media').addEventListener('click', mediaClick); $('skins').addEventListener('click', mediaClick); $('awaken').addEventListener('click', awakenClick);
