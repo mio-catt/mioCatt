@@ -373,15 +373,23 @@ body.dim #filters { position: relative; z-index: 35; }
 .sk-cl.off { opacity: .38; }
 :root[data-theme="dark"] .sk-cl.on { background: rgba(95, 212, 224, .14); color: #bfeaf0; } :root[data-theme="dark"] .sk-cl.on b { color: #5fd4e0; }
 .sk-tx.none { color: #6a7080; }
-.sk-det-btn { margin-top: 10px; width: 100%; padding: 8px 0; border-radius: 999px; border: 1px solid #cdd1d9; background: #fff; color: #292d36; font: inherit; font-size: .84rem; font-weight: 700; cursor: pointer; }
-.sk-det-btn.on { background: #2a2b30; color: #fff; border-color: #2a2b30; }
-.sk-det { margin-top: 10px; padding: 10px 12px; border-radius: 10px; background: rgba(40, 60, 100, .05); }
+.sk-row { background: #e9ecf2; }
+.sk-coef { background: #fff; }
+.sk-det-btn { margin-top: 10px; width: 100%; padding: 9px 0; border-radius: 10px; border: 1px solid #1f8fb0; background: #e3f3f8; color: #0a6f9c; font: inherit; font-size: .84rem; font-weight: 800; cursor: pointer; }
+.sk-det-btn::after { content: " ▾"; } .sk-det-btn.on::after { content: " ▴"; }
+.sk-det-btn.on { background: #1f8fb0; color: #fff; }
+.sk-det { margin-top: 8px; padding: 10px 12px 10px 14px; border-radius: 10px; background: #fff; border: 1px solid #cdd1d9; border-left: 4px solid #1f8fb0; }
 .sk-tx .sk-coef:first-child { margin-top: 0; }
-:root[data-theme="dark"] .sk-det-btn:not(.on) { background: #1d1e24; color: #e9eefc; border-color: #353a48; }
-:root[data-theme="dark"] .sk-det { background: rgba(200, 215, 255, .05); }
-.aw-fold > summary { cursor: pointer; list-style: none; text-align: center; padding: 9px 0; margin-bottom: 4px; font-weight: 700; font-size: .88rem; color: #484d59; border: 1px solid #cdd1d9; border-radius: 999px; background: #f4f5f8; }
-.aw-fold > summary::-webkit-details-marker { display: none; }
-.aw-fold[open] > summary { margin-bottom: 12px; }
+.sk-det.always { margin-top: 0; }
+:root[data-theme="dark"] .sk-row { background: #23252e; } :root[data-theme="dark"] .sk-coef { background: #181a21; }
+:root[data-theme="dark"] .sk-det-btn:not(.on) { background: rgba(95, 212, 224, .12); color: #7cd8e6; border-color: #3aa9bd; }
+:root[data-theme="dark"] .sk-det-btn.on { background: #2b94a8; color: #fff; border-color: #2b94a8; }
+:root[data-theme="dark"] .sk-tx, :root[data-theme="dark"] .sk-ln, :root[data-theme="dark"] .sk-det, :root[data-theme="dark"] .sk-cl, :root[data-theme="dark"] .sk-nm b, :root[data-theme="dark"] .sk-sub b { color: #e8ecf5; }
+:root[data-theme="dark"] .sk-nm em, :root[data-theme="dark"] .sk-tx.none, :root[data-theme="dark"] .sk-tx .none { color: #9aa3b5; }
+:root[data-theme="dark"] .sk-sub em { color: #c5cad6; }
+:root[data-theme="dark"] .sk-cl.off { opacity: .6; } :root[data-theme="dark"] .sk-cl.on { color: #d3f1f6; }
+:root[data-theme="dark"] .sk-det .sk-kw, :root[data-theme="dark"] .sk-tx .sk-kw { color: #7cd8e6; }
+:root[data-theme="dark"] .sk-det { background: #181a21; border-color: #353a48; border-left-color: #3aa9bd; }
 
 .sk-v { color: #0a7a85; font-weight: 800; }
 .aw-hint { color: #6a7080; } .aw-hint b { color: #2a2b30; }
@@ -1148,13 +1156,13 @@ body.has-player { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
     var ec = EC[c.element] || '', dk = '';
     if (ec) { var rgb = [1, 3, 5].map(function (k) { return parseInt(ec.substr(k, 2), 16); }), base = [34, 34, 42];
       dk = '#' + rgb.map(function (v, k) { return ('0' + Math.round(v * 0.5 + base[k] * 0.5).toString(16)).slice(-2); }).join(''); }
-    return '<h3>각성</h3><div class="media-body"><details class="aw-fold"><summary>각성 · 공명 열기</summary><div class="aw-inner"' + (ec ? ' style="--awc:' + ec + ';--awd:' + dk + '"' : '') + '><div class="aw-stage" id="aw-stage">' +
+    return '<h3>각성</h3><div class="media-body"' + (ec ? ' style="--awc:' + ec + ';--awd:' + dk + '"' : '') + '><div class="aw-stage" id="aw-stage">' +
       '<div class="aw-frame"><div class="aw-pic">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(c.name || '') + ' 각성" loading="lazy">' : '') + '</div>' +
       '<span class="aw-cap tl">AWAKEN</span><span class="aw-cap bl">' + esc(c.nameAlt || c.name || '') + '</span><span class="aw-cap bc">SPECIAL FILE</span></div>' +
       '<svg class="aw-arc" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true"><path d="M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1) + ' A' + r + ' ' + r + ' 0 0 0 ' + pts[5][0].toFixed(1) + ' ' + pts[5][1].toFixed(1) + '" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round"/></svg>' +
       dots + '</div>' +
       '<p class="aw-hint"><span>자물쇠를 위에서부터 눌러 각성을 시작하세요</span> · 활성화 <b id="aw-cnt">0 / 6</b></p>' +
-      '<div class="aw-panel" id="aw-panel" hidden></div></div></details></div>';
+      '<div class="aw-panel" id="aw-panel" hidden></div></div>';
   }
   function awGet(id) { return awState[id] || (awState[id] = { icons: [null, null, null, null, null, null], sel: null, choice: null, tab: 'eff' }); }
   function awN(st) { return st.icons.filter(function (x) { return x !== null; }).length; }
@@ -1295,7 +1303,7 @@ body.has-player { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
         var bn = isCity ? 0 : skBonus(c.id), cur = Math.min(max, Math.max(1, lv[key] || +d.def || 1)), eff = cur + bn, vals = Array.isArray(d.vals) ? d.vals : [];
         var coefH = Array.isArray(d.coef) && d.coef.length ? '<div class="sk-coef"><h6>스킬 수치 · Lv.' + eff + '</h6>' + d.coef.map(function (r) { var a = r && r[1] || [], v = a[Math.min(eff, a.length) - 1]; return '<div class="sk-cr"><span>' + esc(String(r[0])) + '</span><b>' + esc(v == null ? '' : v) + '</b></div>'; }).join('') + '</div>' : '';
         var txt = d.text ? skFmt(d.text).replace(/\{(\d+)\}/g, function (m, n) { var v = skVal(vals[+n - 1], eff); return v === '' ? m : '<b class="sk-v">' + esc(v) + '</b>'; }) : '';
-        var cityL = isCity && vals[0] && Array.isArray(vals[0]) ? '<div class="sk-cl-list">' + vals[0].map(function (t, i) { return '<div class="sk-cl ' + (i + 1 <= cur ? 'on' : 'off') + '" data-cl="' + (i + 1) + '" role="button" tabindex="0"><b>Lv.' + (i + 1) + '</b><span>' + esc(t) + '</span></div>'; }).join('') + '</div>' : '';
+        var cityL = isCity && vals[0] && Array.isArray(vals[0]) ? '<div class="sk-cl-list">' + vals[0].filter(function (t) { return String(t).trim(); }).map(function (t, i) { return '<div class="sk-cl ' + (i + 1 <= cur ? 'on' : 'off') + '" data-cl="' + (i + 1) + '" role="button" tabindex="0"><b>Lv.' + (i + 1) + '</b><span>' + esc(t) + '</span></div>'; }).join('') + '</div>' : '';
         var dk = c.id + ':' + key, open = !!skOpen[dk];
         var body = cityL || (coefH + (txt ? '<button type="button" class="sk-det-btn' + (open ? ' on' : '') + '" data-det="' + dk + '" aria-expanded="' + open + '">' + (open ? '상세 설명 접기' : '상세 설명 보기') + '</button>' + (open ? '<div class="sk-det">' + txt + '</div>' : '') : (coefH ? '' : '<div class="none">아직 공개되지 않았어요.</div>')));
         rows += '<div class="sk-row' + (skLast === c.id + ':' + key ? ' bump' : '') + '" data-k="' + key + '"><div class="sk-top"><span class="sk-ic">' + SKI[key] + '</span>' +
@@ -1308,7 +1316,7 @@ body.has-player { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
       if (rows) out += '<div class="sk-group"><h4>' + g["t"] + '</h4>' + rows + '</div>';
     });
     var ps = Array.isArray(c.passives) ? c.passives : [];
-    var detRow = function (dk, nm, sub, tx) { var open = !!skOpen[dk]; return '<div class="sk-row"><div class="sk-top"><span class="sk-ic">' + SKI.support + '</span><div class="sk-nm"><b>' + esc(nm) + '</b><em>' + sub + '</em></div></div>' + (tx ? '<div class="sk-tx"><button type="button" class="sk-det-btn' + (open ? ' on' : '') + '" data-det="' + dk + '" aria-expanded="' + open + '">' + (open ? '상세 설명 접기' : '상세 설명 보기') + '</button>' + (open ? '<div class="sk-det">' + skFmt(tx) + '</div>' : '') + '</div>' : '') + '</div>'; };
+    var detRow = function (dk, nm, sub, tx) { return '<div class="sk-row"><div class="sk-top"><span class="sk-ic">' + SKI.support + '</span><div class="sk-nm"><b>' + esc(nm) + '</b><em>' + sub + '</em></div></div>' + (tx ? '<div class="sk-tx"><div class="sk-det always">' + skFmt(tx) + '</div></div>' : '') + '</div>'; };
     if (ps.length) { out += '<div class="sk-group"><h4>패시브</h4>'; ps.forEach(function (p, i) { if (!p) return; out += detRow(c.id + ':ps' + i, p.name || '패시브', '패시브 스킬', p.text); }); out += '</div>'; }
     var tr = c.trait, tn = '', tt = '';
     if (typeof tr === 'string') tt = tr.trim(); else if (tr && typeof tr === 'object') { tn = String(tr.name || '').trim(); tt = String(tr.text || '').trim(); }
