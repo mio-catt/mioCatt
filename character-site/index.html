@@ -972,7 +972,7 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
   var SKG = [
     { t: '전투 스킬', items: [['normal', '일반 공격', 10], ['bile', '바이레일 스킬', 10], ['ult', '울티메이트', 10]] },
     { t: '서포트', items: [['support', '서포트 스킬 1', 10], ['support2', '서포트 스킬 2', 10], ['support3', '서포트 스킬 3', 10]] },
-    { t: '도시 스킬', items: [['city', '도시 스킬 1', 5], ['city2', '도시 스킬 2', 5]] }
+    { t: '도시 스킬', items: [['city', '도시 스킬 1', 5], ['city2', '도시 스킬 2', 2]] }
   ];
   var SKI = {
     normal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19L19 5M12 5h7v7M5 12v7h7"/></svg>',
@@ -1021,7 +1021,7 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     var b = e.target.closest && e.target.closest('[data-sk]'); if (!b || b.disabled) return;
     var id = awCur(), row = b.closest('.sk-row'); if (!id || !row) return;
     var cur = store.filter(function (x) { return x.id === id; })[0]; if (!cur) return;
-    var key = row.getAttribute('data-k'), lv = skGet(id), sk = cur.skills && cur.skills[key] ? cur.skills[key] : {}, max = +sk.max > 0 ? +sk.max : (key === 'city' || key === 'city2' ? 5 : 10);
+    var key = row.getAttribute('data-k'), lv = skGet(id), sk = cur.skills && cur.skills[key] ? cur.skills[key] : {}, max = +sk.max > 0 ? +sk.max : (key === 'city' ? 5 : key === 'city2' ? 2 : 10);
     lv[key] = Math.min(max, Math.max(1, (lv[key] || 1) + (+b.getAttribute('data-sk'))));
     skLast = id + ':' + key; skUpdate(cur); skLast = '';
   });
