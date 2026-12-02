@@ -348,7 +348,25 @@ body.dim #filters { position: relative; z-index: 35; }
 .sk-ctl button { width: 30px; height: 30px; border-radius: 50%; border: 0; background: #2a2b30; color: #fff; font-size: 1.1rem; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0; }
 .sk-ctl button:disabled { opacity: .3; cursor: not-allowed; }
 .sk-lv { min-width: 3.4em; text-align: center; font-weight: 800; font-size: .88rem; font-variant-numeric: tabular-nums; } .sk-lv.up, .sk-lv.up small { color: #2f9e44; } .sk-lv small { font-weight: 600; color: #6a7080; margin-left: 1px; }
-.sk-tx { white-space: pre-line; margin: 8px 0 0; padding-top: 8px; border-top: 1px dashed #cdd1d9; font-size: .9rem; line-height: 1.55; color: #292d36; }
+.sk-tx { margin: 8px 0 0; padding-top: 8px; border-top: 1px dashed #cdd1d9; font-size: .9rem; line-height: 1.55; color: #292d36; }
+.sk-sub { margin: 14px 0 6px; padding: 2px 0 2px 10px; border-left: 3px solid #1f8fb0; display: flex; flex-direction: column; gap: 1px; }
+.sk-sub:first-child { margin-top: 2px; }
+.sk-sub b { font-size: .98rem; color: #1b1e25; }
+.sk-sub em { font-size: .82rem; font-style: italic; color: #6a7080; }
+.sk-ln { margin: 5px 0; padding-left: 14px; position: relative; line-height: 1.65; }
+.sk-ln::before { content: ""; position: absolute; left: 3px; top: .72em; width: 5px; height: 5px; border-radius: 50%; background: #9aa3b5; }
+.sk-ln.fl { padding-left: 0; font-style: italic; color: #6a7080; }
+.sk-ln.fl::before { display: none; }
+.sk-gap { height: 8px; }
+.sk-kw { color: #0a6f9c; font-weight: 600; }
+.sk-coef { margin-top: 14px; border: 1px solid #dfe3ea; border-radius: 10px; overflow: hidden; }
+.sk-coef h6 { margin: 0; padding: 6px 12px; font-size: .8rem; letter-spacing: .04em; color: #fff; background: #2a2b30; }
+.sk-cr { display: flex; justify-content: space-between; gap: 12px; padding: 6px 12px; font-size: .86rem; }
+.sk-cr:nth-child(even) { background: rgba(40, 60, 100, .05); }
+.sk-cr span { color: #484d59; } .sk-cr b { flex: none; color: #0a7a85; font-weight: 700; font-variant-numeric: tabular-nums; text-align: right; }
+:root[data-theme="dark"] .sk-sub b { color: #eef1f8; } :root[data-theme="dark"] .sk-sub em, :root[data-theme="dark"] .sk-ln.fl { color: #9aa3b5; }
+:root[data-theme="dark"] .sk-kw { color: #7cc9e0; } :root[data-theme="dark"] .sk-coef { border-color: #2c3242; }
+:root[data-theme="dark"] .sk-cr span { color: #c5cad6; } :root[data-theme="dark"] .sk-cr b { color: #5fd4e0; } :root[data-theme="dark"] .sk-cr:nth-child(even) { background: rgba(200, 215, 255, .05); }
 .sk-tx.none { color: #6a7080; }
 .sk-v { color: #0a7a85; font-weight: 800; }
 .aw-hint { color: #6a7080; } .aw-hint b { color: #2a2b30; }
@@ -1236,6 +1254,20 @@ body.has-player { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
     else x = v;
     return x == null ? '' : String(x);
   }
+  function skFmt(t) {
+    var K = function (x) { return esc(x).replace(/「([^」]+)」/g, '<span class="sk-kw">「$1」</span>'); };
+    return String(t).split(/\n{2,}/).map(function (blk, bi) {
+      var ls = blk.split('\n').filter(function (x) { return x.trim(); });
+      if (!ls.length) return '';
+      if (/^스킬 계수/.test(ls[0])) return '<div class="sk-coef"><h6>' + esc(ls[0]) + '</h6>' + ls.slice(1).map(function (r) { var i = r.lastIndexOf('  '); return i < 0 ? '<div class="sk-cr"><span>' + esc(r) + '</span></div>' : '<div class="sk-cr"><span>' + K(r.slice(0, i).trim()) + '</span><b>' + esc(r.slice(i).trim()) + '</b></div>'; }).join('') + '</div>';
+      var h = '', rest = ls;
+      if (ls[0].indexOf('■ ') === 0) {
+        var m = ls[0].slice(2).split(' — '); h = '<div class="sk-sub"><b>' + esc(m[0]) + '</b>' + (m[1] ? '<em>' + esc(m.slice(1).join(' — ')) + '</em>' : '') + '</div>'; rest = ls.slice(1);
+      }
+      var noKw = !h && blk.indexOf('「') < 0;
+      return h + rest.map(function (l) { var q = /^「[^「」]*」$/.test(l.trim()); return '<div class="sk-ln' + (noKw || q ? ' fl' : '') + '">' + K(l) + '</div>'; }).join('');
+    }).join('');
+  }
   function skillsHtml(c) {
     var sk = c.skills && typeof c.skills === 'object' ? c.skills : {}, lv = skGet(c.id);
     var out = '<h3>스킬</h3><div class="media-body">';
@@ -1244,21 +1276,21 @@ body.has-player { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
       g.items.forEach(function (it) {
         var key = it[0], d = sk[key] && typeof sk[key] === 'object' ? sk[key] : {}, max = +d.max > 0 ? +d.max : it[2];
         var bn = key === 'city' || key === 'city2' ? 0 : skBonus(c.id), cur = Math.min(max, Math.max(1, lv[key] || 1)), eff = cur + bn, vals = Array.isArray(d.vals) ? d.vals : [];
-        var txt = d.text ? esc(d.text).replace(/\{(\d+)\}/g, function (m, n) { var v = skVal(vals[+n - 1], eff); return v === '' ? m : '<b class="sk-v">' + esc(v) + '</b>'; }) : '아직 공개되지 않았어요.';
+        var txt = d.text ? skFmt(d.text).replace(/\{(\d+)\}/g, function (m, n) { var v = skVal(vals[+n - 1], eff); return v === '' ? m : '<b class="sk-v">' + esc(v) + '</b>'; }) : '아직 공개되지 않았어요.';
         out += '<div class="sk-row' + (skLast === c.id + ':' + key ? ' bump' : '') + '" data-k="' + key + '"><div class="sk-top"><span class="sk-ic">' + SKI[key] + '</span>' +
           '<div class="sk-nm"><b>' + esc(d.name || it[1]) + '</b>' + (d.name ? '<em>' + it[1] + '</em>' : '') + '</div>' +
           (key === 'support2' || key === 'support3' ? '' : '<div class="sk-ctl"><button type="button" data-sk="-1" aria-label="' + it[1] + ' 레벨 낮추기"' + (cur <= 1 ? ' disabled' : '') + '>−</button>' +
           '<span class="sk-lv' + (bn ? ' up' : '') + '" aria-live="polite">Lv.' + eff + '<small>/' + (max + bn) + '</small></span>' +
           '<button type="button" data-sk="1" aria-label="' + it[1] + ' 레벨 올리기"' + (cur >= max ? ' disabled' : '') + '>+</button></div>') + '</div>' +
-          '<p class="sk-tx' + (d.text ? '' : ' none') + '">' + txt + '</p></div>';
+          '<div class="sk-tx' + (d.text ? '' : ' none') + '">' + txt + '</div></div>';
       });
       out += '</div>';
     });
     var ps = Array.isArray(c.passives) ? c.passives : [];
-    if (ps.length) { out += '<div class="sk-group"><h4>패시브</h4>'; ps.forEach(function (p) { if (!p) return; out += '<div class="sk-row"><div class="sk-top"><span class="sk-ic">' + SKI.support + '</span><div class="sk-nm"><b>' + esc(p.name || '패시브') + '</b><em>패시브 스킬</em></div></div>' + (p.text ? '<p class="sk-tx">' + esc(p.text) + '</p>' : '') + '</div>'; }); out += '</div>'; }
+    if (ps.length) { out += '<div class="sk-group"><h4>패시브</h4>'; ps.forEach(function (p) { if (!p) return; out += '<div class="sk-row"><div class="sk-top"><span class="sk-ic">' + SKI.support + '</span><div class="sk-nm"><b>' + esc(p.name || '패시브') + '</b><em>패시브 스킬</em></div></div>' + (p.text ? '<div class="sk-tx">' + skFmt(p.text) + '</div>' : '') + '</div>'; }); out += '</div>'; }
     var tr = c.trait, tn = '', tt = '';
     if (typeof tr === 'string') tt = tr.trim(); else if (tr && typeof tr === 'object') { tn = String(tr.name || '').trim(); tt = String(tr.text || '').trim(); }
-    if (tn || tt) out += '<div class="sk-group"><h4>캐릭터 특성</h4><div class="sk-row"><div class="sk-top"><span class="sk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><div class="sk-nm"><b>' + esc(tn || '캐릭터 특성') + '</b></div></div>' + (tt ? '<p class="sk-tx">' + esc(tt) + '</p>' : '') + '</div></div>';
+    if (tn || tt) out += '<div class="sk-group"><h4>캐릭터 특성</h4><div class="sk-row"><div class="sk-top"><span class="sk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><div class="sk-nm"><b>' + esc(tn || '캐릭터 특성') + '</b></div></div>' + (tt ? '<div class="sk-tx">' + skFmt(tt) + '</div>' : '') + '</div></div>';
     return out + '</div>';
   }
   function skUpdate(c) { $('skillbox').hidden = !c; $('skillbox').innerHTML = c ? skillsHtml(c) : ''; }
