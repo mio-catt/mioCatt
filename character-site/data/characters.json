@@ -25,7 +25,9 @@
     "voiceCn": "마양, 쩡퉁",
     "voiceEn": "헌터 매코이, 수지 영",
     "voiceJp": "우치다 유우마, 우치다 마아야",
-    "voiceKr": "박기욱, 이은조"
+    "voiceKr": "박기욱, 이은조",
+    "nameCnPy": "líng",
+    "nameJpRb": "ぜろ"
   },
   "p02": {
     "ability": "천재 초대 가주: 세상을 뒤집자",
@@ -55,7 +57,8 @@
     "voiceCn": "쑹위안위안",
     "voiceEn": "브리트니 라우다",
     "voiceJp": "타케타츠 아야나",
-    "voiceKr": "강새봄"
+    "voiceKr": "강새봄",
+    "nameCnPy": "nà nà lì"
   },
   "p03": {
     "ability": "유령 잡기 게임",
@@ -81,7 +84,9 @@
     "voiceCn": "차이수진",
     "voiceEn": "브리아나 니커바커",
     "voiceJp": "이토 미쿠",
-    "voiceKr": "김나율"
+    "voiceKr": "김나율",
+    "nameCnPy": "zǎo wù",
+    "nameJpRb": "さきり"
   },
   "p04": {
     "ability": "천 개의 날과 눈",
@@ -106,7 +111,8 @@
     "version": "최초 출시",
     "voiceCn": "천옌이",
     "voiceEn": "나탈리 반시스틴",
-    "voiceJp": "오오하라 사야카"
+    "voiceJp": "오오하라 사야카",
+    "nameCnPy": "dá fēn dì ěr"
   },
   "p05": {
     "ability": "안혼 미사",
@@ -140,7 +146,8 @@
     "voiceKr": "김보나",
     "zoom": 1.2,
     "zoomX": 57,
-    "zoomY": 30
+    "zoomY": 30,
+    "nameCnPy": "ān hún qǔ"
   },
   "p06": {
     "ability": "신의 대적자",
@@ -175,7 +182,8 @@
     "voiceCn": "페이즈잉",
     "voiceEn": "앤버 리 코너스",
     "voiceJp": "신도 케이",
-    "voiceKr": "조현정"
+    "voiceKr": "조현정",
+    "nameCnPy": "fǎ dì yà"
   },
   "p07": {
     "ability": "판결과 가을",
@@ -206,7 +214,9 @@
     "voiceCn": "쌍위쩌",
     "voiceEn": "그리핀 번",
     "voiceJp": "나카무라 유이치",
-    "voiceKr": "이명호"
+    "voiceKr": "이명호",
+    "nameCnPy": "bái cāng",
+    "nameJpRb": "ばいざん"
   },
   "p08": {
     "ability": "쇠락과 번영의 조례",
@@ -232,7 +242,9 @@
     "voiceCn": "장안치",
     "voiceEn": "바라카 메이",
     "voiceJp": "타나카 리에",
-    "voiceKr": "방시우"
+    "voiceKr": "방시우",
+    "nameCnPy": "jiǔ yuán",
+    "nameJpRb": "じょえん"
   },
   "p09": {
     "ability": "얽매인 방랑자",
@@ -258,7 +270,8 @@
     "voiceCn": "훙하이톈",
     "voiceEn": "알레그라 클라크",
     "voiceJp": "이치노세 카나",
-    "voiceKr": "이다은"
+    "voiceKr": "이다은",
+    "nameCnPy": "hā suǒ ěr"
   },
   "p10": {
     "ability": "이슬의 세계",
@@ -287,7 +300,8 @@
     "voiceCn": "쩌링",
     "voiceEn": "앨리스 히모라",
     "voiceJp": "코하라 코노미",
-    "voiceKr": "권다예"
+    "voiceKr": "권다예",
+    "nameCnPy": "xiǎo zī"
   },
   "p11": {
     "ability": "두이노의 비가",
@@ -317,7 +331,9 @@
     "voiceCn": "두칭칭",
     "voiceEn": "린지 셸퍼드",
     "voiceJp": "이토 시즈카",
-    "voiceKr": "이지현"
+    "voiceKr": "이지현",
+    "nameCnPy": "xún",
+    "nameJpRb": "ほとり"
   },
   "p12": {
     "ability": "피네간의 경야",
@@ -343,7 +359,8 @@
     "voiceCn": "쓰바이",
     "voiceEn": "케이시 몬질로",
     "voiceJp": "산페이 유코",
-    "voiceKr": "장채연"
+    "voiceKr": "장채연",
+    "nameCnPy": "āi dé jiā"
   },
   "p13": {
     "ability": "아야타나",
@@ -373,7 +390,8 @@
     "voiceCn": "왕위항",
     "voiceEn": "제이콩 크레이너",
     "voiceJp": "모리카와 토시유키",
-    "voiceKr": "심규혁"
+    "voiceKr": "심규혁",
+    "nameCnPy": "ā dé lè"
   },
   "p14": {
     "ability": "고양이 재채기",
@@ -404,7 +422,8 @@
     "voiceCn": "천위",
     "voiceEn": "브리아나 니커바커",
     "voiceJp": "키토 아카리",
-    "voiceKr": "성예원"
+    "voiceKr": "성예원",
+    "nameCnPy": "bò hé"
   },
   "p15": {
     "ability": "파우스트",
@@ -436,7 +455,8 @@
     "voiceCn": "류위쉬안",
     "voiceEn": "빌 버츠",
     "voiceJp": "스기타 토모카즈",
-    "voiceKr": "이동훈"
+    "voiceKr": "이동훈",
+    "nameCnPy": "yì"
   },
   "p16": {
     "ability": "기이한 은전",
@@ -466,7 +486,8 @@
     "voiceCn": "쑤쯔우",
     "voiceEn": "알렉시스 팁턴",
     "voiceJp": "이와미 마나카",
-    "voiceKr": "김가령"
+    "voiceKr": "김가령",
+    "nameCnPy": "hā ní yà"
   },
   "p17": {
     "ability": "태초에 천지를 분간할 수 있는 자는 아무도 없었다",
@@ -501,7 +522,8 @@
     "voiceCn": "간쯔치",
     "voiceEn": "릭 쿠마자와",
     "voiceJp": "코니시 카츠유키",
-    "voiceKr": "원종준"
+    "voiceKr": "원종준",
+    "nameCnPy": "kǎ è sī"
   },
   "p18": {
     "ability": "달밤의 적룡",
@@ -532,7 +554,9 @@
     "voiceCn": "탕샤팡",
     "voiceEn": "앤 얇코",
     "voiceJp": "타도코로 아즈사",
-    "voiceKr": "차영희"
+    "voiceKr": "차영희",
+    "nameCnPy": "zhēn hóng",
+    "nameJpRb": "しんく"
   },
   "p19": {
     "ability": "태아의 꿈",
@@ -568,7 +592,8 @@
     "voiceCn": "왕웨",
     "voiceEn": "레이철 르포어",
     "voiceJp": "히다카 리나",
-    "voiceKr": "이주은"
+    "voiceKr": "이주은",
+    "nameCnPy": "yī luò yī"
   },
   "p20": {
     "ability": "******",
@@ -599,7 +624,8 @@
     "voiceCn": "천장",
     "voiceEn": "크리스털 리",
     "voiceJp": "아마미야 소라",
-    "voiceKr": "손선영"
+    "voiceKr": "손선영",
+    "nameCnPy": "yè ěr mù"
   },
   "p21": {
     "ability": "이름 없는 별",
@@ -625,7 +651,9 @@
     "voiceCn": "천이쉬안",
     "voiceEn": "크리스티나 발렌주엘라",
     "voiceJp": "하세가와 이쿠미",
-    "voiceKr": "김하루"
+    "voiceKr": "김하루",
+    "nameCnPy": "míng yīn lǐn",
+    "nameJpRb": "あかね りん"
   },
   "p22": {
     "ability": "재앙을 되뇌는 새",
@@ -655,7 +683,8 @@
     "voiceCn": "징류",
     "voiceEn": "잔시 후인",
     "voiceJp": "노토 마미코",
-    "voiceKr": "문유정"
+    "voiceKr": "문유정",
+    "nameCnPy": "hēi yǔ"
   },
   "p23": {
     "ability": "혹란의 눈",
@@ -681,7 +710,9 @@
     "voiceCn": "천팅팅",
     "voiceEn": "스테퍼니 웡",
     "voiceJp": "이노우에 키쿠코",
-    "voiceKr": "허예은"
+    "voiceKr": "허예은",
+    "nameCnPy": "cán hóng",
+    "nameJpRb": "ざんこう"
   },
   "p24": {
     "ability": "텔레파시",
@@ -712,7 +743,8 @@
     "voiceCn": "후잉자, 훙하이톈",
     "voiceEn": "에미 로, 샐리 사피오티",
     "voiceJp": "오구라 유이, 무라세 미치요",
-    "voiceKr": "김서현, 김예림"
+    "voiceKr": "김서현, 김예림",
+    "nameCnPy": "líng kě"
   },
   "p25": {
     "ability": "청춘 콘플렉스",
@@ -738,7 +770,9 @@
     "voiceCn": "거쯔루이",
     "voiceEn": "키라 버클랜드",
     "voiceJp": "타카하시 카린",
-    "voiceKr": "정해은"
+    "voiceKr": "정해은",
+    "nameCnPy": "hǎi yuè",
+    "nameJpRb": "みつき"
   },
   "p26": {
     "affiliationPath": [
@@ -755,7 +789,8 @@
     "realNameCn": "绘莉·柯德莱茵",
     "realNameEn": "Ellie Cordelein",
     "realNameJp": "エリ・コルドレイン",
-    "version": "1.6"
+    "version": "1.6",
+    "nameCnPy": "huì lì"
   },
   "p27": {
     "affiliationPath": [
@@ -770,7 +805,8 @@
     "nameCn": "妮夏",
     "nameJp": "ニーシャ",
     "order": 26,
-    "version": "1.6"
+    "version": "1.6",
+    "nameCnPy": "nī xià"
   },
   "p28": {
     "ability": "마탄",
