@@ -296,6 +296,13 @@ body.dim #filters { position: relative; z-index: 35; }
   background: radial-gradient(#2a2c33, #15161b); box-shadow: 0 0 0 2px rgba(255, 255, 255, .12); transition: box-shadow .15s, color .15s; }
 .aw-btn svg { width: 52%; height: 52%; }
 .aw-btn:hover { color: #fff; }
+@keyframes awPop { 0% { transform: translate(-50%, -50%) scale(1); } 35% { transform: translate(-50%, -50%) scale(1.2); } 70% { transform: translate(-50%, -50%) scale(.95); } 100% { transform: translate(-50%, -50%) scale(1); } }
+@keyframes awShake { 0%, 100% { transform: translate(-50%, -50%); } 20% { transform: translate(calc(-50% - 6px), -50%) rotate(-6deg); } 40% { transform: translate(calc(-50% + 6px), -50%) rotate(6deg); } 60% { transform: translate(calc(-50% - 4px), -50%) rotate(-4deg); } 80% { transform: translate(calc(-50% + 4px), -50%) rotate(3deg); } }
+@keyframes awUnlock { 0% { transform: translate(-50%, -50%) scale(.8) rotate(-14deg); box-shadow: 0 0 0 0 var(--awc, var(--accent)); } 45% { transform: translate(-50%, -50%) scale(1.28) rotate(8deg); box-shadow: 0 0 0 14px rgba(255,255,255,0); } 100% { transform: translate(-50%, -50%) scale(1) rotate(0); box-shadow: 0 0 0 2px #fff, 0 0 12px var(--awc, var(--accent)); } }
+.aw-node.pop { animation: awPop .38s ease-out; }
+.aw-node.shake { animation: awShake .4s ease-in-out; }
+.aw-node.unlock { animation: awUnlock .55s cubic-bezier(.2, .9, .3, 1.2); }
+@media (prefers-reduced-motion: reduce) { .aw-node.pop, .aw-node.shake, .aw-node.unlock { animation: none; } }
 .aw-node.pend { box-shadow: 0 0 0 3px #fff, 0 0 14px var(--awc, var(--accent)); }
 .aw-node.next:not(.on) { box-shadow: 0 0 0 2px var(--awc, var(--accent)), 0 3px 8px rgba(0,0,0,.55); }
 .aw-btn.pick { color: #fff; box-shadow: 0 0 0 2px var(--awc, var(--accent)); }
@@ -542,6 +549,8 @@ body.vm-open { overflow: hidden; }
   #skillbox .sk-group + .sk-group { margin-top: 0; }
   #synbox { order: 9; grid-column: 1 / -1; }
   #filebox { order: 10; } #bond { order: 11; }
+  /* 각성: 아무것도 누르지 않았을 땐 가로를 꽉 채우되 양쪽 여백을 둡니다 */
+  .awaken .media-body:not(:has(.aw-panel:not([hidden]))) .aw-stage { max-width: none; width: calc(100% - 72px); }
   /* 각성: 활성화하면 효과 패널(각성 효과·공명 효과 탭)이 이미지 오른쪽에 나란히 표시됩니다 */
   .awaken .media-body:has(.aw-panel:not([hidden])) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 22px; align-items: start; }
   .awaken .media-body:has(.aw-panel:not([hidden])) .aw-stage { grid-column: 1; grid-row: 1; width: 100%; }
@@ -1339,10 +1348,11 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
     var nd = q('.aw-node'), bt = q('.aw-btn'), tab = q('[data-tab]'), act = q('.aw-act');
     if (!nd && !bt && !tab && !act) return;
     var id = awCur(); if (!id) return;
-    var st = awGet(id), n = awN(st);
+    var st = awGet(id), n = awN(st), animIdx = -1, animCls = '';
     if (nd) {
       var i = +nd.getAttribute('data-aw');
-      if (i > n) { awToast((n + 1) + '번 각성부터 위에서 아래로 차례로 열어 주세요'); return; }
+      if (i > n) { awToast((n + 1) + '번 각성부터 위에서 아래로 차례로 열어 주세요'); nd.classList.remove('shake'); void nd.offsetWidth; nd.classList.add('shake'); return; }
+      animIdx = i; animCls = 'pop';
       if (st.sel === i) { st.sel = null; }
       else { st.sel = i; st.tab = 'eff'; st.choice = st.icons[i]; if (st.choice === null) { for (var k = 0; k < 6; k++) if (st.icons.indexOf(k) < 0) { st.choice = k; break; } } }
     } else if (tab) {
@@ -1354,6 +1364,7 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
     } else if (act) {
       var s = st.sel, ch = st.choice, curIc = st.icons[s];
       if (s === null || ch === null) return;
+      animIdx = s; animCls = 'unlock';
       if (curIc === null) { st.icons[s] = ch; awToast('각성이 활성화되었습니다.'); }
       else if (ch === curIc) {
         if (s !== n - 1) { awToast('마지막으로 활성화한 단계만 해제할 수 있어요'); return; }
@@ -1361,6 +1372,10 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
       } else { st.icons[s] = ch; awToast('효과가 변경되었습니다.'); }
     }
     awSync();
+    if (animIdx >= 0) {
+      var an = document.querySelectorAll('#awaken .aw-node')[animIdx];
+      if (an) { an.classList.remove('pop', 'shake', 'unlock'); void an.offsetWidth; an.classList.add(animCls); an.addEventListener('animationend', function f() { an.classList.remove('pop', 'shake', 'unlock'); an.removeEventListener('animationend', f); }); }
+    }
     var skc = store.filter(function (x) { return x.id === awCur(); })[0]; if (skc) skUpdate(skc);
   }
   // ── 스킬 (각성 위) ──
