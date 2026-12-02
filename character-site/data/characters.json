@@ -9189,6 +9189,15 @@
     ],
     "resonance1": "친구이자 가족 — 「적자」 상태에서 「황금 곡식」 획득 효율이 추가로 50% 증가한다.",
     "resonance2": "귀향 — 치즈가 목표에게 피해를 주면, 목표의 빛속성 이능력 피해 저항을 10% 감소시킨다.",
+    "skillIcons": {
+      "bile": "/_blob/31996ddde99f7c8fc4f0ede91de86332",
+      "city": "/_blob/bf250f2543c3e2837ba4357dd5075df5",
+      "normal": "/_blob/45c3007d8b4fa3cdd918f5fc9c592b8e",
+      "ps0": "/_blob/a877a64d4a0f9dd3248de244989b0652",
+      "ps1": "/_blob/2d2aba2a736f74a7045b6b2ae8513688",
+      "support": "/_blob/fecadf17f8b98f229a02ad4c49a1dd08",
+      "ult": "/_blob/633a85c905104ffca12f7fd0cc2adda5"
+    },
     "skills": {
       "bile": {
         "coef": [
