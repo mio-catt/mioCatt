@@ -1561,7 +1561,7 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
       out += '<div class="bd-tabs" role="tablist"><button type="button" data-bdv="daily" class="' + (st.vt === 'daily' ? 'on' : '') + '">일상</button><button type="button" data-bdv="battle" class="' + (st.vt === 'battle' ? 'on' : '') + '">전투</button></div>';
       if (arr.length) {
         out += '<ul class="bd-list">' + arr.map(function (l, i) {
-          return '<li style="padding:0;border:0;background:none"><button type="button" class="bd-line' + (st.sel === i ? ' on' : '') + '" data-bdl="' + i + '"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>' + esc((l && l.title) || '대사 ' + (i + 1)) + '</button>' + (st.sel === i && l && l.text ? '<div class="bd-say" style="margin-top:6px"><b>' + esc(c.name || '') + '</b><p>' + esc(l.text) + '</p></div>' : '') + '</li>';
+          return '<li style="padding:0;border:0;background:none"><button type="button" class="bd-line' + (st.sel === i ? ' on' : '') + '" data-bdl="' + i + '"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>' + esc((l && l.title) || '대사 ' + (i + 1)) + '</button>' + (st.sel === i && l && l.text ? '<div class="bd-say" style="margin-top:6px"><p>' + esc(l.text) + '</p></div>' : '') + '</li>';
         }).join('') + '</ul>';
       } else out += '<p class="bd-none">아직 공개되지 않았어요.</p>';
       var cv = (c.voiceKr || '').trim();
@@ -1600,7 +1600,7 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
       '<button type="button" class="bd-card' + (st.tab === 'talk' ? ' on' : '') + '" data-bn="talk"><span class="sk-ic">' + BNI.talk + '</span>교류</button></div>';
     if (st.tab === 'info') {
       var role = (c.bondRole || '').trim(), tx = (c.bondText || '').trim();
-      if (role || tx) out += '<div class="bd-say" style="margin-top:12px">' + '<b>' + esc(c.name || '') + '</b>' + (role ? '<p style="font-weight:700;margin-bottom:6px">' + esc(role) + '</p>' : '') + (tx ? '<p>' + esc(tx) + '</p>' : '') + '</div>';
+      if (role || tx) out += '<div class="bd-say" style="margin-top:12px">' + (role ? '<p style="font-weight:700;margin-bottom:6px">' + esc(role) + '</p>' : '') + (tx ? '<p>' + esc(tx) + '</p>' : '') + '</div>';
       else out += '<p class="bd-none">아직 공개되지 않았어요.</p>';
     } else {
       var hg = c.hangout && typeof c.hangout === 'object' ? c.hangout : {}, cat = BNC.filter(function (x) { return x[0] === st.cat; })[0] || BNC[0], arr = Array.isArray(hg[cat[0]]) ? hg[cat[0]] : [];
