@@ -7225,7 +7225,15 @@
       "tips": [
         "일반적인 서포터로 활용할 경우에는 방어력 위주로 세팅하며, 패시브와 망할 인연 아크를 통해 붕괴 파티에서 활용할 경우에는 붕괴 옵션을 우선적으로 챙긴다."
       ]
-    }
+    },
+    "awakenIcons": [
+      "/_blob/6823c96cd9dc881857abcf5ebd4d8580",
+      "/_blob/e8be4a370e2d82cf198ce80f276f53aa",
+      "/_blob/296f78873a802b7fccb497b3249580b2",
+      "/_blob/949f7e8741fd4ebb865d51df4a83cac5",
+      "/_blob/4d58e8468fdcb104009ba6c92d023e48",
+      "/_blob/a43d2226a762eee1b6bc5293c8ba05bf"
+    ]
   },
   "p14": {
     "ability": "고양이 재채기",
