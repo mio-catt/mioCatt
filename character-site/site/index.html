@@ -3,6 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#070b16">
+<meta name="format-detection" content="telephone=no">
 <title>캐릭터 정보</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="style.css">
@@ -254,7 +257,9 @@
   }
   var savedTheme = null;
   try { savedTheme = localStorage.getItem('theme'); } catch (e) {}
-  applyTheme(savedTheme === 'dark');
+  var sysDark = false;
+  try { sysDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) {}
+  applyTheme(savedTheme === 'dark' || (savedTheme === null && sysDark));
   darkToggle.addEventListener('click', function () {
     var dark = darkToggle.getAttribute('aria-pressed') !== 'true';
     applyTheme(dark);
