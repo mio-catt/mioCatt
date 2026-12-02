@@ -998,6 +998,12 @@
         "text": "「창조의 꽃」이 레모라 상태의 목표 명중 시, 현재 출전한 캐릭터가 울트에너지를 10만큼 추가로 획득한다.",
         "role": "강화"
       }
+    ],
+    "videos": [
+      {
+        "title": "캐릭터 쇼케이스 · 엘림",
+        "url": "https://www.youtube.com/watch?v=MK4bIOILTHM"
+      }
     ]
   },
   "p21": {
@@ -1046,6 +1052,11 @@
       {
         "title": "캐릭터 쇼케이스 · 아카네 린",
         "url": "https://www.youtube.com/watch?v=SXUIicY-g2c"
+      },
+      {
+        "title": "아카네 린 캐릭터 PV (Short Ver.1)",
+        "url": "https://www.youtube.com/shorts/I9m_AygxWYk",
+        "type": "short"
       }
     ]
   },
@@ -1094,6 +1105,12 @@
         "type": "디스코드",
         "text": "목표에 노바와 스코치 효과가 모두 적용 중일 때, 붕괴 수치를 일정 비율 차감한다."
       }
+    ],
+    "videos": [
+      {
+        "title": "레이븐 캐릭터 애니메이션 · 구세주의 향연",
+        "url": "https://www.youtube.com/watch?v=rn7p0yAm00I"
+      }
     ]
   },
   "p23": {
@@ -1136,6 +1153,12 @@
       {
         "type": "디스코드",
         "text": "목표에 노바와 스코치 효과가 모두 적용 중일 때, 붕괴 수치를 일정 비율 차감한다."
+      }
+    ],
+    "videos": [
+      {
+        "title": "잔홍 캐릭터 애니메이션 · 영혼의 색",
+        "url": "https://www.youtube.com/watch?v=j9puYrNOeQE"
       }
     ]
   },
@@ -1183,6 +1206,12 @@
       {
         "type": "차지",
         "text": "「창조의 꽃」이 레모라 상태의 목표 명중 시, 현재 출전한 캐릭터가 울트에너지를 10만큼 추가로 획득한다."
+      }
+    ],
+    "videos": [
+      {
+        "title": "헤테로 실록 · 링코 코스튬 전시",
+        "url": "https://www.youtube.com/watch?v=ln3fhJWFeMA"
       }
     ]
   },

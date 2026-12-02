@@ -340,6 +340,16 @@ body.vm-open { overflow: hidden; }
 .vframe { text-decoration: none; }
 .vcopy { margin-top: 6px; padding: 4px 12px; border-radius: 999px; border: 1px solid #b6bcc7; background: transparent; color: inherit; font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; }
 :root[data-theme="dark"] .vcopy { border-color: #3a4256; }
+.mv-tabs { display: flex; gap: 6px; margin: 0 0 10px; padding: 4px; border-radius: 999px; background: #dfe2e8; max-width: 360px; }
+.mv-tabs button { flex: 1; border: 0; border-radius: 999px; padding: 6px 0; background: none; font: inherit; font-weight: 700; font-size: .88rem; color: #484d59; cursor: pointer; }
+.mv-tabs button.on { background: #2a2b30; color: #fff; }
+.mv-none { margin: 4px 0 10px; color: #6a7080; font-size: .9rem; }
+.mv.short { flex-basis: min(46%, 200px); }
+.mv.short .vframe { aspect-ratio: 9 / 16; }
+:root[data-theme="dark"] .mv-tabs { background: #11141b; }
+:root[data-theme="dark"] .mv-tabs button { color: #aab2c4; }
+:root[data-theme="dark"] .mv-tabs button.on { background: #2f3647; color: #fff; }
+:root[data-theme="dark"] .mv-none { color: #98a0b3; }
 .vyt { position: absolute; right: 10px; bottom: 8px; padding: 3px 9px; border-radius: 999px; background: rgba(0,0,0,.65); color: #fff; font-size: .72rem; font-weight: 700; pointer-events: none; }
 .vframe iframe { width: 100%; height: 100%; border: 0; display: block; }
 .vplay { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: rgba(0, 0, 0, .68); box-shadow: 0 0 0 2px rgba(255,255,255,.7); }
@@ -933,15 +943,17 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
       if (!v) return '';
       var url = safeUrl(v.url);
       if (!url) return '';
-      var t = v.title ? esc(v.title) : '영상', id = ytId(url), body;
-      if (id) body = '<a class="vframe" href="https://www.youtube.com/watch?v=' + id + '" target="_blank" rel="noopener noreferrer" aria-label="' + t + ' YouTube에서 보기"><img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" referrerpolicy="no-referrer" data-id="' + id + '" onerror="ytThumbFail(this)"><span class="vplay"></span><span class="vyt">YouTube에서 보기 ↗</span></a><button type="button" class="vcopy" data-copy="https://www.youtube.com/watch?v=' + id + '">링크 복사</button>';
+      var t = v.title ? esc(v.title) : '영상', id = ytId(url), body, kind = (v.type === 'short' || /youtube\.com\/shorts\//.test(url)) ? 'short' : 'long', yl = id ? (kind === 'short' ? 'https://www.youtube.com/shorts/' : 'https://www.youtube.com/watch?v=') + id : '';
+      if (id) body = '<a class="vframe" href="' + yl + '" target="_blank" rel="noopener noreferrer" aria-label="' + t + ' YouTube에서 보기"><img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" referrerpolicy="no-referrer" data-id="' + id + '" onerror="ytThumbFail(this)"><span class="vplay"></span><span class="vyt">YouTube에서 보기 ↗</span></a><button type="button" class="vcopy" data-copy="' + yl + '">링크 복사</button>';
       else if (/^\/_blob\//.test(url) || /\.(mp4|webm|mov)(\?|$)/i.test(url)) body = '<button type="button" class="vframe" data-vid="' + esc(url) + '" aria-label="' + t + ' 재생"><video src="' + esc(url) + '#t=0.1" preload="metadata" muted playsinline></video><span class="vplay"></span></button>';
       else body = '<a class="vlink" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(url) + '</a>';
-      return '<div class="mv"><p class="vt">' + t + '</p>' + body + '</div>';
+      return '<div class="mv' + (kind === 'short' ? ' short' : '') + '" data-kind="' + kind + '"><p class="vt">' + t + '</p>' + body + '</div>';
     }).join('');
     // 영상이 아직 없으면 빈 칸만 보여줍니다(좌우로 넘기는 자리).
     var empty = '<div class="mv"><div class="vframe empty"></div></div>';
     return '<h3>영상 모음</h3><div class="media-body">' +
+      '<div class="mv-tabs" role="tablist" aria-label="영상 종류"><button type="button" class="on" data-vf="all">전체</button><button type="button" data-vf="long">롱폼</button><button type="button" data-vf="short">숏츠</button></div>' +
+      '<p class="mv-none" hidden>해당하는 영상이 아직 없어요.</p>' +
       '<div class="media-scroller"><button type="button" class="m-arrow prev" data-dir="-1" aria-label="이전 영상">&#8249;</button>' +
       '<div class="media-list" id="media-list">' + (items || empty + empty + empty) + '</div>' +
       '<button type="button" class="m-arrow next" data-dir="1" aria-label="다음 영상">&#8250;</button></div></div>';
@@ -1557,6 +1569,19 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
     var u = b.getAttribute('data-copy'), done = function () { var o = b.textContent; b.textContent = '복사됨!'; setTimeout(function () { b.textContent = o; }, 1500); };
     var fb = function () { var t = document.createElement('textarea'); t.value = u; t.style.cssText = 'position:fixed;opacity:0'; document.body.appendChild(t); t.select(); try { document.execCommand('copy'); done(); } catch (x) { window.prompt('링크를 복사하세요', u); } t.remove(); };
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, fb); else fb();
+  });
+
+  // 영상 모음 필터: 전체 / 롱폼 / 숏츠
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.mv-tabs button'); if (!b) return;
+    var box = b.closest('.media-body'), f = b.getAttribute('data-vf'), n = 0;
+    Array.prototype.forEach.call(box.querySelectorAll('.mv-tabs button'), function (x) { x.classList.toggle('on', x === b); });
+    var list = box.querySelector('.media-list'), items = list.querySelectorAll('.mv[data-kind]');
+    Array.prototype.forEach.call(items, function (m) { var show = f === 'all' || m.getAttribute('data-kind') === f; m.hidden = !show; if (show) n++; });
+    var emp = list.querySelector('.mv:not([data-kind])');
+    box.querySelector('.mv-none').hidden = !(items.length && n === 0);
+    list.hidden = items.length > 0 && n === 0; box.querySelector('.m-arrow.prev').hidden = box.querySelector('.m-arrow.next').hidden = list.hidden;
+    list.scrollLeft = 0;
   });
 </script>
 </body>
