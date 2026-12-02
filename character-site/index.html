@@ -838,7 +838,7 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
   function artHtml(c, card) {
     // 일반 캐릭터는 image(파일명 *_image), 제로처럼 목록/상세가 다른 경우는 listImage(*_listImage) / detailimagefh(*_detailimagefh)를 사용
     var src = card ? (c.listImage || c.image) : (c.detailimagefh || c.image);
-    var ok = typeof src === 'string' && /^(\/_blob\/|data:image\/)/.test(src);
+    var ok = typeof src === 'string' && /^(\/_blob\/|assets\/|data:image\/)/.test(src);
     return '<div class="art"' + artStyle(c) + '>' + (ok ? '<img src="' + esc(src) + '" alt="' + esc(c.name) + '">' : '') + '</div>';
   }
   function nameHtml(c) { return c.name ? esc(c.name) : '<span class="ph"></span>'; }
@@ -942,7 +942,7 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
 
   // ── 영상 모음 / 테마곡 ──
   // 캐릭터 데이터 항목: videos = [{ title: 'PV', url: '유튜브 링크 또는 영상 파일(/_blob/...)' }, ...], themeUrl = '음원 파일 주소(/_blob/... 또는 https://...)', themeTitle = '곡 제목'
-  function safeUrl(u) { return typeof u === 'string' && /^(https:\/\/|\/_blob\/)/.test(u) ? u : ''; }
+  function safeUrl(u) { return typeof u === 'string' && /^(https:\/\/|\/_blob\/|assets\/)/.test(u) ? u : ''; }
   // 썸네일: 한 주소가 막히면 다른 주소로 차례로 시도
   window.ytThumbFail = function (im) {
     var id = im.getAttribute('data-id'), n = +(im.getAttribute('data-n') || 0), alt = ['https://img.youtube.com/vi/' + id + '/hqdefault.jpg', 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg', 'https://i.ytimg.com/vi_webp/' + id + '/hqdefault.webp'];
@@ -1512,11 +1512,19 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
   var cl = window.claude;
   if (cl && cl.use) {
     cl.use('db').then(function (db) {
-      if (!db) return fail();
-      db.collection('characters').onSnapshot(onData, fail);
-    }, fail);
+      if (!db) return loadStatic();
+      db.collection('characters').onSnapshot(onData, loadStatic);
+    }, loadStatic);
   } else {
-    fail();
+    loadStatic();
+  }
+  // 아티팩트 밖(GitHub Pages 등)에서는 data/characters.json 을 읽어 같은 화면을 보여 줍니다.
+  function loadStatic() {
+    fetch('data/characters.json').then(function (r) { return r.json(); }).then(function (obj) {
+      var txt = JSON.stringify(obj).replace(/\/_blob\/([0-9a-f]{32})/g, 'assets/$1.webp');
+      obj = JSON.parse(txt);
+      onData({ docs: Object.keys(obj).map(function (id) { return { id: id, data: function () { return obj[id]; } }; }) });
+    }).catch(fail);
   }
 
   // 다크 모드: 상단 설정 버튼에서 켜고 끌 수 있고, 선택은 이 브라우저에 기억됩니다.
