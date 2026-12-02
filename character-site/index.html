@@ -1099,6 +1099,7 @@ input, select, textarea { font-size: max(16px, 1em); }
 .mini { position: relative; }
 .new-tag { position: absolute; top: 6px; right: 6px; z-index: 3; padding: 1px 6px 2px; border-radius: 999px; font-size: .6rem; font-weight: 800; line-height: 1.25; letter-spacing: .01em; color: #2a1800; background: linear-gradient(135deg, #ffe45c, #ffb62e); border: 1px solid #fff3b0; box-shadow: 0 2px 8px rgba(255, 170, 30, .55), 0 0 0 1px rgba(120, 70, 0, .35); pointer-events: none; text-shadow: 0 1px 0 rgba(255, 255, 255, .35); }
 @media (forced-colors: active) { .new-tag { forced-color-adjust: none; } }
+.rerun-tag { color: #00222b; background: linear-gradient(135deg, #8ff6ff, #3fd0e6); border-color: #d9fcff; box-shadow: 0 2px 8px rgba(40, 200, 230, .5), 0 0 0 1px rgba(0, 70, 90, .35); text-shadow: 0 1px 0 rgba(255, 255, 255, .35); }
 </style>
 </head>
 <body>
@@ -1347,12 +1348,18 @@ input, select, textarea { font-size: max(16px, 1em); }
     Object.keys(CALD).sort().forEach(function (v) { if (calDay(cY(CALD[v].period[0])) <= t) best = v; });
     return best;
   }
-  var CUR_VER = '', CUR_DAY = 0;
-  function isNewChar(c) { var d = bnToday(); if (d !== CUR_DAY) { CUR_DAY = d; CUR_VER = curVer(); } return !!CUR_VER && String(c.version || '').trim() === CUR_VER; }
+  var CUR_VER = '', CUR_DAY = 0, RERUN = {};
+  function curSync() {
+    var d = bnToday(); if (d === CUR_DAY) return; CUR_DAY = d; CUR_VER = curVer(); RERUN = {};
+    (CUR_VER && CALD[CUR_VER] ? CALD[CUR_VER].ev : []).forEach(function (x) { if (x[0] !== 'c') return; var m = /\(([^)]+)\)\s*$/.exec(x[1]); if (m) RERUN[m[1]] = 1; });
+  }
+  function isNewChar(c) { curSync(); return !!CUR_VER && String(c.version || '').trim() === CUR_VER; }
+  // 이전 버전에 나온 캐릭터가 이번 버전 픽업에 다시 나오면 복각
+  function isRerun(c) { curSync(); return !isNewChar(c) && !!c.name && !!RERUN[c.name]; }
   function cardHtml(c) {
-    var nw = isNewChar(c);
-    return '<a class="mini' + (fresh[c.id] ? ' new' : '') + (nw ? ' is-new' : '') + '" href="#character-' + esc(c.id) + '" aria-label="' +
-      esc(c.name || '캐릭터') + (nw ? ' (신규 캐릭터)' : '') + ' 상세 보기">' + (nw ? '<span class="new-tag" aria-hidden="true">New!</span>' : '') + artHtml(c, true) +
+    var nw = isNewChar(c), rr = !nw && isRerun(c);
+    return '<a class="mini' + (fresh[c.id] ? ' new' : '') + (nw ? ' is-new' : '') + (rr ? ' is-rerun' : '') + '" href="#character-' + esc(c.id) + '" aria-label="' +
+      esc(c.name || '캐릭터') + (nw ? ' (신규 캐릭터)' : rr ? ' (복각)' : '') + ' 상세 보기">' + (nw ? '<span class="new-tag" aria-hidden="true">New!</span>' : rr ? '<span class="new-tag rerun-tag" aria-hidden="true">복각</span>' : '') + artHtml(c, true) +
       '<div class="mini-head"><span class="avatar">' + iconSvg(c.element) + '</span><div class="mini-txt"><div class="nm">' + nameHtml(c) + '</div>' +
       (c.nameAlt ? '<div class="sub">' + esc(c.nameAlt) + '</div>' : '') + '</div></div></a>';
   }
@@ -2518,7 +2525,7 @@ input, select, textarea { font-size: max(16px, 1em); }
     ver.forEach(function (v) {
       CALD[v].ev.forEach(function (x) {
         var st = x[2], en = x[3]; if (bnD(en) < t || bnD(st) > t + 21) return;
-        if (x[0] === 'c') { var ch = bnFind(x[1]); out.push({ k: 0, tag: '신규 캐릭터', title: (ch ? ch.name : x[1].replace(/\s*\(.*$/, '')) + ' 픽업', sub: x[1].replace(/\s*\(.*$/, '') + ' · ' + v + ' 버전', when: bnWhen(st, en, t), href: ch ? '#character-' + ch.id : '#calendar', art: ch }); }
+        if (x[0] === 'c') { var ch = bnFind(x[1]); out.push({ k: 0, tag: ch && isRerun(ch) ? '복각' : '신규 캐릭터', title: (ch ? ch.name : x[1].replace(/\s*\(.*$/, '')) + ' 픽업', sub: x[1].replace(/\s*\(.*$/, '') + ' · ' + v + ' 버전', when: bnWhen(st, en, t), href: ch ? '#character-' + ch.id : '#calendar', art: ch }); }
         else if (x[0] === 'e' && bnD(st) <= t + 7) out.push({ k: 2, tag: '이벤트', title: x[1], sub: v + ' 버전 이벤트', when: bnWhen(st, en, t), href: '#calendar' });
       });
     });
