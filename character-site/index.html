@@ -145,6 +145,18 @@ body.dim #filters { position: relative; z-index: 35; }
 .cal-vers button { font: inherit; font-size: .9rem; padding: 6px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); cursor: pointer; }
 .cal-vers button.on { background: var(--accent); border-color: var(--accent); color: #04121a; font-weight: 700; }
 .cal-empty { color: var(--muted); padding: 24px 0; margin: 0; }
+.cal-per { margin: 0 0 10px; font-size: .95rem; } .cal-per span { color: var(--muted); font-size: .8rem; }
+.cal-day.out { opacity: .55; }
+.cal-ev.vb { white-space: normal; line-height: 1.35; font-size: .7rem; }
+.cal-ev.end { opacity: .6; font-weight: 500; }
+.cal-h3 { margin: 28px 0 10px; font-size: 1rem; }
+.cal-gantt { border: 1px solid var(--line); background: var(--surface); }
+.cg-grp { padding: 8px 12px; font-size: .8rem; font-weight: 700; border-top: 1px solid var(--line); background: var(--surface2); } .cg-grp:first-child { border-top: 0; } .cg-grp span { color: var(--c); }
+.cg-row { display: grid; grid-template-columns: minmax(0, 1.3fr) 92px minmax(0, 2fr); gap: 10px; align-items: center; padding: 6px 12px; border-top: 1px solid var(--line); font-size: .86rem; }
+.cg-n { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cg-r { color: var(--muted); font-size: .78rem; white-space: nowrap; }
+.cg-t { position: relative; height: 12px; border-radius: 6px; background: rgba(128, 140, 170, .16); } .cg-t i { position: absolute; top: 0; bottom: 0; border-radius: 6px; background: var(--c); }
+@media (max-width: 600px) { .cg-row { grid-template-columns: minmax(0, 1fr) 74px; } .cg-t { grid-column: 1 / -1; } }
+
 .cal-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 0 0 14px; padding: 0; list-style: none; font-size: .88rem; }
 .cal-legend li { display: flex; align-items: center; gap: 8px; }
 .cal-legend i { display: inline-block; width: 14px; height: 14px; border-radius: 3px; background: var(--c); }
@@ -1509,14 +1521,65 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
   }
 
 
-  // 버전 캘린더 일정 (중섭 / 그 외 서버)
-  var CAL = [{ ver: '1.5', servers: [
-    { name: '중섭', start: '2026-11-05', end: '2026-12-17', color: '#d8397f' },
-    { name: '그 외 서버', start: '2026-11-11', end: '2026-12-23', color: '#1f8fb0' } ] }];
+  // 버전 캘린더 일정 — 모든 시간은 공식 캘린더 기준(UTC+8). t: c=캐릭터 픽업, e=버전 이벤트, m=커뮤니티 이벤트, p=상시 이벤트
+  var CALT = { c: ['캐릭터 이벤트', '#d8397f'], e: ['버전 이벤트', '#1f8fb0'], m: ['커뮤니티 이벤트', '#b8801a'], p: ['상시 이벤트(궤도 너머)', '#4c9a6a'] };
+  var CALD = {
+    '1.0': { period: ['4/29', '6/3'], ev: [
+      ['c', '초대 가주 넘버원 (나나리)', '4/29', '5/13'], ['c', '달빛 한 잔 (호토리)', '5/13', '6/3'],
+      ['m', '민트의 휴일 (교환 코드 사용 기한)', '5/13', '5/13'], ['e', '제로 동행', '5/13', '5/27'], ['e', '순찰 작전 행동', '5/27', '6/3'] ] },
+    '1.1': { period: ['6/3', '7/8'], ev: [
+      ['c', '단꿈에서 깨어날 때 (라크리모사)', '6/3', '6/24'], ['c', '돌아올 수 없는 길 (카오스)', '6/24', '7/8'],
+      ['e', '광란의 질주', '6/3', '7/8'], ['e', '시즌 선물', '6/3', '7/8'], ['e', '인기글 굽는 중', '6/3', '7/8'], ['e', '무법 레이싱', '6/3', '7/8'],
+      ['e', '13일간의 단잠', '6/3', '7/8'], ['e', '해오름섬 여행기', '6/3', '7/8'], ['e', '파이트 토너먼트', '6/24', '7/8'], ['e', '시련의 연회', '6/18', '7/8'],
+      ['e', '폰즈 러시', '6/8', '6/15'], ['e', '픽셀 대방출', '6/26', '7/3'], ['m', '라크리모사, 좋은 사람!', '6/3', '6/9'],
+      ['p', '새벽의 고리', '6/4', '6/18'], ['p', '포효의 고리', '6/18', '7/2'], ['p', '어둠의 고리', '7/2', '7/16'] ] },
+    '1.2': { period: ['7/8', '8/19'], ev: [
+      ['c', '뚱틀 녈 (신쿠)', '7/8', '7/29'], ['c', '생명선 (일로이)', '7/29', '8/19'],
+      ['e', '여름 특별 선물', '7/8', '8/19'], ['e', '시즌 선물', '7/8', '8/19'], ['e', '훼손된 네온 〈블라인드 박스〉', '7/8', '8/19'], ['e', '999일 야화', '7/8', '8/19'],
+      ['e', '아슬아슬 숨바꼭질', '7/17', '8/19'], ['e', '땅땅땅', '7/29', '8/19'], ['e', '어획 대작전', '8/3', '8/19'], ['e', '워런 카드 뒤집기', '8/5', '8/19'],
+      ['e', '활력제 충전', '7/13', '7/20'], ['e', '골드러시 대작전', '7/20', '8/3'], ['e', '픽셀 대방출', '8/3', '8/10'], ['e', '폰즈 러시', '8/10', '8/17'],
+      ['m', '신쿠와 함께 맛집 탐방', '7/8', '7/14'],
+      ['p', '들불의 고리', '7/16', '7/30'], ['p', '격랑의 고리', '7/30', '8/13'], ['p', '달빛의 고리', '8/13', '8/27'] ] },
+    '1.3': { period: ['8/19', '9/30'], ev: [
+      ['c', '현혹의 그림자 (잔홍)', '8/19', '9/9'], ['c', '초대 가주 넘버원 (나나리)', '8/19', '9/9'], ['c', '주파수 로밍 중! (링코)', '9/9', '9/30'], ['c', '달빛 한 잔 (호토리)', '9/9', '9/30'],
+      ['e', '시즌 선물', '8/19', '9/30'], ['e', '배구 스타', '8/19', '9/30'], ['e', '파도를 가르는 질주', '8/19', '9/30'], ['e', '시련의 연회', '8/19', '9/30'],
+      ['e', '난파선 보물찾기', '8/28', '9/30'], ['e', '궤도 너머의 메아리', '9/9', '9/30'], ['e', '산들바람 속 라이딩', '9/17', '9/30'],
+      ['e', '활력제 충전', '8/24', '8/31'], ['e', '골드러시 대작전', '8/31', '9/14'], ['e', '픽셀 대방출', '9/14', '9/21'], ['e', '폰즈 러시', '9/21', '9/28'],
+      ['m', '환상 간파 챌린지', '8/19', '8/24'],
+      ['p', '불빛의 고리', '8/27', '9/10'], ['p', '속삭임의 고리', '9/10', '9/24'], ['p', '별빛의 고리', '9/24', '10/8'] ] },
+    '1.4': { period: ['9/30', '11/11'], ev: [
+      ['c', '예언의 마지막 순간 (레이븐)', '9/30', '10/21'], ['c', '단꿈에서 깨어날 때 (라크리모사)', '9/30', '10/21'], ['c', '찬란한 별 (아카네 린)', '10/21', '11/11'],
+      ['e', '「푸카 페스티벌」 특별 선물', '9/30', '11/11'], ['e', '시즌 선물', '9/30', '11/11'], ['e', '푸카 파라다이스 여행기', '9/30', '11/11'], ['e', '심층 탐사', '9/30', '11/11'],
+      ['e', '숯덩이의 보물', '10/8', '11/11'], ['e', '바삭! 황금 더블 크런치', '10/21', '11/11'], ['e', '푸카 카드 뒤집기', '10/29', '11/11'],
+      ['e', '활력제 충전', '10/5', '10/19'], ['e', '픽셀 대방출', '10/19', '10/26'], ['e', '골드러시 대작전', '10/26', '11/9'],
+      ['m', '레이븐의 초대장', '9/30', '11/11'],
+      ['p', '석양의 고리', '10/8', '10/22'], ['p', '청명의 고리', '10/22', '11/5'], ['p', '빛살의 고리', '11/5', '11/19'] ] },
+    '1.5': { period: ['11/5', '12/23'], servers: [
+      { name: '중섭', start: '11/5', end: '12/17', color: '#d8397f' },
+      { name: '그 외 서버', start: '11/11', end: '12/23', color: '#1f8fb0' } ], ev: [
+      ['c', '디지털 드림 (엘림)', '11/11', '12/2'], ['c', '뚱틀 녈 (신쿠)', '11/11', '12/2'], ['c', '오프라인 알고리즘 (Exe)', '12/2', '12/23'], ['c', '돌아올 수 없는 길 (카오스)', '12/2', '12/23'],
+      ['e', '시즌 선물', '11/11', '12/23'], ['e', '시련의 연회', '11/11', '12/23'], ['e', '시티 익스프레스', '11/11', '12/23'], ['e', '탄탄대로', '11/19', '12/23'],
+      ['e', '어획 대작전', '11/23', '12/23'], ['e', '시티 오너', '12/2', '12/23'], ['e', '기상천외 카드 뒤집기', '12/10', '12/23'],
+      ['e', '픽셀 대방출', '11/16', '11/23'], ['e', '골드러시 대작전', '11/23', '12/7'], ['e', '폰즈 러시', '12/7', '12/14'],
+      ['m', '엘림과의 통화', '11/11', '11/17'],
+      ['p', '서리의 고리', '11/19', '12/3'], ['p', '구름의 고리', '12/3', '12/17'], ['p', '마음의 고리', '12/17', '12/31'] ] }
+  };
   var CALV = [['1.n', ['1.0', '1.1', '1.2', '1.3', '1.4', '1.5', '1.6']], ['2.n', ['2.0']]];
   var calVer = '1.5', calMonth = null;
+  function cY(md) { return '2026-' + (+md.split('/')[0] < 10 ? '0' : '') + md.split('/')[0] + '-' + (+md.split('/')[1] < 10 ? '0' : '') + md.split('/')[1]; }
   function calKey(y, m, d) { return y + '-' + (m < 9 ? '0' : '') + (m + 1) + '-' + (d < 10 ? '0' : '') + d; }
   function calLabel(k) { return +k.slice(5, 7) + '.' + (+k.slice(8, 10) < 10 ? '0' : '') + (+k.slice(8, 10)); }
+  function calDay(k) { return Math.round(Date.UTC(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10)) / 86400000); }
+  var CALVL = ['1.0', '1.1', '1.2', '1.3', '1.4', '1.5', '1.6', '2.0'];
+  // 버전 경계 칸: 종료일이면 "버전 종료" + 다음 버전 "업데이트 시작"(2줄), 시작일이면 "버전 업데이트 시작"(이전 버전 종료일과 같으면 2줄)
+  function calBound(k, st, en, ver) {
+    var i = CALVL.indexOf(ver), prev = i > 0 ? CALVL[i - 1] : '', next = i >= 0 && i < CALVL.length - 1 ? CALVL[i + 1] : '', L = [];
+    var pd = prev && CALD[prev] ? cY(CALD[prev].period[1]) : '';
+    if (k === st && pd === k) L.push(prev + ' 버전 종료');
+    if (k === st) L.push(ver + ' 버전 업데이트 시작');
+    if (k === en) { L.push(ver + ' 버전 종료'); if (next) L.push(next + ' 버전 업데이트 시작'); }
+    return L;
+  }
   function calRender() {
     var box = $('cal-box'); if (!box) return;
     var verBar = '<div class="cal-vers">';
@@ -1526,32 +1589,53 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
       verBar += '</div>';
     });
     verBar += '</div>';
-    var CALS = CAL.filter(function (v) { return v.ver === calVer; });
-    if (!CALS.length) { box.innerHTML = verBar + '<p class="cal-empty">' + calVer + ' 버전 일정이 아직 없어요.</p>'; return; }
-    var all = []; CALS.forEach(function (v) { v.servers.forEach(function (sv) { all.push({ ver: v.ver, sv: sv }); }); });
-    var first = all.reduce(function (a, x) { return x.sv.start < a ? x.sv.start : a; }, '9999');
-    var last = all.reduce(function (a, x) { return x.sv.end > a ? x.sv.end : a; }, '0000');
-    var minM = +first.slice(0, 4) * 12 + (+first.slice(5, 7) - 1), maxM = +last.slice(0, 4) * 12 + (+last.slice(5, 7) - 1);
-    if (calMonth === null) { var n = new Date(), cur = n.getFullYear() * 12 + n.getMonth(); calMonth = Math.min(Math.max(cur, minM), maxM); }
+    var D = CALD[calVer];
+    if (!D) { box.innerHTML = verBar + '<p class="cal-empty">' + calVer + ' 버전 일정이 아직 없어요.</p>'; return; }
+    var evs = D.ev.map(function (x) { return { t: x[0], n: x[1], s: cY(x[2]), e: cY(x[3]) }; });
+    var svs = (D.servers || []).map(function (x) { return { name: x.name, s: cY(x.start), e: cY(x.end), color: x.color }; });
+    var ps = cY(D.period[0]), pe = cY(D.period[1]);
+    var minM = +ps.slice(0, 4) * 12 + (+ps.slice(5, 7) - 1), maxM = +pe.slice(0, 4) * 12 + (+pe.slice(5, 7) - 1);
+    evs.forEach(function (x) { var m2 = +x.e.slice(0, 4) * 12 + (+x.e.slice(5, 7) - 1); if (m2 > maxM) maxM = m2; });
+    if (calMonth === null || calMonth < minM || calMonth > maxM) { var n = new Date(), cur = n.getFullYear() * 12 + n.getMonth(); calMonth = Math.min(Math.max(cur, minM), maxM); }
     var y = Math.floor(calMonth / 12), m = calMonth % 12, dow = new Date(y, m, 1).getDay(), dim = new Date(y, m + 1, 0).getDate();
     var td = new Date(), todayK = calKey(td.getFullYear(), td.getMonth(), td.getDate());
-    var out = verBar + '<ul class="cal-legend">';
-    CALS.forEach(function (v) { v.servers.forEach(function (sv) { out += '<li><i style="--c:' + sv.color + '"></i><span><b>' + esc(v.ver) + ' ' + esc(sv.name) + '</b> ' + calLabel(sv.start) + ' ~ ' + calLabel(sv.end) + '</span></li>'; }); });
+    var out = verBar + '<p class="cal-per"><b>' + calVer + ' 버전</b> ' + calLabel(ps) + ' ~ ' + calLabel(pe) + ' <span>(UTC+8 기준)</span></p><ul class="cal-legend">';
+    svs.forEach(function (sv) { out += '<li><i style="--c:' + sv.color + '"></i><span><b>' + calVer + ' ' + esc(sv.name) + '</b> ' + calLabel(sv.s) + ' ~ ' + calLabel(sv.e) + '</span></li>'; });
+    Object.keys(CALT).forEach(function (k) { if (evs.some(function (x) { return x.t === k; })) out += '<li><i style="--c:' + CALT[k][1] + '"></i><span>' + CALT[k][0] + '</span></li>'; });
     out += '</ul><div class="cal-nav"><button type="button" data-cal="-1" aria-label="이전 달"' + (calMonth <= minM ? ' disabled' : '') + '>&#8249;</button><h3>' + y + '년 ' + (m + 1) + '월</h3><button type="button" data-cal="1" aria-label="다음 달"' + (calMonth >= maxM ? ' disabled' : '') + '>&#8250;</button></div><div class="cal-grid">';
     ['일', '월', '화', '수', '목', '금', '토'].forEach(function (d) { out += '<div class="cal-dow">' + d + '</div>'; });
     var i, cells = Math.ceil((dow + dim) / 7) * 7;
     for (i = 0; i < cells; i++) {
-      var d = i - dow + 1, ok = d >= 1 && d <= dim;
-      if (!ok) { out += '<div class="cal-day off"></div>'; continue; }
-      var k = calKey(y, m, d), w = (i % 7);
-      out += '<div class="cal-day' + (w === 0 ? ' sun' : w === 6 ? ' sat' : '') + (k === todayK ? ' today' : '') + '"><div class="cal-n">' + d + '</div>';
-      all.forEach(function (x) {
-        if (k < x.sv.start || k > x.sv.end) { if (all.some(function (o) { return k >= o.sv.start && k <= o.sv.end; })) out += '<span class="cal-ev" style="visibility:hidden">·</span>'; return; }
-        var tag = k === x.sv.start ? x.sv.name + ' 시작' : k === x.sv.end ? x.sv.name + ' 종료' : '';
-        out += '<span class="cal-ev' + (tag ? '' : ' mid') + '" style="--c:' + x.sv.color + '"' + (tag ? ' title="' + esc(x.ver + ' ' + tag) + '"' : '') + '>' + (tag ? esc(tag) : '·') + '</span>';
+      var d = i - dow + 1;
+      if (d < 1 || d > dim) { out += '<div class="cal-day off"></div>'; continue; }
+      var k = calKey(y, m, d), w = i % 7;
+      out += '<div class="cal-day' + (w === 0 ? ' sun' : w === 6 ? ' sat' : '') + (k === todayK ? ' today' : '') + (k >= ps && k <= pe ? '' : ' out') + '"><div class="cal-n">' + d + '</div>';
+      svs.forEach(function (sv) {
+        if (k < sv.s || k > sv.e) { if (svs.some(function (o) { return k >= o.s && k <= o.e; })) out += '<span class="cal-ev" style="visibility:hidden">·</span>'; return; }
+        var bl = calBound(k, sv.s, sv.e, calVer);
+        out += '<span class="cal-ev' + (bl.length ? ' vb' : ' mid') + '" style="--c:' + sv.color + '" title="' + esc(sv.name) + '">' + (bl.length ? bl.map(esc).join('<br>') : '·') + '</span>';
+      });
+      if (!svs.length) { var bl2 = calBound(k, ps, pe, calVer); if (bl2.length) out += '<span class="cal-ev vb" style="--c:#6a6fd0">' + bl2.map(esc).join('<br>') + '</span>'; }
+      evs.forEach(function (x) {
+        var tag = k === x.s ? x.n : k === x.e ? x.n + ' 종료' : '';
+        if (!tag || (x.s === x.e && k !== x.s)) return;
+        out += '<span class="cal-ev ' + (k === x.s ? '' : 'end') + '" style="--c:' + CALT[x.t][1] + '" title="' + esc(tag) + '">' + esc(tag) + '</span>';
       });
       out += '</div>';
     }
+    out += '</div>';
+    // 전체 일정 막대표
+    var tot = Math.max(1, calDay(pe) - calDay(ps) + 1), p0 = calDay(ps);
+    var ext = evs.reduce(function (a, x) { return Math.max(a, calDay(x.e)); }, calDay(pe)), span = ext - p0 + 1;
+    out += '<h3 class="cal-h3">전체 일정</h3><div class="cal-gantt">';
+    Object.keys(CALT).forEach(function (kk) {
+      var rows = evs.filter(function (x) { return x.t === kk; }); if (!rows.length) return;
+      out += '<div class="cg-grp"><span style="--c:' + CALT[kk][1] + '">' + CALT[kk][0] + '</span></div>';
+      rows.forEach(function (x) {
+        var l = (calDay(x.s) - p0) / span * 100, wd = Math.max((calDay(x.e) - calDay(x.s) + 1) / span * 100, 1.2);
+        out += '<div class="cg-row"><div class="cg-n">' + esc(x.n) + '</div><div class="cg-r">' + (x.s === x.e ? calLabel(x.s) : calLabel(x.s) + ' ~ ' + calLabel(x.e)) + '</div><div class="cg-t"><i style="--c:' + CALT[kk][1] + ';left:' + l.toFixed(2) + '%;width:' + wd.toFixed(2) + '%"></i></div></div>';
+      });
+    });
     box.innerHTML = out + '</div>';
   }
   document.addEventListener('click', function (e) { var vb = e.target.closest && e.target.closest('[data-calv]'); if (vb) { calVer = vb.getAttribute('data-calv'); calMonth = null; calRender(); return; } var b = e.target.closest && e.target.closest('[data-cal]'); if (!b || b.disabled) return; calMonth += +b.getAttribute('data-cal'); calRender(); });
