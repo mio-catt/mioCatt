@@ -212,6 +212,16 @@ body.dim #filters { position: relative; z-index: 35; }
 .aw-node.on { background: radial-gradient(var(--awc, var(--accent)), var(--awd, #0aa5c2)); color: #101218; box-shadow: 0 0 0 2px #fff, 0 0 12px var(--awc, var(--accent)); }
 .aw-no { position: absolute; left: -4%; top: -6%; width: 34%; aspect-ratio: 1; border-radius: 50%; background: #fff; color: #15161b; font-size: clamp(.45rem, 1.6vw, .72rem); font-weight: 800; display: grid; place-items: center; box-shadow: 0 0 0 2px #15161b; }
 .aw-hint { margin: 12px 0 0; text-align: center; color: #aab3c9; font-size: .82rem; } .aw-hint b { color: var(--accent); }
+.aw-sec { margin-top: 14px; padding: 12px 14px 14px; border-radius: 12px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .12); }
+.aw-sec.res { border-color: var(--awc, var(--accent2)); background: rgba(255, 255, 255, .03); }
+.aw-sec h4 { margin: 0 0 10px; font-size: .88rem; letter-spacing: .06em; color: #cfd6ea; display: flex; align-items: center; gap: 8px; }
+.aw-sec h4::before { content: ""; width: 4px; height: 14px; border-radius: 2px; background: var(--awc, var(--accent)); }
+.aw-eff { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.aw-eff li { display: flex; gap: 10px; align-items: flex-start; padding: 8px 10px; border-radius: 8px; background: rgba(255, 255, 255, .07); color: #e9eefc; }
+.aw-eff li.none { background: none; padding: 2px 0; color: #8f98b0; font-size: .85rem; }
+.aw-eff p { margin: 0; font-size: .9rem; line-height: 1.5; }
+.aw-en { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: .75rem; font-weight: 800; color: #101218; background: var(--awc, var(--accent)); }
+.aw-sec .aw-res { margin-top: 0; }
 .aw-res { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
 .aw-r { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; color: #e9eefc;
   background: linear-gradient(90deg, rgba(0, 229, 255, .16), rgba(255, 255, 255, .06)); border-left: 3px solid var(--awc, var(--accent2)); }
@@ -675,10 +685,12 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
   // 각성 데이터 항목: awakenImage = '이미지 주소', resonance1 = '첫 번째 공명 효과 설명', resonance2 = '두 번째 공명 효과 설명'
   // 자물쇠 6개를 눌러 해금합니다: 3개 해금 → 첫 번째 공명 효과, 6개 모두 해금 → 두 번째 공명 효과 (해금 상태는 이 화면에서만 유지)
   var LOCK = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z"/></svg>';
-  var awState = {};
+  var awState = {}, awEffects = [];
+  // 각성 데이터 항목(추가): awakenEffects = ['1단계 각성 효과', '2단계 ...', ... 최대 6개] — 해금한 단계의 효과가 아래에 차례로 쌓입니다.
   function awCur() { var m = /^character-(.+)$/.exec(location.hash.slice(1)); return m ? m[1] : ''; }
   function awakenHtml(c) {
     var img = safeUrl(c.awakenImage);
+    awEffects = Array.isArray(c.awakenEffects) ? c.awakenEffects : [];
     var W = 1240, H = 795, cx = 470, cy = 397, r = 290, ang = [250, 222, 194, 166, 138, 110], dots = '', pts = [];
     for (var i = 0; i < 6; i++) {
       var px = cx + r * Math.cos(ang[i] * Math.PI / 180), py = cy + r * Math.sin(ang[i] * Math.PI / 180); pts.push([px, py]);
@@ -698,7 +710,8 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
       '<svg class="aw-arc" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true"><path d="M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1) + ' A' + r + ' ' + r + ' 0 0 0 ' + pts[5][0].toFixed(1) + ' ' + pts[5][1].toFixed(1) + '" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round"/></svg>' +
       dots + '</div>' +
       '<p class="aw-hint">자물쇠를 눌러 해금해 보세요 · 해금 <b id="aw-cnt">0 / 6</b></p>' +
-      '<div class="aw-res">' + res('aw-r1', 1, ['첫 번째 공명 효과', c.resonance1]) + res('aw-r2', 2, ['두 번째 공명 효과', c.resonance2]) + '</div></div>';
+      '<div class="aw-sec"><h4>각성 효과</h4><ul class="aw-eff" id="aw-eff"></ul></div>' +
+      '<div class="aw-sec res" id="aw-sec-res" hidden><h4>공명 효과</h4><div class="aw-res">' + res('aw-r1', 1, ['첫 번째 공명 효과', c.resonance1]) + res('aw-r2', 2, ['두 번째 공명 효과', c.resonance2]) + '</div></div></div>';
   }
   function awSync() {
     var id = awCur(), st = awState[id] || [], n = st.filter(Boolean).length;
@@ -710,6 +723,13 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
       nodes[i].setAttribute('aria-label', '각성 ' + (i + 1) + (on ? ' (해금됨)' : ' (잠김)'));
       nodes[i].innerHTML = '<span class="aw-no">' + (i + 1) + '</span>' + (on ? '<b>' + (i + 1) + '</b>' : LOCK);
     }
+    var eff = $('aw-eff');
+    if (eff) {
+      var li = '';
+      for (var k = 0; k < 6; k++) if (st[k]) li += '<li><span class="aw-en">' + (k + 1) + '</span><p>' + (awEffects[k] ? esc(awEffects[k]) : '아직 공개되지 않았어요.') + '</p></li>';
+      eff.innerHTML = li || '<li class="none">자물쇠를 해금할 때마다 각성 효과가 하나씩 쌓여요.</li>';
+    }
+    if ($('aw-sec-res')) $('aw-sec-res').hidden = n < 3;
     var r1 = $('aw-r1'), r2 = $('aw-r2'), cnt = $('aw-cnt');
     if (r1) r1.hidden = n < 3;
     if (r2) r2.hidden = n < 6;
