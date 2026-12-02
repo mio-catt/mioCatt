@@ -1553,8 +1553,9 @@ body.has-player { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
   function themeUpdate(c) {
     if (!c) { bgm.pause(); curTheme = ''; player.hidden = true; document.body.classList.remove('has-player'); return; }
     var url = safeUrl(c.themeUrl);
+    if (!url) { bgm.pause(); curTheme = ''; bgm.removeAttribute('src'); player.hidden = true; document.body.classList.remove('has-player'); return; }
     player.hidden = false; document.body.classList.add('has-player');
-    player.classList.toggle('empty', !url);
+    player.classList.remove('empty');
     var lk = load_('bgmLike|' + c.id) || '';
     $('pl-like').setAttribute('aria-pressed', lk === 'up' ? 'true' : 'false'); $('pl-dislike').setAttribute('aria-pressed', lk === 'down' ? 'true' : 'false');
     var cv = safeUrl(c.themeCover) || (c.listImage && /^(\/_blob\/|assets\/)/.test(c.listImage) ? c.listImage : '');
