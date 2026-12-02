@@ -8084,6 +8084,15 @@
           "title": "선물 수령·IV"
         }
       ]
+    },
+    "skillIcons": {
+      "normal": "assets/03fc1a9287f7be035ffb20b9e2cc3468.webp",
+      "bile": "assets/4712faade6f04ff6c4a2e321a1a7831a.webp",
+      "ult": "assets/49d3b30c9f00ddd69acf837590909154.webp",
+      "support": "assets/546cfeb855f95669e08c8634d9e7b1b6.webp",
+      "ps0": "assets/1cc8d64469515815e6127048652d9ba6.webp",
+      "ps1": "assets/6d983170718af40ee46bfb40c3247260.webp",
+      "city": "assets/98f021c7562908227f618e8197f0c90d.webp"
     }
   },
   "p09": {
