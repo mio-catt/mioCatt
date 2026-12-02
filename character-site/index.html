@@ -440,9 +440,9 @@ body.vm-open { overflow: hidden; }
 .vframe { text-decoration: none; }
 .vcopy { margin-top: 6px; padding: 4px 12px; border-radius: 999px; border: 1px solid #b6bcc7; background: transparent; color: inherit; font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; }
 :root[data-theme="dark"] .vcopy { border-color: #3a4256; }
-.mv-tabs { display: flex; gap: 6px; margin: 0 0 10px; padding: 4px; border-radius: 999px; background: #dfe2e8; max-width: 360px; }
-.mv-tabs button { flex: 1; border: 0; border-radius: 999px; padding: 6px 0; background: none; font: inherit; font-weight: 700; font-size: .88rem; color: #484d59; cursor: pointer; }
-.mv-tabs button.on { background: #2a2b30; color: #fff; }
+.mv-tabs, .sk-tabs { display: flex; gap: 6px; margin: 0 0 10px; padding: 4px; border-radius: 999px; background: #dfe2e8; max-width: 360px; }
+.mv-tabs button, .sk-tabs button { flex: 1; border: 0; border-radius: 999px; padding: 6px 0; background: none; font: inherit; font-weight: 700; font-size: .88rem; color: #484d59; cursor: pointer; }
+.mv-tabs button.on, .sk-tabs button.on { background: #2a2b30; color: #fff; }
 .mv-none { margin: 4px 0 10px; color: #6a7080; font-size: .9rem; }
 #media-list.fixh .mv { flex: 0 0 auto; }
 #media-list.fixh .mv .vframe { height: 220px; width: auto; aspect-ratio: 16 / 9; }
@@ -457,9 +457,9 @@ body.vm-open { overflow: hidden; }
 .mv.short .vyt { font-size: .64rem; white-space: nowrap; right: 6px; padding: 3px 7px; }
 .mv.short { flex-basis: min(46%, 200px); }
 .mv.short .vframe { aspect-ratio: 9 / 16; }
-:root[data-theme="dark"] .mv-tabs { background: #11141b; }
-:root[data-theme="dark"] .mv-tabs button { color: #aab2c4; }
-:root[data-theme="dark"] .mv-tabs button.on { background: #2f3647; color: #fff; }
+:root[data-theme="dark"] .mv-tabs, :root[data-theme="dark"] .sk-tabs { background: #11141b; }
+:root[data-theme="dark"] .mv-tabs button, :root[data-theme="dark"] .sk-tabs button { color: #aab2c4; }
+:root[data-theme="dark"] .mv-tabs button.on, :root[data-theme="dark"] .sk-tabs button.on { background: #2f3647; color: #fff; }
 :root[data-theme="dark"] .mv-none { color: #98a0b3; }
 .vyt { position: absolute; right: 10px; bottom: 8px; padding: 3px 9px; border-radius: 999px; background: rgba(0,0,0,.65); color: #fff; font-size: .72rem; font-weight: 700; pointer-events: none; }
 .vframe iframe { width: 100%; height: 100%; border: 0; display: block; }
@@ -1113,15 +1113,21 @@ body.has-player { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
   // 스킨 데이터 항목: skins = [{ title: '스킨 이름', image: '/_blob/... 또는 https://...' }, ...]
   function skinsHtml(c) {
     var list = Array.isArray(c.skins) ? c.skins : [];
+    var MS = ' · 남성 제로', hasM = false;
     var items = list.map(function (v) {
       if (typeof v === 'string') v = { image: v };
       var img = v ? safeUrl(v.image) : '';
       if (!img) return '';
-      var t = v.title ? esc(v.title) : '스킨';
-      return '<div class="mv sk"><p class="vt">' + t + '</p><button type="button" class="vframe skf" data-skin="' + esc(img) + '" aria-label="' + t + ' 크게 보기"><img src="' + esc(img) + '" alt="' + t + '" loading="lazy" referrerpolicy="no-referrer"></button></div>';
+      var raw = v.title ? String(v.title) : '스킨';
+      var male = v.gender === 'm' || raw.slice(-MS.length) === MS;
+      if (male) { hasM = true; if (raw.slice(-MS.length) === MS) raw = raw.slice(0, -MS.length); }
+      var t = esc(raw);
+      return '<div class="mv sk" data-sg="' + (male ? 'm' : 'f') + '"' + (male ? ' hidden' : '') + '><p class="vt">' + t + '</p><button type="button" class="vframe skf" data-skin="' + esc(img) + '" aria-label="' + t + ' 크게 보기"><img src="' + esc(img) + '" alt="' + t + '" loading="lazy" referrerpolicy="no-referrer"></button></div>';
     }).join('');
     var empty = '<div class="mv sk"><div class="vframe skf empty"></div></div>';
-    return '<h3>스킨</h3><div class="media-body"><div class="media-scroller">' +
+    var tabs = hasM ? '<div class="sk-tabs" role="tablist" aria-label="성별 선택"><button type="button" class="on" data-sg="f">여성</button><button type="button" data-sg="m">남성</button></div>' : '';
+    if (hasM) { items = list.length ? items : ''; }
+    return '<h3>스킨</h3><div class="media-body">' + tabs + '<div class="media-scroller">' +
       '<button type="button" class="m-arrow prev" data-dir="-1" aria-label="이전 스킨">&#8249;</button>' +
       '<div class="media-list">' + (items || empty + empty + empty + empty) + '</div>' +
       '<button type="button" class="m-arrow next" data-dir="1" aria-label="다음 스킨">&#8250;</button></div></div>';
@@ -1959,6 +1965,14 @@ body.has-player { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
     list.hidden = items.length > 0 && n === 0; box.querySelector('.m-arrow.prev').hidden = box.querySelector('.m-arrow.next').hidden = list.hidden;
     list.classList.toggle('fixh', f === 'all');
     list.scrollLeft = 0;
+  });
+  // 스킨 성별 필터: 여성 / 남성
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('.sk-tabs button'); if (!b) return;
+    var box = b.closest('.media-body'), g = b.getAttribute('data-sg');
+    Array.prototype.forEach.call(box.querySelectorAll('.sk-tabs button'), function (x) { x.classList.toggle('on', x === b); });
+    Array.prototype.forEach.call(box.querySelectorAll('.mv[data-sg]'), function (m) { m.hidden = m.getAttribute('data-sg') !== g; });
+    box.querySelector('.media-list').scrollLeft = 0;
   });
 </script>
 </body>
