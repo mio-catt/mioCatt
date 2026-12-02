@@ -348,7 +348,7 @@ body.dim #filters { position: relative; z-index: 35; }
 .sk-ctl button { width: 30px; height: 30px; border-radius: 50%; border: 0; background: #2a2b30; color: #fff; font-size: 1.1rem; line-height: 1; cursor: pointer; display: grid; place-items: center; padding: 0; }
 .sk-ctl button:disabled { opacity: .3; cursor: not-allowed; }
 .sk-lv { min-width: 3.4em; text-align: center; font-weight: 800; font-size: .88rem; font-variant-numeric: tabular-nums; } .sk-lv.up, .sk-lv.up small { color: #2f9e44; } .sk-lv small { font-weight: 600; color: #6a7080; margin-left: 1px; }
-.sk-tx { margin: 8px 0 0; padding-top: 8px; border-top: 1px dashed #cdd1d9; font-size: .9rem; line-height: 1.55; color: #292d36; }
+.sk-tx { white-space: pre-line; margin: 8px 0 0; padding-top: 8px; border-top: 1px dashed #cdd1d9; font-size: .9rem; line-height: 1.55; color: #292d36; }
 .sk-tx.none { color: #6a7080; }
 .sk-v { color: #0a7a85; font-weight: 800; }
 @keyframes skbump { 0% { background: #cfeff2; transform: scale(1.01); } 100% { background: #f4f5f8; transform: none; } }
@@ -1257,6 +1257,8 @@ body.has-player { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
       });
       out += '</div>';
     });
+    var ps = Array.isArray(c.passives) ? c.passives : [];
+    if (ps.length) { out += '<div class="sk-group"><h4>패시브</h4>'; ps.forEach(function (p) { if (!p) return; out += '<div class="sk-row"><div class="sk-top"><span class="sk-ic">' + SKI.support + '</span><div class="sk-nm"><b>' + esc(p.name || '패시브') + '</b><em>패시브 스킬</em></div></div>' + (p.text ? '<p class="sk-tx">' + esc(p.text) + '</p>' : '') + '</div>'; }); out += '</div>'; }
     var tr = c.trait, tn = '', tt = '';
     if (typeof tr === 'string') tt = tr.trim(); else if (tr && typeof tr === 'object') { tn = String(tr.name || '').trim(); tt = String(tr.text || '').trim(); }
     if (tn || tt) out += '<div class="sk-group"><h4>캐릭터 특성</h4><div class="sk-row"><div class="sk-top"><span class="sk-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><div class="sk-nm"><b>' + esc(tn || '캐릭터 특성') + '</b></div></div>' + (tt ? '<p class="sk-tx">' + esc(tt) + '</p>' : '') + '</div></div>';
