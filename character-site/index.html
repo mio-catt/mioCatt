@@ -349,16 +349,15 @@ body.vm-open { overflow: hidden; }
 #media-list.fixh .mv.short .vframe { aspect-ratio: 9 / 16; }
 #media-list.fixh .mv .vframe.empty { width: 340px; }
 #media-list.fixh .mv .vt { max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.vd { position: absolute; right: 10px; bottom: 8px; padding: 3px 9px; border-radius: 999px; background: rgba(0,0,0,.65); color: #fff; font-size: .72rem; font-weight: 700; pointer-events: none; white-space: nowrap; }
-.mv.short .vd { right: 6px; font-size: .64rem; padding: 3px 7px; }
-.mv.short .vyt { font-size: .64rem; white-space: nowrap; left: 6px; padding: 3px 7px; }
+.vd { display: block; margin-top: 4px; text-align: right; font-size: .76rem; font-weight: 400; opacity: .75; white-space: nowrap; }
+.mv.short .vyt { font-size: .64rem; white-space: nowrap; right: 6px; padding: 3px 7px; }
 .mv.short { flex-basis: min(46%, 200px); }
 .mv.short .vframe { aspect-ratio: 9 / 16; }
 :root[data-theme="dark"] .mv-tabs { background: #11141b; }
 :root[data-theme="dark"] .mv-tabs button { color: #aab2c4; }
 :root[data-theme="dark"] .mv-tabs button.on { background: #2f3647; color: #fff; }
 :root[data-theme="dark"] .mv-none { color: #98a0b3; }
-.vyt { position: absolute; left: 10px; bottom: 8px; padding: 3px 9px; border-radius: 999px; background: rgba(0,0,0,.65); color: #fff; font-size: .72rem; font-weight: 700; pointer-events: none; }
+.vyt { position: absolute; right: 10px; bottom: 8px; padding: 3px 9px; border-radius: 999px; background: rgba(0,0,0,.65); color: #fff; font-size: .72rem; font-weight: 700; pointer-events: none; }
 .vframe iframe { width: 100%; height: 100%; border: 0; display: block; }
 .vplay { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: rgba(0, 0, 0, .68); box-shadow: 0 0 0 2px rgba(255,255,255,.7); }
 .vplay::after { content: ""; position: absolute; left: 21px; top: 15px; border-left: 18px solid #fff; border-top: 12px solid transparent; border-bottom: 12px solid transparent; }
@@ -955,7 +954,7 @@ body.has-player { padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
       var url = safeUrl(v.url);
       if (!url) return '';
       var t = v.title ? esc(v.title) : '영상', id = ytId(url), body, kind = (v.type === 'short' || /youtube\.com\/shorts\//.test(url)) ? 'short' : 'long', yl = id ? (kind === 'short' ? 'https://www.youtube.com/shorts/' : 'https://www.youtube.com/watch?v=') + id : '';
-      if (id) body = '<a class="vframe" href="' + yl + '" target="_blank" rel="noopener noreferrer" aria-label="' + t + ' YouTube에서 보기"><img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" referrerpolicy="no-referrer" data-id="' + id + '" onerror="ytThumbFail(this)"><span class="vplay"></span><span class="vyt">YouTube에서 보기 ↗</span>' + (v.date ? '<span class="vd">' + esc(String(v.date).replace('T', ' ').slice(0, 16)) + '</span>' : '') + '</a><button type="button" class="vcopy" data-copy="' + yl + '">링크 복사</button>';
+      if (id) body = '<a class="vframe" href="' + yl + '" target="_blank" rel="noopener noreferrer" aria-label="' + t + ' YouTube에서 보기"><img src="https://i.ytimg.com/vi/' + id + '/hqdefault.jpg" alt="" referrerpolicy="no-referrer" data-id="' + id + '" onerror="ytThumbFail(this)"><span class="vplay"></span><span class="vyt">YouTube에서 보기 ↗</span></a>' + (v.date ? '<span class="vd">' + esc(String(v.date).replace('T', ' ').slice(0, 16)) + '</span>' : '') + '<button type="button" class="vcopy" data-copy="' + yl + '">링크 복사</button>';
       else if (/^\/_blob\//.test(url) || /\.(mp4|webm|mov)(\?|$)/i.test(url)) body = '<button type="button" class="vframe" data-vid="' + esc(url) + '" aria-label="' + t + ' 재생"><video src="' + esc(url) + '#t=0.1" preload="metadata" muted playsinline></video><span class="vplay"></span></button>';
       else body = '<a class="vlink" href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(url) + '</a>';
       return '<div class="mv' + (kind === 'short' ? ' short' : '') + '" data-kind="' + kind + '"><p class="vt">' + t + '</p>' + body + '</div>';
