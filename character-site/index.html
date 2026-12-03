@@ -1193,6 +1193,9 @@ input, select, textarea { font-size: max(16px, 1em); }
 .vm-wrap.postm .vm-stage.img img { max-height: 34vh; }
 .vm-wrap.postm .vm-info { max-height: 38vh; }
 .gal-chip.zero { opacity: .5; }
+.gal-new { position: absolute; top: 8px; right: 8px; z-index: 3; width: 11px; height: 11px; border-radius: 50%; background: #ff2d3d; box-shadow: 0 0 0 2px rgba(255,255,255,.9), 0 0 0 0 rgba(255,45,61,.6); animation: galNew 1.8s ease-out infinite; }
+@keyframes galNew { 0% { box-shadow: 0 0 0 2px rgba(255,255,255,.9), 0 0 0 0 rgba(255,45,61,.6); } 70% { box-shadow: 0 0 0 2px rgba(255,255,255,.9), 0 0 0 9px rgba(255,45,61,0); } 100% { box-shadow: 0 0 0 2px rgba(255,255,255,.9), 0 0 0 0 rgba(255,45,61,0); } }
+@media (prefers-reduced-motion: reduce) { .gal-new { animation: none; } }
 </style>
 </head>
 <body>
@@ -2533,6 +2536,13 @@ input, select, textarea { font-size: max(16px, 1em); }
     if (/(^|\.)bsky\.app$/.test(h)) return 'Bluesky'; if (/arca\.live$/.test(h)) return '아카라이브'; if (/youtube\.com$|youtu\.be$/.test(h)) return 'YouTube'; return h;
   }
   // X 게시글 미리보기 이미지: 게시글 주소로 공개 미리보기 서비스(api.fxtwitter.com)에서 사진 주소를 받아 보여 줍니다(이미지를 저장하지 않고 원본 주소를 그대로 사용).
+  // 게시일(글 번호에서 계산한 시각)로부터 24시간 이내면 새 글
+  function postTs(u, date) {
+    var m = /\/status\/(\d{10,20})/.exec(u || '');
+    try { if (m && typeof BigInt === 'function') return Number((BigInt(m[1]) >> BigInt(22)) + BigInt(1288834974657)); } catch (e) {}
+    var t = Date.parse((date || '') + 'T00:00:00+09:00'); return isNaN(t) ? 0 : t;
+  }
+  function isFreshPost(x) { var t = postTs(x.url, x.date); return t > 0 && Date.now() - t >= 0 && Date.now() - t < 86400000; }
   function xKey(u) { var m = /^https:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,15})\/status\/(\d+)/i.exec(u || ''); return m ? m[1] + '/status/' + m[2] : ''; }
   function thumbOf(u) { return /pbs\.twimg\.com\/media\//.test(u) && u.indexOf('?') < 0 ? u + '?name=small' : u; }
   function largeOf(u) { return /pbs\.twimg\.com\/media\//.test(u) && u.indexOf('?') < 0 ? u + '?name=large' : u; }
@@ -2589,7 +2599,7 @@ input, select, textarea { font-size: max(16px, 1em); }
   function galRender() {
     var box = $('gal-box'); if (!box) return;
     var skins = galSkins(), ills = galIllusts(), items = galTab === 'ill' ? ills : skins;
-    var sig = galTab + '|' + galFilter + '|' + skins.length + '|' + ills.length + '|' + (skins[0] ? skins[0].img : '');
+    var sig = galTab + '|' + galFilter + '|' + Math.floor(Date.now() / 60000) + '|' + skins.length + '|' + ills.length + '|' + (skins[0] ? skins[0].img : '');
     if (sig === galSig) return; galSig = sig;
     var tabs = '<div class="gal-tabs" role="tablist" aria-label="갤러리 분류"><button type="button" role="tab" class="gal-tab' + (galTab === 'skin' ? ' on' : '') + '" data-gt-tab="skin" aria-selected="' + (galTab === 'skin') + '">스킨 <i>' + skins.length + '</i></button><button type="button" role="tab" class="gal-tab' + (galTab === 'ill' ? ' on' : '') + '" data-gt-tab="ill" aria-selected="' + (galTab === 'ill') + '">일러스트 <i>' + ills.length + '</i></button></div>';
     if (!items.length) {
@@ -2616,7 +2626,7 @@ input, select, textarea { font-size: max(16px, 1em); }
       cards = shown.map(function (x) {
         var cap = (x.artist ? esc(x.artist) : '@' + esc((/x\.com\/([^\/]+)/i.exec(x.url) || [0, ''])[1]));
         return '<figure class="gal-it gal-il"><button type="button" class="gal-th gal-ilb" data-ill="1" data-link="' + esc(x.url) + '" data-img="' + esc(x.img) + '" data-xk="' + esc(xKey(x.url)) + '" data-gt="' + esc((x.name ? x.name + ' · ' : '') + x.title) + '" data-cap="' + esc(x.site + ' · ' + (x.artist || '')) + '" data-date="' + esc(x.date) + '" data-tx="' + esc(x.text) + '" data-acct="' + esc(x.account) + '" aria-label="' + esc(x.title) + ' 크게 보기">' +
-          '<span class="gal-ph" aria-hidden="true"><b>' + (x.site === 'X' ? '𝕏' : esc(x.site.charAt(0))) + '</b><em>' + esc(x.site) + '</em></span>' +
+          (isFreshPost(x) ? '<span class="gal-new" role="img" aria-label="새 글" title="새 글 (게시 후 24시간)"></span>' : '') + '<span class="gal-ph" aria-hidden="true"><b>' + (x.site === 'X' ? '𝕏' : esc(x.site.charAt(0))) + '</b><em>' + esc(x.site) + '</em></span>' +
           (x.img ? '<img src="' + esc(thumbOf(x.img)) + '" alt="' + esc(x.title) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '</button>' +
           '<figcaption><b>' + esc(x.title) + '</b><span>' + (x.name ? '<i class="lp-ch">' + esc(x.name) + '</i> ' : '') + (x.date ? esc(x.date.replace(/-/g, '.')) + ' · ' : '') + cap + '</span></figcaption></figure>';
       }).join('');
