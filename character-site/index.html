@@ -1228,6 +1228,13 @@ input, select, textarea { font-size: max(16px, 1em); }
 .bn-hero .bn-txt { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 .bn-dd { position: absolute; top: 12px; right: 12px; z-index: 1; padding: 4px 14px; border-radius: 999px; background: #e9c27c; border: 1px solid #fff0cc; color: #3a1620; font-weight: 800; font-size: .95rem; font-variant-numeric: tabular-nums; box-shadow: 0 2px 10px rgba(20,4,14,.45); }
 @media (min-width: 768px) { .bn-hero { aspect-ratio: auto; height: 380px; min-height: 0; padding: 0; } .bn-hero .bn-bg { object-position: 40% 12%; } .bn-dd { top: 18px; right: 64px; font-size: 1.05rem; padding: 5px 18px; } }
+/* 픽업 캐릭터: 별도 칸 없이 배너 배경에 투명도를 줘서 깔기 / 배너 높이 낮춤 */
+.bn-slide { isolation: isolate; }
+.bn-char { position: absolute; top: 0; right: 0; width: 62%; height: 100%; object-fit: cover; object-position: center 14%; opacity: .42; z-index: -1; pointer-events: none; -webkit-mask-image: linear-gradient(to left, #000 30%, transparent 100%); mask-image: linear-gradient(to left, #000 30%, transparent 100%); }
+.bn-slide { min-height: 112px; padding-top: 16px; padding-bottom: 28px; }
+.bn-hero { aspect-ratio: 2.2 / 1; min-height: 0; padding: 0; }
+.bn-hero .bn-bg { object-position: 40% 24%; }
+@media (min-width: 768px) { .bn-slide { min-height: 128px; padding: 18px 64px 30px; } .bn-char { width: 48%; } .bn-hero { aspect-ratio: auto; height: 340px; min-height: 0; padding: 0; } .bn-hero .bn-bg { object-position: 40% 32%; } }
 </style>
 </head>
 <body>
@@ -2905,7 +2912,7 @@ input, select, textarea { font-size: max(16px, 1em); }
     bx.hidden = false; bx.style.setProperty('--bn-ms', BN_MS + 'ms');
     var multi = items.length > 1;
     bx.innerHTML = '<div class="bn-track" tabindex="0" aria-live="off">' + items.map(function (x, i) {
-      var art = x.art ? (function () { var src = x.art.listImage || x.art.image; return /^(\/_blob\/|assets\/|data:image\/)/.test(src || '') ? '<span class="bn-art"><img loading="lazy" decoding="async" src="' + esc(src) + '" alt=""></span>' : ''; })() : '';
+      var art = x.art ? (function () { var src = x.art.listImage || x.art.image; return /^(\/_blob\/|assets\/|data:image\/)/.test(src || '') ? '<img class="bn-char" loading="lazy" decoding="async" src="' + esc(src) + '" alt="">' : ''; })() : '';
       var ext = /^https:\/\//.test(x.href);
       return '<a class="bn-slide bn-t' + (x.hot ? 'h' : (x.k < 0 ? 3 : x.k)) + (x.hot ? ' bn-hot' : '') + (x.hero ? ' bn-hero' : '') + '" href="' + esc(x.href) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + ' role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' / ' + items.length + '"><span class="bn-txt"><span class="bn-tag">' + (x.hot ? '<i class="bn-bolt" aria-hidden="true">!</i>' : '') + esc(x.tag) + '</span><h3 class="bn-title">' + esc(x.title) + '</h3><p class="bn-sub">' + (x.sub ? esc(x.sub) + (x.when ? ' · ' : '') : '') + x.when + '</p></span>' + art + (x.hero ? '<span class="bn-dd" aria-hidden="true">' + x.when.replace(/<[^>]+>/g, '') + '</span>' : '') + (x.cta ? '<span class="bn-cta"><svg class="bn-yt" viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><rect width="28" height="20" rx="6"></rect><path d="M11.3 5.6v8.8L19 10z"></path></svg><span>' + esc(x.cta) + '</span></span>' : '') + (x.hero ? '<img class="bn-bg" src="' + esc(x.img) + '" alt="" decoding="async">' : '') + '</a>';
     }).join('') + '</div>' + (multi ? '<button type="button" class="bn-arrow l" aria-label="이전 배너">‹</button><button type="button" class="bn-arrow r" aria-label="다음 배너">›</button><div class="bn-ctl">' + items.map(function (x, i) { return '<button type="button" class="bn-dot" aria-label="' + (i + 1) + '번 배너"></button>'; }).join('') + '</div><div class="bn-prog"><i></i></div>' : '');
