@@ -257,6 +257,15 @@ body.dim #filters { position: relative; z-index: 35; }
 .vframe video { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
 .vmodal { position: fixed; inset: 0; z-index: 120; display: flex; align-items: center; justify-content: center; background: rgba(2, 5, 12, .88); padding: 16px; }
 .vm-wrap { width: min(960px, 100%); }
+/* 좌우 화살표(배경·테두리 없음): 갤러리에서 열었을 때만 보임 */
+.vm-nav { position: fixed; top: 50%; transform: translateY(-50%); z-index: 3; width: 56px; height: 72px; padding: 0; margin: 0; border: 0; background: none; box-shadow: none; color: #fff; cursor: pointer; display: grid; place-items: center; filter: drop-shadow(0 1px 4px rgba(0,0,0,.85)) drop-shadow(0 0 2px rgba(0,0,0,.6)); -webkit-tap-highlight-color: transparent; opacity: .9; transition: opacity .15s; touch-action: manipulation; }
+.vm-nav[hidden] { display: none; }
+.vm-nav:hover, .vm-nav:focus-visible { opacity: 1; }
+.vm-nav:active svg { transform: scale(.9); }
+.vm-nav svg { transition: transform .12s; }
+.vm-prev { left: max(2px, env(safe-area-inset-left, 0px)); }
+.vm-next { right: max(2px, env(safe-area-inset-right, 0px)); }
+@media (max-width: 699px) { .vm-nav { width: 44px; height: 64px; } .vm-nav svg { width: 32px; height: 32px; } }
 .vm-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #fff; font-weight: 700; padding: 0 2px 8px; }
 .vm-bar button { background: rgba(255,255,255,.12); border: 0; color: #fff; width: 38px; height: 38px; border-radius: 50%; cursor: pointer; display: grid; place-items: center; }
 .vm-stage { aspect-ratio: 16 / 9; background: #000; border-radius: 8px; overflow: hidden; }
@@ -1210,10 +1219,10 @@ input, select, textarea { font-size: max(16px, 1em); }
   .vmodal:has(.vm-wrap.postm) { padding: 10px 16px; }
   .vm-wrap.postm { width: max-content; max-width: min(1240px, 100%); display: grid; grid-template-columns: auto minmax(300px, 400px); grid-template-rows: auto 1fr auto; }
   .vm-wrap.postm .vm-bar { grid-column: 1 / -1; padding-bottom: 6px; }
-  .vm-wrap.postm .vm-stage { grid-column: 1; grid-row: 2 / span 2; }
+  .vm-wrap.postm .vm-stage { grid-column: 1; grid-row: 2; }
   .vm-wrap.postm .vm-stage.img { border-radius: 8px 0 0 8px; }
-  .vm-wrap.postm .vm-stage.img img { max-height: calc(100vh - 84px); max-height: calc(100dvh - 84px); max-width: min(820px, calc(100vw - 470px)); }
-  .vm-wrap.postm .vm-info { grid-column: 2; grid-row: 2; max-height: none; border-radius: 0 8px 0 0; padding: 18px 18px 16px; }
+  .vm-wrap.postm .vm-stage.img img { max-height: calc(100vh - 106px); max-height: calc(100dvh - 106px); max-width: min(820px, calc(100vw - 470px)); }
+  .vm-wrap.postm .vm-info { grid-column: 2; grid-row: 2; max-height: none; border-radius: 0 8px 8px 0; padding: 18px 18px 16px; }
   .vm-wrap.postm .vm-go { grid-column: 2; grid-row: 3; justify-self: end; margin: 8px 0 0; }
 }
 .gal-chip.zero { opacity: .5; }
@@ -1312,6 +1321,55 @@ input, select, textarea { font-size: max(16px, 1em); }
 .bn-evbg { --fx: .5; --w: .78; --k: 1; --xt: var(--xtm, .66); left: max(calc((var(--xt) - var(--fx) * var(--w) * var(--k)) * 100%), calc((1 - var(--w) * var(--k)) * 100%)); right: auto; width: calc(var(--w) * var(--k) * 100%); object-fit: cover; }
 @media (min-width: 768px) { .bn-evbg { --k: .62; --xt: .72; } }
 @media (min-width: 768px) { .bn-evbg { --xtm: .72; } }
+
+/* ===== 다크 모드 글자 대비 보정 (WCAG 4.5:1 기준) ===== */
+:root[data-theme="dark"] .aw-detail p { color: #e3e7f0; }
+:root[data-theme="dark"] .aw-detail .aw-none { color: #9ba4b8; }
+:root[data-theme="dark"] .gr-fx h5, :root[data-theme="dark"] .gr-tips h5, :root[data-theme="dark"] .sk-group h4 { color: #b4bccd; }
+:root[data-theme="dark"] .sk-nm em, :root[data-theme="dark"] .sk-tx.none, :root[data-theme="dark"] .aw-hint, :root[data-theme="dark"] .aw-note,
+:root[data-theme="dark"] .mv-none, :root[data-theme="dark"] .bd-ml, :root[data-theme="dark"] .bd-cv, :root[data-theme="dark"] .bd-none,
+:root[data-theme="dark"] .sy-note, :root[data-theme="dark"] .media-empty, :root[data-theme="dark"] .gr-note, :root[data-theme="dark"] .sk-flv,
+:root[data-theme="dark"] .sk-lv small, :root[data-theme="dark"] .cg-cap span, :root[data-theme="dark"] .cg-cap { color: #9ba4b8; }
+:root[data-theme="dark"] .sk-lv.up small { color: #5fd08a; }
+:root[data-theme="dark"] .aw-hint b { color: #e3e7f0; }
+:root[data-theme="dark"] .cg-chip { color: #d5d9e4; }
+:root[data-theme="dark"] .cg-chip.me { color: #fff; }
+:root[data-theme="dark"] .em-elb.dim, :root[data-theme="dark"] .em-light .em-elb.dim { color: #a3acbf; }
+:root[data-theme="dark"] .em-lb.on, :root[data-theme="dark"] .em-light .em-lb.on { color: color-mix(in srgb, var(--emc) 68%, #fff); }
+:root[data-theme="dark"] .em-light .em-lb:not(.on) { color: #9aa3b5; }
+:root[data-theme="dark"] .cg-grp span { color: color-mix(in srgb, var(--c) 62%, #fff); }
+:root[data-theme="dark"] .cal-dow:first-child, :root[data-theme="dark"] .cal-day.sun .cal-n { color: #ff8fa3; }
+:root[data-theme="dark"] .cal-dow:nth-child(7), :root[data-theme="dark"] .cal-day.sat .cal-n { color: #8fbcff; }
+:root[data-theme="dark"] .cal-day.out { opacity: .75; }
+:root[data-theme="dark"] .gal-tab i, :root[data-theme="dark"] .gal-chip i { opacity: 1; }
+:root[data-theme="dark"] .gal-chip i { color: var(--muted); }
+:root[data-theme="dark"] .gal-chip.on i, :root[data-theme="dark"] .gal-tab.on i { color: inherit; opacity: .8; }
+:root[data-theme="dark"] .gal-ph em { color: #a9b6d2; }
+/* 흰 글자 + 밝은 색 배경 조합: 배경을 어둡게 눌러 글자가 또렷하게 (양쪽 모드 공통) */
+.gr-tier.t-S { background: #a85a0c; }
+.gr-tier.t-A { background: #6a49b8; }
+.em-chip.up { background: color-mix(in srgb, var(--pc, var(--cc)) 66%, #000); border-color: color-mix(in srgb, var(--pc, var(--cc)) 66%, #000); }
+.em-light .em-elb.up:not(.dim) { background: color-mix(in srgb, var(--pc, var(--cc)) 66%, #000) !important; border-color: color-mix(in srgb, var(--pc, var(--cc)) 66%, #000) !important; }
+/* 라이트 모드 글자 대비 보정 (다크 모드는 위의 :root[data-theme="dark"] 규칙이 우선) */
+.em-light .em-lb:not(.on) { color: #626877; }
+.em-light .em-lb.on { color: color-mix(in srgb, var(--emc) 62%, #000); }
+.em-light .em-elb.dim { color: #626877; }
+.cg-chip { color: #4a5060; }
+.cg-chip.me { color: #2d3240; }
+.cg-cap > span, .cg-cap span { color: #4f5667; }
+.sk-nm em, .sk-lv small, .sk-tx.none, .sk-tx .none { color: #566072; }
+.sk-cl.on b { color: #07606a; }
+.gr-own { color: #8f4608; }
+.em-title span { color: color-mix(in srgb, var(--vc) 66%, #000); }
+:root[data-theme="dark"] .em-title span { color: var(--vc); }
+
+:root[data-theme="dark"] .vm-info .vi-none { color: #9ba4b8; }
+.vm-info .vi-none { margin: 0; font-style: italic; }
+:root[data-theme="dark"] .cg-cap b small, :root[data-theme="dark"] .cg-cap small { color: #aab2c4; }
+:root[data-theme="dark"] .gal-chip.zero { opacity: .75; }
+
+:root[data-theme="dark"] .cg-cap b small, :root[data-theme="dark"] .cg-cap small { color: #bcc3d3; }
+:root[data-theme="dark"] .gal-chip.zero i { color: #a9b8d6; }
 </style>
 </head>
 <body>
@@ -1403,6 +1461,8 @@ input, select, textarea { font-size: max(16px, 1em); }
     <div class="vm-stage" id="vm-stage"></div>
     <div class="vm-info" id="vm-info"></div>
   </div>
+  <button type="button" class="vm-nav vm-prev" id="vm-prev" aria-label="더 최근 사진" hidden><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
+  <button type="button" class="vm-nav vm-next" id="vm-next" aria-label="더 오래된 사진" hidden><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
 </div>
 <div class="player" id="player" role="region" aria-label="테마곡 플레이어" hidden>
   <audio id="bgm" preload="none"></audio>
@@ -2306,7 +2366,7 @@ input, select, textarea { font-size: max(16px, 1em); }
   }
   function elemapHtml(c) {
     var el = c.element, sm = synMap(c), vc = (curEl = el, EMV[el]) || '#6a7080', img = safeUrl(c.listImage || c.image), out = '<h3>에스퍼 사이클</h3><div class="media-body em-light-body">';
-    out += '<div class="em-head"><div><p class="em-kick">에스퍼 사이클</p><h4 class="em-title">캐릭터 속성 : <span style="color:' + vc + '">' + esc(el || '—') + '</span></h4></div>' +
+    out += '<div class="em-head"><div><p class="em-kick">에스퍼 사이클</p><h4 class="em-title">캐릭터 속성 : <span style="--vc:' + vc + '">' + esc(el || '—') + '</span></h4></div>' +
       '</div>';
     var ups = SYT.filter(function (t) { return sm[t] === '강화'; }), eff = SYT.filter(function (t) { return sm[t] === '영향'; });
     var chip = function (t) { return '<span class="em-chip' + (sm[t] === '강화' ? ' up' : '') + '" style="' + syVars(t) + '">' + t + '</span>'; };
@@ -2362,7 +2422,7 @@ input, select, textarea { font-size: max(16px, 1em); }
   }
   function closeVideo() {
     var m = $('vmodal'); if (m.hidden) return;
-    m.hidden = true; $('vm-wrap').classList.remove('skinm'); $('vm-info').innerHTML = ''; $('vm-stage').innerHTML = ''; $('vm-stage').classList.remove('img', 'vshort'); document.body.classList.remove('vm-open');
+    galNavSet(-1); m.hidden = true; $('vm-wrap').classList.remove('skinm'); $('vm-info').innerHTML = ''; $('vm-stage').innerHTML = ''; $('vm-stage').classList.remove('img', 'vshort'); document.body.classList.remove('vm-open');
   }
   function skinInfoHtml(b) {
     var acq = b.getAttribute('data-acq') || '', pr = b.getAttribute('data-price') || '', ds = b.getAttribute('data-desc') || '';
@@ -2376,10 +2436,11 @@ input, select, textarea { font-size: max(16px, 1em); }
       if (pl.length) h += '<div class="vi-row' + (pl.length > 1 ? ' vi-multi' : '') + '"><span class="vi-k">가격</span><span class="vi-v">' + pl.map(function (p) { return '<span class="vi-line"><span class="vi-ico">' + (!p.cur && /주사위/.test(p.text || '') ? '<img class="pr-ic" src="'+DICE_URI+'" alt="">' : skIc(p.cur)) + '</span><span>' + esc(p.text) + '</span></span>'; }).join('') + '</span></div>';
     }
     if (ds) h += '<p class="vi-d">' + esc(ds) + '</p>';
+    if (!h) h = '<p class="vi-d vi-none">획득 방법·가격·설명은 아직 정리 중이에요.</p>';
     return h;
   }
   function openVideo(kind, ref, title, yk, info) {
-    bgm.pause();
+    bgm.pause(); galNavSet(-1);
     $('vm-wrap').classList.remove('skinm', 'postm'); $('vm-info').innerHTML = '';
     var og = $('vm-go'); if (og) og.remove();
     $('vm-stage').removeAttribute('data-link'); $('vm-stage').classList.remove('noimg');
@@ -2723,7 +2784,7 @@ input, select, textarea { font-size: max(16px, 1em); }
     });
   }
   // 스킨 작은 이미지(360px): 원본(2160px, 최대 1.5MB) 대신 목록 타일에 사용해 렉을 줄입니다
-  var SKIN_TH = {"035869e221407d3e218106087860859c":"b9aa006537cb27564fffdeb2729b7e60","0670610ec0723814d128c4b15d715a08":"50b3f782b37d03553fb8132d18d0d91f","0910c78f136a72dcbf27967ab4ccd47a":"7384056170afa4faa42dd83ab575dc99","098b0f8f98717193f9fa294b0838137c":"685040be64a1c77ae4a826a0679ccd22","0d670271c18fb91f9a2880e975172e1b":"c2c7a0b0c9bf9ef09c101166ee5c78bb","13f51a84a4e7df80f76a1467c1d39d3b":"c7274d3d59b30121f6503571bbf53118","140ec5cb1e691ba3afc3ec5fd220880d":"6ad163c48d9df8aa84e0d9dbc131fccd","17b1dd83f3faa4e559f5365225cfef74":"e65dd2464605924cd4a9dd63e06fc271","1af118269cb9ddb5421dacb00bbaff87":"4d6de428e3493687d699addfd84855c4","1ca8a4c5e65595ff60dd53597a087ced":"1b41f86de48198d74747b734bc10817a","1df0d9da680710a1c89cc17049fb6684":"4a33eb692b48ea277166c5c083a9716c","20fdc92b4b1107ad8753485c90340dea":"e94d0e9d3597e9ba98403ebd49ec7102","2173363b43be545f31cd148898998b33":"50b33ca687e6b7314b33497c69d196a2","2addb329e12df57d354410b44314ffdc":"1f89adf1751d255934f0b2e614c46fd6","2aecb2e365ddf021b119ee924a5e960b":"b2ba8a4addb4d69239d09680dabb4a76","2be3e830e000dae8f62a5aa47cc94cc5":"cadf86413cb439efca3fe012c0ccd7a4","2ed453338b88068bb5d3e58cc70e7952":"277e18a2a2fffc7061e23aa8c76429b3","2f5031c60e40cbadc68f037b8730ce21":"dc1194a108fa8caf68042fec058fe7c5","2f6b5a7fe9fab1b671d9093d941bf3b9":"3254c9ff16eb9feed58b61a53a463269","37ca9ede693235abbd4d6c4912e32aa9":"cbc3bd9b0cfa90b078db43bad69d855e","384db608c9eb886cad63c71d5766d468":"6b8245e066a6ba734f410bbefa3828a1","39a9634ad09625a973e63e7e2f79596b":"8bd1dc5893632d99592019e9f7e120e3","3f731f23df9cdfd666b3d951780bfea3":"60f8196f2e0082c8b870cec0f0ce734e","3fa608f560c55b8b15c3b61bd63aeda1":"4c9741c9b96fe93c7bd1ec6db1369b95","40dafc80ec60f871ef76f230755870bc":"b16f7f67fe7e7798e711bcda182b28b8","41246f73cadd6e9e352661b7da3c4e68":"b46183c3af95e8ff060b69b11fd78b63","41867706305159397b4bee071e3b41a5":"33fd32275e3e1cdf89bd5a5da40d3526","437bed801e12f93b8630fc4c717734dc":"3f6169198309865d8bdad0f39df1f04d","468f505d2c8e2656a84abeb2ca5d8c5a":"4d58c7f807498c993705f24ca300cb21","479eedea223a5258243bff3a0486d2de":"a1c5eb73be6921204e5fb8b5a3fae819","492c2ea8737085251bfdd652e63070bd":"72072cdfa607a50646959e2531b3dd5b","4a58e6a25f5c0703ae0ee9e2c4c43ca8":"25793b0b547f14ee769f7b99755cfacb","4a95f9878161e23443f77b9941106ad4":"5e27e93cda7b0ee6e3452aceb5f12c7c","4bcf4791ba98eb24fea8e9b294dd5a70":"b39cc1bd7b3551d2155c1806ff9f2b3f","4c362ebf88b697fa5330a6d90e6f8552":"48938759201640f593fb68f1dabbfb45","4d41612452f15ddda72251dc25b75b74":"51640a273543c2fa543e08a6bc956677","4d652e8426a95ba360a5221a4a480310":"689efddfab1c7feea20ee5e3b69523cb","4f6dde50e71b08e53f1c60e77b6bb9c1":"5d8098efd1589ee6e54ee1c4dd59b2ba","5051c5b572d71e0a5dd866e13b34e778":"52934724b33ac8e07143585823171188","510bfff7616b5a0559edd498b1b1c4da":"7ad64d387aa5f758c97692957a4d791c","536841a2a96a2d2664bc5b7dd315d071":"ca1c927a5d284acb34d8d23ddb97eadd","555553f10df38097030416868da44370":"d2e7e288cf527d51a81e5e86baba64e0","578b084e99fc5f845a450baf83dd8622":"ddaa9c0c6530f64c839fed4818242bff","587aaa0d8dafd1d1d9b581c7ecf9d430":"b2af01ec04b94360d3a35daccf4f9736","590fc4b8a4ae526243d1cb17e3ca7767":"e10e0a554dfe632cb26454bc340a4290","596d32f0a08bf83935b34c83bdc46ff3":"a0f79a271a2e5d929d3bebae73ee4447","5b91ff6ad89bcc5cbe535dc3dfcf2334":"c88215ebcebbcd8309bfd87ddeb54a45","611b2130f1d16facd493218ce4a72c24":"02c1b0978c30eb96868697a5d30ff78a","62122fd4ae742aee0c72d86479a20a9d":"30280e2b3ab4c79edeb481b1f558dd4f","662770f8fdfae0d2eac9ab10d60f6c10":"813d5b1bde7afcd7622a81cd0b0cd3b3","6a199c0807bd49a5f48b7fd56f34391d":"0b094ae05f0265ecd95790c4aef715c5","6b9b71981596b2398e39c0b4d8374d82":"ef91ce6a597c2c385b89f4ad18f22af2","6c227ffbbe06a6b427eec0fd6053fda6":"805360073b55383e2831c8be701dfc26","705578c9077866d5504b9465e19a45b1":"de9a4193570db203ac809f5dcb8b2536","71fed65b4c07b3d70c78a412241f0c15":"360607f34b08d5c20ba4c7b3605769f6","73c34afaa31326fc144fc71564db6eac":"b82a9572a4727e39f0dd0fcdf9b93a00","763a42a1f47bd1f4e81c9a159a4fa44c":"536f0d29dc61ddc3b75d09a95f658131","79d8e9183791eb7312a20bb3fc93d712":"2ab6d7c1e1ba9ee67c2ca9d038d85373","79ecf849bab0c47fd068c49fa46e4734":"0dc2b8e4572c105caec51dc419aa1a01","7b29ddbb7c463b0d23bd6b875043a016":"85027016957177d125a79773decd487f","7c70e461c0cd49ea1a05c49ce59e2be6":"8a87a5a6ac713f11223edca2ef222890","7e8142f0961995ad67f752c1060662d4":"d4a1762a512c5e4f1bfc43917a46ad07","85f2b69b8e45541b0054c3c70c8f083e":"68faa6e8433f07a833a61ee46d0eb9ab","8d49f2d88c671ba58dabaf149e6e892f":"431499df5469e618a481d60fb209127a","8d86d8fbd0862bc84825f1e44d1c91b8":"117d17c99fdfae9e5b67c6010bfd3550","8db0b9dc5bd83f4152b06a55bc9eb01c":"2c53e9629cc71fa321f54ba3d33c68e2","92e1e7c6b90e1da07cb11d45df0684ab":"09bb0c18c7ddea3e2f416dc580dee200","94ed3e9b1dca48f8096a77f89050ae80":"884ca1174ae379ee4e92f30d7349d62b","97f2b327c53e0b36bac0d93049fc5534":"b60fa172edc7ab3de1b2d4826c75aaa4","99cfff6e6d6ccba0774211b0d376ce26":"02f385a945e8c06809ffd2f64e8af584","9a52e2db6c6eeed11776e95b7dc314f0":"4c0239a9a4632f57f7aabad42b241a2a","9c17c6e37ac3f35b6974a60f9a5b2dae":"2864fd9891dac05242da213b98026741","a0d7dd9bc36fee22873c0eff7b6d94b6":"9bb57b5497eccd345bffa35ae1470672","a0fe9fdc5e64d49f29fab8680ff97ac0":"d235f1b70f4d6b4d89b448c168227a3d","a167691ccb1638e27fa869944fb71e24":"f079e25e41622efaf74f9678ee257983","a3b7c0cc11d777528d2e2ce22804c9f4":"eac01af315206f3ea9a97d9ae6bee953","a45d7b72468ecc8e3ad862055d44d8f9":"ffd2ee33e649124a64a407d27c00f6e9","aad9a224e82f7441252e024071e31978":"a3129a4869c26d836e2f570cbaa67c89","ab2a530cab4eb38b4f2a29cecac35047":"dc8bfecb9a724f0835089eeec510a183","ac4b7ee1335c6ca22a732ad8c2eefd59":"83df92adc8049605abe0d48ce6346e1f","ae12ebf3bfdffdf011a3c06b15024489":"c1aad781c11ed428b0b5d4ef4358ea05","b122ab6f3fd24fba7147954372b7a0fc":"2161b10a34f0d5e75371ec895b146008","b1ddabec0ad1a3577bacce5e387812ce":"a8dc88f284ae08d7cbc46da6207d281b","b798a0b25cb0188887b6ba73c2f05c7d":"9b5f636f6f4cba00b835e54021eaef7b","b959bd7f023a5e1f4e948f14426b0a7f":"915a8adcb0945035081b3174e960934f","c02475ae6caa1e6328dfe44463eafdbf":"0c4b2eb28161c1290b0502176e26b673","c0bf2875f4d1e42cdfed83dbfb6b75c8":"277229469ba78aef930e182748c7530d","c199cae64fe30e50d12dcf40102a77f9":"5eaace42a1e22d702eeaf6c215e00c15","c2caa465b845eb253faf22a10d98b435":"0fe2678b34e6459cb30b4ffe763204d1","c617985ddfcd3e4e946e2ec2d07cf11f":"5490ad7e024425aa330eb483f71bd2f6","ca7c7b8d4014c1b3533838d5f10a4889":"ef5fdc7761eb8fc688ddeb891da5832f","ce5ba7ea272f186224abf9bab6c1189d":"1c712a7f8e366d264315bbb15882cf00","d1a59b51affd1a57ebe598a5136d7a5f":"85a75506ba4d4e3459fcdc3aa054ddbf","d1fd389c0b80b991be3741da88376efa":"496d4283ed4ef78769fd5a83315dcf3d","d3081aa921f345c1a9e51d354748cd8e":"de7ec68d434df218c65a9c3d27e1ec6a","d47ef5d5bfd12efb28cb86b6aa3fbdf2":"982fdcb256d945002916cb1b4c2f0e10","d6d495e5253533cd7282348a33bc8c73":"2088d4c13dcf4729362e7f35336380a8","d7db32e27ffd93e30f2c154c0c534d23":"64a7c384efd16e546384801d37054ece","df2aeac359b518ac4a3dc2d7cf2324b5":"f7a2a640c4f860f439276325e9ac7b9b","dfe7e507445c435bb41f5b946a3fa06e":"4a88d405f7d3919f2c4f32890cc9ba43","e458cdf49fbe11d0792a6202f0e9a05e":"fd561f188cc8b29eb8c8af697dd3c176","e7a87f8b61d739d69a0dea7a3ac1268f":"976cce575458705d9b44d4aab967f220","e8ab982c18e3a0cb4e7a3548a600971d":"6135bcb2d703b69141fa462ad6c93e37","ec226d8a41c1e597c2e4ae675acb36be":"e58dba2c857d022b186021c51b13f66a","f12f6cc8d79d9cc040fcef22a436a50c":"7da71485b66b6d328b7ce9a3a87b6643","f74b2ff9918e8f50734d431d53f9a518":"e6a08cb76a9b5906481b7cd65347c94d","f7c80daf00d84b2832d2a43df0d04795":"beb370d610b4ba601619777c1ca2920b","fbdd4fc560318546180288167d8c68fb":"e1232ba51b3774130b6149380fec5134","fd7bb26410d834af09d36bd9c4e5bafe":"072213823fe629a6ed1352c8de5ea023"};
+  var SKIN_TH = {"035869e221407d3e218106087860859c":"073df40469ee8160b6a6ec779cfa5a75","0670610ec0723814d128c4b15d715a08":"dcfacbdd913b650afeed2e9767eff9e3","0910c78f136a72dcbf27967ab4ccd47a":"072ed838b86b72637f1ab729e9607bb8","098b0f8f98717193f9fa294b0838137c":"bb1e441981dc800a1370f739e58845ad","0d670271c18fb91f9a2880e975172e1b":"4520611f9bcdef84bf147498808ae01e","13f51a84a4e7df80f76a1467c1d39d3b":"1d33686d2f52f19f066d10cddd7c0432","140ec5cb1e691ba3afc3ec5fd220880d":"dabf3e9c91a59b131058c618595b985f","17b1dd83f3faa4e559f5365225cfef74":"344f833e88a1056e46b285449525430b","1af118269cb9ddb5421dacb00bbaff87":"550a14fd775d66d59542d18a6535a12c","1ca8a4c5e65595ff60dd53597a087ced":"9e411cba9accf377800e9b2b9d4c4781","1df0d9da680710a1c89cc17049fb6684":"793c780de4fee6937d00724c3e4c0d38","20fdc92b4b1107ad8753485c90340dea":"01152bf50daab0eaf6701e307b6f9b12","2173363b43be545f31cd148898998b33":"a9a9aec1aace02ad5e31055ee0cfefb9","2addb329e12df57d354410b44314ffdc":"ebb9abc4d6632ef5b5f0374d6bb35439","2aecb2e365ddf021b119ee924a5e960b":"fa210e176268f4e023b1f09d7991c7ef","2be3e830e000dae8f62a5aa47cc94cc5":"07be3246672e6f690b6fb18a7e54a7bf","2ed453338b88068bb5d3e58cc70e7952":"bcf4b8fb51205f7d02ec16d77306acd1","2f5031c60e40cbadc68f037b8730ce21":"8e1ad68a406130e7f1bd1c7f66998949","2f6b5a7fe9fab1b671d9093d941bf3b9":"fb70c1b9eef16c978efa6d1435a13b10","37ca9ede693235abbd4d6c4912e32aa9":"c86cef7ce59390fbbb06877e9c318785","384db608c9eb886cad63c71d5766d468":"a454f6447e9b033794167957749b33f1","39a9634ad09625a973e63e7e2f79596b":"da80b9bfc6e0a8075ac88e527a665b82","3f731f23df9cdfd666b3d951780bfea3":"5f9edb231b3dc583b525e854dfea6ce2","3fa608f560c55b8b15c3b61bd63aeda1":"8330f3b067f392b48665b56e65175b62","40dafc80ec60f871ef76f230755870bc":"860c0c6d68e28def339162e69a8e7a52","41246f73cadd6e9e352661b7da3c4e68":"ef745b0d4d64c64f514d46a6f7a458a1","41867706305159397b4bee071e3b41a5":"a083264692017e22020abee2c152269c","437bed801e12f93b8630fc4c717734dc":"156f38dd880352d32b2656347b7b4855","468f505d2c8e2656a84abeb2ca5d8c5a":"3f62fcb750449327198e8f6b9f0177f7","479eedea223a5258243bff3a0486d2de":"fa1810e6fcf2f4614bcc1b3a84182f1b","492c2ea8737085251bfdd652e63070bd":"2ba28db2d1a9ec866034e79824abf6f1","4a58e6a25f5c0703ae0ee9e2c4c43ca8":"9efbacd65c6c1c50cde34cb9e3eb2558","4a95f9878161e23443f77b9941106ad4":"43b832335d98d3615e06d25c59061ac2","4bcf4791ba98eb24fea8e9b294dd5a70":"ee3eedeaea51dc3f3514dfb9a09f1b92","4c362ebf88b697fa5330a6d90e6f8552":"2bbc98fd5a3584147ca534d3ea6d04a3","4d41612452f15ddda72251dc25b75b74":"b8969c2255f76f481701f58b9bf0d3aa","4d652e8426a95ba360a5221a4a480310":"2497e8ec2326d642a72ad59377307dc4","4f6dde50e71b08e53f1c60e77b6bb9c1":"ecac3f34fecbeeeaa4c542c0ecc20c3e","5051c5b572d71e0a5dd866e13b34e778":"4e6f26925297d0823e7880c353570563","510bfff7616b5a0559edd498b1b1c4da":"fc5f51e5f71a7af19291d769ad30b7b0","536841a2a96a2d2664bc5b7dd315d071":"cc99ae429c3d1bd077535cf570fc95b2","555553f10df38097030416868da44370":"78d81255783e6828ac73ceed67cb482a","578b084e99fc5f845a450baf83dd8622":"a0accdfc804a5aa47b80d502bf7fa7f3","587aaa0d8dafd1d1d9b581c7ecf9d430":"c93a2100cb683dd0ac04202985914999","590fc4b8a4ae526243d1cb17e3ca7767":"062055c52ce5db8c2a258780eb88cb1f","596d32f0a08bf83935b34c83bdc46ff3":"873991ba38ac7ef1f6adabaecf64d4f6","5b91ff6ad89bcc5cbe535dc3dfcf2334":"f1af12ac822914b783f17cb889c54ed7","611b2130f1d16facd493218ce4a72c24":"1539d8cd816330defec6ba9f9e5b0690","62122fd4ae742aee0c72d86479a20a9d":"f88f9f0c68ff094699f92004172945f7","662770f8fdfae0d2eac9ab10d60f6c10":"52d65deaa377f5ba88ffc429cb126f9c","6a199c0807bd49a5f48b7fd56f34391d":"aeb5dc7270f0f1e191bd00208d2806be","6b9b71981596b2398e39c0b4d8374d82":"cd97713077292bca3918456f2f04b8b4","6c227ffbbe06a6b427eec0fd6053fda6":"7f063e85fdffc442a3bda69b28d0f3e2","705578c9077866d5504b9465e19a45b1":"01abce8aa5119716ea725087e2aff16b","71fed65b4c07b3d70c78a412241f0c15":"dc0a64354b5f56cb9e8b7368501d439a","73c34afaa31326fc144fc71564db6eac":"5710e0cb7ba571e83153730aa148d393","763a42a1f47bd1f4e81c9a159a4fa44c":"16370a482958491209da4e6b1ef9f3b9","79d8e9183791eb7312a20bb3fc93d712":"f4588405d34428ae43c944d53f54b1eb","79ecf849bab0c47fd068c49fa46e4734":"96ad79eb112eac39d44cea1635e2ef57","7b29ddbb7c463b0d23bd6b875043a016":"a01b2967b2d8d6ad7760c3b88cf6eb2e","7c70e461c0cd49ea1a05c49ce59e2be6":"989842eb7a6bd6ea1b0203813ac43690","7e8142f0961995ad67f752c1060662d4":"fc098116010bc4a2e1dec4493e8833c8","85f2b69b8e45541b0054c3c70c8f083e":"95581378d8c0395f08935b71209a0775","8d49f2d88c671ba58dabaf149e6e892f":"bad7f80d31efbb7c3530757f0527495a","8d86d8fbd0862bc84825f1e44d1c91b8":"ecf5fac509e18e214fa80115cab6986a","8db0b9dc5bd83f4152b06a55bc9eb01c":"1324b2b854dd59b0d1d05723fedaef9e","92e1e7c6b90e1da07cb11d45df0684ab":"c6c2db733566828c8a38b578ef84db4e","94ed3e9b1dca48f8096a77f89050ae80":"1c46018621b689455c2f30471be9b01e","97f2b327c53e0b36bac0d93049fc5534":"022c0f9ef857f1885cfa7244765993ad","99cfff6e6d6ccba0774211b0d376ce26":"5dff31dd93a05db4243ad6e76e6a7bc2","9a52e2db6c6eeed11776e95b7dc314f0":"38c25649ba607146ded4c233ada35973","9c17c6e37ac3f35b6974a60f9a5b2dae":"ef401b94047efa7d7aabb3406dabb0b6","a0d7dd9bc36fee22873c0eff7b6d94b6":"dff0fa03597120f27324035eb4f6e9d8","a0fe9fdc5e64d49f29fab8680ff97ac0":"c54056e5d3772dc6b5346e5287486366","a167691ccb1638e27fa869944fb71e24":"8a171658c5d8cf07092eb1867ad6329f","a3b7c0cc11d777528d2e2ce22804c9f4":"20e06503695da9fd98332fa087d91844","a45d7b72468ecc8e3ad862055d44d8f9":"38feba5902fe8e963bbc2204cef1cbfe","aad9a224e82f7441252e024071e31978":"012159894f2c5c991234afea311cefe4","ab2a530cab4eb38b4f2a29cecac35047":"e48d15ef26284878c60da3d767ba835b","ac4b7ee1335c6ca22a732ad8c2eefd59":"4f9cc47b43c5b6bbf0da99ec473afcf4","ae12ebf3bfdffdf011a3c06b15024489":"192992ab0ebbcd6cbe52a77483426f2d","b122ab6f3fd24fba7147954372b7a0fc":"0cc37b2aad58db627d6c87fd8fbcee3b","b1ddabec0ad1a3577bacce5e387812ce":"20ffb810350f4386b45e7331aaaa7bc6","b798a0b25cb0188887b6ba73c2f05c7d":"12282476978407cbf3165a43bebb6fe7","b959bd7f023a5e1f4e948f14426b0a7f":"1bc9708e44685a21a194271bd2466d34","c02475ae6caa1e6328dfe44463eafdbf":"d9f82ab35edb0e0fe4734c57eb0e682c","c0bf2875f4d1e42cdfed83dbfb6b75c8":"2fc2141a3b5ed9480ee78717a0f32d3b","c199cae64fe30e50d12dcf40102a77f9":"782d2caaa021fc03017c77e1640eb621","c2caa465b845eb253faf22a10d98b435":"bb2375cac84640252db8faa44012482f","c617985ddfcd3e4e946e2ec2d07cf11f":"2583d5da66939bc23c177bc9b4bc0abd","ca7c7b8d4014c1b3533838d5f10a4889":"8cb0fea47171dfa9dc6d86b473b7fb5e","ce5ba7ea272f186224abf9bab6c1189d":"bb0ecbdb0d765ec49d545086637a8955","d1a59b51affd1a57ebe598a5136d7a5f":"5e05324c95709690f6d815d31b4a1f5a","d1fd389c0b80b991be3741da88376efa":"b345e5d7dc4301581afc4e61a7e8a77f","d3081aa921f345c1a9e51d354748cd8e":"c314d5c941cf53c307520a4d4fd5a95c","d47ef5d5bfd12efb28cb86b6aa3fbdf2":"917dd3fa64fd2a245e88a2a502f7be15","d6d495e5253533cd7282348a33bc8c73":"9e6c12cefecbde9a2b236c468aea77b6","d7db32e27ffd93e30f2c154c0c534d23":"d4df195766bc5ca341e91c846c6ee9bd","df2aeac359b518ac4a3dc2d7cf2324b5":"e56c0b2d50dadd3f3f683b19d36f6919","dfe7e507445c435bb41f5b946a3fa06e":"116cb2a2cb73382cfa8882aef54c4122","e458cdf49fbe11d0792a6202f0e9a05e":"3fe52331d7ad3c9faf5f839f1f3f3c4c","e7a87f8b61d739d69a0dea7a3ac1268f":"d46b8951aad0df1fe8798d4922845a1e","e8ab982c18e3a0cb4e7a3548a600971d":"b68bde0fb9d6ae99b1598917026c9d2e","ec226d8a41c1e597c2e4ae675acb36be":"9898e7f34e16f1916984080ce0c7a7c9","f12f6cc8d79d9cc040fcef22a436a50c":"5933cf150be69bb1f7aa96d3e78ed065","f74b2ff9918e8f50734d431d53f9a518":"d143ad16f9d1432703d6720f07834d48","f7c80daf00d84b2832d2a43df0d04795":"e6d73184be170d1eb03945a19e53de56","fbdd4fc560318546180288167d8c68fb":"0768a55e52b8475122732907b430daa5","fd7bb26410d834af09d36bd9c4e5bafe":"1714538fda0dbaba15133fba2053ab9e"};
   function skinThumb(u) {
     var m = /([0-9a-f]{32})/.exec(u || ''), t = m && SKIN_TH[m[1]];
     return t ? (/^assets\//.test(u) ? 'assets/' + t + '.webp' : '/_blob/' + t) : u;
@@ -2859,9 +2920,46 @@ input, select, textarea { font-size: max(16px, 1em); }
     if (chip) { galFilter = chip.getAttribute('data-gf') || ''; galSig = ''; galRender(); return; }
     var th = e.target.closest('.gal-th');
     if (!th) return;
-    if (th.hasAttribute('data-ill')) { openIllust(th); return; }
-    openSkin(th, th.getAttribute('data-gt') || '');
+    var fg = th.closest('figure'), gi = fg && fg.parentNode ? [].indexOf.call(fg.parentNode.children, fg) : -1;
+    if (th.hasAttribute('data-ill')) openIllust(th); else openSkin(th, th.getAttribute('data-gt') || '');
+    galNavSet(gi);
   });
+  // 갤러리 크게 보기: 좌우 화살표/키보드(←,→)/좌우 쓸어넘기기로 목록 순서대로 이동 (처음·끝에서는 반대쪽으로 이어짐)
+  var galNavI = -1;
+  function galNavSet(i) {
+    galNavI = i; var on = i >= 0 && galList.length > 1;
+    var p = $('vm-prev'), n = $('vm-next'); if (p) p.hidden = !on; if (n) n.hidden = !on;
+  }
+  // 왼쪽 화살표 = 더 최근 사진, 오른쪽 화살표 = 더 오래된 사진 (정렬 방식과 상관없이 시간 순서 기준)
+  function galKey(x) { return galTab === 'ill' ? postTs(x.url, x.date) : (x.ver || 0) * 100000 + (x.idx || 0); }
+  function galOrder() {
+    return galList.map(function (x, i) { return i; }).sort(function (a, b) { return (galKey(galList[b]) - galKey(galList[a])) || (a - b); });
+  }
+  function galStep(d) {
+    var n = galList.length, grid = document.querySelector('#gal-box .gal-grid');
+    if (galNavI < 0 || n < 2 || !grid) return;
+    var ord = galOrder(), pos = ord.indexOf(galNavI), i = ord[(pos + d + n) % n];
+    while (grid.children.length <= i && $('gal-more')) galMore();
+    var fg = grid.children[i], th = fg && fg.querySelector('.gal-th'); if (!th) return;
+    if (th.hasAttribute('data-ill')) openIllust(th); else openSkin(th, th.getAttribute('data-gt') || '');
+    galNavSet(i);
+    var nx = grid.children[ord[(ord.indexOf(i) + d + n) % n]], nb = nx && nx.querySelector('.gal-th[data-ill]'), ni = nb && nb.getAttribute('data-img');
+    if (ni) { var pl = new Image(); pl.referrerPolicy = 'no-referrer'; pl.src = largeOf(ni); }
+  }
+  $('vm-prev').addEventListener('click', function (e) { e.stopPropagation(); galStep(-1); });
+  $('vm-next').addEventListener('click', function (e) { e.stopPropagation(); galStep(1); });
+  document.addEventListener('keydown', function (e) {
+    if ($('vmodal').hidden || galNavI < 0) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); galStep(-1); } else if (e.key === 'ArrowRight') { e.preventDefault(); galStep(1); }
+  });
+  (function () {
+    var vm = $('vmodal'), sx = 0, sy = 0, st = 0;
+    vm.addEventListener('touchstart', function (e) { if (galNavI < 0 || e.touches.length !== 1) { st = 0; return; } sx = e.touches[0].clientX; sy = e.touches[0].clientY; st = Date.now(); }, { passive: true });
+    vm.addEventListener('touchend', function (e) {
+      if (!st || galNavI < 0) return; var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy; var dt = Date.now() - st; st = 0;
+      if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6 && dt < 700) galStep(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  })();
   function route(noScroll) {
     closeGroups();
     var h = location.hash.slice(1);
