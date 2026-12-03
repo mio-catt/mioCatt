@@ -1397,8 +1397,8 @@ input, select, textarea { font-size: max(16px, 1em); }
 
 /* ===== 코멘트 새로고침 버튼 · 육성 재료 ===== */
 .cmt h3 { display: flex; align-items: center; gap: 4px; }
-.cm-refresh { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff; font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; }
-.cm-refresh:hover:not(:disabled) { background: rgba(255,255,255,.14); }
+.cm-refresh { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 4px 2px; border: 0; background: none; box-shadow: none; color: #fff; font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; opacity: .85; }
+.cm-refresh:hover:not(:disabled) { opacity: 1; text-decoration: underline; }
 .cm-refresh:disabled { opacity: .7; cursor: default; }
 .cm-refresh.spin svg { animation: cmSpin .8s linear infinite; }
 @keyframes cmSpin { to { transform: rotate(360deg); } }
