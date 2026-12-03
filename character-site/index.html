@@ -1166,6 +1166,22 @@ input, select, textarea { font-size: max(16px, 1em); }
 #vm-stage[data-link] img { cursor: pointer; }
 .vm-noimg { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 180px; color: #c9d1e4; padding: 20px; text-align: center; }
 .vm-noimg b { font-size: 2.6rem; }
+.vi-post { display: block; }
+.vp-hd { display: flex; align-items: center; gap: 10px; }
+.vp-av { position: relative; flex: 0 0 40px; width: 40px; height: 40px; border-radius: 50%; overflow: hidden; background: #2a2c33; display: flex; align-items: center; justify-content: center; color: #fff; font-weight: 800; }
+.vp-av img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vp-av i { font-style: normal; }
+.vp-nm { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
+.vp-nm b { font-weight: 800; font-size: 1rem; }
+.vp-nm em { font-style: normal; font-size: .8rem; opacity: .65; }
+.vp-tx { margin: 10px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.55; }
+.vp-hr { border: 0; border-top: 1px solid rgba(128,128,128,.35); margin: 12px 0 10px; }
+.vp-go { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 8px; border-radius: 999px; background: #111; color: #fff; text-decoration: none; font-size: .75rem; font-weight: 600; }
+.vp-go b { font-size: .95rem; line-height: 1; }
+.vp-go:hover { background: #2b2b2b; }
+.vm-wrap.postm .vm-stage.img { max-height: 44vh; }
+.vm-wrap.postm .vm-stage.img img { max-height: 38vh; }
+.vm-wrap.postm .vm-info { max-height: 44vh; }
 </style>
 </head>
 <body>
@@ -2222,7 +2238,7 @@ input, select, textarea { font-size: max(16px, 1em); }
   }
   function openVideo(kind, ref, title, yk, info) {
     bgm.pause();
-    $('vm-wrap').classList.remove('skinm'); $('vm-info').innerHTML = '';
+    $('vm-wrap').classList.remove('skinm', 'postm'); $('vm-info').innerHTML = '';
     $('vm-stage').removeAttribute('data-link'); $('vm-stage').classList.remove('noimg');
     if (info) { $('vm-info').innerHTML = info; if (info) $('vm-wrap').classList.add('skinm'); }
     var st = $('vm-stage'); st.innerHTML = ''; st.classList.remove('img', 'vshort');
@@ -2495,8 +2511,8 @@ input, select, textarea { font-size: max(16px, 1em); }
   }
   // 캐릭터를 특정하지 않은 공식 계정 일러스트(축전 등)
   if (!Array.isArray(window.NTE_ILLUSTS)) window.NTE_ILLUSTS = [
-    { title: '축하 일러스트丨二狗子echo', artist: '@chuppa_kr · 일러스트 二狗子echo', date: '2026-05-04', url: 'https://x.com/chuppa_kr/status/2051210220328661410' },
-    { title: '축하 일러스트丨翅翅子', artist: '@chuppa_kr · 일러스트 翅翅子', date: '2026-05-03', url: 'https://x.com/chuppa_kr/status/2050847834602381492' }
+    { title: '[일러스트 배포] 二狗子echo', artist: '@chuppa_kr', account: '츄파', date: '2026-05-04', url: 'https://x.com/chuppa_kr/status/2051210220328661410', text: '[일러스트 배포] 二狗子echo（@fantasyfairydog）님께서 보내주신 축하 일러스트에 감사드립니다!✨\n<이환> 정식 출시! 지금 바로 다운로드\n#이환 #NTE #NTEcreator' },
+    { title: '[일러스트 배포] 翅翅子', artist: '@chuppa_kr', account: '츄파', date: '2026-05-03', url: 'https://x.com/chuppa_kr/status/2050847834602381492', text: '[일러스트 배포] 翅翅子（@akihare_）님께서 보내주신 축하 일러스트에 감사드립니다!✨\n<이환> 정식 출시! 지금 바로 다운로드\n#이환 #NTE #NTEcreator' }
   ];
   function siteOf(u) {
     var m = /^https:\/\/([^\/?#]+)/.exec(u || ''); if (!m) return '';
@@ -2552,7 +2568,7 @@ input, select, textarea { font-size: max(16px, 1em); }
       if (!v || typeof v !== 'object') return;
       var url = typeof v.url === 'string' && /^https:\/\//.test(v.url) ? v.url : ''; if (!url) return;
       if (siteOf(url) === 'X' && !xAllowed(url)) return;
-      out.push({ id: c ? c.id : '', name: c ? (c.name || '') : '', title: String(v.title || '일러스트'), artist: String(v.artist || ''), date: String(v.date || ''), desc: String(v.desc || ''), img: safeUrl(v.image), url: url, site: String(v.site || siteOf(url)) });
+      out.push({ id: c ? c.id : '', name: c ? (c.name || '') : '', title: String(v.title || '일러스트'), artist: String(v.artist || ''), date: String(v.date || ''), desc: String(v.desc || ''), text: String(v.text || ''), account: String(v.account || ''), img: safeUrl(v.image), url: url, site: String(v.site || siteOf(url)) });
     }
     store.forEach(function (c) { (Array.isArray(c.illusts) ? c.illusts : []).forEach(function (v) { add(c, v); }); });
     (Array.isArray(window.NTE_ILLUSTS) ? window.NTE_ILLUSTS : []).forEach(function (v) { add(v && v.char ? byKey[v.char] : null, v); });
@@ -2579,7 +2595,7 @@ input, select, textarea { font-size: max(16px, 1em); }
       // 갤러리 형태: 미리보기(썸네일) 타일 → 누르면 크게 보기 + 원본 게시글로 이동 버튼
       cards = shown.map(function (x) {
         var cap = (x.artist ? esc(x.artist) : '@' + esc((/x\.com\/([^\/]+)/i.exec(x.url) || [0, ''])[1]));
-        return '<figure class="gal-it gal-il"><button type="button" class="gal-th gal-ilb" data-ill="1" data-link="' + esc(x.url) + '" data-img="' + esc(x.img) + '" data-xk="' + esc(xKey(x.url)) + '" data-gt="' + esc((x.name ? x.name + ' · ' : '') + x.title) + '" data-cap="' + esc(x.site + ' · ' + (x.artist || '')) + '" data-date="' + esc(x.date) + '" aria-label="' + esc(x.title) + ' 크게 보기">' +
+        return '<figure class="gal-it gal-il"><button type="button" class="gal-th gal-ilb" data-ill="1" data-link="' + esc(x.url) + '" data-img="' + esc(x.img) + '" data-xk="' + esc(xKey(x.url)) + '" data-gt="' + esc((x.name ? x.name + ' · ' : '') + x.title) + '" data-cap="' + esc(x.site + ' · ' + (x.artist || '')) + '" data-date="' + esc(x.date) + '" data-tx="' + esc(x.text) + '" data-acct="' + esc(x.account) + '" aria-label="' + esc(x.title) + ' 크게 보기">' +
           '<span class="gal-ph" aria-hidden="true"><b>' + (x.site === 'X' ? '𝕏' : esc(x.site.charAt(0))) + '</b><em>' + esc(x.site) + '</em></span>' +
           (x.img ? '<img src="' + esc(thumbOf(x.img)) + '" alt="' + esc(x.title) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '</button>' +
           '<figcaption><b>' + esc(x.title) + '</b><span>' + (x.name ? '<i class="lp-ch">' + esc(x.name) + '</i> ' : '') + (x.date ? esc(x.date.replace(/-/g, '.')) + ' · ' : '') + cap + '</span></figcaption></figure>';
@@ -2594,11 +2610,12 @@ input, select, textarea { font-size: max(16px, 1em); }
     if (galTab === 'ill') xLoadThumbs();
   }
   function openIllust(th) {
-    var link = th.getAttribute('data-link'), img = th.getAttribute('data-img'), cap = th.getAttribute('data-cap') || '', date = th.getAttribute('data-date') || '', site = siteOf(link);
-    var info = '<div class="vi-row"><span class="vi-k">출처</span><span class="vi-v">' + esc(cap.replace(/\s*·\s*$/, '') || site) + '</span></div>' + (date ? '<div class="vi-row"><span class="vi-k">게시일</span><span class="vi-v">' + esc(date.replace(/-/g, '.')) + '</span></div>' : '') +
-      '<a class="vi-link" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">원본 게시글 보기 ↗</a><p class="vi-d">일러스트의 저작권은 작가·공식 계정에 있어요.' + (img ? ' 사진을 다시 누르면 원본 게시글로 이동해요.' : '') + '</p>';
+    var link = th.getAttribute('data-link'), img = th.getAttribute('data-img'), tx = th.getAttribute('data-tx') || '', acct = th.getAttribute('data-acct') || '', site = siteOf(link);
+    var hd = (/^https:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]+)/i.exec(link) || [0, ''])[1];
+    var info = '<div class="vi-post"><div class="vp-hd"><span class="vp-av">' + (hd ? '<img src="https://unavatar.io/x/' + esc(hd) + '" alt="" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '<i aria-hidden="true">' + esc((acct || hd || site).charAt(0)) + '</i></span><span class="vp-nm"><b>' + esc(acct || hd || site) + '</b>' + (hd ? '<em>@' + esc(hd) + '</em>' : '') + '</span></div>' +
+      (tx ? '<p class="vp-tx">' + esc(tx) + '</p>' : '') + '<hr class="vp-hr"><a class="vp-go" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(site) + '에서 원본 게시글 열기" title="원본 게시글 열기"><b aria-hidden="true">' + (site === 'X' ? '𝕏' : esc(site.charAt(0))) + '</b><span>바로가기</span></a></div>';
     openVideo('img', img ? largeOf(img) : 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==', th.getAttribute('data-gt') || '', null, info);
-    var st = $('vm-stage');
+    var st = $('vm-stage'); $('vm-wrap').classList.add('postm');
     if (img) { st.setAttribute('data-link', link); var im = st.querySelector('img'); if (im) im.onerror = function () { if (im.src !== img) im.src = img; }; }
     else st.innerHTML = '<div class="vm-noimg"><b>𝕏</b><span>이미지는 원본 게시글에서 볼 수 있어요</span></div>';
   }
