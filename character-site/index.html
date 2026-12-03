@@ -2467,6 +2467,13 @@ input, select, textarea { font-size: max(16px, 1em); }
   //   또는 전체 공용 window.NTE_ILLUSTS = [{ char:'p22 또는 레이븐(선택)', title, artist, image, url }]
   // 저작권: 이미지를 저장하지 않고 원본 주소를 그대로 불러와 보여 주며, 이미지를 다시 누르면 원본 게시글로 이동합니다.
   var galTab = 'skin', galFilter = '', galSig = '';
+  // X(트위터)는 NTE(이환) 공식 계정 게시글만 허용합니다. 공식 계정을 추가하려면 아래 목록에 계정 이름(@ 없이)을 넣으세요.
+  var X_OFFICIAL = ['NTE_GL'];
+  function xAllowed(u) {
+    var m = /^https:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,15})(?:[\/?#]|$)/i.exec(u || ''); if (!m) return false;
+    var extra = Array.isArray(window.NTE_X_OFFICIAL) ? window.NTE_X_OFFICIAL : [];
+    return X_OFFICIAL.concat(extra).some(function (h) { return String(h).replace(/^@/, '').toLowerCase() === m[1].toLowerCase(); });
+  }
   function siteOf(u) {
     var m = /^https:\/\/([^\/?#]+)/.exec(u || ''); if (!m) return '';
     var h = m[1].toLowerCase().replace(/^(www\.|mobile\.)/, '');
@@ -2492,6 +2499,7 @@ input, select, textarea { font-size: max(16px, 1em); }
     function add(c, v) {
       if (!v || typeof v !== 'object') return;
       var url = typeof v.url === 'string' && /^https:\/\//.test(v.url) ? v.url : ''; if (!url) return;
+      if (siteOf(url) === 'X' && !xAllowed(url)) return;
       out.push({ id: c ? c.id : '', name: c ? (c.name || '') : '', title: String(v.title || '일러스트'), artist: String(v.artist || ''), img: safeUrl(v.image), url: url, site: String(v.site || siteOf(url)) });
     }
     store.forEach(function (c) { (Array.isArray(c.illusts) ? c.illusts : []).forEach(function (v) { add(c, v); }); });
