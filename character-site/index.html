@@ -2229,6 +2229,8 @@ input, select, textarea { font-size: max(16px, 1em); }
   // 본문은 AES-GCM 으로 암호화되어 들어갑니다(DB 에는 암호문만 보임). 키는 페이지 코드에 있어 '저장 데이터 보호용'이며 비밀 대화용은 아니에요.
   var CM = { db: null, uid: null, can: null, admin: false, ready: false, failed: false, slow: false, started: false, docs: {}, plain: {}, q: Promise.resolve(), last: 0, shown: 20, tok: 0, noWrite: false, key: null, editing: null };
   var CM_MAX = 500, CM_CAP = 200;
+  // GitHub 저장소 연결(GitHub Pages 등 아티팩트 밖에서 로그인 없이 쓰는 코멘트): 코멘트 전용 저장소 'owner/repo' 와 그 저장소 하나에만 권한을 준 토큰.
+  var CM_GH = { repo: '', token: '' };
   function cmEnc8(t) { return new TextEncoder().encode(t); }
   function cmB64(buf) { var a = new Uint8Array(buf), s = ''; for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s); }
   function cmUn64(t) { var b = atob(t), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
@@ -2258,12 +2260,12 @@ input, select, textarea { font-size: max(16px, 1em); }
   }
   function cmValid(it) {
     return it && typeof it === 'object' && typeof it.i === 'string' && it.i.length <= 40 && typeof it.k === 'string' && it.k.length <= 40 &&
-      typeof it.t === 'number' && typeof it.v === 'string' && it.v.length <= 40 && typeof it.d === 'string' && it.d.length <= 4000 && (it.e === undefined || typeof it.e === 'number');
+      typeof it.t === 'number' && typeof it.v === 'string' && it.v.length <= 40 && typeof it.d === 'string' && it.d.length <= 4000 && (it.e === undefined || typeof it.e === 'number') && (it.u === undefined || (typeof it.u === 'string' && it.u.length <= 64));
   }
   function cmStart() {
     if (CM.started) return; CM.started = true;
     var cl = window.claude;
-    if (!(cl && cl.use) || isStaticMode) { CM.failed = true; return; }
+    if (!(cl && cl.use) || isStaticMode) { if (CM_GH.repo && CM_GH.token) ghStart(); else CM.failed = true; return; }
     Promise.all([cl.use('db'), cl.use('user')]).then(function (r) {
       var db = r[0], user = r[1];
       if (!db) { CM.failed = true; cmList(); return; }
@@ -2280,8 +2282,87 @@ input, select, textarea { font-size: max(16px, 1em); }
       });
     }).catch(function () { CM.failed = true; cmList(); });
   }
+
+  // ── GitHub 저장소 백엔드: comments/<캐릭터번호>.json (암호화된 본문 목록). 로그인 없이, '이 브라우저'가 글쓴이 ──
+  CM.be = 'db'; CM.etag = {}; CM.cache = {};
+  function ghHex(buf, n) { return Array.prototype.map.call(new Uint8Array(buf).slice(0, n), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
+  function ghIdent() {
+    var k = null; try { k = localStorage.getItem('nte-cm-key'); } catch (e) {}
+    if (!k || !/^[0-9a-f]{32}$/.test(k)) { k = ghHex(crypto.getRandomValues(new Uint8Array(16)), 16); try { localStorage.setItem('nte-cm-key', k); } catch (e) {} }
+    return crypto.subtle.digest('SHA-256', cmEnc8('nte-cm:' + k)).then(function (b) { return ghHex(b, 12); });
+  }
+  function ghUrl(cid) { return 'https://api.github.com/repos/' + CM_GH.repo + '/contents/comments/' + encodeURIComponent(cid) + '.json'; }
+  function ghHead(extra) { var h = { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + CM_GH.token, 'X-GitHub-Api-Version': '2022-11-28' }; for (var k in extra) h[k] = extra[k]; return h; }
+  function ghParse(j) {
+    try { var bin = atob(String(j.content || '').replace(/\s/g, '')), a = new Uint8Array(bin.length); for (var i = 0; i < a.length; i++) a[i] = bin.charCodeAt(i);
+      var o = JSON.parse(new TextDecoder().decode(a)); return Array.isArray(o.items) ? o.items.filter(cmValid) : []; } catch (e) { return []; }
+  }
+  function ghGet(cid, fresh) {
+    var h = (!fresh && CM.etag[cid]) ? { 'If-None-Match': CM.etag[cid] } : {};
+    return fetch(ghUrl(cid), { headers: ghHead(h), cache: 'no-store' }).then(function (r) {
+      if (r.status === 304) return { sha: (CM.cache[cid] || {}).sha || null, items: (CM.cache[cid] || {}).items || [] };
+      if (r.status === 404) { CM.cache[cid] = { sha: null, items: [] }; CM.etag[cid] = null; return CM.cache[cid]; }
+      if (!r.ok) throw { code: 'http', status: r.status };
+      CM.etag[cid] = r.headers.get('ETag');
+      return r.json().then(function (j) { return (CM.cache[cid] = { sha: j.sha, items: ghParse(j) }); });
+    });
+  }
+  function ghPut(cid, items, sha) {
+    var u8 = cmEnc8(JSON.stringify({ items: items })), bin = ''; for (var i = 0; i < u8.length; i++) bin += String.fromCharCode(u8[i]);
+    var body = { message: 'comments ' + cid, content: btoa(bin) }; if (sha) body.sha = sha;
+    return fetch(ghUrl(cid), { method: 'PUT', headers: ghHead({ 'Content-Type': 'application/json' }), body: JSON.stringify(body) }).then(function (r) {
+      if (!r.ok) throw { code: 'http', status: r.status };
+      return r.json().then(function (j) { CM.cache[cid] = { sha: j.content && j.content.sha, items: items }; CM.etag[cid] = null; });
+    });
+  }
+  function ghShow(cid) {
+    var d = {}; (CM.cache[cid] ? CM.cache[cid].items : []).forEach(function (it) { if (it.k === cid) (d[it.u || '?'] = d[it.u || '?'] || []).push(it); });
+    CM.docs = d; CM.ready = true; CM.slow = false;
+  }
+  function ghUpdate(cid, fn) {
+    var n = 0;
+    function go() {
+      return ghGet(cid, true).then(function (f) { return ghPut(cid, fn(f.items), f.sha); }).catch(function (e) {
+        if (e && (e.status === 409 || e.status === 422) && ++n < 4) return new Promise(function (r) { setTimeout(r, 300 + Math.random() * 600); }).then(go);
+        throw e;
+      });
+    }
+    CM.q = CM.q.then(go, go);
+    return CM.q.then(function () { ghShow(cid); });
+  }
+  function ghLoad(cid) {
+    CM.ready = false; CM.slow = false;
+    var tm = setTimeout(function () { CM.slow = true; cmList(); }, 10000);
+    ghGet(cid, false).then(function () { clearTimeout(tm); ghShow(cid); cmList(); }, function () { clearTimeout(tm); CM.failed = true; cmList(); });
+  }
+  function ghStart() {
+    if (!(window.crypto && crypto.subtle)) { CM.failed = true; return; }
+    CM.be = 'gh'; CM.db = true; CM.can = true;
+    try { CM.admin = localStorage.getItem('nte-cm-admin') === '1'; } catch (e) {}
+    ghIdent().then(function (id) { CM.uid = id; var c = $('cmtbox').getAttribute('data-cid'); if (c) ghLoad(c); }, function () { CM.failed = true; cmList(); });
+  }
+  function cmAdd(cid, item) {
+    if (CM.be === 'gh') { item.u = CM.uid; return ghUpdate(cid, function (list) { if (list.length >= 1000) throw { code: 'quota_exceeded' }; return list.concat([item]); }); }
+    var cur = (CM.docs[CM.uid] || []).slice(); cur.push(item); if (cur.length > CM_CAP) cur = cur.slice(-CM_CAP);
+    return cmSave(CM.uid, cur);
+  }
+  function cmReplace(cid, id, nw) {
+    if (CM.be === 'gh') return ghUpdate(cid, function (list) {
+      var ok = false, out = list.map(function (x) { if (x.i !== id) return x; if (x.u !== CM.uid) throw { code: 'forbidden' }; ok = true; return { i: x.i, k: x.k, t: x.t, v: nw.v, d: nw.d, e: nw.e, u: x.u }; });
+      if (!ok) throw { code: 'gone' }; return out;
+    });
+    var cur = (CM.docs[CM.uid] || []).slice(), ix = -1; cur.forEach(function (x, j) { if (x.i === id) ix = j; });
+    if (ix < 0) return Promise.reject({ code: 'gone' }); cur[ix] = nw; return cmSave(CM.uid, cur);
+  }
+  function cmRemove(cid, u, id) {
+    if (CM.be === 'gh') return ghUpdate(cid, function (list) {
+      var tg = list.filter(function (x) { return x.i === id; })[0]; if (tg && tg.u !== CM.uid && !CM.admin) throw { code: 'forbidden' };
+      return list.filter(function (x) { return x.i !== id; });
+    });
+    return cmSave(u, (CM.docs[u] || []).filter(function (x) { return x.i !== id; }));
+  }
   function cmFrame() {
-    return '<h3>코멘트<small id="cm-n"></small></h3><div class="media-body"><p class="cm-note">이 캐릭터의 <b>평가·소감·후기</b>를 남겨 보세요. 닉네임은 계정마다 자동으로 정해지는 <b>감정사#0000000</b> 형식이고, 글 내용은 암호화되어 서버에 저장돼요.</p>' +
+    return '<h3>코멘트<small id="cm-n"></small></h3><div class="media-body"><p class="cm-note">이 캐릭터의 <b>평가·소감·후기</b>를 남겨 보세요. 닉네임은 ' + (CM.be === 'gh' ? '이 브라우저마다' : '계정마다') + ' 자동으로 정해지는 <b>감정사#0000000</b> 형식이고, 글 내용은 암호화되어 서버에 저장돼요.' + (CM.be === 'gh' ? ' 내가 쓴 글은 이 브라우저에서만 수정·삭제할 수 있어요(브라우저 데이터를 지우면 못 고쳐요).' : '') + '</p>' +
       '<div id="cm-comp"></div><ul class="cm-list" id="cm-list"></ul><button type="button" class="cm-more" id="cm-more" hidden>더 보기</button></div>';
   }
   function cmMode() {
@@ -2303,7 +2384,7 @@ input, select, textarea { font-size: max(16px, 1em); }
       box.className = 'cm-comp';
       box.innerHTML = '<p class="cm-note" style="margin:0">' + (mode === 'wait' ? '코멘트를 불러오는 중이에요…' : mode === 'ro'
         ? '지금 계정으로는 코멘트를 읽기만 할 수 있어요. 남기려면 작성 권한(기여자 이상)이 필요해요.'
-        : '코멘트는 로그인한 상태로 이 페이지의 아티팩트 버전에서 열었을 때만 남길 수 있어요.') + '</p>';
+        : (isStaticMode || !window.claude ? '코멘트는 준비 중이에요.' : '코멘트는 로그인한 상태로 이 페이지의 아티팩트 버전에서 열었을 때만 남길 수 있어요.')) + '</p>';
     }
   }
   function cmFmt(t) {
@@ -2342,7 +2423,7 @@ input, select, textarea { font-size: max(16px, 1em); }
     var b = $('cmtbox'); if (!b) return; b.hidden = !c;
     if (!c) { b.innerHTML = ''; b.removeAttribute('data-cid'); return; }
     cmStart();
-    if (b.getAttribute('data-cid') !== c.id) { b.setAttribute('data-cid', c.id); CM.shown = 20; CM.editing = null; CM.draft = null; b.innerHTML = cmFrame(); }
+    if (b.getAttribute('data-cid') !== c.id) { b.setAttribute('data-cid', c.id); CM.shown = 20; CM.editing = null; CM.draft = null; b.innerHTML = cmFrame(); if (CM.be === 'gh' && CM.uid) ghLoad(c.id); }
     cmList();
   }
   function cmSave(uid, items) {
@@ -2352,6 +2433,8 @@ input, select, textarea { font-size: max(16px, 1em); }
   function cmErr(e) {
     var m = $('cm-msg'), code = e && e.code;
     if (code === 'invalid_argument') { CM.noWrite = true; cmComp(); return; }
+    if (code === 'http' && (e.status === 401 || e.status === 403 || e.status === 404)) { if (m) { m.className = 'cm-msg'; m.textContent = '코멘트 저장소에 연결하지 못했어요. 관리자에게 알려 주세요.'; } return; }
+    if (code === 'forbidden' || code === 'gone') { if (m) { m.className = 'cm-msg'; m.textContent = code === 'gone' ? '이미 삭제된 코멘트예요.' : '내가 쓴 코멘트만 고칠 수 있어요.'; } return; }
     if (m) { m.className = 'cm-msg'; m.textContent = code === 'quota_exceeded' ? '저장 공간이 가득 차서 지금은 남길 수 없어요.' : code === 'resource_exhausted' ? '요청이 너무 많아요. 잠시 뒤 다시 시도해 주세요.' : '저장에 실패했어요. 잠시 뒤 다시 시도해 주세요.'; }
   }
   $('cmtbox').addEventListener('input', function (e) {
@@ -2373,10 +2456,8 @@ input, select, textarea { font-size: max(16px, 1em); }
       t.disabled = true; ta.disabled = true; CM.last = Date.now();
       var id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
       cmSeal(text, id, cid).then(function (s) {
-        var cur = (CM.docs[CM.uid] || []).slice(); cur.push({ i: id, k: cid, t: Date.now(), v: s.v, d: s.d });
-        if (cur.length > CM_CAP) cur = cur.slice(-CM_CAP);
         CM.plain[id + '.' + s.v] = text;
-        return cmSave(CM.uid, cur);
+        return cmAdd(cid, { i: id, k: cid, t: Date.now(), v: s.v, d: s.d });
       }).then(function () {
         ta.value = ''; ta.disabled = false; $('cm-cnt').textContent = '0 / ' + CM_MAX; msg.className = 'cm-msg ok'; msg.textContent = '코멘트를 남겼어요.'; cmList();
       }, function (er) { ta.disabled = false; t.disabled = !ta.value.trim(); CM.last = 0; cmErr(er); });
@@ -2390,12 +2471,12 @@ input, select, textarea { font-size: max(16px, 1em); }
       var eta = $('cm-ed'), em = $('cm-emsg'), eid = es.getAttribute('data-i'), ek = es.getAttribute('data-k'), nt = eta.value.replace(/\r\n/g, '\n').trim();
       if (!nt) { em.className = 'cm-msg'; em.textContent = '내용을 입력해 주세요.'; return; }
       if (nt.length > CM_MAX) nt = nt.slice(0, CM_MAX);
-      var cur = (CM.docs[CM.uid] || []).slice(), ix = -1; cur.forEach(function (x, j) { if (x.i === eid) ix = j; });
-      if (ix < 0 || !CM.db || !CM.uid) return;
+      var old = (CM.docs[CM.uid] || []).filter(function (x) { return x.i === eid; })[0];
+      if (!old || !CM.db || !CM.uid) return;
       es.disabled = true; eta.disabled = true;
       cmSeal(nt, eid, ek).then(function (sl) {
-        var old = cur[ix], nw = { i: old.i, k: old.k, t: old.t, v: sl.v, d: sl.d, e: Date.now() };
-        cur[ix] = nw; CM.plain[nw.i + '.' + nw.v] = nt; return cmSave(CM.uid, cur);
+        var nw = { i: old.i, k: old.k, t: old.t, v: sl.v, d: sl.d, e: Date.now() };
+        CM.plain[nw.i + '.' + nw.v] = nt; return cmReplace(ek, eid, nw);
       }).then(function () { CM.editing = null; CM.draft = null; cmList(); },
         function (er) { es.disabled = false; eta.disabled = false; var m = $('cm-emsg'); if (er && er.code === 'invalid_argument') { CM.noWrite = true; CM.editing = null; cmComp(); cmList(); } else if (m) { m.className = 'cm-msg'; m.textContent = '수정에 실패했어요. 잠시 뒤 다시 시도해 주세요.'; } });
       return;
@@ -2404,7 +2485,7 @@ input, select, textarea { font-size: max(16px, 1em); }
     if (!del.classList.contains('ask')) { del.classList.add('ask'); del.textContent = '정말 삭제?'; setTimeout(function () { if (del.isConnected) { del.classList.remove('ask'); del.textContent = '삭제'; } }, 3000); return; }
     var u = del.getAttribute('data-u'), i = del.getAttribute('data-i'); if (!CM.db) return;
     del.disabled = true;
-    cmSave(u, (CM.docs[u] || []).filter(function (x) { return x.i !== i; })).then(cmList, function (er) { del.disabled = false; cmErr(er); });
+    cmRemove(cid, u, i).then(cmList, function (er) { del.disabled = false; cmErr(er); });
   });
   // ── 아크 · 콘솔 (각성 위) ──
   // 캐릭터 데이터(모두 선택): arkInfo = { name, image, level:'80/80', stars:6, stats:[{label,value}], effectName:'아크 효과 이름', effects:[{title, text}] }
