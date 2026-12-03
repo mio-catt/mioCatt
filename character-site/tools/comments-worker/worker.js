@@ -10,7 +10,7 @@
 
 const CID = /^[A-Za-z0-9_-]{1,40}$/, ID = /^[A-Za-z0-9]{1,40}$/, KEY = /^[0-9a-f]{32}$/;
 const IV = /^[A-Za-z0-9+/]{16}$/, B64 = /^[A-Za-z0-9+/]+={0,2}$/;
-const MAX_ITEMS = 1000, MIN_GAP_MS = 6000, TTL_MS = 15000;
+const MAX_ITEMS = 1000, MAX_BYTES = 900000, MIN_GAP_MS = 6000, TTL_MS = 15000;
 const mem = new Map(); // cid -> {at, sha, items}
 
 function cors(req, env) {
@@ -35,13 +35,14 @@ async function load(env, cid, fresh) {
   else if (!r.ok) throw new Error('github ' + r.status);
   else {
     const j = await r.json(); let items = [];
+    if (!j.content && j.size > 0) throw new Error('too_big'); // 파일이 너무 커서 내용이 안 오면 덮어쓰지 않음
     try { const bin = atob(String(j.content || '').replace(/\s/g, '')), a = Uint8Array.from(bin, c => c.charCodeAt(0)); const o = JSON.parse(new TextDecoder().decode(a)); items = Array.isArray(o.items) ? o.items : []; } catch (e) {}
     rec = { at: Date.now(), sha: j.sha, items };
   }
   mem.set(cid, rec); return rec;
 }
 async function save(env, cid, items, sha) {
-  const u8 = new TextEncoder().encode(JSON.stringify({ items })); let bin = ''; for (const b of u8) bin += String.fromCharCode(b);
+  const u8 = new TextEncoder().encode(JSON.stringify({ items })); if (u8.length > MAX_BYTES) { const e = new Error('full'); e.full = true; throw e; } let bin = ''; for (const b of u8) bin += String.fromCharCode(b);
   const body = { message: 'comments ' + cid, content: btoa(bin) }; if (sha) body.sha = sha;
   const r = await gh(env, 'PUT', '/contents/comments/' + cid + '.json', JSON.stringify(body));
   if (!r.ok) { const e = new Error('github ' + r.status); e.status = r.status; throw e; }
@@ -55,7 +56,8 @@ async function mutate(env, cid, fn) { // 읽고-고치고-쓰기, 동시 쓰기 
     catch (e) { if ((e.status === 409 || e.status === 422) && n < 3) { await new Promise(r => setTimeout(r, 250 + Math.random() * 500)); continue; } throw e; }
   }
 }
-const clean = it => ({ i: it.i, k: it.k, t: it.t, v: it.v, d: it.d, e: it.e, u: it.u });
+const clean = it => ({ i: it.i, k: it.k, t: it.t, v: it.v, d: it.d, e: it.e, u: it.u, p: it.p, g: it.g, up: it.up, dn: it.dn });
+const sid = u => u.slice(0, 12); // 좋아요·싫어요 표시용 짧은 번호
 
 export default {
   async fetch(req, env) {
@@ -75,12 +77,19 @@ export default {
       if (req.method === 'POST' && p.length === 2) {
         const it = b.item || {};
         if (!ID.test(it.i || '') || !IV.test(it.v || '') || typeof it.d !== 'string' || it.d.length < 24 || it.d.length > 4000 || !B64.test(it.d)) return json({ error: 'bad_item' }, 400, h);
+        if (it.p !== undefined && (typeof it.p !== 'string' || !ID.test(it.p))) return json({ error: 'bad_item' }, 400, h);
         const r = await mutate(env, cid, list => {
           const now = Date.now();
           if (list.length >= MAX_ITEMS) return { error: 'full', status: 507 };
           if (list.some(x => x.u === u && now - x.t < MIN_GAP_MS)) return { error: 'too_fast', status: 429 };
           if (list.some(x => x.i === it.i)) return { error: 'dup', status: 409 };
-          list.push({ i: it.i, k: cid, t: now, v: it.v, d: it.d, u }); return { items: list };
+          const o = { i: it.i, k: cid, t: now, v: it.v, d: it.d, u };
+          if (it.p) { // 답글: 답글에 단 답글은 맨 위 코멘트 아래로 모음(한 단계만)
+            const par = list.find(x => x.i === it.p);
+            if (!par || par.g) return { error: 'gone', status: 404 };
+            o.p = par.p || par.i;
+          }
+          list.push(o); return { items: list };
         });
         return r.error ? json({ error: r.error }, r.status, h) : json({ items: r.items.map(clean) }, 200, h);
       }
@@ -91,12 +100,33 @@ export default {
           const ix = list.findIndex(x => x.i === id);
           if (ix < 0) return { error: 'gone', status: 404 };
           if (list[ix].u !== u) return { error: 'not_yours', status: 403 };
-          if (req.method === 'DELETE') list.splice(ix, 1); else list[ix] = { ...list[ix], v: b.v, d: b.d, e: Date.now() };
+          if (list[ix].g) return { error: 'gone', status: 404 };
+          if (req.method === 'DELETE') {
+            const par = list[ix].p, hasKids = list.some(x => x.p === id);
+            if (hasKids) list[ix] = { i: list[ix].i, k: cid, t: list[ix].t, v: '', d: '', u: list[ix].u, g: 1 }; // 답글이 달려 있으면 '삭제된 코멘트'로 남김
+            else list.splice(ix, 1);
+            if (par) { const pi = list.findIndex(x => x.i === par); if (pi >= 0 && list[pi].g && !list.some(x => x.p === par)) list.splice(pi, 1); }
+          } else list[ix] = { ...list[ix], v: b.v, d: b.d, e: Date.now() };
           return { items: list };
         });
         return r.error ? json({ error: r.error }, r.status, h) : json({ items: r.items.map(clean) }, 200, h);
       }
+      if (req.method === 'POST' && p.length === 4 && p[3] === 'vote' && ID.test(p[2])) { // 좋아요·싫어요: v = 'up' | 'down' | 'none'
+        if (!['up', 'down', 'none'].includes(b.v)) return json({ error: 'bad_item' }, 400, h);
+        const id = p[2], me = sid(u);
+        const r = await mutate(env, cid, list => {
+          const ix = list.findIndex(x => x.i === id);
+          if (ix < 0 || list[ix].g) return { error: 'gone', status: 404 };
+          if (list[ix].u === u) return { error: 'self_vote', status: 403 };
+          const up = (list[ix].up || []).filter(x => x !== me), dn = (list[ix].dn || []).filter(x => x !== me);
+          if (b.v === 'up') up.push(me); else if (b.v === 'down') dn.push(me);
+          if (up.length > 5000 || dn.length > 5000) return { error: 'full', status: 507 };
+          const o = { ...list[ix] }; if (up.length) o.up = up; else delete o.up; if (dn.length) o.dn = dn; else delete o.dn;
+          list[ix] = o; return { items: list };
+        });
+        return r.error ? json({ error: r.error }, r.status, h) : json({ items: r.items.map(clean) }, 200, h);
+      }
       return json({ error: 'not_found' }, 404, h);
-    } catch (e) { return json({ error: 'upstream' }, 502, h); }
+    } catch (e) { return json({ error: e && e.full ? 'full' : 'upstream' }, e && e.full ? 507 : 502, h); }
   }
 };
