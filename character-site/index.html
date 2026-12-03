@@ -1122,7 +1122,7 @@ input, select, textarea { font-size: max(16px, 1em); }
 .gr-card .ark-tx{grid-area:tx;min-width:0}.gr-card .ark-tx>p{margin:0;grid-area:auto}.gr-card .ark-tx>p.ark-flv{margin-top:6px}
 .gal-view { max-width: 1100px; margin: 0 auto; padding: 8px 0 40px; }
 .gal-view h2 { margin: 18px 0 14px; }
-.gal-chips { display: flex; gap: 8px; overflow-x: auto; padding: 2px 0 12px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.gal-chips { display: flex; flex-wrap: wrap; gap: 8px; overflow: visible; padding: 2px 0 12px; }
 .gal-chip { flex: 0 0 auto; font: inherit; font-size: .9rem; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; white-space: nowrap; }
 .gal-chip i { font-style: normal; opacity: .6; margin-left: 4px; font-size: .82em; }
 .gal-chip.on { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 700; }
@@ -1233,8 +1233,8 @@ input, select, textarea { font-size: max(16px, 1em); }
 .bn-char { position: absolute; top: 0; right: 0; width: 62%; height: 100%; object-fit: cover; object-position: center 14%; opacity: .42; z-index: -1; pointer-events: none; -webkit-mask-image: linear-gradient(to left, #000 30%, transparent 100%); mask-image: linear-gradient(to left, #000 30%, transparent 100%); }
 .bn-slide { min-height: 112px; padding-top: 16px; padding-bottom: 28px; }
 .bn-hero { aspect-ratio: 2.2 / 1; min-height: 0; padding: 0; }
-.bn-hero .bn-bg { object-position: 40% 27%; }
-@media (min-width: 768px) { .bn-slide { min-height: 128px; padding: 18px 64px 30px; } .bn-char { width: 48%; } .bn-hero { aspect-ratio: auto; height: 340px; min-height: 0; padding: 0; } .bn-hero .bn-bg { object-position: 40% 27%; } }
+.bn-hero .bn-bg { object-position: 40% 38%; }
+@media (min-width: 768px) { .bn-slide { min-height: 128px; padding: 18px 64px 30px; } .bn-char { width: 48%; } .bn-hero { aspect-ratio: auto; height: 340px; min-height: 0; padding: 0; } .bn-hero .bn-bg { object-position: 40% 38%; } }
 .bn-slide { scroll-snap-stop: always; }
 .bn-char { opacity: .88; -webkit-mask-image: linear-gradient(to left, #000 48%, transparent 100%); mask-image: linear-gradient(to left, #000 48%, transparent 100%); }
 .bn-slide:not(.bn-hero) .bn-txt { text-shadow: 0 1px 10px rgba(4,10,24,.75), 0 0 2px rgba(4,10,24,.5); }
@@ -2625,10 +2625,7 @@ input, select, textarea { font-size: max(16px, 1em); }
     return X_OFFICIAL.concat(extra).some(function (h) { return String(h).replace(/^@/, '').toLowerCase() === m[1].toLowerCase(); });
   }
   // 캐릭터를 특정하지 않은 공식 계정 일러스트(축전 등)
-  if (!Array.isArray(window.NTE_ILLUSTS)) window.NTE_ILLUSTS = [
-    { title: '[일러스트 배포] 二狗子echo', artist: '@chuppa_kr', account: '츄파', date: '2026-05-04', url: 'https://x.com/chuppa_kr/status/2051210220328661410', text: '[일러스트 배포] 二狗子echo（@fantasyfairydog）님께서 보내주신 축하 일러스트에 감사드립니다!✨\n<이환> 정식 출시! 지금 바로 다운로드\n#이환 #NTE #NTEcreator' },
-    { title: '[일러스트 배포] 翅翅子', artist: '@chuppa_kr', account: '츄파', date: '2026-05-03', url: 'https://x.com/chuppa_kr/status/2050847834602381492', text: '[일러스트 배포] 翅翅子（@akihare_）님께서 보내주신 축하 일러스트에 감사드립니다!✨\n<이환> 정식 출시! 지금 바로 다운로드\n#이환 #NTE #NTEcreator' }
-  ];
+  if (!Array.isArray(window.NTE_ILLUSTS)) window.NTE_ILLUSTS = [{"title": "[일러스트 배포]", "artist": "@chuppa_kr", "site": "X", "date": "2026-04-30", "url": "https://x.com/chuppa_kr/status/2049777953844965565", "text": "[일러스트 배포]\n@tororoshanyao 님의 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE", "account": "츄파", "handle": "chuppa_kr"}, {"title": "[일러스트 배포]", "artist": "@chuppa_kr", "site": "X", "date": "2026-05-01", "url": "https://x.com/chuppa_kr/status/2050167808265425262", "text": "[일러스트 배포]\n@sakuraihum 님의 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE", "account": "츄파", "handle": "chuppa_kr"}, {"title": "[일러스트 배포]", "artist": "@chuppa_kr", "site": "X", "date": "2026-05-03", "url": "https://x.com/chuppa_kr/status/2050847834602381492", "text": "[일러스트 배포]\n@akihare_ 님의 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE", "account": "츄파", "handle": "chuppa_kr"}, {"title": "[일러스트 배포]", "artist": "@chuppa_kr", "site": "X", "date": "2026-05-04", "url": "https://x.com/chuppa_kr/status/2051210220328661410", "text": "[일러스트 배포]\n@fantasyfairydog 님의 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE", "account": "츄파", "handle": "chuppa_kr"}, {"title": "[일러스트 배포]", "artist": "@chuppa_kr", "site": "X", "date": "2026-05-06", "url": "https://x.com/chuppa_kr/status/2051940051681210651", "text": "[일러스트 배포]\n@akiikaen 님의 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE", "account": "츄파", "handle": "chuppa_kr"}, {"title": "[일러스트 배포]", "artist": "@chuppa_kr", "site": "X", "date": "2026-05-14", "url": "https://x.com/chuppa_kr/status/2054840607319953413", "text": "[일러스트 배포]\n@swd3e22 님의 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE", "account": "츄파", "handle": "chuppa_kr"}, {"title": "[일러스트 배포]", "artist": "@chuppa_kr", "site": "X", "date": "2026-06-24", "url": "https://x.com/chuppa_kr/status/2069661799734219234", "text": "[일러스트 배포]\n@JinHyeon929 님의 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE", "account": "츄파", "handle": "chuppa_kr"}, {"title": "[일러스트 배포]", "artist": "@chuppa_kr", "site": "X", "date": "2026-09-07", "url": "https://x.com/chuppa_kr/status/2096810693978718609", "text": "[일러스트 배포]\n@chickpeaDAYO 님의 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE", "account": "츄파", "handle": "chuppa_kr"}, {"title": "[일러스트 배포]", "artist": "@chuppa_kr", "site": "X", "date": "2026-09-08", "url": "https://x.com/chuppa_kr/status/2097173085526843615", "text": "[일러스트 배포]\n@chickpeaDAYO 님의 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE", "account": "츄파", "handle": "chuppa_kr"}, {"title": "[일러스트 배포]", "artist": "@chuppa_kr", "site": "X", "date": "2026-11-03", "url": "https://x.com/chuppa_kr/status/2117466802540458357", "text": "[일러스트 배포]\n@stage429 님의 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE", "account": "츄파", "handle": "chuppa_kr"}, {"title": "[일러스트 배포]", "artist": "@chuppa_kr", "site": "X", "date": "2026-11-05", "url": "https://x.com/chuppa_kr/status/2118282184591397123", "text": "[일러스트 배포]\n@nllget 님의 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE", "account": "츄파", "handle": "chuppa_kr"}];
   function siteOf(u) {
     var m = /^https:\/\/([^\/?#]+)/.exec(u || ''); if (!m) return '';
     var h = m[1].toLowerCase().replace(/^(www\.|mobile\.)/, '');
