@@ -571,7 +571,7 @@ body.vm-open { overflow: hidden; }
   #skillbox .sk-col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
   #skillbox .sk-group + .sk-group { margin-top: 0; }
   #synbox { order: 9; grid-column: 1 / -1; }
-  #filebox { order: 10; } #bond { order: 11; }
+  #filebox { order: 10; } #bond { order: 11; } #cmtbox { order: 12; grid-column: 1 / -1; }
   /* 각성: 아무것도 누르지 않았을 땐 가로를 꽉 채우되 양쪽 여백을 둡니다 */
   .awaken .media-body:not(:has(.aw-panel:not([hidden]))) .aw-stage { max-width: none; width: calc(100% - 72px); }
   /* 각성: 활성화하면 효과 패널(각성 효과·공명 효과 탭)이 이미지 오른쪽에 나란히 표시됩니다 */
@@ -1350,6 +1350,46 @@ input, select, textarea { font-size: max(16px, 1em); }
 .gr-tier.t-A { background: #6a49b8; }
 .em-chip.up { background: color-mix(in srgb, var(--pc, var(--cc)) 66%, #000); border-color: color-mix(in srgb, var(--pc, var(--cc)) 66%, #000); }
 .em-light .em-elb.up:not(.dim) { background: color-mix(in srgb, var(--pc, var(--cc)) 66%, #000) !important; border-color: color-mix(in srgb, var(--pc, var(--cc)) 66%, #000) !important; }
+
+/* ===== 코멘트(후기·소감) ===== */
+.cmt .cm-note { margin: 0 0 10px; font-size: .84rem; line-height: 1.55; color: #566072; }
+.cmt .cm-note b { color: #2a2b30; }
+.cm-comp { display: grid; gap: 8px; margin: 0 0 14px; }
+.cm-ta { width: 100%; min-height: 84px; max-height: 260px; resize: vertical; padding: 10px 12px; border-radius: 12px; border: 1px solid #b6bcc7; background: #fff; color: #1f232b; font: inherit; font-size: .92rem; line-height: 1.55; }
+.cm-ta:focus-visible { outline: 2px solid #1f8fb0; outline-offset: 1px; }
+.cm-ta:disabled { background: #e3e5ea; color: #6a7080; cursor: not-allowed; }
+.cm-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.cm-cnt { font-size: .78rem; color: #566072; font-variant-numeric: tabular-nums; }
+.cm-me { font-size: .8rem; color: #566072; } .cm-me b { color: #2a2b30; }
+.cm-go { border: 0; border-radius: 999px; padding: 8px 22px; font: inherit; font-weight: 800; font-size: .9rem; background: #2a2b30; color: #fff; cursor: pointer; }
+.cm-go:disabled { opacity: .45; cursor: not-allowed; }
+.cm-msg { margin: 0; font-size: .82rem; font-weight: 700; color: #b3261e; min-height: 1.2em; }
+.cm-msg.ok { color: #0a6f3a; }
+.cm-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.cm-it { padding: 10px 12px; border-radius: 12px; background: #f4f5f8; border: 1px solid #cdd1d9; }
+.cm-it.mine { border-color: #1f8fb0; background: #e8f4f8; }
+.cm-h { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 0 0 4px; font-size: .82rem; }
+.cm-h b { color: #1b1e25; font-weight: 800; }
+.cm-h em { font-style: normal; font-size: .68rem; font-weight: 800; padding: 1px 8px; border-radius: 999px; background: #1f8fb0; color: #fff; }
+.cm-h time { color: #566072; font-size: .76rem; margin-left: auto; font-variant-numeric: tabular-nums; }
+.cm-del { border: 1px solid #b6bcc7; background: transparent; color: #484d59; border-radius: 999px; padding: 1px 10px; font: inherit; font-size: .72rem; font-weight: 700; cursor: pointer; }
+.cm-del.ask { border-color: #b3261e; color: #b3261e; }
+.cm-tx { margin: 0; font-size: .92rem; line-height: 1.6; white-space: pre-wrap; word-break: break-word; overflow-wrap: anywhere; color: #292d36; }
+.cm-tx.bad { color: #566072; font-style: italic; }
+.cm-more { display: block; width: 100%; margin-top: 10px; padding: 9px 0; border-radius: 10px; border: 1px solid #b6bcc7; background: transparent; color: #292d36; font: inherit; font-weight: 700; cursor: pointer; }
+.cm-empty { margin: 4px 0 0; color: #566072; font-size: .9rem; }
+.cmt h3 small { font-weight: 500; opacity: .8; margin-left: 6px; }
+:root[data-theme="dark"] .cmt .cm-note, :root[data-theme="dark"] .cm-cnt, :root[data-theme="dark"] .cm-me, :root[data-theme="dark"] .cm-h time, :root[data-theme="dark"] .cm-empty, :root[data-theme="dark"] .cm-tx.bad { color: #aab2c4; }
+:root[data-theme="dark"] .cmt .cm-note b, :root[data-theme="dark"] .cm-me b, :root[data-theme="dark"] .cm-h b { color: #eef1f8; }
+:root[data-theme="dark"] .cm-ta { background: #11141b; border-color: #3a4256; color: #e8ecf5; }
+:root[data-theme="dark"] .cm-ta:disabled { background: #1a1e27; color: #8c95a8; }
+:root[data-theme="dark"] .cm-go { background: #2f3647; }
+:root[data-theme="dark"] .cm-msg { color: #ff9b94; } :root[data-theme="dark"] .cm-msg.ok { color: #7ddba4; }
+:root[data-theme="dark"] .cm-it { background: #23252e; border-color: #353a48; }
+:root[data-theme="dark"] .cm-it.mine { background: #1c2f38; border-color: #3aa9bd; }
+:root[data-theme="dark"] .cm-tx { color: #e8ecf5; }
+:root[data-theme="dark"] .cm-del { border-color: #4a526a; color: #c5cad6; } :root[data-theme="dark"] .cm-del.ask { border-color: #ff9b94; color: #ff9b94; }
+:root[data-theme="dark"] .cm-more { border-color: #3a4256; color: #e8ecf5; }
 /* 라이트 모드 글자 대비 보정 (다크 모드는 위의 :root[data-theme="dark"] 규칙이 우선) */
 .em-light .em-lb:not(.on) { color: #626877; }
 .em-light .em-lb.on { color: color-mix(in srgb, var(--emc) 62%, #000); }
@@ -1451,6 +1491,7 @@ input, select, textarea { font-size: max(16px, 1em); }
       <section class="media bond" id="filebox" aria-label="파일" hidden></section>
       <section class="media" id="skins" aria-label="스킨" hidden></section>
       <section class="media bond" id="bond" aria-label="인연" hidden></section>
+      <section class="media cmt" id="cmtbox" aria-label="코멘트" hidden></section>
     </div>
   </section>
 </main>
@@ -2178,6 +2219,164 @@ input, select, textarea { font-size: max(16px, 1em); }
     else return;
     bondUpdate(cur);
   });
+
+  // ── 코멘트 (인연 아래) ──
+  // 닉네임은 보는 사람의 계정 번호에서 자동으로 만든 '감정사#0000000'. 코멘트는 아티팩트 DB(comments/<내 번호>)에 저장되고
+  // 본문은 AES-GCM 으로 암호화되어 들어갑니다(DB 에는 암호문만 보임). 키는 페이지 코드에 있어 '저장 데이터 보호용'이며 비밀 대화용은 아니에요.
+  var CM = { db: null, uid: null, can: null, admin: false, ready: false, failed: false, slow: false, started: false, docs: {}, plain: {}, q: Promise.resolve(), last: 0, shown: 20, tok: 0, noWrite: false, key: null };
+  var CM_MAX = 500, CM_CAP = 200;
+  function cmEnc8(t) { return new TextEncoder().encode(t); }
+  function cmB64(buf) { var a = new Uint8Array(buf), s = ''; for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s); }
+  function cmUn64(t) { var b = atob(t), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+  function cmKey() {
+    if (CM.key) return CM.key;
+    if (!(window.crypto && crypto.subtle)) return Promise.reject(new Error('no-crypto'));
+    return CM.key = crypto.subtle.importKey('raw', cmEnc8('nte-directory-archive/comments/v1'), 'PBKDF2', false, ['deriveKey']).then(function (k) {
+      return crypto.subtle.deriveKey({ name: 'PBKDF2', salt: cmEnc8('nte-archive-comment-salt'), iterations: 120000, hash: 'SHA-256' }, k, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+    });
+  }
+  function cmSeal(text, id, cid) {
+    var iv = crypto.getRandomValues(new Uint8Array(12));
+    return cmKey().then(function (k) { return crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv, additionalData: cmEnc8(cid + '|' + id) }, k, cmEnc8(text)); })
+      .then(function (ct) { return { v: cmB64(iv), d: cmB64(ct) }; });
+  }
+  function cmOpen(it) {
+    var key = it.i + '.' + it.v; if (CM.plain[key] !== undefined) return Promise.resolve(CM.plain[key]);
+    return cmKey().then(function (k) { return crypto.subtle.decrypt({ name: 'AES-GCM', iv: cmUn64(it.v), additionalData: cmEnc8(it.k + '|' + it.i) }, k, cmUn64(it.d)); })
+      .then(function (b) { return (CM.plain[key] = new TextDecoder().decode(b)); }, function () { return (CM.plain[key] = null); });
+  }
+  function cmNick(uid) {
+    var h1 = 0xdeadbeef, h2 = 0x41c6ce57, i, ch;
+    for (i = 0; i < uid.length; i++) { ch = uid.charCodeAt(i); h1 = Math.imul(h1 ^ ch, 2654435761); h2 = Math.imul(h2 ^ ch, 1597334677); }
+    h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+    h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+    return '감정사#' + ('0000000' + (((h2 & 0x1fffff) * 4294967296 + (h1 >>> 0)) % 10000000)).slice(-7);
+  }
+  function cmValid(it) {
+    return it && typeof it === 'object' && typeof it.i === 'string' && it.i.length <= 40 && typeof it.k === 'string' && it.k.length <= 40 &&
+      typeof it.t === 'number' && typeof it.v === 'string' && it.v.length <= 40 && typeof it.d === 'string' && it.d.length <= 4000;
+  }
+  function cmStart() {
+    if (CM.started) return; CM.started = true;
+    var cl = window.claude;
+    if (!(cl && cl.use) || isStaticMode) { CM.failed = true; return; }
+    Promise.all([cl.use('db'), cl.use('user')]).then(function (r) {
+      var db = r[0], user = r[1];
+      if (!db) { CM.failed = true; cmList(); return; }
+      CM.db = db;
+      return (user ? Promise.all([user.id(), user.canEdit(), user.can('data.write')]) : Promise.resolve([null, false, null])).then(function (u) {
+        CM.uid = u[0]; CM.admin = !!u[1]; CM.can = u[2];
+        var tm = setTimeout(function () { CM.slow = true; cmList(); }, 10000);
+        db.collection('comments').onSnapshot(function (snap) {
+          clearTimeout(tm); CM.slow = false; CM.ready = true;
+          var d = {}; snap.docs.forEach(function (x) { var v = x.data() || {}; d[x.id] = Array.isArray(v.items) ? v.items.filter(cmValid) : []; });
+          if (CM.uid && CM.pendingMine && !d[CM.uid]) d[CM.uid] = CM.pendingMine;
+          CM.docs = d; cmList();
+        }, function () { clearTimeout(tm); CM.failed = true; cmList(); });
+      });
+    }).catch(function () { CM.failed = true; cmList(); });
+  }
+  function cmFrame() {
+    return '<h3>코멘트<small id="cm-n"></small></h3><div class="media-body"><p class="cm-note">이 캐릭터의 <b>평가·소감·후기</b>를 남겨 보세요. 닉네임은 계정마다 자동으로 정해지는 <b>감정사#0000000</b> 형식이고, 글 내용은 암호화되어 서버에 저장돼요.</p>' +
+      '<div id="cm-comp"></div><ul class="cm-list" id="cm-list"></ul><button type="button" class="cm-more" id="cm-more" hidden>더 보기</button></div>';
+  }
+  function cmMode() {
+    if (CM.failed) return 'off';
+    if (!CM.db) return 'wait';
+    if (!CM.uid) return 'off';
+    if (CM.can === false || CM.noWrite) return 'ro';
+    return 'rw';
+  }
+  function cmComp() {
+    var box = $('cm-comp'); if (!box) return; var mode = cmMode();
+    if (box.getAttribute('data-mode') === mode) { var me = $('cm-nick'); if (me && CM.uid) me.textContent = cmNick(CM.uid); return; }
+    box.setAttribute('data-mode', mode);
+    if (mode === 'rw') {
+      box.className = 'cm-comp';
+      box.innerHTML = '<textarea class="cm-ta" id="cm-ta" maxlength="' + CM_MAX + '" rows="3" placeholder="이 캐릭터에 대한 평가나 소감, 후기를 적어 주세요." aria-label="코멘트 내용"></textarea>' +
+        '<div class="cm-bar"><span class="cm-me">내 닉네임 <b id="cm-nick">' + esc(cmNick(CM.uid)) + '</b></span><span class="cm-cnt" id="cm-cnt">0 / ' + CM_MAX + '</span><button type="button" class="cm-go" id="cm-go" disabled>남기기</button></div><p class="cm-msg" id="cm-msg" role="status"></p>';
+    } else {
+      box.className = 'cm-comp';
+      box.innerHTML = '<p class="cm-note" style="margin:0">' + (mode === 'wait' ? '코멘트를 불러오는 중이에요…' : mode === 'ro'
+        ? '지금 계정으로는 코멘트를 읽기만 할 수 있어요. 남기려면 작성 권한(기여자 이상)이 필요해요.'
+        : '코멘트는 로그인한 상태로 이 페이지의 아티팩트 버전에서 열었을 때만 남길 수 있어요.') + '</p>';
+    }
+  }
+  function cmFmt(t) {
+    var d = new Date(t); if (isNaN(d)) return '';
+    var z = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '.' + z(d.getMonth() + 1) + '.' + z(d.getDate()) + ' ' + z(d.getHours()) + ':' + z(d.getMinutes());
+  }
+  function cmList() {
+    var box = $('cmtbox'), ul = $('cm-list'); if (!box || !ul || box.hidden) return;
+    cmComp();
+    var cid = box.getAttribute('data-cid'), rows = [];
+    Object.keys(CM.docs).forEach(function (u) { CM.docs[u].forEach(function (it) { if (it.k === cid) rows.push({ u: u, it: it }); }); });
+    rows.sort(function (a, b) { return b.it.t - a.it.t; });
+    var n = $('cm-n'); if (n) n.textContent = CM.ready ? ' ' + rows.length : '';
+    var more = $('cm-more'); if (more) { more.hidden = rows.length <= CM.shown; more.textContent = '더 보기 (' + (rows.length - CM.shown) + ')'; }
+    if (!CM.ready) { ul.innerHTML = CM.failed ? '' : '<li class="cm-empty">' + (CM.slow ? '서버에 아직 연결되지 않았어요. 잠시 뒤 다시 확인해 주세요.' : '불러오는 중…') + '</li>'; return; }
+    if (!rows.length) { ul.innerHTML = '<li class="cm-empty">아직 코멘트가 없어요. 첫 후기를 남겨 보세요!</li>'; return; }
+    var tok = ++CM.tok, vis = rows.slice(0, CM.shown);
+    Promise.all(vis.map(function (r) { return cmOpen(r.it); })).then(function (txt) {
+      if (tok !== CM.tok) return;
+      ul.innerHTML = vis.map(function (r, i) {
+        var mine = CM.uid && r.u === CM.uid, can = mine || CM.admin, t = txt[i];
+        return '<li class="cm-it' + (mine ? ' mine' : '') + '"><div class="cm-h"><b>' + esc(cmNick(r.u)) + '</b>' + (mine ? '<em>나</em>' : '') +
+          (can ? '<button type="button" class="cm-del" data-u="' + esc(r.u) + '" data-i="' + esc(r.it.i) + '">삭제</button>' : '') +
+          '<time>' + esc(cmFmt(r.it.t)) + '</time></div><p class="cm-tx' + (t == null ? ' bad' : '') + '">' + (t == null ? '복호화할 수 없는 코멘트예요.' : esc(t)) + '</p></li>';
+      }).join('');
+    });
+  }
+  function cmUpdate(c) {
+    var b = $('cmtbox'); if (!b) return; b.hidden = !c;
+    if (!c) { b.innerHTML = ''; b.removeAttribute('data-cid'); return; }
+    cmStart();
+    if (b.getAttribute('data-cid') !== c.id) { b.setAttribute('data-cid', c.id); CM.shown = 20; b.innerHTML = cmFrame(); }
+    cmList();
+  }
+  function cmSave(uid, items) {
+    CM.q = CM.q.then(function () { return CM.db.doc('comments/' + uid).set({ items: items }); }).then(function () { CM.docs[uid] = items; if (uid === CM.uid) CM.pendingMine = items; });
+    return CM.q;
+  }
+  function cmErr(e) {
+    var m = $('cm-msg'), code = e && e.code;
+    if (code === 'invalid_argument') { CM.noWrite = true; cmComp(); return; }
+    if (m) { m.className = 'cm-msg'; m.textContent = code === 'quota_exceeded' ? '저장 공간이 가득 차서 지금은 남길 수 없어요.' : code === 'resource_exhausted' ? '요청이 너무 많아요. 잠시 뒤 다시 시도해 주세요.' : '저장에 실패했어요. 잠시 뒤 다시 시도해 주세요.'; }
+  }
+  $('cmtbox').addEventListener('input', function (e) {
+    if (e.target && e.target.id === 'cm-ta') { var v = e.target.value; $('cm-cnt').textContent = v.length + ' / ' + CM_MAX; $('cm-go').disabled = !v.trim(); }
+  });
+  $('cmtbox').addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target : null; if (!t) return;
+    var cid = $('cmtbox').getAttribute('data-cid');
+    if (t.id === 'cm-more') { CM.shown += 20; cmList(); return; }
+    if (t.id === 'cm-go') {
+      var ta = $('cm-ta'), msg = $('cm-msg'), text = ta.value.replace(/\r\n/g, '\n').trim();
+      if (!text || !CM.db || !CM.uid) return;
+      if (text.length > CM_MAX) text = text.slice(0, CM_MAX);
+      var wait = 8000 - (Date.now() - CM.last);
+      if (wait > 0) { msg.className = 'cm-msg'; msg.textContent = Math.ceil(wait / 1000) + '초 뒤에 다시 남길 수 있어요.'; return; }
+      var mine = (CM.docs[CM.uid] || []).slice();
+      if (mine.length && mine[mine.length - 1].k === cid && CM.plain[mine[mine.length - 1].i + '.' + mine[mine.length - 1].v] === text) { msg.className = 'cm-msg'; msg.textContent = '방금 남긴 내용과 같아요.'; return; }
+      t.disabled = true; ta.disabled = true; CM.last = Date.now();
+      var id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      cmSeal(text, id, cid).then(function (s) {
+        var cur = (CM.docs[CM.uid] || []).slice(); cur.push({ i: id, k: cid, t: Date.now(), v: s.v, d: s.d });
+        if (cur.length > CM_CAP) cur = cur.slice(-CM_CAP);
+        CM.plain[id + '.' + s.v] = text;
+        return cmSave(CM.uid, cur);
+      }).then(function () {
+        ta.value = ''; ta.disabled = false; $('cm-cnt').textContent = '0 / ' + CM_MAX; msg.className = 'cm-msg ok'; msg.textContent = '코멘트를 남겼어요.'; cmList();
+      }, function (er) { ta.disabled = false; t.disabled = !ta.value.trim(); CM.last = 0; cmErr(er); });
+      return;
+    }
+    var del = t.closest('.cm-del'); if (!del) return;
+    if (!del.classList.contains('ask')) { del.classList.add('ask'); del.textContent = '정말 삭제?'; setTimeout(function () { if (del.isConnected) { del.classList.remove('ask'); del.textContent = '삭제'; } }, 3000); return; }
+    var u = del.getAttribute('data-u'), i = del.getAttribute('data-i'); if (!CM.db) return;
+    del.disabled = true;
+    cmSave(u, (CM.docs[u] || []).filter(function (x) { return x.i !== i; })).then(cmList, function (er) { del.disabled = false; cmErr(er); });
+  });
   // ── 아크 · 콘솔 (각성 위) ──
   // 캐릭터 데이터(모두 선택): arkInfo = { name, image, level:'80/80', stars:6, stats:[{label,value}], effectName:'아크 효과 이름', effects:[{title, text}] }
   //                          consoleInfo = { name, image, level:'진급 등 부제', stats:[{label,value}], effectName:'세트 효과 이름', effects:[{title, text}] }
@@ -2415,7 +2614,7 @@ input, select, textarea { font-size: max(16px, 1em); }
   }
   function synUpdate(c) { $('synbox').hidden = true; $('synbox').innerHTML = ''; }
   function mediaUpdate(c) {
-    synUpdate(c); elemapUpdate(c); gearUpdate(c); skUpdate(c); fileUpdate(c); bondUpdate(c);
+    synUpdate(c); elemapUpdate(c); gearUpdate(c); skUpdate(c); fileUpdate(c); bondUpdate(c); cmUpdate(c);
     $('awaken').hidden = !c; $('awaken').innerHTML = c ? awakenHtml(c) : ''; if (c) awSync();
     $('media').hidden = !c; $('media').innerHTML = c ? mediaHtml(c) : '';
     $('skins').hidden = !c; $('skins').innerHTML = c ? skinsHtml(c) : '';
