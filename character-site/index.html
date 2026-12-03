@@ -1192,6 +1192,7 @@ input, select, textarea { font-size: max(16px, 1em); }
 .vm-wrap.postm .vm-stage.img { max-height: 40vh; }
 .vm-wrap.postm .vm-stage.img img { max-height: 34vh; }
 .vm-wrap.postm .vm-info { max-height: 38vh; }
+.gal-chip.zero { opacity: .5; }
 </style>
 </head>
 <body>
@@ -2595,12 +2596,20 @@ input, select, textarea { font-size: max(16px, 1em); }
       box.innerHTML = tabs + '<p class="gal-empty">' + (galTab === 'ill' ? '아직 등록된 일러스트가 없어요.' : (loaded ? '표시할 스킨이 없어요.' : '불러오는 중…')) + '</p>' + (galTab === 'ill' ? '<p class="gal-note">일러스트의 저작권은 각 작가·공식 계정에 있어요. 사진을 누르면 크게 보이고, ‘원본 게시글 보기’ 버튼으로 공식 계정 원글로 이동해요.</p>' : '');
       return;
     }
-    var names = [], seen = {};
-    items.forEach(function (x) { if (x.id && !seen[x.id]) { seen[x.id] = 1; names.push(x); } });
-    if (galFilter && !seen[galFilter]) galFilter = '';
+    // 분류: 모든 캐릭터를 가나다 순으로, 감정사는 맨 앞
+    var chars = store.filter(function (c) { return c.name; }).sort(function (a, b) {
+      var fa = a.name === '감정사' ? 0 : 1, fb = b.name === '감정사' ? 0 : 1;
+      return fa - fb || a.name.localeCompare(b.name, 'ko');
+    });
+    var rank = {}, cnt = {};
+    chars.forEach(function (c, i) { rank[c.id] = i; cnt[c.id] = 0; });
+    items.forEach(function (x) { if (x.id in cnt) cnt[x.id]++; });
+    items = items.slice().sort(function (a, b) { var ra = a.id in rank ? rank[a.id] : 9999, rb = b.id in rank ? rank[b.id] : 9999; return ra - rb || String(a.date || '').localeCompare(String(b.date || '')); });
+    if (galFilter && !(galFilter in rank)) galFilter = '';
     var shown = galFilter ? items.filter(function (x) { return x.id === galFilter; }) : items;
-    var chips = names.length > 1 || galFilter ? '<div class="gal-chips" role="group" aria-label="캐릭터 선택"><button type="button" class="gal-chip' + (galFilter ? '' : ' on') + '" data-gf="">전체 <i>' + items.length + '</i></button>' +
-      names.map(function (x) { return '<button type="button" class="gal-chip' + (galFilter === x.id ? ' on' : '') + '" data-gf="' + esc(x.id) + '">' + esc(x.name) + '</button>'; }).join('') + '</div>' : '';
+    var chips = '<div class="gal-chips" role="group" aria-label="캐릭터 선택"><button type="button" class="gal-chip' + (galFilter ? '' : ' on') + '" data-gf="">전체 <i>' + items.length + '</i></button>' +
+      chars.map(function (c) { return '<button type="button" class="gal-chip' + (galFilter === c.id ? ' on' : '') + (cnt[c.id] ? '' : ' zero') + '" data-gf="' + esc(c.id) + '">' + esc(c.name) + ' <i>' + cnt[c.id] + '</i></button>'; }).join('') + '</div>';
+    if (!shown.length) { box.innerHTML = tabs + chips + '<p class="gal-empty">이 캐릭터의 ' + (galTab === 'ill' ? '일러스트' : '스킨') + '가 아직 없어요.</p>'; return; }
     var cards;
     if (galTab === 'ill') {
       // 갤러리 형태: 미리보기(썸네일) 타일 → 누르면 크게 보기 + 원본 게시글로 이동 버튼
