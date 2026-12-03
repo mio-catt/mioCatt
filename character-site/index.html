@@ -1182,6 +1182,12 @@ input, select, textarea { font-size: max(16px, 1em); }
 .vm-wrap.postm .vm-stage.img { max-height: 44vh; }
 .vm-wrap.postm .vm-stage.img img { max-height: 38vh; }
 .vm-wrap.postm .vm-info { max-height: 44vh; }
+.vm-go { display: flex; width: max-content; margin: 10px 0 0 auto; align-items: center; gap: 7px; padding: 8px 14px 8px 12px; border-radius: 999px; background: #fff; color: #111; text-decoration: none; font-size: .88rem; font-weight: 700; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+.vm-go b { font-size: 1.05rem; line-height: 1; }
+.vm-go:hover, .vm-go:focus-visible { background: #e9edf5; }
+.vm-wrap.postm .vm-stage.img { max-height: 40vh; }
+.vm-wrap.postm .vm-stage.img img { max-height: 34vh; }
+.vm-wrap.postm .vm-info { max-height: 38vh; }
 </style>
 </head>
 <body>
@@ -2239,6 +2245,7 @@ input, select, textarea { font-size: max(16px, 1em); }
   function openVideo(kind, ref, title, yk, info) {
     bgm.pause();
     $('vm-wrap').classList.remove('skinm', 'postm'); $('vm-info').innerHTML = '';
+    var og = $('vm-go'); if (og) og.remove();
     $('vm-stage').removeAttribute('data-link'); $('vm-stage').classList.remove('noimg');
     if (info) { $('vm-info').innerHTML = info; if (info) $('vm-wrap').classList.add('skinm'); }
     var st = $('vm-stage'); st.innerHTML = ''; st.classList.remove('img', 'vshort');
@@ -2613,9 +2620,12 @@ input, select, textarea { font-size: max(16px, 1em); }
     var link = th.getAttribute('data-link'), img = th.getAttribute('data-img'), tx = th.getAttribute('data-tx') || '', acct = th.getAttribute('data-acct') || '', site = siteOf(link);
     var hd = (/^https:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]+)/i.exec(link) || [0, ''])[1];
     var info = '<div class="vi-post"><div class="vp-hd"><span class="vp-av">' + (hd ? '<img src="https://unavatar.io/x/' + esc(hd) + '" alt="" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '<i aria-hidden="true">' + esc((acct || hd || site).charAt(0)) + '</i></span><span class="vp-nm"><b>' + esc(acct || hd || site) + '</b>' + (hd ? '<em>@' + esc(hd) + '</em>' : '') + '</span></div>' +
-      (tx ? '<p class="vp-tx">' + esc(tx) + '</p>' : '') + '<hr class="vp-hr"><a class="vp-go" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(site) + '에서 원본 게시글 열기" title="원본 게시글 열기"><b aria-hidden="true">' + (site === 'X' ? '𝕏' : esc(site.charAt(0))) + '</b><span>바로가기</span></a></div>';
+      (tx ? '<p class="vp-tx">' + esc(tx) + '</p>' : '') + '</div>';
     openVideo('img', img ? largeOf(img) : 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==', th.getAttribute('data-gt') || '', null, info);
     var st = $('vm-stage'); $('vm-wrap').classList.add('postm');
+    var go = document.createElement('a'); go.id = 'vm-go'; go.className = 'vm-go'; go.href = link; go.target = '_blank'; go.rel = 'noopener noreferrer';
+    go.setAttribute('aria-label', site + '에서 원본 게시글 열기'); go.innerHTML = '<b aria-hidden="true">' + (site === 'X' ? '𝕏' : esc(site.charAt(0))) + '</b><span>바로가기</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    $('vm-wrap').appendChild(go);
     if (img) { st.setAttribute('data-link', link); var im = st.querySelector('img'); if (im) im.onerror = function () { if (im.src !== img) im.src = img; }; }
     else st.innerHTML = '<div class="vm-noimg"><b>𝕏</b><span>이미지는 원본 게시글에서 볼 수 있어요</span></div>';
   }
