@@ -1359,14 +1359,25 @@ input, select, textarea { font-size: max(16px, 1em); }
     Object.keys(CALD).sort().forEach(function (v) { if (calDay(cY(CALD[v].period[0])) <= t) best = v; });
     return best;
   }
-  var CUR_VER = '', CUR_DAY = 0, RERUN = {};
+  var CUR_VER = '', CUR_DAY = 0, RERUN = {}, PHASE = {}, ALLC = {}, CUR_PHASE = 0;
+  // 한 버전은 전반(첫 픽업 시작일)·후반(두 번째 픽업 시작일)으로 나뉜다. 현재 기간(전반/후반)의 픽업만 New!/복각 표시
   function curSync() {
-    var d = bnToday(); if (d === CUR_DAY) return; CUR_DAY = d; CUR_VER = curVer(); RERUN = {};
-    (CUR_VER && CALD[CUR_VER] ? CALD[CUR_VER].ev : []).forEach(function (x) { if (x[0] !== 'c') return; var m = /\(([^)]+)\)\s*$/.exec(x[1]); if (m) RERUN[m[1]] = 1; });
+    var d = bnToday(); if (d === CUR_DAY) return; CUR_DAY = d; CUR_VER = curVer(); RERUN = {}; PHASE = {}; ALLC = {}; CUR_PHASE = 0;
+    var ev = (CUR_VER && CALD[CUR_VER] ? CALD[CUR_VER].ev : []).filter(function (x) { return x[0] === 'c'; });
+    var starts = [];
+    ev.forEach(function (x) { var k = calDay(cY(x[2])); if (starts.indexOf(k) < 0) starts.push(k); });
+    starts.sort(function (a, b) { return a - b; });
+    var cur = starts.length ? starts[0] : 0, idx = 0;
+    starts.forEach(function (k, i) { if (k <= d) { cur = k; idx = i; } });
+    CUR_PHASE = starts.length ? idx + 1 : 0;
+    ev.forEach(function (x) {
+      var m = /\(([^)]+)\)\s*$/.exec(x[1]); if (!m) return;
+      ALLC[m[1]] = 1; if (calDay(cY(x[2])) === cur) PHASE[m[1]] = 1;
+    });
   }
-  function isNewChar(c) { curSync(); return !!CUR_VER && String(c.version || '').trim() === CUR_VER; }
-  // 이전 버전에 나온 캐릭터가 이번 버전 픽업에 다시 나오면 복각
-  function isRerun(c) { curSync(); return !isNewChar(c) && !!c.name && !!RERUN[c.name]; }
+  function isNewChar(c) { curSync(); return !!CUR_VER && String(c.version || '').trim() === CUR_VER && (!!PHASE[c.name] || !ALLC[c.name]); }
+  // 이전 버전에 나온 캐릭터가 현재 기간(전반/후반) 픽업에 다시 나오면 복각
+  function isRerun(c) { curSync(); return !isNewChar(c) && !!c.name && !!PHASE[c.name]; }
   function cardHtml(c) {
     var nw = isNewChar(c), rr = !nw && isRerun(c);
     return '<a class="mini' + (fresh[c.id] ? ' new' : '') + (nw ? ' is-new' : '') + (rr ? ' is-rerun' : '') + '" href="#character-' + esc(c.id) + '" aria-label="' +
