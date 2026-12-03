@@ -1147,6 +1147,19 @@ input, select, textarea { font-size: max(16px, 1em); }
 #vm-stage[data-link] img { cursor: pointer; }
 #vm-stage.noimg { min-height: 120px; }
 .vi-link { display: inline-block; margin: 10px 0 4px; padding: 8px 14px; border-radius: 999px; background: var(--accent); color: var(--bg); font-weight: 700; font-size: .9rem; text-decoration: none; }
+.gal-grid.gal-lps { grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.gal-lp { display: flex; gap: 12px; align-items: stretch; min-width: 0; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); text-decoration: none; transition: border-color .15s, transform .15s; }
+.gal-lp:hover, .gal-lp:focus-visible { border-color: var(--accent); transform: translateY(-1px); }
+.lp-ic { flex: 0 0 54px; height: 54px; border-radius: 10px; background: var(--surface2, var(--line)); display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; align-self: flex-start; }
+.lp-ic b { font-size: 1.25rem; color: var(--muted); }
+.lp-ic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.lp-tx { display: flex; flex-direction: column; gap: 3px; min-width: 0; flex: 1; }
+.lp-src { font-size: .74rem; color: var(--muted); }
+.lp-ti { font-size: .95rem; font-weight: 700; line-height: 1.35; overflow-wrap: anywhere; }
+.lp-ds { font-size: .82rem; color: var(--muted); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.lp-ft { font-size: .74rem; color: var(--muted); margin-top: 2px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.lp-ch { font-style: normal; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: var(--bg); }
+@media (max-width: 480px) { .gal-grid.gal-lps { grid-template-columns: minmax(0, 1fr); } }
 </style>
 </head>
 <body>
@@ -2467,8 +2480,8 @@ input, select, textarea { font-size: max(16px, 1em); }
   //   또는 전체 공용 window.NTE_ILLUSTS = [{ char:'p22 또는 레이븐(선택)', title, artist, image, url }]
   // 저작권: 이미지를 저장하지 않고 원본 주소를 그대로 불러와 보여 주며, 이미지를 다시 누르면 원본 게시글로 이동합니다.
   var galTab = 'skin', galFilter = '', galSig = '';
-  // X(트위터)는 NTE(이환) 공식 계정 게시글만 허용합니다. 공식 계정을 추가하려면 아래 목록에 계정 이름(@ 없이)을 넣으세요.
-  var X_OFFICIAL = ['NTE_GL'];
+  // X(트위터)는 이환 공식 계정(@NTE_KO) 게시글만 허용합니다. 공식 계정을 추가하려면 아래 목록에 계정 이름(@ 없이)을 넣으세요.
+  var X_OFFICIAL = ['NTE_KO'];
   function xAllowed(u) {
     var m = /^https:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,15})(?:[\/?#]|$)/i.exec(u || ''); if (!m) return false;
     var extra = Array.isArray(window.NTE_X_OFFICIAL) ? window.NTE_X_OFFICIAL : [];
@@ -2500,7 +2513,7 @@ input, select, textarea { font-size: max(16px, 1em); }
       if (!v || typeof v !== 'object') return;
       var url = typeof v.url === 'string' && /^https:\/\//.test(v.url) ? v.url : ''; if (!url) return;
       if (siteOf(url) === 'X' && !xAllowed(url)) return;
-      out.push({ id: c ? c.id : '', name: c ? (c.name || '') : '', title: String(v.title || '일러스트'), artist: String(v.artist || ''), img: safeUrl(v.image), url: url, site: String(v.site || siteOf(url)) });
+      out.push({ id: c ? c.id : '', name: c ? (c.name || '') : '', title: String(v.title || '일러스트'), artist: String(v.artist || ''), date: String(v.date || ''), desc: String(v.desc || ''), img: safeUrl(v.image), url: url, site: String(v.site || siteOf(url)) });
     }
     store.forEach(function (c) { (Array.isArray(c.illusts) ? c.illusts : []).forEach(function (v) { add(c, v); }); });
     (Array.isArray(window.NTE_ILLUSTS) ? window.NTE_ILLUSTS : []).forEach(function (v) { add(v && v.char ? byKey[v.char] : null, v); });
@@ -2513,7 +2526,7 @@ input, select, textarea { font-size: max(16px, 1em); }
     if (sig === galSig) return; galSig = sig;
     var tabs = '<div class="gal-tabs" role="tablist" aria-label="갤러리 분류"><button type="button" role="tab" class="gal-tab' + (galTab === 'skin' ? ' on' : '') + '" data-gt-tab="skin" aria-selected="' + (galTab === 'skin') + '">스킨 <i>' + skins.length + '</i></button><button type="button" role="tab" class="gal-tab' + (galTab === 'ill' ? ' on' : '') + '" data-gt-tab="ill" aria-selected="' + (galTab === 'ill') + '">일러스트 <i>' + ills.length + '</i></button></div>';
     if (!items.length) {
-      box.innerHTML = tabs + '<p class="gal-empty">' + (galTab === 'ill' ? '아직 등록된 일러스트가 없어요. 곧 추가될 예정이에요.' : (loaded ? '표시할 스킨이 없어요.' : '불러오는 중…')) + '</p>' + (galTab === 'ill' ? '<p class="gal-note">일러스트의 저작권은 각 작가에게 있어요. 이미지를 누르면 크게 보이고, 한 번 더 누르면 원본 게시글로 이동해요.</p>' : '');
+      box.innerHTML = tabs + '<p class="gal-empty">' + (galTab === 'ill' ? '아직 등록된 일러스트가 없어요.' : (loaded ? '표시할 스킨이 없어요.' : '불러오는 중…')) + '</p>' + (galTab === 'ill' ? '<p class="gal-note">일러스트의 저작권은 각 작가·공식 계정에 있어요. 카드를 누르면 원본 게시글(이환 공식 X)로 이동해요.</p>' : '');
       return;
     }
     var names = [], seen = {};
@@ -2524,31 +2537,23 @@ input, select, textarea { font-size: max(16px, 1em); }
       names.map(function (x) { return '<button type="button" class="gal-chip' + (galFilter === x.id ? ' on' : '') + '" data-gf="' + esc(x.id) + '">' + esc(x.name) + '</button>'; }).join('') + '</div>' : '';
     var cards;
     if (galTab === 'ill') {
+      // 링크 미리보기 형태: 이미지를 가져오지 않고, 출처·제목·날짜만 카드로 보여 주며 누르면 원본 게시글로 이동
       cards = shown.map(function (x) {
-        var cap = (x.artist ? esc(x.artist) + ' · ' : '') + esc(x.site);
-        return '<figure class="gal-it gal-il"><button type="button" class="gal-th gal-ilb" data-ill="1" data-link="' + esc(x.url) + '" data-img="' + esc(x.img) + '" data-gt="' + esc((x.name ? x.name + ' · ' : '') + x.title) + '" data-cap="' + esc(cap) + '" aria-label="' + esc(x.title) + ' 크게 보기">' +
-          (x.img ? '<img src="' + esc(x.img) + '" alt="' + esc(x.title) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '<span class="gal-ph" aria-hidden="true">' + esc(x.site) + '</span></button>' +
-          '<figcaption><b>' + esc(x.title) + '</b><span>' + (x.name ? esc(x.name) + ' · ' : '') + cap + '</span></figcaption></figure>';
+        var host = (/^https:\/\/(?:www\.)?([^\/?#]+)/.exec(x.url) || [0, ''])[1];
+        return '<a class="gal-lp" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(x.title + ' · 원본 게시글 열기') + '">' +
+          '<span class="lp-ic" aria-hidden="true">' + (x.img ? '<img src="' + esc(x.img) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '<b>' + (x.site === 'X' ? '𝕏' : esc(x.site.charAt(0))) + '</b></span>' +
+          '<span class="lp-tx"><span class="lp-src">' + esc(x.site) + (x.artist ? ' · ' + esc(x.artist) : '') + '</span><span class="lp-ti">' + esc(x.title) + '</span>' +
+          (x.desc ? '<span class="lp-ds">' + esc(x.desc) + '</span>' : '') +
+          '<span class="lp-ft">' + (x.name ? '<i class="lp-ch">' + esc(x.name) + '</i>' : '') + (x.date ? esc(x.date.replace(/-/g, '.')) + ' · ' : '') + esc(host) + ' ↗</span></span></a>';
       }).join('');
     } else {
       cards = shown.map(function (x) {
         return '<figure class="gal-it"><button type="button" class="gal-th" data-skin="' + esc(x.img) + '"' + (x.bond ? ' data-bond="1"' : '') + ' data-acq="' + esc(x.acq) + '" data-price="' + esc(x.pr) + (x.prs.length ? '" data-prices="' + esc(JSON.stringify(x.prs)) : '') + '" data-desc="' + esc(x.ds) + '" data-gt="' + esc(x.name + ' · ' + x.title) + '" aria-label="' + esc(x.name + ' ' + x.title) + ' 크게 보기"><img src="' + esc(x.img) + '" alt="' + esc(x.name + ' ' + x.title) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button><figcaption><b>' + esc(x.title) + '</b><span>' + esc(x.name) + '</span></figcaption></figure>';
       }).join('');
     }
-    box.innerHTML = tabs + chips + '<div class="gal-grid">' + cards + '</div>' + (galTab === 'ill' ? '<p class="gal-note">일러스트의 저작권은 각 작가에게 있어요. 이미지를 누르면 크게 보이고, 한 번 더 누르면 원본 게시글로 이동해요.</p>' : '');
-  }
-  function openIllust(th) {
-    var link = th.getAttribute('data-link'), img = th.getAttribute('data-img'), cap = th.getAttribute('data-cap') || '', site = siteOf(link);
-    var info = '<div class="vi-row"><span class="vi-k">출처</span><span class="vi-v">' + (cap ? esc(cap) : esc(site)) + '</span></div>' +
-      '<a class="vi-link" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">원본 게시글 보기 ↗</a><p class="vi-d">일러스트의 저작권은 작가에게 있어요. 이미지를 다시 누르면 원본 게시글로 이동해요.</p>';
-    if (img) openVideo('img', img, th.getAttribute('data-gt') || '', null, info);
-    else { openVideo('img', 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==', th.getAttribute('data-gt') || '', null, info); }
-    var st = $('vm-stage'); st.setAttribute('data-link', link);
-    if (!img) st.classList.add('noimg');
+    box.innerHTML = tabs + chips + '<div class="gal-grid' + (galTab === 'ill' ? ' gal-lps' : '') + '">' + cards + '</div>' + (galTab === 'ill' ? '<p class="gal-note">일러스트의 저작권은 각 작가·공식 계정에 있어요. 카드를 누르면 원본 게시글(이환 공식 X)로 이동해요.</p>' : '');
   }
   document.addEventListener('click', function (e) {
-    var st = e.target.closest && e.target.closest('#vm-stage[data-link]');
-    if (st && (e.target.tagName === 'IMG' || e.target === st)) { window.open(st.getAttribute('data-link'), '_blank', 'noopener,noreferrer'); return; }
     var g = e.target.closest && e.target.closest('#gal-box');
     if (!g) return;
     var tab = e.target.closest('.gal-tab');
@@ -2557,8 +2562,7 @@ input, select, textarea { font-size: max(16px, 1em); }
     if (chip) { galFilter = chip.getAttribute('data-gf') || ''; galSig = ''; galRender(); return; }
     var th = e.target.closest('.gal-th');
     if (!th) return;
-    if (th.hasAttribute('data-ill')) openIllust(th);
-    else openVideo('img', th.getAttribute('data-skin'), th.getAttribute('data-gt') || '', null, skinInfoHtml(th));
+    openVideo('img', th.getAttribute('data-skin'), th.getAttribute('data-gt') || '', null, skinInfoHtml(th));
   });
   function route(noScroll) {
     closeGroups();
