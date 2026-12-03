@@ -765,7 +765,49 @@
       "ps0": "assets/a87ebc31816ee581e001264a209097bb.webp",
       "ps1": "assets/80acf9713dd7c5d6d61209164d6919fb.webp",
       "city": "assets/eab83b59d39ec60f35d4d1b03119524e.webp"
-    }
+    },
+    "illusts": [
+      {
+        "title": "[일러스트 배포]",
+        "artist": "@chuppa_kr",
+        "site": "X",
+        "date": "2026-09-08",
+        "url": "https://x.com/chuppa_kr/status/2097173085526843615",
+        "text": "[일러스트 배포]\n@chickpeaDAYO 님의 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE",
+        "account": "츄파",
+        "handle": "chuppa_kr"
+      },
+      {
+        "title": "[일러스트 배포]",
+        "artist": "@chuppa_kr",
+        "site": "X",
+        "date": "2026-06-24",
+        "url": "https://x.com/chuppa_kr/status/2069661799734219234",
+        "text": "[일러스트 배포]\n@JinHyeon929 님의 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE",
+        "account": "츄파",
+        "handle": "chuppa_kr"
+      },
+      {
+        "title": "[일러스트 배포]",
+        "artist": "@chuppa_kr",
+        "site": "X",
+        "date": "2026-05-06",
+        "url": "https://x.com/chuppa_kr/status/2051940051681210651",
+        "text": "[일러스트 배포]\n@akiikaen 님의 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE",
+        "account": "츄파",
+        "handle": "chuppa_kr"
+      },
+      {
+        "title": "[일러스트 배포]",
+        "artist": "@chuppa_kr",
+        "site": "X",
+        "date": "2026-05-03",
+        "url": "https://x.com/chuppa_kr/status/2050847834602381492",
+        "text": "[일러스트 배포]\n@akihare_ 님의 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE",
+        "account": "츄파",
+        "handle": "chuppa_kr"
+      }
+    ]
   },
   "p02": {
     "ability": "천재 초대 가주: 세상을 뒤집자",
@@ -2022,24 +2064,24 @@
     },
     "illusts": [
       {
-        "title": "캐릭터 소개丨나나리",
-        "artist": "@NTE_KO",
+        "title": "[일러스트 배포]",
+        "artist": "@chuppa_kr",
         "site": "X",
-        "date": "2025-11-05",
-        "url": "https://x.com/NTE_KO/status/1986071003013755048",
-        "text": "[캐릭터 소개丨나나리] 걱정하지 마! 나, 콜린스 가문의 수장이 지켜줄게! <가문 경영학> 서문... 세, 세 줄이나 읽었거든! 안녕하세요, 헤테로 시티에 오신 것을 환영합니다!\n#이환 #NTE #나나리",
-        "account": "이환",
-        "handle": "NTE_KO"
+        "date": "2026-09-08",
+        "url": "https://x.com/chuppa_kr/status/2097173085526843615",
+        "text": "[일러스트 배포]\n@chickpeaDAYO 님의 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE",
+        "account": "츄파",
+        "handle": "chuppa_kr"
       },
       {
-        "title": "헤테로의 목소리丨나나리",
-        "artist": "@NTE_KO",
+        "title": "[일러스트 배포]",
+        "artist": "@chuppa_kr",
         "site": "X",
-        "date": "2026-02-17",
-        "url": "https://x.com/NTE_KO/status/2023578147585958334",
-        "text": "헤테로의 목소리丨나나리\n「콜린스 가주님께서 직접 폭죽을 터뜨려 주시니!! 펑~ 펑~! 나쁜 운은 모두 날아가고, 올해는 무탈하게 또 신나게 보낼 거야…\n#이환 #NTE",
-        "account": "이환",
-        "handle": "NTE_KO"
+        "date": "2026-04-30",
+        "url": "https://x.com/chuppa_kr/status/2049777953844965565",
+        "text": "[일러스트 배포]\n@tororoshanyao 님의 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE",
+        "account": "츄파",
+        "handle": "chuppa_kr"
       },
       {
         "title": "캐릭터 파일 소개丨나나리",
@@ -2058,6 +2100,26 @@
         "date": "2026-04-19",
         "url": "https://x.com/NTE_KO/status/2045729101634568346",
         "text": "일상 속 쉼표丨나나리\n「위대하신 콜린스 초대 가주 등장!」\n#이환 #NTE",
+        "account": "이환",
+        "handle": "NTE_KO"
+      },
+      {
+        "title": "헤테로의 목소리丨나나리",
+        "artist": "@NTE_KO",
+        "site": "X",
+        "date": "2026-02-17",
+        "url": "https://x.com/NTE_KO/status/2023578147585958334",
+        "text": "헤테로의 목소리丨나나리\n「콜린스 가주님께서 직접 폭죽을 터뜨려 주시니!! 펑~ 펑~! 나쁜 운은 모두 날아가고, 올해는 무탈하게 또 신나게 보낼 거야…\n#이환 #NTE",
+        "account": "이환",
+        "handle": "NTE_KO"
+      },
+      {
+        "title": "캐릭터 소개丨나나리",
+        "artist": "@NTE_KO",
+        "site": "X",
+        "date": "2025-11-05",
+        "url": "https://x.com/NTE_KO/status/1986071003013755048",
+        "text": "[캐릭터 소개丨나나리] 걱정하지 마! 나, 콜린스 가문의 수장이 지켜줄게! <가문 경영학> 서문... 세, 세 줄이나 읽었거든! 안녕하세요, 헤테로 시티에 오신 것을 환영합니다!\n#이환 #NTE #나나리",
         "account": "이환",
         "handle": "NTE_KO"
       }
@@ -2940,34 +3002,14 @@
     },
     "illusts": [
       {
-        "title": "캐릭터 소개丨사키리",
-        "artist": "@NTE_KO",
+        "title": "[일러스트 배포]",
+        "artist": "@chuppa_kr",
         "site": "X",
-        "date": "2024-08-16",
-        "url": "https://x.com/NTE_KO/status/1824264821543469253",
-        "text": "캐릭터 소개丨사키리\n첫째, 키로마루에게 아무거나 먹이지 말 것! 둘째, 사람을 내려다보지 말 것! 셋째, 냉장고의 세 번째 칸은 열지 말 것! [에이본]의 냉장고에 붙은 이 포스트잇의 규칙은 사키리가 정한 것이다.\n#이환 #nte #NevernesstoEverness",
-        "account": "이환",
-        "handle": "NTE_KO"
-      },
-      {
-        "title": "헤테로 시티의 일상丨사키리",
-        "artist": "@NTE_KO",
-        "site": "X",
-        "date": "2025-02-01",
-        "url": "https://x.com/NTE_KO/status/1885508371953922357",
-        "text": "헤테로 시티의 일상丨사키리\n사키리, 이거 먹어도 돼? 먹어도... 어? 된다고?!\n#이환 #NTE",
-        "account": "이환",
-        "handle": "NTE_KO"
-      },
-      {
-        "title": "등장 캐릭터>>사키리",
-        "artist": "@NTE_KO",
-        "site": "X",
-        "date": "2026-01-08",
-        "url": "https://x.com/NTE_KO/status/2009082631435284874",
-        "text": "등장 캐릭터>>사키리\n냉장고 3번째 칸은 열지 말 것! 거긴 절대 안 돼!\n#이환 #NTE",
-        "account": "이환",
-        "handle": "NTE_KO"
+        "date": "2026-05-06",
+        "url": "https://x.com/chuppa_kr/status/2051940051681210651",
+        "text": "[일러스트 배포]\n@akiikaen 님의 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE",
+        "account": "츄파",
+        "handle": "chuppa_kr"
       },
       {
         "title": "캐릭터 파일 소개丨사키리",
@@ -2986,6 +3028,36 @@
         "date": "2026-04-05",
         "url": "https://x.com/NTE_KO/status/2040655673445224579",
         "text": "일상 속 쉼표丨사키리\n「여기, 너 주려고 곰돌이 아이스바 가져왔어…\n#이환 #NTE",
+        "account": "이환",
+        "handle": "NTE_KO"
+      },
+      {
+        "title": "등장 캐릭터>>사키리",
+        "artist": "@NTE_KO",
+        "site": "X",
+        "date": "2026-01-08",
+        "url": "https://x.com/NTE_KO/status/2009082631435284874",
+        "text": "등장 캐릭터>>사키리\n냉장고 3번째 칸은 열지 말 것! 거긴 절대 안 돼!\n#이환 #NTE",
+        "account": "이환",
+        "handle": "NTE_KO"
+      },
+      {
+        "title": "헤테로 시티의 일상丨사키리",
+        "artist": "@NTE_KO",
+        "site": "X",
+        "date": "2025-02-01",
+        "url": "https://x.com/NTE_KO/status/1885508371953922357",
+        "text": "헤테로 시티의 일상丨사키리\n사키리, 이거 먹어도 돼? 먹어도... 어? 된다고?!\n#이환 #NTE",
+        "account": "이환",
+        "handle": "NTE_KO"
+      },
+      {
+        "title": "캐릭터 소개丨사키리",
+        "artist": "@NTE_KO",
+        "site": "X",
+        "date": "2024-08-16",
+        "url": "https://x.com/NTE_KO/status/1824264821543469253",
+        "text": "캐릭터 소개丨사키리\n첫째, 키로마루에게 아무거나 먹이지 말 것! 둘째, 사람을 내려다보지 말 것! 셋째, 냉장고의 세 번째 칸은 열지 말 것! [에이본]의 냉장고에 붙은 이 포스트잇의 규칙은 사키리가 정한 것이다.\n#이환 #nte #NevernesstoEverness",
         "account": "이환",
         "handle": "NTE_KO"
       }
@@ -5256,62 +5328,22 @@
     },
     "illusts": [
       {
-        "title": "헤테로 시티의 일상丨라크리모사",
-        "artist": "@NTE_KO",
+        "title": "[일러스트 배포]",
+        "artist": "@chuppa_kr",
         "site": "X",
-        "date": "2025-02-02",
-        "url": "https://x.com/NTE_KO/status/1885870756355031368",
-        "text": "헤테로 시티의 일상丨라크리모사\n라크리모사... 원해... 토마토 100%...\n#이환 #NTE",
-        "account": "이환",
-        "handle": "NTE_KO"
-      },
-      {
-        "title": "헤테로의 목소리丨라크리모사",
-        "artist": "@NTE_KO",
-        "site": "X",
-        "date": "2026-02-19",
-        "url": "https://x.com/NTE_KO/status/2024302921815585241",
-        "text": "헤테로의 목소리丨라크리모사\n「라크리모사… 졸려… 집에서 좀 더 잘래…\n#이환 #NTE",
-        "account": "이환",
-        "handle": "NTE_KO"
-      },
-      {
-        "title": "헤테로 파일丨라크리모사",
-        "artist": "@NTE_KO",
-        "site": "X",
-        "date": "2026-05-29",
-        "url": "https://x.com/NTE_KO/status/2060209558824587482",
-        "text": "헤테로 파일丨라크리모사\n「일은 힘들어, 배고파...」\n#이환 #NTE",
-        "account": "이환",
-        "handle": "NTE_KO"
-      },
-      {
-        "title": "캐릭터 파일 소개丨라크리모사",
-        "artist": "@NTE_KO",
-        "site": "X",
-        "date": "2026-05-30",
-        "url": "https://x.com/NTE_KO/status/2060571909054771352",
-        "text": "캐릭터 파일 소개丨라크리모사\n「… 안녕. 으음. 라크리모사, 자는 거 아니야, 진짜 아니…\n#이환 #NTE",
-        "account": "이환",
-        "handle": "NTE_KO"
-      },
-      {
-        "title": "일상 속 쉼표丨라크리모사",
-        "artist": "@NTE_KO",
-        "site": "X",
-        "date": "2026-05-31",
-        "url": "https://x.com/NTE_KO/status/2060934295510741371",
-        "text": "일상 속 쉼표丨라크리모사\n「토마토 젤리, 좋아.」\n#이환 #NTE",
-        "account": "이환",
-        "handle": "NTE_KO"
+        "date": "2026-09-07",
+        "url": "https://x.com/chuppa_kr/status/2096810693978718609",
+        "text": "[일러스트 배포]\n@chickpeaDAYO 님의 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE",
+        "account": "츄파",
+        "handle": "chuppa_kr"
       },
       {
         "title": "[일러스트 배포] 라크리모사",
         "artist": "@chuppa_kr",
         "site": "X",
-        "date": "2026-06-08",
-        "url": "https://x.com/chuppa_kr/status/2063944427270545607",
-        "text": "[일러스트 배포]\n@akuryox_ax 님의 라크리모사 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE #라크리모사",
+        "date": "2026-06-15",
+        "url": "https://x.com/chuppa_kr/status/2066400314937201133",
+        "text": "[일러스트 배포]\n@zeriko7 님의 라크리모사 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE #라크리모사",
         "account": "츄파",
         "handle": "chuppa_kr"
       },
@@ -5329,11 +5361,61 @@
         "title": "[일러스트 배포] 라크리모사",
         "artist": "@chuppa_kr",
         "site": "X",
-        "date": "2026-06-15",
-        "url": "https://x.com/chuppa_kr/status/2066400314937201133",
-        "text": "[일러스트 배포]\n@zeriko7 님의 라크리모사 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE #라크리모사",
+        "date": "2026-06-08",
+        "url": "https://x.com/chuppa_kr/status/2063944427270545607",
+        "text": "[일러스트 배포]\n@akuryox_ax 님의 라크리모사 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE #라크리모사",
         "account": "츄파",
         "handle": "chuppa_kr"
+      },
+      {
+        "title": "일상 속 쉼표丨라크리모사",
+        "artist": "@NTE_KO",
+        "site": "X",
+        "date": "2026-05-31",
+        "url": "https://x.com/NTE_KO/status/2060934295510741371",
+        "text": "일상 속 쉼표丨라크리모사\n「토마토 젤리, 좋아.」\n#이환 #NTE",
+        "account": "이환",
+        "handle": "NTE_KO"
+      },
+      {
+        "title": "캐릭터 파일 소개丨라크리모사",
+        "artist": "@NTE_KO",
+        "site": "X",
+        "date": "2026-05-30",
+        "url": "https://x.com/NTE_KO/status/2060571909054771352",
+        "text": "캐릭터 파일 소개丨라크리모사\n「… 안녕. 으음. 라크리모사, 자는 거 아니야, 진짜 아니…\n#이환 #NTE",
+        "account": "이환",
+        "handle": "NTE_KO"
+      },
+      {
+        "title": "헤테로 파일丨라크리모사",
+        "artist": "@NTE_KO",
+        "site": "X",
+        "date": "2026-05-29",
+        "url": "https://x.com/NTE_KO/status/2060209558824587482",
+        "text": "헤테로 파일丨라크리모사\n「일은 힘들어, 배고파...」\n#이환 #NTE",
+        "account": "이환",
+        "handle": "NTE_KO"
+      },
+      {
+        "title": "헤테로의 목소리丨라크리모사",
+        "artist": "@NTE_KO",
+        "site": "X",
+        "date": "2026-02-19",
+        "url": "https://x.com/NTE_KO/status/2024302921815585241",
+        "text": "헤테로의 목소리丨라크리모사\n「라크리모사… 졸려… 집에서 좀 더 잘래…\n#이환 #NTE",
+        "account": "이환",
+        "handle": "NTE_KO"
+      },
+      {
+        "title": "헤테로 시티의 일상丨라크리모사",
+        "artist": "@NTE_KO",
+        "site": "X",
+        "date": "2025-02-02",
+        "url": "https://x.com/NTE_KO/status/1885870756355031368",
+        "text": "헤테로 시티의 일상丨라크리모사\n라크리모사... 원해... 토마토 100%...\n#이환 #NTE",
+        "account": "이환",
+        "handle": "NTE_KO"
       }
     ]
   },
@@ -6474,14 +6556,14 @@
     },
     "illusts": [
       {
-        "title": "등장 캐릭터>>파디아",
-        "artist": "@NTE_KO",
+        "title": "[일러스트 배포]",
+        "artist": "@chuppa_kr",
         "site": "X",
-        "date": "2026-01-12",
-        "url": "https://x.com/NTE_KO/status/2010532181186380009",
-        "text": "등장 캐릭터>>파디아\n다음에 날 기억하지 못하면, 벌을 주겠어...\n#이환 #NTE",
-        "account": "이환",
-        "handle": "NTE_KO"
+        "date": "2026-05-01",
+        "url": "https://x.com/chuppa_kr/status/2050167808265425262",
+        "text": "[일러스트 배포]\n@sakuraihum 님의 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE",
+        "account": "츄파",
+        "handle": "chuppa_kr"
       },
       {
         "title": "캐릭터 파일 소개丨파디아",
@@ -6500,6 +6582,16 @@
         "date": "2026-04-11",
         "url": "https://x.com/NTE_KO/status/2042829998302929183",
         "text": "일상 속 쉼표丨파디아\n「더 센 걸 원해?」\n#이환 #NTE",
+        "account": "이환",
+        "handle": "NTE_KO"
+      },
+      {
+        "title": "등장 캐릭터>>파디아",
+        "artist": "@NTE_KO",
+        "site": "X",
+        "date": "2026-01-12",
+        "url": "https://x.com/NTE_KO/status/2010532181186380009",
+        "text": "등장 캐릭터>>파디아\n다음에 날 기억하지 못하면, 벌을 주겠어...\n#이환 #NTE",
         "account": "이환",
         "handle": "NTE_KO"
       }
@@ -7515,24 +7607,24 @@
     },
     "illusts": [
       {
-        "title": "공생 테스트丨백장",
-        "artist": "@NTE_KO",
+        "title": "[일러스트 배포]",
+        "artist": "@chuppa_kr",
         "site": "X",
-        "date": "2026-01-06",
-        "url": "https://x.com/NTE_KO/status/2008357854252851450",
-        "text": "등장 캐릭터>>백장\n난 E.T.D 4팀 대장이야. 앞으로도 친하게 지내자고~\n이환 「공생 테스트」 참가자 모집! 지금 바로 <이환> 사전예약하고 「공생 테스트」 신청하세요\n#이환 #NTE #이환공생테스트 #백장",
-        "account": "이환",
-        "handle": "NTE_KO"
+        "date": "2026-09-08",
+        "url": "https://x.com/chuppa_kr/status/2097173085526843615",
+        "text": "[일러스트 배포]\n@chickpeaDAYO 님의 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE",
+        "account": "츄파",
+        "handle": "chuppa_kr"
       },
       {
-        "title": "헤테로의 목소리丨백장",
-        "artist": "@NTE_KO",
+        "title": "[일러스트 배포]",
+        "artist": "@chuppa_kr",
         "site": "X",
-        "date": "2026-02-21",
-        "url": "https://x.com/NTE_KO/status/2025027694917026268",
-        "text": "헤테로의 목소리丨백장\n「오, 너구나! 곧 폰즈가 잔뜩 들어올 거야!」\n#이환 #NTE",
-        "account": "이환",
-        "handle": "NTE_KO"
+        "date": "2026-05-01",
+        "url": "https://x.com/chuppa_kr/status/2050167808265425262",
+        "text": "[일러스트 배포]\n@sakuraihum 님의 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE",
+        "account": "츄파",
+        "handle": "chuppa_kr"
       },
       {
         "title": "캐릭터 파일 소개丨백장",
@@ -7551,6 +7643,26 @@
         "date": "2026-04-08",
         "url": "https://x.com/NTE_KO/status/2041742835364384965",
         "text": "일상 속 쉼표丨백장\n「어서 와, 감정사. 같이 차 한잔할래?」\n#이환 #NTE",
+        "account": "이환",
+        "handle": "NTE_KO"
+      },
+      {
+        "title": "헤테로의 목소리丨백장",
+        "artist": "@NTE_KO",
+        "site": "X",
+        "date": "2026-02-21",
+        "url": "https://x.com/NTE_KO/status/2025027694917026268",
+        "text": "헤테로의 목소리丨백장\n「오, 너구나! 곧 폰즈가 잔뜩 들어올 거야!」\n#이환 #NTE",
+        "account": "이환",
+        "handle": "NTE_KO"
+      },
+      {
+        "title": "공생 테스트丨백장",
+        "artist": "@NTE_KO",
+        "site": "X",
+        "date": "2026-01-06",
+        "url": "https://x.com/NTE_KO/status/2008357854252851450",
+        "text": "등장 캐릭터>>백장\n난 E.T.D 4팀 대장이야. 앞으로도 친하게 지내자고~\n이환 「공생 테스트」 참가자 모집! 지금 바로 <이환> 사전예약하고 「공생 테스트」 신청하세요\n#이환 #NTE #이환공생테스트 #백장",
         "account": "이환",
         "handle": "NTE_KO"
       }
@@ -10495,14 +10607,14 @@
     },
     "illusts": [
       {
-        "title": "공생 테스트丨치즈",
-        "artist": "@NTE_KO",
+        "title": "[일러스트 배포]",
+        "artist": "@chuppa_kr",
         "site": "X",
-        "date": "2026-01-23",
-        "url": "https://x.com/NTE_KO/status/2014518449960030319",
-        "text": "등장 캐릭터>>치즈\n준… 준비됐어요!\nS급 캐릭터: 치즈\n신규 시스템으로 무료 획득 가능! 게임 내 콘텐츠를 통해 모든 각성 효과를 활성화할 수 있습니다.\n이환 「공생 테스트」 참가자 모집! 지금 바로 <이환> 사전예약하고 「공생 테스트」 신청하세요\n#이환 #NTE",
-        "account": "이환",
-        "handle": "NTE_KO"
+        "date": "2026-05-04",
+        "url": "https://x.com/chuppa_kr/status/2051210220328661410",
+        "text": "[일러스트 배포]\n@fantasyfairydog 님의 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE",
+        "account": "츄파",
+        "handle": "chuppa_kr"
       },
       {
         "title": "캐릭터 파일 소개丨치즈",
@@ -10521,6 +10633,16 @@
         "date": "2026-04-14",
         "url": "https://x.com/NTE_KO/status/2043917162742722665",
         "text": "일상 속 쉼표丨치즈\n「아, 안녕하세요. 5, 5분만… 시간 내주실래요?」\n#이환 #NTE",
+        "account": "이환",
+        "handle": "NTE_KO"
+      },
+      {
+        "title": "공생 테스트丨치즈",
+        "artist": "@NTE_KO",
+        "site": "X",
+        "date": "2026-01-23",
+        "url": "https://x.com/NTE_KO/status/2014518449960030319",
+        "text": "등장 캐릭터>>치즈\n준… 준비됐어요!\nS급 캐릭터: 치즈\n신규 시스템으로 무료 획득 가능! 게임 내 콘텐츠를 통해 모든 각성 효과를 활성화할 수 있습니다.\n이환 「공생 테스트」 참가자 모집! 지금 바로 <이환> 사전예약하고 「공생 테스트」 신청하세요\n#이환 #NTE",
         "account": "이환",
         "handle": "NTE_KO"
       }
@@ -11635,12 +11757,22 @@
     },
     "illusts": [
       {
-        "title": "헤테로 파일丨호토리",
+        "title": "[일러스트 배포]",
+        "artist": "@chuppa_kr",
+        "site": "X",
+        "date": "2026-05-14",
+        "url": "https://x.com/chuppa_kr/status/2054840607319953413",
+        "text": "[일러스트 배포]\n@swd3e22 님의 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE",
+        "account": "츄파",
+        "handle": "chuppa_kr"
+      },
+      {
+        "title": "일상 속 쉼표丨호토리",
         "artist": "@NTE_KO",
         "site": "X",
-        "date": "2026-05-07",
-        "url": "https://x.com/NTE_KO/status/2052206788846784515",
-        "text": "헤테로 파일丨호토리\n「시간」은 단순한 흐름이 아니라… 바라보는 관점이야.\n#이환 #NTE",
+        "date": "2026-05-10",
+        "url": "https://x.com/NTE_KO/status/2053293952342622214",
+        "text": "일상 속 쉼표丨호토리\n「20만 폰즈나 주고 산 소장품아~」\n#이환 #NTE",
         "account": "이환",
         "handle": "NTE_KO"
       },
@@ -11655,12 +11787,12 @@
         "handle": "NTE_KO"
       },
       {
-        "title": "일상 속 쉼표丨호토리",
+        "title": "헤테로 파일丨호토리",
         "artist": "@NTE_KO",
         "site": "X",
-        "date": "2026-05-10",
-        "url": "https://x.com/NTE_KO/status/2053293952342622214",
-        "text": "일상 속 쉼표丨호토리\n「20만 폰즈나 주고 산 소장품아~」\n#이환 #NTE",
+        "date": "2026-05-07",
+        "url": "https://x.com/NTE_KO/status/2052206788846784515",
+        "text": "헤테로 파일丨호토리\n「시간」은 단순한 흐름이 아니라… 바라보는 관점이야.\n#이환 #NTE",
         "account": "이환",
         "handle": "NTE_KO"
       }
@@ -14436,44 +14568,24 @@
     },
     "illusts": [
       {
-        "title": "캐릭터 소개丨민트",
-        "artist": "@NTE_KO",
+        "title": "[일러스트 배포]",
+        "artist": "@chuppa_kr",
         "site": "X",
-        "date": "2024-07-31",
-        "url": "https://x.com/NTE_KO/status/1818466615417098484",
-        "text": "캐릭터 소개丨민트\n이상 관리국 수용2팀의 예비 핵심 인력. 동료와 이웃에 대한 정보를 마치 백과사전처럼 읊고, 헤테로 시티의 가성비 좋은 식당을 꿰뚫고 있는 걸어다니는 지도이기도 하다.\n#이환 #NTE #HottaStudio #NevernesstoEverness #민트",
-        "account": "이환",
-        "handle": "NTE_KO"
+        "date": "2026-05-06",
+        "url": "https://x.com/chuppa_kr/status/2051940051681210651",
+        "text": "[일러스트 배포]\n@akiikaen 님의 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE",
+        "account": "츄파",
+        "handle": "chuppa_kr"
       },
       {
-        "title": "헤테로 시티의 일상丨민트",
-        "artist": "@NTE_KO",
+        "title": "[일러스트 배포]",
+        "artist": "@chuppa_kr",
         "site": "X",
-        "date": "2025-01-30",
-        "url": "https://x.com/NTE_KO/status/1884783597132943444",
-        "text": "헤테로 시티의 일상丨민트\n짜잔! 드디어 완성~ 눈사람 민트, 경비를 부탁할게!\n#이환 #NTE",
-        "account": "이환",
-        "handle": "NTE_KO"
-      },
-      {
-        "title": "등장 캐릭터>>민트",
-        "artist": "@NTE_KO",
-        "site": "X",
-        "date": "2026-02-02",
-        "url": "https://x.com/NTE_KO/status/2018142324891451843",
-        "text": "등장 캐릭터>>민트\n야호! 나 왔어! 도움이 필요하면 언제든지 불러줘!\n#이환 #NTE",
-        "account": "이환",
-        "handle": "NTE_KO"
-      },
-      {
-        "title": "헤테로의 목소리丨민트",
-        "artist": "@NTE_KO",
-        "site": "X",
-        "date": "2026-02-18",
-        "url": "https://x.com/NTE_KO/status/2023940536277889161",
-        "text": "헤테로의 목소리丨민트\n「민트 등장! 코코, 나 보고 싶었지~?」\n#이환 #NTE",
-        "account": "이환",
-        "handle": "NTE_KO"
+        "date": "2026-05-01",
+        "url": "https://x.com/chuppa_kr/status/2050167808265425262",
+        "text": "[일러스트 배포]\n@sakuraihum 님의 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE",
+        "account": "츄파",
+        "handle": "chuppa_kr"
       },
       {
         "title": "캐릭터 파일 소개丨민트",
@@ -14492,6 +14604,46 @@
         "date": "2026-04-01",
         "url": "https://x.com/NTE_KO/status/2039206123086156055",
         "text": "일상 속 쉼표丨민트\n「에에에?! 내가 오늘 행운의 손님이라고?!」\n#이환 #NTE",
+        "account": "이환",
+        "handle": "NTE_KO"
+      },
+      {
+        "title": "헤테로의 목소리丨민트",
+        "artist": "@NTE_KO",
+        "site": "X",
+        "date": "2026-02-18",
+        "url": "https://x.com/NTE_KO/status/2023940536277889161",
+        "text": "헤테로의 목소리丨민트\n「민트 등장! 코코, 나 보고 싶었지~?」\n#이환 #NTE",
+        "account": "이환",
+        "handle": "NTE_KO"
+      },
+      {
+        "title": "등장 캐릭터>>민트",
+        "artist": "@NTE_KO",
+        "site": "X",
+        "date": "2026-02-02",
+        "url": "https://x.com/NTE_KO/status/2018142324891451843",
+        "text": "등장 캐릭터>>민트\n야호! 나 왔어! 도움이 필요하면 언제든지 불러줘!\n#이환 #NTE",
+        "account": "이환",
+        "handle": "NTE_KO"
+      },
+      {
+        "title": "헤테로 시티의 일상丨민트",
+        "artist": "@NTE_KO",
+        "site": "X",
+        "date": "2025-01-30",
+        "url": "https://x.com/NTE_KO/status/1884783597132943444",
+        "text": "헤테로 시티의 일상丨민트\n짜잔! 드디어 완성~ 눈사람 민트, 경비를 부탁할게!\n#이환 #NTE",
+        "account": "이환",
+        "handle": "NTE_KO"
+      },
+      {
+        "title": "캐릭터 소개丨민트",
+        "artist": "@NTE_KO",
+        "site": "X",
+        "date": "2024-07-31",
+        "url": "https://x.com/NTE_KO/status/1818466615417098484",
+        "text": "캐릭터 소개丨민트\n이상 관리국 수용2팀의 예비 핵심 인력. 동료와 이웃에 대한 정보를 마치 백과사전처럼 읊고, 헤테로 시티의 가성비 좋은 식당을 꿰뚫고 있는 걸어다니는 지도이기도 하다.\n#이환 #NTE #HottaStudio #NevernesstoEverness #민트",
         "account": "이환",
         "handle": "NTE_KO"
       }
@@ -18563,34 +18715,64 @@
     },
     "illusts": [
       {
-        "title": "헤테로 파일丨신쿠",
-        "artist": "@NTE_KO",
+        "title": "[일러스트 배포]",
+        "artist": "@chuppa_kr",
         "site": "X",
-        "date": "2026-07-02",
-        "url": "https://x.com/NTE_KO/status/2072500509336846598",
-        "text": "헤테로 파일丨신쿠\n「컨디션 최상이야. 내가 더 처리할 거 있어?」\n#이환 #NTE",
-        "account": "이환",
-        "handle": "NTE_KO"
+        "date": "2026-09-07",
+        "url": "https://x.com/chuppa_kr/status/2096810693978718609",
+        "text": "[일러스트 배포]\n@chickpeaDAYO 님의 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE",
+        "account": "츄파",
+        "handle": "chuppa_kr"
       },
       {
-        "title": "캐릭터 파일 소개丨신쿠",
-        "artist": "@NTE_KO",
+        "title": "[일러스트 배포] 신쿠",
+        "artist": "@chuppa_kr",
         "site": "X",
-        "date": "2026-07-03",
-        "url": "https://x.com/NTE_KO/status/2072893097873158203",
-        "text": "캐릭터 파일 소개丨신쿠\n「나는 수용2팀의 신쿠라고 해. 그쪽이 바로 민트가 자주 언급하는 코코지? 만나서 반가워. 별일이 없다면, 그…\n#이환 #NTE",
-        "account": "이환",
-        "handle": "NTE_KO"
+        "date": "2026-07-27",
+        "url": "https://x.com/chuppa_kr/status/2081696109005558124",
+        "text": "[일러스트 배포]\n@oiro_ik 님의 신쿠 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE #신쿠",
+        "account": "츄파",
+        "handle": "chuppa_kr"
       },
       {
-        "title": "일상 속 쉼표丨신쿠",
-        "artist": "@NTE_KO",
+        "title": "[일러스트 배포] 신쿠",
+        "artist": "@chuppa_kr",
         "site": "X",
-        "date": "2026-07-04",
-        "url": "https://x.com/NTE_KO/status/2073225283348615351",
-        "text": "일상 속 쉼표丨신쿠\n「하나, 둘, 셋… 목표 이상 총 여섯이군.」\n#이환 #NTE",
-        "account": "이환",
-        "handle": "NTE_KO"
+        "date": "2026-07-13",
+        "url": "https://x.com/chuppa_kr/status/2076516970590093742",
+        "text": "[일러스트 배포]\n@NIAN_QAQ 님의 신쿠 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE #신쿠",
+        "account": "츄파",
+        "handle": "chuppa_kr"
+      },
+      {
+        "title": "[일러스트 배포] 신쿠",
+        "artist": "@chuppa_kr",
+        "site": "X",
+        "date": "2026-07-10",
+        "url": "https://x.com/chuppa_kr/status/2075399608084128140",
+        "text": "[일러스트 배포]\n작가 계정 님의 신쿠 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE #신쿠",
+        "account": "츄파",
+        "handle": "chuppa_kr"
+      },
+      {
+        "title": "[일러스트 배포] 신쿠",
+        "artist": "@chuppa_kr",
+        "site": "X",
+        "date": "2026-07-09",
+        "url": "https://x.com/chuppa_kr/status/2075037222798070036",
+        "text": "[일러스트 배포]\n@ment502 님의 신쿠 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE #신쿠",
+        "account": "츄파",
+        "handle": "chuppa_kr"
+      },
+      {
+        "title": "[일러스트 배포] 신쿠",
+        "artist": "@chuppa_kr",
+        "site": "X",
+        "date": "2026-07-09",
+        "url": "https://x.com/chuppa_kr/status/2075127818413862922",
+        "text": "[일러스트 배포]\n@ashkillash 님의 신쿠 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE #신쿠",
+        "account": "츄파",
+        "handle": "chuppa_kr"
       },
       {
         "title": "공식 일러스트(고화질)丨신쿠",
@@ -18623,54 +18805,34 @@
         "handle": "chuppa_kr"
       },
       {
-        "title": "[일러스트 배포] 신쿠",
-        "artist": "@chuppa_kr",
+        "title": "일상 속 쉼표丨신쿠",
+        "artist": "@NTE_KO",
         "site": "X",
-        "date": "2026-07-09",
-        "url": "https://x.com/chuppa_kr/status/2075037222798070036",
-        "text": "[일러스트 배포]\n@ment502 님의 신쿠 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE #신쿠",
-        "account": "츄파",
-        "handle": "chuppa_kr"
+        "date": "2026-07-04",
+        "url": "https://x.com/NTE_KO/status/2073225283348615351",
+        "text": "일상 속 쉼표丨신쿠\n「하나, 둘, 셋… 목표 이상 총 여섯이군.」\n#이환 #NTE",
+        "account": "이환",
+        "handle": "NTE_KO"
       },
       {
-        "title": "[일러스트 배포] 신쿠",
-        "artist": "@chuppa_kr",
+        "title": "캐릭터 파일 소개丨신쿠",
+        "artist": "@NTE_KO",
         "site": "X",
-        "date": "2026-07-09",
-        "url": "https://x.com/chuppa_kr/status/2075127818413862922",
-        "text": "[일러스트 배포]\n@ashkillash 님의 신쿠 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE #신쿠",
-        "account": "츄파",
-        "handle": "chuppa_kr"
+        "date": "2026-07-03",
+        "url": "https://x.com/NTE_KO/status/2072893097873158203",
+        "text": "캐릭터 파일 소개丨신쿠\n「나는 수용2팀의 신쿠라고 해. 그쪽이 바로 민트가 자주 언급하는 코코지? 만나서 반가워. 별일이 없다면, 그…\n#이환 #NTE",
+        "account": "이환",
+        "handle": "NTE_KO"
       },
       {
-        "title": "[일러스트 배포] 신쿠",
-        "artist": "@chuppa_kr",
+        "title": "헤테로 파일丨신쿠",
+        "artist": "@NTE_KO",
         "site": "X",
-        "date": "2026-07-10",
-        "url": "https://x.com/chuppa_kr/status/2075399608084128140",
-        "text": "[일러스트 배포]\n작가 계정 님의 신쿠 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE #신쿠",
-        "account": "츄파",
-        "handle": "chuppa_kr"
-      },
-      {
-        "title": "[일러스트 배포] 신쿠",
-        "artist": "@chuppa_kr",
-        "site": "X",
-        "date": "2026-07-13",
-        "url": "https://x.com/chuppa_kr/status/2076516970590093742",
-        "text": "[일러스트 배포]\n@NIAN_QAQ 님의 신쿠 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE #신쿠",
-        "account": "츄파",
-        "handle": "chuppa_kr"
-      },
-      {
-        "title": "[일러스트 배포] 신쿠",
-        "artist": "@chuppa_kr",
-        "site": "X",
-        "date": "2026-07-27",
-        "url": "https://x.com/chuppa_kr/status/2081696109005558124",
-        "text": "[일러스트 배포]\n@oiro_ik 님의 신쿠 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE #신쿠",
-        "account": "츄파",
-        "handle": "chuppa_kr"
+        "date": "2026-07-02",
+        "url": "https://x.com/NTE_KO/status/2072500509336846598",
+        "text": "헤테로 파일丨신쿠\n「컨디션 최상이야. 내가 더 처리할 거 있어?」\n#이환 #NTE",
+        "account": "이환",
+        "handle": "NTE_KO"
       }
     ]
   },
@@ -19871,42 +20033,82 @@
     },
     "illusts": [
       {
-        "title": "헤테로 파일丨일로이",
-        "artist": "@NTE_KO",
+        "title": "[일러스트 배포]",
+        "artist": "@chuppa_kr",
         "site": "X",
-        "date": "2026-07-23",
-        "url": "https://x.com/NTE_KO/status/2080110652216029238",
-        "text": "헤테로 파일丨일로이\n「꿈꾸는 거 좋아해요? 제 꿈에 한번 와볼래요?」\n#이환 #NTE",
-        "account": "이환",
-        "handle": "NTE_KO"
-      },
-      {
-        "title": "캐릭터 파일 소개丨일로이",
-        "artist": "@NTE_KO",
-        "site": "X",
-        "date": "2026-07-25",
-        "url": "https://x.com/NTE_KO/status/2080835427901362379",
-        "text": "캐릭터 파일 소개丨일로이\n「안녕하세요, 제 이름은 오그네스 일로이예요! 이름이 조금 어렵죠? 그냥 일로이라고 불러도 돼요~ 도움이 필요하면 언제든지 불러줘요. 그럼 이만!」\n<이환> 1.2 버전 「999일 야화」오픈! 지금 바로 다운로드\n#이환 #NTE #일로이",
-        "account": "이환",
-        "handle": "NTE_KO"
-      },
-      {
-        "title": "일상 속 쉼표丨일로이",
-        "artist": "@NTE_KO",
-        "site": "X",
-        "date": "2026-07-26",
-        "url": "https://x.com/NTE_KO/status/2081197816727126112",
-        "text": "일상 속 쉼표丨일로이\n「응? 이번 수용 대상은 눈꽃 아이스크림이랑 관련 있는 모양이네~」\n#이환 #NTE",
-        "account": "이환",
-        "handle": "NTE_KO"
+        "date": "2026-09-08",
+        "url": "https://x.com/chuppa_kr/status/2097173085526843615",
+        "text": "[일러스트 배포]\n@chickpeaDAYO 님의 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE",
+        "account": "츄파",
+        "handle": "chuppa_kr"
       },
       {
         "title": "[일러스트 배포] 일로이",
         "artist": "@chuppa_kr",
         "site": "X",
-        "date": "2026-07-29",
-        "url": "https://x.com/chuppa_kr/status/2082390677938454802",
-        "text": "[일러스트 배포]\n@mtF9oHlVXz15084 님의 일로이 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE #일로이",
+        "date": "2026-08-12",
+        "url": "https://x.com/chuppa_kr/status/2087434068518658340",
+        "text": "[일러스트 배포]\n작가 계정 님의 일로이 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE #일로이",
+        "account": "츄파",
+        "handle": "chuppa_kr"
+      },
+      {
+        "title": "[일러스트 배포] 일로이",
+        "artist": "@chuppa_kr",
+        "site": "X",
+        "date": "2026-08-05",
+        "url": "https://x.com/chuppa_kr/status/2084836791811744066",
+        "text": "[일러스트 배포]\n@KuRamaY_9 님의 일로이 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE #일로이",
+        "account": "츄파",
+        "handle": "chuppa_kr"
+      },
+      {
+        "title": "[일러스트 배포] 일로이",
+        "artist": "@chuppa_kr",
+        "site": "X",
+        "date": "2026-08-04",
+        "url": "https://x.com/chuppa_kr/status/2084587651945157042",
+        "text": "[일러스트 배포]\n작가 계정 님의 일로이 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE #일로이",
+        "account": "츄파",
+        "handle": "chuppa_kr"
+      },
+      {
+        "title": "[일러스트 배포] 일로이",
+        "artist": "@chuppa_kr",
+        "site": "X",
+        "date": "2026-08-03",
+        "url": "https://x.com/chuppa_kr/status/2084167821232394523",
+        "text": "[일러스트 배포]\n@jiuyesang 님의 일로이 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE #일로이",
+        "account": "츄파",
+        "handle": "chuppa_kr"
+      },
+      {
+        "title": "[일러스트 배포] 일로이",
+        "artist": "@chuppa_kr",
+        "site": "X",
+        "date": "2026-08-02",
+        "url": "https://x.com/chuppa_kr/status/2083749633214550521",
+        "text": "[일러스트 배포]\n@kuigou 님의 일로이 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE #일로이",
+        "account": "츄파",
+        "handle": "chuppa_kr"
+      },
+      {
+        "title": "[일러스트 배포] 일로이",
+        "artist": "@chuppa_kr",
+        "site": "X",
+        "date": "2026-08-01",
+        "url": "https://x.com/chuppa_kr/status/2083387248205271521",
+        "text": "[일러스트 배포]\n@sjilurr 님의 일로이 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE #일로이",
+        "account": "츄파",
+        "handle": "chuppa_kr"
+      },
+      {
+        "title": "[일러스트 배포] 일로이",
+        "artist": "@chuppa_kr",
+        "site": "X",
+        "date": "2026-07-31",
+        "url": "https://x.com/chuppa_kr/status/2083024862361129092",
+        "text": "[일러스트 배포]\n@IMONK41871229 님의 일로이 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE #일로이",
         "account": "츄파",
         "handle": "chuppa_kr"
       },
@@ -19934,71 +20136,41 @@
         "title": "[일러스트 배포] 일로이",
         "artist": "@chuppa_kr",
         "site": "X",
-        "date": "2026-07-31",
-        "url": "https://x.com/chuppa_kr/status/2083024862361129092",
-        "text": "[일러스트 배포]\n@IMONK41871229 님의 일로이 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE #일로이",
+        "date": "2026-07-29",
+        "url": "https://x.com/chuppa_kr/status/2082390677938454802",
+        "text": "[일러스트 배포]\n@mtF9oHlVXz15084 님의 일로이 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE #일로이",
         "account": "츄파",
         "handle": "chuppa_kr"
       },
       {
-        "title": "[일러스트 배포] 일로이",
-        "artist": "@chuppa_kr",
+        "title": "일상 속 쉼표丨일로이",
+        "artist": "@NTE_KO",
         "site": "X",
-        "date": "2026-08-01",
-        "url": "https://x.com/chuppa_kr/status/2083387248205271521",
-        "text": "[일러스트 배포]\n@sjilurr 님의 일로이 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE #일로이",
-        "account": "츄파",
-        "handle": "chuppa_kr"
+        "date": "2026-07-26",
+        "url": "https://x.com/NTE_KO/status/2081197816727126112",
+        "text": "일상 속 쉼표丨일로이\n「응? 이번 수용 대상은 눈꽃 아이스크림이랑 관련 있는 모양이네~」\n#이환 #NTE",
+        "account": "이환",
+        "handle": "NTE_KO"
       },
       {
-        "title": "[일러스트 배포] 일로이",
-        "artist": "@chuppa_kr",
+        "title": "캐릭터 파일 소개丨일로이",
+        "artist": "@NTE_KO",
         "site": "X",
-        "date": "2026-08-02",
-        "url": "https://x.com/chuppa_kr/status/2083749633214550521",
-        "text": "[일러스트 배포]\n@kuigou 님의 일로이 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE #일로이",
-        "account": "츄파",
-        "handle": "chuppa_kr"
+        "date": "2026-07-25",
+        "url": "https://x.com/NTE_KO/status/2080835427901362379",
+        "text": "캐릭터 파일 소개丨일로이\n「안녕하세요, 제 이름은 오그네스 일로이예요! 이름이 조금 어렵죠? 그냥 일로이라고 불러도 돼요~ 도움이 필요하면 언제든지 불러줘요. 그럼 이만!」\n<이환> 1.2 버전 「999일 야화」오픈! 지금 바로 다운로드\n#이환 #NTE #일로이",
+        "account": "이환",
+        "handle": "NTE_KO"
       },
       {
-        "title": "[일러스트 배포] 일로이",
-        "artist": "@chuppa_kr",
+        "title": "헤테로 파일丨일로이",
+        "artist": "@NTE_KO",
         "site": "X",
-        "date": "2026-08-03",
-        "url": "https://x.com/chuppa_kr/status/2084167821232394523",
-        "text": "[일러스트 배포]\n@jiuyesang 님의 일로이 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE #일로이",
-        "account": "츄파",
-        "handle": "chuppa_kr"
-      },
-      {
-        "title": "[일러스트 배포] 일로이",
-        "artist": "@chuppa_kr",
-        "site": "X",
-        "date": "2026-08-04",
-        "url": "https://x.com/chuppa_kr/status/2084587651945157042",
-        "text": "[일러스트 배포]\n작가 계정 님의 일로이 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE #일로이",
-        "account": "츄파",
-        "handle": "chuppa_kr"
-      },
-      {
-        "title": "[일러스트 배포] 일로이",
-        "artist": "@chuppa_kr",
-        "site": "X",
-        "date": "2026-08-05",
-        "url": "https://x.com/chuppa_kr/status/2084836791811744066",
-        "text": "[일러스트 배포]\n@KuRamaY_9 님의 일로이 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE #일로이",
-        "account": "츄파",
-        "handle": "chuppa_kr"
-      },
-      {
-        "title": "[일러스트 배포] 일로이",
-        "artist": "@chuppa_kr",
-        "site": "X",
-        "date": "2026-08-12",
-        "url": "https://x.com/chuppa_kr/status/2087434068518658340",
-        "text": "[일러스트 배포]\n작가 계정 님의 일로이 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE #일로이",
-        "account": "츄파",
-        "handle": "chuppa_kr"
+        "date": "2026-07-23",
+        "url": "https://x.com/NTE_KO/status/2080110652216029238",
+        "text": "헤테로 파일丨일로이\n「꿈꾸는 거 좋아해요? 제 꿈에 한번 와볼래요?」\n#이환 #NTE",
+        "account": "이환",
+        "handle": "NTE_KO"
       }
     ]
   },
@@ -27281,6 +27453,18 @@
         "title": "헤테로 특별 소식",
         "type": "short",
         "url": "https://www.youtube.com/shorts/dwt-MKfMblI"
+      }
+    ],
+    "illusts": [
+      {
+        "title": "[일러스트 배포]",
+        "artist": "@chuppa_kr",
+        "site": "X",
+        "date": "2026-09-07",
+        "url": "https://x.com/chuppa_kr/status/2096810693978718609",
+        "text": "[일러스트 배포]\n@chickpeaDAYO 님의 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE",
+        "account": "츄파",
+        "handle": "chuppa_kr"
       }
     ]
   },
