@@ -562,16 +562,16 @@ body.vm-open { overflow: hidden; }
   #infobox, #elemap { align-self: stretch; }
   #elemap { display: flex; flex-direction: column; }
   #elemap > :last-child { flex: 1; }
-  #infobox { order: 1; } #elemap { order: 2; } #media { order: 3; } #skins { order: 4; }
-  #arkbox { order: 5; } #consolebox { order: 6; }
-  #awaken { order: 7; grid-column: 1 / -1; }
-  #skillbox { order: 8; grid-column: 1 / -1; }
+  #infobox { order: 1; } #elemap { order: 2; } #mats { order: 3; grid-column: 1 / -1; } #media { order: 4; } #skins { order: 5; }
+  #arkbox { order: 6; } #consolebox { order: 7; }
+  #awaken { order: 8; grid-column: 1 / -1; }
+  #skillbox { order: 9; grid-column: 1 / -1; }
   /* 스킬: 내부 분류(전투·도시·패시브·특성)를 2열로 나란히 */
   #skillbox .media-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
   #skillbox .sk-col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
   #skillbox .sk-group + .sk-group { margin-top: 0; }
-  #synbox { order: 9; grid-column: 1 / -1; }
-  #filebox { order: 10; } #bond { order: 11; } #cmtbox { order: 12; grid-column: 1 / -1; }
+  #synbox { order: 10; grid-column: 1 / -1; }
+  #filebox { order: 11; } #bond { order: 12; } #cmtbox { order: 13; grid-column: 1 / -1; }
   /* 각성: 아무것도 누르지 않았을 땐 가로를 꽉 채우되 양쪽 여백을 둡니다 */
   .awaken .media-body:not(:has(.aw-panel:not([hidden]))) .aw-stage { max-width: none; width: calc(100% - 72px); }
   /* 각성: 활성화하면 효과 패널(각성 효과·공명 효과 탭)이 이미지 오른쪽에 나란히 표시됩니다 */
@@ -1394,6 +1394,28 @@ input, select, textarea { font-size: max(16px, 1em); }
 :root[data-theme="dark"] .cm-tx { color: #e8ecf5; }
 :root[data-theme="dark"] .cm-del { border-color: #4a526a; color: #c5cad6; } :root[data-theme="dark"] .cm-del.ask { border-color: #ff9b94; color: #ff9b94; }
 :root[data-theme="dark"] .cm-more { border-color: #3a4256; color: #e8ecf5; }
+
+/* ===== 코멘트 새로고침 버튼 · 육성 재료 ===== */
+.cmt h3 { display: flex; align-items: center; gap: 4px; }
+.cm-refresh { margin-left: auto; display: inline-flex; align-items: center; gap: 6px; padding: 4px 12px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: transparent; color: #fff; font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; }
+.cm-refresh:hover:not(:disabled) { background: rgba(255,255,255,.14); }
+.cm-refresh:disabled { opacity: .7; cursor: default; }
+.cm-refresh.spin svg { animation: cmSpin .8s linear infinite; }
+@keyframes cmSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .cm-refresh.spin svg { animation: none; } }
+.mats .mt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.mats .mt-g { padding: 10px 12px 12px; border-radius: 12px; background: #f4f5f8; border: 1px solid #cdd1d9; }
+.mats .mt-g h4 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; font-size: .86rem; letter-spacing: .04em; color: #484d59; }
+.mats .mt-g h4::before { content: ""; width: 4px; height: 14px; border-radius: 2px; background: #2a2b30; }
+.mats .mt-l { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.mats .mt-l li { display: flex; align-items: center; gap: 8px; font-size: .9rem; }
+.mats .mt-ic { flex: none; width: 30px; height: 30px; border-radius: 8px; background: #2a2b30; object-fit: contain; }
+.mats .mt-n { flex: 1; min-width: 0; word-break: keep-all; color: #292d36; }
+.mats .mt-c { flex: none; font-weight: 800; font-variant-numeric: tabular-nums; color: #0a6f7a; }
+.mats .mt-none { margin: 4px 0 6px; color: #566072; font-size: .9rem; }
+:root[data-theme="dark"] .mats .mt-g { background: #23252e; border-color: #353a48; }
+:root[data-theme="dark"] .mats .mt-g h4 { color: #c5cad6; }
+:root[data-theme="dark"] .mats .mt-n { color: #e8ecf5; } :root[data-theme="dark"] .mats .mt-c { color: #5fd4e0; } :root[data-theme="dark"] .mats .mt-none { color: #aab2c4; }
 /* 라이트 모드 글자 대비 보정 (다크 모드는 위의 :root[data-theme="dark"] 규칙이 우선) */
 .em-light .em-lb:not(.on) { color: #626877; }
 .em-light .em-lb.on { color: color-mix(in srgb, var(--emc) 62%, #000); }
@@ -1484,6 +1506,7 @@ input, select, textarea { font-size: max(16px, 1em); }
       <p class="detail-msg" id="detail-msg"></p>
       <article class="infobox" id="infobox" hidden></article>
       <section class="media" id="elemap" aria-label="속성" hidden></section>
+      <section class="media mats" id="mats" aria-label="육성 재료" hidden></section>
       <section class="media" id="media" aria-label="영상 모음" hidden></section>
       <div class="gear-pair">
         <section class="media gear" id="arkbox" aria-label="아크" hidden></section>
@@ -2224,6 +2247,23 @@ input, select, textarea { font-size: max(16px, 1em); }
     bondUpdate(cur);
   });
 
+
+  // ── 육성 재료 (캐릭터 카드·에스퍼 사이클 아래, 영상 모음 위) ──
+  // 캐릭터 데이터: materials = [{ group:'레벨업', items:[{ name:'재료 이름', count:12, img:'(선택) 이미지 주소' }] }, ...]
+  function matsHtml(c) {
+    var g = Array.isArray(c.materials) ? c.materials.filter(function (x) { return x && Array.isArray(x.items) && x.items.length; }) : [];
+    var out = '<h3>육성 재료</h3><div class="media-body">';
+    if (!g.length) return out + '<p class="mt-none">육성 재료는 아직 정리 중이에요.</p></div>';
+    out += '<div class="mt-grid">' + g.map(function (x) {
+      return '<div class="mt-g"><h4>' + esc(x.group || '재료') + '</h4><ul class="mt-l">' + x.items.map(function (it) {
+        var im = it && it.img ? safeUrl(it.img) : '';
+        return '<li>' + (im ? '<img class="mt-ic" src="' + esc(im) + '" alt="" loading="lazy" decoding="async">' : '') + '<span class="mt-n">' + esc(String(it && it.name || '')) + '</span>' +
+          (it && it.count != null && it.count !== '' ? '<b class="mt-c">×' + esc(String(it.count)) + '</b>' : '') + '</li>';
+      }).join('') + '</ul></div>';
+    }).join('') + '</div>';
+    return out + '</div>';
+  }
+  function matsUpdate(c) { var b = $('mats'); if (!b) return; b.hidden = !c; b.innerHTML = c ? matsHtml(c) : ''; }
   // ── 코멘트 (인연 아래) ──
   // 닉네임은 보는 사람의 계정 번호에서 자동으로 만든 '감정사#0000000'. 코멘트는 아티팩트 DB(comments/<내 번호>)에 저장되고
   // 본문은 AES-GCM 으로 암호화되어 들어갑니다(DB 에는 암호문만 보임). 키는 페이지 코드에 있어 '저장 데이터 보호용'이며 비밀 대화용은 아니에요.
@@ -2311,10 +2351,11 @@ input, select, textarea { font-size: max(16px, 1em); }
     var run = function () { return ghCall(method, path, body).then(function (j) { CM.cache[cid] = Array.isArray(j.items) ? j.items : []; ghShow(cid); }); };
     CM.q = CM.q.then(run, run); return CM.q;
   }
-  function ghLoad(cid) {
-    CM.ready = false; CM.slow = false;
-    var tm = setTimeout(function () { CM.slow = true; cmList(); }, 10000);
-    ghCall('GET', '/c/' + encodeURIComponent(cid)).then(function (j) { clearTimeout(tm); CM.cache[cid] = Array.isArray(j.items) ? j.items : []; ghShow(cid); cmList(); }, function () { clearTimeout(tm); CM.failed = true; cmList(); });
+  function ghLoad(cid, quiet, done) { // quiet: 새로고침 버튼 — 목록을 비우지 않고 다시 읽음
+    if (!quiet) { CM.ready = false; CM.slow = false; }
+    var tm = quiet ? 0 : setTimeout(function () { CM.slow = true; cmList(); }, 10000);
+    ghCall('GET', '/c/' + encodeURIComponent(cid)).then(function (j) { clearTimeout(tm); CM.cache[cid] = Array.isArray(j.items) ? j.items : []; ghShow(cid); cmList(); if (done) done(true); },
+      function () { clearTimeout(tm); if (quiet) { if (done) done(false); } else { CM.failed = true; cmList(); } });
   }
   function ghStart() {
     if (!(window.crypto && crypto.subtle)) { CM.failed = true; return; }
@@ -2336,7 +2377,7 @@ input, select, textarea { font-size: max(16px, 1em); }
     return cmSave(u, (CM.docs[u] || []).filter(function (x) { return x.i !== id; }));
   }
   function cmFrame() {
-    return '<h3>코멘트<small id="cm-n"></small></h3><div class="media-body"><p class="cm-note">이 캐릭터의 <b>평가·소감·후기</b>를 남겨 보세요. 닉네임은 ' + (CM.be === 'gh' || isStaticMode || !window.claude ? '이 브라우저마다' : '계정마다') + ' 자동으로 정해지는 <b>감정사#0000000</b> 형식이고, 글 내용은 암호화되어 서버에 저장돼요.' + (CM.be === 'gh' || isStaticMode || !window.claude ? ' 내가 쓴 글은 이 브라우저에서만 수정·삭제할 수 있어요(브라우저 데이터를 지우면 못 고쳐요).' : '') + '</p>' +
+    return '<h3>코멘트<small id="cm-n"></small><button type="button" class="cm-refresh" id="cm-refresh" aria-label="코멘트 새로고침"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg><span>새로고침</span></button></h3><div class="media-body"><p class="cm-note">이 캐릭터의 <b>평가·소감·후기</b>를 남겨 보세요. 닉네임은 ' + (CM.be === 'gh' || isStaticMode || !window.claude ? '이 브라우저마다' : '계정마다') + ' 자동으로 정해지는 <b>감정사#0000000</b> 형식이고, 글 내용은 암호화되어 서버에 저장돼요.' + (CM.be === 'gh' || isStaticMode || !window.claude ? ' 내가 쓴 글은 이 브라우저에서만 수정·삭제할 수 있어요(브라우저 데이터를 지우면 못 고쳐요).' : '') + '</p>' +
       '<div id="cm-comp"></div><ul class="cm-list" id="cm-list"></ul><button type="button" class="cm-more" id="cm-more" hidden>더 보기</button></div>';
   }
   function cmMode() {
@@ -2422,6 +2463,13 @@ input, select, textarea { font-size: max(16px, 1em); }
     var t = e.target.closest ? e.target : null; if (!t) return;
     var cid = $('cmtbox').getAttribute('data-cid');
     if (t.id === 'cm-more') { CM.shown += 20; cmList(); return; }
+    var rf = t.closest('#cm-refresh');
+    if (rf) {
+      if (rf.disabled) return; rf.disabled = true; rf.classList.add('spin');
+      var fin = function (ok) { setTimeout(function () { rf.disabled = false; rf.classList.remove('spin'); var sp = rf.querySelector('span'); if (sp) { sp.textContent = ok === false ? '실패, 다시' : '새로고침'; } }, 500); };
+      if (CM.be === 'gh' && CM.uid) ghLoad(cid, true, fin); else { cmList(); fin(true); }
+      return;
+    }
     if (t.id === 'cm-go') {
       var ta = $('cm-ta'), msg = $('cm-msg'), text = ta.value.replace(/\r\n/g, '\n').trim();
       if (!text || !CM.db || !CM.uid) return;
@@ -2701,7 +2749,7 @@ input, select, textarea { font-size: max(16px, 1em); }
   }
   function synUpdate(c) { $('synbox').hidden = true; $('synbox').innerHTML = ''; }
   function mediaUpdate(c) {
-    synUpdate(c); elemapUpdate(c); gearUpdate(c); skUpdate(c); fileUpdate(c); bondUpdate(c); cmUpdate(c);
+    synUpdate(c); elemapUpdate(c); gearUpdate(c); skUpdate(c); fileUpdate(c); bondUpdate(c); matsUpdate(c); cmUpdate(c);
     $('awaken').hidden = !c; $('awaken').innerHTML = c ? awakenHtml(c) : ''; if (c) awSync();
     $('media').hidden = !c; $('media').innerHTML = c ? mediaHtml(c) : '';
     $('skins').hidden = !c; $('skins').innerHTML = c ? skinsHtml(c) : '';
