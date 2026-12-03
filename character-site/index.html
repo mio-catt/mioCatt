@@ -1235,6 +1235,10 @@ input, select, textarea { font-size: max(16px, 1em); }
 .bn-hero { aspect-ratio: 2.2 / 1; min-height: 0; padding: 0; }
 .bn-hero .bn-bg { object-position: 40% 24%; }
 @media (min-width: 768px) { .bn-slide { min-height: 128px; padding: 18px 64px 30px; } .bn-char { width: 48%; } .bn-hero { aspect-ratio: auto; height: 340px; min-height: 0; padding: 0; } .bn-hero .bn-bg { object-position: 40% 32%; } }
+.bn-slide { scroll-snap-stop: always; }
+.bn-char { opacity: .88; -webkit-mask-image: linear-gradient(to left, #000 48%, transparent 100%); mask-image: linear-gradient(to left, #000 48%, transparent 100%); }
+.bn-slide:not(.bn-hero) .bn-txt { text-shadow: 0 1px 10px rgba(4,10,24,.75), 0 0 2px rgba(4,10,24,.5); }
+.bn-track { will-change: scroll-position; }
 </style>
 </head>
 <body>
@@ -2752,6 +2756,7 @@ input, select, textarea { font-size: max(16px, 1em); }
     $('list-view').hidden = !!m || cal || gal;
     $('calendar-view').hidden = !cal;
     $('gallery-view').hidden = !gal;
+    if (!$('list-view').hidden && window.__bnSync) setTimeout(window.__bnSync, 0);
     if (cal) calRender();
     if (gal) galRender();
     $('detail-view').hidden = !m;
@@ -2889,10 +2894,28 @@ input, select, textarea { font-size: max(16px, 1em); }
     out.sort(function (a, b) { return a.k - b.k || (a.hot ? a.left - b.left : 0); });
     return out.slice(0, 14);
   }
+  // 무한 순환 캐러셀: [끝 복제][1..n][처음 복제] 구조. 복제 칸에서 멈추면 진짜 칸으로 눈에 안 띄게 순간 이동
+  function bnJump(tr, left) {
+    tr.style.scrollSnapType = 'none'; tr.style.scrollBehavior = 'auto'; tr.scrollLeft = left;
+    requestAnimationFrame(function () { tr.style.scrollSnapType = ''; tr.style.scrollBehavior = ''; });
+  }
+  function bnReal(tr) { return tr.querySelectorAll('.bn-slide:not(.bn-clone)').length; }
   function bnGo(i, smooth) {
     var tr = document.querySelector('#banner .bn-track'); if (!tr) return;
-    var n = tr.children.length; bnIdx = (i + n) % n;
-    tr.scrollTo({ left: bnIdx * tr.clientWidth, behavior: smooth ? 'smooth' : 'auto' });
+    var n = bnReal(tr); if (!n) return;
+    var w = Math.max(1, tr.clientWidth);
+    if (n < 2) { bnIdx = 0; tr.scrollTo({ left: 0, behavior: 'auto' }); bnMark(); return; }
+    bnIdx = ((i % n) + n) % n;
+    if (smooth) tr.scrollTo({ left: (i + 1) * w, behavior: 'smooth' });
+    else bnJump(tr, (bnIdx + 1) * w);
+    bnMark();
+  }
+  function bnSettle(tr) {
+    var n = bnReal(tr); if (n < 2) return;
+    var w = Math.max(1, tr.clientWidth), raw = Math.round(tr.scrollLeft / w);
+    if (raw <= 0) { bnIdx = n - 1; bnJump(tr, n * w); }
+    else if (raw >= n + 1) { bnIdx = 0; bnJump(tr, w); }
+    else bnIdx = raw - 1;
     bnMark();
   }
   function bnMark() {
@@ -2916,7 +2939,13 @@ input, select, textarea { font-size: max(16px, 1em); }
       var ext = /^https:\/\//.test(x.href);
       return '<a class="bn-slide bn-t' + (x.hot ? 'h' : (x.k < 0 ? 3 : x.k)) + (x.hot ? ' bn-hot' : '') + (x.hero ? ' bn-hero' : '') + '" href="' + esc(x.href) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + ' role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' / ' + items.length + '"><span class="bn-txt"><span class="bn-tag">' + (x.hot ? '<i class="bn-bolt" aria-hidden="true">!</i>' : '') + esc(x.tag) + '</span><h3 class="bn-title">' + esc(x.title) + '</h3><p class="bn-sub">' + (x.sub ? esc(x.sub) + (x.when ? ' · ' : '') : '') + x.when + '</p></span>' + art + (x.hero ? '<span class="bn-dd" aria-hidden="true">' + x.when.replace(/<[^>]+>/g, '') + '</span>' : '') + (x.cta ? '<span class="bn-cta"><svg class="bn-yt" viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><rect width="28" height="20" rx="6"></rect><path d="M11.3 5.6v8.8L19 10z"></path></svg><span>' + esc(x.cta) + '</span></span>' : '') + (x.hero ? '<img class="bn-bg" src="' + esc(x.img) + '" alt="" decoding="async">' : '') + '</a>';
     }).join('') + '</div>' + (multi ? '<button type="button" class="bn-arrow l" aria-label="이전 배너">‹</button><button type="button" class="bn-arrow r" aria-label="다음 배너">›</button><div class="bn-ctl">' + items.map(function (x, i) { return '<button type="button" class="bn-dot" aria-label="' + (i + 1) + '번 배너"></button>'; }).join('') + '</div><div class="bn-prog"><i></i></div>' : '');
-    bnIdx = 0; bnMark(); if (multi) bnPlay(); else clearInterval(bnTimer);
+    var trk = bx.querySelector('.bn-track');
+    if (multi && trk) {
+      var kids = [].slice.call(trk.children), cf = kids[0].cloneNode(true), cl = kids[kids.length - 1].cloneNode(true);
+      [cf, cl].forEach(function (c) { c.classList.add('bn-clone'); c.setAttribute('aria-hidden', 'true'); c.setAttribute('tabindex', '-1'); });
+      trk.insertBefore(cl, kids[0]); trk.appendChild(cf);
+    }
+    bnIdx = 0; bnGo(0, false); if (multi) bnPlay(); else clearInterval(bnTimer);
   }
   (function () {
     var bx = $('banner'); if (!bx) return;
@@ -2930,28 +2959,17 @@ input, select, textarea { font-size: max(16px, 1em); }
     bx.addEventListener('mouseenter', hold(true)); bx.addEventListener('mouseleave', hold(false));
     bx.addEventListener('focusin', hold(true)); bx.addEventListener('focusout', hold(false));
     bx.addEventListener('touchstart', hold(true), { passive: true }); bx.addEventListener('touchend', function () { setTimeout(function () { bnHold = false; bnMark(); }, 1500); }, { passive: true });
-    var st = 0; bx.addEventListener('scroll', function (e) { if (!e.target.classList || !e.target.classList.contains('bn-track')) return; clearTimeout(st); var tr = e.target; st = setTimeout(function () { var i = Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth)); if (i !== bnIdx) { bnIdx = i; bnMark(); } }, 80); }, true);
-    // 처음에서 왼쪽으로 / 마지막에서 오른쪽으로 밀면 반대쪽 끝으로 순환
-    var tx = 0, ty = 0, edge = 0, wheelAt = 0;
-    var edgeOf = function (tr) { return tr.scrollLeft <= 2 ? -1 : (tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 2 ? 1 : 0); };
-    bx.addEventListener('touchstart', function (e) { var tr = bx.querySelector('.bn-track'); if (!tr || !e.touches[0]) return; tx = e.touches[0].clientX; ty = e.touches[0].clientY; edge = edgeOf(tr); }, { passive: true });
-    bx.addEventListener('touchend', function (e) {
-      var tr = bx.querySelector('.bn-track'); if (!tr || !e.changedTouches[0] || !edge) return;
-      var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty, n = tr.children.length;
-      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.2 || n < 2) return;
-      if (edge === -1 && dx > 0) { bnGo(n - 1, true); bnPlay(); } else if (edge === 1 && dx < 0) { bnGo(0, true); bnPlay(); }
-    }, { passive: true });
-    bx.addEventListener('wheel', function (e) {
-      var tr = bx.querySelector('.bn-track'); if (!tr || Math.abs(e.deltaX) < 20 || Math.abs(e.deltaX) < Math.abs(e.deltaY)) return;
-      var eg = edgeOf(tr), now = Date.now(); if (now - wheelAt < 700) return;
-      if (eg === -1 && e.deltaX < 0) { wheelAt = now; bnGo(tr.children.length - 1, true); bnPlay(); } else if (eg === 1 && e.deltaX > 0) { wheelAt = now; bnGo(0, true); bnPlay(); }
-    }, { passive: true });
+    var st = 0;
+    var onScroll = function (e) { var tr = e.target; if (!tr.classList || !tr.classList.contains('bn-track')) return; clearTimeout(st); st = setTimeout(function () { bnSettle(tr); }, 90); };
+    bx.addEventListener('scroll', onScroll, { capture: true, passive: true });
+    bx.addEventListener('scrollend', function (e) { var tr = e.target; if (tr.classList && tr.classList.contains('bn-track')) { clearTimeout(st); bnSettle(tr); } }, { capture: true, passive: true });
     bx.addEventListener('keydown', function (e) {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-      var tr = bx.querySelector('.bn-track'); if (!tr || tr.children.length < 2) return;
+      var tr = bx.querySelector('.bn-track'); if (!tr || bnReal(tr) < 2) return;
       e.preventDefault(); bnGo(bnIdx + (e.key === 'ArrowRight' ? 1 : -1), true); bnPlay();
     });
-    window.addEventListener('resize', function () { bnGo(bnIdx, false); });
+    var rz = 0; window.addEventListener('resize', function () { cancelAnimationFrame(rz); rz = requestAnimationFrame(function () { bnGo(bnIdx, false); }); });
+    window.__bnSync = function () { var tr = bx.querySelector('.bn-track'); if (tr && tr.clientWidth) bnGo(bnIdx, false); };
     document.addEventListener('visibilitychange', bnMark);
   })();
   window.__bn = bnRender;
