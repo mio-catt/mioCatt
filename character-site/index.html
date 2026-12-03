@@ -2230,7 +2230,7 @@ input, select, textarea { font-size: max(16px, 1em); }
   var CM = { db: null, uid: null, can: null, admin: false, ready: false, failed: false, slow: false, started: false, docs: {}, plain: {}, q: Promise.resolve(), last: 0, shown: 20, tok: 0, noWrite: false, key: null, editing: null };
   var CM_MAX = 500, CM_CAP = 200;
   // GitHub 저장소 연결(GitHub Pages 등 아티팩트 밖에서 로그인 없이 쓰는 코멘트): 코멘트 전용 저장소 'owner/repo' 와 그 저장소 하나에만 권한을 준 토큰.
-  var CM_GH = { repo: '', token: '' };
+  var CM_API = '';
   function cmEnc8(t) { return new TextEncoder().encode(t); }
   function cmB64(buf) { var a = new Uint8Array(buf), s = ''; for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s); }
   function cmUn64(t) { var b = atob(t), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
@@ -2265,7 +2265,7 @@ input, select, textarea { font-size: max(16px, 1em); }
   function cmStart() {
     if (CM.started) return; CM.started = true;
     var cl = window.claude;
-    if (!(cl && cl.use) || isStaticMode) { if (CM_GH.repo && CM_GH.token) ghStart(); else CM.failed = true; return; }
+    if (!(cl && cl.use) || isStaticMode) { if (CM_API) ghStart(); else CM.failed = true; return; }
     Promise.all([cl.use('db'), cl.use('user')]).then(function (r) {
       var db = r[0], user = r[1];
       if (!db) { CM.failed = true; cmList(); return; }
@@ -2283,81 +2283,56 @@ input, select, textarea { font-size: max(16px, 1em); }
     }).catch(function () { CM.failed = true; cmList(); });
   }
 
-  // ── GitHub 저장소 백엔드: comments/<캐릭터번호>.json (암호화된 본문 목록). 로그인 없이, '이 브라우저'가 글쓴이 ──
-  CM.be = 'db'; CM.etag = {}; CM.cache = {};
+  // ── 중계 서버 백엔드(로그인 없이): 브라우저 ↔ 중계 서버(Cloudflare Worker) ↔ GitHub 비공개 저장소. 토큰은 서버에만 있음 ──
+  // 글쓴이 = '이 브라우저'. 브라우저가 가진 비밀값(k)은 저장소·서버에 남지 않고, 수정·삭제 때만 서버에 보냅니다.
+  CM.be = 'db'; CM.cache = {};
   function ghHex(buf, n) { return Array.prototype.map.call(new Uint8Array(buf).slice(0, n), function (x) { return ('0' + x.toString(16)).slice(-2); }).join(''); }
   function ghIdent() {
     var k = null; try { k = localStorage.getItem('nte-cm-key'); } catch (e) {}
     if (!k || !/^[0-9a-f]{32}$/.test(k)) { k = ghHex(crypto.getRandomValues(new Uint8Array(16)), 16); try { localStorage.setItem('nte-cm-key', k); } catch (e) {} }
+    CM.okey = k;
     return crypto.subtle.digest('SHA-256', cmEnc8('nte-cm:' + k)).then(function (b) { return ghHex(b, 12); });
   }
-  function ghUrl(cid) { return 'https://api.github.com/repos/' + CM_GH.repo + '/contents/comments/' + encodeURIComponent(cid) + '.json'; }
-  function ghHead(extra) { var h = { Accept: 'application/vnd.github+json', Authorization: 'Bearer ' + CM_GH.token, 'X-GitHub-Api-Version': '2022-11-28' }; for (var k in extra) h[k] = extra[k]; return h; }
-  function ghParse(j) {
-    try { var bin = atob(String(j.content || '').replace(/\s/g, '')), a = new Uint8Array(bin.length); for (var i = 0; i < a.length; i++) a[i] = bin.charCodeAt(i);
-      var o = JSON.parse(new TextDecoder().decode(a)); return Array.isArray(o.items) ? o.items.filter(cmValid) : []; } catch (e) { return []; }
-  }
-  function ghGet(cid, fresh) {
-    var h = (!fresh && CM.etag[cid]) ? { 'If-None-Match': CM.etag[cid] } : {};
-    return fetch(ghUrl(cid), { headers: ghHead(h), cache: 'no-store' }).then(function (r) {
-      if (r.status === 304) return { sha: (CM.cache[cid] || {}).sha || null, items: (CM.cache[cid] || {}).items || [] };
-      if (r.status === 404) { CM.cache[cid] = { sha: null, items: [] }; CM.etag[cid] = null; return CM.cache[cid]; }
-      if (!r.ok) throw { code: 'http', status: r.status };
-      CM.etag[cid] = r.headers.get('ETag');
-      return r.json().then(function (j) { return (CM.cache[cid] = { sha: j.sha, items: ghParse(j) }); });
-    });
-  }
-  function ghPut(cid, items, sha) {
-    var u8 = cmEnc8(JSON.stringify({ items: items })), bin = ''; for (var i = 0; i < u8.length; i++) bin += String.fromCharCode(u8[i]);
-    var body = { message: 'comments ' + cid, content: btoa(bin) }; if (sha) body.sha = sha;
-    return fetch(ghUrl(cid), { method: 'PUT', headers: ghHead({ 'Content-Type': 'application/json' }), body: JSON.stringify(body) }).then(function (r) {
-      if (!r.ok) throw { code: 'http', status: r.status };
-      return r.json().then(function (j) { CM.cache[cid] = { sha: j.content && j.content.sha, items: items }; CM.etag[cid] = null; });
+  function ghCall(method, path, body) {
+    var o = { method: method, cache: 'no-store' };
+    if (body) { o.headers = { 'Content-Type': 'application/json' }; o.body = JSON.stringify(body); }
+    return fetch(CM_API.replace(/\/+$/, '') + path, o).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) throw { code: 'http', status: r.status, err: j && j.error };
+        return j;
+      });
     });
   }
   function ghShow(cid) {
-    var d = {}; (CM.cache[cid] ? CM.cache[cid].items : []).forEach(function (it) { if (it.k === cid) (d[it.u || '?'] = d[it.u || '?'] || []).push(it); });
+    var d = {}; (CM.cache[cid] || []).forEach(function (it) { if (cmValid(it) && it.k === cid) (d[it.u || '?'] = d[it.u || '?'] || []).push(it); });
     CM.docs = d; CM.ready = true; CM.slow = false;
   }
-  function ghUpdate(cid, fn) {
-    var n = 0;
-    function go() {
-      return ghGet(cid, true).then(function (f) { return ghPut(cid, fn(f.items), f.sha); }).catch(function (e) {
-        if (e && (e.status === 409 || e.status === 422) && ++n < 4) return new Promise(function (r) { setTimeout(r, 300 + Math.random() * 600); }).then(go);
-        throw e;
-      });
-    }
-    CM.q = CM.q.then(go, go);
-    return CM.q.then(function () { ghShow(cid); });
+  function ghDo(cid, method, path, body) { // 쓰기는 한 번에 하나씩
+    var run = function () { return ghCall(method, path, body).then(function (j) { CM.cache[cid] = Array.isArray(j.items) ? j.items : []; ghShow(cid); }); };
+    CM.q = CM.q.then(run, run); return CM.q;
   }
   function ghLoad(cid) {
     CM.ready = false; CM.slow = false;
     var tm = setTimeout(function () { CM.slow = true; cmList(); }, 10000);
-    ghGet(cid, false).then(function () { clearTimeout(tm); ghShow(cid); cmList(); }, function () { clearTimeout(tm); CM.failed = true; cmList(); });
+    ghCall('GET', '/c/' + encodeURIComponent(cid)).then(function (j) { clearTimeout(tm); CM.cache[cid] = Array.isArray(j.items) ? j.items : []; ghShow(cid); cmList(); }, function () { clearTimeout(tm); CM.failed = true; cmList(); });
   }
   function ghStart() {
     if (!(window.crypto && crypto.subtle)) { CM.failed = true; return; }
-    CM.be = 'gh'; CM.db = true; CM.can = true;
+    CM.be = 'gh'; CM.db = true; CM.can = true; CM.admin = false;
     ghIdent().then(function (id) { CM.uid = id; var c = $('cmtbox').getAttribute('data-cid'); if (c) ghLoad(c); }, function () { CM.failed = true; cmList(); });
   }
   function cmAdd(cid, item) {
-    if (CM.be === 'gh') { item.u = CM.uid; return ghUpdate(cid, function (list) { if (list.length >= 1000) throw { code: 'quota_exceeded' }; return list.concat([item]); }); }
+    if (CM.be === 'gh') return ghDo(cid, 'POST', '/c/' + encodeURIComponent(cid), { k: CM.okey, item: { i: item.i, v: item.v, d: item.d } });
     var cur = (CM.docs[CM.uid] || []).slice(); cur.push(item); if (cur.length > CM_CAP) cur = cur.slice(-CM_CAP);
     return cmSave(CM.uid, cur);
   }
   function cmReplace(cid, id, nw) {
-    if (CM.be === 'gh') return ghUpdate(cid, function (list) {
-      var ok = false, out = list.map(function (x) { if (x.i !== id) return x; if (x.u !== CM.uid) throw { code: 'forbidden' }; ok = true; return { i: x.i, k: x.k, t: x.t, v: nw.v, d: nw.d, e: nw.e, u: x.u }; });
-      if (!ok) throw { code: 'gone' }; return out;
-    });
+    if (CM.be === 'gh') return ghDo(cid, 'PUT', '/c/' + encodeURIComponent(cid) + '/' + encodeURIComponent(id), { k: CM.okey, v: nw.v, d: nw.d });
     var cur = (CM.docs[CM.uid] || []).slice(), ix = -1; cur.forEach(function (x, j) { if (x.i === id) ix = j; });
     if (ix < 0) return Promise.reject({ code: 'gone' }); cur[ix] = nw; return cmSave(CM.uid, cur);
   }
   function cmRemove(cid, u, id) {
-    if (CM.be === 'gh') return ghUpdate(cid, function (list) {
-      var tg = list.filter(function (x) { return x.i === id; })[0]; if (tg && tg.u !== CM.uid) throw { code: 'forbidden' };
-      return list.filter(function (x) { return x.i !== id; });
-    });
+    if (CM.be === 'gh') return ghDo(cid, 'DELETE', '/c/' + encodeURIComponent(cid) + '/' + encodeURIComponent(id), { k: CM.okey });
     return cmSave(u, (CM.docs[u] || []).filter(function (x) { return x.i !== id; }));
   }
   function cmFrame() {
@@ -2432,8 +2407,11 @@ input, select, textarea { font-size: max(16px, 1em); }
   function cmErr(e) {
     var m = $('cm-msg'), code = e && e.code;
     if (code === 'invalid_argument') { CM.noWrite = true; cmComp(); return; }
-    if (code === 'http' && (e.status === 401 || e.status === 403 || e.status === 404)) { if (m) { m.className = 'cm-msg'; m.textContent = '코멘트 저장소에 연결하지 못했어요. 관리자에게 알려 주세요.'; } return; }
-    if (code === 'forbidden' || code === 'gone') { if (m) { m.className = 'cm-msg'; m.textContent = code === 'gone' ? '이미 삭제된 코멘트예요.' : '내가 쓴 코멘트만 고칠 수 있어요.'; } return; }
+    if (code === 'http') {
+      var msg = { too_fast: '잠시 뒤에 다시 남겨 주세요.', not_yours: '내가 쓴 코멘트만 고치거나 지울 수 있어요.', gone: '이미 삭제된 코멘트예요.', full: '이 캐릭터의 코멘트가 가득 찼어요.', bad_item: '내용을 저장할 수 없어요. 다시 시도해 주세요.' }[e.err];
+      if (m) { m.className = 'cm-msg'; m.textContent = msg || (e.status === 429 ? '요청이 너무 많아요. 잠시 뒤 다시 시도해 주세요.' : '코멘트 서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.'); }
+      return;
+    }
     if (m) { m.className = 'cm-msg'; m.textContent = code === 'quota_exceeded' ? '저장 공간이 가득 차서 지금은 남길 수 없어요.' : code === 'resource_exhausted' ? '요청이 너무 많아요. 잠시 뒤 다시 시도해 주세요.' : '저장에 실패했어요. 잠시 뒤 다시 시도해 주세요.'; }
   }
   $('cmtbox').addEventListener('input', function (e) {
