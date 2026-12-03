@@ -1425,8 +1425,10 @@ input, select, textarea { font-size: max(16px, 1em); }
 .cm-vt, .cm-rp { border: 0; background: none; padding: 0; font: inherit; font-size: .8rem; font-weight: 700; color: #566072; cursor: pointer; }
 .cm-vt b { margin-left: 2px; font-variant-numeric: tabular-nums; }
 .cm-vt.on[data-v="up"] { color: #0a6f7a; } .cm-vt.on[data-v="down"] { color: #b3261e; }
-.cm-vt:disabled { opacity: .45; cursor: default; }
-.cm-rp:hover, .cm-vt:hover:not(:disabled) { text-decoration: underline; }
+.cm-vt[aria-disabled="true"] { opacity: .5; cursor: not-allowed; } .cm-vt.busy { opacity: .6; cursor: progress; }
+.cm-vmsg { font-size: .78rem; font-weight: 700; color: #b3261e; }
+:root[data-theme="dark"] .cm-vmsg { color: #ff9b94; }
+.cm-rp:hover, .cm-vt:hover:not([aria-disabled="true"]) { text-decoration: underline; }
 .cm-rps { list-style: none; margin: 10px 0 0; padding: 0 0 0 14px; border-left: 2px solid #b6bcc7; display: grid; gap: 10px; }
 .cm-it.cm-re { background: none; border: 0; padding: 0; }
 .cm-rpf { margin-top: 10px; display: grid; gap: 8px; }
@@ -2450,8 +2452,8 @@ input, select, textarea { font-size: max(16px, 1em); }
     var f = '<div class="cm-ft">';
     if (CM.be === 'gh') {
       var my = up.indexOf(vid) >= 0 ? 'up' : dn.indexOf(vid) >= 0 ? 'down' : '';
-      f += '<button type="button" class="cm-vt' + (my === 'up' ? ' on' : '') + '" data-v="up" data-i="' + esc(id) + '"' + (mine || !canW ? ' disabled' : '') + ' aria-pressed="' + (my === 'up') + '">좋아요 <b>' + up.length + '</b></button>' +
-        '<button type="button" class="cm-vt' + (my === 'down' ? ' on' : '') + '" data-v="down" data-i="' + esc(id) + '"' + (mine || !canW ? ' disabled' : '') + ' aria-pressed="' + (my === 'down') + '">싫어요 <b>' + dn.length + '</b></button>';
+      f += '<button type="button" class="cm-vt' + (my === 'up' ? ' on' : '') + '" data-v="up" data-i="' + esc(id) + '"' + (mine || !canW ? ' aria-disabled="true" data-why="' + (mine ? 'mine' : 'off') + '"' : '') + ' aria-pressed="' + (my === 'up') + '">좋아요 <b>' + up.length + '</b></button>' +
+        '<button type="button" class="cm-vt' + (my === 'down' ? ' on' : '') + '" data-v="down" data-i="' + esc(id) + '"' + (mine || !canW ? ' aria-disabled="true" data-why="' + (mine ? 'mine' : 'off') + '"' : '') + ' aria-pressed="' + (my === 'down') + '">싫어요 <b>' + dn.length + '</b></button>';
     }
     if (canW) f += '<button type="button" class="cm-rp" data-i="' + esc(root) + '" data-n="' + (root !== id ? esc(cmNick(r.u)) : '') + '">답글</button>';
     if (dn.length >= 10) f += '<button type="button" class="cm-jail re" data-i="' + esc(id) + '">다시 가리기</button>';
@@ -2498,6 +2500,18 @@ input, select, textarea { font-size: max(16px, 1em); }
   function cmSave(uid, items) {
     CM.q = CM.q.then(function () { return CM.db.doc('comments/' + uid).set({ items: items }); }).then(function () { CM.docs[uid] = items; if (uid === CM.uid) CM.pendingMine = items; });
     return CM.q;
+  }
+  function cmFlash(el, msg) {
+    var ft = el.closest('.cm-ft') || el.parentNode, old = ft.querySelector('.cm-vmsg'); if (old) old.remove();
+    var sp = document.createElement('span'); sp.className = 'cm-vmsg'; sp.setAttribute('role', 'status'); sp.textContent = msg; ft.appendChild(sp);
+    setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 4500);
+  }
+  function cmVoteMsg(e) {
+    if (e && e.code === 'http') {
+      var er = e.err;
+      return er === 'self_vote' ? '내 코멘트에는 투표할 수 없어요.' : er === 'gone' ? '이미 삭제된 코멘트예요.' : (er === 'not_found' || e.status === 404) ? '코멘트 서버가 아직 새 버전이 아니에요. (Cloudflare worker.js를 다시 배포해야 해요)' : e.status === 429 ? '요청이 너무 많아요. 잠시 뒤 다시 눌러 주세요.' : '투표하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+    }
+    return '코멘트 서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
   }
   function cmErr(e, mid) {
     var m = $(mid || 'cm-msg'), code = e && e.code;
@@ -2549,9 +2563,12 @@ input, select, textarea { font-size: max(16px, 1em); }
     if (jl) { var jid = jl.getAttribute('data-i'); CM.open[jid] = !CM.open[jid]; cmList(true); return; }
     var vt = t.closest('.cm-vt');
     if (vt) {
-      if (vt.disabled || !CM.uid) return; var vi = vt.getAttribute('data-i'), vd = vt.getAttribute('data-v'), vit = ((CM.cache[cid] || []).filter(function (x) { return x.i === vi; }))[0] || {}, vm = CM.uid.slice(0, 12);
+      if (vt.getAttribute('aria-disabled') === 'true') { cmFlash(vt, vt.getAttribute('data-why') === 'mine' ? '내 코멘트에는 투표할 수 없어요.' : '지금은 투표할 수 없어요.'); return; }
+      if (!CM.uid || vt.classList.contains('busy')) return;
+      var vi = vt.getAttribute('data-i'), vd = vt.getAttribute('data-v'), vit = ((CM.cache[cid] || []).filter(function (x) { return x.i === vi; }))[0] || {}, vm = CM.uid.slice(0, 12);
       var cur = (vit.up || []).indexOf(vm) >= 0 ? 'up' : (vit.dn || []).indexOf(vm) >= 0 ? 'down' : '';
-      vt.disabled = true; cmVote(cid, vi, cur === vd ? 'none' : vd).then(function () { cmList(true); }, function (er) { cmList(true); cmErr(er); });
+      vt.classList.add('busy');
+      cmVote(cid, vi, cur === vd ? 'none' : vd).then(function () { cmList(true); }, function (er) { vt.classList.remove('busy'); cmFlash(vt, cmVoteMsg(er)); });
       return;
     }
     var rpb = t.closest('.cm-rp');
