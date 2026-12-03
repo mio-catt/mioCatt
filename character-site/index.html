@@ -1160,6 +1160,12 @@ input, select, textarea { font-size: max(16px, 1em); }
 .lp-ft { font-size: .74rem; color: var(--muted); margin-top: 2px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .lp-ch { font-style: normal; font-weight: 700; padding: 1px 8px; border-radius: 999px; background: var(--accent); color: var(--bg); }
 @media (max-width: 480px) { .gal-grid.gal-lps { grid-template-columns: minmax(0, 1fr); } }
+.gal-ph { flex-direction: column; gap: 4px; }
+.gal-ph b { font-size: 2rem; line-height: 1; }
+.gal-ph em { font-style: normal; font-size: .78rem; font-weight: 600; }
+#vm-stage[data-link] img { cursor: pointer; }
+.vm-noimg { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 180px; color: #c9d1e4; padding: 20px; text-align: center; }
+.vm-noimg b { font-size: 2.6rem; }
 </style>
 </head>
 <body>
@@ -2480,18 +2486,51 @@ input, select, textarea { font-size: max(16px, 1em); }
   //   또는 전체 공용 window.NTE_ILLUSTS = [{ char:'p22 또는 레이븐(선택)', title, artist, image, url }]
   // 저작권: 이미지를 저장하지 않고 원본 주소를 그대로 불러와 보여 주며, 이미지를 다시 누르면 원본 게시글로 이동합니다.
   var galTab = 'skin', galFilter = '', galSig = '';
-  // X(트위터)는 이환 공식 계정(@NTE_KO) 게시글만 허용합니다. 공식 계정을 추가하려면 아래 목록에 계정 이름(@ 없이)을 넣으세요.
-  var X_OFFICIAL = ['NTE_KO'];
+  // X(트위터)는 이환 공식 계정(@NTE_KO, @chuppa_kr) 게시글만 허용합니다. 공식 계정을 추가하려면 아래 목록에 계정 이름(@ 없이)을 넣으세요.
+  var X_OFFICIAL = ['NTE_KO', 'chuppa_kr'];
   function xAllowed(u) {
     var m = /^https:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,15})(?:[\/?#]|$)/i.exec(u || ''); if (!m) return false;
     var extra = Array.isArray(window.NTE_X_OFFICIAL) ? window.NTE_X_OFFICIAL : [];
     return X_OFFICIAL.concat(extra).some(function (h) { return String(h).replace(/^@/, '').toLowerCase() === m[1].toLowerCase(); });
   }
+  // 캐릭터를 특정하지 않은 공식 계정 일러스트(축전 등)
+  if (!Array.isArray(window.NTE_ILLUSTS)) window.NTE_ILLUSTS = [
+    { title: '축하 일러스트丨二狗子echo', artist: '@chuppa_kr · 일러스트 二狗子echo', date: '2026-05-04', url: 'https://x.com/chuppa_kr/status/2051210220328661410' },
+    { title: '축하 일러스트丨翅翅子', artist: '@chuppa_kr · 일러스트 翅翅子', date: '2026-05-03', url: 'https://x.com/chuppa_kr/status/2050847834602381492' }
+  ];
   function siteOf(u) {
     var m = /^https:\/\/([^\/?#]+)/.exec(u || ''); if (!m) return '';
     var h = m[1].toLowerCase().replace(/^(www\.|mobile\.)/, '');
     if (/^(x|twitter)\.com$/.test(h)) return 'X'; if (/pixiv\.net$/.test(h)) return 'pixiv'; if (/instagram\.com$/.test(h)) return 'Instagram';
     if (/(^|\.)bsky\.app$/.test(h)) return 'Bluesky'; if (/arca\.live$/.test(h)) return '아카라이브'; if (/youtube\.com$|youtu\.be$/.test(h)) return 'YouTube'; return h;
+  }
+  // X 게시글 미리보기 이미지: 게시글 주소로 공개 미리보기 서비스(api.fxtwitter.com)에서 사진 주소를 받아 보여 줍니다(이미지를 저장하지 않고 원본 주소를 그대로 사용).
+  function xKey(u) { var m = /^https:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,15})\/status\/(\d+)/i.exec(u || ''); return m ? m[1] + '/status/' + m[2] : ''; }
+  function thumbOf(u) { return /pbs\.twimg\.com\/media\//.test(u) && u.indexOf('?') < 0 ? u + '?name=small' : u; }
+  function largeOf(u) { return /pbs\.twimg\.com\/media\//.test(u) && u.indexOf('?') < 0 ? u + '?name=large' : u; }
+  var xCache = null;
+  function xc() { if (xCache) return xCache; try { xCache = JSON.parse(localStorage.getItem('nte_xi') || '{}') || {}; } catch (e) { xCache = {}; } return xCache; }
+  function xSave() { try { localStorage.setItem('nte_xi', JSON.stringify(xCache)); } catch (e) {} }
+  function xApply(btn, img) {
+    if (!img || !/^https:\/\//.test(img) || btn.querySelector('img')) return;
+    btn.setAttribute('data-img', img);
+    var im = document.createElement('img'); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.referrerPolicy = 'no-referrer'; im.src = thumbOf(img);
+    im.onerror = function () { im.remove(); }; btn.appendChild(im);
+  }
+  function xLoadThumbs() {
+    var list = [].slice.call(document.querySelectorAll('#gal-box .gal-ilb')).filter(function (b) { return !b.getAttribute('data-img') && b.getAttribute('data-xk'); });
+    var cache = xc(), queue = [];
+    list.forEach(function (b) { var k = b.getAttribute('data-xk'); if (cache[k]) xApply(b, cache[k]); else if (cache[k] !== 0) queue.push(b); });
+    if (!queue.length || !window.fetch) return;
+    var run = function () {
+      var b = queue.shift(); if (!b) return;
+      var k = b.getAttribute('data-xk');
+      fetch('https://api.fxtwitter.com/' + k).then(function (r) { return r.json(); }).then(function (j) {
+        var m = j && j.tweet && j.tweet.media, ph = m && m.photos && m.photos[0], vd = m && m.videos && m.videos[0], u = (ph && ph.url) || (vd && vd.thumbnail_url) || '';
+        if (u) { xc()[k] = u; xApply(b, u); xSave(); }
+      }).catch(function () { queue.length = 0; }).then(run);
+    };
+    run(); run();
   }
   function galSkins() {
     var out = [];
@@ -2526,7 +2565,7 @@ input, select, textarea { font-size: max(16px, 1em); }
     if (sig === galSig) return; galSig = sig;
     var tabs = '<div class="gal-tabs" role="tablist" aria-label="갤러리 분류"><button type="button" role="tab" class="gal-tab' + (galTab === 'skin' ? ' on' : '') + '" data-gt-tab="skin" aria-selected="' + (galTab === 'skin') + '">스킨 <i>' + skins.length + '</i></button><button type="button" role="tab" class="gal-tab' + (galTab === 'ill' ? ' on' : '') + '" data-gt-tab="ill" aria-selected="' + (galTab === 'ill') + '">일러스트 <i>' + ills.length + '</i></button></div>';
     if (!items.length) {
-      box.innerHTML = tabs + '<p class="gal-empty">' + (galTab === 'ill' ? '아직 등록된 일러스트가 없어요.' : (loaded ? '표시할 스킨이 없어요.' : '불러오는 중…')) + '</p>' + (galTab === 'ill' ? '<p class="gal-note">일러스트의 저작권은 각 작가·공식 계정에 있어요. 카드를 누르면 원본 게시글(이환 공식 X)로 이동해요.</p>' : '');
+      box.innerHTML = tabs + '<p class="gal-empty">' + (galTab === 'ill' ? '아직 등록된 일러스트가 없어요.' : (loaded ? '표시할 스킨이 없어요.' : '불러오는 중…')) + '</p>' + (galTab === 'ill' ? '<p class="gal-note">일러스트의 저작권은 각 작가·공식 계정에 있어요. 사진을 누르면 크게 보이고, ‘원본 게시글 보기’ 버튼으로 공식 계정 원글로 이동해요.</p>' : '');
       return;
     }
     var names = [], seen = {};
@@ -2537,23 +2576,35 @@ input, select, textarea { font-size: max(16px, 1em); }
       names.map(function (x) { return '<button type="button" class="gal-chip' + (galFilter === x.id ? ' on' : '') + '" data-gf="' + esc(x.id) + '">' + esc(x.name) + '</button>'; }).join('') + '</div>' : '';
     var cards;
     if (galTab === 'ill') {
-      // 링크 미리보기 형태: 이미지를 가져오지 않고, 출처·제목·날짜만 카드로 보여 주며 누르면 원본 게시글로 이동
+      // 갤러리 형태: 미리보기(썸네일) 타일 → 누르면 크게 보기 + 원본 게시글로 이동 버튼
       cards = shown.map(function (x) {
-        var host = (/^https:\/\/(?:www\.)?([^\/?#]+)/.exec(x.url) || [0, ''])[1];
-        return '<a class="gal-lp" href="' + esc(x.url) + '" target="_blank" rel="noopener noreferrer" aria-label="' + esc(x.title + ' · 원본 게시글 열기') + '">' +
-          '<span class="lp-ic" aria-hidden="true">' + (x.img ? '<img src="' + esc(x.img) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '<b>' + (x.site === 'X' ? '𝕏' : esc(x.site.charAt(0))) + '</b></span>' +
-          '<span class="lp-tx"><span class="lp-src">' + esc(x.site) + (x.artist ? ' · ' + esc(x.artist) : '') + '</span><span class="lp-ti">' + esc(x.title) + '</span>' +
-          (x.desc ? '<span class="lp-ds">' + esc(x.desc) + '</span>' : '') +
-          '<span class="lp-ft">' + (x.name ? '<i class="lp-ch">' + esc(x.name) + '</i>' : '') + (x.date ? esc(x.date.replace(/-/g, '.')) + ' · ' : '') + esc(host) + ' ↗</span></span></a>';
+        var cap = (x.artist ? esc(x.artist) : '@' + esc((/x\.com\/([^\/]+)/i.exec(x.url) || [0, ''])[1]));
+        return '<figure class="gal-it gal-il"><button type="button" class="gal-th gal-ilb" data-ill="1" data-link="' + esc(x.url) + '" data-img="' + esc(x.img) + '" data-xk="' + esc(xKey(x.url)) + '" data-gt="' + esc((x.name ? x.name + ' · ' : '') + x.title) + '" data-cap="' + esc(x.site + ' · ' + (x.artist || '')) + '" data-date="' + esc(x.date) + '" aria-label="' + esc(x.title) + ' 크게 보기">' +
+          '<span class="gal-ph" aria-hidden="true"><b>' + (x.site === 'X' ? '𝕏' : esc(x.site.charAt(0))) + '</b><em>' + esc(x.site) + '</em></span>' +
+          (x.img ? '<img src="' + esc(thumbOf(x.img)) + '" alt="' + esc(x.title) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '</button>' +
+          '<figcaption><b>' + esc(x.title) + '</b><span>' + (x.name ? '<i class="lp-ch">' + esc(x.name) + '</i> ' : '') + (x.date ? esc(x.date.replace(/-/g, '.')) + ' · ' : '') + cap + '</span></figcaption></figure>';
       }).join('');
     } else {
       cards = shown.map(function (x) {
         return '<figure class="gal-it"><button type="button" class="gal-th" data-skin="' + esc(x.img) + '"' + (x.bond ? ' data-bond="1"' : '') + ' data-acq="' + esc(x.acq) + '" data-price="' + esc(x.pr) + (x.prs.length ? '" data-prices="' + esc(JSON.stringify(x.prs)) : '') + '" data-desc="' + esc(x.ds) + '" data-gt="' + esc(x.name + ' · ' + x.title) + '" aria-label="' + esc(x.name + ' ' + x.title) + ' 크게 보기"><img src="' + esc(x.img) + '" alt="' + esc(x.name + ' ' + x.title) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button><figcaption><b>' + esc(x.title) + '</b><span>' + esc(x.name) + '</span></figcaption></figure>';
       }).join('');
     }
-    box.innerHTML = tabs + chips + '<div class="gal-grid' + (galTab === 'ill' ? ' gal-lps' : '') + '">' + cards + '</div>' + (galTab === 'ill' ? '<p class="gal-note">일러스트의 저작권은 각 작가·공식 계정에 있어요. 카드를 누르면 원본 게시글(이환 공식 X)로 이동해요.</p>' : '');
+    var htmlOut = tabs + chips + '<div class="gal-grid">' + cards + '</div>' + (galTab === 'ill' ? '<p class="gal-note">일러스트의 저작권은 각 작가·공식 계정에 있어요. 사진을 누르면 크게 보이고, ‘원본 게시글 보기’ 버튼으로 공식 계정 원글로 이동해요.</p>' : '');
+    box.innerHTML = htmlOut;
+    if (galTab === 'ill') xLoadThumbs();
+  }
+  function openIllust(th) {
+    var link = th.getAttribute('data-link'), img = th.getAttribute('data-img'), cap = th.getAttribute('data-cap') || '', date = th.getAttribute('data-date') || '', site = siteOf(link);
+    var info = '<div class="vi-row"><span class="vi-k">출처</span><span class="vi-v">' + esc(cap.replace(/\s*·\s*$/, '') || site) + '</span></div>' + (date ? '<div class="vi-row"><span class="vi-k">게시일</span><span class="vi-v">' + esc(date.replace(/-/g, '.')) + '</span></div>' : '') +
+      '<a class="vi-link" href="' + esc(link) + '" target="_blank" rel="noopener noreferrer">원본 게시글 보기 ↗</a><p class="vi-d">일러스트의 저작권은 작가·공식 계정에 있어요.' + (img ? ' 사진을 다시 누르면 원본 게시글로 이동해요.' : '') + '</p>';
+    openVideo('img', img ? largeOf(img) : 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==', th.getAttribute('data-gt') || '', null, info);
+    var st = $('vm-stage');
+    if (img) { st.setAttribute('data-link', link); var im = st.querySelector('img'); if (im) im.onerror = function () { if (im.src !== img) im.src = img; }; }
+    else st.innerHTML = '<div class="vm-noimg"><b>𝕏</b><span>이미지는 원본 게시글에서 볼 수 있어요</span></div>';
   }
   document.addEventListener('click', function (e) {
+    var stg = e.target.closest && e.target.closest('#vm-stage[data-link]');
+    if (stg && e.target.tagName === 'IMG') { window.open(stg.getAttribute('data-link'), '_blank', 'noopener,noreferrer'); return; }
     var g = e.target.closest && e.target.closest('#gal-box');
     if (!g) return;
     var tab = e.target.closest('.gal-tab');
@@ -2562,6 +2613,7 @@ input, select, textarea { font-size: max(16px, 1em); }
     if (chip) { galFilter = chip.getAttribute('data-gf') || ''; galSig = ''; galRender(); return; }
     var th = e.target.closest('.gal-th');
     if (!th) return;
+    if (th.hasAttribute('data-ill')) { openIllust(th); return; }
     openVideo('img', th.getAttribute('data-skin'), th.getAttribute('data-gt') || '', null, skinInfoHtml(th));
   });
   function route(noScroll) {
