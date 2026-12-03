@@ -1143,6 +1143,10 @@ input, select, textarea { font-size: max(16px, 1em); }
 .gal-ilb { position: relative; }
 .gal-ph { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: .9rem; font-weight: 700; color: var(--muted); z-index: 0; }
 .gal-ilb img { position: relative; z-index: 1; }
+.gal-it { content-visibility: auto; contain-intrinsic-size: auto 280px; }
+.gal-more { display: block; margin: 16px auto 0; font: inherit; font-size: .9rem; padding: 9px 22px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.gal-more i { font-style: normal; opacity: .6; margin-left: 4px; }
+@media (hover: none) { .gal-th:hover img { transform: none; } }
 .gal-note { margin: 16px 0 0; font-size: .8rem; color: var(--muted); line-height: 1.5; }
 #vm-stage[data-link] img { cursor: pointer; }
 #vm-stage.noimg { min-height: 120px; }
@@ -1215,7 +1219,11 @@ input, select, textarea { font-size: max(16px, 1em); }
 .gal-chip.zero { opacity: .5; }
 .gal-new { position: absolute; top: 8px; right: 8px; z-index: 3; width: 11px; height: 11px; border-radius: 50%; background: #ff2d3d; box-shadow: 0 0 0 2px rgba(255,255,255,.9), 0 0 0 0 rgba(255,45,61,.6); animation: galNew 1.8s ease-out infinite; }
 @keyframes galNew { 0% { box-shadow: 0 0 0 2px rgba(255,255,255,.9), 0 0 0 0 rgba(255,45,61,.6); } 70% { box-shadow: 0 0 0 2px rgba(255,255,255,.9), 0 0 0 9px rgba(255,45,61,0); } 100% { box-shadow: 0 0 0 2px rgba(255,255,255,.9), 0 0 0 0 rgba(255,45,61,0); } }
-@media (prefers-reduced-motion: reduce) { .gal-new { animation: none; } }
+/* 새 글 점: 그림자 애니메이션(매 프레임 다시 그림) 대신 크기·투명도만 바꾸는 링으로 교체 */
+.gal-new { animation: none; box-shadow: 0 0 0 2px rgba(255,255,255,.9); }
+.gal-new::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(255,45,61,.75); animation: galRing 1.8s ease-out infinite; }
+@keyframes galRing { from { transform: scale(1); opacity: .9; } to { transform: scale(2.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .gal-new, .gal-new::after { animation: none; } }
 .gal-bar { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; }
 .gal-cnt { margin-right: auto; font-size: .85rem; color: var(--muted); }
 .gal-sort { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--muted); }
@@ -1765,7 +1773,7 @@ input, select, textarea { font-size: max(16px, 1em); }
       var dflt = !bond && acq === '기본'; if (dflt) pr = '';
       var prs = Array.isArray(v.prices) ? v.prices.filter(function (p) { return p && p.text; }) : [];
       var cap = dflt ? '<span class="sk-pr">기본</span>' : prs.length ? '<span class="sk-pr"><img class="pr-ic dice-ic" src="data:image/png;base64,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" alt="">블라인드 천장 보상</span>' : bond ? '<span class="sk-bond">인연 Lv. 10 달성시 지급' + skIc('bond') + '</span>' : ((acq ? '<span>' + esc(acq) + '</span>' : '') + (pr ? '<span class="sk-pr">' + skPrice(acq, pr) + '</span>' : ''));
-      return '<div class="mv sk" data-sg="' + (male ? 'm' : 'f') + '"' + (anyM && !male ? ' hidden' : '') + '><p class="vt">' + t + '</p><button type="button" class="vframe skf" data-skin="' + esc(img) + '"' + (bond ? ' data-bond="1"' : '') + ' data-acq="' + esc(acq) + '" data-price="' + esc(pr) + (prs.length ? '" data-prices="' + esc(JSON.stringify(prs)) : '') + '" data-desc="' + esc(ds) + '" aria-label="' + t + ' 크게 보기"><img src="' + esc(img) + '" alt="' + t + '" loading="lazy" referrerpolicy="no-referrer"></button>' + (cap ? '<div class="sk-cap">' + cap + '</div>' : '') + '</div>';
+      return '<div class="mv sk" data-sg="' + (male ? 'm' : 'f') + '"' + (anyM && !male ? ' hidden' : '') + '><p class="vt">' + t + '</p><button type="button" class="vframe skf" data-skin="' + esc(img) + '" data-th="' + esc(skinThumb(img)) + '"' + (bond ? ' data-bond="1"' : '') + ' data-acq="' + esc(acq) + '" data-price="' + esc(pr) + (prs.length ? '" data-prices="' + esc(JSON.stringify(prs)) : '') + '" data-desc="' + esc(ds) + '" aria-label="' + t + ' 크게 보기"><img src="' + esc(skinThumb(img)) + '" alt="' + t + '" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>' + (cap ? '<div class="sk-cap">' + cap + '</div>' : '') + '</div>';
     }).join('');
     var empty = '<div class="mv sk"><div class="vframe skf empty"></div></div>';
     var tabs = hasM ? '<div class="sk-tabs" role="tablist" aria-label="성별 선택"><button type="button" class="on" data-sg="m">남성</button><button type="button" data-sg="f">여성</button></div>' : '';
@@ -2394,13 +2402,24 @@ input, select, textarea { font-size: max(16px, 1em); }
     $('vmodal').hidden = false; document.body.classList.add('vm-open');
     $('vm-close').focus();
   }
+  // 스킨 크게 보기: 작은 이미지를 먼저 보여 주고 원본(2160px)은 불러오는 대로 바꿔 끼워 클릭 지연을 없앱니다
+  function openSkin(btn, title) {
+    var full = btn.getAttribute('data-skin'), sm = btn.getAttribute('data-th') || '';
+    if (!sm || sm === full) { openVideo('img', full, title, null, skinInfoHtml(btn)); return; }
+    openVideo('img', sm, title, null, skinInfoHtml(btn));
+    var im = $('vm-stage').querySelector('img'); if (!im) return;
+    im.style.height = '60vh'; im.style.width = 'auto'; im.style.objectFit = 'contain';
+    var pre = new Image(); pre.decoding = 'async'; pre.referrerPolicy = 'no-referrer';
+    pre.onload = function () { if (im.isConnected && !$('vmodal').hidden) { im.src = full; im.style.height = im.style.width = im.style.objectFit = ''; } };
+    pre.src = full;
+  }
   function mediaClick(e) {
     var ar = e.target.closest && e.target.closest('.m-arrow');
     if (ar) { var l = ar.parentNode.querySelector('.media-list'); l.scrollBy({ left: (+ar.getAttribute('data-dir')) * l.clientWidth * 0.85, behavior: 'smooth' }); return; }
     var btn = e.target.closest && e.target.closest('[data-yt],[data-vid],[data-skin]');
     if (!btn) return;
     var t = btn.parentNode.querySelector('.vt'); t = t ? t.textContent : '';
-    if (btn.hasAttribute('data-skin')) openVideo('img', btn.getAttribute('data-skin'), t, null, skinInfoHtml(btn));
+    if (btn.hasAttribute('data-skin')) openSkin(btn, t);
     else if (btn.hasAttribute('data-yt')) { if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return; e.preventDefault(); openVideo('yt', btn.getAttribute('data-yt'), t, btn.getAttribute('data-ytk')); }
     else openVideo('file', btn.getAttribute('data-vid'), t);
   }
@@ -2636,7 +2655,7 @@ input, select, textarea { font-size: max(16px, 1em); }
   // 일러스트 데이터: 캐릭터 문서의 illusts = [{ title:'제목', artist:'@작가', image:'https://… 미리보기 이미지(선택)', url:'https://x.com/… 원본 게시글' }]
   //   또는 전체 공용 window.NTE_ILLUSTS = [{ char:'p22 또는 레이븐(선택)', title, artist, image, url }]
   // 저작권: 이미지를 저장하지 않고 원본 주소를 그대로 불러와 보여 주며, 이미지를 다시 누르면 원본 게시글로 이동합니다.
-  var galTab = 'skin', galFilter = '', galSig = '', galSort = 'new', galSeed = 1;
+  var galTab = 'skin', galFilter = '', galSig = '', galSort = 'new', galSeed = 1, galPage = 36, galList = [], galCard = null, galIo = null, GAL_PAGE = 36;
   // X(트위터)는 이환 공식 계정(@NTE_KO, @chuppa_kr) 게시글만 허용합니다. 공식 계정을 추가하려면 아래 목록에 계정 이름(@ 없이)을 넣으세요.
   var X_OFFICIAL = ['NTE_KO', 'chuppa_kr'];
   function xAllowed(u) {
@@ -2662,8 +2681,8 @@ input, select, textarea { font-size: max(16px, 1em); }
   function isFreshPost(x) { var t = postTs(x.url, x.date); return t > 0 && Date.now() - t >= 0 && Date.now() - t < 86400000; }
   function xKey(u) { var m = /^https:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]{1,15})\/status\/(\d+)/i.exec(u || ''); return m ? m[1] + '/status/' + m[2] : ''; }
   function thumbOf(u) { return /pbs\.twimg\.com\/media\//.test(u) && u.indexOf('?') < 0 ? u + '?name=small' : u; }
-  function largeOf(u) { return /pbs\.twimg\.com\/media\//.test(u) && u.indexOf('?') < 0 ? u + '?name=large' : u; }
-  var xCache = null;
+  function largeOf(u) { return /pbs\.twimg\.com\/media\//.test(u) && u.indexOf('?') < 0 ? u + '?name=medium' : u; }
+  var xCache = null, xTm = 0;
   function xc() { if (xCache) return xCache; try { xCache = JSON.parse(localStorage.getItem('nte_xi') || '{}') || {}; } catch (e) { xCache = {}; } return xCache; }
   function xSave() { try { localStorage.setItem('nte_xi', JSON.stringify(xCache)); } catch (e) {} }
   function xApply(btn, img) {
@@ -2682,10 +2701,10 @@ input, select, textarea { font-size: max(16px, 1em); }
       var k = b.getAttribute('data-xk');
       fetch('https://api.fxtwitter.com/' + k).then(function (r) { return r.json(); }).then(function (j) {
         var m = j && j.tweet && j.tweet.media, ph = m && m.photos && m.photos[0], vd = m && m.videos && m.videos[0], u = (ph && ph.url) || (vd && vd.thumbnail_url) || '';
-        if (u) { xc()[k] = u; xApply(b, u); xSave(); }
+        if (u) { xc()[k] = u; xApply(b, u); clearTimeout(xTm); xTm = setTimeout(xSave, 1000); }
       }).catch(function () { queue.length = 0; }).then(run);
     };
-    run(); run();
+    run(); run(); run();
   }
   function verNum(v) { var m = /(\d+)\.(\d+)/.exec(String(v || '')); return m ? (+m[1]) * 100 + (+m[2]) : 0; }
   function galShuffle(arr, seed) {
@@ -2703,6 +2722,12 @@ input, select, textarea { font-size: max(16px, 1em); }
       return (ka - kb) * dir;
     });
   }
+  // 스킨 작은 이미지(360px): 원본(2160px, 최대 1.5MB) 대신 목록 타일에 사용해 렉을 줄입니다
+  var SKIN_TH = {"035869e221407d3e218106087860859c":"b9aa006537cb27564fffdeb2729b7e60","0670610ec0723814d128c4b15d715a08":"50b3f782b37d03553fb8132d18d0d91f","0910c78f136a72dcbf27967ab4ccd47a":"7384056170afa4faa42dd83ab575dc99","098b0f8f98717193f9fa294b0838137c":"685040be64a1c77ae4a826a0679ccd22","0d670271c18fb91f9a2880e975172e1b":"c2c7a0b0c9bf9ef09c101166ee5c78bb","13f51a84a4e7df80f76a1467c1d39d3b":"c7274d3d59b30121f6503571bbf53118","140ec5cb1e691ba3afc3ec5fd220880d":"6ad163c48d9df8aa84e0d9dbc131fccd","17b1dd83f3faa4e559f5365225cfef74":"e65dd2464605924cd4a9dd63e06fc271","1af118269cb9ddb5421dacb00bbaff87":"4d6de428e3493687d699addfd84855c4","1ca8a4c5e65595ff60dd53597a087ced":"1b41f86de48198d74747b734bc10817a","1df0d9da680710a1c89cc17049fb6684":"4a33eb692b48ea277166c5c083a9716c","20fdc92b4b1107ad8753485c90340dea":"e94d0e9d3597e9ba98403ebd49ec7102","2173363b43be545f31cd148898998b33":"50b33ca687e6b7314b33497c69d196a2","2addb329e12df57d354410b44314ffdc":"1f89adf1751d255934f0b2e614c46fd6","2aecb2e365ddf021b119ee924a5e960b":"b2ba8a4addb4d69239d09680dabb4a76","2be3e830e000dae8f62a5aa47cc94cc5":"cadf86413cb439efca3fe012c0ccd7a4","2ed453338b88068bb5d3e58cc70e7952":"277e18a2a2fffc7061e23aa8c76429b3","2f5031c60e40cbadc68f037b8730ce21":"dc1194a108fa8caf68042fec058fe7c5","2f6b5a7fe9fab1b671d9093d941bf3b9":"3254c9ff16eb9feed58b61a53a463269","37ca9ede693235abbd4d6c4912e32aa9":"cbc3bd9b0cfa90b078db43bad69d855e","384db608c9eb886cad63c71d5766d468":"6b8245e066a6ba734f410bbefa3828a1","39a9634ad09625a973e63e7e2f79596b":"8bd1dc5893632d99592019e9f7e120e3","3f731f23df9cdfd666b3d951780bfea3":"60f8196f2e0082c8b870cec0f0ce734e","3fa608f560c55b8b15c3b61bd63aeda1":"4c9741c9b96fe93c7bd1ec6db1369b95","40dafc80ec60f871ef76f230755870bc":"b16f7f67fe7e7798e711bcda182b28b8","41246f73cadd6e9e352661b7da3c4e68":"b46183c3af95e8ff060b69b11fd78b63","41867706305159397b4bee071e3b41a5":"33fd32275e3e1cdf89bd5a5da40d3526","437bed801e12f93b8630fc4c717734dc":"3f6169198309865d8bdad0f39df1f04d","468f505d2c8e2656a84abeb2ca5d8c5a":"4d58c7f807498c993705f24ca300cb21","479eedea223a5258243bff3a0486d2de":"a1c5eb73be6921204e5fb8b5a3fae819","492c2ea8737085251bfdd652e63070bd":"72072cdfa607a50646959e2531b3dd5b","4a58e6a25f5c0703ae0ee9e2c4c43ca8":"25793b0b547f14ee769f7b99755cfacb","4a95f9878161e23443f77b9941106ad4":"5e27e93cda7b0ee6e3452aceb5f12c7c","4bcf4791ba98eb24fea8e9b294dd5a70":"b39cc1bd7b3551d2155c1806ff9f2b3f","4c362ebf88b697fa5330a6d90e6f8552":"48938759201640f593fb68f1dabbfb45","4d41612452f15ddda72251dc25b75b74":"51640a273543c2fa543e08a6bc956677","4d652e8426a95ba360a5221a4a480310":"689efddfab1c7feea20ee5e3b69523cb","4f6dde50e71b08e53f1c60e77b6bb9c1":"5d8098efd1589ee6e54ee1c4dd59b2ba","5051c5b572d71e0a5dd866e13b34e778":"52934724b33ac8e07143585823171188","510bfff7616b5a0559edd498b1b1c4da":"7ad64d387aa5f758c97692957a4d791c","536841a2a96a2d2664bc5b7dd315d071":"ca1c927a5d284acb34d8d23ddb97eadd","555553f10df38097030416868da44370":"d2e7e288cf527d51a81e5e86baba64e0","578b084e99fc5f845a450baf83dd8622":"ddaa9c0c6530f64c839fed4818242bff","587aaa0d8dafd1d1d9b581c7ecf9d430":"b2af01ec04b94360d3a35daccf4f9736","590fc4b8a4ae526243d1cb17e3ca7767":"e10e0a554dfe632cb26454bc340a4290","596d32f0a08bf83935b34c83bdc46ff3":"a0f79a271a2e5d929d3bebae73ee4447","5b91ff6ad89bcc5cbe535dc3dfcf2334":"c88215ebcebbcd8309bfd87ddeb54a45","611b2130f1d16facd493218ce4a72c24":"02c1b0978c30eb96868697a5d30ff78a","62122fd4ae742aee0c72d86479a20a9d":"30280e2b3ab4c79edeb481b1f558dd4f","662770f8fdfae0d2eac9ab10d60f6c10":"813d5b1bde7afcd7622a81cd0b0cd3b3","6a199c0807bd49a5f48b7fd56f34391d":"0b094ae05f0265ecd95790c4aef715c5","6b9b71981596b2398e39c0b4d8374d82":"ef91ce6a597c2c385b89f4ad18f22af2","6c227ffbbe06a6b427eec0fd6053fda6":"805360073b55383e2831c8be701dfc26","705578c9077866d5504b9465e19a45b1":"de9a4193570db203ac809f5dcb8b2536","71fed65b4c07b3d70c78a412241f0c15":"360607f34b08d5c20ba4c7b3605769f6","73c34afaa31326fc144fc71564db6eac":"b82a9572a4727e39f0dd0fcdf9b93a00","763a42a1f47bd1f4e81c9a159a4fa44c":"536f0d29dc61ddc3b75d09a95f658131","79d8e9183791eb7312a20bb3fc93d712":"2ab6d7c1e1ba9ee67c2ca9d038d85373","79ecf849bab0c47fd068c49fa46e4734":"0dc2b8e4572c105caec51dc419aa1a01","7b29ddbb7c463b0d23bd6b875043a016":"85027016957177d125a79773decd487f","7c70e461c0cd49ea1a05c49ce59e2be6":"8a87a5a6ac713f11223edca2ef222890","7e8142f0961995ad67f752c1060662d4":"d4a1762a512c5e4f1bfc43917a46ad07","85f2b69b8e45541b0054c3c70c8f083e":"68faa6e8433f07a833a61ee46d0eb9ab","8d49f2d88c671ba58dabaf149e6e892f":"431499df5469e618a481d60fb209127a","8d86d8fbd0862bc84825f1e44d1c91b8":"117d17c99fdfae9e5b67c6010bfd3550","8db0b9dc5bd83f4152b06a55bc9eb01c":"2c53e9629cc71fa321f54ba3d33c68e2","92e1e7c6b90e1da07cb11d45df0684ab":"09bb0c18c7ddea3e2f416dc580dee200","94ed3e9b1dca48f8096a77f89050ae80":"884ca1174ae379ee4e92f30d7349d62b","97f2b327c53e0b36bac0d93049fc5534":"b60fa172edc7ab3de1b2d4826c75aaa4","99cfff6e6d6ccba0774211b0d376ce26":"02f385a945e8c06809ffd2f64e8af584","9a52e2db6c6eeed11776e95b7dc314f0":"4c0239a9a4632f57f7aabad42b241a2a","9c17c6e37ac3f35b6974a60f9a5b2dae":"2864fd9891dac05242da213b98026741","a0d7dd9bc36fee22873c0eff7b6d94b6":"9bb57b5497eccd345bffa35ae1470672","a0fe9fdc5e64d49f29fab8680ff97ac0":"d235f1b70f4d6b4d89b448c168227a3d","a167691ccb1638e27fa869944fb71e24":"f079e25e41622efaf74f9678ee257983","a3b7c0cc11d777528d2e2ce22804c9f4":"eac01af315206f3ea9a97d9ae6bee953","a45d7b72468ecc8e3ad862055d44d8f9":"ffd2ee33e649124a64a407d27c00f6e9","aad9a224e82f7441252e024071e31978":"a3129a4869c26d836e2f570cbaa67c89","ab2a530cab4eb38b4f2a29cecac35047":"dc8bfecb9a724f0835089eeec510a183","ac4b7ee1335c6ca22a732ad8c2eefd59":"83df92adc8049605abe0d48ce6346e1f","ae12ebf3bfdffdf011a3c06b15024489":"c1aad781c11ed428b0b5d4ef4358ea05","b122ab6f3fd24fba7147954372b7a0fc":"2161b10a34f0d5e75371ec895b146008","b1ddabec0ad1a3577bacce5e387812ce":"a8dc88f284ae08d7cbc46da6207d281b","b798a0b25cb0188887b6ba73c2f05c7d":"9b5f636f6f4cba00b835e54021eaef7b","b959bd7f023a5e1f4e948f14426b0a7f":"915a8adcb0945035081b3174e960934f","c02475ae6caa1e6328dfe44463eafdbf":"0c4b2eb28161c1290b0502176e26b673","c0bf2875f4d1e42cdfed83dbfb6b75c8":"277229469ba78aef930e182748c7530d","c199cae64fe30e50d12dcf40102a77f9":"5eaace42a1e22d702eeaf6c215e00c15","c2caa465b845eb253faf22a10d98b435":"0fe2678b34e6459cb30b4ffe763204d1","c617985ddfcd3e4e946e2ec2d07cf11f":"5490ad7e024425aa330eb483f71bd2f6","ca7c7b8d4014c1b3533838d5f10a4889":"ef5fdc7761eb8fc688ddeb891da5832f","ce5ba7ea272f186224abf9bab6c1189d":"1c712a7f8e366d264315bbb15882cf00","d1a59b51affd1a57ebe598a5136d7a5f":"85a75506ba4d4e3459fcdc3aa054ddbf","d1fd389c0b80b991be3741da88376efa":"496d4283ed4ef78769fd5a83315dcf3d","d3081aa921f345c1a9e51d354748cd8e":"de7ec68d434df218c65a9c3d27e1ec6a","d47ef5d5bfd12efb28cb86b6aa3fbdf2":"982fdcb256d945002916cb1b4c2f0e10","d6d495e5253533cd7282348a33bc8c73":"2088d4c13dcf4729362e7f35336380a8","d7db32e27ffd93e30f2c154c0c534d23":"64a7c384efd16e546384801d37054ece","df2aeac359b518ac4a3dc2d7cf2324b5":"f7a2a640c4f860f439276325e9ac7b9b","dfe7e507445c435bb41f5b946a3fa06e":"4a88d405f7d3919f2c4f32890cc9ba43","e458cdf49fbe11d0792a6202f0e9a05e":"fd561f188cc8b29eb8c8af697dd3c176","e7a87f8b61d739d69a0dea7a3ac1268f":"976cce575458705d9b44d4aab967f220","e8ab982c18e3a0cb4e7a3548a600971d":"6135bcb2d703b69141fa462ad6c93e37","ec226d8a41c1e597c2e4ae675acb36be":"e58dba2c857d022b186021c51b13f66a","f12f6cc8d79d9cc040fcef22a436a50c":"7da71485b66b6d328b7ce9a3a87b6643","f74b2ff9918e8f50734d431d53f9a518":"e6a08cb76a9b5906481b7cd65347c94d","f7c80daf00d84b2832d2a43df0d04795":"beb370d610b4ba601619777c1ca2920b","fbdd4fc560318546180288167d8c68fb":"e1232ba51b3774130b6149380fec5134","fd7bb26410d834af09d36bd9c4e5bafe":"072213823fe629a6ed1352c8de5ea023"};
+  function skinThumb(u) {
+    var m = /([0-9a-f]{32})/.exec(u || ''), t = m && SKIN_TH[m[1]];
+    return t ? (/^assets\//.test(u) ? 'assets/' + t + '.webp' : '/_blob/' + t) : u;
+  }
   function galSkins() {
     var out = [];
     store.forEach(function (c) {
@@ -2711,7 +2736,7 @@ input, select, textarea { font-size: max(16px, 1em); }
         var img = v ? safeUrl(v.image) : ''; if (!img) return;
         var bond = v.bond === true || /인연/.test(String(v.acquire || ''));
         var prs = Array.isArray(v.prices) ? v.prices.filter(function (q) { return q && q.text; }) : [];
-        out.push({ id: c.id, name: c.name || '', ver: verNum(c.version), idx: out.length, title: String(v.title || '스킨'), img: img, bond: bond, acq: bond ? '' : String(v.acquire || ''), pr: bond ? '' : String(v.price || ''), prs: prs, ds: String(v.desc || '') });
+        out.push({ id: c.id, name: c.name || '', ver: verNum(c.version), idx: out.length, title: String(v.title || '스킨'), img: img, th: skinThumb(img), bond: bond, acq: bond ? '' : String(v.acquire || ''), pr: bond ? '' : String(v.price || ''), prs: prs, ds: String(v.desc || '') });
       });
     });
     return out;
@@ -2733,7 +2758,7 @@ input, select, textarea { font-size: max(16px, 1em); }
     var box = $('gal-box'); if (!box) return;
     var skins = galSkins(), ills = galIllusts(), items = galTab === 'ill' ? ills : skins;
     var sig = galTab + '|' + galFilter + '|' + galSort + '|' + galSeed + '|' + Math.floor(Date.now() / 60000) + '|' + skins.length + '|' + ills.length + '|' + (skins[0] ? skins[0].img : '');
-    if (sig === galSig) return; galSig = sig;
+    if (sig === galSig) return; galSig = sig; galPage = GAL_PAGE;
     var tabs = '<div class="gal-tabs" role="tablist" aria-label="갤러리 분류"><button type="button" role="tab" class="gal-tab' + (galTab === 'skin' ? ' on' : '') + '" data-gt-tab="skin" aria-selected="' + (galTab === 'skin') + '">스킨 <i>' + skins.length + '</i></button><button type="button" role="tab" class="gal-tab' + (galTab === 'ill' ? ' on' : '') + '" data-gt-tab="ill" aria-selected="' + (galTab === 'ill') + '">일러스트 <i>' + ills.length + '</i></button></div>';
     if (!items.length) {
       box.innerHTML = tabs + '<p class="gal-empty">' + (galTab === 'ill' ? '아직 등록된 일러스트가 없어요.' : (loaded ? '표시할 스킨이 없어요.' : '불러오는 중…')) + '</p>' + (galTab === 'ill' ? '<p class="gal-note">일러스트의 저작권은 각 작가·공식 계정에 있어요. 사진을 누르면 크게 보이고, ‘원본 게시글 보기’ 버튼으로 공식 계정 원글로 이동해요.</p>' : '');
@@ -2768,7 +2793,7 @@ input, select, textarea { font-size: max(16px, 1em); }
     var cards;
     if (galTab === 'ill') {
       // 갤러리 형태: 미리보기(썸네일) 타일 → 누르면 크게 보기 + 원본 게시글로 이동 버튼
-      cards = shown.map(function (x) {
+      galList = shown; cards = shown.slice(0, galPage).map(galCard = function (x) {
         var cap = (x.artist ? esc(x.artist) : '@' + esc((/x\.com\/([^\/]+)/i.exec(x.url) || [0, ''])[1]));
         return '<figure class="gal-it gal-il"><button type="button" class="gal-th gal-ilb" data-ill="1" data-link="' + esc(x.url) + '" data-img="' + esc(x.img) + '" data-xk="' + esc(xKey(x.url)) + '" data-gt="' + esc((x.name ? x.name + ' · ' : '') + x.title) + '" data-cap="' + esc(x.site + ' · ' + (x.artist || '')) + '" data-date="' + esc(x.date) + '" data-tx="' + esc(x.text) + '" data-acct="' + esc(x.account) + '" aria-label="' + esc(x.title) + ' 크게 보기">' +
           (isFreshPost(x) ? '<span class="gal-new" role="img" aria-label="새 글" title="새 글 (게시 후 24시간)"></span>' : '') + '<span class="gal-ph" aria-hidden="true"><b>' + (x.site === 'X' ? '𝕏' : esc(x.site.charAt(0))) + '</b><em>' + esc(x.site) + '</em></span>' +
@@ -2776,13 +2801,31 @@ input, select, textarea { font-size: max(16px, 1em); }
           '<figcaption><b>' + esc(x.title) + '</b><span>' + (x.name ? '<i class="lp-ch">' + esc(x.name) + '</i> ' : '') + (x.date ? esc(x.date.replace(/-/g, '.')) + ' · ' : '') + cap + '</span></figcaption></figure>';
       }).join('');
     } else {
-      cards = shown.map(function (x) {
-        return '<figure class="gal-it"><button type="button" class="gal-th" data-skin="' + esc(x.img) + '"' + (x.bond ? ' data-bond="1"' : '') + ' data-acq="' + esc(x.acq) + '" data-price="' + esc(x.pr) + (x.prs.length ? '" data-prices="' + esc(JSON.stringify(x.prs)) : '') + '" data-desc="' + esc(x.ds) + '" data-gt="' + esc(x.name + ' · ' + x.title) + '" aria-label="' + esc(x.name + ' ' + x.title) + ' 크게 보기"><img src="' + esc(x.img) + '" alt="' + esc(x.name + ' ' + x.title) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button><figcaption><b>' + esc(x.title) + '</b><span>' + esc(x.name) + '</span></figcaption></figure>';
+      galList = shown; cards = shown.slice(0, galPage).map(galCard = function (x) {
+        return '<figure class="gal-it"><button type="button" class="gal-th" data-skin="' + esc(x.img) + '" data-th="' + esc(x.th || '') + '"' + (x.bond ? ' data-bond="1"' : '') + ' data-acq="' + esc(x.acq) + '" data-price="' + esc(x.pr) + (x.prs.length ? '" data-prices="' + esc(JSON.stringify(x.prs)) : '') + '" data-desc="' + esc(x.ds) + '" data-gt="' + esc(x.name + ' · ' + x.title) + '" aria-label="' + esc(x.name + ' ' + x.title) + ' 크게 보기"><img src="' + esc(x.th || x.img) + '" alt="' + esc(x.name + ' ' + x.title) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button><figcaption><b>' + esc(x.title) + '</b><span>' + esc(x.name) + '</span></figcaption></figure>';
       }).join('');
     }
-    var htmlOut = tabs + chips + bar + '<div class="gal-grid">' + cards + '</div>' + (galTab === 'ill' ? '<p class="gal-note">일러스트의 저작권은 각 작가·공식 계정에 있어요. 사진을 누르면 크게 보이고, ‘원본 게시글 보기’ 버튼으로 공식 계정 원글로 이동해요.</p>' : '');
+    var htmlOut = tabs + chips + bar + '<div class="gal-grid">' + cards + '</div>' + (shown.length > galPage ? '<button type="button" id="gal-more" class="gal-more">더 보기 <i>' + (shown.length - galPage) + '</i></button>' : '') + (galTab === 'ill' ? '<p class="gal-note">일러스트의 저작권은 각 작가·공식 계정에 있어요. 사진을 누르면 크게 보이고, ‘원본 게시글 보기’ 버튼으로 공식 계정 원글로 이동해요.</p>' : '');
     box.innerHTML = htmlOut;
     if (galTab === 'ill') xLoadThumbs();
+    galWatch();
+  }
+  // 목록은 36개씩 나눠 그리고, 아래로 스크롤하면 이어서 추가합니다 (한꺼번에 수백 장을 그리지 않도록)
+  function galMore() {
+    var btn = $('gal-more'), grid = document.querySelector('#gal-box .gal-grid');
+    if (!btn || !grid || !galCard) return;
+    var from = galPage; galPage += GAL_PAGE;
+    grid.insertAdjacentHTML('beforeend', galList.slice(from, galPage).map(galCard).join(''));
+    if (galTab === 'ill') xLoadThumbs();
+    if (galPage >= galList.length) { btn.remove(); if (galIo) galIo.disconnect(); }
+    else { btn.querySelector('i').textContent = galList.length - galPage; if (galIo) { galIo.unobserve(btn); galIo.observe(btn); } }
+  }
+  function galWatch() {
+    if (galIo) { galIo.disconnect(); galIo = null; }
+    var btn = $('gal-more'); if (!btn) return;
+    if (!('IntersectionObserver' in window)) { while ($('gal-more')) galMore(); return; }
+    galIo = new IntersectionObserver(function (en) { if (en[0] && en[0].isIntersecting) galMore(); }, { rootMargin: '700px 0px' });
+    galIo.observe(btn);
   }
   function openIllust(th) {
     var link = th.getAttribute('data-link'), img = th.getAttribute('data-img'), tx = th.getAttribute('data-tx') || '', acct = th.getAttribute('data-acct') || '', site = siteOf(link);
@@ -2808,6 +2851,7 @@ input, select, textarea { font-size: max(16px, 1em); }
     if (stg && e.target.tagName === 'IMG') { window.open(stg.getAttribute('data-link'), '_blank', 'noopener,noreferrer'); return; }
     var g = e.target.closest && e.target.closest('#gal-box');
     if (!g) return;
+    if (e.target.closest('.gal-more')) { galMore(); return; }
     if (e.target.closest('.gal-shuf')) { galSeed = (Math.random() * 4294967295) >>> 0 || 1; galSig = ''; galRender(); return; }
     var tab = e.target.closest('.gal-tab');
     if (tab) { galTab = tab.getAttribute('data-gt-tab') === 'ill' ? 'ill' : 'skin'; galFilter = ''; galSig = ''; galRender(); return; }
@@ -2816,7 +2860,7 @@ input, select, textarea { font-size: max(16px, 1em); }
     var th = e.target.closest('.gal-th');
     if (!th) return;
     if (th.hasAttribute('data-ill')) { openIllust(th); return; }
-    openVideo('img', th.getAttribute('data-skin'), th.getAttribute('data-gt') || '', null, skinInfoHtml(th));
+    openSkin(th, th.getAttribute('data-gt') || '');
   });
   function route(noScroll) {
     closeGroups();
