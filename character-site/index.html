@@ -2271,7 +2271,7 @@ input, select, textarea { font-size: max(16px, 1em); }
       if (!db) { CM.failed = true; cmList(); return; }
       CM.db = db;
       return (user ? Promise.all([user.id(), user.canEdit(), user.can('data.write')]) : Promise.resolve([null, false, null])).then(function (u) {
-        CM.uid = u[0]; CM.admin = !!u[1]; CM.can = u[2];
+        CM.uid = u[0]; CM.admin = false; CM.can = u[2];
         var tm = setTimeout(function () { CM.slow = true; cmList(); }, 10000);
         db.collection('comments').onSnapshot(function (snap) {
           clearTimeout(tm); CM.slow = false; CM.ready = true;
@@ -2338,7 +2338,6 @@ input, select, textarea { font-size: max(16px, 1em); }
   function ghStart() {
     if (!(window.crypto && crypto.subtle)) { CM.failed = true; return; }
     CM.be = 'gh'; CM.db = true; CM.can = true;
-    try { CM.admin = localStorage.getItem('nte-cm-admin') === '1'; } catch (e) {}
     ghIdent().then(function (id) { CM.uid = id; var c = $('cmtbox').getAttribute('data-cid'); if (c) ghLoad(c); }, function () { CM.failed = true; cmList(); });
   }
   function cmAdd(cid, item) {
@@ -2356,13 +2355,13 @@ input, select, textarea { font-size: max(16px, 1em); }
   }
   function cmRemove(cid, u, id) {
     if (CM.be === 'gh') return ghUpdate(cid, function (list) {
-      var tg = list.filter(function (x) { return x.i === id; })[0]; if (tg && tg.u !== CM.uid && !CM.admin) throw { code: 'forbidden' };
+      var tg = list.filter(function (x) { return x.i === id; })[0]; if (tg && tg.u !== CM.uid) throw { code: 'forbidden' };
       return list.filter(function (x) { return x.i !== id; });
     });
     return cmSave(u, (CM.docs[u] || []).filter(function (x) { return x.i !== id; }));
   }
   function cmFrame() {
-    return '<h3>코멘트<small id="cm-n"></small></h3><div class="media-body"><p class="cm-note">이 캐릭터의 <b>평가·소감·후기</b>를 남겨 보세요. 닉네임은 ' + (CM.be === 'gh' ? '이 브라우저마다' : '계정마다') + ' 자동으로 정해지는 <b>감정사#0000000</b> 형식이고, 글 내용은 암호화되어 서버에 저장돼요.' + (CM.be === 'gh' ? ' 내가 쓴 글은 이 브라우저에서만 수정·삭제할 수 있어요(브라우저 데이터를 지우면 못 고쳐요).' : '') + '</p>' +
+    return '<h3>코멘트<small id="cm-n"></small></h3><div class="media-body"><p class="cm-note">이 캐릭터의 <b>평가·소감·후기</b>를 남겨 보세요. 닉네임은 ' + (CM.be === 'gh' || isStaticMode || !window.claude ? '이 브라우저마다' : '계정마다') + ' 자동으로 정해지는 <b>감정사#0000000</b> 형식이고, 글 내용은 암호화되어 서버에 저장돼요.' + (CM.be === 'gh' || isStaticMode || !window.claude ? ' 내가 쓴 글은 이 브라우저에서만 수정·삭제할 수 있어요(브라우저 데이터를 지우면 못 고쳐요).' : '') + '</p>' +
       '<div id="cm-comp"></div><ul class="cm-list" id="cm-list"></ul><button type="button" class="cm-more" id="cm-more" hidden>더 보기</button></div>';
   }
   function cmMode() {
