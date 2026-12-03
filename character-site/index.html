@@ -2605,6 +2605,26 @@ input, select, textarea { font-size: max(16px, 1em); }
     bx.addEventListener('focusin', hold(true)); bx.addEventListener('focusout', hold(false));
     bx.addEventListener('touchstart', hold(true), { passive: true }); bx.addEventListener('touchend', function () { setTimeout(function () { bnHold = false; bnMark(); }, 1500); }, { passive: true });
     var st = 0; bx.addEventListener('scroll', function (e) { if (!e.target.classList || !e.target.classList.contains('bn-track')) return; clearTimeout(st); var tr = e.target; st = setTimeout(function () { var i = Math.round(tr.scrollLeft / Math.max(1, tr.clientWidth)); if (i !== bnIdx) { bnIdx = i; bnMark(); } }, 80); }, true);
+    // 처음에서 왼쪽으로 / 마지막에서 오른쪽으로 밀면 반대쪽 끝으로 순환
+    var tx = 0, ty = 0, edge = 0, wheelAt = 0;
+    var edgeOf = function (tr) { return tr.scrollLeft <= 2 ? -1 : (tr.scrollLeft >= tr.scrollWidth - tr.clientWidth - 2 ? 1 : 0); };
+    bx.addEventListener('touchstart', function (e) { var tr = bx.querySelector('.bn-track'); if (!tr || !e.touches[0]) return; tx = e.touches[0].clientX; ty = e.touches[0].clientY; edge = edgeOf(tr); }, { passive: true });
+    bx.addEventListener('touchend', function (e) {
+      var tr = bx.querySelector('.bn-track'); if (!tr || !e.changedTouches[0] || !edge) return;
+      var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty, n = tr.children.length;
+      if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.2 || n < 2) return;
+      if (edge === -1 && dx > 0) { bnGo(n - 1, true); bnPlay(); } else if (edge === 1 && dx < 0) { bnGo(0, true); bnPlay(); }
+    }, { passive: true });
+    bx.addEventListener('wheel', function (e) {
+      var tr = bx.querySelector('.bn-track'); if (!tr || Math.abs(e.deltaX) < 20 || Math.abs(e.deltaX) < Math.abs(e.deltaY)) return;
+      var eg = edgeOf(tr), now = Date.now(); if (now - wheelAt < 700) return;
+      if (eg === -1 && e.deltaX < 0) { wheelAt = now; bnGo(tr.children.length - 1, true); bnPlay(); } else if (eg === 1 && e.deltaX > 0) { wheelAt = now; bnGo(0, true); bnPlay(); }
+    }, { passive: true });
+    bx.addEventListener('keydown', function (e) {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      var tr = bx.querySelector('.bn-track'); if (!tr || tr.children.length < 2) return;
+      e.preventDefault(); bnGo(bnIdx + (e.key === 'ArrowRight' ? 1 : -1), true); bnPlay();
+    });
     window.addEventListener('resize', function () { bnGo(bnIdx, false); });
     document.addEventListener('visibilitychange', bnMark);
   })();
