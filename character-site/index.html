@@ -1196,6 +1196,12 @@ input, select, textarea { font-size: max(16px, 1em); }
 .gal-new { position: absolute; top: 8px; right: 8px; z-index: 3; width: 11px; height: 11px; border-radius: 50%; background: #ff2d3d; box-shadow: 0 0 0 2px rgba(255,255,255,.9), 0 0 0 0 rgba(255,45,61,.6); animation: galNew 1.8s ease-out infinite; }
 @keyframes galNew { 0% { box-shadow: 0 0 0 2px rgba(255,255,255,.9), 0 0 0 0 rgba(255,45,61,.6); } 70% { box-shadow: 0 0 0 2px rgba(255,255,255,.9), 0 0 0 9px rgba(255,45,61,0); } 100% { box-shadow: 0 0 0 2px rgba(255,255,255,.9), 0 0 0 0 rgba(255,45,61,0); } }
 @media (prefers-reduced-motion: reduce) { .gal-new { animation: none; } }
+.gal-bar { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; }
+.gal-cnt { margin-right: auto; font-size: .85rem; color: var(--muted); }
+.gal-sort { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--muted); }
+.gal-sort select { font: inherit; font-size: .9rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 30px 7px 14px; min-height: 38px; cursor: pointer; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%238392b3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>"); background-repeat: no-repeat; background-position: right 12px center; }
+.gal-shuf { font: inherit; font-size: .85rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; min-height: 38px; cursor: pointer; }
+@media (max-width: 480px) { .gal-sort select { font-size: 16px; } }
 </style>
 </head>
 <body>
@@ -2516,7 +2522,7 @@ input, select, textarea { font-size: max(16px, 1em); }
   // 일러스트 데이터: 캐릭터 문서의 illusts = [{ title:'제목', artist:'@작가', image:'https://… 미리보기 이미지(선택)', url:'https://x.com/… 원본 게시글' }]
   //   또는 전체 공용 window.NTE_ILLUSTS = [{ char:'p22 또는 레이븐(선택)', title, artist, image, url }]
   // 저작권: 이미지를 저장하지 않고 원본 주소를 그대로 불러와 보여 주며, 이미지를 다시 누르면 원본 게시글로 이동합니다.
-  var galTab = 'skin', galFilter = '', galSig = '';
+  var galTab = 'skin', galFilter = '', galSig = '', galSort = 'new', galSeed = 1;
   // X(트위터)는 이환 공식 계정(@NTE_KO, @chuppa_kr) 게시글만 허용합니다. 공식 계정을 추가하려면 아래 목록에 계정 이름(@ 없이)을 넣으세요.
   var X_OFFICIAL = ['NTE_KO', 'chuppa_kr'];
   function xAllowed(u) {
@@ -2570,6 +2576,22 @@ input, select, textarea { font-size: max(16px, 1em); }
     };
     run(); run();
   }
+  function verNum(v) { var m = /(\d+)\.(\d+)/.exec(String(v || '')); return m ? (+m[1]) * 100 + (+m[2]) : 0; }
+  function galShuffle(arr, seed) {
+    var a = arr.slice(), s = seed >>> 0 || 1;
+    for (var i = a.length - 1; i > 0; i--) { s = (s * 1664525 + 1013904223) >>> 0; var j = s % (i + 1), t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  }
+  function galSortItems(list) {
+    if (galSort === 'rand') return galShuffle(list, galSeed);
+    var dir = galSort === 'old' ? 1 : -1;
+    return list.slice().sort(function (a, b) {
+      var ka, kb;
+      if (galTab === 'ill') { ka = postTs(a.url, a.date); kb = postTs(b.url, b.date); }
+      else { ka = (a.ver || 0) * 100000 + (a.idx || 0); kb = (b.ver || 0) * 100000 + (b.idx || 0); }
+      return (ka - kb) * dir;
+    });
+  }
   function galSkins() {
     var out = [];
     store.forEach(function (c) {
@@ -2578,7 +2600,7 @@ input, select, textarea { font-size: max(16px, 1em); }
         var img = v ? safeUrl(v.image) : ''; if (!img) return;
         var bond = v.bond === true || /인연/.test(String(v.acquire || ''));
         var prs = Array.isArray(v.prices) ? v.prices.filter(function (q) { return q && q.text; }) : [];
-        out.push({ id: c.id, name: c.name || '', title: String(v.title || '스킨'), img: img, bond: bond, acq: bond ? '' : String(v.acquire || ''), pr: bond ? '' : String(v.price || ''), prs: prs, ds: String(v.desc || '') });
+        out.push({ id: c.id, name: c.name || '', ver: verNum(c.version), idx: out.length, title: String(v.title || '스킨'), img: img, bond: bond, acq: bond ? '' : String(v.acquire || ''), pr: bond ? '' : String(v.price || ''), prs: prs, ds: String(v.desc || '') });
       });
     });
     return out;
@@ -2599,7 +2621,7 @@ input, select, textarea { font-size: max(16px, 1em); }
   function galRender() {
     var box = $('gal-box'); if (!box) return;
     var skins = galSkins(), ills = galIllusts(), items = galTab === 'ill' ? ills : skins;
-    var sig = galTab + '|' + galFilter + '|' + Math.floor(Date.now() / 60000) + '|' + skins.length + '|' + ills.length + '|' + (skins[0] ? skins[0].img : '');
+    var sig = galTab + '|' + galFilter + '|' + galSort + '|' + galSeed + '|' + Math.floor(Date.now() / 60000) + '|' + skins.length + '|' + ills.length + '|' + (skins[0] ? skins[0].img : '');
     if (sig === galSig) return; galSig = sig;
     var tabs = '<div class="gal-tabs" role="tablist" aria-label="갤러리 분류"><button type="button" role="tab" class="gal-tab' + (galTab === 'skin' ? ' on' : '') + '" data-gt-tab="skin" aria-selected="' + (galTab === 'skin') + '">스킨 <i>' + skins.length + '</i></button><button type="button" role="tab" class="gal-tab' + (galTab === 'ill' ? ' on' : '') + '" data-gt-tab="ill" aria-selected="' + (galTab === 'ill') + '">일러스트 <i>' + ills.length + '</i></button></div>';
     if (!items.length) {
@@ -2614,12 +2636,12 @@ input, select, textarea { font-size: max(16px, 1em); }
     var rank = {}, cnt = {};
     chars.forEach(function (c, i) { rank[c.id] = i; cnt[c.id] = 0; });
     items.forEach(function (x) { if (x.id in cnt) cnt[x.id]++; });
-    items = items.slice().sort(function (a, b) { var ra = a.id in rank ? rank[a.id] : 9999, rb = b.id in rank ? rank[b.id] : 9999; return ra - rb || String(a.date || '').localeCompare(String(b.date || '')); });
     if (galFilter && !(galFilter in rank)) galFilter = '';
-    var shown = galFilter ? items.filter(function (x) { return x.id === galFilter; }) : items;
+    var shown = galSortItems(galFilter ? items.filter(function (x) { return x.id === galFilter; }) : items);
     var chips = '<div class="gal-chips" role="group" aria-label="캐릭터 선택"><button type="button" class="gal-chip' + (galFilter ? '' : ' on') + '" data-gf="">전체 <i>' + items.length + '</i></button>' +
       chars.map(function (c) { return '<button type="button" class="gal-chip' + (galFilter === c.id ? ' on' : '') + (cnt[c.id] ? '' : ' zero') + '" data-gf="' + esc(c.id) + '">' + esc(c.name) + ' <i>' + cnt[c.id] + '</i></button>'; }).join('') + '</div>';
-    if (!shown.length) { box.innerHTML = tabs + chips + '<p class="gal-empty">이 캐릭터의 ' + (galTab === 'ill' ? '일러스트' : '스킨') + '가 아직 없어요.</p>'; return; }
+    var bar = '<div class="gal-bar"><span class="gal-cnt">' + shown.length + '개</span><label class="gal-sort"><span>정렬</span><select id="gal-sort" aria-label="정렬 방식"><option value="new"' + (galSort === 'new' ? ' selected' : '') + '>최신순</option><option value="old"' + (galSort === 'old' ? ' selected' : '') + '>오래된 순</option><option value="rand"' + (galSort === 'rand' ? ' selected' : '') + '>랜덤</option></select></label>' + (galSort === 'rand' ? '<button type="button" class="gal-shuf" aria-label="다시 섞기" title="다시 섞기">다시 섞기</button>' : '') + '</div>';
+    if (!shown.length) { box.innerHTML = tabs + chips + bar + '<p class="gal-empty">이 캐릭터의 ' + (galTab === 'ill' ? '일러스트' : '스킨') + '가 아직 없어요.</p>'; return; }
     var cards;
     if (galTab === 'ill') {
       // 갤러리 형태: 미리보기(썸네일) 타일 → 누르면 크게 보기 + 원본 게시글로 이동 버튼
@@ -2635,7 +2657,7 @@ input, select, textarea { font-size: max(16px, 1em); }
         return '<figure class="gal-it"><button type="button" class="gal-th" data-skin="' + esc(x.img) + '"' + (x.bond ? ' data-bond="1"' : '') + ' data-acq="' + esc(x.acq) + '" data-price="' + esc(x.pr) + (x.prs.length ? '" data-prices="' + esc(JSON.stringify(x.prs)) : '') + '" data-desc="' + esc(x.ds) + '" data-gt="' + esc(x.name + ' · ' + x.title) + '" aria-label="' + esc(x.name + ' ' + x.title) + ' 크게 보기"><img src="' + esc(x.img) + '" alt="' + esc(x.name + ' ' + x.title) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button><figcaption><b>' + esc(x.title) + '</b><span>' + esc(x.name) + '</span></figcaption></figure>';
       }).join('');
     }
-    var htmlOut = tabs + chips + '<div class="gal-grid">' + cards + '</div>' + (galTab === 'ill' ? '<p class="gal-note">일러스트의 저작권은 각 작가·공식 계정에 있어요. 사진을 누르면 크게 보이고, ‘원본 게시글 보기’ 버튼으로 공식 계정 원글로 이동해요.</p>' : '');
+    var htmlOut = tabs + chips + bar + '<div class="gal-grid">' + cards + '</div>' + (galTab === 'ill' ? '<p class="gal-note">일러스트의 저작권은 각 작가·공식 계정에 있어요. 사진을 누르면 크게 보이고, ‘원본 게시글 보기’ 버튼으로 공식 계정 원글로 이동해요.</p>' : '');
     box.innerHTML = htmlOut;
     if (galTab === 'ill') xLoadThumbs();
   }
@@ -2652,11 +2674,18 @@ input, select, textarea { font-size: max(16px, 1em); }
     if (img) { st.setAttribute('data-link', link); var im = st.querySelector('img'); if (im) im.onerror = function () { if (im.src !== img) im.src = img; }; }
     else st.innerHTML = '<div class="vm-noimg"><b>𝕏</b><span>이미지는 원본 게시글에서 볼 수 있어요</span></div>';
   }
+  document.addEventListener('change', function (e) {
+    var sl = e.target && e.target.id === 'gal-sort' ? e.target : null; if (!sl) return;
+    galSort = sl.value === 'old' ? 'old' : sl.value === 'rand' ? 'rand' : 'new';
+    if (galSort === 'rand') galSeed = (Math.random() * 4294967295) >>> 0 || 1;
+    galSig = ''; galRender();
+  });
   document.addEventListener('click', function (e) {
     var stg = e.target.closest && e.target.closest('#vm-stage[data-link]');
     if (stg && e.target.tagName === 'IMG') { window.open(stg.getAttribute('data-link'), '_blank', 'noopener,noreferrer'); return; }
     var g = e.target.closest && e.target.closest('#gal-box');
     if (!g) return;
+    if (e.target.closest('.gal-shuf')) { galSeed = (Math.random() * 4294967295) >>> 0 || 1; galSig = ''; galRender(); return; }
     var tab = e.target.closest('.gal-tab');
     if (tab) { galTab = tab.getAttribute('data-gt-tab') === 'ill' ? 'ill' : 'skin'; galFilter = ''; galSig = ''; galRender(); return; }
     var chip = e.target.closest('.gal-chip');
