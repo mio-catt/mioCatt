@@ -2230,7 +2230,7 @@ input, select, textarea { font-size: max(16px, 1em); }
   var CM = { db: null, uid: null, can: null, admin: false, ready: false, failed: false, slow: false, started: false, docs: {}, plain: {}, q: Promise.resolve(), last: 0, shown: 20, tok: 0, noWrite: false, key: null, editing: null };
   var CM_MAX = 500, CM_CAP = 200;
   // GitHub 저장소 연결(GitHub Pages 등 아티팩트 밖에서 로그인 없이 쓰는 코멘트): 코멘트 전용 저장소 'owner/repo' 와 그 저장소 하나에만 권한을 준 토큰.
-  var CM_API = '';
+  var CM_API = 'https://nte-comments.sinjehin.workers.dev';
   function cmEnc8(t) { return new TextEncoder().encode(t); }
   function cmB64(buf) { var a = new Uint8Array(buf), s = ''; for (var i = 0; i < a.length; i++) s += String.fromCharCode(a[i]); return btoa(s); }
   function cmUn64(t) { var b = atob(t), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
