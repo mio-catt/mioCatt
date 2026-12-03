@@ -1071,6 +1071,13 @@ input, select, textarea { font-size: max(16px, 1em); }
 .bn-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; position: relative; display: flex; align-items: center; gap: 16px; min-height: 124px; padding: 18px 22px 30px; color: #fff; text-decoration: none; background: linear-gradient(115deg, var(--b1, #12304f), var(--b2, #0b1224)); }
 .bn-slide::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 38%; background: repeating-linear-gradient(135deg, rgba(255,255,255,.05) 0 8px, transparent 8px 16px); clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%); pointer-events: none; z-index: -1; }
 .bn-t0 { --b1: #0f3d5e; --b2: #101a33; } .bn-t1 { --b1: #5a1445; --b2: #17142f; } .bn-t2 { --b1: #17476a; --b2: #0d1a2c; } .bn-t3 { --b1: #3a2c63; --b2: #121730; }
+.bn-th { --b1: #8a1f2b; --b2: #2a0f1c; }
+.bn-hot { box-shadow: inset 0 0 0 2px rgba(255,120,110,.75); }
+.bn-hot .bn-tag { background: #ff4d4f; border-color: #ffb3a8; color: #fff; display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 0 0 0 rgba(255,77,79,.7); animation: bnPulse 1.6s ease-out infinite; }
+.bn-hot .bn-bolt { font-style: normal; width: 14px; height: 14px; border-radius: 50%; background: #fff; color: #d62839; font-size: .68rem; line-height: 14px; text-align: center; font-weight: 900; }
+.bn-hot .bn-sub b { color: #ffd8d2; }
+@keyframes bnPulse { 0% { box-shadow: 0 0 0 0 rgba(255,77,79,.65); } 70% { box-shadow: 0 0 0 9px rgba(255,77,79,0); } 100% { box-shadow: 0 0 0 0 rgba(255,77,79,0); } }
+@media (prefers-reduced-motion: reduce) { .bn-hot .bn-tag { animation: none; } }
 .bn-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 .bn-tag { align-self: flex-start; padding: 2px 10px; border-radius: 999px; font-size: .74rem; font-weight: 700; letter-spacing: .02em; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28); }
 .bn-title { margin: 0; font-size: clamp(1.1rem, 4.4vw, 1.5rem); font-weight: 700; line-height: 1.25; letter-spacing: -.02em; text-wrap: balance; }
@@ -2529,7 +2536,7 @@ input, select, textarea { font-size: max(16px, 1em); }
   // ===== 소식 배너: 캘린더 일정에서 자동 생성 + window.NTE_BANNERS(직접 추가) =====
   // 직접 추가: window.NTE_BANNERS = [{ tag:'공방', title:'제목', sub:'부제', start:'12/05', end:'12/05', href:'#calendar' }]
   var bnIdx = 0, bnTimer = 0, bnSig = '', bnHold = false, BN_MS = 6000;
-  function bnToday() { var n = new Date(Date.now() + 9 * 3600000); return Math.round(Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate()) / 86400000); }
+  function bnToday() { var n = new Date(Date.now() + 4 * 3600000); /* KST 05:00 = 하루의 시작 */ return Math.round(Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate()) / 86400000); }
   function bnD(md) { return calDay(cY(md)); }
   function bnWhen(st, en, t) {
     var a = bnD(st), b = bnD(en), f = function (md) { return md.replace('/', '.'); };
@@ -2549,13 +2556,13 @@ input, select, textarea { font-size: max(16px, 1em); }
       CALD[v].ev.forEach(function (x) {
         var st = x[2], en = x[3]; if (bnD(en) < t || bnD(st) > t + 21) return;
         if (x[0] === 'c') { var ch = bnFind(x[1]); out.push({ k: 0, tag: ch && isRerun(ch) ? '복각 캐릭터' : '신규 캐릭터', title: (ch ? ch.name : x[1].replace(/\s*\(.*$/, '')) + ' 픽업', sub: x[1].replace(/\s*\(.*$/, '') + ' · ' + v + ' 버전', when: bnWhen(st, en, t), href: ch ? '#character-' + ch.id : '#calendar', art: ch }); }
-        else if (x[0] === 'e' && bnD(st) <= t + 7) out.push({ k: 2, tag: '이벤트', title: x[1], sub: v + ' 버전 이벤트', when: bnWhen(st, en, t), href: '#calendar' });
+        else if (x[0] === 'e' && bnD(st) <= t) { var left = bnD(en) - t, hot = left <= 5; out.push({ k: hot ? 0.5 : 2, hot: hot, left: left, tag: hot ? '이벤트 종료 임박' : '진행 중 이벤트', title: x[1], sub: v + ' 버전 이벤트', when: bnWhen(st, en, t), href: '#calendar' }); }
       });
     });
     var last = ver[ver.length - 1], D = CALD[last], end = D && D.servers && D.servers.length ? D.servers[D.servers.length - 1].end : (D ? D.period[1] : '');
     if (end && bnD(end) >= t) { var nv = (parseFloat(last) + 0.1).toFixed(1); out.push({ k: 1, tag: '업데이트 일정', title: nv + ' 버전 업데이트 예정', sub: last + ' 버전 종료일 기준 · 일정은 공지에 따라 달라질 수 있어요', when: '<b>' + end.replace('/', '.') + '</b>' + (bnD(end) > t ? ' · <b>D-' + (bnD(end) - t) + '</b>' : ' · <b>오늘</b>'), href: '#calendar' }); }
-    out.sort(function (a, b) { return a.k - b.k; });
-    return out.slice(0, 8);
+    out.sort(function (a, b) { return a.k - b.k || (a.hot ? a.left - b.left : 0); });
+    return out.slice(0, 14);
   }
   function bnGo(i, smooth) {
     var tr = document.querySelector('#banner .bn-track'); if (!tr) return;
@@ -2581,7 +2588,7 @@ input, select, textarea { font-size: max(16px, 1em); }
     var multi = items.length > 1;
     bx.innerHTML = '<div class="bn-track" tabindex="0" aria-live="off">' + items.map(function (x, i) {
       var art = x.art ? (function () { var src = x.art.listImage || x.art.image; return /^(\/_blob\/|assets\/|data:image\/)/.test(src || '') ? '<span class="bn-art"><img loading="lazy" decoding="async" src="' + esc(src) + '" alt=""></span>' : ''; })() : '';
-      return '<a class="bn-slide bn-t' + x.k + '" href="' + esc(x.href) + '" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' / ' + items.length + '"><span class="bn-txt"><span class="bn-tag">' + esc(x.tag) + '</span><h3 class="bn-title">' + esc(x.title) + '</h3><p class="bn-sub">' + (x.sub ? esc(x.sub) + (x.when ? ' · ' : '') : '') + x.when + '</p></span>' + art + '</a>';
+      return '<a class="bn-slide bn-t' + (x.hot ? 'h' : x.k) + (x.hot ? ' bn-hot' : '') + '" href="' + esc(x.href) + '" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' / ' + items.length + '"><span class="bn-txt"><span class="bn-tag">' + (x.hot ? '<i class="bn-bolt" aria-hidden="true">!</i>' : '') + esc(x.tag) + '</span><h3 class="bn-title">' + esc(x.title) + '</h3><p class="bn-sub">' + (x.sub ? esc(x.sub) + (x.when ? ' · ' : '') : '') + x.when + '</p></span>' + art + '</a>';
     }).join('') + '</div>' + (multi ? '<button type="button" class="bn-arrow l" aria-label="이전 배너">‹</button><button type="button" class="bn-arrow r" aria-label="다음 배너">›</button><div class="bn-ctl">' + items.map(function (x, i) { return '<button type="button" class="bn-dot" aria-label="' + (i + 1) + '번 배너"></button>'; }).join('') + '</div><div class="bn-prog"><i></i></div>' : '');
     bnIdx = 0; bnMark(); if (multi) bnPlay(); else clearInterval(bnTimer);
   }
@@ -2602,6 +2609,11 @@ input, select, textarea { font-size: max(16px, 1em); }
     document.addEventListener('visibilitychange', bnMark);
   })();
   window.__bn = bnRender;
+  (function () {
+    var day = bnToday();
+    setInterval(function () { var d = bnToday(); if (d !== day) { day = d; if (typeof render === 'function' && store.length) { try { render(); return; } catch (e) {} } } bnRender(); }, 60000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { var d = bnToday(); if (d !== day) { day = d; try { render(); return; } catch (e) {} } bnRender(); } });
+  })();
 
   // ===== 카드 클릭: 카드가 점점 확대되며 상세 페이지로 =====
   $('grid').addEventListener('click', function (e) {
