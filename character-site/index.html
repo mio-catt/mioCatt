@@ -1182,9 +1182,13 @@ input, select, textarea { font-size: max(16px, 1em); }
 .vm-wrap.postm .vm-stage.img { max-height: 44vh; }
 .vm-wrap.postm .vm-stage.img img { max-height: 38vh; }
 .vm-wrap.postm .vm-info { max-height: 44vh; }
-.vm-go { display: flex; width: max-content; margin: 10px 0 0 auto; align-items: center; gap: 7px; padding: 8px 14px 8px 12px; border-radius: 999px; background: #fff; color: #111; text-decoration: none; font-size: .88rem; font-weight: 700; box-shadow: 0 2px 10px rgba(0,0,0,.35); }
+.vm-go { display: flex; width: max-content; margin: 10px 0 0 auto; align-items: center; gap: 7px; padding: 6px 4px; background: none; border: 0; box-shadow: none; color: #eef2fb; text-decoration: none; font-size: .9rem; font-weight: 700; text-shadow: 0 1px 6px rgba(0,0,0,.6); }
+/* 모달 배경은 라이트/다크 모두 어두운 반투명이라, 두 모드 모두 밝은 글자색으로 보이게 합니다 */
+:root[data-theme="light"] .vm-go { color: #eef2fb; }
+:root[data-theme="dark"] .vm-go { color: #ffffff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .vm-go { color: #ffffff; } }
 .vm-go b { font-size: 1.05rem; line-height: 1; }
-.vm-go:hover, .vm-go:focus-visible { background: #e9edf5; }
+.vm-go:hover, .vm-go:focus-visible { background: none; text-decoration: underline; text-underline-offset: 4px; }
 .vm-wrap.postm .vm-stage.img { max-height: 40vh; }
 .vm-wrap.postm .vm-stage.img img { max-height: 34vh; }
 .vm-wrap.postm .vm-info { max-height: 38vh; }
