@@ -3026,7 +3026,7 @@ input, select, textarea { font-size: max(16px, 1em); }
       put('<ol class="ps-l">' + list.map(function (x, i) {
         var mt = ptMatch(x.p.m), st = ptStat(x.p, mt), n = (x.r.it.up || []).length;
         return '<li><a class="ps-it ps-go" href="#party" data-c="' + esc(cid) + '"><span class="ps-rk">' + (i + 1) + '</span><span class="ps-bd"><b class="ps-t">' + esc(x.p.ti) + '</b><span class="ps-ms">' +
-          x.p.m.map(function (sl) { var q = sl.o[0]; return '<span class="ps-m' + (sl.o.some(function (z) { return z[0] === cid; }) ? ' me' : '') + '">' + ptAv(q[0]) + '<em>' + esc(ptNm(q[0])) + '</em></span>'; }).join('') +
+          x.p.m.map(function (sl, si) { var fi = -1; x.p.m.some(function (t, j) { if (t.o.some(function (z) { return z[0] === cid; })) { fi = j; return true; } return false; }); var me = si === fi, q = me ? [cid] : sl.o[0]; return '<span class="ps-m' + (me ? ' me' : '') + '">' + ptAv(q[0]) + '<em>' + esc(ptNm(q[0])) + '</em></span>'; }).join('') +
           '</span></span><span class="ps-rt">' + (st.k === 'ok' ? '<i class="ps-ok">구성 가능</i>' : '') + '<span class="ps-up">' + vtIc('up') + '<b>' + n + '</b></span></span></a></li>';
       }).join('') + '</ol>' + more);
     });
