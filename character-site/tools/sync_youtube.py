@@ -122,7 +122,7 @@ def parse_feed(xml):
     if root.tag != '{%s}feed' % NS['a']:
         raise ValueError('Atom 피드가 아니에요(루트 %s)' % root.tag)
     cid = (root.findtext('yt:channelId', default='', namespaces=NS) or '').strip()
-    if cid != CHANNEL_ID:
+    if cid.removeprefix('UC') != CHANNEL_ID.removeprefix('UC'):  # 실제 피드는 'UC' 없이 ID 만 줘요
         raise ValueError('예상한 채널의 피드가 아니에요(channelId=%r)' % cid)
     entries, dropped = [], 0
     for e in root.findall('a:entry', NS):

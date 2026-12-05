@@ -5,7 +5,7 @@ warnings.simplefilter('ignore', ResourceWarning)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import sync_youtube as S
 
-CH = S.CHANNEL_ID
+CH = S.CHANNEL_ID.removeprefix('UC')  # 실제 피드 형식(UC 없음). UC 가 붙은 형식도 test_channel_id_forms 에서 확인
 def entry(vid, title, pub='2026-12-01T03:00:00+00:00'):
     return '<entry><yt:videoId>%s</yt:videoId><title>%s</title><published>%s</published></entry>' % (vid, title, pub)
 def feed(*es, channel=CH, root='feed'):
@@ -91,6 +91,10 @@ class T(unittest.TestCase):
             self.assertEqual(S.video_id(u), v, u)
         for u in ('https://vimeo.com/watch?v=%s' % v, 'https://www.youtube.com/watch?v=short', 'https://evil.com/youtu.be/%s' % v, '', None, 'https://www.youtube.com/@NTE_KO'):
             self.assertIsNone(S.video_id(u), u)
+
+    def test_channel_id_forms(self):
+        for cid in (S.CHANNEL_ID, S.CHANNEL_ID.removeprefix('UC')):
+            self.assertEqual(self.run_(feed(entry('BBBBBBBBBBB', '나나리 새 영상 ' + cid[:3]), channel=cid), '--dry-run'), S.OK, cid)
 
     def test_summary_outputs(self):
         o, s = os.path.join(self.d, 'o'), os.path.join(self.d, 's'); os.environ['GITHUB_OUTPUT'] = o; os.environ['GITHUB_STEP_SUMMARY'] = s
