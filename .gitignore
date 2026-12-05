@@ -1,0 +1,4 @@
+*.pyc
+.restore-*.tmp
+.sync-*.tmp
+__pycache__/

@@ -1,0 +1,35 @@
+name: 검증
+
+# 데이터·도구·Worker 를 바꾸는 푸시/PR 마다 자동으로 확인합니다. (영상 자동 반영 봇의 커밋은 sync-youtube 워크플로가 직접 검증해요)
+on:
+  push:
+    paths: ['character-site/data/**', 'character-site/tools/**', '.github/workflows/**']
+  pull_request:
+    paths: ['character-site/data/**', 'character-site/tools/**', '.github/workflows/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 카탈로그 형식
+        run: python3 character-site/tools/catalog_check.py character-site/data/characters.json
+      - name: 영상 동기화 도구
+        run: python3 character-site/tools/test_sync_youtube.py
+      - name: 백업·복원 도구
+        run: |
+          pip install 'cryptography>=42,<60'
+          python3 character-site/tools/test_backup_crypto.py
+      - name: 댓글 Worker
+        run: node --test character-site/tools/comments-worker/worker.test.mjs

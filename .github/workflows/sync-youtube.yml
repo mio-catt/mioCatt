@@ -1,14 +1,22 @@
 name: 새 영상 자동 반영
 
 # 공식 유튜브 채널(@NTE_KO)에 새 영상이 올라오면 characters.json 의 각 캐릭터 '영상 모음'에 자동으로 추가합니다.
-# Claude 한도를 쓰지 않아요(GitHub Actions 무료 시간 사용). 15분마다 확인하고, Actions 탭에서 '수동 실행'도 가능합니다.
+# Claude 한도를 쓰지 않아요(GitHub Actions 무료 시간 사용).
+#  - 예약 실행(15분마다): 새 영상이 있으면 기본 브랜치에 바로 반영합니다.
+#  - 수동 실행(Actions 탭 → Run workflow): 기본은 '미리보기'라서 저장소에 아무것도 쓰지 않습니다.
+#    "실제로 반영"을 체크하고, 기본 브랜치에서 실행했을 때만 반영돼요.
 on:
   schedule:
     - cron: '*/15 * * * *'
   workflow_dispatch:
+    inputs:
+      apply:
+        description: '실제로 반영(커밋·푸시). 끄면 미리보기만 하고 저장소는 바꾸지 않아요'
+        type: boolean
+        default: false
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: sync-youtube
@@ -16,20 +24,60 @@ concurrency:
 
 jobs:
   sync:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    # 커밋·푸시에 필요한 쓰기 권한은 이 작업에만 줍니다
+    permissions:
+      contents: write
+    env:
+      TOOLS: character-site/tools
+      DATA: character-site/data/characters.json
+      BRANCH: ${{ github.event.repository.default_branch }}
+      # 예약 실행은 항상 반영, 수동 실행은 '실제로 반영'을 켠 경우에만(그리고 기본 브랜치에서만)
+      APPLY: ${{ (github.event_name == 'schedule' || inputs.apply == true) && github.ref_name == github.event.repository.default_branch }}
     steps:
       - uses: actions/checkout@v4
-      - name: 새 영상 확인
-        run: python3 character-site/tools/sync_youtube.py
-      - name: 변경이 있으면 커밋·푸시
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 도구 자체 검사(피드 처리·백업 도구)
         run: |
-          if git diff --quiet -- character-site/data/characters.json; then
-            echo "변경 없음"; exit 0
-          fi
+          python3 "$TOOLS/test_sync_youtube.py"
+          python3 "$TOOLS/catalog_check.py" "$DATA"
+
+      - name: 새 영상 확인
+        id: sync
+        shell: bash
+        run: |
+          set +e
+          if [ "$APPLY" = "true" ]; then python3 "$TOOLS/sync_youtube.py"; else python3 "$TOOLS/sync_youtube.py" --dry-run; fi
+          rc=$?
+          echo "rc=$rc" >> "$GITHUB_OUTPUT"
+          # 2 = 피드를 못 가져옴(일시적일 가능성이 커서 실패 메일을 만들지 않고 요약·경고로만 남김), 3/4 = 피드 형식 오류·카탈로그 오류(실패 처리)
+          if [ "$rc" -eq 0 ] || [ "$rc" -eq 2 ]; then exit 0; fi
+          exit "$rc"
+
+      - name: 변경 검증 후 커밋·푸시
+        if: env.APPLY == 'true' && steps.sync.outputs.rc == '0'
+        shell: bash
+        run: |
+          set -euo pipefail
+          if git diff --quiet -- "$DATA"; then echo "변경 없음"; exit 0; fi
           git config user.name "nte-archive-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add character-site/data/characters.json
-          git commit -m "영상 모음 자동 반영(공식 유튜브 새 영상)"
-          git pull --rebase -q origin "${GITHUB_REF_NAME}" || true
-          git push origin "HEAD:${GITHUB_REF_NAME}"
+          for try in 1 2 3; do
+            python3 "$TOOLS/catalog_check.py" "$DATA"
+            git add "$DATA"
+            git commit -m "영상 모음 자동 반영(공식 유튜브 새 영상)"
+            if git push origin "HEAD:${BRANCH}"; then
+              echo "반영 완료: $(git rev-parse --short HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0
+            fi
+            # 그 사이 브랜치가 바뀌었다면: 내 커밋을 버리고 최신 리비전에서 수집을 다시 계산합니다(충돌 병합 대신)
+            echo "푸시 실패($try/3): 최신 브랜치에서 다시 계산합니다"
+            git fetch origin "$BRANCH"
+            git reset --hard "origin/${BRANCH}"
+            python3 "$TOOLS/sync_youtube.py" || { echo "::warning::다시 계산하는 중 수집에 실패했어요(다음 실행에서 다시 시도)"; exit 0; }
+            if git diff --quiet -- "$DATA"; then echo "최신 브랜치에는 이미 반영돼 있어요"; exit 0; fi
+          done
+          echo "::error::3번 시도했지만 푸시하지 못했어요(다음 실행에서 다시 시도)"; exit 1
