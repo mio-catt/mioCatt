@@ -1510,14 +1510,14 @@ input, select, textarea { font-size: max(16px, 1em); }
 @media (prefers-reduced-motion: reduce) { .cm-refresh.spin svg { animation: none; } }
 
 /* 육성(레벨·아크·이능력·콘솔) */
-.mats .gw-tabs { max-width: 460px; margin-bottom: 12px; padding: 0; gap: 4px; background: none; border-radius: 0; }
-.mats .gw-tabs button { border-radius: 0; padding: 9px 0; border: 1px solid #c3c8d1; background: linear-gradient(#eceef2, #d2d6de); color: #484d59; }
+.mats .gw-tabs { max-width: none; width: 100%; margin-bottom: 12px; padding: 0; gap: 4px; background: none; border-radius: 0; }
+.mats .gw-tabs button { border-radius: 0; padding: 9px 0; border: 0; background: linear-gradient(#eceef2, #d2d6de); color: #484d59; }
 .mats .gw-tabs button:hover:not(.on) { background: linear-gradient(#e6e8ee, #c8cdd6); }
-.mats .gw-tabs button.on { background: #2a2b30; border-color: #2a2b30; color: #fff; }
+.mats .gw-tabs button.on { background: #2a2b30; color: #fff; }
 :root[data-theme="dark"] .mats .gw-tabs { background: none; }
-:root[data-theme="dark"] .mats .gw-tabs button { border-color: #353a48; background: linear-gradient(#2b303c, #1c2029); color: #aab2c4; }
+:root[data-theme="dark"] .mats .gw-tabs button { background: linear-gradient(#2b303c, #1c2029); color: #aab2c4; }
 :root[data-theme="dark"] .mats .gw-tabs button:hover:not(.on) { background: linear-gradient(#323847, #212632); }
-:root[data-theme="dark"] .mats .gw-tabs button.on { background: #2f3647; border-color: #4a5470; color: #fff; }
+:root[data-theme="dark"] .mats .gw-tabs button.on { background: #2f3647; color: #fff; }
 .mats .gw-pn { display: grid; gap: 10px; }
 .mats .gw-card { padding: 10px 12px 12px; border-radius: 12px; background: #f4f5f8; border: 1px solid #cdd1d9; min-width: 0; }
 .mats .gw-card h4 { margin: 0 0 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: .86rem; letter-spacing: .04em; color: #484d59; }
