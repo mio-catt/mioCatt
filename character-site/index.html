@@ -562,7 +562,7 @@ body.vm-open { overflow: hidden; }
   #infobox, #elemap { align-self: stretch; }
   #elemap { display: flex; flex-direction: column; }
   #elemap > :last-child { flex: 1; }
-  #infobox { order: 1; } #elemap { order: 2; } #mats { order: 3; grid-column: 1 / -1; } #media { order: 4; } #skins { order: 5; }
+  #infobox { order: 1; } #elemap { order: 2; } #mats { order: 3; grid-column: 1 / -1; } #ptsum { order: 3; grid-column: 1 / -1; } #media { order: 4; } #skins { order: 5; }
   #arkbox { order: 6; } #consolebox { order: 7; }
   #awaken { order: 8; grid-column: 1 / -1; }
   #skillbox { order: 9; grid-column: 1 / -1; }
@@ -571,7 +571,7 @@ body.vm-open { overflow: hidden; }
   #skillbox .sk-col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
   #skillbox .sk-group + .sk-group { margin-top: 0; }
   #synbox { order: 10; grid-column: 1 / -1; }
-  #filebox { order: 11; } #bond { order: 12; } #ptsum { order: 13; grid-column: 1 / -1; } #cmtbox { order: 14; grid-column: 1 / -1; }
+  #filebox { order: 11; } #bond { order: 12; } #cmtbox { order: 13; grid-column: 1 / -1; }
   /* 각성: 아무것도 누르지 않았을 땐 가로를 꽉 채우되 양쪽 여백을 둡니다 */
   .awaken .media-body:not(:has(.aw-panel:not([hidden]))) .aw-stage { max-width: none; width: calc(100% - 72px); }
   /* 각성: 활성화하면 효과 패널(각성 효과·공명 효과 탭)이 이미지 오른쪽에 나란히 표시됩니다 */
@@ -1354,9 +1354,6 @@ input, select, textarea { font-size: max(16px, 1em); }
 
 
 /* 파티 구성 메뉴 강조 + 목록 상단 안내 + 상세 '추천 조합' */
-nav a.nav-hot { color: #04121a; background: var(--accent); font-weight: 800; padding: 3px 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 55%, transparent); }
-nav a.nav-hot:hover { color: #04121a; filter: brightness(1.1); }
-nav a.nav-hot i { font-style: normal; font-size: .62rem; font-weight: 800; letter-spacing: .04em; padding: 0 5px; border-radius: 999px; background: #04121a; color: var(--accent); }
 .pt-cta { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 0 0 16px; padding: 12px 18px; border: 1px solid var(--accent); border-radius: 14px; background: color-mix(in srgb, var(--accent) 10%, var(--surface)); color: var(--ink); text-decoration: none; }
 .pt-cta:hover { background: color-mix(in srgb, var(--accent) 18%, var(--surface)); }
 .pt-cta-t { display: grid; gap: 2px; min-width: 0; } .pt-cta-t b { font-size: 1rem; } .pt-cta-t small { color: var(--muted); font-size: .84rem; }
@@ -1375,7 +1372,6 @@ nav a.nav-hot i { font-style: normal; font-size: .62rem; font-weight: 800; lette
 .ptsum .ps-more { display: inline-block; font-size: .86rem; font-weight: 700; color: #0a6f7a; text-decoration: none; } .ptsum .ps-more:hover { text-decoration: underline; }
 :root[data-theme="dark"] .ptsum .ps-none { color: #aab2c4; } :root[data-theme="dark"] .ptsum .ps-it { background: #23252e; border-color: #353a48; color: #e8ecf5; } :root[data-theme="dark"] .ptsum .ps-it:hover { border-color: #5fd4e0; }
 :root[data-theme="dark"] .ptsum .ps-rk { background: #5fd4e0; color: #0b1018; } :root[data-theme="dark"] .ptsum .ps-up, :root[data-theme="dark"] .ptsum .ps-more { color: #5fd4e0; }
-@media (max-width: 700px) { nav > a.nav-hot { justify-content: flex-start; gap: 8px; width: 100%; border-radius: 10px; padding: 12px 14px; margin: 4px 0; color: #04121a; box-shadow: none; } }
 @media (max-width: 600px) { .pt-cta { padding: 10px 14px; } .pt-cta-go { display: none; } .ptsum .ps-it { align-items: flex-start; } }
 /* ===== 파티 구성 ===== */
 .pt-lead { margin: 0 0 14px; color: var(--muted); font-size: .92rem; line-height: 1.6; } .pt-lead b { color: var(--ink); }
@@ -1587,14 +1583,14 @@ nav a.nav-hot i { font-style: normal; font-size: .62rem; font-weight: 800; lette
     <a href="#list">캐릭터 목록</a>
     <a href="#calendar">버전 캘린더 일정</a>
     <a href="#gallery">갤러리</a>
-    <a href="#party" class="nav-hot">파티 구성<i>NEW</i></a>
+    <a href="#party">파티 구성</a>
     <div class="has-menu">
       <button type="button" class="menu-btn" aria-haspopup="true">사이트맵<svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <ul class="sitemap-menu">
         <li><a href="#home">홈</a></li>
         <li><a href="#calendar">버전 캘린더 일정</a></li>
         <li><a href="#gallery">갤러리</a></li>
-        <li><a href="#party" style="color: var(--accent); font-weight: 800;">파티 구성</a></li>
+        <li><a href="#party">파티 구성</a></li>
         <li><a href="#list">이능력자</a>
           <ul>
             <li><a href="#filters">분류</a></li>
@@ -1648,6 +1644,7 @@ nav a.nav-hot i { font-style: normal; font-size: .62rem; font-weight: 800; lette
       <article class="infobox" id="infobox" hidden></article>
       <section class="media" id="elemap" aria-label="속성" hidden></section>
       <section class="media mats" id="mats" aria-label="육성 재료" hidden></section>
+      <section class="media ptsum" id="ptsum" aria-label="추천 조합" hidden></section>
       <section class="media" id="media" aria-label="영상 모음" hidden></section>
       <div class="gear-pair">
         <section class="media gear" id="arkbox" aria-label="아크" hidden></section>
@@ -1659,7 +1656,6 @@ nav a.nav-hot i { font-style: normal; font-size: .62rem; font-weight: 800; lette
       <section class="media bond" id="filebox" aria-label="파일" hidden></section>
       <section class="media" id="skins" aria-label="스킨" hidden></section>
       <section class="media bond" id="bond" aria-label="인연" hidden></section>
-      <section class="media ptsum" id="ptsum" aria-label="추천 조합" hidden></section>
       <section class="media cmt" id="cmtbox" aria-label="코멘트" hidden></section>
     </div>
   </section>
