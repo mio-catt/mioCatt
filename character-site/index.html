@@ -1452,6 +1452,8 @@ input, select, textarea { font-size: max(16px, 1em); }
 .pt-jail { display: block; width: 100%; border: 0; background: none; color: var(--muted); font: inherit; font-size: .92rem; padding: 14px 8px; cursor: pointer; text-align: center; } .pt-jail:hover { color: var(--ink); text-decoration: underline; }
 .pt-jailed { background: var(--surface2); border-style: dashed; padding: 0; }
 .pt-vt.dn.on { background: #7a2e3a; border-color: #7a2e3a; color: #fff; }
+.pt-sum { margin: 0 0 12px; font-size: .88rem; color: var(--muted); } .pt-sum b { color: var(--ink); }
+.pt-n { margin-left: 6px; font-size: .78rem; opacity: .7; font-variant-numeric: tabular-nums; }
 .pt-more { display: block; margin: 16px auto 0; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 8px 22px; font: inherit; cursor: pointer; }
 @media (max-width: 600px) { .pt-og { grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); } .pt-tb2 .cm-refresh { margin-left: 0; } .pt-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* ===== 코멘트(후기·소감) ===== */
@@ -1506,6 +1508,52 @@ input, select, textarea { font-size: max(16px, 1em); }
 .cm-refresh.spin svg { animation: cmSpin .8s linear infinite; }
 @keyframes cmSpin { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .cm-refresh.spin svg { animation: none; } }
+
+/* 육성(레벨·아크·이능력·콘솔) */
+.mats .gw-tabs { max-width: 460px; margin-bottom: 12px; padding: 0; gap: 4px; background: none; border-radius: 0; }
+.mats .gw-tabs button { border-radius: 0; padding: 9px 0; border: 1px solid #c3c8d1; background: linear-gradient(#eceef2, #d2d6de); color: #484d59; }
+.mats .gw-tabs button:hover:not(.on) { background: linear-gradient(#e6e8ee, #c8cdd6); }
+.mats .gw-tabs button.on { background: #2a2b30; border-color: #2a2b30; color: #fff; }
+:root[data-theme="dark"] .mats .gw-tabs { background: none; }
+:root[data-theme="dark"] .mats .gw-tabs button { border-color: #353a48; background: linear-gradient(#2b303c, #1c2029); color: #aab2c4; }
+:root[data-theme="dark"] .mats .gw-tabs button:hover:not(.on) { background: linear-gradient(#323847, #212632); }
+:root[data-theme="dark"] .mats .gw-tabs button.on { background: #2f3647; border-color: #4a5470; color: #fff; }
+.mats .gw-pn { display: grid; gap: 10px; }
+.mats .gw-card { padding: 10px 12px 12px; border-radius: 12px; background: #f4f5f8; border: 1px solid #cdd1d9; min-width: 0; }
+.mats .gw-card h4 { margin: 0 0 10px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: .86rem; letter-spacing: .04em; color: #484d59; }
+.mats .gw-card h4::before { content: ""; width: 4px; height: 14px; border-radius: 2px; background: #2a2b30; }
+.mats .gw-card h4 em { margin-left: auto; font-style: normal; font-weight: 600; font-size: .76rem; letter-spacing: 0; color: #566072; }
+.mats .gw-two { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; } .mats .gw-two > * { min-width: 0; }
+.mats .gw-cs { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); } .mats .gw-col { display: grid; gap: 10px; align-content: start; }
+.mats .gw-ic { flex: none; width: 44px; height: 44px; border-radius: 10px; background: #2a2b30; object-fit: contain; display: inline-grid; place-items: center; color: #8b93a6; }
+.mats .gw-ic.lg { width: 52px; height: 52px; border-radius: 12px; } .mats .gw-ic.ph svg { width: 55%; height: 55%; }
+.mats .gw-lv { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 1.25rem; font-variant-numeric: tabular-nums; } .mats .gw-lv span { color: #566072; } .mats .ph { opacity: .55; }
+.mats .gw-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.mats .gw-row { display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 8px 10px; border-radius: 10px; background: #eceef2; border: 1px solid #d8dbe2; min-height: 66px; align-items: center; }
+.mats .gw-it { display: inline-flex; flex-direction: column; align-items: center; gap: 3px; min-width: 52px; } .mats .gw-it small { font-size: .78rem; font-weight: 700; color: #292d36; font-variant-numeric: tabular-nums; max-width: 84px; text-align: center; overflow-wrap: anywhere; }
+.mats .gw-pk { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .mats .gw-pk li { display: flex; align-items: center; gap: 10px; } .mats .gw-pk b { display: block; font-size: .92rem; color: #292d36; } .mats .gw-pk em { font-style: normal; font-size: .7rem; font-weight: 800; padding: 1px 8px; border-radius: 999px; background: #2a2b30; color: #f2c75c; }
+.mats .gw-nd { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-start; } .mats .gw-nd li { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; } .mats .gw-nd small { font-size: .74rem; font-weight: 700; color: #292d36; } .mats .gw-nd li.lk { margin-left: 8px; padding-left: 14px; border-left: 2px solid #cdd1d9; }
+.mats .gw-set + .gw-set { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #cdd1d9; } .mats .gw-set p { margin: 0 0 8px; display: flex; gap: 12px; font-size: .88rem; } .mats .gw-set p span { color: #566072; } .mats .gw-set p b { color: #292d36; }
+.mats .gw-sic { display: flex; flex-wrap: wrap; gap: 8px; }
+.mats .gw-st { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; } .mats .gw-st li { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 8px; background: #eceef2; border: 1px solid #d8dbe2; font-size: .88rem; color: #292d36; } .mats .gw-st i { flex: none; width: 10px; height: 10px; border-radius: 3px; background: #2a2b30; transform: rotate(45deg); }
+.mats .gw-note { margin: 12px 0 0; font-size: .82rem; color: #566072; }
+
+.mats .gw-ctl { display: flex; align-items: center; gap: 10px 14px; flex-wrap: wrap; font-variant-numeric: tabular-nums; }
+.mats .gw-ah { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; } .mats .gw-ah .gw-ctl { flex: 1; min-width: 0; }
+.mats .gw-cl { display: inline-flex; align-items: center; gap: 6px; font-weight: 800; font-size: 1.05rem; } .mats .gw-cl span { font-size: .76rem; font-weight: 600; color: #566072; }
+.mats .gw-cur { width: 4.2em; font: inherit; font-weight: 800; padding: 4px 6px; border-radius: 8px; border: 1px solid #cdd1d9; background: #fff; color: #292d36; }
+.mats .gw-arr { color: #566072; } .mats .gw-tg { font-size: 1.25rem; }
+.mats .gw-btns { display: inline-flex; gap: 6px; flex-wrap: wrap; margin-left: auto; }
+.mats .gw-b { font: inherit; font-size: .82rem; font-weight: 800; padding: 5px 12px; border-radius: 999px; border: 1px solid #b7bcc7; background: #fff; color: #292d36; cursor: pointer; } .mats .gw-b:hover:not(:disabled) { border-color: #2a2b30; }
+.mats .gw-b.mx, .mats .gw-b.mn { background: #2a2b30; border-color: #2a2b30; color: #fff; } .mats .gw-b.mn { background: #fff; color: #292d36; border-color: #2a2b30; } .mats .gw-b:disabled, .mats .gw-cur:disabled { opacity: .5; cursor: not-allowed; }
+.mats .gw-none { margin: 0; font-size: .88rem; color: #566072; }
+:root[data-theme="dark"] .mats .gw-cur { background: #11141b; border-color: #353a48; color: #e8ecf5; } :root[data-theme="dark"] .mats .gw-b { background: #1b1d25; border-color: #3f4658; color: #e8ecf5; } :root[data-theme="dark"] .mats .gw-b.mx { background: #5fd4e0; border-color: #5fd4e0; color: #0b1018; } :root[data-theme="dark"] .mats .gw-b.mn { background: #1b1d25; border-color: #5fd4e0; color: #5fd4e0; }
+:root[data-theme="dark"] .mats .gw-cl span, :root[data-theme="dark"] .mats .gw-arr, :root[data-theme="dark"] .mats .gw-none { color: #aab2c4; } :root[data-theme="dark"] .mats .gw-tg, :root[data-theme="dark"] .mats .gw-cl { color: #e8ecf5; }
+@media (max-width: 700px) { .mats .gw-cs { grid-template-columns: minmax(0, 1fr); } }
+:root[data-theme="dark"] .mats .gw-card { background: #23252e; border-color: #353a48; } :root[data-theme="dark"] .mats .gw-card h4 { color: #c5cad6; } :root[data-theme="dark"] .mats .gw-card h4::before { background: #5fd4e0; } :root[data-theme="dark"] .mats .gw-card h4 em, :root[data-theme="dark"] .mats .gw-lv span, :root[data-theme="dark"] .mats .gw-set p span, :root[data-theme="dark"] .mats .gw-note { color: #aab2c4; }
+:root[data-theme="dark"] .mats .gw-lv, :root[data-theme="dark"] .mats .gw-it small, :root[data-theme="dark"] .mats .gw-pk b, :root[data-theme="dark"] .mats .gw-nd small, :root[data-theme="dark"] .mats .gw-set p b, :root[data-theme="dark"] .mats .gw-st li { color: #e8ecf5; }
+:root[data-theme="dark"] .mats .gw-row, :root[data-theme="dark"] .mats .gw-st li { background: #1b1d25; border-color: #353a48; } :root[data-theme="dark"] .mats .gw-ic { background: #11141b; } :root[data-theme="dark"] .mats .gw-st i { background: #5fd4e0; }
+:root[data-theme="dark"] .mats .gw-nd li.lk, :root[data-theme="dark"] .mats .gw-set + .gw-set { border-color: #353a48; }
 .mats .mt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
 .mats .mt-g { padding: 10px 12px 12px; border-radius: 12px; background: #f4f5f8; border: 1px solid #cdd1d9; }
 .mats .mt-g h4 { margin: 0 0 8px; display: flex; align-items: center; gap: 8px; font-size: .86rem; letter-spacing: .04em; color: #484d59; }
@@ -2388,7 +2436,7 @@ input, select, textarea { font-size: max(16px, 1em); }
 
   // ── 육성 재료 (캐릭터 카드·에스퍼 사이클 아래, 영상 모음 위) ──
   // 캐릭터 데이터: materials = [{ group:'레벨업', items:[{ name:'재료 이름', count:12, img:'(선택) 이미지 주소' }] }, ...]
-  function matsHtml(c) {
+  function matsLegacy(c) {
     var g = Array.isArray(c.materials) ? c.materials.filter(function (x) { return x && Array.isArray(x.items) && x.items.length; }) : [];
     var out = '<h3>육성 재료</h3><div class="media-body">';
     if (!g.length) return out + '<p class="mt-none">육성 재료는 아직 정리 중이에요.</p></div>';
@@ -2401,7 +2449,113 @@ input, select, textarea { font-size: max(16px, 1em); }
     }).join('') + '</div>';
     return out + '</div>';
   }
-  function matsUpdate(c) { var b = $('mats'); if (!b) return; b.hidden = !c; b.innerHTML = c ? matsHtml(c) : ''; }
+  // ── 육성(레벨·아크·이능력·콘솔) ── 사진은 나중에 채울 수 있게, 값이 없으면 임시 아이콘으로 표시해요.
+  // 데이터(선택): growth = {
+  //   level: { min:1, max:80, rec:80, cost:[ 1→2 레벨에 드는 재료[], 2→3 …], mats:[ [ {name,img,count}, … ], … ] },
+  //   ark:   { min:1, max:80, rec:80, img:'', picks:[ {name,img,tag:'시스템 추천'} ], cost:[…], mats:[…] },
+  //   skill: { nodes:[ {name,img,lv:'1/10'} ], locked:'돌파 레벨 4', mats:[…] },
+  //   console: { now:{name, imgs:[…]}, rec:{name, imgs:[…]}, main:['공격력%',…], sub:['치명 확률',…] }
+  // }
+  //  · cost[i] = (min+i)레벨 → (min+i+1)레벨에 드는 재료 목록 [ {name,img,count,row?} ] (row 가 같으면 한 줄로 묶어 보여줘요)
+  //  · 보는 사람이 '현재 레벨'을 정하고 +1 / +10 / Max 로 목표 레벨을 올리면 그 구간의 cost 를 합산해 '필요한 재료'로 보여줘요.
+  //  · cost 가 없으면 mats(고정 목록) 또는 임시 아이콘을 보여줘요. (예전 materials 필드만 있으면 예전 방식)
+  var GW_TABS = [['level', '레벨'], ['ark', '아크'], ['skill', '이능력'], ['console', '콘솔']], gwTab = 'level';
+  var GW_PH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500l7.500 8.500-7.500 8.500L4.500 12z"/></svg>';
+  function gwIc(img, cls) { var u = img ? safeUrl(img) : ''; return u ? '<img class="gw-ic' + (cls || '') + '" src="' + esc(u) + '" alt="" loading="lazy" decoding="async">' : '<span class="gw-ic ph' + (cls || '') + '" aria-hidden="true">' + GW_PH + '</span>'; }
+  function gwRows(rows, def) {
+    var rs = Array.isArray(rows) && rows.length ? rows : def;
+    return '<div class="gw-card"><h4>필요한 재료</h4><ul class="gw-rows">' + rs.map(function (r) {
+      var its = Array.isArray(r) ? r : (r && Array.isArray(r.items) ? r.items : []);
+      return '<li class="gw-row">' + its.map(function (it) { it = it || {}; return '<span class="gw-it" title="' + esc(String(it.name || '')) + '">' + gwIc(it.img) + '<small>' + (it.count != null && it.count !== '' ? '×' + esc(String(it.count)) : (it.name ? esc(String(it.name)) : '—')) + '</small></span>'; }).join('') + '</li>';
+    }).join('') + '</ul></div>';
+  }
+  function gwDef(sizes) { return sizes.map(function (n) { var r = []; for (var i = 0; i < n; i++) r.push({}); return r; }); }
+  function gwList(h, arr, n) {
+    var a = Array.isArray(arr) && arr.length ? arr : null, items = a || (function () { var r = []; for (var i = 0; i < n; i++) r.push(''); return r; })();
+    return '<div class="gw-card"><h4>' + h + '</h4><ul class="gw-st">' + items.map(function (t) { return '<li' + (t ? '' : ' class="ph"') + '><i aria-hidden="true"></i>' + (t ? esc(String(t)) : '준비 중') + '</li>'; }).join('') + '</ul></div>';
+  }
+  var GW = { id: null, c: null, st: {} };
+  function gwNum(v, d) { v = Number(v); return isFinite(v) ? Math.floor(v) : d; }
+  function gwState(k, g) { // 현재/목표 레벨(보는 사람이 바꿈)
+    var min = gwNum(g.min, 1), max = gwNum(g.max, NaN), known = isFinite(max), st = GW.st[k] || (GW.st[k] = {});
+    if (!known) return { known: false, min: min, max: null, cur: min, tgt: null };
+    var cur = Math.max(min, Math.min(max, gwNum(st.cur, min))), tgt = st.tgt == null ? Math.min(max, gwNum(g.rec, max)) : gwNum(st.tgt, max);
+    tgt = Math.max(cur, Math.min(max, tgt)); st.cur = cur; st.tgt = tgt;
+    return { known: true, min: min, max: max, cur: cur, tgt: tgt };
+  }
+  function gwSum(cost, S) { // cur→tgt 구간의 재료 합계(같은 이름끼리 더하고, row 로 줄 묶기)
+    var map = {}, order = [];
+    for (var lv = S.cur; lv < S.tgt; lv++) {
+      var step = cost[lv - S.min]; if (!Array.isArray(step)) continue;
+      step.forEach(function (it) { if (!it) return; var key = String(it.name || it.img || order.length); if (!map[key]) { map[key] = { name: it.name, img: it.img, count: 0, row: gwNum(it.row, 0) }; order.push(key); } map[key].count += Number(it.count) || 0; });
+    }
+    var rows = {}, keys = [];
+    order.forEach(function (k2) { var r = map[k2].row; if (!rows[r]) { rows[r] = []; keys.push(r); } rows[r].push({ name: map[k2].name, img: map[k2].img, count: map[k2].count.toLocaleString('ko-KR') }); });
+    keys.sort(function (a, b) { return a - b; });
+    return keys.map(function (r) { return rows[r]; });
+  }
+  function gwCtl(k, S) { // 현재 레벨 입력 + 목표 레벨 + 버튼
+    var dis = S.known ? '' : ' disabled title="레벨 정보가 정리되면 쓸 수 있어요"', pre = k === 'level' ? 'Lv.' : '';
+    return '<div class="gw-ctl"><label class="gw-cl"><span>현재</span>' + pre + '<input type="number" class="gw-cur" data-gwk="' + k + '" inputmode="numeric" min="' + S.min + '"' + (S.known ? ' max="' + S.max + '"' : '') + ' value="' + S.cur + '"' + dis + ' aria-label="현재 레벨"></label>' +
+      '<span class="gw-arr" aria-hidden="true">→</span><b class="gw-tg' + (S.known ? '' : ' ph') + '" aria-label="목표 레벨">' + pre + (S.known ? S.tgt : '?') + '</b>' +
+      '<span class="gw-btns" role="group" aria-label="목표 레벨 조절">' + [['min', 'Min', ' mn'], ['-10', '−10', ''], ['-1', '−1', ''], ['1', '+1', ''], ['10', '+10', ''], ['max', 'Max', ' mx']].map(function (x) { return '<button type="button" class="gw-b' + x[2] + '" data-gwb="' + x[0] + '" data-gwk="' + k + '"' + dis + '>' + x[1] + '</button>'; }).join('') + '</span></div>';
+  }
+  function gwCost(g, S, def) { // 구간 합계 재료 카드
+    if (S.known && Array.isArray(g.cost) && g.cost.length) {
+      var rows = gwSum(g.cost, S);
+      return rows.length ? gwRows(rows, def) : '<div class="gw-card"><h4>필요한 재료</h4><p class="gw-none">목표 레벨을 현재보다 높게 정하면 필요한 재료가 나와요.</p></div>';
+    }
+    return gwRows(g.mats, def);
+  }
+  function gwPanel(k, g) {
+    g = g || {};
+    if (k === 'level') {
+      var SL = gwState(k, g);
+      return '<div class="gw-card"><h4>레벨 상승' + (g.rec ? '<em>권장 레벨 ' + esc(String(g.rec)) + '</em>' : '') + '</h4>' + gwCtl(k, SL) + '</div>' + gwCost(g, SL, gwDef([3, 1, 3, 1]));
+    }
+    if (k === 'ark') {
+      var SA = gwState(k, g), pk = Array.isArray(g.picks) && g.picks.length ? g.picks : [{}, {}];
+      return '<div class="gw-two"><div class="gw-card"><h4>아크 강화' + (g.rec ? '<em>권장 레벨 ' + esc(String(g.rec)) + '</em>' : '') + '</h4><div class="gw-ah">' + gwIc(g.img, ' lg') + gwCtl(k, SA) + '</div></div>' +
+        '<div class="gw-card"><h4>아크 추천</h4><ul class="gw-pk">' + pk.map(function (x) { x = x || {}; return '<li>' + gwIc(x.img, ' lg') + '<span><b>' + esc(String(x.name || '준비 중')) + '</b>' + (x.tag ? '<em>' + esc(String(x.tag)) + '</em>' : '') + '</span></li>'; }).join('') + '</ul></div></div>' + gwCost(g, SA, gwDef([3, 1, 1, 1]));
+    }
+    if (k === 'skill') {
+      var nd = Array.isArray(g.nodes) && g.nodes.length ? g.nodes : [{}, {}, {}, {}];
+      return '<div class="gw-card"><h4>이능력 강화</h4><ul class="gw-nd">' + nd.map(function (x) { x = x || {}; return '<li title="' + esc(String(x.name || '')) + '">' + gwIc(x.img, ' lg') + '<small>' + esc(String(x.lv || '—/10')) + '</small></li>'; }).join('') +
+        '<li class="lk" aria-label="잠금"><span class="gw-ic lg ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.500" width="14" height="9.500" rx="2"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></svg></span><small>' + esc(String(g.locked || '돌파 레벨 ?')) + '</small></li></ul></div>' + gwRows(g.mats, gwDef([3, 1, 3, 1]));
+    }
+    var cn = g.now || {}, rc = g.rec || {};
+    var set = function (h, o) { var im = Array.isArray(o.imgs) && o.imgs.length ? o.imgs : [0, 0, 0, 0, 0, 0, 0]; return '<div class="gw-set"><p><span>' + h + '</span><b>' + esc(String(o.name || '준비 중')) + '</b></p><div class="gw-sic">' + im.map(function (u) { return gwIc(u || ''); }).join('') + '</div></div>'; };
+    return '<div class="gw-two gw-cs"><div class="gw-card"><h4>콘솔 육성</h4>' + set('현재 세트', cn) + set('추천 세트', rc) + '</div><div class="gw-col">' + gwList('카트리지 메인 속성 스탯 추천', g.main, 4) + gwList('서브 속성 스탯 추천', g.sub, 6) + '</div></div>';
+  }
+  function matsHtml(c) {
+    var g = c.growth && typeof c.growth === 'object' ? c.growth : null;
+    if (!g && Array.isArray(c.materials) && c.materials.some(function (x) { return x && Array.isArray(x.items) && x.items.length; })) return matsLegacy(c);
+    var out = '<h3>육성 재료</h3><div class="media-body"><div class="sk-tabs gw-tabs" role="tablist" aria-label="육성 항목">' + GW_TABS.map(function (t) { return '<button type="button" role="tab" class="' + (t[0] === gwTab ? 'on' : '') + '" data-gw="' + t[0] + '" aria-selected="' + (t[0] === gwTab) + '">' + t[1] + '</button>'; }).join('') + '</div>';
+    GW_TABS.forEach(function (t) { out += '<div class="gw-pn" data-gwp="' + t[0] + '" role="tabpanel"' + (t[0] === gwTab ? '' : ' hidden') + '>' + gwPanel(t[0], g && g[t[0]]) + '</div>'; });
+    return out + (g ? '' : '<p class="gw-note">아직 정리 중인 항목은 임시 아이콘으로 표시돼요.</p>') + '</div>';
+  }
+  function matsUpdate(c) { var b = $('mats'); if (!b) return; if (!c || GW.id !== c.id) GW.st = {}; GW.id = c ? c.id : null; GW.c = c || null; b.hidden = !c; b.innerHTML = c ? matsHtml(c) : ''; }
+  function gwRedraw(k) { var d = $('mats').querySelector('[data-gwp="' + k + '"]'), g = GW.c && GW.c.growth; if (d && g) d.innerHTML = gwPanel(k, g[k]); }
+  $('mats').addEventListener('click', function (e) {
+    var bt = e.target.closest ? e.target.closest('[data-gwb]') : null;
+    if (bt) {
+      var k = bt.getAttribute('data-gwk'), g = GW.c && GW.c.growth && GW.c.growth[k]; if (!g || bt.disabled) return;
+      var S = gwState(k, g), st = GW.st[k], d = bt.getAttribute('data-gwb');
+      st.tgt = d === 'max' ? S.max : d === 'min' ? S.cur : S.tgt + parseInt(d, 10); // Min = 현재 레벨까지 내림
+      gwRedraw(k); var nb = $('mats').querySelector('[data-gwk="' + k + '"][data-gwb="' + d + '"]'); if (nb) nb.focus(); return;
+    }
+    var t = e.target.closest ? e.target.closest('[data-gw]') : null; if (!t) return;
+    gwTab = t.getAttribute('data-gw');
+    Array.prototype.forEach.call($('mats').querySelectorAll('[data-gw]'), function (b) { var on = b.getAttribute('data-gw') === gwTab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
+    Array.prototype.forEach.call($('mats').querySelectorAll('[data-gwp]'), function (d) { d.hidden = d.getAttribute('data-gwp') !== gwTab; });
+  });
+  $('mats').addEventListener('change', function (e) {
+    var t = e.target; if (!t.classList || !t.classList.contains('gw-cur')) return;
+    var k = t.getAttribute('data-gwk'), g = GW.c && GW.c.growth && GW.c.growth[k]; if (!g) return;
+    var S = gwState(k, g), st = GW.st[k]; // 목표는 그대로 두되, 현재보다 낮아지면 현재로 맞춤
+    st.cur = Math.max(S.min, Math.min(S.max, gwNum(t.value, S.cur))); st.tgt = Math.max(st.cur, S.tgt);
+    gwRedraw(k);
+  });
   // ── 코멘트 (인연 아래) ──
   // 닉네임은 보는 사람의 계정 번호에서 자동으로 만든 '감정사#0000000'. 코멘트는 아티팩트 DB(comments/<내 번호>)에 저장되고
   // 본문은 AES-GCM 으로 암호화되어 들어갑니다(DB 에는 암호문만 보임). 키는 페이지 코드에 있어 '저장 데이터 보호용'이며 비밀 대화용은 아니에요.
@@ -2782,7 +2936,7 @@ input, select, textarea { font-size: max(16px, 1em); }
       '<div class="pt-tb"><div class="pt-chips" id="pt-flt" role="group" aria-label="구성 가능 여부"><button type="button" class="gal-chip" data-act="flt" data-f="all">전체</button><button type="button" class="gal-chip" data-act="flt" data-f="can">지금 구성 가능</button><button type="button" class="gal-chip" data-act="flt" data-f="near">1명 부족</button></div>' +
       '<div class="pt-chips" id="pt-srt" role="group" aria-label="정렬"><button type="button" class="pt-sb" data-act="srt" data-s="up">추천순</button><button type="button" class="pt-sb" data-act="srt" data-s="new">최신순</button><button type="button" class="pt-sb" data-act="srt" data-s="old">오래된순</button></div></div>' +
       '<div class="pt-tb2"><label class="pt-cfl">캐릭터 포함 <select id="pt-cf" class="pt-sel"></select></label><button type="button" class="cm-refresh" id="pt-refresh" data-act="refresh" aria-label="새로고침"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg><span>새로고침</span></button><button type="button" class="pt-newb" data-act="new">파티 글쓰기</button></div>' +
-      '<div id="pt-comp"></div><ul class="pt-list" id="pt-list"></ul><button type="button" class="pt-more" id="pt-more" data-act="more" hidden></button>';
+      '<p class="pt-sum" id="pt-sum" role="status" aria-live="polite"></p><div id="pt-comp"></div><ul class="pt-list" id="pt-list"></ul><button type="button" class="pt-more" id="pt-more" data-act="more" hidden></button>';
   }
   function ptOwnGrid() {
     var g = $('pt-og'); if (!g) return;
@@ -2856,7 +3010,7 @@ input, select, textarea { font-size: max(16px, 1em); }
     Array.prototype.forEach.call(srt.children, function (b) { var on = b.getAttribute('data-s') === PT.sort; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     var nb = $('pt-new'); ptOwnSum();
     if (!loaded) { box.innerHTML = '<li class="pt-empty">불러오는 중…</li>'; return; }
-    if (!ptReady()) { box.innerHTML = '<li class="pt-empty">' + (PT.failed || CM.failed ? '코멘트 서버에 연결하지 못했어요. 잠시 뒤 새로고침해 주세요.' : '불러오는 중…') + '</li>'; $('pt-more').hidden = true; return; }
+    if (!ptReady()) { var sm0 = $('pt-sum'); if (sm0) sm0.textContent = ''; box.innerHTML = '<li class="pt-empty">' + (PT.failed || CM.failed ? '코멘트 서버에 연결하지 못했어요. 잠시 뒤 새로고침해 주세요.' : '불러오는 중…') + '</li>'; $('pt-more').hidden = true; return; }
     var rows = ptRows(), byId = {}, posts = [], kids = {};
     rows.forEach(function (r) { byId[r.it.i] = r; });
     rows.forEach(function (r) { if (r.it.p) { if (byId[r.it.p]) (kids[r.it.p] = kids[r.it.p] || []).push(r); } else if (!r.it.g) posts.push(r); });
@@ -2865,14 +3019,18 @@ input, select, textarea { font-size: max(16px, 1em); }
       if (tok !== PT.tok) return;
       var list = [];
       posts.forEach(function (r, i) { var p = ptParse(tx[i]); if (p) list.push({ r: r, p: p, mt: ptMatch(p.m) }); });
-      var all = list.length;
+      var all = list.length, cnt = {};
+      list.forEach(function (x) { var seen = {}; x.p.m.forEach(function (sl) { sl.o.forEach(function (q) { if (!seen[q[0]]) { seen[q[0]] = 1; cnt[q[0]] = (cnt[q[0]] || 0) + 1; } }); }); });
+      var inCf = list.filter(function (x) { return !PT.cf || x.p.m.some(function (sl) { return sl.o.some(function (q) { return q[0] === PT.cf; }); }); });
+      var nCan = inCf.filter(function (x) { return x.p.m.length - x.mt.n === 0; }).length, nNear = inCf.filter(function (x) { return x.p.m.length - x.mt.n <= 1; }).length;
+      ptCounts(all, cnt, inCf.length, nCan, nNear);
       list = list.filter(function (x) {
         if (PT.cf && !x.p.m.some(function (s) { return s.o.some(function (q) { return q[0] === PT.cf; }); })) return false;
         var miss = x.p.m.length - x.mt.n; return PT.flt === 'can' ? miss === 0 : PT.flt === 'near' ? miss <= 1 : true;
       });
       var S = PT.sort;
       list.sort(function (a, b) { var A = a.r.it, B = b.r.it; return S === 'old' ? A.t - B.t : S === 'new' ? B.t - A.t : ((B.up || []).length - (A.up || []).length) || (B.t - A.t); });
-      var more = $('pt-more'), vis = list.slice(0, PT.shown);
+      var more = $('pt-more'), vis = list.slice(0, PT.shown); var sm = $('pt-sum'); if (sm) sm.innerHTML += ' · 지금 보기 <b>' + list.length + '개</b>';
       more.hidden = list.length <= PT.shown; more.textContent = '더 보기 (' + (list.length - PT.shown) + ')';
       if (!list.length) { box.innerHTML = '<li class="pt-empty">' + (all ? '조건에 맞는 파티가 아직 없어요. 필터를 바꾸거나 보유 캐릭터를 더 골라 보세요.' : '아직 올라온 파티가 없어요. 첫 파티 구성을 올려 보세요!') + '</li>'; return; }
       var need = []; vis.forEach(function (x) { if (PT.open[x.r.it.i]) (kids[x.r.it.i] || []).forEach(function (k) { if (!k.it.g) need.push(k); }); });
@@ -2884,6 +3042,13 @@ input, select, textarea { font-size: max(16px, 1em); }
         if (keep) { var ta = box.querySelector('.pt-rta[data-i="' + keep + '"]'); if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } }
       });
     });
+  }
+  function ptCounts(all, cnt, nCf, nCan, nNear) { // 전체/캐릭터별/선택 캐릭터 개수 표시
+    var sum = $('pt-sum'), cf = $('pt-cf');
+    var set = function (f, t, n) { var b = $('pt-flt').querySelector('[data-f="' + f + '"]'); if (b) b.innerHTML = t + '<span class="pt-n">' + n + '</span>'; };
+    set('all', '전체', nCf); set('can', '지금 구성 가능', nCan); set('near', '1명 부족', nNear);
+    if (cf) Array.prototype.forEach.call(cf.options, function (o) { o.textContent = o.value ? ptNm(o.value) + ' (' + (cnt[o.value] || 0) + ')' : '전체 (' + all + ')'; });
+    if (sum) sum.innerHTML = '올라온 파티 <b>' + all + '개</b>' + (PT.cf ? ' · ' + esc(ptNm(PT.cf)) + ' 포함 <b>' + (cnt[PT.cf] || 0) + '개</b>' : '');
   }
   function ptFetch(force) {
     if (CM.be !== 'gh') return;
@@ -3009,9 +3174,9 @@ input, select, textarea { font-size: max(16px, 1em); }
   }
   function ptSumRefresh() {
     var b = $('ptsum'), cid = b && !b.hidden ? b.getAttribute('data-cid') : ''; if (!cid) return;
-    var more = '<a class="ps-more ps-go" href="#party" data-c="' + esc(cid) + '">파티 구성에서 더 보기 →</a>';
+    var more = function (n) { return '<a class="ps-more ps-go" href="#party" data-c="' + esc(cid) + '">' + (n ? '파티 구성에서 ' + n + '개 모두 보기 →' : '파티 구성에서 더 보기 →') + '</a>'; };
     var put = function (inner) { if (b.getAttribute('data-cid') === cid) b.innerHTML = '<h3>추천 조합</h3><div class="media-body">' + inner + '</div>'; };
-    if (!ptReady()) { put('<p class="ps-none">' + (PT.failed || CM.failed ? '추천 조합을 불러오지 못했어요.' : '불러오는 중…') + '</p>' + more); return; }
+    if (!ptReady()) { put('<p class="ps-none">' + (PT.failed || CM.failed ? '추천 조합을 불러오지 못했어요.' : '불러오는 중…') + '</p>' + more(0)); return; }
     var rows = ptRows().filter(function (r) { return !r.it.p && !r.it.g; }), tok = ++PS.tok;
     Promise.all(rows.map(function (r) { return cmOpen(r.it); })).then(function (tx) {
       if (tok !== PS.tok) return;
@@ -3021,14 +3186,14 @@ input, select, textarea { font-size: max(16px, 1em); }
         if (p.m.some(function (sl) { return sl.o.some(function (q) { return q[0] === cid; }); })) list.push({ r: r, p: p });
       });
       list.sort(function (a, b2) { return ((b2.r.it.up || []).length - (a.r.it.up || []).length) || (b2.r.it.t - a.r.it.t); });
-      list = list.slice(0, 3);
-      if (!list.length) { put('<p class="ps-none">아직 이 캐릭터가 들어간 추천 조합이 없어요. 첫 조합을 올려 보세요!</p>' + more); return; }
+      var tot = list.length; list = list.slice(0, 3);
+      if (!list.length) { put('<p class="ps-none">아직 이 캐릭터가 들어간 추천 조합이 없어요. 첫 조합을 올려 보세요!</p>' + more(0)); return; }
       put('<ol class="ps-l">' + list.map(function (x, i) {
         var mt = ptMatch(x.p.m), st = ptStat(x.p, mt), n = (x.r.it.up || []).length;
         return '<li><a class="ps-it ps-go" href="#party" data-c="' + esc(cid) + '"><span class="ps-rk">' + (i + 1) + '</span><span class="ps-bd"><b class="ps-t">' + esc(x.p.ti) + '</b><span class="ps-ms">' +
           x.p.m.map(function (sl, si) { var fi = -1; x.p.m.some(function (t, j) { if (t.o.some(function (z) { return z[0] === cid; })) { fi = j; return true; } return false; }); var me = si === fi, q = me ? [cid] : sl.o[0]; return '<span class="ps-m' + (me ? ' me' : '') + '">' + ptAv(q[0]) + '<em>' + esc(ptNm(q[0])) + '</em></span>'; }).join('') +
           '</span></span><span class="ps-rt">' + (st.k === 'ok' ? '<i class="ps-ok">구성 가능</i>' : '') + '<span class="ps-up">' + vtIc('up') + '<b>' + n + '</b></span></span></a></li>';
-      }).join('') + '</ol>' + more);
+      }).join('') + '</ol>' + more(tot));
     });
   }
   $('ptsum').addEventListener('click', function (e) {
