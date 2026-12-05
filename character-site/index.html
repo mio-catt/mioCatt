@@ -1428,6 +1428,9 @@ input, select, textarea { font-size: max(16px, 1em); }
 .pt-rh { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; font-size: .76rem; color: var(--muted); } .pt-rh b { color: var(--ink); font-weight: 600; }
 .pt-view .cm-msg { color: #ff9b94; } .pt-view .cm-msg.ok { color: #7ddba4; } .pt-view .cm-vmsg { color: #ff9b94; }
 .pt-view .cm-go { background: var(--accent); color: #04121a; } .pt-view .cm-go:disabled { opacity: .5; }
+.pt-jail { display: block; width: 100%; border: 0; background: none; color: var(--muted); font: inherit; font-size: .92rem; padding: 14px 8px; cursor: pointer; text-align: center; } .pt-jail:hover { color: var(--ink); text-decoration: underline; }
+.pt-jailed { background: var(--surface2); border-style: dashed; padding: 0; }
+.pt-vt.dn.on { background: #7a2e3a; border-color: #7a2e3a; color: #fff; }
 .pt-more { display: block; margin: 16px auto 0; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 8px 22px; font: inherit; cursor: pointer; }
 @media (max-width: 600px) { .pt-og { grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); } .pt-tb2 .cm-refresh { margin-left: 0; } .pt-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* ===== 코멘트(후기·소감) ===== */
@@ -2701,7 +2704,7 @@ input, select, textarea { font-size: max(16px, 1em); }
   // 글 = 코멘트 서버의 'party' 칸에 올라가는 글(본문은 JSON 을 암호화). 추천 = 서버의 좋아요, 댓글 = 답글(p). 내 보유 캐릭터·돌파는 이 브라우저에만 저장.
   // 글 JSON: { v:1, ti:'제목', ds:'설명', m:[ { r:'역할', o:[ ['캐릭터id', 최소돌파0~6], … 첫 번째가 기본, 나머지는 대체 가능 ] }, … 최대 PT_SLOTS ] }
   var PTID = 'party', PT_SLOTS = 4, PT_DS = 800, PT_TI = 40, PT_RP = 300, PT_BYTES = 2900;
-  var PT = { owned: {}, sort: 'up', flt: 'all', cf: '', comp: null, open: {}, more: {}, rd: {}, shown: 15, ready: false, failed: false, tok: 0, built: false, fetchAt: 0, busy: false };
+  var PT = { owned: {}, sort: 'up', flt: 'all', cf: '', comp: null, open: {}, more: {}, jail: {}, rd: {}, shown: 15, ready: false, failed: false, tok: 0, built: false, fetchAt: 0, busy: false };
   try { var po0 = JSON.parse(localStorage.getItem('nte-owned') || '{}'); if (po0 && typeof po0 === 'object') Object.keys(po0).forEach(function (k) { var v = po0[k]; if (typeof v === 'number' && v >= 0 && v <= 6) PT.owned[k] = Math.floor(v); }); } catch (e) {}
   function ptSaveOwned() { try { localStorage.setItem('nte-owned', JSON.stringify(PT.owned)); } catch (e) {} }
   function ptCh(id) { for (var i = 0; i < store.length; i++) if (store[i].id === id) return store[i]; return null; }
@@ -2797,16 +2800,18 @@ input, select, textarea { font-size: max(16px, 1em); }
       (alts.length ? '<div class="pt-alts">대체: ' + alts.map(function (p) { return '<span>' + esc(ptNm(p[0])) + (p[1] ? ' ' + p[1] + '돌↑' : '') + '</span>'; }).join('') + '</div>' : '') + '</li>';
   }
   function ptPostHtml(x, rank, kids, T) {
-    var it = x.r.it, id = it.i, mine = CM.uid && x.r.u === CM.uid, st = ptStat(x.p, x.mt), hasOwn = st.k !== 'none', up = it.up || [], vid = CM.uid ? CM.uid.slice(0, 12) : '';
-    var my = up.indexOf(vid) >= 0, canW = CM.can !== false && !CM.noWrite && CM.uid, gh = CM.be === 'gh';
+    var it = x.r.it, id = it.i, mine = CM.uid && x.r.u === CM.uid, st = ptStat(x.p, x.mt), hasOwn = st.k !== 'none', up = it.up || [], dn = it.dn || [], vid = CM.uid ? CM.uid.slice(0, 12) : '';
+    var my = up.indexOf(vid) >= 0, myd = dn.indexOf(vid) >= 0, canW = CM.can !== false && !CM.noWrite && CM.uid, gh = CM.be === 'gh';
     var ds = x.p.ds, long = ds.length > 180 || ds.split('\n').length > 5, ex = PT.more[id];
     var ks = kids.filter(function (k) { return !k.it.g; }), o = PT.open[id];
-    var h = '<li class="pt-post' + (mine ? ' mine' : '') + '" data-i="' + esc(id) + '"><div class="pt-hd"><h3>' + (rank ? '<span class="pt-top">추천 TOP ' + rank + '</span>' : '') + esc(x.p.ti) + '</h3><span class="pt-st ' + st.k + '">' + esc(st.t) + '</span></div>' +
+    if (dn.length >= 10 && !PT.jail[id]) return '<li class="pt-post pt-jailed" data-i="' + esc(id) + '"><button type="button" class="pt-jail" data-act="jail" data-i="' + esc(id) + '">왕나비에 의해 와해된 파티입니다.</button></li>';
+    var h = '<li class="pt-post' + (mine ? ' mine' : '') + (dn.length >= 10 ? ' pt-opened' : '') + '" data-i="' + esc(id) + '"><div class="pt-hd"><h3>' + (rank ? '<span class="pt-top">추천 TOP ' + rank + '</span>' : '') + esc(x.p.ti) + '</h3><span class="pt-st ' + st.k + '">' + esc(st.t) + '</span></div>' +
       '<p class="pt-by"><b>' + esc(cmNick(x.r.u)) + '</b>' + (mine ? '<em>나</em>' : '') + '<time>' + esc(cmTime(it)) + '</time></p>' +
       '<ul class="pt-slots">' + x.p.m.map(function (s, i) { return ptSlotHtml(s, i, x.mt, hasOwn); }).join('') + '</ul>' +
       (ds ? '<p class="pt-ds' + (long && !ex ? ' clamp' : '') + '">' + esc(ds) + '</p>' + (long ? '<button type="button" class="pt-lk" data-act="mo" data-i="' + esc(id) + '">' + (ex ? '접기' : '더 보기') + '</button>' : '') : '') +
-      '<div class="pt-ft">' + (gh ? '<button type="button" class="pt-vt' + (my ? ' on' : '') + '" data-act="vote" data-i="' + esc(id) + '" data-why="' + (mine ? 'mine' : canW ? '' : 'off') + '"' + (mine || !canW ? ' aria-disabled="true"' : '') + ' aria-pressed="' + my + '"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c1.5 0 2.5 1 2.2 2.6L12.700 9H19a2 2 0 0 1 2 2.300l-1.200 7A2 2 0 0 1 17.800 20H7"/></svg> 추천 <b>' + up.length + '</b></button>' : '') +
-      '<button type="button" class="pt-ct' + (o ? ' on' : '') + '" data-act="rp" data-i="' + esc(id) + '">댓글 ' + ks.length + '</button>' +
+      '<div class="pt-ft">' + (gh ? ['up', 'down'].map(function (d) { var on = d === 'up' ? my : myd, n = d === 'up' ? up.length : dn.length;
+        return '<button type="button" class="pt-vt' + (d === 'down' ? ' dn' : '') + (on ? ' on' : '') + '" data-act="vote" data-v="' + d + '" data-i="' + esc(id) + '" data-why="' + (mine ? 'mine' : canW ? '' : 'off') + '"' + (mine || !canW ? ' aria-disabled="true"' : '') + ' aria-pressed="' + on + '"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' + (d === 'down' ? ' style="transform:rotate(180deg)"' : '') + '><path d="M7 11v9H4v-9zM7 11l4-8c1.5 0 2.5 1 2.2 2.6L12.700 9H19a2 2 0 0 1 2 2.300l-1.200 7A2 2 0 0 1 17.800 20H7"/></svg> ' + (d === 'up' ? '추천' : '비추천') + ' <b>' + n + '</b></button>'; }).join('') : '') +
+      (dn.length >= 10 ? '<button type="button" class="pt-lk" data-act="jail" data-i="' + esc(id) + '">다시 가리기</button>' : '') + '<button type="button" class="pt-ct' + (o ? ' on' : '') + '" data-act="rp" data-i="' + esc(id) + '">댓글 ' + ks.length + '</button>' +
       (mine ? '<button type="button" class="pt-lk" data-act="edit" data-i="' + esc(id) + '">수정</button><button type="button" class="pt-lk pt-del" data-act="del" data-u="' + esc(x.r.u) + '" data-i="' + esc(id) + '">삭제</button>' : '') + '</div>';
     if (o) {
       h += '<div class="pt-rpw"><ul class="pt-rps">' + ks.map(function (k) {
@@ -2936,14 +2941,16 @@ input, select, textarea { font-size: max(16px, 1em); }
         var r = ptRows().filter(function (x) { return x.it.i === id && x.u === CM.uid; })[0]; if (!r) return;
         cmOpen(r.it).then(function (t) { var p = ptParse(t); if (!p) return; p.id = id; PT.comp = ptNew(p); ptCompShow(); var c = $('pt-comp'); if (c) c.scrollIntoView({ block: 'start' }); });
         return;
+      case 'jail': PT.jail[id] = !PT.jail[id]; ptList(); return;
       case 'mo': PT.more[id] = !PT.more[id]; ptList(); return;
       case 'rp': PT.open[id] = !PT.open[id]; ptList(); return;
       case 'vote':
-        if (a.getAttribute('aria-disabled') === 'true') { cmFlash(a, a.getAttribute('data-why') === 'mine' ? '내 글에는 추천할 수 없어요.' : '지금은 추천할 수 없어요.'); return; }
+        if (a.getAttribute('aria-disabled') === 'true') { cmFlash(a, a.getAttribute('data-why') === 'mine' ? '내 글에는 투표할 수 없어요.' : '지금은 투표할 수 없어요.'); return; }
         if (!CM.uid || a.classList.contains('busy')) return;
-        var cur = (ptRows().filter(function (x) { return x.it.i === id; })[0] || { it: {} }).it.up || [];
+        var vd = a.getAttribute('data-v'), vit = (ptRows().filter(function (x) { return x.it.i === id; })[0] || { it: {} }).it, vm = CM.uid.slice(0, 12);
+        var cur = (vit.up || []).indexOf(vm) >= 0 ? 'up' : (vit.dn || []).indexOf(vm) >= 0 ? 'down' : '';
         a.classList.add('busy');
-        cmVote(PTID, id, cur.indexOf(CM.uid.slice(0, 12)) >= 0 ? 'none' : 'up').then(function () { ptList(); }, function (er) { a.classList.remove('busy'); cmFlash(a, cmVoteMsg(er).replace('투표', '추천')); });
+        cmVote(PTID, id, cur === vd ? 'none' : vd).then(function () { ptList(); }, function (er) { a.classList.remove('busy'); cmFlash(a, cmVoteMsg(er)); });
         return;
       case 'del': case 'rdel':
         if (!a.classList.contains('ask')) { a.classList.add('ask'); a.textContent = '정말 삭제?'; setTimeout(function () { if (a.isConnected) { a.classList.remove('ask'); a.textContent = '삭제'; } }, 3000); return; }
