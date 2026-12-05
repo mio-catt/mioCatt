@@ -1505,6 +1505,8 @@ input, select, textarea { font-size: max(16px, 1em); }
 .cm-sb:hover { color: #292d36; } .cm-sb.on { color: #0a6f7a; font-weight: 800; }
 .cm-ft { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 6px; }
 .cm-vt, .cm-rp { border: 0; background: none; padding: 0; font: inherit; font-size: .8rem; font-weight: 700; color: #566072; cursor: pointer; }
+.cm-vt { display: inline-flex; align-items: center; gap: 5px; }
+.vt-ic { width: 15px; height: 15px; flex: none; } .vt-ic.dn { transform: rotate(180deg); } .on > .vt-ic { fill: currentColor; fill-opacity: .25; }
 .cm-vt b { margin-left: 2px; font-variant-numeric: tabular-nums; }
 .cm-vt.on[data-v="up"] { color: #0a6f7a; } .cm-vt.on[data-v="down"] { color: #b3261e; }
 .cm-vt[aria-disabled="true"] { opacity: .5; cursor: not-allowed; } .cm-vt.busy { opacity: .6; cursor: progress; }
@@ -2542,8 +2544,8 @@ input, select, textarea { font-size: max(16px, 1em); }
     var f = '<div class="cm-ft">';
     if (CM.be === 'gh') {
       var my = up.indexOf(vid) >= 0 ? 'up' : dn.indexOf(vid) >= 0 ? 'down' : '';
-      f += '<button type="button" class="cm-vt' + (my === 'up' ? ' on' : '') + '" data-v="up" data-i="' + esc(id) + '"' + (mine || !canW ? ' aria-disabled="true" data-why="' + (mine ? 'mine' : 'off') + '"' : '') + ' aria-pressed="' + (my === 'up') + '">좋아요 <b>' + up.length + '</b></button>' +
-        '<button type="button" class="cm-vt' + (my === 'down' ? ' on' : '') + '" data-v="down" data-i="' + esc(id) + '"' + (mine || !canW ? ' aria-disabled="true" data-why="' + (mine ? 'mine' : 'off') + '"' : '') + ' aria-pressed="' + (my === 'down') + '">싫어요 <b>' + dn.length + '</b></button>';
+      f += '<button type="button" class="cm-vt' + (my === 'up' ? ' on' : '') + '" data-v="up" data-i="' + esc(id) + '"' + (mine || !canW ? ' aria-disabled="true" data-why="' + (mine ? 'mine' : 'off') + '"' : '') + ' aria-pressed="' + (my === 'up') + '">' + vtIc('up') + '<span>좋아요</span> <b>' + up.length + '</b></button>' +
+        '<button type="button" class="cm-vt' + (my === 'down' ? ' on' : '') + '" data-v="down" data-i="' + esc(id) + '"' + (mine || !canW ? ' aria-disabled="true" data-why="' + (mine ? 'mine' : 'off') + '"' : '') + ' aria-pressed="' + (my === 'down') + '">' + vtIc('down') + '<span>싫어요</span> <b>' + dn.length + '</b></button>';
     }
     if (canW) f += '<button type="button" class="cm-rp" data-i="' + esc(root) + '" data-n="' + (root !== id ? esc(cmNick(r.u)) : '') + '">답글</button>';
     if (dn.length >= 10) f += '<button type="button" class="cm-jail re" data-i="' + esc(id) + '">다시 가리기</button>';
@@ -2590,6 +2592,9 @@ input, select, textarea { font-size: max(16px, 1em); }
   function cmSave(uid, items) {
     CM.q = CM.q.then(function () { return CM.db.doc('comments/' + uid).set({ items: items }); }).then(function () { CM.docs[uid] = items; if (uid === CM.uid) CM.pendingMine = items; });
     return CM.q;
+  }
+  function vtIc(d) { // 좋아요(엄지 위) / 싫어요(엄지 아래) 공통 아이콘
+    return '<svg class="vt-ic' + (d === 'down' ? ' dn' : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c1.500 0 2.500 1 2.200 2.600L12.700 9H19a2 2 0 0 1 2 2.300l-1.200 7A2 2 0 0 1 17.800 20H7"/></svg>';
   }
   function cmFlash(el, msg) {
     var ft = el.closest('.cm-ft') || el.parentNode, old = ft.querySelector('.cm-vmsg'); if (old) old.remove();
@@ -2810,7 +2815,7 @@ input, select, textarea { font-size: max(16px, 1em); }
       '<ul class="pt-slots">' + x.p.m.map(function (s, i) { return ptSlotHtml(s, i, x.mt, hasOwn); }).join('') + '</ul>' +
       (ds ? '<p class="pt-ds' + (long && !ex ? ' clamp' : '') + '">' + esc(ds) + '</p>' + (long ? '<button type="button" class="pt-lk" data-act="mo" data-i="' + esc(id) + '">' + (ex ? '접기' : '더 보기') + '</button>' : '') : '') +
       '<div class="pt-ft">' + (gh ? ['up', 'down'].map(function (d) { var on = d === 'up' ? my : myd, n = d === 'up' ? up.length : dn.length;
-        return '<button type="button" class="pt-vt' + (d === 'down' ? ' dn' : '') + (on ? ' on' : '') + '" data-act="vote" data-v="' + d + '" data-i="' + esc(id) + '" data-why="' + (mine ? 'mine' : canW ? '' : 'off') + '"' + (mine || !canW ? ' aria-disabled="true"' : '') + ' aria-pressed="' + on + '"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"' + (d === 'down' ? ' style="transform:rotate(180deg)"' : '') + '><path d="M7 11v9H4v-9zM7 11l4-8c1.5 0 2.5 1 2.2 2.6L12.700 9H19a2 2 0 0 1 2 2.300l-1.200 7A2 2 0 0 1 17.800 20H7"/></svg> ' + (d === 'up' ? '추천' : '비추천') + ' <b>' + n + '</b></button>'; }).join('') : '') +
+        return '<button type="button" class="pt-vt' + (d === 'down' ? ' dn' : '') + (on ? ' on' : '') + '" data-act="vote" data-v="' + d + '" data-i="' + esc(id) + '" data-why="' + (mine ? 'mine' : canW ? '' : 'off') + '"' + (mine || !canW ? ' aria-disabled="true"' : '') + ' aria-pressed="' + on + '">' + vtIc(d) + ' ' + (d === 'up' ? '추천' : '비추천') + ' <b>' + n + '</b></button>'; }).join('') : '') +
       (dn.length >= 10 ? '<button type="button" class="pt-lk" data-act="jail" data-i="' + esc(id) + '">다시 가리기</button>' : '') + '<button type="button" class="pt-ct' + (o ? ' on' : '') + '" data-act="rp" data-i="' + esc(id) + '">댓글 ' + ks.length + '</button>' +
       (mine ? '<button type="button" class="pt-lk" data-act="edit" data-i="' + esc(id) + '">수정</button><button type="button" class="pt-lk pt-del" data-act="del" data-u="' + esc(x.r.u) + '" data-i="' + esc(id) + '">삭제</button>' : '') + '</div>';
     if (o) {
