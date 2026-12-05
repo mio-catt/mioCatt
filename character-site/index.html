@@ -571,7 +571,7 @@ body.vm-open { overflow: hidden; }
   #skillbox .sk-col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
   #skillbox .sk-group + .sk-group { margin-top: 0; }
   #synbox { order: 10; grid-column: 1 / -1; }
-  #filebox { order: 11; } #bond { order: 12; } #cmtbox { order: 13; grid-column: 1 / -1; }
+  #filebox { order: 11; } #bond { order: 12; } #ptsum { order: 13; grid-column: 1 / -1; } #cmtbox { order: 14; grid-column: 1 / -1; }
   /* 각성: 아무것도 누르지 않았을 땐 가로를 꽉 채우되 양쪽 여백을 둡니다 */
   .awaken .media-body:not(:has(.aw-panel:not([hidden]))) .aw-stage { max-width: none; width: calc(100% - 72px); }
   /* 각성: 활성화하면 효과 패널(각성 효과·공명 효과 탭)이 이미지 오른쪽에 나란히 표시됩니다 */
@@ -1352,6 +1352,31 @@ input, select, textarea { font-size: max(16px, 1em); }
 .em-light .em-elb.up:not(.dim) { background: color-mix(in srgb, var(--pc, var(--cc)) 66%, #000) !important; border-color: color-mix(in srgb, var(--pc, var(--cc)) 66%, #000) !important; }
 
 
+
+/* 파티 구성 메뉴 강조 + 목록 상단 안내 + 상세 '추천 조합' */
+nav a.nav-hot { color: #04121a; background: var(--accent); font-weight: 800; padding: 3px 12px; border-radius: 999px; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 0 14px color-mix(in srgb, var(--accent) 55%, transparent); }
+nav a.nav-hot:hover { color: #04121a; filter: brightness(1.1); }
+nav a.nav-hot i { font-style: normal; font-size: .62rem; font-weight: 800; letter-spacing: .04em; padding: 0 5px; border-radius: 999px; background: #04121a; color: var(--accent); }
+.pt-cta { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 0 0 16px; padding: 12px 18px; border: 1px solid var(--accent); border-radius: 14px; background: color-mix(in srgb, var(--accent) 10%, var(--surface)); color: var(--ink); text-decoration: none; }
+.pt-cta:hover { background: color-mix(in srgb, var(--accent) 18%, var(--surface)); }
+.pt-cta-t { display: grid; gap: 2px; min-width: 0; } .pt-cta-t b { font-size: 1rem; } .pt-cta-t small { color: var(--muted); font-size: .84rem; }
+.pt-cta-go { flex: none; font-weight: 800; color: var(--accent); }
+.ptsum .ps-none { margin: 0 0 8px; font-size: .9rem; color: #484d59; }
+.ptsum .ps-l { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 8px; }
+.ptsum .ps-it { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px; background: #f4f5f8; border: 1px solid #cdd1d9; color: #292d36; text-decoration: none; }
+.ptsum .ps-it:hover { border-color: #2a2b30; }
+.ptsum .ps-rk { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; font-size: .85rem; background: #2a2b30; color: #fff; }
+.ptsum .ps-bd { flex: 1; min-width: 0; display: grid; gap: 6px; }
+.ptsum .ps-t { font-size: .95rem; overflow-wrap: anywhere; }
+.ptsum .ps-ms { display: flex; flex-wrap: wrap; gap: 4px 10px; }
+.ptsum .ps-m { display: inline-flex; align-items: center; gap: 5px; font-size: .78rem; } .ptsum .ps-m em { font-style: normal; } .ptsum .ps-m .pt-av { width: 24px; height: 24px; } .ptsum .ps-m.me em { font-weight: 800; text-decoration: underline; text-underline-offset: 3px; }
+.ptsum .ps-rt { flex: none; display: grid; gap: 4px; justify-items: end; }
+.ptsum .ps-up { display: inline-flex; align-items: center; gap: 4px; font-size: .86rem; font-weight: 700; color: #0a6f7a; } .ptsum .ps-ok { font-style: normal; font-size: .7rem; font-weight: 800; padding: 1px 8px; border-radius: 999px; background: #1f7a4a; color: #fff; }
+.ptsum .ps-more { display: inline-block; font-size: .86rem; font-weight: 700; color: #0a6f7a; text-decoration: none; } .ptsum .ps-more:hover { text-decoration: underline; }
+:root[data-theme="dark"] .ptsum .ps-none { color: #aab2c4; } :root[data-theme="dark"] .ptsum .ps-it { background: #23252e; border-color: #353a48; color: #e8ecf5; } :root[data-theme="dark"] .ptsum .ps-it:hover { border-color: #5fd4e0; }
+:root[data-theme="dark"] .ptsum .ps-rk { background: #5fd4e0; color: #0b1018; } :root[data-theme="dark"] .ptsum .ps-up, :root[data-theme="dark"] .ptsum .ps-more { color: #5fd4e0; }
+@media (max-width: 700px) { nav > a.nav-hot { justify-content: flex-start; gap: 8px; width: 100%; border-radius: 10px; padding: 12px 14px; margin: 4px 0; color: #04121a; box-shadow: none; } }
+@media (max-width: 600px) { .pt-cta { padding: 10px 14px; } .pt-cta-go { display: none; } .ptsum .ps-it { align-items: flex-start; } }
 /* ===== 파티 구성 ===== */
 .pt-lead { margin: 0 0 14px; color: var(--muted); font-size: .92rem; line-height: 1.6; } .pt-lead b { color: var(--ink); }
 .pt-own { border: 1px solid var(--line); background: var(--surface); border-radius: 14px; margin: 0 0 14px; }
@@ -1562,14 +1587,14 @@ input, select, textarea { font-size: max(16px, 1em); }
     <a href="#list">캐릭터 목록</a>
     <a href="#calendar">버전 캘린더 일정</a>
     <a href="#gallery">갤러리</a>
-    <a href="#party">파티 구성</a>
+    <a href="#party" class="nav-hot">파티 구성<i>NEW</i></a>
     <div class="has-menu">
       <button type="button" class="menu-btn" aria-haspopup="true">사이트맵<svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <ul class="sitemap-menu">
         <li><a href="#home">홈</a></li>
         <li><a href="#calendar">버전 캘린더 일정</a></li>
         <li><a href="#gallery">갤러리</a></li>
-        <li><a href="#party">파티 구성</a></li>
+        <li><a href="#party" style="color: var(--accent); font-weight: 800;">파티 구성</a></li>
         <li><a href="#list">이능력자</a>
           <ul>
             <li><a href="#filters">분류</a></li>
@@ -1588,6 +1613,7 @@ input, select, textarea { font-size: max(16px, 1em); }
 
 <main id="site-main">
   <section id="list-view" aria-labelledby="list-title">
+    <a class="pt-cta" href="#party"><span class="pt-cta-t"><b>파티 구성 게시판</b><small>내 보유 캐릭터·돌파로 지금 짤 수 있는 추천 조합을 모아 보세요</small></span><span class="pt-cta-go" aria-hidden="true">바로가기 →</span></a>
     <div id="banner" class="bn" role="region" aria-roledescription="carousel" aria-label="소식 배너" hidden></div>
     <div id="filters">
       <h2>분류</h2>
@@ -1633,6 +1659,7 @@ input, select, textarea { font-size: max(16px, 1em); }
       <section class="media bond" id="filebox" aria-label="파일" hidden></section>
       <section class="media" id="skins" aria-label="스킨" hidden></section>
       <section class="media bond" id="bond" aria-label="인연" hidden></section>
+      <section class="media ptsum" id="ptsum" aria-label="추천 조합" hidden></section>
       <section class="media cmt" id="cmtbox" aria-label="코멘트" hidden></section>
     </div>
   </section>
@@ -2433,8 +2460,8 @@ input, select, textarea { font-size: max(16px, 1em); }
           clearTimeout(tm); CM.slow = false; CM.ready = true;
           var d = {}; snap.docs.forEach(function (x) { var v = x.data() || {}; d[x.id] = Array.isArray(v.items) ? v.items.filter(cmValid) : []; });
           if (CM.uid && CM.pendingMine && !d[CM.uid]) d[CM.uid] = CM.pendingMine;
-          CM.docs = d; cmList(); ptList();
-        }, function () { clearTimeout(tm); CM.failed = true; cmList(); ptList(); });
+          CM.docs = d; cmList(); ptList(); ptSumRefresh();
+        }, function () { clearTimeout(tm); CM.failed = true; cmList(); ptList(); ptSumRefresh(); });
       });
     }).catch(function () { CM.failed = true; cmList(); });
   }
@@ -2868,9 +2895,9 @@ input, select, textarea { font-size: max(16px, 1em); }
     if (!force && Date.now() - PT.fetchAt < 20000) return;
     PT.fetchAt = Date.now();
     var b = $('pt-refresh'); if (b) b.classList.add('busy');
-    ghLoad(PTID, true, function (ok) { PT.ready = ok || PT.ready; PT.failed = !ok && !PT.ready; var b2 = $('pt-refresh'); if (b2) b2.classList.remove('busy'); ptList(); });
+    ghLoad(PTID, true, function (ok) { PT.ready = ok || PT.ready; PT.failed = !ok && !PT.ready; var b2 = $('pt-refresh'); if (b2) b2.classList.remove('busy'); ptList(); ptSumRefresh(); });
   }
-  function ptOnId() { var v = $('party-view'); if (v && !v.hidden) ptFetch(true); }
+  function ptOnId() { var v = $('party-view'), d = $('ptsum'); if (v && !v.hidden) ptFetch(true); else if (d && !d.hidden) ptFetch(false); }
   function ptRender() {
     cmStart();
     var box = $('pt-box'); if (!box) return;
@@ -2974,6 +3001,43 @@ input, select, textarea { font-size: max(16px, 1em); }
           .then(function () { PT.rd[id] = ''; ptList(); }, function (er) { a.disabled = false; ta.disabled = false; CM.last = 0; say(er && er.code === 'http' && er.err === 'too_fast' ? '잠시 뒤에 다시 남겨 주세요.' : '댓글을 남기지 못했어요. 잠시 뒤 다시 시도해 주세요.'); });
         return;
     }
+  });
+
+  // ── 캐릭터 상세 · 추천 조합(이 캐릭터가 들어간 파티 중 추천 상위 3개) ──
+  var PS = { tok: 0 };
+  function ptsumUpdate(c) {
+    var b = $('ptsum'); if (!b) return; b.hidden = !c;
+    if (!c) { b.innerHTML = ''; b.removeAttribute('data-cid'); return; }
+    b.setAttribute('data-cid', c.id); b.innerHTML = '<h3>추천 조합</h3><div class="media-body"><p class="ps-none">불러오는 중…</p></div>';
+    ptSumRefresh(); ptFetch(false);
+  }
+  function ptSumRefresh() {
+    var b = $('ptsum'), cid = b && !b.hidden ? b.getAttribute('data-cid') : ''; if (!cid) return;
+    var more = '<a class="ps-more ps-go" href="#party" data-c="' + esc(cid) + '">파티 구성에서 더 보기 →</a>';
+    var put = function (inner) { if (b.getAttribute('data-cid') === cid) b.innerHTML = '<h3>추천 조합</h3><div class="media-body">' + inner + '</div>'; };
+    if (!ptReady()) { put('<p class="ps-none">' + (PT.failed || CM.failed ? '추천 조합을 불러오지 못했어요.' : '불러오는 중…') + '</p>' + more); return; }
+    var rows = ptRows().filter(function (r) { return !r.it.p && !r.it.g; }), tok = ++PS.tok;
+    Promise.all(rows.map(function (r) { return cmOpen(r.it); })).then(function (tx) {
+      if (tok !== PS.tok) return;
+      var list = [];
+      rows.forEach(function (r, i) {
+        var p = ptParse(tx[i]); if (!p || (r.it.dn || []).length >= 10) return;
+        if (p.m.some(function (sl) { return sl.o.some(function (q) { return q[0] === cid; }); })) list.push({ r: r, p: p });
+      });
+      list.sort(function (a, b2) { return ((b2.r.it.up || []).length - (a.r.it.up || []).length) || (b2.r.it.t - a.r.it.t); });
+      list = list.slice(0, 3);
+      if (!list.length) { put('<p class="ps-none">아직 이 캐릭터가 들어간 추천 조합이 없어요. 첫 조합을 올려 보세요!</p>' + more); return; }
+      put('<ol class="ps-l">' + list.map(function (x, i) {
+        var mt = ptMatch(x.p.m), st = ptStat(x.p, mt), n = (x.r.it.up || []).length;
+        return '<li><a class="ps-it ps-go" href="#party" data-c="' + esc(cid) + '"><span class="ps-rk">' + (i + 1) + '</span><span class="ps-bd"><b class="ps-t">' + esc(x.p.ti) + '</b><span class="ps-ms">' +
+          x.p.m.map(function (sl) { var q = sl.o[0]; return '<span class="ps-m' + (sl.o.some(function (z) { return z[0] === cid; }) ? ' me' : '') + '">' + ptAv(q[0]) + '<em>' + esc(ptNm(q[0])) + '</em></span>'; }).join('') +
+          '</span></span><span class="ps-rt">' + (st.k === 'ok' ? '<i class="ps-ok">구성 가능</i>' : '') + '<span class="ps-up">' + vtIc('up') + '<b>' + n + '</b></span></span></a></li>';
+      }).join('') + '</ol>' + more);
+    });
+  }
+  $('ptsum').addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('.ps-go') : null; if (!a) return;
+    PT.cf = a.getAttribute('data-c') || ''; PT.sort = 'up'; PT.flt = 'all'; PT.shown = 15; // 이 캐릭터가 들어간 파티를 추천순으로
   });
   // ── 아크 · 콘솔 (각성 위) ──
   // 캐릭터 데이터(모두 선택): arkInfo = { name, image, level:'80/80', stars:6, stats:[{label,value}], effectName:'아크 효과 이름', effects:[{title, text}] }
@@ -3212,7 +3276,7 @@ input, select, textarea { font-size: max(16px, 1em); }
   }
   function synUpdate(c) { $('synbox').hidden = true; $('synbox').innerHTML = ''; }
   function mediaUpdate(c) {
-    synUpdate(c); elemapUpdate(c); gearUpdate(c); skUpdate(c); fileUpdate(c); bondUpdate(c); matsUpdate(c); cmUpdate(c);
+    synUpdate(c); elemapUpdate(c); gearUpdate(c); skUpdate(c); fileUpdate(c); bondUpdate(c); matsUpdate(c); cmUpdate(c); ptsumUpdate(c);
     $('awaken').hidden = !c; $('awaken').innerHTML = c ? awakenHtml(c) : ''; if (c) awSync();
     $('media').hidden = !c; $('media').innerHTML = c ? mediaHtml(c) : '';
     $('skins').hidden = !c; $('skins').innerHTML = c ? skinsHtml(c) : '';
