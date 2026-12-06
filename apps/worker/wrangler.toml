@@ -1,0 +1,13 @@
+# Cloudflare Wrangler 설정(CLI 로 배포할 때만 쓰여요). 지금은 README 대로 대시보드에 worker.js 를 붙여 넣어도 같은 코드가 배포돼요.
+# 주의: 이 파일의 실제 배포(wrangler deploy)는 이 저장소에서 아직 시험해 보지 않았어요.
+name = "nte-comments"
+main = "src/worker.js"
+compatibility_date = "2025-01-01"
+
+# 비밀이 아닌 값. wrangler 로 배포하면 대시보드의 같은 이름 변수를 이 값으로 덮어써요.
+[vars]
+REPO = "mio-catt/nte-comments"
+ALLOWED_ORIGINS = "https://mio-catt.github.io"
+# BOARD_PATTERN = "^(party|p\\d{2,3})$"   # (선택) 허용할 게시판 ID
+
+# GITHUB_TOKEN 은 비밀 값이라 여기에 쓰지 않아요:  wrangler secret put GITHUB_TOKEN

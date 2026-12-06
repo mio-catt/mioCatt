@@ -1,11 +1,11 @@
 name: 검증
 
-# 데이터·도구·Worker 를 바꾸는 푸시/PR 마다 자동으로 확인합니다. (영상 자동 반영 봇의 커밋은 sync-youtube 워크플로가 직접 검증해요)
+# 데이터·페이지 조각·도구·Worker 를 바꾸는 푸시/PR 마다 자동으로 확인합니다. (영상 자동 반영 봇의 커밋은 sync-youtube 워크플로가 직접 검증해요)
 on:
   push:
-    paths: ['character-site/data/**', 'character-site/tools/**', '.github/workflows/**']
+    paths: ['character-site/**', 'apps/**', 'content/**', 'contracts/**', 'tools/**', 'tests/**', '.github/workflows/**']
   pull_request:
-    paths: ['character-site/data/**', 'character-site/tools/**', '.github/workflows/**']
+    paths: ['character-site/**', 'apps/**', 'content/**', 'contracts/**', 'tools/**', 'tests/**', '.github/workflows/**']
   workflow_dispatch:
 
 permissions:
@@ -23,13 +23,17 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: 페이지가 조각과 같은지(생성물 최신 여부)
+        run: node tools/deploy/build.mjs --check
       - name: 카탈로그 형식
-        run: python3 character-site/tools/catalog_check.py character-site/data/characters.json
+        run: python3 tools/deploy/catalog_check.py character-site/data/characters.json
+      - name: 공통 계약(실제 데이터와 일치)
+        run: python3 tests/tools/test_contracts.py
       - name: 영상 동기화 도구
-        run: python3 character-site/tools/test_sync_youtube.py
+        run: python3 tests/tools/test_sync_youtube.py
       - name: 백업·복원 도구
         run: |
           pip install 'cryptography>=42,<60'
-          python3 character-site/tools/test_backup_crypto.py
+          python3 tests/tools/test_backup_crypto.py
       - name: 댓글 Worker
-        run: node --test character-site/tools/comments-worker/worker.test.mjs
+        run: node --test tests/worker/worker.test.mjs

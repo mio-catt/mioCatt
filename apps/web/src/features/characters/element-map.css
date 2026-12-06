@@ -1,0 +1,71 @@
+/* 속성 도표 */
+.em-map { position: relative; width: 100%; max-width: 340px; aspect-ratio: 1 / 1.02; margin: 10px auto; border-radius: 18px; background: #2a2b30 repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 14px, transparent 14px 28px); }
+.em-ic { z-index: 2; position: absolute; width: 18%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: #2b2d33; border: 3px solid #6b7080; display: grid; place-items: center; filter: grayscale(1) brightness(.62); }
+.em-ic img { width: 76%; height: 76%; display: block; object-fit: contain; }
+.em-ic svg { width: 76%; height: 76%; display: block; }
+.em-ic.on { filter: none; border-color: var(--emc); box-shadow: 0 0 0 3px rgba(255,255,255,.08), 0 0 18px var(--emc); }
+.em-lb { position: absolute; transform: translate(-50%, -50%); font-weight: 800; font-size: clamp(.9rem, 4.4vw, 1.25rem); color: #7a7f8c; line-height: 1; }
+.em-lb.on { color: var(--emc); }
+.em-core { position: absolute; left: 50%; top: 50%; width: 22%; transform: translate(-50%, -50%); opacity: .55; }
+
+/* 에스퍼 사이클 시너지 */
+.sy-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.sy-chip { padding: 6px 12px; border-radius: 999px; font-size: .85rem; font-weight: 700; background: #dfe2e8; color: #8a90a0; border: 1px solid #cdd1d9; }
+.sy-chip.on { background: #2a2b30; color: #fff; border-color: #2a2b30; }
+.sy-chip.up { background: #f5c451; color: #3a2c00; border-color: #f5c451; }
+.sy-list { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.sy-list.em-sylist { margin: 14px 0 0; display: block; background: none; border: 0; border-radius: 0; padding: 0; }
+.sy-list.em-sylist .sk-row { background: none; border: 0; border-radius: 0; padding: 12px 0; margin: 0; }
+.sy-list.em-sylist .sk-row + .sk-row { margin-top: 0; border-top: 1px solid #d9dce6; }
+.sy-list.em-sylist b.sy-t { font-weight: 400; }
+.sy-list.em-sylist b.sy-t.up { font-weight: 900; -webkit-text-stroke: .5px currentColor; }
+.sy-list b.sy-t { display: block; font-size: .92rem; color: #0a7a85; margin-bottom: 4px; }
+.sy-list p { margin: 0; font-size: .9rem; line-height: 1.55; white-space: pre-line; }
+.sy-note { margin: 10px 0 0; font-size: .8rem; color: #6a7080; }
+
+.em-edges { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.em-edge { fill: none; stroke: #5b6070; stroke-width: .8; stroke-dasharray: 1.6 1.6; vector-effect: non-scaling-stroke; opacity: .5; }
+.em-edge.on { stroke: #f2f4f8; stroke-width: 2.4; stroke-dasharray: none; opacity: 1; filter: drop-shadow(0 0 3px rgba(255,255,255,.55)); }
+.em-edge.big { stroke-width: 1.4; }
+.em-edge.big.on { stroke-width: 2.8; }
+.em-edge.tri { stroke: #5fd4e0; filter: drop-shadow(0 0 3px rgba(95,212,224,.7)); }
+.em-edge.up { stroke: #f5c451; stroke-width: 3.2; filter: drop-shadow(0 0 4px rgba(245,196,81,.8)); }
+.em-elb { position: absolute; transform: translate(-50%, -50%); padding: 2px 7px; border-radius: 999px; background: #1c1d22; color: #f2f4f8; font-size: .66rem; font-weight: 800; line-height: 1.3; border: 1px solid #6b7080; white-space: nowrap; z-index: 3; }
+.em-elb.dim { background: #2a2b30; color: #7a7f8c; border-color: #4a4f5c; font-weight: 700; }
+.em-elb.tri:not(.dim) { color: #5fd4e0; border-color: #5fd4e0; }
+.em-elb.up { color: #f5c451; border-color: #f5c451; }
+
+/* 속성 도표 — 밝은 카드 디자인 */
+.em-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.em-kick { margin: 0; font-size: .8rem; font-weight: 700; color: #4a63c8; }
+.em-title { margin: 2px 0 0; font-size: 1.3rem; font-weight: 800; }
+.em-av { flex: none; width: 52px; height: 52px; border-radius: 50%; border: 3px solid var(--emc, #cdd1d9); overflow: hidden; background: #2b2d33; display: grid; place-items: center; }
+.em-av img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; display: block; }
+.em-av svg { width: 76%; height: 76%; }
+.em-bar { margin: 12px 0 4px; padding: 10px 12px; border-radius: 12px; background: #e6e8f6; border: 1px solid #c4c9e6; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: .88rem; }
+.em-chip.up { background: var(--pc, var(--cc)); color: #fff !important; border-color: var(--pc, var(--cc)); box-shadow: 0 2px 8px color-mix(in srgb, var(--pc, var(--cc)) 50%, transparent); }
+.em-chip { padding: 3px 11px; border-radius: 999px; background: color-mix(in srgb, var(--pc, var(--cc)) 14%, #fff); color: color-mix(in srgb, var(--pc, var(--cc)) 70%, #000) !important; border: 1px solid color-mix(in srgb, var(--pc, var(--cc)) 40%, #fff); font-weight: 800; font-size: .85rem; }
+.em-light-body { max-width: none; padding-left: 32px; padding-right: 32px; }
+@media (max-width: 600px) { .em-light-body { padding-left: 22px; padding-right: 22px; } }
+.em-map.em-light { background: transparent; max-width: 460px; width: 100%; margin: 6px auto 0; }
+.em-light .em-ic { background: #e6e8f0; border: 3px solid #d9dce6; filter: none; }
+.em-light .em-ic svg, .em-light .em-ic img { opacity: .62; filter: grayscale(1) brightness(.5); }
+.em-light .em-ic.lk:not(.on) { border-color: var(--lc); background: #5d6678; }
+.em-light .em-ic.lk:not(.on) img, .em-light .em-ic.lk:not(.on) svg { opacity: .9; filter: none; }
+.em-light .em-ic.on { background: #1d2033; border-color: var(--emc); box-shadow: 0 0 0 6px rgba(106,111,208,.12), 0 0 0 6px color-mix(in srgb, var(--emc) 18%, transparent); }
+.em-light .em-ic.on svg, .em-light .em-ic.on img { opacity: 1; filter: none; }
+.em-light .em-lb { color: #a9aebd; font-size: clamp(.78rem, 3.6vw, 1rem); }
+.em-light .em-lb.on { color: var(--emc); }
+.em-band { fill: var(--cc); stroke: none; opacity: .16; }
+.em-band.up { opacity: .28; }
+.em-light .em-edge { stroke: #d9dce6; stroke-width: 3; stroke-dasharray: none; opacity: 1; filter: none; }
+.em-light .em-edge.on, .em-light .em-edge.on.tri, .em-light .em-edge.on.up { stroke: var(--cc); stroke-width: 5; filter: none; }
+.em-light .em-edge.big { stroke-width: 3; } .em-light .em-edge.big.on { stroke-width: 5; }
+.em-rule { position: absolute; left: 50%; transform: translate(-50%, -50%); display: flex; align-items: center; z-index: 3; }
+.em-arc { fill: none; stroke: #d9dce6; stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.em-arc.on { stroke: var(--cc); stroke-width: 5; }
+.em-rule .em-elb { position: static; transform: none; }
+.em-light .em-elb, .em-light .em-elb.dim { background: #fff; color: #9aa0b0; border: 1px solid #d9dce6; font-weight: 700; }
+.em-light .em-elb:not(.dim) { background: color-mix(in srgb, var(--pc, var(--cc)) 14%, #fff) !important; text-shadow: none; color: color-mix(in srgb, var(--pc, var(--cc)) 70%, #000) !important; border-color: color-mix(in srgb, var(--pc, var(--cc)) 40%, #fff) !important; font-weight: 800; }
+.em-light .em-elb.up:not(.dim) { background: var(--pc, var(--cc)) !important; color: #fff !important; border-color: var(--pc, var(--cc)) !important; box-shadow: 0 0 0 2px color-mix(in srgb, var(--pc, var(--cc)) 30%, #fff), 0 2px 8px color-mix(in srgb, var(--pc, var(--cc)) 55%, transparent); font-weight: 900; }
+.media-empty { margin: 0; color: #6a7080; }

@@ -1,0 +1,25 @@
+/* 코멘트: 정렬·좋아요/싫어요·답글 (정렬 글자는 색만 바뀜) */
+.cm-sort { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 10px; }
+.cm-sb { border: 0; background: none; padding: 2px 0; font: inherit; font-size: .84rem; font-weight: 600; color: #6a7080; cursor: pointer; }
+.cm-sb:hover { color: #292d36; } .cm-sb.on { color: #0a6f7a; font-weight: 800; }
+.cm-ft { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; margin-top: 6px; }
+.cm-vt, .cm-rp { border: 0; background: none; padding: 0; font: inherit; font-size: .8rem; font-weight: 700; color: #566072; cursor: pointer; }
+.cm-vt { display: inline-flex; align-items: center; gap: 5px; }
+.vt-ic { width: 15px; height: 15px; flex: none; } .vt-ic.dn { transform: rotate(180deg); } .on > .vt-ic { fill: currentColor; fill-opacity: .25; }
+.cm-vt b { margin-left: 2px; font-variant-numeric: tabular-nums; }
+.cm-vt.on[data-v="up"] { color: #0a6f7a; } .cm-vt.on[data-v="down"] { color: #b3261e; }
+.cm-vt[aria-disabled="true"] { opacity: .5; cursor: not-allowed; } .cm-vt.busy { opacity: .6; cursor: progress; }
+.cm-vmsg { font-size: .78rem; font-weight: 700; color: #b3261e; }
+:root[data-theme="dark"] .cm-vmsg { color: #ff9b94; }
+.cm-rp:hover, .cm-vt:hover:not([aria-disabled="true"]) { text-decoration: underline; }
+.cm-rps { list-style: none; margin: 10px 0 0; padding: 0 0 0 14px; border-left: 2px solid #b6bcc7; display: grid; gap: 10px; }
+.cm-it.cm-re { background: none; border: 0; padding: 0; }
+.cm-rpf { margin-top: 10px; display: grid; gap: 8px; }
+.cm-rpf .cm-ta { min-height: 60px; }
+.cm-jail { display: block; border: 0; background: none; padding: 4px 0; font: inherit; font-size: .86rem; font-weight: 700; color: #8a4b00; text-align: left; cursor: pointer; }
+.cm-jail:hover { text-decoration: underline; } .cm-jail.re { display: inline; font-size: .78rem; font-weight: 600; color: #566072; }
+.cm-gone .cm-tx { margin: 0; }
+:root[data-theme="dark"] .cm-sb { color: #aab2c4; } :root[data-theme="dark"] .cm-sb:hover { color: #e8ecf5; } :root[data-theme="dark"] .cm-sb.on { color: #5fd4e0; }
+:root[data-theme="dark"] .cm-vt, :root[data-theme="dark"] .cm-rp, :root[data-theme="dark"] .cm-jail.re { color: #c5cad6; }
+:root[data-theme="dark"] .cm-vt.on[data-v="up"] { color: #5fd4e0; } :root[data-theme="dark"] .cm-vt.on[data-v="down"] { color: #ff9b94; }
+:root[data-theme="dark"] .cm-rps { border-left-color: #3a4256; } :root[data-theme="dark"] .cm-jail { color: #f0b867; }

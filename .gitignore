@@ -2,3 +2,4 @@
 .restore-*.tmp
 .sync-*.tmp
 __pycache__/
+node_modules/

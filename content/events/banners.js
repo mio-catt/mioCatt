@@ -1,0 +1,1 @@
+  if (!Array.isArray(window.NTE_BANNERS)) window.NTE_BANNERS = [{ hero: true, img: BN_HERO16, tag: '1.6 버전 프리뷰 특별 방송', title: '인형의 아름다운 소원', sub: '방송 시간 12.9(수) 20:30 (KST)', at: '12/09', start: '12/01', end: '12/09', href: 'https://youtu.be/NVOMzgo9Bl4', cta: '시청하기' }];

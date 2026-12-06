@@ -1,0 +1,31 @@
+/* ===== 다크 모드 글자 대비 보정 (WCAG 4.5:1 기준) ===== */
+:root[data-theme="dark"] .aw-detail p { color: #e3e7f0; }
+:root[data-theme="dark"] .aw-detail .aw-none { color: #9ba4b8; }
+:root[data-theme="dark"] .gr-fx h5, :root[data-theme="dark"] .gr-tips h5, :root[data-theme="dark"] .sk-group h4 { color: #b4bccd; }
+:root[data-theme="dark"] .sk-nm em, :root[data-theme="dark"] .sk-tx.none, :root[data-theme="dark"] .aw-hint, :root[data-theme="dark"] .aw-note,
+:root[data-theme="dark"] .mv-none, :root[data-theme="dark"] .bd-ml, :root[data-theme="dark"] .bd-cv, :root[data-theme="dark"] .bd-none,
+:root[data-theme="dark"] .sy-note, :root[data-theme="dark"] .media-empty, :root[data-theme="dark"] .gr-note, :root[data-theme="dark"] .sk-flv,
+:root[data-theme="dark"] .sk-lv small, :root[data-theme="dark"] .cg-cap span, :root[data-theme="dark"] .cg-cap { color: #9ba4b8; }
+:root[data-theme="dark"] .sk-lv.up small { color: #5fd08a; }
+:root[data-theme="dark"] .aw-hint b { color: #e3e7f0; }
+:root[data-theme="dark"] .cg-chip { color: #d5d9e4; }
+:root[data-theme="dark"] .cg-chip.me { color: #fff; }
+:root[data-theme="dark"] .em-elb.dim, :root[data-theme="dark"] .em-light .em-elb.dim { color: #a3acbf; }
+:root[data-theme="dark"] .em-lb.on, :root[data-theme="dark"] .em-light .em-lb.on { color: color-mix(in srgb, var(--emc) 68%, #fff); }
+:root[data-theme="dark"] .em-light .em-lb:not(.on) { color: #9aa3b5; }
+:root[data-theme="dark"] .cg-grp span { color: color-mix(in srgb, var(--c) 62%, #fff); }
+:root[data-theme="dark"] .cal-dow:first-child, :root[data-theme="dark"] .cal-day.sun .cal-n { color: #ff8fa3; }
+:root[data-theme="dark"] .cal-dow:nth-child(7), :root[data-theme="dark"] .cal-day.sat .cal-n { color: #8fbcff; }
+:root[data-theme="dark"] .cal-day.out { opacity: .75; }
+:root[data-theme="dark"] .gal-tab i, :root[data-theme="dark"] .gal-chip i { opacity: 1; }
+:root[data-theme="dark"] .gal-chip i { color: var(--muted); }
+:root[data-theme="dark"] .gal-chip.on i, :root[data-theme="dark"] .gal-tab.on i { color: inherit; opacity: .8; }
+:root[data-theme="dark"] .gal-ph em { color: #a9b6d2; }
+/* 흰 글자 + 밝은 색 배경 조합: 배경을 어둡게 눌러 글자가 또렷하게 (양쪽 모드 공통) */
+.gr-tier.t-S { background: #a85a0c; }
+.gr-tier.t-A { background: #6a49b8; }
+.em-chip.up { background: color-mix(in srgb, var(--pc, var(--cc)) 66%, #000); border-color: color-mix(in srgb, var(--pc, var(--cc)) 66%, #000); }
+.em-light .em-elb.up:not(.dim) { background: color-mix(in srgb, var(--pc, var(--cc)) 66%, #000) !important; border-color: color-mix(in srgb, var(--pc, var(--cc)) 66%, #000) !important; }
+
+
+

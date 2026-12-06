@@ -1,0 +1,14 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "video.schema.json",
+  "title": "영상 모음 항목 (characters.json 의 각 캐릭터 videos[]). 문자열 하나(URL)만 쓴 예전 형식도 화면이 읽어요",
+  "type": "object",
+  "required": ["title", "url"],
+  "properties": {
+    "title": { "type": "string", "minLength": 1 },
+    "url": { "type": "string", "pattern": "^https://www\\.youtube\\.com/(watch\\?v=|shorts/)[A-Za-z0-9_-]{11}$" },
+    "type": { "const": "short", "description": "쇼츠일 때만" },
+    "date": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
+  },
+  "additionalProperties": false
+}

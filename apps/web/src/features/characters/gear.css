@@ -1,0 +1,82 @@
+/* 아크·콘솔 */
+.gr-top { display: flex; gap: 12px; align-items: center; }
+.gr-pic { flex: none; width: 38%; max-width: 150px; aspect-ratio: 1; border-radius: 14px; background: rgba(40,60,100,.06); border: 1px solid #cdd1d9; display: grid; place-items: center; overflow: hidden; }
+.gr-pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.gr-pic svg { width: 42%; height: 42%; color: #9aa1b0; }
+.gr-hd { flex: 1; min-width: 0; }
+.gr-hd h4 { margin: 0; font-size: 1.05rem; word-break: keep-all; }
+.gr-hd p { margin: 4px 0 0; font-size: .85rem; color: #484d59; font-variant-numeric: tabular-nums; }
+.gr-hd p.gr-star { color: #e8892b; letter-spacing: 2px; font-size: .95rem; }
+.gr-stats { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+.gr-stats li { display: flex; justify-content: space-between; gap: 10px; padding: 8px 12px; border-radius: 10px; background: #f4f5f8; border: 1px solid #cdd1d9; font-size: .9rem; }
+.gr-stats li b { font-variant-numeric: tabular-nums; }
+.gear-pair { display: block; }
+.gear-pair > .media[hidden] { display: none; }
+@media (min-width: 1000px) {
+  /* 데스크톱: 상세 화면을 2열로 나란히 배치 (모바일은 기존 1열 유지) */
+  .detail-wrap { max-width: 1040px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .detail-wrap > .back, .detail-wrap > .detail-msg { grid-column: 1 / -1; order: 0; margin-bottom: 0; }
+  .gear-pair { display: contents; }
+  .detail-wrap .media, .detail-wrap .infobox, .detail-wrap .gear-pair > .media { margin: 0; min-width: 0; }
+  #infobox, #elemap { align-self: stretch; }
+  #elemap { display: flex; flex-direction: column; }
+  #elemap > :last-child { flex: 1; }
+  #infobox { order: 1; } #elemap { order: 2; } #mats { order: 3; grid-column: 1 / -1; } #ptsum { order: 3; grid-column: 1 / -1; } #media { order: 4; } #skins { order: 5; }
+  #arkbox { order: 6; } #consolebox { order: 7; }
+  #awaken { order: 8; grid-column: 1 / -1; }
+  #skillbox { order: 9; grid-column: 1 / -1; }
+  /* 스킬: 내부 분류(전투·도시·패시브·특성)를 2열로 나란히 */
+  #skillbox .media-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
+  #skillbox .sk-col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  #skillbox .sk-group + .sk-group { margin-top: 0; }
+  #synbox { order: 10; grid-column: 1 / -1; }
+  #filebox { order: 11; } #bond { order: 12; } #cmtbox { order: 13; grid-column: 1 / -1; }
+  /* 각성: 아무것도 누르지 않았을 땐 가로를 꽉 채우되 양쪽 여백을 둡니다 */
+  .awaken .media-body:not(:has(.aw-panel:not([hidden]))) .aw-stage { max-width: none; width: calc(100% - 72px); }
+  /* 각성: 활성화하면 효과 패널(각성 효과·공명 효과 탭)이 이미지 오른쪽에 나란히 표시됩니다 */
+  .awaken .media-body:has(.aw-panel:not([hidden])) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 22px; align-items: start; }
+  .awaken .media-body:has(.aw-panel:not([hidden])) .aw-stage { grid-column: 1; grid-row: 1; width: 100%; }
+  .awaken .media-body:has(.aw-panel:not([hidden])) .aw-hint { grid-column: 1; grid-row: 2; margin: 0; }
+  .awaken .media-body:has(.aw-panel:not([hidden])) .aw-panel { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+}
+.gr-body { display: grid; gap: 10px; }
+.gr-list { display: grid; gap: 10px; }
+.gr-card { padding: 12px 14px; border-radius: 12px; background: #f4f5f8; border: 1px solid #cdd1d9; }
+.gr-ch { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.gr-ch b { font-size: 1rem; word-break: keep-all; }
+.gr-tier { flex: none; padding: 2px 9px; border-radius: 999px; font-size: .74rem; font-weight: 800; color: #fff; background: #6b7280; }
+.gr-tier.t-S { background: #e8892b; } .gr-tier.t-A { background: #7a5ac8; }
+.gr-card p { margin: 8px 0 0; font-size: .88rem; line-height: 1.6; color: #484d59; }
+.gr-trait { padding: 12px 14px; border-radius: 12px; background: #2a2b30; color: #fff; }
+.gr-trait .gr-tag { display: inline-block; font-size: .72rem; letter-spacing: .06em; padding: 2px 9px; border-radius: 999px; background: rgba(255,255,255,.16); margin-right: 8px; }
+.gr-trait b { font-size: 1rem; }
+.gr-trait p { margin: 8px 0 0; font-size: .88rem; line-height: 1.55; color: #e3e7f0; }
+.gr-rows { margin: 0; }
+.gr-rows li { align-items: flex-start; }
+.gr-rows li span { flex: none; font-weight: 700; color: #484d59; }
+.gr-rows li b { text-align: right; word-break: keep-all; line-height: 1.45; }
+.gr-card p { white-space: pre-line; }
+.gr-card.own { background: #fff; border-color: #e8892b; box-shadow: 0 0 0 1px #e8892b inset; }
+.gr-card.common { background: #dcdfe5; border-color: #c3c8d1; }
+.gr-card.common p { color: #3d424d; }
+.gr-own, .gr-com { margin-left: auto; flex: none; padding: 2px 9px; border-radius: 999px; font-size: .72rem; font-weight: 800; letter-spacing: .02em; }
+.gr-own { background: #fff1e0; color: #b45f0c; border: 1px solid #e8892b; }
+.gr-com { background: #cdd1d9; color: #4a505c; }
+:root[data-theme="dark"] .gr-card.own { background: #26304a; border-color: #e8892b; box-shadow: 0 0 0 1px #e8892b inset; }
+:root[data-theme="dark"] .gr-card.common { background: #171b25; border-color: #2a3042; }
+:root[data-theme="dark"] .gr-own { background: rgba(232,137,43,.18); color: #ffb35c; border-color: #e8892b; }
+:root[data-theme="dark"] .gr-com { background: #262c3b; color: #9aa3b8; }
+.gr-body .gr-tips { margin: 0; padding: 12px 14px; border-radius: 12px; border: 1px dashed #cdd1d9; }
+.gr-tips p { margin: 0 0 8px; font-size: .86rem; line-height: 1.6; color: #484d59; }
+.gr-tips p:last-child { margin-bottom: 0; }
+:root[data-theme="dark"] .gr-card { background: #202635; border-color: #323848; }
+:root[data-theme="dark"] .gr-card p, :root[data-theme="dark"] .gr-tips p, :root[data-theme="dark"] .gr-rows li span { color: #c7cddb; }
+:root[data-theme="dark"] .gr-trait { background: #2f3647; }
+:root[data-theme="dark"] .gr-tips { border-color: #323848; }
+.gr-fx { margin-top: 12px; }
+.gr-fx h5 { margin: 0 0 6px; font-size: .82rem; letter-spacing: .06em; color: #484d59; }
+.gr-fx .sk-row + .sk-row { margin-top: 8px; }
+.gr-fx .sk-row b.gr-t { display: block; font-size: .88rem; color: #0a7a85; margin-bottom: 4px; }
+.gr-fx .sk-row p { margin: 0; font-size: .9rem; line-height: 1.55; white-space: pre-line; }
+.ib-sub { line-height: 2.1; } .ib-sub ruby rt { font-size: .55em; letter-spacing: .02em; color: inherit; opacity: .8; font-weight: 500; }
+

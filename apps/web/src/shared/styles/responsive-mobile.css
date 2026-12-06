@@ -1,0 +1,48 @@
+/* 모바일: 목록을 작고 촘촘하게(3열), 분류는 한 줄 + 하단 시트로 보여서 스크롤 길이를 줄임 */
+@media (max-width: 800px) {
+  html { -webkit-text-size-adjust: 100%; }
+  body { -webkit-tap-highlight-color: transparent; }
+  header.site { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 10px 12px; }
+  .site-name { font-size: 1rem; }
+  .site-name::before { width: 8px; height: 8px; margin-right: 8px; }
+  header.site { flex-wrap: nowrap; justify-content: space-between; }
+  .burger { display: block; }
+  .nav-scrim { display: block; position: fixed; inset: 0; z-index: 90; background: rgba(0,0,0,.55); opacity: 0; pointer-events: none; transition: opacity .2s; }
+  body.nav-open .nav-scrim { opacity: 1; pointer-events: auto; }
+  body.nav-open { overflow: hidden; }
+  nav { position: fixed; top: 0; right: 0; bottom: 0; z-index: 100; width: min(78vw, 340px); margin: 0; align-self: auto;
+    flex-direction: column; gap: 0; padding: 14px 18px 24px; background: var(--surface); border-left: 1px solid var(--line);
+    box-shadow: -12px 0 32px rgba(0,0,0,.5); transform: translateX(105%); transition: transform .22s ease; overflow-y: auto; visibility: hidden; }
+  body.nav-open nav { transform: none; visibility: visible; }
+  .nav-close { display: block; position: absolute; top: 12px; right: 12px; }
+  nav .theme-btn { order: -1; align-self: flex-start; font-size: .95rem; padding: 8px 12px; margin: 0 0 12px; border: 2px solid var(--line); border-radius: 10px; color: var(--ink); }
+  nav .theme-btn svg { width: 18px; height: 18px; }
+  nav > a, .has-menu .menu-btn { display: flex; align-items: center; justify-content: space-between; width: 100%; font-size: 1.05rem; font-weight: 600; color: var(--ink); padding: 15px 4px; text-align: left; }
+  .has-menu { width: 100%; margin: 0; padding: 0; }
+  .chev { display: block; transition: transform .2s; }
+  .has-menu.open .chev { transform: rotate(180deg); }
+  .has-menu:hover .sitemap-menu, .has-menu:focus-within .sitemap-menu { display: none; }
+  .has-menu.open .sitemap-menu { display: block; position: static; min-width: 0; border: 0; box-shadow: none; padding: 0 0 8px 8px; background: none; }
+  .sitemap-menu li { padding: 8px 0; font-size: .95rem; }
+  main { padding: 16px 10px 40px; }
+  h2 { font-size: .95rem; margin-bottom: 10px; padding-left: 10px; }
+  .count { margin: -4px 0 10px; font-size: .78rem; }
+  #filters { margin-bottom: 16px; padding-bottom: 12px; }
+  .group-row { grid-template-columns: repeat(5, 1fr); gap: 4px; }
+  .group-row > .col > .chip { font-size: .72rem; padding: 7px 0; letter-spacing: -.02em; }
+  .reset-row { margin-top: 8px; }
+  .group-row { position: relative; }
+  .col { position: static; }
+  .col.open { grid-column: auto; }
+  .col.open > .level { position: absolute; top: 100%; left: 0; right: 0; bottom: auto; margin: 6px 0 0; max-height: 55vh; padding: 10px;
+    border-radius: 4px; overscroll-behavior: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
+  .col .level .chip { font-size: .82rem; padding: 7px 8px; }
+  .col.open > .level { max-height: 70vh; padding: 8px; gap: 6px; }
+  .col .level .level { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin: 2px 0 4px 8px; padding-left: 8px; }
+  .col .level .level .level { display: flex; flex-direction: column; grid-column: 1 / -1; }
+  .grid { grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .mini-head { padding: 5px 6px; gap: 5px; min-height: 36px; }
+  .avatar { width: 22px; height: 22px; }
+  .nm { font-size: .74rem; }
+  .sub { font-size: .58rem; }
+}

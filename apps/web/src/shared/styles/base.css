@@ -1,0 +1,8 @@
+:root {
+  --bg: #070b16; --surface: #0f1626; --surface2: #151f38; --ink: #e9f1ff; --muted: #8392b3; --line: #22304d;
+  --accent: #2fe6ff; --accent2: #ff3d9a; --mint: #7cc9e0;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  color-scheme: dark;
+}

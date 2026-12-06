@@ -1,0 +1,20 @@
+/* 라이트 모드 글자 대비 보정 (다크 모드는 위의 :root[data-theme="dark"] 규칙이 우선) */
+.em-light .em-lb:not(.on) { color: #626877; }
+.em-light .em-lb.on { color: color-mix(in srgb, var(--emc) 62%, #000); }
+.em-light .em-elb.dim { color: #626877; }
+.cg-chip { color: #4a5060; }
+.cg-chip.me { color: #2d3240; }
+.cg-cap > span, .cg-cap span { color: #4f5667; }
+.sk-nm em, .sk-lv small, .sk-tx.none, .sk-tx .none { color: #566072; }
+.sk-cl.on b { color: #07606a; }
+.gr-own { color: #8f4608; }
+.em-title span { color: color-mix(in srgb, var(--vc) 66%, #000); }
+:root[data-theme="dark"] .em-title span { color: var(--vc); }
+
+:root[data-theme="dark"] .vm-info .vi-none { color: #9ba4b8; }
+.vm-info .vi-none { margin: 0; font-style: italic; }
+:root[data-theme="dark"] .cg-cap b small, :root[data-theme="dark"] .cg-cap small { color: #aab2c4; }
+:root[data-theme="dark"] .gal-chip.zero { opacity: .75; }
+
+:root[data-theme="dark"] .cg-cap b small, :root[data-theme="dark"] .cg-cap small { color: #bcc3d3; }
+:root[data-theme="dark"] .gal-chip.zero i { color: #a9b8d6; }

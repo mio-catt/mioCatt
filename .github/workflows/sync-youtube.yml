@@ -30,7 +30,6 @@ jobs:
     permissions:
       contents: write
     env:
-      TOOLS: character-site/tools
       DATA: character-site/data/characters.json
       BRANCH: ${{ github.event.repository.default_branch }}
       # 예약 실행은 항상 반영, 수동 실행은 '실제로 반영'을 켠 경우에만(그리고 기본 브랜치에서만)
@@ -43,15 +42,15 @@ jobs:
 
       - name: 도구 자체 검사(피드 처리·백업 도구)
         run: |
-          python3 "$TOOLS/test_sync_youtube.py"
-          python3 "$TOOLS/catalog_check.py" "$DATA"
+          python3 tests/tools/test_sync_youtube.py
+          python3 tools/deploy/catalog_check.py "$DATA"
 
       - name: 새 영상 확인
         id: sync
         shell: bash
         run: |
           set +e
-          if [ "$APPLY" = "true" ]; then python3 "$TOOLS/sync_youtube.py"; else python3 "$TOOLS/sync_youtube.py" --dry-run; fi
+          if [ "$APPLY" = "true" ]; then python3 tools/sync/sync_youtube.py; else python3 tools/sync/sync_youtube.py --dry-run; fi
           rc=$?
           echo "rc=$rc" >> "$GITHUB_OUTPUT"
           # 2 = 피드를 못 가져옴(일시적일 가능성이 커서 실패 메일을 만들지 않고 요약·경고로만 남김), 3/4 = 피드 형식 오류·카탈로그 오류(실패 처리)
@@ -67,7 +66,7 @@ jobs:
           git config user.name "nte-archive-bot"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for try in 1 2 3; do
-            python3 "$TOOLS/catalog_check.py" "$DATA"
+            python3 tools/deploy/catalog_check.py "$DATA"
             git add "$DATA"
             git commit -m "영상 모음 자동 반영(공식 유튜브 새 영상)"
             if git push origin "HEAD:${BRANCH}"; then
@@ -77,7 +76,7 @@ jobs:
             echo "푸시 실패($try/3): 최신 브랜치에서 다시 계산합니다"
             git fetch origin "$BRANCH"
             git reset --hard "origin/${BRANCH}"
-            python3 "$TOOLS/sync_youtube.py" || { echo "::warning::다시 계산하는 중 수집에 실패했어요(다음 실행에서 다시 시도)"; exit 0; }
+            python3 tools/sync/sync_youtube.py || { echo "::warning::다시 계산하는 중 수집에 실패했어요(다음 실행에서 다시 시도)"; exit 0; }
             if git diff --quiet -- "$DATA"; then echo "최신 브랜치에는 이미 반영돼 있어요"; exit 0; fi
           done
           echo "::error::3번 시도했지만 푸시하지 못했어요(다음 실행에서 다시 시도)"; exit 1

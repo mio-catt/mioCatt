@@ -1,0 +1,208 @@
+  function cmFrame() {
+    return '<h3>코멘트<small id="cm-n"></small><button type="button" class="cm-refresh" id="cm-refresh" aria-label="코멘트 새로고침"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg><span>새로고침</span></button></h3><div class="media-body"><p class="cm-note">이 캐릭터의 <b>평가·소감·후기</b>를 남겨 보세요. 닉네임은 ' + (CM.be === 'gh' || isStaticMode || !window.claude ? '이 브라우저마다' : '계정마다') + ' 자동으로 정해지는 <b>감정사#0000000</b> 형식이고, 글 내용은 암호화되어 서버에 저장돼요.' + (CM.be === 'gh' || isStaticMode || !window.claude ? ' 내가 쓴 글은 이 브라우저에서만 수정·삭제할 수 있어요(브라우저 데이터를 지우면 못 고쳐요).' : '') + '</p>' +
+      '<div id="cm-comp"></div><div class="cm-sort" id="cm-sort" role="group" aria-label="정렬"><button type="button" class="cm-sb" data-s="new">최신순</button><button type="button" class="cm-sb" data-s="old">오래된순</button>' + (CM.be === 'gh' ? '<button type="button" class="cm-sb" data-s="up">좋아요순</button><button type="button" class="cm-sb" data-s="down">싫어요순</button>' : '') + '</div><ul class="cm-list" id="cm-list"></ul><button type="button" class="cm-more" id="cm-more" hidden>더 보기</button></div>';
+  }
+  function cmMode() {
+    if (CM.failed) return 'off';
+    if (!CM.db) return 'wait';
+    if (!CM.uid) return 'off';
+    if (CM.can === false || CM.noWrite) return 'ro';
+    return 'rw';
+  }
+  function cmComp() {
+    var box = $('cm-comp'); if (!box) return; var mode = cmMode();
+    if (box.getAttribute('data-mode') === mode) { var me = $('cm-nick'); if (me && CM.uid) me.textContent = cmNick(CM.uid); return; }
+    box.setAttribute('data-mode', mode);
+    if (mode === 'rw') {
+      box.className = 'cm-comp';
+      box.innerHTML = '<textarea class="cm-ta" id="cm-ta" maxlength="' + CM_MAX + '" rows="3" placeholder="이 캐릭터에 대한 평가나 소감, 후기를 적어 주세요." aria-label="코멘트 내용"></textarea>' +
+        '<div class="cm-bar"><span class="cm-me">내 닉네임 <b id="cm-nick">' + esc(cmNick(CM.uid)) + '</b></span><span class="cm-cnt" id="cm-cnt">0 / ' + CM_MAX + '</span><button type="button" class="cm-go" id="cm-go" disabled>남기기</button></div><p class="cm-msg" id="cm-msg" role="status"></p>';
+    } else {
+      box.className = 'cm-comp';
+      box.innerHTML = '<p class="cm-note" style="margin:0">' + (mode === 'wait' ? '코멘트를 불러오는 중이에요…' : mode === 'ro'
+        ? '지금 계정으로는 코멘트를 읽기만 할 수 있어요. 남기려면 작성 권한(기여자 이상)이 필요해요.'
+        : (isStaticMode || !window.claude ? '코멘트는 준비 중이에요.' : '코멘트는 로그인한 상태로 이 페이지의 아티팩트 버전에서 열었을 때만 남길 수 있어요.')) + '</p>';
+    }
+  }
+  function cmFmt(t) {
+    var d = new Date(t); if (isNaN(d)) return '';
+    var z = function (n) { return (n < 10 ? '0' : '') + n; };
+    return d.getFullYear() + '.' + z(d.getMonth() + 1) + '.' + z(d.getDate()) + ' ' + z(d.getHours()) + ':' + z(d.getMinutes());
+  }
+  var CM_JAIL = '이 코멘트는 헤테로 시티의 경찰들에 의해 수감소로 끌려간 코멘트입니다.';
+  function cmTime(it) { return cmFmt(it.t) + (typeof it.e === 'number' ? ' · 수정 ' + cmFmt(it.e) : ''); }
+  function cmOne(r, t, root) {
+    var it = r.it, id = it.i, mine = CM.uid && r.u === CM.uid, vid = CM.uid ? CM.uid.slice(0, 12) : '', up = it.up || [], dn = it.dn || [];
+    var ed = mine && CM.editing === id && t != null, jailed = dn.length >= 10 && !CM.open[id], canW = CM.can !== false && !CM.noWrite && CM.uid;
+    if (it.g) return '<p class="cm-tx bad">삭제된 코멘트입니다.</p>';
+    var h = '<div class="cm-h"><b>' + esc(cmNick(r.u)) + '</b>' + (mine ? '<em>나</em>' : '') +
+      (mine && !ed && t != null && canW ? '<button type="button" class="cm-edit" data-i="' + esc(id) + '">수정</button>' : '') +
+      (mine && !ed ? '<button type="button" class="cm-del" data-u="' + esc(r.u) + '" data-i="' + esc(id) + '">삭제</button>' : '') +
+      '<time>' + esc(cmTime(it)) + '</time></div>';
+    if (jailed) return h + '<button type="button" class="cm-jail" data-i="' + esc(id) + '">' + CM_JAIL + '</button>';
+    if (ed) return h + '<textarea class="cm-ta" id="cm-ed" maxlength="' + CM_MAX + '" rows="3" aria-label="코멘트 수정">' + esc(CM.draft != null ? CM.draft : t) + '</textarea>' +
+      '<div class="cm-bar" style="margin-top:8px"><span class="cm-cnt" id="cm-ecnt"></span><span><button type="button" class="cm-del cm-ec">취소</button> <button type="button" class="cm-go cm-es" data-i="' + esc(id) + '" data-k="' + esc(it.k) + '">저장</button></span></div><p class="cm-msg" id="cm-emsg" role="status"></p>';
+    var f = '<div class="cm-ft">';
+    if (CM.be === 'gh') {
+      var my = up.indexOf(vid) >= 0 ? 'up' : dn.indexOf(vid) >= 0 ? 'down' : '';
+      f += '<button type="button" class="cm-vt' + (my === 'up' ? ' on' : '') + '" data-v="up" data-i="' + esc(id) + '"' + (mine || !canW ? ' aria-disabled="true" data-why="' + (mine ? 'mine' : 'off') + '"' : '') + ' aria-pressed="' + (my === 'up') + '">' + vtIc('up') + '<span>좋아요</span> <b>' + up.length + '</b></button>' +
+        '<button type="button" class="cm-vt' + (my === 'down' ? ' on' : '') + '" data-v="down" data-i="' + esc(id) + '"' + (mine || !canW ? ' aria-disabled="true" data-why="' + (mine ? 'mine' : 'off') + '"' : '') + ' aria-pressed="' + (my === 'down') + '">' + vtIc('down') + '<span>싫어요</span> <b>' + dn.length + '</b></button>';
+    }
+    if (canW) f += '<button type="button" class="cm-rp" data-i="' + esc(root) + '" data-n="' + (root !== id ? esc(cmNick(r.u)) : '') + '">답글</button>';
+    if (dn.length >= 10) f += '<button type="button" class="cm-jail re" data-i="' + esc(id) + '">다시 가리기</button>';
+    return h + '<p class="cm-tx' + (t == null ? ' bad' : '') + '">' + (t == null ? '복호화할 수 없는 코멘트예요.' : esc(t)) + '</p>' + f + '</div>';
+  }
+  function cmList(force) {
+    var box = $('cmtbox'), ul = $('cm-list'); if (!box || !ul || box.hidden) return;
+    cmComp();
+    if (!force && ((CM.editing && $('cm-ed')) || (CM.replyTo && $('cm-rp')))) return;
+    var cid = box.getAttribute('data-cid'), rows = [], byId = {}, kids = {}, roots = [];
+    Object.keys(CM.docs).forEach(function (u) { CM.docs[u].forEach(function (it) { if (it.k === cid) { var r = { u: u, it: it }; rows.push(r); byId[it.i] = r; } }); });
+    rows.forEach(function (r) { if (r.it.p && byId[r.it.p]) (kids[r.it.p] = kids[r.it.p] || []).push(r); else roots.push(r); });
+    Object.keys(kids).forEach(function (k) { kids[k].sort(function (a, b) { return a.it.t - b.it.t; }); });
+    var S = CM.sort, byT = function (a, b) { return b.it.t - a.it.t; };
+    roots.sort(S === 'old' ? function (a, b) { return a.it.t - b.it.t; } : S === 'up' ? function (a, b) { return ((b.it.up || []).length - (a.it.up || []).length) || byT(a, b); } : S === 'down' ? function (a, b) { return ((b.it.dn || []).length - (a.it.dn || []).length) || byT(a, b); } : byT);
+    Array.prototype.forEach.call(document.querySelectorAll('#cm-sort .cm-sb'), function (b) { var on = b.getAttribute('data-s') === S; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    var n = $('cm-n'); if (n) n.textContent = CM.ready ? ' ' + rows.filter(function (r) { return !r.it.g; }).length : '';
+    var more = $('cm-more'); if (more) { more.hidden = roots.length <= CM.shown; more.textContent = '더 보기 (' + (roots.length - CM.shown) + ')'; }
+    if (!CM.ready) { ul.innerHTML = CM.failed ? '' : '<li class="cm-empty">' + (CM.slow ? '서버에 아직 연결되지 않았어요. 잠시 뒤 다시 확인해 주세요.' : '불러오는 중…') + '</li>'; return; }
+    if (!roots.length) { ul.innerHTML = '<li class="cm-empty">아직 코멘트가 없어요. 첫 후기를 남겨 보세요!</li>'; return; }
+    var tok = ++CM.tok, vis = roots.slice(0, CM.shown), all = [];
+    vis.forEach(function (r) { all.push(r); (kids[r.it.i] || []).forEach(function (k) { all.push(k); }); });
+    Promise.all(all.map(function (r) { return r.it.g ? Promise.resolve('') : cmOpen(r.it); })).then(function (txt) {
+      if (tok !== CM.tok) return;
+      var T = {}; all.forEach(function (r, i) { T[r.it.i] = txt[i]; });
+      ul.innerHTML = vis.map(function (r) {
+        var mine = CM.uid && r.u === CM.uid, ks = kids[r.it.i] || [];
+        return '<li class="cm-it' + (mine ? ' mine' : '') + (r.it.g ? ' cm-gone' : '') + '">' + cmOne(r, T[r.it.i], r.it.i) +
+          (ks.length ? '<ul class="cm-rps">' + ks.map(function (k) { return '<li class="cm-it cm-re' + (CM.uid && k.u === CM.uid ? ' mine' : '') + '">' + cmOne(k, T[k.it.i], r.it.i) + '</li>'; }).join('') + '</ul>' : '') +
+          (CM.replyTo === r.it.i && CM.uid && !r.it.g ? '<div class="cm-rpf"><textarea class="cm-ta" id="cm-rp" maxlength="' + CM_MAX + '" rows="2" aria-label="답글 내용">' + esc(CM.rdraft || '') + '</textarea>' +
+            '<div class="cm-bar"><span class="cm-cnt" id="cm-rcnt"></span><span><button type="button" class="cm-del cm-rc">취소</button> <button type="button" class="cm-go cm-rs" data-i="' + esc(r.it.i) + '">등록</button></span></div><p class="cm-msg" id="cm-rmsg" role="status"></p></div>' : '') + '</li>';
+      }).join('');
+      var ta = $('cm-ed'); if (ta) { $('cm-ecnt').textContent = ta.value.length + ' / ' + CM_MAX; ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); }
+      var rp = $('cm-rp'); if (rp) { $('cm-rcnt').textContent = rp.value.length + ' / ' + CM_MAX; if (force) { rp.focus(); rp.setSelectionRange(rp.value.length, rp.value.length); } }
+    });
+  }
+  function cmUpdate(c) {
+    var b = $('cmtbox'); if (!b) return; b.hidden = !c;
+    if (!c) { b.innerHTML = ''; b.removeAttribute('data-cid'); return; }
+    cmStart();
+    if (b.getAttribute('data-cid') !== c.id) { b.setAttribute('data-cid', c.id); CM.shown = 20; CM.editing = null; CM.draft = null; b.innerHTML = cmFrame(); if (CM.be === 'gh' && CM.uid) ghLoad(c.id); }
+    cmList();
+  }
+  function cmSave(uid, items) {
+    CM.q = CM.q.then(function () { return CM.db.doc('comments/' + uid).set({ items: items }); }).then(function () { CM.docs[uid] = items; if (uid === CM.uid) CM.pendingMine = items; });
+    return CM.q;
+  }
+  function vtIc(d) { // 좋아요(엄지 위) / 싫어요(엄지 아래) 공통 아이콘
+    return '<svg class="vt-ic' + (d === 'down' ? ' dn' : '') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11v9H4v-9zM7 11l4-8c1.500 0 2.500 1 2.200 2.600L12.700 9H19a2 2 0 0 1 2 2.300l-1.200 7A2 2 0 0 1 17.800 20H7"/></svg>';
+  }
+  function cmFlash(el, msg) {
+    var ft = el.closest('.cm-ft') || el.parentNode, old = ft.querySelector('.cm-vmsg'); if (old) old.remove();
+    var sp = document.createElement('span'); sp.className = 'cm-vmsg'; sp.setAttribute('role', 'status'); sp.textContent = msg; ft.appendChild(sp);
+    setTimeout(function () { if (sp.parentNode) sp.parentNode.removeChild(sp); }, 4500);
+  }
+  function cmVoteMsg(e) {
+    if (e && e.code === 'http') {
+      var er = e.err;
+      return er === 'self_vote' ? '내 코멘트에는 투표할 수 없어요.' : er === 'gone' ? '이미 삭제된 코멘트예요.' : (er === 'not_found' || e.status === 404) ? '코멘트 서버가 아직 새 버전이 아니에요. (Cloudflare worker.js를 다시 배포해야 해요)' : e.status === 429 ? '요청이 너무 많아요. 잠시 뒤 다시 눌러 주세요.' : '투표하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+    }
+    return '코멘트 서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+  }
+  function cmErr(e, mid) {
+    var m = $(mid || 'cm-msg'), code = e && e.code;
+    if (code === 'invalid_argument') { CM.noWrite = true; cmComp(); return; }
+    if (code === 'http') {
+      var msg = { too_fast: '잠시 뒤에 다시 남겨 주세요.', not_yours: '내가 쓴 코멘트만 고치거나 지울 수 있어요.', gone: '이미 삭제된 코멘트예요.', full: '이 캐릭터의 코멘트가 가득 찼어요.', self_vote: '내 코멘트에는 투표할 수 없어요.', bad_item: '내용을 저장할 수 없어요. 다시 시도해 주세요.' }[e.err];
+      if (m) { m.className = 'cm-msg'; m.textContent = msg || (e.status === 429 ? '요청이 너무 많아요. 잠시 뒤 다시 시도해 주세요.' : '코멘트 서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.'); }
+      return;
+    }
+    if (m) { m.className = 'cm-msg'; m.textContent = code === 'quota_exceeded' ? '저장 공간이 가득 차서 지금은 남길 수 없어요.' : code === 'resource_exhausted' ? '요청이 너무 많아요. 잠시 뒤 다시 시도해 주세요.' : '저장에 실패했어요. 잠시 뒤 다시 시도해 주세요.'; }
+  }
+  $('cmtbox').addEventListener('input', function (e) {
+    if (e.target && e.target.id === 'cm-rp') { CM.rdraft = e.target.value; $('cm-rcnt').textContent = e.target.value.length + ' / ' + CM_MAX; return; }
+    if (e.target && e.target.id === 'cm-ed') { CM.draft = e.target.value; $('cm-ecnt').textContent = e.target.value.length + ' / ' + CM_MAX; return; }
+    if (e.target && e.target.id === 'cm-ta') { var v = e.target.value; $('cm-cnt').textContent = v.length + ' / ' + CM_MAX; $('cm-go').disabled = !v.trim(); }
+  });
+  $('cmtbox').addEventListener('click', function (e) {
+    var t = e.target.closest ? e.target : null; if (!t) return;
+    var cid = $('cmtbox').getAttribute('data-cid');
+    if (t.id === 'cm-more') { CM.shown += 20; cmList(); return; }
+    var rf = t.closest('#cm-refresh');
+    if (rf) {
+      if (rf.disabled) return; rf.disabled = true; rf.classList.add('spin');
+      var fin = function (ok) { setTimeout(function () { rf.disabled = false; rf.classList.remove('spin'); var sp = rf.querySelector('span'); if (sp) { sp.textContent = ok === false ? '실패, 다시' : '새로고침'; } }, 500); };
+      if (CM.be === 'gh' && CM.uid) ghLoad(cid, true, fin); else { cmList(); fin(true); }
+      return;
+    }
+    if (t.id === 'cm-go') {
+      var ta = $('cm-ta'), msg = $('cm-msg'), text = ta.value.replace(/\r\n/g, '\n').trim();
+      if (!text || !CM.db || !CM.uid) return;
+      if (text.length > CM_MAX) text = text.slice(0, CM_MAX);
+      var wait = 8000 - (Date.now() - CM.last);
+      if (wait > 0) { msg.className = 'cm-msg'; msg.textContent = Math.ceil(wait / 1000) + '초 뒤에 다시 남길 수 있어요.'; return; }
+      var mine = (CM.docs[CM.uid] || []).slice();
+      if (mine.length && mine[mine.length - 1].k === cid && CM.plain[mine[mine.length - 1].i + '.' + mine[mine.length - 1].v] === text) { msg.className = 'cm-msg'; msg.textContent = '방금 남긴 내용과 같아요.'; return; }
+      t.disabled = true; ta.disabled = true; CM.last = Date.now();
+      var id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      cmSeal(text, id, cid).then(function (s) {
+        CM.plain[id + '.' + s.v] = text;
+        return cmAdd(cid, { i: id, k: cid, t: Date.now(), v: s.v, d: s.d });
+      }).then(function () {
+        ta.value = ''; ta.disabled = false; $('cm-cnt').textContent = '0 / ' + CM_MAX; msg.className = 'cm-msg ok'; msg.textContent = '코멘트를 남겼어요.'; cmList();
+      }, function (er) { ta.disabled = false; t.disabled = !ta.value.trim(); CM.last = 0; cmErr(er); });
+      return;
+    }
+    var sb = t.closest('.cm-sb');
+    if (sb) { CM.sort = sb.getAttribute('data-s'); CM.shown = 20; cmList(true); return; }
+    var jl = t.closest('.cm-jail');
+    if (jl) { var jid = jl.getAttribute('data-i'); CM.open[jid] = !CM.open[jid]; cmList(true); return; }
+    var vt = t.closest('.cm-vt');
+    if (vt) {
+      if (vt.getAttribute('aria-disabled') === 'true') { cmFlash(vt, vt.getAttribute('data-why') === 'mine' ? '내 코멘트에는 투표할 수 없어요.' : '지금은 투표할 수 없어요.'); return; }
+      if (!CM.uid || vt.classList.contains('busy')) return;
+      var vi = vt.getAttribute('data-i'), vd = vt.getAttribute('data-v'), vit = ((CM.cache[cid] || []).filter(function (x) { return x.i === vi; }))[0] || {}, vm = CM.uid.slice(0, 12);
+      var cur = (vit.up || []).indexOf(vm) >= 0 ? 'up' : (vit.dn || []).indexOf(vm) >= 0 ? 'down' : '';
+      vt.classList.add('busy');
+      cmVote(cid, vi, cur === vd ? 'none' : vd).then(function () { cmList(true); }, function (er) { vt.classList.remove('busy'); cmFlash(vt, cmVoteMsg(er)); });
+      return;
+    }
+    var rpb = t.closest('.cm-rp');
+    if (rpb) { CM.replyTo = rpb.getAttribute('data-i'); CM.editing = null; CM.draft = null; CM.rdraft = rpb.getAttribute('data-n') ? '@' + rpb.getAttribute('data-n') + ' ' : ''; cmList(true); return; }
+    if (t.closest('.cm-rc')) { CM.replyTo = null; CM.rdraft = null; cmList(true); return; }
+    var rs = t.closest('.cm-rs');
+    if (rs) {
+      var rta = $('cm-rp'), rm = $('cm-rmsg'), rt = rta.value.replace(/\r\n/g, '\n').trim(), rroot = rs.getAttribute('data-i');
+      if (!rt || !CM.db || !CM.uid) { if (rm) { rm.className = 'cm-msg'; rm.textContent = '내용을 입력해 주세요.'; } return; }
+      if (rt.length > CM_MAX) rt = rt.slice(0, CM_MAX);
+      var rw = 8000 - (Date.now() - CM.last); if (rw > 0) { rm.className = 'cm-msg'; rm.textContent = Math.ceil(rw / 1000) + '초 뒤에 다시 남길 수 있어요.'; return; }
+      rs.disabled = true; rta.disabled = true; CM.last = Date.now();
+      var rid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+      cmSeal(rt, rid, cid).then(function (sl) { CM.plain[rid + '.' + sl.v] = rt; return cmAdd(cid, { i: rid, k: cid, t: Date.now(), v: sl.v, d: sl.d, p: rroot }); })
+        .then(function () { CM.replyTo = null; CM.rdraft = null; cmList(true); }, function (er) { rs.disabled = false; rta.disabled = false; CM.last = 0; cmErr(er, 'cm-rmsg'); });
+      return;
+    }
+    var ed = t.closest('.cm-edit');
+    if (ed) { CM.editing = ed.getAttribute('data-i'); CM.draft = null; CM.replyTo = null; cmList(true); return; }
+    if (t.closest('.cm-ec')) { CM.editing = null; CM.draft = null; cmList(true); return; }
+    var es = t.closest('.cm-es');
+    if (es) {
+      var eta = $('cm-ed'), em = $('cm-emsg'), eid = es.getAttribute('data-i'), ek = es.getAttribute('data-k'), nt = eta.value.replace(/\r\n/g, '\n').trim();
+      if (!nt) { em.className = 'cm-msg'; em.textContent = '내용을 입력해 주세요.'; return; }
+      if (nt.length > CM_MAX) nt = nt.slice(0, CM_MAX);
+      var old = (CM.docs[CM.uid] || []).filter(function (x) { return x.i === eid; })[0];
+      if (!old || !CM.db || !CM.uid) return;
+      es.disabled = true; eta.disabled = true;
+      cmSeal(nt, eid, ek).then(function (sl) {
+        var nw = Object.assign({}, old, { v: sl.v, d: sl.d, e: Date.now() }); // 답글의 부모(p)·투표 등 나머지 필드는 그대로 보존
+        CM.plain[nw.i + '.' + nw.v] = nt; return cmReplace(ek, eid, nw);
+      }).then(function () { CM.editing = null; CM.draft = null; cmList(true); },
+        function (er) { es.disabled = false; eta.disabled = false; var m = $('cm-emsg'); if (er && er.code === 'invalid_argument') { CM.noWrite = true; CM.editing = null; cmComp(); cmList(); } else if (m) { m.className = 'cm-msg'; m.textContent = '수정에 실패했어요. 잠시 뒤 다시 시도해 주세요.'; } });
+      return;
+    }
+    var del = t.closest('.cm-del'); if (!del) return;
+    if (!del.classList.contains('ask')) { del.classList.add('ask'); del.textContent = '정말 삭제?'; setTimeout(function () { if (del.isConnected) { del.classList.remove('ask'); del.textContent = '삭제'; } }, 3000); return; }
+    var u = del.getAttribute('data-u'), i = del.getAttribute('data-i'); if (!CM.db) return;
+    del.disabled = true;
+    cmRemove(cid, u, i).then(cmList, function (er) { del.disabled = false; cmErr(er); });
+  });

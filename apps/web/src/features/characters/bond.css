@@ -1,0 +1,26 @@
+/* 인연 대사 */
+.bd-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.bd-card { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid #cdd1d9; background: #f4f5f8; color: #292d36; font: inherit; font-weight: 700; cursor: pointer; text-align: left; }
+.bd-card .sk-ic { width: 34px; height: 34px; }
+.bd-card.on { border-color: #2a2b30; background: #fff; box-shadow: 0 0 0 2px #2a2b30 inset; }
+.bd-tabs { display: flex; gap: 6px; margin: 12px 0 8px; padding: 4px; border-radius: 999px; background: #dfe2e8; }
+.bd-tabs button { flex: 1; border: 0; border-radius: 999px; padding: 7px 0; background: none; font: inherit; font-weight: 700; color: #484d59; cursor: pointer; }
+.bd-tabs button.on { background: #2a2b30; color: #fff; }
+.bd-list { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.bd-tabs + .bd-list { margin-top: 0; }
+.bd-list li { padding: 10px 12px; border-radius: 12px; background: #f4f5f8; border: 1px solid #cdd1d9; }
+.bd-list li b { display: block; font-size: .92rem; margin-bottom: 2px; }
+.bd-list li p { margin: 0; font-size: .9rem; line-height: 1.55; }
+.bd-list button.bd-line { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid #cdd1d9; background: #f4f5f8; color: #292d36; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
+.bd-line svg { width: 16px; height: 16px; flex: none; }
+.bd-line.on { background: #2a2b30; color: #fff; border-color: #2a2b30; }
+.bd-say { margin-top: 12px; border-radius: 14px; border: 1px solid #cdd1d9; background: #fff; padding: 10px 12px 12px; }
+.bd-say b { display: inline-block; padding: 3px 12px; border-radius: 999px; background: #2a2b30; color: #fff; font-size: .82rem; margin-bottom: 8px; }
+.bd-say p { margin: 0; font-size: .92rem; line-height: 1.6; white-space: pre-line; }
+.bd-say.bd-pc .bd-role { margin-top: 12px; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--pc); border-left-width: 5px; background: color-mix(in srgb, var(--pc) 16%, transparent); font-weight: 700; }
+.bd-list li.bd-mis { display: flex; flex-direction: column; gap: 6px; }
+.bd-mis .bd-mt { font-weight: 700; font-size: .92rem; line-height: 1.5; }
+.bd-mis .bd-ml { align-self: flex-end; font-size: .72rem; color: #6a7080; }
+.bd-cv { margin: 10px 0 0; font-size: .8rem; color: #6a7080; }
+.bd-none { margin: 12px 0 0; color: #6a7080; }
+

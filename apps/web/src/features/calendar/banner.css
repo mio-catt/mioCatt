@@ -1,0 +1,35 @@
+/* ===== 소식 배너 (캐릭터 목록 위) ===== */
+.bn { position: relative; margin: 0 0 22px; border-radius: 14px; overflow: hidden; background: #0b1224; border: 1px solid var(--line); isolation: isolate; }
+.bn-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+.bn-track::-webkit-scrollbar { display: none; }
+.bn-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; position: relative; display: flex; align-items: center; gap: 16px; min-height: 124px; padding: 18px 22px 30px; color: #fff; text-decoration: none; background: linear-gradient(115deg, var(--b1, #12304f), var(--b2, #0b1224)); }
+.bn-slide::after { content: ""; position: absolute; top: 0; right: 0; bottom: 0; width: 38%; background: repeating-linear-gradient(135deg, rgba(255,255,255,.05) 0 8px, transparent 8px 16px); clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%); pointer-events: none; z-index: -1; }
+.bn-t0 { --b1: #0f3d5e; --b2: #101a33; } .bn-t1 { --b1: #5a1445; --b2: #17142f; } .bn-t2 { --b1: #17476a; --b2: #0d1a2c; } .bn-t3 { --b1: #3a2c63; --b2: #121730; }
+.bn-th { --b1: #8a1f2b; --b2: #2a0f1c; }
+.bn-hot { box-shadow: inset 0 0 0 2px rgba(255,120,110,.75); }
+.bn-hot .bn-tag { background: #ff4d4f; border-color: #ffb3a8; color: #fff; display: inline-flex; align-items: center; gap: 5px; box-shadow: 0 0 0 0 rgba(255,77,79,.7); animation: bnPulse 1.6s ease-out infinite; }
+.bn-hot .bn-bolt { font-style: normal; width: 14px; height: 14px; border-radius: 50%; background: #fff; color: #d62839; font-size: .68rem; line-height: 14px; text-align: center; font-weight: 900; }
+.bn-hot .bn-sub b { color: #ffd8d2; }
+@keyframes bnPulse { 0% { box-shadow: 0 0 0 0 rgba(255,77,79,.65); } 70% { box-shadow: 0 0 0 9px rgba(255,77,79,0); } 100% { box-shadow: 0 0 0 0 rgba(255,77,79,0); } }
+@media (prefers-reduced-motion: reduce) { .bn-hot .bn-tag { animation: none; } }
+.bn-txt { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.bn-tag { align-self: flex-start; padding: 2px 10px; border-radius: 999px; font-size: .74rem; font-weight: 700; letter-spacing: .02em; background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.28); }
+.bn-title { margin: 0; font-size: clamp(1.1rem, 4.4vw, 1.5rem); font-weight: 700; line-height: 1.25; letter-spacing: -.02em; text-wrap: balance; }
+.bn-sub { margin: 0; font-size: .86rem; line-height: 1.5; color: rgba(255,255,255,.82); }
+.bn-sub b { color: #7ff3ff; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bn-art { flex: none; width: 92px; height: 92px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); }
+.bn-art img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.bn-ctl { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; justify-content: center; align-items: center; gap: 8px; pointer-events: none; }
+.bn-dot { pointer-events: auto; position: relative; width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: rgba(255,255,255,.4); cursor: pointer; transition: width .25s, background .25s; }
+.bn-dot::after { content: ""; position: absolute; top: -8px; right: -5px; bottom: -8px; left: -5px; }
+.bn-dot.on { width: 22px; background: #fff; }
+.bn-arrow { position: absolute; top: 50%; width: 34px; height: 34px; margin-top: -17px; border: 0; border-radius: 50%; background: rgba(8,12,24,.6); color: #fff; font-size: 1.3rem; line-height: 1; cursor: pointer; display: none; z-index: 2; }
+.bn-arrow.l { left: 10px; } .bn-arrow.r { right: 10px; }
+@media (hover: hover) and (min-width: 700px) { .bn-arrow { display: block; } .bn:not(:hover) .bn-arrow { opacity: 0; } .bn-arrow { transition: opacity .2s; } }
+@media (min-width: 700px) { .bn-slide { min-height: 150px; padding: 22px 64px 34px; } .bn-art { width: 108px; height: 108px; } }
+@media (max-width: 380px) { .bn-art { display: none; } }
+.bn-prog { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: rgba(255,255,255,.18); z-index: 2; }
+.bn-prog i { display: block; height: 100%; width: 0; background: #5cfffe; }
+.bn.run .bn-prog i { animation: bnp var(--bn-ms, 6000ms) linear forwards; }
+@keyframes bnp { from { width: 0; } to { width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .bn.run .bn-prog i { animation: none; } .bn-track { scroll-behavior: auto; } }

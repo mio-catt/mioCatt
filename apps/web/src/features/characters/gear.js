@@ -1,0 +1,149 @@
+  // ── 아크 · 콘솔 (각성 위) ──
+  // 캐릭터 데이터(모두 선택): arkInfo = { name, image, level:'80/80', stars:6, stats:[{label,value}], effectName:'아크 효과 이름', effects:[{title, text}] }
+  //                          consoleInfo = { name, image, level:'진급 등 부제', stats:[{label,value}], effectName:'세트 효과 이름', effects:[{title, text}] }
+  // (※ 기존 ark 필드는 필터용 '아크' 분류라서 이름을 따로 썼어요.)
+  var GRI = {
+    ark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="12" height="16" rx="2"/><path d="M9 21h10a1 1 0 0 0 1-1V8M9 7h4M9 11h4"/></svg>',
+    console: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><rect x="8.500" y="5" width="7" height="7" rx="1"/><circle cx="12" cy="16.500" r="1.800"/></svg>'
+  };
+  // 나무위키 기반 정리형: arkInfo = { items:[{tier,name,text}] }, consoleInfo = { trait, traitText, rows:[{label,value}], tips:[문단] }
+  var CGRID = {
+    '메인 딜러': ['##.##', '#####', '#####', '.###.', '.###.'],
+    '서브 딜러': ['.####', '#####', '###.#', '##..#', '####.'],
+    '버프형': ['####.', '####.', '##.##', '.####', '.####'],
+    '생존형': ['.....', '#####', '#####', '#####', '#####']
+  };
+  var OPT_IC = { '음속 블루 고슴도치': 'efficiency', '잃어버린 빛': 'cosmos', '숲속 반딧불의 마음': 'nature', '디아볼로스': 'chaos', '스트리트 복서': 'lakshana', '진홍: 쌍둥이 나비': 'incantation', '악마의 피: 저주': 'psyche', '왕국 수호자': 'shield', '티아의 심야 선술집': 'heal' };
+  function optChips(val, pc) {
+    return String(val || '').split('/').map(function (grp) {
+      return '<span class="opt-g">' + grp.split(',').map(function (t) {
+        t = t.trim(); if (!t) return '';
+        var k = OPT_IC[t];
+        return '<span class="opt-c">' + (k ? '<i class="opt-i oi-' + k + '" aria-hidden="true"></i>' : '') + esc(t) + '</span>';
+      }).join('') + '</span>';
+    }).join('<span class="opt-s">/</span>');
+  }
+  // 나무위키 「이환/콘솔」 배치 유형: 7×7 콘솔 칸(# = 드라이브 장착 가능)과 유형별 캐릭터
+  var CTYPE = {
+    1: { g: ['.......', '.##.##.', '.#####.', '.#####.', '..###..', '..###..', '.......'], n: ['사키리', '아들러', '하니엘', '호토리', '일로이', 'Exe'] },
+    2: { g: ['.......', '..####.', '.#####.', '.###.#.', '.##..#.', '.####..', '.......'], n: ['민트', '백장', '스키아', '치즈', '카오스', '잔홍', '링코'] },
+    3: { g: ['.......', '.####..', '.####..', '.##.##.', '..####.', '..####.', '.......'], n: ['제로', '다포딜', '우미츠키', '파디아', '하토르'] },
+    4: { g: ['.......', '.......', '.#####.', '.#####.', '.#####.', '.#####.', '.......'], n: ['구원', '에드가', '나나리', '라크리모사', '신쿠'] }
+  };
+  var CROLE = { '메인 딜러': 1, '서브 딜러': 2, '버프형': 3, '생존형': 4 };
+  function consoleType(c) {
+    var nm = c && c.name, t, guess = false;
+    for (t in CTYPE) if (CTYPE[t].n.indexOf(nm) >= 0) return { t: +t, guess: false };
+    var roles = [];
+    if (c && Array.isArray(c.positions) && CROLE[c.positions[0]]) roles.push(c.positions[0]);
+    ((c && c.positionText) || []).forEach(function (x) {
+      x = String(x);
+      if (/버프형$/.test(x)) roles.push('버프형'); else if (/^생존형$/.test(x)) roles.push('생존형'); else if (/^메인 딜러형$/.test(x)) roles.push('메인 딜러'); else if (/^서브 딜러형$/.test(x)) roles.push('서브 딜러');
+    });
+    return roles.length ? { t: CROLE[roles[0]], guess: true } : null;
+  }
+  function consoleGrid(c) {
+    var ty = consoleType(c);
+    if (!ty) return '';
+    var d = CTYPE[ty.t], pc = (typeof EMV !== 'undefined' && EMV[c.element]) || '#6a7080', cells = '';
+    for (var r = 0; r < 7; r++) for (var q = 0; q < 7; q++) cells += '<rect class="cg-c' + (d.g[r].charAt(q) === '#' ? ' on' : '') + '" x="' + (q * 20 + 2) + '" y="' + (r * 20 + 2) + '" width="17" height="17" rx="3.500"/>';
+    var chips = d.n.map(function (n) {
+      var o = store.filter(function (x) { return x.name === n; })[0];
+      var me = n === c.name;
+      return o && !me ? '<a class="cg-chip" href="#character-' + esc(o.id) + '">' + esc(n) + '</a>' : '<span class="cg-chip' + (me ? ' me' : '') + '">' + esc(n) + '</span>';
+    }).join('');
+    return '<div class="cg-wrap cg7" style="--pc:' + pc + '"><div class="cg-one"><svg class="cg-svg" viewBox="0 0 144 144" role="img" aria-label="배치 유형 ' + ty.t + ' 콘솔 칸"><title>배치 유형 ' + ty.t + '</title>' + cells + '</svg><div class="cg-cap"><b>배치 유형 ' + ty.t + (ty.guess ? ' <small>(포지션 기준 추정)</small>' : '') + '</b><span>콘솔 드라이브 장착 가능 칸</span><div class="cg-chips">' + chips + '</div></div></div></div>';
+  }
+  // 카트리지 조합 시너지(필수 드라이브 형태): 1 = 블록, . = 빈칸
+  var CART_SYN = {
+    '음속 블루 고슴도치': { label: 'Ⅲ형 드라이브 ×4 (3칸)', shapes: [['1.', '11'], ['11', '1.'], ['11', '.1'], ['.1', '11']] },
+    '숲속 반딧불의 마음': { label: 'Ⅱ형(2칸) · Ⅲ형(3칸)×2 · Ⅳ형(4칸)', shapes: [['11'], ['1', '1', '1'], ['1.', '11'], ['.1', '11', '1.']] }
+  };
+  // 배치 그리드: g = 그 외 블록, . = 장착 불가 칸, 숫자 = 같은 숫자끼리 한 드라이브(시너지 필수 블록)
+  function pieceGrid(rows, sz, cls) {
+    var R = rows.length, C = rows[0].length, sw = cls === 'sm' ? 1.2 : 2, h = sw / 2, fill = '', line = '', inner = '';
+    var at = function (rr, qq) { return rr >= 0 && rr < R && qq >= 0 && qq < C ? rows[rr].charAt(qq) : '.'; };
+    for (var r = 0; r < R; r++) for (var q = 0; q < C; q++) {
+      var ch = rows[r].charAt(q), x = q * sz, y = r * sz;
+      if (ch === '.') { if (cls !== 'sm') fill += '<rect x="' + (x + 1.5) + '" y="' + (y + 1.5) + '" width="' + (sz - 3) + '" height="' + (sz - 3) + '" fill="#ece6ec"/>'; continue; }
+      var num = /\d/.test(ch), st = num ? '#8a5415' : '#6f6a74';
+      fill += '<rect x="' + x + '" y="' + y + '" width="' + (sz + .6) + '" height="' + (sz + .6) + '" fill="' + (num ? '#e9a32f' : '#928e96') + '"/>';
+      var ln = function (ax, ay, bx, by) { line += '<path d="M' + ax + ' ' + ay + 'L' + bx + ' ' + by + '" stroke="' + st + '"/>'; };
+      var same = function (rr, qq) { return num ? at(rr, qq) === ch : false; };
+      if (num && same(r, q + 1)) inner += '<path d="M' + (x + sz) + ' ' + y + 'L' + (x + sz) + ' ' + (y + sz) + '"/>';
+      if (num && same(r + 1, q)) inner += '<path d="M' + x + ' ' + (y + sz) + 'L' + (x + sz) + ' ' + (y + sz) + '"/>';
+      if (!same(r - 1, q)) ln(x, y, x + sz, y);
+      if (!same(r + 1, q)) ln(x, y + sz, x + sz, y + sz);
+      if (!same(r, q - 1)) ln(x, y, x, y + sz);
+      if (!same(r, q + 1)) ln(x + sz, y, x + sz, y + sz);
+    }
+    return '<svg class="pg ' + (cls || '') + '" width="' + (C * sz + sw) + '" height="' + (R * sz + sw) + '" viewBox="' + (-h) + ' ' + (-h) + ' ' + (C * sz + sw) + ' ' + (R * sz + sw) + '" role="img" aria-hidden="true">' + fill + '<g fill="none" stroke="#b87a1e" stroke-width="' + (cls === 'sm' ? .7 : 1) + '" shape-rendering="crispEdges">' + inner + '</g><g fill="none" stroke-width="' + sw + '" stroke-linecap="square" shape-rendering="crispEdges">' + line + '</g></svg>';
+  }
+  function synHtml(cart, syn) {
+    syn = syn || CART_SYN[cart];
+    if (!syn) return '<div class="syn-h"><b>조합 시너지</b><span>아직 공개되지 않았어요</span></div>';
+    return '<div class="syn-h"><b>조합 시너지</b><span>' + esc(syn.label) + '</span></div><div class="syn-shapes">' + syn.shapes.map(function (sh) { return pieceGrid(sh.map(function (rw) { return rw.replace(/1/g, '1'); }), 11, 'sm'); }).join('') + '</div>';
+  }
+  function layoutHtml(lays) {
+    if (!Array.isArray(lays) || !lays.length) return '';
+    return '<div class="syn-h"><b>추천 배치</b><span class="lg"><i class="o"></i>시너지 필요 블록 <i class="g"></i>그 외 블록 <i class="x"></i>장착 불가 칸</span></div><div class="lay-row">' + lays.map(function (l) {
+      return '<figure class="lay">' + pieceGrid(l.rows, 26, '') + '<figcaption>' + esc(l.name || '배치') + '</figcaption></figure>';
+    }).join('') + '</div>';
+  }
+  function gearNew(kind, title, d, c) {
+    var out = '<h3>' + title + '</h3><div class="media-body gr-body">';
+    if (kind === 'ark') {
+      out += '<div class="gr-list">' + d.items.map(function (x) {
+        var tr = x.tier ? String(x.tier) : '';
+        return '<div class="gr-card' + (x.own ? ' own' : ' common') + '"><div class="ark-row">' + arkIcon(x.name) + '<div class="ark-main"><div class="gr-ch">' + (tr ? '<span class="gr-tier t-' + esc(tr.charAt(0)) + '">' + esc(tr) + '</span>' : '') + arkTypeIcon(x.name) + '<b>' + esc(x.name || '') + '</b>' + (x.rank ? '<span class="gr-rank" title="아카라이브 추천 순위">추천 ' + x.rank + '순위</span>' : '') + '</div>' +
+          ((x.text || x.flavor) ? '<div class="ark-tx">' + (x.text ? '<p>' + esc(x.text) + '</p>' : '') + (x.flavor ? '<p class="ark-flv">' + esc(x.flavor) + '</p>' : '') + '</div>' : '') + '</div><span class="ark-tags">' + (x.own ? '<span class="gr-own" title="이 캐릭터 전용 아크">★ 전용</span>' : (x.pct ? '<span class="gr-pct" title="전용 아크 대비 효율">' + esc(x.pct) + '</span>' : '') + '<span class="gr-com">공용·대체</span>') + '</span></div></div>';
+      }).join('') + '</div>' + (d.items.some(function (x) { return x.pct; }) ? '<p class="gr-note">전용 아크 = 100% 기준 · 수치가 확인된 대체 아크만 효율순으로 표기</p>' : '');
+    } else {
+      out += consoleGrid(c);
+      if (d.trait || d.traitText) out += '<div class="gr-trait"><span class="gr-tag">콘솔 특성</span>' + (d.trait ? '<b>' + esc(d.trait) + '</b>' : '') + (d.traitText ? '<p>' + esc(d.traitText) + '</p>' : '') + '</div>';
+      var pcv = (typeof EMV !== 'undefined' && c && EMV[c.element]) || '#6a7080', LB = { '메인 옵션': '주속성', '부옵션': '부속성' };
+      var rowOf = function (lb) { return (d.rows || []).filter(function (x) { return x && x.label === lb && x.value; })[0]; };
+      var sets = Array.isArray(d.sets) ? d.sets.filter(function (x) { return x && x.cartridge; }) : [], shared = null;
+      if (!sets.length) {
+        var cr = rowOf('카트리지'), mr = rowOf('메인 옵션'), sr = rowOf('부옵션');
+        if (cr) {
+          var cs = String(cr.value).split('/').map(function (x) { return x.trim(); }).filter(Boolean);
+          var ms = mr ? String(mr.value).split('/').map(function (x) { return x.trim(); }) : [], ss = sr ? String(sr.value).split('/').map(function (x) { return x.trim(); }) : [];
+          if (cs.length === 1) sets = [{ cartridge: cs[0], main: mr ? mr.value : '', sub: sr ? sr.value : '' }];
+          else if ((ms.length === cs.length || ms.length === 1) && (ss.length === cs.length || ss.length === 1)) sets = cs.map(function (x, i) { return { cartridge: x, main: ms[ms.length === 1 ? 0 : i] || '', sub: ss[ss.length === 1 ? 0 : i] || '' }; });
+          else { sets = cs.map(function (x) { return { cartridge: x }; }); shared = { main: mr ? mr.value : '', sub: sr ? sr.value : '' }; }
+        }
+      }
+      var others = (d.rows || []).filter(function (x) { return x && x.value && !/^(카트리지|메인 옵션|부옵션)$/.test(x.label || ''); });
+      if (shared) out += '<ul class="gr-stats gr-rows" style="--pc:' + pcv + '"><li><span>주속성</span><b>' + esc(shared.main || '-') + '</b></li><li><span>부속성</span><b>' + esc(shared.sub || '-') + '</b></li></ul>';
+      if (sets.length) out += '<div class="gr-sets" style="--pc:' + pcv + '">' + sets.map(function (st) {
+        return '<div class="gr-set"><ul class="gr-stats gr-rows"><li><span>카트리지</span><b class="opt-b">' + optChips(st.cartridge) + '</b></li>' + (shared ? '' : '<li><span>주속성</span><b>' + esc(st.main || '-') + '</b></li><li><span>부속성</span><b>' + esc(st.sub || '-') + '</b></li>') + '</ul>' + synHtml(st.cartridge, st.syn) + layoutHtml(st.layouts) + '</div>';
+      }).join('') + '</div>';
+      if (others.length) out += '<ul class="gr-stats gr-rows" style="--pc:' + pcv + '">' + others.map(function (x) { return '<li><span>' + esc(LB[x.label] || x.label || '') + '</span><b>' + esc(x.value) + '</b></li>'; }).join('') + '</ul>';
+      var tips = (d.tips || []).filter(Boolean);
+      if (tips.length) out += '<div class="gr-fx gr-tips"><h5>운용 메모</h5>' + tips.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div>';
+      if (d.source) out += '<p class="gr-note">' + esc(d.source) + '</p>';
+    }
+    return out + '</div>';
+  }
+  function gearHtml(kind, title, c) {
+    var d = c[kind === 'ark' ? 'arkInfo' : 'consoleInfo'];
+    d = d && typeof d === 'object' ? d : {};
+    var has = d.name || d.image || (d.stats && d.stats.length) || (d.effects && d.effects.length);
+    if ((Array.isArray(d.items) && d.items.length) || (Array.isArray(d.rows) && d.rows.length)) return gearNew(kind, title, d, c);
+    var out = '<h3>' + title + '</h3><div class="media-body">';
+    if (!has) return out + '<p class="media-empty">아직 공개되지 않았어요.</p></div>';
+    var img = safeUrl(d.image), n = Math.max(0, Math.min(6, parseInt(d.stars, 10) || 0));
+    out += '<div class="gr-top"><div class="gr-pic">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(d.name || title) + '" loading="lazy">' : GRI[kind]) + '</div><div class="gr-hd"><h4>' + esc(d.name || title) + '</h4>' +
+      (d.level ? '<p>' + (kind === 'ark' ? 'Lv. ' : '') + esc(d.level) + '</p>' : '') + (n ? '<p class="gr-star" aria-label="' + n + '성">' + '★'.repeat(n) + '</p>' : '') + '</div></div>';
+    var st = Array.isArray(d.stats) ? d.stats.filter(function (x) { return x && (x.label || x.value); }) : [];
+    if (st.length) out += '<ul class="gr-stats">' + st.map(function (x) { return '<li><span>' + esc(x.label || '') + '</span><b>' + esc(x.value || '') + '</b></li>'; }).join('') + '</ul>';
+    var fx = Array.isArray(d.effects) ? d.effects.filter(function (x) { return x && (x.title || x.text); }) : [];
+    if (fx.length || d.effectName) out += '<div class="gr-fx"><h5>' + (kind === 'ark' ? '아크 효과' : '콘솔 효과') + (d.effectName ? ' · ' + esc(d.effectName) : '') + '</h5>' +
+      fx.map(function (x) { return '<div class="sk-row">' + (x.title ? '<b class="gr-t">' + esc(x.title) + '</b>' : '') + (x.text ? '<p>' + esc(x.text) + '</p>' : '') + '</div>'; }).join('') + '</div>';
+    return out + '</div>';
+  }
+  function gearUpdate(c) {
+    $('arkbox').hidden = !c; $('arkbox').innerHTML = c ? gearHtml('ark', '아크', c) : '';
+    $('consolebox').hidden = !c; $('consolebox').innerHTML = c ? gearHtml('console', '콘솔', c) : '';
+  }

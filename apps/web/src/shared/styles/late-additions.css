@@ -1,0 +1,94 @@
+/* 새 글 점: 그림자 애니메이션(매 프레임 다시 그림) 대신 크기·투명도만 바꾸는 링으로 교체 */
+.gal-new { animation: none; box-shadow: 0 0 0 2px rgba(255,255,255,.9); }
+.gal-new::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid rgba(255,45,61,.75); animation: galRing 1.8s ease-out infinite; }
+@keyframes galRing { from { transform: scale(1); opacity: .9; } to { transform: scale(2.6); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .gal-new, .gal-new::after { animation: none; } }
+.gal-bar { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 10px; margin: 0 0 12px; }
+.gal-cnt { margin-right: auto; font-size: .85rem; color: var(--muted); }
+.gal-sort { display: inline-flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--muted); }
+.gal-sort select { font: inherit; font-size: .9rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 30px 7px 14px; min-height: 38px; cursor: pointer; appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'><path d='M1 1l5 5 5-5' fill='none' stroke='%238392b3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/></svg>"); background-repeat: no-repeat; background-position: right 12px center; }
+.gal-shuf { font: inherit; font-size: .85rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 7px 14px; min-height: 38px; cursor: pointer; }
+@media (max-width: 480px) { .gal-sort select { font-size: 16px; } }
+.bn-hero { min-height: 172px; isolation: isolate; overflow: hidden; background: #2a0f1c; }
+.bn-hero::after { display: none; }
+.bn-hero .bn-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 66% 26%; z-index: -2; }
+.bn-hero::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(28,8,22,.96) 0%, rgba(40,10,28,.9) 38%, rgba(60,16,32,.5) 62%, rgba(60,16,32,0) 100%), linear-gradient(0deg, rgba(20,6,16,.55), transparent 38%); }
+@media (min-width: 768px) { .bn-hero::before { background: linear-gradient(90deg, rgba(28,8,22,.94) 0%, rgba(44,12,30,.78) 40%, rgba(60,16,32,.22) 72%, rgba(60,16,32,0) 100%), linear-gradient(0deg, rgba(20,6,16,.55), transparent 38%); } }
+.bn-hero .bn-txt { max-width: 64%; }
+.bn-hero .bn-tag { background: #e9c27c; border-color: #fff0cc; color: #3a1620; font-weight: 800; }
+.bn-hero .bn-title { font-size: clamp(1.3rem, 6vw, 2rem); color: #fff6e6; text-shadow: 0 2px 14px rgba(20,4,14,.75); }
+.bn-hero .bn-sub { color: #ffe9cf; text-shadow: 0 1px 8px rgba(20,4,14,.8); }
+.bn-hero .bn-sub b { color: #ffd479; font-size: 1.05em; }
+@media (min-width: 768px) { .bn-hero { min-height: 210px; } .bn-hero .bn-txt { max-width: 52%; } .bn-hero .bn-bg { object-position: 60% 24%; } }
+.bn-cta { position: absolute; right: 14px; bottom: 30px; z-index: 1; display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px 6px 8px; border-radius: 999px; background: rgba(22,6,18,.62); border: 1px solid rgba(233,194,124,.75); color: #fff0cc; font-size: .84rem; font-weight: 700; backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px); transition: background .2s, transform .2s; }
+.bn-yt { flex: none; display: block; }
+.bn-yt rect { fill: #e9c27c; }
+.bn-yt path { fill: #3a1620; }
+.bn-slide:hover .bn-cta, .bn-slide:focus-visible .bn-cta { background: rgba(233,194,124,.92); color: #3a1620; transform: translateY(-1px); }
+.bn-slide:hover .bn-yt rect, .bn-slide:focus-visible .bn-yt rect { fill: #3a1620; }
+.bn-slide:hover .bn-yt path, .bn-slide:focus-visible .bn-yt path { fill: #e9c27c; }
+@media (min-width: 768px) { .bn-cta { right: 64px; bottom: 36px; font-size: .92rem; padding: 8px 18px 8px 10px; } }
+/* 1.6 프리뷰 배너: 공식 대문 일러스트 전체를 그대로 보여 주고(니샤·인형·기사), 글자는 접근성용으로만 둡니다 */
+.bn-hero { padding: 0; min-height: 0; aspect-ratio: 16 / 9; }
+.bn-hero .bn-bg { object-position: 40% 38%; }
+.bn-hero::before { background: linear-gradient(0deg, rgba(14,4,12,.5), transparent 26%); }
+.bn-hero .bn-txt { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.bn-dd { position: absolute; top: 12px; right: 12px; z-index: 1; padding: 4px 14px; border-radius: 999px; background: #e9c27c; border: 1px solid #fff0cc; color: #3a1620; font-weight: 800; font-size: .95rem; font-variant-numeric: tabular-nums; box-shadow: 0 2px 10px rgba(20,4,14,.45); }
+@media (min-width: 768px) { .bn-hero { aspect-ratio: auto; height: 380px; min-height: 0; padding: 0; } .bn-hero .bn-bg { object-position: 40% 12%; } .bn-dd { top: 18px; right: 64px; font-size: 1.05rem; padding: 5px 18px; } }
+/* 픽업 캐릭터: 별도 칸 없이 배너 배경에 투명도를 줘서 깔기 / 배너 높이 낮춤 */
+.bn-slide { isolation: isolate; }
+.bn-char { position: absolute; top: 0; right: 0; width: 62%; height: 100%; object-fit: cover; object-position: center 14%; opacity: .42; z-index: -1; pointer-events: none; -webkit-mask-image: linear-gradient(to left, #000 30%, transparent 100%); mask-image: linear-gradient(to left, #000 30%, transparent 100%); }
+.bn-slide { min-height: 112px; padding-top: 16px; padding-bottom: 28px; }
+.bn-hero { aspect-ratio: 2.2 / 1; min-height: 0; padding: 0; }
+.bn-hero .bn-bg { object-position: 40% 38%; }
+@media (min-width: 768px) { .bn-slide { min-height: 128px; padding: 18px 64px 30px; } .bn-char { width: 48%; } .bn-hero { aspect-ratio: auto; height: 340px; min-height: 0; padding: 0; } .bn-hero .bn-bg { object-position: 40% 38%; } }
+.bn-slide { scroll-snap-stop: always; }
+.bn-char { opacity: .88; -webkit-mask-image: linear-gradient(to left, #000 48%, transparent 100%); mask-image: linear-gradient(to left, #000 48%, transparent 100%); }
+.bn-slide:not(.bn-hero) .bn-txt { text-shadow: 0 1px 10px rgba(4,10,24,.75), 0 0 2px rgba(4,10,24,.5); }
+.bn-track { will-change: scroll-position; }
+/* 공식 일러스트 배경 픽업 배너: 캐릭터는 오른쪽에 선명하게, 글자 쪽(왼쪽)은 어둡게 눌러 가독성 확보 */
+.bn-art2 { width: 70%; opacity: 1; -webkit-mask-image: linear-gradient(to left, #000 62%, transparent 100%); mask-image: linear-gradient(to left, #000 62%, transparent 100%); }
+.bn-bgart::after { left: 0; width: auto; clip-path: none; z-index: -1; background: linear-gradient(90deg, rgba(6,12,30,.9) 0%, rgba(6,12,30,.72) 38%, rgba(6,12,30,.18) 70%, rgba(6,12,30,0) 100%), linear-gradient(0deg, rgba(6,12,30,.45), transparent 32%); }
+.bn-bgart .bn-txt { text-shadow: 0 1px 10px rgba(2,6,18,.9), 0 0 3px rgba(2,6,18,.7); }
+@media (min-width: 768px) { .bn-art2 { width: 56%; } }
+/* 전용 아크 특간 배너 */
+.bn-arkb { background: linear-gradient(115deg, #0a2a6a 0%, #1b2f86 52%, #0a1230 100%); }
+.bn-arkb.bn-th-exe { background: linear-gradient(115deg, #06255e 0%, #1b3a9c 48%, #170f46 100%); }
+.bn-arkb.bn-th-chaos { background: linear-gradient(115deg, #1a2a6c 0%, #6a1f55 56%, #170d2e 100%); }
+.bn-arkw { position: absolute; right: 16px; top: 50%; width: 112px; height: 112px; margin-top: -60px; display: grid; place-items: center; z-index: -1; }
+.bn-arkw::before { content: ""; position: absolute; inset: -14%; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.34), rgba(160,200,255,.12) 55%, transparent 72%); }
+.bn-arkw::after { content: ""; position: absolute; inset: 6%; border-radius: 26px; border: 1px solid rgba(255,255,255,.28); transform: rotate(8deg); }
+.bn-ark { position: relative; width: 92%; height: 92%; object-fit: contain; filter: drop-shadow(0 8px 16px rgba(0,0,0,.55)); transform: rotate(-4deg); }
+.bn-arkb .bn-tag { background: rgba(233,194,124,.95); border-color: #fff0cc; color: #3a1620; font-weight: 800; }
+.bn-arkb .bn-title { text-shadow: 0 2px 12px rgba(0,0,0,.55); }
+@media (min-width: 768px) { .bn-arkw { right: 90px; width: 124px; height: 124px; margin-top: -66px; } }
+@media (max-width: 767px) { .bn-art2 { right: -17%; width: 74%; -webkit-mask-image: linear-gradient(to left, #000 55%, transparent 100%); mask-image: linear-gradient(to left, #000 55%, transparent 100%); } .bn-bgart::after { background: linear-gradient(90deg, rgba(6,12,30,.9) 0%, rgba(6,12,30,.7) 42%, rgba(6,12,30,.12) 72%, rgba(6,12,30,0) 100%), linear-gradient(0deg, rgba(6,12,30,.45), transparent 32%); } }
+/* 아크 이미지를 선명하게: 회전 제거(재샘플링 번짐 방지), 배경 빛은 이미지 뒤로, 이미지는 크게·위로 */
+.bn-arkw { z-index: 0; width: 132px; height: 132px; margin-top: -68px; right: 14px; }
+.bn-arkw::before { inset: -6%; background: radial-gradient(circle, rgba(255,255,255,.22), rgba(160,200,255,.08) 58%, transparent 74%); }
+.bn-arkw::after { transform: none; border-radius: 28px; border-color: rgba(255,255,255,.22); inset: 0; }
+.bn-ark { width: 100%; height: 100%; transform: none; filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); image-rendering: auto; }
+@media (min-width: 768px) { .bn-arkw { width: 260px; height: 260px; margin-top: -135px; right: 110px; } .bn-arkb { min-height: 190px; } }
+@media (max-width: 767px) { .bn-arkw { width: 104px; height: 104px; margin-top: -58px; right: 10px; } .bn-arkb .bn-txt { max-width: 62%; } .bn-arkb .bn-sub { font-size: .8rem; }
+}
+/* D-day 칩: 모든 배너 공통(굵기·색·모양 통일) */
+.bn-sub b { color: inherit; font-weight: inherit; }
+.bn-d { display: inline-block; margin-left: 8px; padding: 1px 9px; border-radius: 999px; background: rgba(95,238,255,.16); border: 1px solid rgba(95,238,255,.55); color: #8ff4ff; font-weight: 800; font-size: .8rem; line-height: 1.5; letter-spacing: 0; font-variant-numeric: tabular-nums; white-space: nowrap; vertical-align: .04em; }
+.bn-d.soon { background: rgba(255,90,90,.2); border-color: rgba(255,150,140,.85); color: #ffd3cc; }
+.bn-hero .bn-d { background: rgba(233,194,124,.2); border-color: rgba(233,194,124,.85); color: #ffd479; }
+.bn-arkb .bn-d, .bn-bgart .bn-d { background: rgba(22,10,18,.45); border-color: rgba(233,194,124,.8); color: #ffe3b0; }
+.bn-hot .bn-d { background: rgba(255,255,255,.14); border-color: rgba(255,200,190,.9); color: #fff; }
+/* D-day: 테두리·배경 없이 글자색만 */
+.bn-d, .bn-d.soon, .bn-hero .bn-d, .bn-arkb .bn-d, .bn-bgart .bn-d, .bn-hot .bn-d { background: none; border: 0; padding: 0; margin-left: 10px; border-radius: 0; }
+.bn-d.soon { color: #ffb3a8; }
+/* 이벤트 배너: 공식 이벤트 이미지를 오른쪽 배경으로, 글자 쪽은 어둡게 눌러 가독성 확보 */
+.bn-evb::after { left: 0; width: auto; clip-path: none; z-index: -1; background: linear-gradient(90deg, rgba(8,18,36,.94) 0%, rgba(8,18,36,.78) 36%, rgba(8,18,36,.2) 68%, rgba(8,18,36,0) 100%), linear-gradient(0deg, rgba(8,18,36,.5), transparent 34%); }
+.bn-evbg { width: 68%; opacity: 1; object-position: center 40%; -webkit-mask-image: linear-gradient(to left, #000 58%, transparent 100%); mask-image: linear-gradient(to left, #000 58%, transparent 100%); }
+.bn-evb .bn-txt { text-shadow: 0 1px 10px rgba(2,6,18,.9), 0 0 3px rgba(2,6,18,.7); }
+@media (max-width: 767px) { .bn-evbg { width: 78%; right: 0; } }
+@media (min-width: 768px) { .bn-evbg { width: 56%; } }
+/* 이벤트 배경: 주인공(fx)이 배너 오른쪽 --xt 지점에 오도록 위치·크기 계산 */
+.bn-evbg { --fx: .5; --w: .78; --k: 1; --xt: var(--xtm, .66); left: max(calc((var(--xt) - var(--fx) * var(--w) * var(--k)) * 100%), calc((1 - var(--w) * var(--k)) * 100%)); right: auto; width: calc(var(--w) * var(--k) * 100%); object-fit: cover; }
+@media (min-width: 768px) { .bn-evbg { --k: .62; --xt: .72; } }
+@media (min-width: 768px) { .bn-evbg { --xtm: .72; } }
+
