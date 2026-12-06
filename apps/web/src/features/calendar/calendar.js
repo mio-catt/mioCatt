@@ -29,13 +29,13 @@
     var D = CALD[calVer];
     if (!D) { box.innerHTML = verBar + '<p class="cal-empty">' + calVer + ' 버전 일정이 아직 없어요.</p>'; return; }
     var evs = D.ev.map(function (x) { return { t: x[0], n: x[1], s: cY(x[2]), e: cY(x[3]) }; });
-    var svs = (D.servers || []).map(function (x) { return { name: x.name, s: cY(x.start), e: cY(x.end), color: x.color }; });
+    var svs = (D.servers || []).map(function (x) { return { name: x.name, tz: x.tz, s: cY(x.start), e: cY(x.end), color: x.color }; });
     var ps = cY(D.period[0]), pe = cY(D.period[1]);
     var minM = +ps.slice(0, 4) * 12 + (+ps.slice(5, 7) - 1), maxM = +pe.slice(0, 4) * 12 + (+pe.slice(5, 7) - 1);
     evs.forEach(function (x) { var m2 = +x.e.slice(0, 4) * 12 + (+x.e.slice(5, 7) - 1); if (m2 > maxM) maxM = m2; });
     if (calMonth === null || calMonth < minM || calMonth > maxM) { var cur = +todayK.slice(0, 4) * 12 + (+todayK.slice(5, 7) - 1); calMonth = Math.min(Math.max(cur, minM), maxM); }
     var y = Math.floor(calMonth / 12), m = calMonth % 12, dow = new Date(y, m, 1).getDay(), dim = new Date(y, m + 1, 0).getDate();
-    var out = verBar + '<p class="cal-per"><b>' + calVer + ' 버전</b> ' + (svs.length ? svs.map(function (sv) { var sd = sv.e <= todayK; anyDone = anyDone || sd; return '<span class="' + (sd ? 'cal-pdone' : '') + '"><b class="cal-sv" style="--c:' + (sd ? CAL_DONE : sv.color) + '">' + esc(sv.name) + '</b> ' + calLabel(sv.s) + ' ~ ' + calLabel(sv.e) + (sd ? ' <b class="cal-endtag">종료</b>' : '') + '</span>'; }).join(' <em>/</em> ') : '<span class="' + (pe <= todayK ? 'cal-pdone' : '') + '">' + calLabel(ps) + ' ~ ' + calLabel(pe) + (pe <= todayK ? ' <b class="cal-endtag">종료</b>' : '') + '</span>') + ' <span>(일정 날짜 UTC+8 · 종료는 한국 시간 오전 5시 기준)</span></p><ul class="cal-legend">';
+    var out = verBar + '<p class="cal-per"><b>' + calVer + ' 버전</b> ' + (svs.length ? svs.map(function (sv) { var sd = sv.e <= todayK; anyDone = anyDone || sd; return '<span class="' + (sd ? 'cal-pdone' : '') + '"><b class="cal-sv" style="--c:' + (sd ? CAL_DONE : sv.color) + '">' + esc(sv.name) + '</b>' + (sv.tz ? ' <small class="cal-tz">' + esc(sv.tz) + '</small>' : '') + ' ' + calLabel(sv.s) + ' ~ ' + calLabel(sv.e) + (sd ? ' <b class="cal-endtag">종료</b>' : '') + '</span>'; }).join(' <em>/</em> ') : '<span class="' + (pe <= todayK ? 'cal-pdone' : '') + '">' + calLabel(ps) + ' ~ ' + calLabel(pe) + (pe <= todayK ? ' <b class="cal-endtag">종료</b>' : '') + '</span>') + ' <span>(일정 날짜 UTC+8 · 종료는 한국 시간 오전 5시 기준)</span></p><ul class="cal-legend">';
     if (pe <= todayK) anyDone = true;
     Object.keys(CALT).forEach(function (k) { if (evs.some(function (x) { return x.t === k; })) out += '<li><i style="--c:' + CALT[k][1] + '"></i><span>' + CALT[k][0] + '</span></li>'; });
     if (evs.some(function (x) { return x.e <= todayK; })) anyDone = true;

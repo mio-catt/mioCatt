@@ -5,7 +5,7 @@ catalog_check.py 가 '형식'이라면 이쪽은 '관계와 일관성'입니다.
   미디어   공급자(provider)+공급자 안의 ID 로 한 건씩. 같은 캐릭터 안의 중복은 오류, 여러 캐릭터에 걸친 같은 영상은
            '한 레코드에 여러 캐릭터 연결'이 필요하다는 안내(info). 캐릭터 없는 공용 일러스트는 그대로 허용.
   캘린더   일정은 연도 없이 M/D 로 적혀 있어서, 앞 일정보다 거꾸로 가면 연도가 넘어간 것으로 보고 풀어서 비교해요.
-           버전 사이 공백·겹침, 일정이 버전 기간 밖으로 나감, 서버별 기간이 버전 기간을 덮는지, 시각 기준(UTC+8) 명시 여부.
+           버전 사이 공백·겹침, 일정이 버전 기간 밖으로 나감, 서버별 기간이 버전 기간을 덮는지, 일정의 시각 기준(UTC+8) 명시 여부, 서버마다 tz(중국 GMT+8, 그 외 GMT+9) 명시 여부.
   육성     growth.<탭>.cost[i] 가 [] 이면 '재료가 안 드는 구간', 배열이 아니면 '자료 없음' — 서로 다른 상태로 세요.
            재료 count 는 0 이상 정수, 재료 id(없으면 name) 필요. (지금 카탈로그에는 growth 자료가 아직 없어요)
   참조     --against 이전 판: 사라진 캐릭터 ID 는 contracts/retired-characters.json 에 은퇴로 적혀 있어야 해요.
@@ -100,11 +100,15 @@ def check_calendar(cal, out):
             b_ = near(xe, a_) if (a_ and xe) else None
             if not a_ or not b_ or b_ < a_: out['err'].append('%s: 서버 "%s" 기간이 올바르지 않아요' % (v, x.get('name'))); continue
             servers.append((x.get('name'), a_, b_))
+            tz = x.get('tz')
+            if not isinstance(tz, str) or not re.match(r'^GMT[+-]\d{1,2}$', tz) or int(tz[3:]) not in range(-12, 15):
+                out['err'].append('%s: 서버 "%s" 에 시각 기준 tz(예: GMT+8)가 없거나 형식이 달라요 %r' % (v, x.get('name'), tz))
             if a_ < S or b_ > E: out['err'].append('%s: 서버 "%s" 기간이 버전 기간을 벗어나요' % (v, x.get('name')))
         if servers:
             if min(x[1] for x in servers) != S or max(x[2] for x in servers) != E:
                 out['warn'].append('%s: 서버별 기간을 합쳐도 버전 기간(%s~%s)과 같지 않아요' % (v, p[0], p[1]))
-            out['info'].append('%s: 서버별 기간은 있지만 서버마다의 시각 기준(시차)은 자료에 없어요 — 모두 %s 로 보고 있어요' % (v, cal.get('basis') or '?'))
+            tzs = {x.get('tz') for x in c.get('servers') or []}
+            if len(servers) > 1 and len(tzs) == 1: out['warn'].append('%s: 서버가 여럿인데 시각 기준이 모두 같아요(%s) — 서버마다 다른지 확인해 주세요' % (v, next(iter(tzs))))
         if prev_end is not None:
             if S > prev_end: out['err'].append('%s: 앞 버전 끝(%s)과 시작(%s) 사이에 공백이 있어요' % (v, prev_end, S))
             elif S < prev_end:

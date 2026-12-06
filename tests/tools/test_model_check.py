@@ -61,9 +61,9 @@ class Calendar(unittest.TestCase):
 
     def test_server_stagger_overlap_is_allowed_only_when_servers_explain_it(self):
         v1 = {'period': ['4/1', '5/10'], 'ev': []}
-        ok = {'period': ['5/1', '6/1'], 'servers': [{'name': 'A', 'start': '5/1', 'end': '5/25'}, {'name': 'B', 'start': '5/10', 'end': '6/1'}], 'ev': []}
+        ok = {'period': ['5/1', '6/1'], 'servers': [{'name': 'A', 'tz': 'GMT+8', 'start': '5/1', 'end': '5/25'}, {'name': 'B', 'tz': 'GMT+9', 'start': '5/10', 'end': '6/1'}], 'ev': []}
         r = self.go(**{'1.0': v1, '1.1': ok}); self.assertEqual(r['err'], []); self.assertTrue(any('시작일 차이' in m for m in r['info']))
-        bad = dict(ok, servers=[{'name': 'A', 'start': '5/1', 'end': '6/1'}])
+        bad = dict(ok, servers=[{'name': 'A', 'tz': 'GMT+8', 'start': '5/1', 'end': '6/1'}])
         self.assertIn('겹쳐', errs(self.go(**{'1.0': v1, '1.1': bad})))
 
     def test_standing_events_may_cross_versions_but_must_chain(self):
@@ -72,6 +72,15 @@ class Calendar(unittest.TestCase):
         self.assertEqual(self.go(**{'1.0': a, '1.1': b})['err'], [])
         b2 = {'period': ['5/1', '6/1'], 'ev': [['p', 'c', '5/6', '5/17']]}
         self.assertIn('공백', errs(self.go(**{'1.0': a, '1.1': b2})))
+
+    def test_each_server_needs_its_own_timezone(self):
+        v1 = {'period': ['4/1', '5/10'], 'ev': []}
+        def sv(*tzs): return {'period': ['5/10', '6/1'], 'servers': [dict({'name': 'S%d' % i, 'start': '5/10', 'end': '6/1'}, **({'tz': t} if t else {})) for i, t in enumerate(tzs)], 'ev': []}
+        self.assertIn('tz', errs(self.go(**{'1.0': v1, '1.1': sv('GMT+8', None)})))
+        self.assertIn('tz', errs(self.go(**{'1.0': v1, '1.1': sv('GMT+8', '한국')})))
+        self.assertIn('tz', errs(self.go(**{'1.0': v1, '1.1': sv('GMT+8', 'GMT+99')})))
+        r = self.go(**{'1.0': v1, '1.1': sv('GMT+8', 'GMT+8')}); self.assertTrue(any('모두 같아요' in w for w in r['warn']))
+        self.assertEqual(self.go(**{'1.0': v1, '1.1': sv('GMT+8', 'GMT+9')})['err'], [])
 
     def test_missing_time_basis_is_error(self):
         c = cal(**{'1.0': {'period': ['4/1', '5/1'], 'ev': []}}); c['basis'] = None

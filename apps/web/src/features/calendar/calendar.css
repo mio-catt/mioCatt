@@ -6,7 +6,7 @@
 .cal-vers button.on { background: var(--accent); border-color: var(--accent); color: #04121a; font-weight: 700; }
 .cal-empty { color: var(--muted); padding: 24px 0; margin: 0; }
 .cal-per { margin: 0 0 12px; font-size: 1.1rem; } .cal-per span { color: var(--muted); font-size: .8rem; }
-.cal-sv { color: var(--c); margin-left: 2px; } .cal-per em { font-style: normal; color: var(--muted); margin: 0 4px; }
+.cal-sv { color: var(--c); margin-left: 2px; } .cal-tz { color: var(--muted); font-size: .78em; } .cal-per em { font-style: normal; color: var(--muted); margin: 0 4px; }
 .cal-day.out { opacity: .6; }
 /* 종료된 일정: 회색 계열(칩·막대는 --c 를 회색으로 바꿔 쓰고, 글자와 막대는 한 단계 더 흐리게) */
 .cal-ev.done { color: #e9ecf2; font-weight: 400; } .cal-ev.done.end { color: var(--muted); background: color-mix(in srgb, var(--c) 14%, transparent); border-style: dashed; }

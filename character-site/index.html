@@ -151,7 +151,7 @@ body.dim #filters { position: relative; z-index: 35; }
 .cal-vers button.on { background: var(--accent); border-color: var(--accent); color: #04121a; font-weight: 700; }
 .cal-empty { color: var(--muted); padding: 24px 0; margin: 0; }
 .cal-per { margin: 0 0 12px; font-size: 1.1rem; } .cal-per span { color: var(--muted); font-size: .8rem; }
-.cal-sv { color: var(--c); margin-left: 2px; } .cal-per em { font-style: normal; color: var(--muted); margin: 0 4px; }
+.cal-sv { color: var(--c); margin-left: 2px; } .cal-tz { color: var(--muted); font-size: .78em; } .cal-per em { font-style: normal; color: var(--muted); margin: 0 4px; }
 .cal-day.out { opacity: .6; }
 /* 종료된 일정: 회색 계열(칩·막대는 --c 를 회색으로 바꿔 쓰고, 글자와 막대는 한 단계 더 흐리게) */
 .cal-ev.done { color: #e9ecf2; font-weight: 400; } .cal-ev.done.end { color: var(--muted); background: color-mix(in srgb, var(--c) 14%, transparent); border-style: dashed; }
@@ -3634,7 +3634,7 @@ input, select, textarea { font-size: max(16px, 1em); }
   // 영상을 재생하면 테마곡은 잠시 멈춥니다
   document.addEventListener('play', function (e) { if (e.target && e.target.tagName === 'VIDEO') doPause(); }, true);
 
-  // 버전 캘린더 일정 — 모든 시간은 공식 캘린더 기준(UTC+8). t: c=캐릭터 픽업, e=버전 이벤트, m=커뮤니티 이벤트, p=상시 이벤트
+  // 버전 캘린더 일정 — 일정(ev) 날짜는 공식 캘린더 기준(UTC+8). 서버별 기간(servers)은 서버마다 tz 를 가져요(중국 GMT+8, 그 외 서버 한국 표준시 GMT+9). t: c=캐릭터 픽업, e=버전 이벤트, m=커뮤니티 이벤트, p=상시 이벤트
   var CALT = { c: ['캐릭터 이벤트', '#d8397f'], e: ['버전 이벤트', '#1f8fb0'], m: ['커뮤니티 이벤트', '#b8801a'], p: ['상시 이벤트(궤도 너머)', '#4c9a6a'] };
   var CALD = {
     '1.0': { period: ['4/29', '6/3'], ev: [
@@ -3668,8 +3668,8 @@ input, select, textarea { font-size: max(16px, 1em); }
       ['m', '레이븐의 초대장', '9/30', '11/11'],
       ['p', '석양의 고리', '10/8', '10/22'], ['p', '청명의 고리', '10/22', '11/5'], ['p', '빛살의 고리', '11/5', '11/19'] ] },
     '1.5': { period: ['11/5', '12/23'], servers: [
-      { name: '중국', start: '11/5', end: '12/17', color: '#d8397f' },
-      { name: '그 외 서버', start: '11/11', end: '12/23', color: '#1f8fb0' } ], ev: [
+      { name: '중국', tz: 'GMT+8', start: '11/5', end: '12/17', color: '#d8397f' },
+      { name: '그 외 서버', tz: 'GMT+9', start: '11/11', end: '12/23', color: '#1f8fb0' } ], ev: [
       ['c', '디지털 드림 (엘림)', '11/11', '12/2'], ['c', '뚱틀 녈 (신쿠)', '11/11', '12/2'], ['c', '오프라인 알고리즘 (Exe)', '12/2', '12/23'], ['c', '돌아올 수 없는 길 (카오스)', '12/2', '12/23'],
       ['e', '시즌 선물', '11/11', '12/23'], ['e', '시련의 연회', '11/11', '12/23'], ['e', '시티 익스프레스', '11/11', '12/23'], ['e', '탄탄대로', '11/19', '12/23'],
       ['e', '어획 대작전', '11/23', '12/23'], ['e', '시티 오너', '12/2', '12/23'], ['e', '기상천외 카드 뒤집기', '12/10', '12/23'],
@@ -3709,13 +3709,13 @@ input, select, textarea { font-size: max(16px, 1em); }
     var D = CALD[calVer];
     if (!D) { box.innerHTML = verBar + '<p class="cal-empty">' + calVer + ' 버전 일정이 아직 없어요.</p>'; return; }
     var evs = D.ev.map(function (x) { return { t: x[0], n: x[1], s: cY(x[2]), e: cY(x[3]) }; });
-    var svs = (D.servers || []).map(function (x) { return { name: x.name, s: cY(x.start), e: cY(x.end), color: x.color }; });
+    var svs = (D.servers || []).map(function (x) { return { name: x.name, tz: x.tz, s: cY(x.start), e: cY(x.end), color: x.color }; });
     var ps = cY(D.period[0]), pe = cY(D.period[1]);
     var minM = +ps.slice(0, 4) * 12 + (+ps.slice(5, 7) - 1), maxM = +pe.slice(0, 4) * 12 + (+pe.slice(5, 7) - 1);
     evs.forEach(function (x) { var m2 = +x.e.slice(0, 4) * 12 + (+x.e.slice(5, 7) - 1); if (m2 > maxM) maxM = m2; });
     if (calMonth === null || calMonth < minM || calMonth > maxM) { var cur = +todayK.slice(0, 4) * 12 + (+todayK.slice(5, 7) - 1); calMonth = Math.min(Math.max(cur, minM), maxM); }
     var y = Math.floor(calMonth / 12), m = calMonth % 12, dow = new Date(y, m, 1).getDay(), dim = new Date(y, m + 1, 0).getDate();
-    var out = verBar + '<p class="cal-per"><b>' + calVer + ' 버전</b> ' + (svs.length ? svs.map(function (sv) { var sd = sv.e <= todayK; anyDone = anyDone || sd; return '<span class="' + (sd ? 'cal-pdone' : '') + '"><b class="cal-sv" style="--c:' + (sd ? CAL_DONE : sv.color) + '">' + esc(sv.name) + '</b> ' + calLabel(sv.s) + ' ~ ' + calLabel(sv.e) + (sd ? ' <b class="cal-endtag">종료</b>' : '') + '</span>'; }).join(' <em>/</em> ') : '<span class="' + (pe <= todayK ? 'cal-pdone' : '') + '">' + calLabel(ps) + ' ~ ' + calLabel(pe) + (pe <= todayK ? ' <b class="cal-endtag">종료</b>' : '') + '</span>') + ' <span>(일정 날짜 UTC+8 · 종료는 한국 시간 오전 5시 기준)</span></p><ul class="cal-legend">';
+    var out = verBar + '<p class="cal-per"><b>' + calVer + ' 버전</b> ' + (svs.length ? svs.map(function (sv) { var sd = sv.e <= todayK; anyDone = anyDone || sd; return '<span class="' + (sd ? 'cal-pdone' : '') + '"><b class="cal-sv" style="--c:' + (sd ? CAL_DONE : sv.color) + '">' + esc(sv.name) + '</b>' + (sv.tz ? ' <small class="cal-tz">' + esc(sv.tz) + '</small>' : '') + ' ' + calLabel(sv.s) + ' ~ ' + calLabel(sv.e) + (sd ? ' <b class="cal-endtag">종료</b>' : '') + '</span>'; }).join(' <em>/</em> ') : '<span class="' + (pe <= todayK ? 'cal-pdone' : '') + '">' + calLabel(ps) + ' ~ ' + calLabel(pe) + (pe <= todayK ? ' <b class="cal-endtag">종료</b>' : '') + '</span>') + ' <span>(일정 날짜 UTC+8 · 종료는 한국 시간 오전 5시 기준)</span></p><ul class="cal-legend">';
     if (pe <= todayK) anyDone = true;
     Object.keys(CALT).forEach(function (k) { if (evs.some(function (x) { return x.t === k; })) out += '<li><i style="--c:' + CALT[k][1] + '"></i><span>' + CALT[k][0] + '</span></li>'; });
     if (evs.some(function (x) { return x.e <= todayK; })) anyDone = true;
