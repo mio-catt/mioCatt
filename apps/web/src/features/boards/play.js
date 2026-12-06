@@ -6,6 +6,7 @@
   //   피아노         : 줄(H 고음 · M 중음 · L 저음) + 계이름 1~7, Shift=# 올림 · Ctrl=b 내림(키: Q~U · A~J · Z~M)  예) M1 M3+M5 H1# | L6b
   //   드럼           : 자유 입력(패드·키 이름)                                                                 예) 킥 스네어 킥+하이햇
   // 배치는 게임 화면(영상)에서 확인한 것만 넣었어요. 드럼은 키 배치를 확인하지 못해 자유 입력으로 열어 두었어요.
+  // 입력 방법 3가지(서로 섞어 써도 돼요): ① 입력 패드·코드 휠 버튼 ② 악보 칸에 직접 글자로 ③ 키보드로 바로(게임 키 그대로 누르기, 한글 입력 상태여도 됨).
   var PL_MAX = 240, PL_DS = 500, PL_ROWS = ['H', 'M', 'L'], PL_RN = { H: '고음', M: '중음', L: '저음' }, PL_WH = 30;
   var PL_IA = { g: '기타', p: '피아노', d: '드럼' }, PL_MD = { k: '건반 모드', f: '프렛 모드' };
   var PL_CHR = ['E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B', 'C', 'C#', 'D', 'D#'];
@@ -28,6 +29,19 @@
     p: '줄 H(고음)·M(중음)·L(저음) + 계이름 1~7 (예: M3). 올림은 # · 내림은 b (예: H1#, L6b). 동시에 누르는 음은 +로 묶어요.',
     d: '패드·키 이름을 자유롭게 (예: 킥 스네어 킥+하이햇). 동시에 치는 것은 +로 묶어요.'
   };
+  // 한글 입력 상태에서 친 글자(ㅂ·ㅈ·ㄷ…, 합쳐진 글자 포함)를 같은 자리의 영문 자판 글자로 되돌려요: ㅂ→q, 나→sk
+  var PL_HJ = ['r', 'R', 'rt', 's', 'sw', 'sg', 'e', 'E', 'f', 'fr', 'fa', 'fq', 'ft', 'fx', 'fv', 'fg', 'a', 'q', 'Q', 'qt', 't', 'T', 'd', 'w', 'W', 'c', 'z', 'x', 'v', 'g'];   // ㄱ(U+3131)~ㅎ
+  var PL_HV = ['k', 'o', 'i', 'O', 'j', 'p', 'u', 'P', 'h', 'hk', 'ho', 'hl', 'y', 'n', 'nj', 'np', 'nl', 'b', 'm', 'ml', 'l'];   // ㅏ(U+314F)~ㅣ
+  var PL_HLEAD = ['r', 'R', 's', 'e', 'E', 'f', 'a', 'q', 'Q', 't', 'T', 'd', 'w', 'W', 'c', 'z', 'x', 'v', 'g'];
+  var PL_HTAIL = ['', 'r', 'R', 'rt', 's', 'sw', 'sg', 'e', 'f', 'fr', 'fa', 'fq', 'ft', 'fx', 'fv', 'fg', 'a', 'q', 'qt', 't', 'T', 'd', 'w', 'c', 'z', 'x', 'v', 'g'];
+  function plHan(s) {
+    s = String(s == null ? '' : s); if (!/[\u3131-\u3163\uAC00-\uD7A3]/.test(s)) return s;
+    return s.replace(/[\u3131-\u3163\uAC00-\uD7A3]/g, function (c) {
+      var n = c.charCodeAt(0), v;
+      if (n >= 0xAC00) { v = n - 0xAC00; return PL_HLEAD[Math.floor(v / 588)] + PL_HV[Math.floor((v % 588) / 28)] + PL_HTAIL[v % 28]; }
+      return n >= 0x314F ? PL_HV[n - 0x314F] : PL_HJ[n - 0x3131];
+    });
+  }
   function plToks(text) { return String(text == null ? '' : text).replace(/\|/g, ' | ').trim().split(/\s+/).filter(Boolean); }
   function plNorm(kind, s) { // 음 하나 → 정규화한 글자(잘못되면 null)
     var m;
@@ -38,7 +52,7 @@
   }
   // 악보 글자 → { steps:[{k:'n',t:[음…]} | {k:'r'} | {k:'b'}], n:박 수, notes:음이 있는 박 수, err:'' }
   function plSeq(kind, text) {
-    var toks = plToks(text), steps = [], n = 0, notes = 0, i, j, t, parts, x, seen, ts;
+    var toks = plToks(kind === 'd' ? text : plHan(text)), steps = [], n = 0, notes = 0, i, j, t, parts, x, seen, ts;
     for (i = 0; i < toks.length; i++) {
       t = toks[i];
       if (t === '|') { if (steps.length && steps[steps.length - 1].k !== 'b') steps.push({ k: 'b' }); continue; } // 맨 앞·연속 마디선은 무시
@@ -104,7 +118,7 @@
     var bp = o.bp.trim(); if (bp && !(/^\d{2,3}$/.test(bp) && +bp >= 40 && +bp <= 240)) return 'BPM 은 40~240 사이 숫자로 적어 주세요(비워 둬도 돼요).';
     var cd = plCode(o.cd); if (cd && !/^[0-9A-F]{32}$/.test(cd)) return '게임 악보 코드는 0~9·A~F 로 된 32자리예요. 코드가 없으면 비워 두세요.';
     var r = plSeq(plKind(o.ia, o.md), o.sq); if (r.err) return r.err;
-    if (!r.notes) return '악보를 한 박 이상 넣어 주세요. 아래 입력 패드나 직접 입력으로 추가할 수 있어요.';
+    if (!r.notes) return '악보를 한 박 이상 넣어 주세요. 입력 패드·키보드로 바로 입력·악보 칸에 직접 쓰기 중 편한 방법으로 추가할 수 있어요.';
     if (o.sq.length > 1600) return '악보가 너무 길어요. 나눠서 올려 주세요.';
     return '';
   }
@@ -146,7 +160,7 @@
   }
   function plKeysIn(kind, text) { // 게임 키 그대로 빠른 입력: 띄어 쓴 묶음 = 한 박(한 묶음 안의 글자는 동시에 누른 키), _ = 쉼표, | = 마디선
     var map = kind === 'p' ? PL_PKEY : PL_GKEY, toks = [], bad = [];
-    var s = String(text == null ? '' : text); if (kind === 'gk') s = s.replace(/enter|엔터/gi, '↵');
+    var s = String(text == null ? '' : text); if (kind === 'gk') s = s.replace(/enter|엔터/gi, '↵'); s = plHan(s);
     s.split(/\s+/).forEach(function (g) {
       if (!g) return; if (g === '|') { toks.push('|'); return; } if (g === '_') { toks.push('-'); return; }
       var ch = Array.from(g), ns = [], i, k, t, ac, ok = true;
@@ -158,6 +172,87 @@
       if (!ok || !ns.length) bad.push(g); else toks.push(ns.join('+'));
     });
     return { toks: toks, bad: bad };
+  }
+  // ── 키보드로 바로 입력: 입력 상자(#pf-kb)에 포커스를 두고 게임 키를 그대로 누르면 악보에 한 박씩 들어가요 ──
+  // 물리 키(event.code)로 읽어서 한글 입력 상태여도 같아요. 동시에(PL_CHORD ms 안에) 누른 키는 한 박의 화음. Space = 쉼표, \ = 마디선, Backspace = 되돌리기, Esc = 끝.
+  // 피아노: Shift+키 = ♯, Alt+키 = ♭(Ctrl 은 브라우저 단축키와 겹쳐서 쓰지 않아요). 프렛 모드: 숫자로 코드 휠 번호(1~30)를 치고 d/u(↓/↑) 로 스트로크, Space·Enter 는 고른 기본 스트로크.
+  var PL_CHORD = 70, PL_LIVE = { buf: [], tm: 0, num: '' };
+  var PL_CODE = { '-': 'Minus', '=': 'Equal', '[': 'BracketLeft', ']': 'BracketRight', ';': 'Semicolon', "'": 'Quote', '↵': 'Enter' };
+  function plCodeOf(ch) { return PL_CODE[ch] || (/^[0-9]$/.test(ch) ? 'Digit' + ch : 'Key' + ch); }
+  var PL_GCODE = {}, PL_PCODE = {};   // 물리 키 이름 → 음(기타 건반) / 줄+계이름(피아노)
+  Object.keys(PL_GKEY).forEach(function (k) { PL_GCODE[plCodeOf(k)] = PL_GKEY[k]; });
+  Object.keys(PL_PKEY).forEach(function (k) { PL_PCODE[plCodeOf(k)] = PL_PKEY[k]; });
+  function plLiveForm() { return typeof PLAY !== 'undefined' && PLAY.S ? PLAY.S.comp : null; }
+  function plBeats(o) { return plToks(o.sq).filter(function (t) { return t !== '|'; }).length; }
+  function plLiveSay(t) { var e = $('pf-kbs'); if (e) e.textContent = t; }
+  function plLiveFlash(o, toks) {   // 눌린 패드를 잠깐 반짝여서 어느 음이 들어갔는지 보여 줌
+    var kind = plKind(o.ia, o.md); if (typeof document === 'undefined' || !document.querySelector) return;
+    toks.forEach(function (t) {
+      var q = kind === 'gf' ? '.pf-pad[data-n="' + parseInt(t, 10) + '"]' : '.pf-pad[data-t="' + (kind === 'p' ? t.slice(0, 2) : t) + '"]', el = null;
+      try { el = document.querySelector(q); } catch (e) {}
+      if (el && el.classList) { el.classList.add('hit'); setTimeout(function () { el.classList.remove('hit'); }, 160); }
+    });
+  }
+  function plLivePut(o, tok, hit) {   // 악보에 한 박 붙이고 화면(악보 칸·미리보기·용량)을 맞춤
+    if (plBeats(o) >= PL_MAX) { plLiveSay('악보는 최대 ' + PL_MAX + '박까지예요.'); return false; }
+    plAdd(o, tok); var ta = $('pf-sq'); if (ta) ta.value = o.sq; plSqShow(o); bdCap(PLAY); plLiveFlash(o, hit || []);
+    plLiveSay('방금: ' + (tok === '-' ? '쉼표' : tok === '|' ? '마디선' : tok) + ' · 지금 ' + plBeats(o) + '박'); return true;
+  }
+  function plLiveFlush() {   // 동시에 누른 키를 한 박(화음)으로 확정
+    var o = plLiveForm(), b = PL_LIVE.buf; clearTimeout(PL_LIVE.tm); PL_LIVE.tm = 0; PL_LIVE.buf = [];
+    if (!o || !b.length) return '';
+    var tok = plSortNotes(plKind(o.ia, o.md), b).reverse().join('+'); plLivePut(o, tok, b); return tok;
+  }
+  function plLiveNum(o, stroke) {   // 프렛 모드: 쳐 둔 코드 휠 번호를 (스트로크와 함께) 확정
+    var n = PL_LIVE.num; PL_LIVE.num = ''; if (!n) return false;
+    return plLivePut(o, +n + (stroke === undefined ? o.ws : stroke), [n]);
+  }
+  function plLiveUndo(o) {
+    if (PL_LIVE.buf.length) { PL_LIVE.buf = []; clearTimeout(PL_LIVE.tm); PL_LIVE.tm = 0; plLiveSay('방금 누른 키를 취소했어요.'); return; }
+    if (PL_LIVE.num) { PL_LIVE.num = PL_LIVE.num.slice(0, -1); plLiveSay(PL_LIVE.num ? '코드 휠 ' + PL_LIVE.num + ' …' : '지웠어요.'); return; }
+    var ts = plToks(o.sq); if (!ts.length) { plLiveSay('지울 것이 없어요.'); return; }
+    var last = ts.pop(); o.sq = ts.join(' '); var ta = $('pf-sq'); if (ta) ta.value = o.sq; plSqShow(o); bdCap(PLAY); plLiveSay('지움: ' + last + ' · 지금 ' + plBeats(o) + '박');
+  }
+  function plLiveKey(e) {
+    var t = e.target; if (!t || t.id !== 'pf-kb') return;
+    var o = plLiveForm(); if (!o || e.ctrlKey || e.metaKey) return;
+    var kind = plKind(o.ia, o.md), c = e.code || '', m, tok; if (kind === 'd') return;   // 드럼은 자유 입력이라 키보드 입력 상자가 없어요
+    if (c === 'Tab') { plLiveFlush(); PL_LIVE.num = ''; return; }   // 포커스 이동은 그대로 둠
+    if (c === 'Escape') { plLiveFlush(); PL_LIVE.num = ''; if (t.blur) t.blur(); e.preventDefault(); return; }
+    var act = '';
+    if (c === 'Space') act = 'rest'; else if (c === 'Backspace') act = 'undo'; else if (c === 'Backslash' || c === 'IntlBackslash') act = 'bar';
+    else if (kind === 'gk' && PL_GCODE[c]) act = 'note'; else if (kind === 'p' && PL_PCODE[c]) act = 'note';
+    else if (kind === 'gf') { m = /^(?:Digit|Numpad)(\d)$/.exec(c); if (m) act = 'digit'; else if (PL_LIVE.num && (c === 'KeyD' || c === 'KeyU' || c === 'ArrowDown' || c === 'ArrowUp' || c === 'Enter' || c === 'NumpadEnter')) act = 'stroke'; }
+    if (!act) return;   // 쓰지 않는 키(방향키 등)는 그대로 둠
+    e.preventDefault(); e.stopPropagation(); if (e.repeat && act !== 'undo') return;
+    if (act === 'note') {
+      tok = kind === 'gk' ? PL_GCODE[c] : PL_PCODE[c] + (e.shiftKey ? '#' : e.altKey ? 'b' : o.acc);
+      if (PL_LIVE.buf.indexOf(tok) < 0) PL_LIVE.buf.push(tok); if (!PL_LIVE.tm) PL_LIVE.tm = setTimeout(plLiveFlush, PL_CHORD);
+      plLiveSay('누른 키: ' + PL_LIVE.buf.join(' + ')); return;
+    }
+    plLiveFlush();
+    if (act === 'digit') {
+      var d = m[1], cand = PL_LIVE.num + d;
+      if (PL_LIVE.num && +cand > PL_WH) { plLiveNum(o); cand = d; }   // 더 붙일 수 없으면 앞의 번호를 확정하고 새로 시작
+      if (+cand < 1) { PL_LIVE.num = ''; plLiveSay('코드 휠 번호는 1~' + PL_WH + ' 이에요.'); return; }
+      PL_LIVE.num = cand; plLiveSay('코드 휠 ' + cand + ' … (숫자를 더 누르거나 d/u/Space 로 확정)'); return;
+    }
+    if (act === 'stroke') { plLiveNum(o, c === 'KeyD' || c === 'ArrowDown' ? 'd' : c === 'KeyU' || c === 'ArrowUp' ? 'u' : undefined); return; }
+    if (act === 'undo') { plLiveUndo(o); return; }
+    if (act === 'rest') { if (kind === 'gf' && PL_LIVE.num) plLiveNum(o); else plLivePut(o, '-', []); return; }
+    if (act === 'bar') {
+      if (kind === 'gf') plLiveNum(o);
+      if (o.sq.trim() && plToks(o.sq).slice(-1)[0] !== '|') plLivePut(o, '|', []); else plLiveSay('마디선은 악보 중간에만 넣을 수 있어요.'); return;
+    }
+  }
+  function plLiveOut(e) { var t = e.target; if (t && t.id === 'pf-kb') { plLiveFlush(); PL_LIVE.num = ''; } }   // 입력 상자를 벗어나면 누르던 것은 확정
+  if (typeof document !== 'undefined' && document.addEventListener) { document.addEventListener('keydown', plLiveKey, true); document.addEventListener('focusout', plLiveOut, true); }
+  function plKbHtml(kind) {
+    var how = kind === 'gk' ? '게임과 같은 키를 누르세요(1~= · Q~] · A~Enter). 동시에 누른 키는 한 박의 화음이 돼요.' : kind === 'p' ? '게임과 같은 키를 누르세요(Q~U · A~J · Z~M). Shift+키 = 올림 ♯, Alt+키 = 내림 ♭.' : '코드 휠 번호(1~30)를 숫자로 치고 d(다운)·u(업) 또는 ↓·↑ 로 스트로크를 정해요. Space·Enter 는 아래에서 고른 스트로크로 확정해요.';
+    return '<div class="pf-kb" id="pf-kb" tabindex="0" role="group" aria-label="키보드로 바로 입력 — 선택한 뒤 키를 누르세요" aria-describedby="pf-kbh">' +
+      '<span class="pf-kb-off"><b>⌨ 키보드로 바로 입력</b> — 여기를 누르거나 Tab 으로 이동한 뒤 키를 누르세요</span>' +
+      '<span class="pf-kb-on"><b>⌨ 입력 중</b> <span id="pf-kbs" role="status" aria-live="polite">키를 누르세요</span></span></div>' +
+      '<p class="bd-yh" id="pf-kbh">' + esc(how) + ' Space = 쉼표 · \\ = 마디선 · Backspace = 되돌리기 · Esc = 입력 끝. 한글 입력 상태여도 돼요.</p>';
   }
   function plForm(o) {
     var kind = plKind(o.ia, o.md);
@@ -171,6 +266,7 @@
       '<div class="pf-ed"><label class="pt-fl" for="pf-sq">악보 <small id="pf-sqs" role="status">' + plSqInfo(o) + '</small></label>' +
       '<textarea class="pt-ta pf-sq" id="pf-sq" data-f="sq" rows="4" spellcheck="false" autocomplete="off" placeholder="' + esc(kind === 'gk' ? 'E4 G#4+B4 - | A3' : kind === 'gf' ? '1d 4u 5d | 2' : kind === 'p' ? 'M1 M3+M5 H1# | L6b' : '킥 스네어 킥+하이햇') + '">' + esc(o.sq) + '</textarea>' +
       '<p class="bd-yh">' + esc(PL_HINT[kind]) + ' 한 칸 = 한 박, 쉼표는 -, 마디선은 | 예요.</p>';
+    if (kind !== 'd') h += plKbHtml(kind);
     h += kind === 'gf' ? plWheelHtml(o) : kind === 'd' ? '' : plPadsHtml(o);
     h += '<div class="pf-pa"><button type="button" class="pt-lk" data-act="rest">+ 쉼표</button><button type="button" class="pt-lk" data-act="bar">+ 마디선</button><button type="button" class="pt-lk" data-act="undo">↶ 마지막 지우기</button><button type="button" class="pt-lk pt-del" data-act="clr">모두 지우기</button></div>';
     if (kind === 'gk' || kind === 'p') h += '<div class="pf-bulk"><label class="pt-fl" for="pf-kq">게임 키로 빠른 입력 <small>게임에서 누르는 키를 그대로: 띄어 쓴 묶음 = 한 박(묶음 안의 키는 동시에), _ = 쉼표, | = 마디선' + (kind === 'p' ? ', 올림은 키 뒤에 #' : ', Enter 는 ↵') + '</small></label>' +
@@ -222,7 +318,7 @@
   function plBadge(p) { return '<span class="pt-st">' + esc([PL_IA[p.ia], p.ia === 'g' ? PL_MD[p.md] : '', p.bp ? p.bp + ' BPM' : ''].filter(Boolean).join(' · ')) + '</span>'; }
   var PLAY = bdDefine({
     id: 'play', key: 'pf', hash: 'play', view: 'play-view', box: 'pf-box', title: '연주', ds: PL_DS,
-    lead: '게임 안에서 <b>기타·피아노·드럼</b>으로 연주한 악보를 올려 보세요. 기타는 <b>건반 모드</b>(3줄×12칸)와 <b>프렛 모드</b>(코드 휠)를, 피아노는 3줄×7음 배치를 게임 화면 그대로 눌러서 입력할 수 있어요. 내가 올린 <b>연주 영상(유튜브 링크)</b>도 붙여 모두와 공유할 수 있고, <b>추천</b>을 많이 받은 글이 위로 올라가요.',
+    lead: '게임 안에서 <b>기타·피아노·드럼</b>으로 연주한 악보를 올려 보세요. 기타는 <b>건반 모드</b>(3줄×12칸)와 <b>프렛 모드</b>(코드 휠)를, 피아노는 3줄×7음 배치를 게임 화면 그대로 입력할 수 있어요. <b>버튼으로 누르거나, 키보드를 게임처럼 직접 치거나, 글자로 써 넣어도</b> 돼요. 내가 올린 <b>연주 영상(유튜브 링크)</b>도 붙여 모두와 공유할 수 있고, <b>추천</b>을 많이 받은 글이 위로 올라가요.',
     newBtn: '악보 올리기', newTitle: '연주 악보 올리기', editTitle: '연주 악보 수정', tiPh: '예: God Knows… 건반 모드', dsLabel: '설명 · 연주 팁', dsPh: '악보를 어떻게 넣었는지, 연주 방법, 난이도, 필요한 음색 등을 적어 주세요.',
     jail: '추천이 낮아 가려진 악보예요. 눌러서 보기', empty: '아직 올라온 악보가 없어요. 첫 악보를 올려 보세요!', emptyFilter: '조건에 맞는 악보가 없어요. 분류를 바꿔 보세요.', fltLabel: '분류별 보기',
     flt: [{ k: 'all', t: '전체' }, { k: 'g', t: '기타', f: function (p) { return p.ia === 'g'; } }, { k: 'p', t: '피아노', f: function (p) { return p.ia === 'p'; } }, { k: 'd', t: '드럼', f: function (p) { return p.ia === 'd'; } }, { k: 'vid', t: '영상 있음', f: function (p) { return p.y.length > 0; } }],

@@ -253,3 +253,69 @@ test('딥링크: bdFocus 는 해당 게시판에만 글 번호를 주고 다른 
   c.bdFocus('play', 'abc'); assert.equal(c.PLAY.S.focus, 'abc'); assert.equal(c.PINKPUS.S.focus, ''); assert.equal(c.PLAY.S.fdone, 'x', '같은 링크에서 다시 그릴 때는 이미 이동한 글을 또 흔들지 않음');
   c.bdFocus('pinkpus', ''); assert.equal(c.PLAY.S.focus, ''); assert.equal(c.PLAY.S.fdone, '', '글 번호가 없으면 이동 기록 초기화');
 });
+
+// ── 악보 타이핑 입력(사용자 요청: 악보는 타이핑으로 입력해도 할 수 있게 · 버튼 입력은 그대로 살림) ──
+function liveSetup(over = {}) {
+  const timers = [], reg = [];
+  const c = load({ setTimeout: fn => { timers.push(fn); return timers.length; }, clearTimeout: id => { if (id) timers[id - 1] = null; }, document: { activeElement: null, addEventListener: (t, f, cap) => reg.push([t, cap]) }, ...over });
+  const o = c.plBlank(); c.PLAY.S.comp = o; const pd = { n: 0 };
+  const key = (code, ex = {}) => c.plLiveKey({ target: { id: 'pf-kb' }, code, preventDefault() { pd.n++; }, stopPropagation() {}, ...ex });
+  const flush = () => c.plLiveFlush();
+  return { c, o, key, flush, pd, timers, reg };
+}
+
+test('한글 입력 상태 글자 → 같은 자리의 영문 자판 글자(ㅂ=q, 나=sk, 값=rkqt)', () => {
+  const c = load();
+  assert.equal(c.plHan('ㅂㅈㄷ'), 'qwe'); assert.equal(c.plHan('나'), 'sk'); assert.equal(c.plHan('값'), 'rkqt'); assert.equal(c.plHan('ㅃ'), 'Q'); assert.equal(c.plHan('왜'), 'dho'); assert.equal(c.plHan('의'), 'dml');
+  assert.equal(c.plHan('ㄷ4 ㅎ#4+ㅠ4'), 'e4 g#4+b4'); assert.equal(c.plHan('E4 abc 12'), 'E4 abc 12', '한글이 없으면 그대로');
+  const S = (k, t) => plain(c.plSeq(k, t));
+  assert.equal(c.plJoin(S('gk', 'ㄷ4 ㅎ#4+ㅠ4 - |').steps), 'E4 G#4+B4 -'); assert.equal(c.plJoin(S('gf', '1ㅇ 4ㅕ 12').steps), '1d 4u 12'); assert.equal(c.plJoin(S('p', 'ㅡ3+ㅡ5 ㅗ1#').steps), 'M3+M5 H1#');
+  assert.equal(S('d', '킥 스네어').err, '', '드럼은 한글 이름을 그대로 씀'); assert.equal(c.plJoin(S('d', '킥 스네어').steps), '킥 스네어');
+  assert.deepEqual(plain(c.plKeysIn('gk', 'ㅂ ㅈ ㄷㄱ | ㅁ ㄴ')), { toks: ['E4', 'F4', 'F#4+G4', '|', 'E3', 'F3'], bad: [] }); assert.deepEqual(plain(c.plKeysIn('p', 'ㅂㄷ ㅁ ㄴ')).toks, ['H1+H3', 'M1', 'M2']);
+});
+
+test('키보드로 바로 입력(기타 건반): 게임 키를 그대로 누르면 한 박씩, 동시에 누르면 화음, 한글 입력 상태와 무관(물리 키)', () => {
+  const { c, o, key, flush, pd, timers, reg } = liveSetup();
+  assert.deepEqual(reg.map(r => r[0]).sort(), ['focusout', 'keydown'], '문서에 키·포커스 이탈 감시를 걸어 둠'); assert.ok(reg.every(r => r[1] === true), '캡처 단계');
+  key('KeyQ'); assert.equal(o.sq, '', '잠깐 모아서 확정(화음 대기)'); assert.equal(timers.filter(Boolean).length, 1); key('KeyE'); key('KeyQ'); flush();
+  assert.equal(o.sq, 'E4+F#4', 'Q+E 를 함께 누르면 한 박의 화음(낮은 음부터), 같은 키 중복은 한 번만'); assert.equal(c.$('pf-sq').value, 'E4+F#4', '악보 칸·미리보기도 맞춤');
+  key('Digit1'); flush(); key('Minus'); flush(); key('Equal'); flush(); key('KeyA'); flush(); key('Quote'); flush(); key('Enter'); flush();
+  assert.equal(o.sq, 'E4+F#4 E5 D6 D#6 E3 D4 D#4', '1·-·=·A·\'·Enter 도 게임 배치대로');
+  key('Space'); key('Backslash'); key('Backslash'); key('KeyS'); flush(); assert.equal(o.sq, 'E4+F#4 E5 D6 D#6 E3 D4 D#4 - | F3', 'Space = 쉼표, \\ = 마디선(연속 마디선은 하나)');
+  key('Backspace'); assert.equal(o.sq, 'E4+F#4 E5 D6 D#6 E3 D4 D#4 - |'); key('Backspace'); key('Backspace'); assert.equal(o.sq, 'E4+F#4 E5 D6 D#6 E3 D4 D#4', 'Backspace = 마지막 것 지우기');
+  key('KeyW'); key('Backspace'); flush(); assert.equal(o.sq, 'E4+F#4 E5 D6 D#6 E3 D4 D#4', '확정 전에 Backspace 면 방금 누른 키만 취소');
+  const n = pd.n; key('ArrowLeft'); key('KeyZ'); assert.equal(pd.n, n, '쓰지 않는 키·기타 건반에 없는 키는 건드리지 않음');
+  for (const ex of [{ ctrlKey: true }, { metaKey: true }]) { key('KeyQ', ex); flush(); } assert.equal(o.sq, 'E4+F#4 E5 D6 D#6 E3 D4 D#4', 'Ctrl/Cmd 조합은 브라우저 단축키라 무시');
+  c.plLiveKey({ target: { id: 'other' }, code: 'KeyQ', preventDefault() {}, stopPropagation() {} }); flush(); assert.equal(o.sq.endsWith('D#4'), true, '입력 상자가 아닌 곳에서는 동작하지 않음');
+  key('KeyQ', { repeat: true }); flush(); assert.equal(o.sq.endsWith('D#4'), true, '키를 계속 누르고 있어도 한 번만');
+  assert.equal(c.plSeq('gk', o.sq).err, '', '만들어진 악보는 항상 올바른 형식');
+});
+
+test('키보드로 바로 입력(피아노): Shift = ♯, Alt = ♭, 반음 선택값 존중', () => {
+  const { c, o, key, flush } = liveSetup(); o.ia = 'p';
+  key('KeyQ'); flush(); key('KeyQ', { shiftKey: true }); flush(); key('KeyA', { altKey: true }); flush(); key('KeyZ'); key('KeyM'); flush();
+  assert.equal(o.sq, 'H1 H1# M1b L1+L7'); o.acc = '#'; key('KeyJ'); flush(); key('KeyJ', { altKey: true }); flush(); assert.equal(o.sq.endsWith('M7# M7b'), true, '반음 선택이 있으면 기본으로, Shift/Alt 가 우선');
+  assert.equal(c.plSeq('p', o.sq).err, ''); const n = o.sq; key('Digit1'); flush(); assert.equal(o.sq, n, '피아노에는 숫자 키가 없음');
+});
+
+test('키보드로 바로 입력(프렛 모드): 숫자로 코드 휠 번호, d/u 로 스트로크, Space·Enter 는 기본 스트로크', () => {
+  const { c, o, key, flush, pd } = liveSetup(); o.ia = 'g'; o.md = 'f'; o.ws = 'd';
+  key('Digit1'); key('Digit2'); key('KeyU'); assert.equal(o.sq, '12u');
+  key('Digit4'); key('Space'); assert.equal(o.sq, '12u 4d', 'Space = 기본 스트로크(d)로 확정'); o.ws = ''; key('Digit7'); key('Enter'); assert.equal(o.sq, '12u 4d 7', '기본 스트로크가 "지정 안 함"이면 번호만');
+  o.ws = 'd'; key('Digit3'); key('Digit1'); assert.equal(o.sq, '12u 4d 7 3d', '31 은 범위를 넘어서 3 을 확정하고 1 부터 새로 시작'); key('ArrowUp'); assert.equal(o.sq.endsWith('3d 1u'), true);
+  key('Digit0'); key('Space'); assert.equal(o.sq.endsWith('1u -'), true, '0 으로 시작하는 번호는 받지 않고, 확정할 번호가 없는 Space 는 쉼표');
+  key('Digit3'); key('Digit0'); key('ArrowDown'); assert.equal(o.sq.endsWith('- 30d'), true); key('Numpad2'); key('KeyD'); assert.equal(o.sq.endsWith('30d 2d'), true, '숫자패드도 됨');
+  key('Digit5'); key('Backspace'); key('Digit6'); key('KeyU'); assert.equal(o.sq.endsWith('2d 6u'), true, '확정 전 Backspace 는 친 숫자 지우기');
+  key('Digit9'); key('Backslash'); assert.equal(o.sq.endsWith('6u 9d |'), true, '마디선 앞에서 번호 확정'); const n = pd.n; key('KeyD'); assert.equal(pd.n, n, '확정할 번호가 없을 때 d 는 그냥 지나감');
+  assert.equal(c.plSeq('gf', o.sq).err, '');
+});
+
+test('키보드로 바로 입력: 최대 240박·드럼 제외·입력 상자 위치·버튼 입력은 그대로 있음', () => {
+  const { c, o, key, flush, pd } = liveSetup(); o.sq = Array(240).fill('E4').join(' '); key('KeyQ'); flush(); assert.equal(o.sq.split(' ').length, 240, '240박이 가득 차면 더 넣지 않음');
+  o.sq = ''; o.ia = 'd'; const n = pd.n; key('KeyQ'); key('Space'); flush(); assert.equal(o.sq, '', '드럼에는 키보드 입력 없음(자유 입력)'); assert.equal(pd.n, n);
+  c.PLAY.S.comp = null; key('KeyQ'); flush();   // 폼이 닫혀 있으면 아무 일도 없음
+  const html = k => { const q = c.plBlank(); q.ia = k === 'p' ? 'p' : k === 'd' ? 'd' : 'g'; q.md = k === 'gf' ? 'f' : 'k'; return c.plForm(q); };
+  for (const k of ['gk', 'gf', 'p']) { const h = html(k); assert.match(h, /id="pf-kb"[^>]*tabindex="0"/, k + ' 키보드 입력 상자'); assert.match(h, /id="pf-kbs"/); assert.match(h, /data-act="rest"/); assert.match(h, /data-act="undo"/); }
+  assert.match(html('gk'), /data-act="pad"/, '입력 패드 버튼 유지'); assert.match(html('p'), /data-act="pad"/); assert.match(html('gf'), /data-act="wh"/, '코드 휠 버튼 유지'); assert.match(html('gf'), /data-act="wst"/);
+  assert.doesNotMatch(html('d'), /id="pf-kb"/); assert.match(html('gk'), /id="pf-sq"/, '악보 칸에 직접 쓰기도 유지');
+});

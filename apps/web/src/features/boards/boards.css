@@ -47,6 +47,10 @@
 .pf-wb { padding: 8px 0 6px; } .pf-wb b { font-size: 1rem; }
 .pf-pv { display: grid; gap: 4px; padding: 8px 10px; border: 1px dashed var(--line); border-radius: 12px; } .pf-pvh { font-size: .74rem; font-weight: 800; color: var(--muted); }
 .pf-pv .pf-cs { margin: 0; max-height: 14em; overflow: auto; }
+.pf-kb { display: block; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 12px; background: var(--surface2); color: var(--muted); font-size: .86rem; cursor: text; } .pf-kb b { color: var(--ink); }
+.pf-kb:hover { border-color: var(--accent); } .pf-kb:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-style: solid; border-color: var(--accent); color: var(--ink); }
+.pf-kb .pf-kb-on { display: none; } .pf-kb:focus .pf-kb-on { display: block; } .pf-kb:focus .pf-kb-off { display: none; }
+.pf-pad.hit { background: var(--accent); border-color: var(--accent); color: #04121a; } .pf-pad.hit i { color: #04121a; }
 .pf-bulk { display: grid; gap: 4px; } .pf-bulk .pt-or .pt-in { flex: 1 1 180px; width: auto; min-width: 0; }
 
 /* 핑크퍼스 */
