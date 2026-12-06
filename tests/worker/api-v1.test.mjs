@@ -6,7 +6,7 @@ import worker from '../../apps/worker/src/worker.js';
 
 const ORIGIN = 'https://site.example';
 const K1 = 'a'.repeat(32), K2 = 'b'.repeat(32), K3 = 'c'.repeat(32);
-const env = { GITHUB_TOKEN: 'T', REPO: 'o/r', ALLOWED_ORIGINS: ORIGIN };
+const env = { GITHUB_TOKEN: 'T', REPO: 'o/r', ALLOWED_ORIGINS: ORIGIN, RATE_READ: '100000', RATE_WRITE: '100000' }; // 사용 한도는 worker.test.mjs 에서 따로 확인
 const enc = o => Buffer.from(JSON.stringify(o)).toString('base64');
 const IV = 'AAAAAAAAAAAAAAAA', DATA = 'A'.repeat(32), DATA2 = 'B'.repeat(32);
 let seq = 0; const nid = () => 'v1board' + (++seq);

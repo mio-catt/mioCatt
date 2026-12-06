@@ -8,6 +8,10 @@ catalog_check.py 가 '형식'이라면 이쪽은 '관계와 일관성'입니다.
            버전 사이 공백·겹침, 일정이 버전 기간 밖으로 나감, 서버별 기간이 버전 기간을 덮는지, 서버를 적지 않은 일정의 시각 기준(CALTZ=GMT+9) 명시 여부, 서버마다 tz(중국 GMT+8, 그 외 GMT+9) 명시 여부.
   육성     growth.<탭>.cost[i] 가 [] 이면 '재료가 안 드는 구간', 배열이 아니면 '자료 없음' — 서로 다른 상태로 세요.
            재료 count 는 0 이상 정수, 재료 id(없으면 name) 필요. (지금 카탈로그에는 growth 자료가 아직 없어요)
+  스킬     설명의 {n} 자리표시마다 vals[n-1] 가 있어야 하고, 계수(coef) 행은 최대 레벨+공명 보너스(1) 만큼의 값을 가져야 해요(모자라면 마지막 값이 반복돼
+           틀린 수치가 조용히 나와요). 도시 스킬의 레벨별 효과는 최대 레벨 이하, 중간이 비면 경고.
+  콘솔     새 형식(sets·rows·tips·trait)의 추천 배치 행은 1~9칸 같은 너비의 [.g0-9] 문자열, sets 의 시너지(syn)는 label+shapes. 콘솔 유형(consoleType)은 1~4.
+           (콘솔 배치 명단에는 이름만 있는데 카탈로그에 그 이름이 없으면 안내: ID 로 consoleType 을 지정해야 연결돼요)
   참조     --against 이전 판: 사라진 캐릭터 ID 는 contracts/retired-characters.json 에 은퇴로 적혀 있어야 해요.
            --refs 커뮤니티가 가리키는 캐릭터 ID 목록(파티 글의 슬롯 등)이 카탈로그나 은퇴 목록에 있어야 해요.
 사용:
@@ -177,6 +181,71 @@ def check_growth(data, out):
     out['stat']['growth'] = st
 
 
+# ── 스킬 · 콘솔 ──
+SKILL_BONUS = 1  # 공명 효과로 전투·서포트 스킬 레벨이 +1 (화면의 skBonus)
+CONSOLE_ROSTER = {1: ['사키리', '아들러', '하니엘', '호토리', '일로이', 'Exe'], 2: ['민트', '백장', '스키아', '치즈', '카오스', '잔홍', '링코'], 3: ['제로', '다포딜', '우미츠키', '파디아', '하토르'], 4: ['구원', '에드가', '나나리', '라크리모사', '신쿠']}  # gear.js 의 CTYPE 와 같아야 해요
+
+
+def check_skills(data, out):
+    st = {'skills': 0, 'coef_rows': 0}
+    for cid, c in data.items():
+        sk = c.get('skills')
+        if sk is None: continue
+        if not isinstance(sk, dict): out['err'].append('%s: skills 가 객체가 아니에요' % cid); continue
+        for key, d in sk.items():
+            if not isinstance(d, dict): out['err'].append('%s: skills.%s 가 객체가 아니에요' % (cid, key)); continue
+            st['skills'] += 1
+            city = key in ('city', 'city2')
+            mx = d.get('max') if isinstance(d.get('max'), int) and d.get('max') > 0 else (5 if key == 'city' else 2 if key == 'city2' else 10)
+            vals = d.get('vals') if isinstance(d.get('vals'), list) else []
+            for n in sorted({int(m) for m in re.findall(r'\{(\d+)\}', str(d.get('text') or ''))}):
+                v = vals[n - 1] if 0 < n <= len(vals) else None
+                if v is None or v == '' or v == []: out['err'].append('%s: skills.%s 설명의 {%d} 에 해당하는 vals 가 없거나 비어 있어요(자리표시가 그대로 화면에 나가요)' % (cid, key, n))
+            if city:
+                lv = vals[0] if vals and isinstance(vals[0], list) else None
+                if lv is not None:
+                    if len(lv) > mx: out['err'].append('%s: skills.%s 레벨별 효과 %d 개가 최대 레벨 %d 보다 많아요' % (cid, key, len(lv), mx))
+                    blanks = [i + 1 for i, t in enumerate(lv) if not str(t).strip()]
+                    if blanks and any(str(t).strip() for t in lv[blanks[0]:]): out['warn'].append('%s: skills.%s 레벨 %s 의 효과가 비어 있어요(뒤쪽 레벨 번호는 원본 위치를 지켜요)' % (cid, key, blanks))
+                continue
+            need = mx + SKILL_BONUS
+            for r in d.get('coef') or []:
+                st['coef_rows'] += 1
+                a = r[1] if isinstance(r, (list, tuple)) and len(r) == 2 and isinstance(r[1], list) else None
+                if a is None: out['err'].append('%s: skills.%s.coef 행이 [이름, [값…]] 형식이 아니에요' % (cid, key)); continue
+                if len(a) < need: out['err'].append('%s: skills.%s.coef %r 의 값이 %d 개뿐이에요(최대 레벨 %d + 공명 %d = %d 개 필요, 모자라면 마지막 값이 반복돼요)' % (cid, key, r[0], len(a), mx, SKILL_BONUS, need))
+                if any(not isinstance(x, (int, float, str)) or isinstance(x, bool) or (isinstance(x, str) and not x.strip()) for x in a): out['err'].append('%s: skills.%s.coef %r 에 비었거나 숫자·문자가 아닌 값이 있어요' % (cid, key, r[0]))
+    out['stat']['skills'] = st
+
+
+def lay_ok(l):
+    r = l.get('rows') if isinstance(l, dict) else None
+    if not isinstance(r, list) or not r or len(r) > 9 or not isinstance(r[0], str): return False
+    return 1 <= len(r[0]) <= 9 and all(isinstance(x, str) and len(x) == len(r[0]) and re.fullmatch(r'[.g0-9]+', x) for x in r)
+
+
+def check_console(data, out):
+    names = {c.get('name') for c in data.values() if isinstance(c, dict)}
+    pinned = {cid for cid, c in data.items() if isinstance(c, dict) and c.get('consoleType') is not None}
+    for t, ns in CONSOLE_ROSTER.items():
+        for n in ns:
+            if n not in names: out['info'].append('콘솔 배치 유형 %d 명단의 "%s" 가 카탈로그의 이름에 없어요 — 개명했거나 이름이 다른 캐릭터라면 그 캐릭터 문서에 consoleType: %d 를 직접 적어 연결하세요' % (t, n, t))
+    for cid, c in data.items():
+        if not isinstance(c, dict): continue
+        ct = c.get('consoleType')
+        if ct is not None and (isinstance(ct, bool) or ct not in CONSOLE_ROSTER): out['err'].append('%s: consoleType 은 1~4 여야 해요: %r' % (cid, ct))
+        ci = c.get('consoleInfo')
+        if not isinstance(ci, dict): continue
+        for si, s in enumerate(ci.get('sets') or []):
+            if not isinstance(s, dict): out['err'].append('%s: consoleInfo.sets[%d] 가 객체가 아니에요' % (cid, si)); continue
+            for li, l in enumerate(s.get('layouts') or []):
+                if not lay_ok(l): out['err'].append('%s: consoleInfo.sets[%d].layouts[%d] 의 행이 1~9칸 같은 너비의 [.g0-9] 문자열이 아니에요' % (cid, si, li))
+            syn = s.get('syn')
+            if syn is not None and not (isinstance(syn, dict) and syn.get('label') and isinstance(syn.get('shapes'), list) and syn['shapes'] and all(isinstance(sh, list) and sh and all(isinstance(x, str) and x for x in sh) for sh in syn['shapes'])):
+                out['err'].append('%s: consoleInfo.sets[%d].syn 은 label 과 shapes(문자열 행의 배열들)가 필요해요' % (cid, si))
+    out['stat']['console'] = {'pinned': len(pinned)}
+
+
 # ── 참조 보존 ──
 def load_retired():
     try:
@@ -213,6 +282,8 @@ def run(data, content=None, old=None, refs=None, retired=None):
     check_calendar(content.get('calendar'), out)
     check_event_links(data, content.get('calendar'), out)
     check_growth(data, out)
+    check_skills(data, out)
+    check_console(data, out)
     check_refs(data, old, refs, load_retired() if retired is None else retired, out)
     return out
 

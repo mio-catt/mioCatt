@@ -186,5 +186,44 @@ class Community(unittest.TestCase):
         self.assertIn('답글에 슬롯 정보', errs(cc.audit({'party': [item('p1'), item('r', p='p1', pm={'ti': 't', 'm': []})]})))
 
 
+class SkillsConsole(unittest.TestCase):
+    """CAT-11/12(스킬 수치·도시 스킬) · CAT-08/09(콘솔) 데이터 계약 — 이슈 §2.2"""
+    def run_(self, c): return mc.run({'a': c}, {'illusts': [], 'calendar': cal(**{'1.0': {'period': ['4/1', '5/1'], 'ev': []}})}, retired={})
+    GOOD = {'name': 'A', 'skills': {'normal': {'name': 'n', 'text': '피해 {1} 와 {2}', 'vals': [[1] * 11, [2] * 11], 'coef': [['x', list(range(11))]]}}}
+
+    def test_good_passes(self):
+        r = self.run_(copy.deepcopy(self.GOOD)); self.assertEqual([m for m in r['err'] if 'skills' in m or 'console' in m.lower()], [])
+
+    def test_placeholder_without_vals(self):
+        c = copy.deepcopy(self.GOOD); c['skills']['normal']['vals'] = [[1] * 11]
+        self.assertIn('{2}', errs(self.run_(c)))
+        c['skills']['normal']['vals'] = [[1] * 11, '']; self.assertIn('{2}', errs(self.run_(c)))
+
+    def test_short_coef_repeats_last_value(self):
+        c = copy.deepcopy(self.GOOD); c['skills']['normal']['coef'] = [['x', list(range(10))]]  # 최대 10 + 공명 1 = 11 개가 필요
+        self.assertIn('10 개뿐', errs(self.run_(c)))
+        c['skills']['normal']['max'] = 5; c['skills']['normal']['coef'] = [['x', list(range(6))]]; self.assertEqual([m for m in self.run_(c)['err'] if 'coef' in m], [])
+        c['skills']['normal']['coef'] = [['x', [1, '', 3, 4, 5, 6]]]; self.assertIn('비었거나', errs(self.run_(c)))
+        c['skills']['normal']['coef'] = [['x']]; self.assertIn('형식이 아니에요', errs(self.run_(c)))
+
+    def test_city_levels(self):
+        c = {'name': 'A', 'skills': {'city': {'name': 'c', 'vals': [['a', '', 'c']]}}}
+        r = self.run_(c); self.assertTrue(any('레벨 [2]' in m for m in r['warn'])); self.assertEqual([m for m in r['err'] if 'skills' in m], [])
+        c['skills']['city']['vals'] = [['a'] * 6]; self.assertIn('최대 레벨 5', errs(self.run_(c)))
+
+    def test_console_layouts_and_syn(self):
+        ok = {'name': 'A', 'consoleInfo': {'sets': [{'cartridge': 'k', 'layouts': [{'name': 'x', 'rows': ['1.2', '.g3']}], 'syn': {'label': 'l', 'shapes': [['1.', '11']]}}]}}
+        self.assertEqual([m for m in self.run_(ok)['err'] if 'console' in m], [])
+        for rows in ([], ['11', '1'], ['1x'], [1], ['1'] * 10):
+            bad = copy.deepcopy(ok); bad['consoleInfo']['sets'][0]['layouts'] = [{'name': 'x', 'rows': rows}]
+            self.assertIn('layouts[0]', errs(self.run_(bad)), rows)
+        bad = copy.deepcopy(ok); bad['consoleInfo']['sets'][0]['syn'] = {'label': 'l'}; self.assertIn('syn', errs(self.run_(bad)))
+
+    def test_console_type_pin_and_roster(self):
+        c = {'name': '감정사', 'consoleType': 3}; self.assertEqual([m for m in self.run_(c)['err'] if 'consoleType' in m], [])
+        c['consoleType'] = 9; self.assertIn('consoleType', errs(self.run_(c)))
+        r = self.run_({'name': '감정사'}); self.assertTrue(any('"제로"' in m and 'consoleType' in m for m in r['info']))
+
+
 if __name__ == '__main__':
     unittest.main()

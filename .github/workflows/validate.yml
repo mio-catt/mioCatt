@@ -3,9 +3,9 @@ name: 검증
 # 데이터·페이지 조각·도구·Worker 를 바꾸는 푸시/PR 마다 자동으로 확인합니다. (영상 자동 반영 봇의 커밋은 sync-youtube 워크플로가 직접 검증해요)
 on:
   push:
-    paths: ['character-site/**', 'apps/**', 'content/**', 'contracts/**', 'tools/**', 'tests/**', '.github/workflows/**']
+    paths: ['character-site/**', 'apps/**', 'content/**', 'contracts/**', 'tools/**', 'tests/**', '.github/workflows/**', 'index.html', 'style.css', 'data.js', 'icons.js']
   pull_request:
-    paths: ['character-site/**', 'apps/**', 'content/**', 'contracts/**', 'tools/**', 'tests/**', '.github/workflows/**']
+    paths: ['character-site/**', 'apps/**', 'content/**', 'contracts/**', 'tools/**', 'tests/**', '.github/workflows/**', 'index.html', 'style.css', 'data.js', 'icons.js']
   workflow_dispatch:
 
 permissions:
@@ -25,6 +25,8 @@ jobs:
           node-version: '22'
       - name: 페이지가 조각과 같은지(생성물 최신 여부)
         run: node tools/deploy/build.mjs --check
+      - name: 공개 파일 경계(키·백업·큰 파일·분류되지 않은 파일)
+        run: node tools/deploy/check_public.mjs
       - name: 카탈로그 형식
         run: python3 tools/deploy/catalog_check.py character-site/data/characters.json
       - name: 카탈로그 읽기 계약(목록·상세·리비전)이 정본과 같은지

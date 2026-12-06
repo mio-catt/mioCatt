@@ -10,12 +10,16 @@
    - `GITHUB_TOKEN` — 종류 **Secret**, 값은 `nte-comments` 저장소 하나에만 Contents(읽기·쓰기) 권한을 준 토큰
    - `REPO` — 종류 Text, 값 `mio-catt/nte-comments`
    - `ALLOWED_ORIGINS` — 종류 Text, 값 `https://mio-catt.github.io`
-   - `BOARD_PATTERN` — (선택) 허용할 게시판 ID 정규식. 예: `^(party|p\d{2,3})$`. 비워 두면 형식만 검사해요
+   - `BOARD_PATTERN` — (선택) 허용할 게시판 ID 정규식. 예: `^(party|p\d{2,3}|guitar|pinkpus)$` (캐릭터 `pNN`, 파티, 유틸리티 게시판 기타 연주·핑크퍼스). 비워 두면 형식만 검사해요. **설정한다면 `guitar`, `pinkpus` 를 꼭 넣으세요**(빠지면 두 게시판이 404 가 돼요)
 4. 배포된 주소(`https://nte-comments.<계정>.workers.dev`)를 `index.html` 의 `var CM_API = '';` 에 넣으면 코멘트가 켜집니다.
 
 ## API
 - 구형 `/c/…`(지금 화면이 씀)과 새 `/api/v1/…`(이슈 7번)가 **같은 저장 파일·같은 쓰기 규칙**을 써요. 새 `worker.js` 를 배포해도 구형 화면은 그대로 동작해요. 자세한 내용은 `contracts/api-v1.md`.
 - 새 API 용 설정은 따로 없어요(같은 변수). 브라우저가 보내는 `X-Author-Key` 헤더와 `PATCH` 는 CORS 로 허용돼 있어요.
+
+## 게시판 크기 한도
+- 글 한 개의 암호화 전 JSON 은 약 2.9KB(한글 약 950자), 요청 본문은 8KB, 게시판 파일 하나는 1000개·900KB 까지예요. 큰 글(기타 악보·핑크퍼스 루트)만 모이면 게시판당 약 230개에서 가득 차고, 그때는 오래된 글을 지우지 않고 507 `full` 로 알려요.
+- 요청 한도(1분 단위): 조회는 IP 별 `RATE_READ`, 쓰기는 작성자 별 `RATE_WRITE`(Text 변수, 비우면 기본값). `GET /meta` 로 배포된 버전·기능 목록·한도를 확인할 수 있어요.
 
 ## 동작 원칙(저장 안전)
 - 저장 파일이 **없으면(404)** 새로 만들고, 있는데 **읽거나 해석할 수 없으면** 쓰지 않고 `503 corrupt` 로 멈춰요(손상된 파일 위에 새 글만 덮어쓰지 않도록). 복구는 비공개 저장소의 해당 파일 커밋 이력에서 하세요.

@@ -6,7 +6,7 @@ import worker from '../../apps/worker/src/worker.js';
 
 const ORIGIN = 'https://site.example';
 const KEY = 'a'.repeat(32), KEY2 = 'b'.repeat(32);
-const env = { GITHUB_TOKEN: 'T', REPO: 'o/r', ALLOWED_ORIGINS: ORIGIN };
+const env = { GITHUB_TOKEN: 'T', REPO: 'o/r', ALLOWED_ORIGINS: ORIGIN, RATE_READ: '100000', RATE_WRITE: '100000' }; // 한도는 별도 시험에서 낮춰서 확인
 const enc = o => Buffer.from(JSON.stringify(o)).toString('base64');
 let seq = 0; const nid = () => 'board' + (++seq); // 시험마다 새 게시판(서버 캐시가 겹치지 않게)
 
@@ -204,4 +204,63 @@ test('오류 응답과 서버 로그에 작성자 열쇠·본문(암호문)·iv 
   const errors = seen.filter(x => !x.startsWith('2')).join('\n');
   for (const s of [SECRET, BAD]) assert.ok(!seen.join('\n').includes(s), '응답에 열쇠가 들어 있어요');
   for (const [name, text] of [['오류 응답', errors], ['로그', logs.join('\n')]]) for (const s of [SECRET, BAD, BODY, IVV]) assert.ok(!text.includes(s), name + '에 ' + s.slice(0, 8) + '… 가 들어 있어요');
+});
+
+test('사용 한도: 조회는 접속 주소별, 쓰기(등록·수정·삭제·투표)는 작성자 키별로 세고, 넘으면 외부 저장소를 부르기 전에 429 로 멈춘다(COM-05)', async () => {
+  const st = mockGitHub(), cid = nid(), lim = { ...env, RATE_READ: '3', RATE_WRITE: '3' };
+  const go = (method, path, body, extra) => worker.fetch(req(method, path, body, extra), lim);
+  for (let i = 0; i < 3; i++) assert.equal((await go('GET', '/c/' + cid, undefined, { 'CF-Connecting-IP': '1.1.1.1' })).status, 200);
+  const before = st.calls.length;
+  const g = await go('GET', '/c/' + cid, undefined, { 'CF-Connecting-IP': '1.1.1.1' }); assert.equal(g.status, 429);
+  const gj = await g.json(); assert.equal(gj.error, 'rate_limited'); assert.ok(gj.retryAfterMs >= 1000); assert.ok(Number(g.headers.get('Retry-After')) >= 1);
+  assert.equal(st.calls.length, before, '한도를 넘은 조회는 GitHub 를 부르지 않음');
+  assert.equal((await go('GET', '/c/' + cid, undefined, { 'CF-Connecting-IP': '2.2.2.2' })).status, 200, '다른 주소는 따로 센다');
+  // 쓰기: 같은 작성자 키로 3번까지(등록·수정·삭제), 4번째는 429. 다른 키는 영향 없음
+  const K = 'c'.repeat(32), K2 = 'd'.repeat(32);
+  assert.equal((await go('POST', '/c/' + cid, { k: K, item: item('r1') })).status, 200);
+  assert.equal((await go('PUT', '/c/' + cid + '/r1', { k: K, v: 'AAAAAAAAAAAAAAAA', d: 'B'.repeat(32) })).status, 200);
+  assert.equal((await go('POST', '/c/' + cid + '/r1/vote', { k: K2, v: 'up' })).status, 200);
+  assert.equal((await go('DELETE', '/c/' + cid + '/r1', { k: K })).status, 200);
+  const putsBefore = puts(st);
+  const w = await go('POST', '/c/' + cid, { k: K, item: item('r2') }); assert.equal(w.status, 429); assert.equal((await w.json()).error, 'rate_limited');
+  assert.equal(puts(st), putsBefore, '한도를 넘은 쓰기는 저장소에 쓰지 않음');
+  assert.equal((await go('POST', '/c/' + cid + '/r1/vote', { k: K2, v: 'none' })).status !== 429, true, '다른 작성자 키는 따로 센다');
+});
+
+test('배포 확인: /meta 와 /api/v1/meta 는 버전·기능·한도만 돌려주고 GitHub 를 부르지 않으며 비밀값을 담지 않는다(OPS-05)', async () => {
+  const st = mockGitHub();
+  for (const path of ['/meta', '/api/v1/meta']) {
+    const r = await call('GET', path); assert.equal(r.status, 200);
+    const j = await r.json(); assert.match(j.version, /^\d{4}-\d{2}-\d{2}\.\d+$/); assert.ok(j.features.includes('rev-check') && j.features.includes('duplicate-candidate-check') && j.features.includes('rate-limit'));
+    assert.equal(typeof j.limits.maxBodyBytes, 'number'); assert.equal(j.boardAllowList, false);
+    const text = JSON.stringify(j); assert.ok(!text.includes('T') || !/GITHUB|token|o\/r/i.test(text), '비밀값·저장소 이름이 없음');
+  }
+  assert.equal(st.calls.length, 0, '외부 호출 0건');
+  assert.equal((await call('POST', '/meta', {})).status, 404, '쓰기 메서드는 막힘');
+});
+
+test('유틸리티 게시판(guitar·pinkpus)은 코드 변경 없이 일반 게시판처럼 저장·수정·추천·삭제되고, 서로의 파일과 섞이지 않는다', async () => {
+  const st = mockGitHub();
+  const D = 'D'.repeat(3900); // 글 하나의 암호문 상한에 가까운 크기(기타 악보·파밍 루트 글)
+  for (const cid of ['guitar', 'pinkpus']) {
+    const r = await post(cid, item('g' + cid, { d: D })); assert.equal(r.status, 200, cid + ' POST');
+    assert.equal((await post(cid, item('g' + cid, { d: D }))).status, 200, '같은 작업 재전송은 중복 없이 성공');
+    assert.equal(stored(st, cid).filter(x => x.i === 'g' + cid).length, 1, cid + ' 중복 저장 없음');
+    const up = await call('POST', '/c/' + cid + '/g' + cid + '/vote', { k: KEY2, v: 'up' }); assert.equal(up.status, 200, cid + ' 추천');
+    const put = await call('PUT', '/c/' + cid + '/g' + cid, { k: KEY, v: 'AAAAAAAAAAAAAAAA', d: 'E'.repeat(40), rev: 1 }); assert.equal(put.status, 200, cid + ' 수정');
+    const stale = await call('PUT', '/c/' + cid + '/g' + cid, { k: KEY, v: 'AAAAAAAAAAAAAAAA', d: 'F'.repeat(40), rev: 1 }); assert.equal(stale.status, 409, cid + ' 낡은 수정 번호는 409');
+    assert.equal((await call('DELETE', '/c/' + cid + '/g' + cid, { k: KEY })).status, 200, cid + ' 삭제');
+  }
+  assert.ok('comments/guitar.json' in st.files && 'comments/pinkpus.json' in st.files, '게시판마다 따로 저장');
+  assert.equal(stored(st, 'guitar').some(x => x.i === 'gpinkpus'), false);
+});
+
+test('BOARD_PATTERN 을 설정하면 guitar·pinkpus 도 허용 목록에 있어야 열린다(문서의 예시 정규식 확인)', async () => {
+  const st = mockGitHub();
+  const old = { ...env, BOARD_PATTERN: '^(party|p\\d{2,3})$' }, withUtil = { ...env, BOARD_PATTERN: '^(party|p\\d{2,3}|guitar|pinkpus)$' };
+  assert.equal((await worker.fetch(req('GET', '/c/guitar'), old)).status, 404, '허용 목록에 없으면 404');
+  assert.equal((await worker.fetch(req('GET', '/c/pinkpus'), old)).status, 404);
+  assert.equal(st.calls.length, 0, '허용되지 않은 게시판은 GitHub 를 부르지 않음');
+  for (const cid of ['guitar', 'pinkpus', 'party', 'p01']) assert.equal((await worker.fetch(req('GET', '/c/' + cid), withUtil)).status, 200, cid);
+  assert.equal((await worker.fetch(req('GET', '/c/guitar2'), withUtil)).status, 404, '정규식 밖의 이름은 막힘');
 });

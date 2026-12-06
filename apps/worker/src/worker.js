@@ -7,7 +7,7 @@
 //   GITHUB_TOKEN     (Secret) 코멘트 저장소 하나에만 Contents 읽기·쓰기 권한을 준 토큰
 //   REPO             (Text)   예: mio-catt/nte-comments
 //   ALLOWED_ORIGINS  (Text)   예: https://mio-catt.github.io   (쉼표로 여러 개)
-//   BOARD_PATTERN    (Text, 선택) 허용할 게시판 ID 정규식. 예: ^(party|p\d{2,3})$  — 비우면 형식(영문·숫자·_-, 40자)만 검사
+//   BOARD_PATTERN    (Text, 선택) 허용할 게시판 ID 정규식. 예: ^(party|p\d{2,3}|guitar|pinkpus)$ (설정하면 guitar·pinkpus 포함 필수) — 비우면 형식(영문·숫자·_-, 40자)만 검사
 //
 // 저장 파일 처리 원칙: 파일이 없으면(404) 새로 만들고, 있는데 읽거나 해석할 수 없으면 쓰지 않고 503(corrupt)으로 멈춥니다.
 //   (손상된 파일 위에 새 글만 덮어써서 기존 글이 사라지는 일을 막기 위해서예요. 복구는 저장소의 해당 파일 이력에서 하면 됩니다.)
@@ -20,6 +20,24 @@ const mem = new Map(); // cid -> {at, sha, items}  (최대 MAX_CACHE 게시판)
 const gen = new Map(); // cid -> 쓰기 세대. 조회 도중 쓰기가 끝났다면 그 조회 결과는 캐시에 넣지 않음
 const bump = cid => gen.set(cid, (gen.get(cid) || 0) + 1);
 function remember(cid, rec) { mem.delete(cid); mem.set(cid, rec); while (mem.size > MAX_CACHE) mem.delete(mem.keys().next().value); }
+// 요청 종류별 사용 한도(최선 노력: 이 Worker 인스턴스의 메모리 안에서만 세므로 인스턴스가 여러 개면 한도도 나뉘어요. 엄격한 보장이 필요하면 Cloudflare 의 Rate Limiting 규칙을 함께 쓰세요).
+//   조회(GET)는 접속 주소(IP)별, 쓰기(등록·수정·삭제·투표)는 작성자 키별로 1분에 세는 횟수. 기본값은 env.RATE_READ / env.RATE_WRITE(정수)로 바꿀 수 있어요.
+//   등록의 6초 간격 제한(too_fast)은 별도로 그대로 적용됩니다. 한도를 넘으면 429 rate_limited + Retry-After.
+const RATE_DEFAULT = { read: 120, write: 40 }, RATE_WINDOW_MS = 60000, RATE_MAX_KEYS = 5000;
+const rate = new Map(); // `${kind}|${who}` -> 최근 요청 시각 배열
+function throttle(env, kind, who, now = Date.now()) { // 0 = 통과, 양수 = 기다려야 하는 ms
+  const max = Number(kind === 'read' ? env.RATE_READ : env.RATE_WRITE) || RATE_DEFAULT[kind], key = kind + '|' + who;
+  const a = (rate.get(key) || []).filter(t => now - t < RATE_WINDOW_MS);
+  if (a.length >= max) { rate.set(key, a); return Math.max(1000, RATE_WINDOW_MS - (now - a[0])); }
+  a.push(now); rate.delete(key); rate.set(key, a);
+  while (rate.size > RATE_MAX_KEYS) rate.delete(rate.keys().next().value);
+  return 0;
+}
+// 배포 확인용: 지금 돌고 있는 Worker 가 어느 규칙 묶음인지 알려 줘요(저장소의 코드와 대조해 '배포를 깜빡했는지' 확인). 규칙을 바꿀 때 이 값도 같이 올립니다.
+const WORKER_VERSION = '2026-12-06.1';
+const FEATURES = ['corrupt-guard', 'work-id-replay', 'rev-check', 'duplicate-candidate-check', 'rate-limit', 'body-limit', 'github-timeout'];
+const metaInfo = env => ({ service: 'nte-comments', version: WORKER_VERSION, features: FEATURES, limits: { maxItems: MAX_ITEMS, maxBodyBytes: MAX_BODY, minGapMs: MIN_GAP_MS, readPerMin: Number(env.RATE_READ) || RATE_DEFAULT.read, writePerMin: Number(env.RATE_WRITE) || RATE_DEFAULT.write }, boardAllowList: !!env.BOARD_PATTERN });
+const clientIp = req => req.headers.get('CF-Connecting-IP') || 'unknown';
 const fail = (code, status) => { const e = new Error(code); e.code = code; e.status = status; return e; };
 
 function cors(req, env) {
@@ -194,6 +212,7 @@ async function v1(req, env, p, h, allowed) {
       if (!allowed) return E('forbidden_origin', 403, false, '허용되지 않은 사이트예요');
       if (!me) return E('author_key_required', 401, false, '작성자 키(X-Author-Key)가 필요해요', { field: 'header.X-Author-Key' });
     }
+    { const w = write ? throttle(env, 'write', me) : throttle(env, 'read', clientIp(req)); if (w) return E('rate_limited', 429, true, '요청이 너무 많아요. 잠시 뒤 다시 시도해 주세요', { retryAfterMs: w }); }
     let b = {};
     if (write && m !== 'DELETE') {
       const len = Number(req.headers.get('Content-Length')); if (len > MAX_BODY) return E('too_large', 413, false, '요청이 너무 커요');
@@ -328,11 +347,13 @@ export default {
   async fetch(req, env) {
     const { h, allowed } = cors(req, env), url = new URL(req.url), p = url.pathname.split('/').filter(Boolean);
     if (req.method === 'OPTIONS') return new Response(null, { status: allowed ? 204 : 403, headers: h });
+    if (req.method === 'GET' && (p[0] === 'meta' || (p[0] === 'api' && p[1] === 'v1' && p[2] === 'meta')) && p.length === (p[0] === 'meta' ? 1 : 3)) return json(metaInfo(env), 200, h); // GitHub 를 부르지 않는 읽기 전용 확인용
     if (p[0] === 'api' && p[1] === 'v1') return v1(req, env, p, h, allowed);
     if (p[0] !== 'c' || !p[1] || !CID.test(p[1]) || (env.BOARD_PATTERN && !new RegExp(env.BOARD_PATTERN).test(p[1]))) return json({ error: 'not_found' }, 404, h);
     const cid = p[1];
     try {
       if (req.method === 'GET' && p.length === 2) {
+        const w = throttle(env, 'read', clientIp(req)); if (w) return json({ error: 'rate_limited', retryAfterMs: w }, 429, { ...h, 'Retry-After': String(Math.ceil(w / 1000)) });
         const f = await load(env, cid, false);
         return json({ items: f.items.filter(x => x && x.k === cid).map(clean) }, 200, h);
       }
@@ -341,6 +362,7 @@ export default {
       let b; try { const txt = await req.text(); if (txt.length > MAX_BODY) return json({ error: 'too_large' }, 413, h); b = JSON.parse(txt); } catch (e) { return json({ error: 'bad_json' }, 400, h); }
       if (!b || typeof b !== 'object' || Array.isArray(b) || typeof b.k !== 'string' || !KEY.test(b.k)) return json({ error: 'bad_key' }, 400, h);
       const u = await pub(b.k);
+      { const w = throttle(env, 'write', u); if (w) return json({ error: 'rate_limited', retryAfterMs: w }, 429, { ...h, 'Retry-After': String(Math.ceil(w / 1000)) }); }
       if (req.method === 'POST' && p.length === 2) {
         const it = b.item;
         if (!it || typeof it !== 'object' || Array.isArray(it) || !str(it.i, ID) || !str(it.v, IV) || typeof it.d !== 'string' || it.d.length < 24 || it.d.length > 4000 || !B64.test(it.d)) return json({ error: 'bad_item' }, 400, h);
