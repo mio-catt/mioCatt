@@ -2662,6 +2662,9 @@ input, select, textarea { font-size: max(16px, 1em); }
     var run = function () { return ghCall(method, path, body).then(function (j) { CM.cache[cid] = Array.isArray(j.items) ? j.items : []; ghShow(cid); }); };
     CM.q = CM.q.then(run, run); return CM.q;
   }
+  function ghSync(cid) { // 화면은 다시 그리지 않고 최신 목록만 받아 둬요(수정 충돌 뒤에도 쓰던 내용을 지우지 않으려고)
+    return ghCall('GET', '/c/' + encodeURIComponent(cid)).then(function (j) { CM.cache[cid] = Array.isArray(j.items) ? j.items : []; ghShow(cid); }, function () {});
+  }
   function ghLoad(cid, quiet, done) { // quiet: 새로고침 버튼 — 목록을 비우지 않고 다시 읽음
     if (!quiet) { CM.ready = false; CM.slow = false; }
     var tm = quiet ? 0 : setTimeout(function () { CM.slow = true; cmList(); }, 10000);
@@ -2683,7 +2686,7 @@ input, select, textarea { font-size: max(16px, 1em); }
     return ghDo(cid, 'POST', '/c/' + encodeURIComponent(cid) + '/' + encodeURIComponent(id) + '/vote', { k: CM.okey, v: dir });
   }
   function cmReplace(cid, id, nw, pm) {
-    if (CM.be === 'gh') return ghDo(cid, 'PUT', '/c/' + encodeURIComponent(cid) + '/' + encodeURIComponent(id), { k: CM.okey, v: nw.v, d: nw.d, pm: pm });
+    if (CM.be === 'gh') return ghDo(cid, 'PUT', '/c/' + encodeURIComponent(cid) + '/' + encodeURIComponent(id), { k: CM.okey, v: nw.v, d: nw.d, pm: pm, rev: nw.r }); // rev: 수정하려고 볼 때의 수정 번호(예전 서버는 무시)
     var cur = (CM.docs[CM.uid] || []).slice(), ix = -1; cur.forEach(function (x, j) { if (x.i === id) ix = j; });
     if (ix < 0) return Promise.reject({ code: 'gone' }); cur[ix] = nw; return cmSave(CM.uid, cur);
   }
@@ -2890,7 +2893,7 @@ input, select, textarea { font-size: max(16px, 1em); }
         var nw = Object.assign({}, old, { v: sl.v, d: sl.d, e: Date.now() }); // 답글의 부모(p)·투표 등 나머지 필드는 그대로 보존
         CM.plain[nw.i + '.' + nw.v] = nt; return cmReplace(ek, eid, nw);
       }).then(function () { CM.editing = null; CM.draft = null; cmList(true); },
-        function (er) { es.disabled = false; eta.disabled = false; var m = $('cm-emsg'); if (er && er.code === 'invalid_argument') { CM.noWrite = true; CM.editing = null; cmComp(); cmList(); } else if (m) { m.className = 'cm-msg'; m.textContent = '수정에 실패했어요. 잠시 뒤 다시 시도해 주세요.'; } });
+        function (er) { es.disabled = false; eta.disabled = false; var m = $('cm-emsg'); if (er && er.code === 'invalid_argument') { CM.noWrite = true; CM.editing = null; cmComp(); cmList(); } else if (m && er && er.code === 'http' && er.err === 'rev') { m.className = 'cm-msg'; m.textContent = '다른 곳에서 먼저 수정됐어요. 쓰던 내용은 그대로 두었어요. 바뀐 내용을 확인한 뒤 다시 저장하면 지금 내용으로 저장돼요.'; ghSync(ek); } else if (m) { m.className = 'cm-msg'; m.textContent = '수정에 실패했어요. 잠시 뒤 다시 시도해 주세요.'; } });
       return;
     }
     var del = t.closest('.cm-del'); if (!del) return;
@@ -2904,7 +2907,7 @@ input, select, textarea { font-size: max(16px, 1em); }
   // 글 JSON: { v:1, ti:'제목', ds:'설명', m:[ { r:'역할', o:[ ['캐릭터id', 최소돌파0~6], … 첫 번째가 기본, 나머지는 대체 가능 ] }, … 최대 PT_SLOTS ] }
   var PTID = 'party', PT_SLOTS = 4, PT_DS = 800, PT_TI = 40, PT_RP = 300, PT_BYTES = 2900;
   var PT = { owned: {}, sort: 'up', flt: 'all', cf: '', comp: null, open: {}, more: {}, jail: {}, rd: {}, shown: 15, ready: false, failed: false, tok: 0, built: false, fetchAt: 0, busy: false };
-  try { var po0 = JSON.parse(localStorage.getItem('nte-owned') || '{}'); if (po0 && typeof po0 === 'object') Object.keys(po0).forEach(function (k) { var v = po0[k]; if (typeof v === 'number' && v >= 0 && v <= 6) PT.owned[k] = Math.floor(v); }); } catch (e) {}
+  try { var po0 = JSON.parse(localStorage.getItem('nte-owned') || '{}'); if (po0 && typeof po0 === 'object' && !Array.isArray(po0)) Object.keys(po0).forEach(function (k) { var v = po0[k]; if (typeof v === 'number' && v >= 0 && v <= 6) PT.owned[k] = Math.floor(v); }); } catch (e) {}
   function ptSaveOwned() { try { localStorage.setItem('nte-owned', JSON.stringify(PT.owned)); } catch (e) {} }
   function ptCh(id) { for (var i = 0; i < store.length; i++) if (store[i].id === id) return store[i]; return null; }
   function ptNm(id) { var c = ptCh(id); return c ? (c.name || id) : '알 수 없음'; }
@@ -3083,7 +3086,7 @@ input, select, textarea { font-size: max(16px, 1em); }
     ptOwnGrid(); ptList(); ptFetch(false);
   }
 
-  function ptDone(er, fallback) { if (er && er.code === 'invalid_argument') { CM.noWrite = true; ptMsg('이 화면에서는 글을 남길 수 없어요.'); return; } if (er && er.code === 'http') { var msg = { too_fast: '잠시 뒤에 다시 올려 주세요.', not_yours: '내가 쓴 글만 고치거나 지울 수 있어요.', gone: '이미 삭제된 글이에요.', full: '게시판이 가득 찼어요.', bad_item: '내용이 너무 길어요. 설명을 줄여 주세요.' }[er.err]; ptMsg(msg || (er.status === 429 ? '요청이 너무 많아요. 잠시 뒤 다시 시도해 주세요.' : '서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.')); return; } ptMsg(fallback || '저장에 실패했어요. 잠시 뒤 다시 시도해 주세요.'); }
+  function ptDone(er, fallback) { if (er && er.code === 'invalid_argument') { CM.noWrite = true; ptMsg('이 화면에서는 글을 남길 수 없어요.'); return; } if (er && er.code === 'http') { var msg = { too_fast: '잠시 뒤에 다시 올려 주세요.', not_yours: '내가 쓴 글만 고치거나 지울 수 있어요.', gone: '이미 삭제된 글이에요.', full: '게시판이 가득 찼어요.', bad_item: '내용이 너무 길어요. 설명을 줄여 주세요.', rev: '다른 곳에서 먼저 수정됐어요. 쓰던 내용은 그대로 두었어요. 바뀐 내용을 확인한 뒤 다시 저장하면 지금 내용으로 저장돼요.' }[er.err]; if (er.err === 'rev') ghSync(PTID); ptMsg(msg || (er.status === 429 ? '요청이 너무 많아요. 잠시 뒤 다시 시도해 주세요.' : '서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.')); return; } ptMsg(fallback || '저장에 실패했어요. 잠시 뒤 다시 시도해 주세요.'); }
   function ptSubmit(btn) {
     var o = PT.comp; if (!o || !CM.db || !CM.uid) { ptMsg('아직 서버에 연결되지 않았어요. 잠시 뒤 다시 시도해 주세요.'); return; }
     var ti = o.ti.trim(), ds = o.ds.replace(/\r\n/g, '\n').trim();

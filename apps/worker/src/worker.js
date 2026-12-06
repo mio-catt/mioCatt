@@ -78,7 +78,7 @@ async function mutate(env, cid, fn) { // 읽고-고치고-쓰기, 동시 쓰기 
   }
 }
 const str = (x, re) => typeof x === 'string' && re.test(x); // 문자열일 때만 정규식 검사(숫자·배열이 문자열처럼 통과하는 것 방지)
-const clean = it => ({ i: it.i, k: it.k, t: it.t, v: it.v, d: it.d, e: it.e, u: it.u, p: it.p, g: it.g, up: it.up, dn: it.dn });
+const clean = it => ({ i: it.i, k: it.k, t: it.t, v: it.v, d: it.d, e: it.e, u: it.u, p: it.p, g: it.g, up: it.up, dn: it.dn, r: REV(it) }); // r: 수정 번호. 수정할 때 보던 번호를 rev 로 보내면 그 사이 다른 수정이 있었는지 검사해요
 const sid = u => u.slice(0, 12); // 좋아요·싫어요 표시용 짧은 번호
 
 // ── 쓰기 규칙: 구형(/c/…)과 새 API(/api/v1/…)가 같은 함수를 부릅니다(저장 규칙의 단일 정본) ──
@@ -352,8 +352,9 @@ export default {
       if ((req.method === 'PUT' || req.method === 'DELETE') && p.length === 3 && ID.test(p[2])) {
         const id = p[2];
         if (req.method === 'PUT' && (!str(b.v, IV) || typeof b.d !== 'string' || b.d.length < 24 || b.d.length > 4000 || !B64.test(b.d))) return json({ error: 'bad_item' }, 400, h);
-        const r = await mutate(env, cid, list => req.method === 'DELETE' ? applyDelete(list, cid, id, u) : applyEdit(list, cid, id, u, b.v, b.d, undefined, cid === PARTY && b.pm !== undefined ? checkMeta(b.pm) : null));
-        return r.error ? json({ error: r.error }, r.status, h) : json({ items: r.items.map(clean) }, 200, h);
+        if (req.method === 'PUT' && b.rev !== undefined && !(Number.isInteger(b.rev) && b.rev >= 1)) return json({ error: 'bad_item' }, 400, h);
+        const r = await mutate(env, cid, list => req.method === 'DELETE' ? applyDelete(list, cid, id, u) : applyEdit(list, cid, id, u, b.v, b.d, b.rev, cid === PARTY && b.pm !== undefined ? checkMeta(b.pm) : null));
+        return r.error ? json(r.currentRev ? { error: r.error, currentRev: r.currentRev } : { error: r.error }, r.status, h) : json({ items: r.items.map(clean) }, 200, h);
       }
       if (req.method === 'POST' && p.length === 4 && p[3] === 'vote' && ID.test(p[2])) { // 좋아요·싫어요: v = 'up' | 'down' | 'none'
         if (!['up', 'down', 'none'].includes(b.v)) return json({ error: 'bad_item' }, 400, h);

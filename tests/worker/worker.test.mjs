@@ -153,3 +153,55 @@ test('서버 캐시는 게시판 수 상한(100)을 넘지 않는다', async () 
   const st = mockGitHub(); await call('GET', '/c/cap0'); assert.equal(st.calls.length, 1, '가장 오래된 게시판은 캐시에서 밀려나 다시 읽어야 해요');
   const st2 = mockGitHub(); await call('GET', '/c/cap129'); assert.equal(st2.calls.length, 0, '최근 게시판은 캐시에 남아야 해요');
 });
+
+test('구형 수정도 보던 수정 번호(rev)를 검사한다: 다른 수정이 먼저 끝났으면 409 + 현재 번호, 저장 내용은 그대로', async () => {
+  const st = mockGitHub(), cid = nid(), put = (rev, d, extra = {}) => call('PUT', '/c/' + cid + '/one', { k: KEY, v: 'BBBBBBBBBBBBBBBB', d, ...(rev === undefined ? {} : { rev }), ...extra });
+  assert.equal((await post(cid, item('one'))).status, 200);
+  const g1 = await (await call('GET', '/c/' + cid)).json(); assert.equal(g1.items[0].r, 1);   // 목록에 수정 번호가 보인다
+  const a = await put(1, 'A'.repeat(31) + 'X'); assert.equal(a.status, 200); assert.equal((await a.json()).items[0].r, 2);
+  const before = stored(st, cid)[0].d, n = puts(st);
+  const stale = await put(1, 'A'.repeat(31) + 'Y'); assert.equal(stale.status, 409);
+  assert.deepEqual(await stale.json(), { error: 'rev', currentRev: 2 });
+  assert.equal(stored(st, cid)[0].d, before); assert.equal(puts(st), n);   // 낡은 번호로는 아무것도 쓰지 않는다
+  assert.equal((await put(2, 'A'.repeat(31) + 'Z')).status, 200);            // 현재 번호로는 된다
+  assert.equal((await put(undefined, 'A'.repeat(31) + 'W')).status, 200);    // 예전 화면(번호 없음)은 그대로 동작
+  for (const bad of [0, -1, 1.5, '2']) assert.equal((await put(bad, 'A'.repeat(32))).status, 400, 'rev=' + bad);
+});
+
+test('오류 응답과 서버 로그에 작성자 열쇠·본문(암호문)·iv 가 나오지 않는다', async () => {
+  const SECRET = '5ec7e75ec7e75ec7e75ec7e75ec7e75e', BAD = 'NotHexKeyMustNotEcho', BODY = 'Qm9keVNlY3JldFRleHRUaGF0TXVzdE5vdExlYWs', IVV = 'IvSecretIvSecr1Q';
+  const logs = [], orig = {}; for (const k of ['log', 'info', 'warn', 'error', 'debug']) { orig[k] = console[k]; console[k] = (...a) => logs.push(a.map(String).join(' ')); }
+  const seen = [];
+  try {
+    const st = mockGitHub(), cid = nid(), cid2 = nid(), it = i => ({ i, v: IVV, d: BODY });
+    const grab = async r => { seen.push(r.status + ' ' + await r.text()); };
+    const origFetch = globalThis.fetch; // GitHub 가 오류 본문에 요청 내용을 되돌려 줘도 그대로 내보내지 않아야 한다
+    st.putMode = '422'; await grab(await post(cid, it('a'), SECRET)); st.putMode = 'abort'; await grab(await post(cid, it('b'), SECRET)); st.putMode = null;
+    globalThis.fetch = async (u, i) => (i && i.method === 'PUT') ? new Response('{"message":"' + SECRET + ' ' + BODY + '"}', { status: 500 }) : origFetch(u, i); await grab(await post(cid, it('c'), SECRET)); globalThis.fetch = origFetch;
+    st.files['comments/' + cid2 + '.json'] = { sha: 'x', content: Buffer.from('not json ' + SECRET).toString('base64') }; await grab(await post(cid2, it('d'), SECRET)); await grab(await call('GET', '/c/' + cid2));
+    assert.equal((await post(cid, it('e'), SECRET)).status, 200);
+    await grab(await post(cid, it('e'), SECRET));                                   // 같은 작업키 재전송(성공)
+    await grab(await post(cid, { ...it('e'), d: BODY.replace('B', 'C') }, SECRET)); // 같은 작업키·다른 내용(409)
+    await grab(await post(cid, it('f'), SECRET));                                   // 너무 빠른 연속 작성
+    await grab(await call('PUT', '/c/' + cid + '/e', { k: KEY2, v: IVV, d: BODY }));  // 남의 글 수정
+    await grab(await call('PUT', '/c/' + cid + '/e', { k: SECRET, v: IVV, d: BODY, rev: 9 })); // 낡은 수정 번호
+    await grab(await call('POST', '/c/' + cid, { k: SECRET, item: { ...it('g'), d: 'not base64!!' + BODY } })); // 잘못된 본문
+    await grab(await call('POST', '/c/' + cid, { k: BAD, item: it('g2') })); // 형식이 틀린 열쇠
+    await grab(await call('POST', '/c/' + cid, '{"k":"' + SECRET + '", oops')); // 깨진 JSON
+    await grab(await worker.fetch(req('POST', '/c/' + cid, { k: SECRET, item: it('h') }, { Origin: 'https://evil.example' }), env)); // 허용되지 않은 출처
+    // 새 API: 열쇠는 헤더로
+    const v1 = (m, p, b, key = SECRET) => worker.fetch(new Request('http://w/api/v1' + p, { method: m, headers: { Origin: ORIGIN, 'Content-Type': 'application/json', 'X-Author-Key': key }, body: b === undefined ? undefined : JSON.stringify(b) }), env);
+    await grab(await v1('POST', '/boards/' + cid + '/comments', { workKey: 'v1a', iv: IVV, data: 'not base64!!' + BODY }));
+    await grab(await v1('POST', '/boards/' + cid + '/comments', { workKey: 'v1b', iv: IVV, data: BODY }, 'short'));
+    await grab(await v1('PUT', '/comments/' + cid + '.nope', { iv: IVV, data: BODY, rev: 1 }));
+    await grab(await v1('PUT', '/comments/' + cid + '.e', { iv: IVV, data: BODY, rev: 99 }));
+    await grab(await v1('GET', '/boards/' + cid + '/comments?cursor=' + BAD));
+    await grab(await v1('GET', '/boards/' + cid + '/comments', undefined, BAD));
+  } finally { for (const k of Object.keys(orig)) console[k] = orig[k]; }
+  assert.ok(seen.some(x => /^2/.test(x)) && seen.some(x => x.startsWith('409')) && seen.some(x => x.startsWith('429')) && seen.some(x => x.startsWith('403')) && seen.some(x => x.startsWith('503')), '성공·충돌·속도제한·권한·손상 시나리오가 모두 실제로 나와야 해요: ' + seen.map(x => x.slice(0, 3)).join(','));
+  assert.ok(seen.length >= 14, '시나리오가 실행돼야 해요: ' + seen.length);
+  // 성공 응답의 글 목록에는 (암호화된) 본문이 공개 데이터로 들어 있는 게 정상이에요. 열쇠는 어떤 응답에도, 본문·iv 는 오류 응답과 로그에 없어야 해요.
+  const errors = seen.filter(x => !x.startsWith('2')).join('\n');
+  for (const s of [SECRET, BAD]) assert.ok(!seen.join('\n').includes(s), '응답에 열쇠가 들어 있어요');
+  for (const [name, text] of [['오류 응답', errors], ['로그', logs.join('\n')]]) for (const s of [SECRET, BAD, BODY, IVV]) assert.ok(!text.includes(s), name + '에 ' + s.slice(0, 8) + '… 가 들어 있어요');
+});

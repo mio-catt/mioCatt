@@ -27,6 +27,9 @@
     var run = function () { return ghCall(method, path, body).then(function (j) { CM.cache[cid] = Array.isArray(j.items) ? j.items : []; ghShow(cid); }); };
     CM.q = CM.q.then(run, run); return CM.q;
   }
+  function ghSync(cid) { // 화면은 다시 그리지 않고 최신 목록만 받아 둬요(수정 충돌 뒤에도 쓰던 내용을 지우지 않으려고)
+    return ghCall('GET', '/c/' + encodeURIComponent(cid)).then(function (j) { CM.cache[cid] = Array.isArray(j.items) ? j.items : []; ghShow(cid); }, function () {});
+  }
   function ghLoad(cid, quiet, done) { // quiet: 새로고침 버튼 — 목록을 비우지 않고 다시 읽음
     if (!quiet) { CM.ready = false; CM.slow = false; }
     var tm = quiet ? 0 : setTimeout(function () { CM.slow = true; cmList(); }, 10000);
@@ -48,7 +51,7 @@
     return ghDo(cid, 'POST', '/c/' + encodeURIComponent(cid) + '/' + encodeURIComponent(id) + '/vote', { k: CM.okey, v: dir });
   }
   function cmReplace(cid, id, nw, pm) {
-    if (CM.be === 'gh') return ghDo(cid, 'PUT', '/c/' + encodeURIComponent(cid) + '/' + encodeURIComponent(id), { k: CM.okey, v: nw.v, d: nw.d, pm: pm });
+    if (CM.be === 'gh') return ghDo(cid, 'PUT', '/c/' + encodeURIComponent(cid) + '/' + encodeURIComponent(id), { k: CM.okey, v: nw.v, d: nw.d, pm: pm, rev: nw.r }); // rev: 수정하려고 볼 때의 수정 번호(예전 서버는 무시)
     var cur = (CM.docs[CM.uid] || []).slice(), ix = -1; cur.forEach(function (x, j) { if (x.i === id) ix = j; });
     if (ix < 0) return Promise.reject({ code: 'gone' }); cur[ix] = nw; return cmSave(CM.uid, cur);
   }

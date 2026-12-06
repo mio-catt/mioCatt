@@ -121,7 +121,7 @@ test('호환: 한쪽에서 쓴 글이 다른 쪽에서 바로 보인다(저장 �
   const j = await J(await api('GET', `/characters/${cid}/comments`)); assert.equal(j.items.length, 1); assert.equal(j.items[0].rev, 1); assert.equal(j.items[0].id, cid + '.old1');
   await api('POST', `/characters/${cid}/comments`, { key: K2, body: cm('new1') });
   const l = await J(await legacy('GET', `/c/${cid}`)); assert.deepEqual(l.items.map(x => x.i).sort(), ['new1', 'old1']);
-  assert.ok(l.items.every(x => !('r' in x) && !('pm' in x)), '구형 응답 모양은 그대로(새 필드가 새지 않음)');
+  assert.ok(l.items.every(x => !('pm' in x) && !('rev' in x) && !('meta' in x) && Number.isInteger(x.r)), '구형 응답은 수정 번호 r 만 더해지고 새 API 필드는 새지 않음');
 });
 
 test('답글: 작성·커서 조회, 부모를 지우면 삭제 표시로 남고 답글 수가 맞는다', async () => {

@@ -197,7 +197,7 @@
         var nw = Object.assign({}, old, { v: sl.v, d: sl.d, e: Date.now() }); // 답글의 부모(p)·투표 등 나머지 필드는 그대로 보존
         CM.plain[nw.i + '.' + nw.v] = nt; return cmReplace(ek, eid, nw);
       }).then(function () { CM.editing = null; CM.draft = null; cmList(true); },
-        function (er) { es.disabled = false; eta.disabled = false; var m = $('cm-emsg'); if (er && er.code === 'invalid_argument') { CM.noWrite = true; CM.editing = null; cmComp(); cmList(); } else if (m) { m.className = 'cm-msg'; m.textContent = '수정에 실패했어요. 잠시 뒤 다시 시도해 주세요.'; } });
+        function (er) { es.disabled = false; eta.disabled = false; var m = $('cm-emsg'); if (er && er.code === 'invalid_argument') { CM.noWrite = true; CM.editing = null; cmComp(); cmList(); } else if (m && er && er.code === 'http' && er.err === 'rev') { m.className = 'cm-msg'; m.textContent = '다른 곳에서 먼저 수정됐어요. 쓰던 내용은 그대로 두었어요. 바뀐 내용을 확인한 뒤 다시 저장하면 지금 내용으로 저장돼요.'; ghSync(ek); } else if (m) { m.className = 'cm-msg'; m.textContent = '수정에 실패했어요. 잠시 뒤 다시 시도해 주세요.'; } });
       return;
     }
     var del = t.closest('.cm-del'); if (!del) return;

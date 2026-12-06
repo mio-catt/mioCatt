@@ -40,3 +40,6 @@
 
 ## 데이터 모델(이슈 6번) — 검사로 고정, 저장 형식 변경은 정책 결정 대기
 카탈로그 관계·일관성 검사(`tools/deploy/model_check.py`), 커뮤니티 제약 점검(`tools/deploy/comments_check.py`), 변환 전후 대조 도구(`tools/migrate/storage_snapshot.mjs`)를 추가하고 CI 에 연결했어요. 파티 `meta` 는 한 슬롯의 후보 중복을 거절하도록 서버를 고쳤어요. 요구별 현황과 정해야 할 정책은 `docs/data-model.md`.
+
+## 데이터 흐름(이슈 5번)
+카탈로그 읽기 계약(목록+상세+같은 리비전, `build_catalog.mjs`, 자동 갱신·검사), 수정 충돌 시 쓰던 내용 보존(구형 경로에도 `rev` 검사), 오류·로그에 열쇠·본문이 없음을 시험으로 고정, 파티 매칭 자동 시험을 추가했어요. 요구별 현황과 남은 것은 `docs/data-flow.md`.

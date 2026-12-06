@@ -3,7 +3,7 @@
   // 글 JSON: { v:1, ti:'제목', ds:'설명', m:[ { r:'역할', o:[ ['캐릭터id', 최소돌파0~6], … 첫 번째가 기본, 나머지는 대체 가능 ] }, … 최대 PT_SLOTS ] }
   var PTID = 'party', PT_SLOTS = 4, PT_DS = 800, PT_TI = 40, PT_RP = 300, PT_BYTES = 2900;
   var PT = { owned: {}, sort: 'up', flt: 'all', cf: '', comp: null, open: {}, more: {}, jail: {}, rd: {}, shown: 15, ready: false, failed: false, tok: 0, built: false, fetchAt: 0, busy: false };
-  try { var po0 = JSON.parse(localStorage.getItem('nte-owned') || '{}'); if (po0 && typeof po0 === 'object') Object.keys(po0).forEach(function (k) { var v = po0[k]; if (typeof v === 'number' && v >= 0 && v <= 6) PT.owned[k] = Math.floor(v); }); } catch (e) {}
+  try { var po0 = JSON.parse(localStorage.getItem('nte-owned') || '{}'); if (po0 && typeof po0 === 'object' && !Array.isArray(po0)) Object.keys(po0).forEach(function (k) { var v = po0[k]; if (typeof v === 'number' && v >= 0 && v <= 6) PT.owned[k] = Math.floor(v); }); } catch (e) {}
   function ptSaveOwned() { try { localStorage.setItem('nte-owned', JSON.stringify(PT.owned)); } catch (e) {} }
   function ptCh(id) { for (var i = 0; i < store.length; i++) if (store[i].id === id) return store[i]; return null; }
   function ptNm(id) { var c = ptCh(id); return c ? (c.name || id) : '알 수 없음'; }
@@ -182,7 +182,7 @@
     ptOwnGrid(); ptList(); ptFetch(false);
   }
 
-  function ptDone(er, fallback) { if (er && er.code === 'invalid_argument') { CM.noWrite = true; ptMsg('이 화면에서는 글을 남길 수 없어요.'); return; } if (er && er.code === 'http') { var msg = { too_fast: '잠시 뒤에 다시 올려 주세요.', not_yours: '내가 쓴 글만 고치거나 지울 수 있어요.', gone: '이미 삭제된 글이에요.', full: '게시판이 가득 찼어요.', bad_item: '내용이 너무 길어요. 설명을 줄여 주세요.' }[er.err]; ptMsg(msg || (er.status === 429 ? '요청이 너무 많아요. 잠시 뒤 다시 시도해 주세요.' : '서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.')); return; } ptMsg(fallback || '저장에 실패했어요. 잠시 뒤 다시 시도해 주세요.'); }
+  function ptDone(er, fallback) { if (er && er.code === 'invalid_argument') { CM.noWrite = true; ptMsg('이 화면에서는 글을 남길 수 없어요.'); return; } if (er && er.code === 'http') { var msg = { too_fast: '잠시 뒤에 다시 올려 주세요.', not_yours: '내가 쓴 글만 고치거나 지울 수 있어요.', gone: '이미 삭제된 글이에요.', full: '게시판이 가득 찼어요.', bad_item: '내용이 너무 길어요. 설명을 줄여 주세요.', rev: '다른 곳에서 먼저 수정됐어요. 쓰던 내용은 그대로 두었어요. 바뀐 내용을 확인한 뒤 다시 저장하면 지금 내용으로 저장돼요.' }[er.err]; if (er.err === 'rev') ghSync(PTID); ptMsg(msg || (er.status === 429 ? '요청이 너무 많아요. 잠시 뒤 다시 시도해 주세요.' : '서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.')); return; } ptMsg(fallback || '저장에 실패했어요. 잠시 뒤 다시 시도해 주세요.'); }
   function ptSubmit(btn) {
     var o = PT.comp; if (!o || !CM.db || !CM.uid) { ptMsg('아직 서버에 연결되지 않았어요. 잠시 뒤 다시 시도해 주세요.'); return; }
     var ti = o.ti.trim(), ds = o.ds.replace(/\r\n/g, '\n').trim();

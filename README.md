@@ -46,6 +46,8 @@ python3 tests/tools/test_model_check.py
 python3 tests/tools/test_sync_youtube.py
 python3 tests/tools/test_backup_crypto.py     # cryptography 패키지 필요
 node --test tests/worker/*.test.mjs
+node --test tests/web/*.test.mjs tests/tools/*.test.mjs   # 파티 매칭·카탈로그 생성
+node tools/deploy/build_catalog.mjs --check   # 목록·상세(읽기 계약)가 정본과 같은지
 ```
 
 ## 백업과 복원
