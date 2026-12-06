@@ -24,7 +24,7 @@ test('크기 상한과 토큰·개인 키 문자열', () => {
   assert.match(run(['character-site/big.webp'], {}, { 'character-site/big.webp': 21e6 }).err[0], /너무 커요/);
   const tok = 'ghp_' + 'a'.repeat(36);
   assert.match(run(['docs/a.md'], { 'docs/a.md': 'token=' + tok }).err[0], /토큰/);
-  assert.equal(run(['docs/a.md'], { 'docs/a.md': '-----BEGIN RSA PRIVATE KEY-----' }).err.length, 1);
+  assert.equal(run(['docs/a.md'], { 'docs/a.md': ['-----BEGIN', 'RSA PRIVATE', 'KEY-----'].join(' ') /* 검사기가 이 시험 파일 자체를 비밀로 오인하지 않게 조각내서 만듦 */ }).err.length, 1);
   assert.deepEqual(run(['docs/a.md'], { 'docs/a.md': 'ghp_ 는 접두사 설명일 뿐' }).err, []);
 });
 test('이 저장소의 추적 파일은 모두 분류돼 있고 금지 항목이 없다', () => {
