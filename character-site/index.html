@@ -3773,7 +3773,7 @@ input, select, textarea { font-size: max(16px, 1em); }
     return X_OFFICIAL.concat(extra).some(function (h) { return String(h).replace(/^@/, '').toLowerCase() === m[1].toLowerCase(); });
   }
   // 캐릭터를 특정하지 않은 공식 계정 일러스트(축전 등)
-  if (!Array.isArray(window.NTE_ILLUSTS)) window.NTE_ILLUSTS = [{"title": "[일러스트 배포]", "artist": "@chuppa_kr", "site": "X", "date": "2026-11-03", "label": "싱클레어·콜린시나", "url": "https://x.com/chuppa_kr/status/2117466802540458357", "text": "[일러스트 배포]\n@stage429 님의 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE", "account": "츄파", "handle": "chuppa_kr"}];
+  if (!Array.isArray(window.NTE_ILLUSTS)) window.NTE_ILLUSTS = [{"title": "[일러스트 배포]", "artist": "@chuppa_kr", "site": "X", "date": "2026-11-03", "label": "싱클레어·콜린시나", "url": "https://x.com/chuppa_kr/status/2117466802540458357", "text": "[일러스트 배포]\n@stage429 님의 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE", "account": "츄파", "handle": "chuppa_kr"}, {"title": "이환 월페이퍼", "artist": "@NTE_KO", "site": "X", "date": "2026-05-26", "url": "https://x.com/NTE_KO/status/2059092154094674096", "text": "이환 월페이퍼 링크를 클릭하시면 월페이퍼를 바로 다운로드>>\n앞으로도 다양한 월페이퍼를 만나보실 수 있습니다~\n#이환 #NTE #이환월페이퍼", "account": "이환", "handle": "NTE_KO", "label": "월페이퍼"}, {"title": "[배경화면 배포]", "artist": "@NTE_KO", "site": "X", "date": "2026-05-02", "url": "https://x.com/NTE_KO/status/2050425047748403338", "text": "[배경화면 배포]\n<이환> 1.0버전 이벤트 캘린더 배경화면 공개！\n이제 휴대폰과 PC, 어디서나 나만의 배경화면을 설정할 수 있습니다!\n<이환> 정식 출시!\n#이환 #NTE #이환정식출시", "account": "이환", "handle": "NTE_KO", "label": "월페이퍼"}];
   function siteOf(u) {
     var m = /^https:\/\/([^\/?#]+)/.exec(u || ''); if (!m) return '';
     var h = m[1].toLowerCase().replace(/^(www\.|mobile\.)/, '');
