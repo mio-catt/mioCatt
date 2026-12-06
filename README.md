@@ -11,7 +11,7 @@ apps/web/        페이지 조각(src/app·features·shared)과 조립 순서(ma
 apps/worker/     댓글·파티 서버(Cloudflare Worker): src/worker.js, wrangler.toml, README
 content/         사람이 고치는 콘텐츠: 캘린더 일정·배너·공식 일러스트 목록 (README 참고)
 contracts/       화면·서버·도구가 같이 지키는, 확정된 형식(스키마·API 설명)
-tools/           backup/ deploy/(빌드·카탈로그 검사) sync/(영상 동기화) media/
+tools/           backup/ deploy/(빌드·카탈로그 검사) sync/(영상 동기화) migrate/(예전 파티 글 슬롯 정보 채우기) media/
 tests/           tools/(Python) worker/(Node) — 한꺼번에 돌리는 법은 아래
 docs/            architecture.md(구조·의존 방향·이전 순서), issue-2-status.md
 character-site/  GitHub Pages 가 게시하는 폴더: 생성된 index.html + data/ art/ assets/ (이유는 docs/architecture.md)

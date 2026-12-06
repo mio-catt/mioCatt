@@ -8,7 +8,7 @@ apps/web/            manifest.json(조립 순서) · src/app(진입·라우팅·
 apps/worker/         댓글·파티 서버. src/worker.js 가 Cloudflare 에 붙여 넣는 파일
 content/             events/(캘린더·배너) · media/(공식 일러스트 전역 목록)
 contracts/           확정된 형식: illust·video 스키마, comments-api.md
-tools/               backup/ deploy/(build.mjs, catalog_check.py, deps.mjs) sync/ media/
+tools/               backup/ deploy/(build.mjs, catalog_check.py, deps.mjs) sync/ migrate/ media/
 tests/               tools/ worker/
 character-site/      GitHub Pages 게시 폴더: index.html(생성물) · data/characters.json(+백업 .enc) · art/ · assets/
 ```

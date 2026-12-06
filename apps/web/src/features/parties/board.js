@@ -196,7 +196,7 @@
     });
     if (bad === 'dup') { ptMsg('같은 캐릭터를 기본 슬롯에 두 번 넣을 수 없어요.'); return; }
     if (!m.length) { ptMsg('캐릭터를 한 명 이상 골라 주세요.'); return; }
-    var txt = JSON.stringify({ v: 1, ti: ti, ds: ds, m: m });
+    var txt = JSON.stringify({ v: 1, ti: ti, ds: ds, m: m }), pm = { ti: ti.slice(0, PT_TI), m: m }; // pm: 서버가 검색에 쓰는 평문 슬롯 정보(설명은 제외)
     if (cmEnc8(txt).length > PT_BYTES) { ptMsg('글이 너무 길어요. 설명을 조금 줄여 주세요.'); return; }
     var wait = 8000 - (Date.now() - CM.last); if (wait > 0) { ptMsg(Math.ceil(wait / 1000) + '초 뒤에 다시 올릴 수 있어요.'); return; }
     btn.disabled = true; CM.last = Date.now();
@@ -205,7 +205,7 @@
     if (o.id && !old) { btn.disabled = false; ptMsg('이미 삭제된 글이에요.'); return; }
     cmSeal(txt, id, PTID).then(function (s) {
       CM.plain[id + '.' + s.v] = txt;
-      return o.id ? cmReplace(PTID, id, Object.assign({}, old, { v: s.v, d: s.d, e: Date.now() })) : cmAdd(PTID, { i: id, k: PTID, t: Date.now(), v: s.v, d: s.d });
+      return o.id ? cmReplace(PTID, id, Object.assign({}, old, { v: s.v, d: s.d, e: Date.now() }), pm) : cmAdd(PTID, { i: id, k: PTID, t: Date.now(), v: s.v, d: s.d }, pm);
     }).then(function () { PT.comp = null; ptCompShow(); ptList(); }, function (er) { btn.disabled = false; CM.last = 0; ptDone(er); });
   }
   function ptCompFrom(e) {

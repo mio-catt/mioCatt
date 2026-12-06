@@ -2673,8 +2673,8 @@ input, select, textarea { font-size: max(16px, 1em); }
     CM.be = 'gh'; CM.db = true; CM.can = true; CM.admin = false;
     ghIdent().then(function (id) { CM.uid = id; var c = $('cmtbox').getAttribute('data-cid'); if (c) ghLoad(c); ptOnId(); }, function () { CM.failed = true; cmList(); });
   }
-  function cmAdd(cid, item) {
-    if (CM.be === 'gh') return ghDo(cid, 'POST', '/c/' + encodeURIComponent(cid), { k: CM.okey, item: { i: item.i, v: item.v, d: item.d, p: item.p } });
+  function cmAdd(cid, item, pm) { // pm: 파티 글의 슬롯 정보(평문, 검색용). 서버가 모르는 필드는 무시하니 예전 서버에서도 안전해요
+    if (CM.be === 'gh') return ghDo(cid, 'POST', '/c/' + encodeURIComponent(cid), { k: CM.okey, item: { i: item.i, v: item.v, d: item.d, p: item.p, pm: pm } });
     var cur = (CM.docs[CM.uid] || []).slice(); cur.push(item); if (cur.length > CM_CAP) cur = cur.slice(-CM_CAP);
     return cmSave(CM.uid, cur);
   }
@@ -2682,8 +2682,8 @@ input, select, textarea { font-size: max(16px, 1em); }
     if (CM.be !== 'gh') return Promise.reject({ code: 'novote' });
     return ghDo(cid, 'POST', '/c/' + encodeURIComponent(cid) + '/' + encodeURIComponent(id) + '/vote', { k: CM.okey, v: dir });
   }
-  function cmReplace(cid, id, nw) {
-    if (CM.be === 'gh') return ghDo(cid, 'PUT', '/c/' + encodeURIComponent(cid) + '/' + encodeURIComponent(id), { k: CM.okey, v: nw.v, d: nw.d });
+  function cmReplace(cid, id, nw, pm) {
+    if (CM.be === 'gh') return ghDo(cid, 'PUT', '/c/' + encodeURIComponent(cid) + '/' + encodeURIComponent(id), { k: CM.okey, v: nw.v, d: nw.d, pm: pm });
     var cur = (CM.docs[CM.uid] || []).slice(), ix = -1; cur.forEach(function (x, j) { if (x.i === id) ix = j; });
     if (ix < 0) return Promise.reject({ code: 'gone' }); cur[ix] = nw; return cmSave(CM.uid, cur);
   }
@@ -3097,7 +3097,7 @@ input, select, textarea { font-size: max(16px, 1em); }
     });
     if (bad === 'dup') { ptMsg('같은 캐릭터를 기본 슬롯에 두 번 넣을 수 없어요.'); return; }
     if (!m.length) { ptMsg('캐릭터를 한 명 이상 골라 주세요.'); return; }
-    var txt = JSON.stringify({ v: 1, ti: ti, ds: ds, m: m });
+    var txt = JSON.stringify({ v: 1, ti: ti, ds: ds, m: m }), pm = { ti: ti.slice(0, PT_TI), m: m }; // pm: 서버가 검색에 쓰는 평문 슬롯 정보(설명은 제외)
     if (cmEnc8(txt).length > PT_BYTES) { ptMsg('글이 너무 길어요. 설명을 조금 줄여 주세요.'); return; }
     var wait = 8000 - (Date.now() - CM.last); if (wait > 0) { ptMsg(Math.ceil(wait / 1000) + '초 뒤에 다시 올릴 수 있어요.'); return; }
     btn.disabled = true; CM.last = Date.now();
@@ -3106,7 +3106,7 @@ input, select, textarea { font-size: max(16px, 1em); }
     if (o.id && !old) { btn.disabled = false; ptMsg('이미 삭제된 글이에요.'); return; }
     cmSeal(txt, id, PTID).then(function (s) {
       CM.plain[id + '.' + s.v] = txt;
-      return o.id ? cmReplace(PTID, id, Object.assign({}, old, { v: s.v, d: s.d, e: Date.now() })) : cmAdd(PTID, { i: id, k: PTID, t: Date.now(), v: s.v, d: s.d });
+      return o.id ? cmReplace(PTID, id, Object.assign({}, old, { v: s.v, d: s.d, e: Date.now() }), pm) : cmAdd(PTID, { i: id, k: PTID, t: Date.now(), v: s.v, d: s.d }, pm);
     }).then(function () { PT.comp = null; ptCompShow(); ptList(); }, function (er) { btn.disabled = false; CM.last = 0; ptDone(er); });
   }
   function ptCompFrom(e) {

@@ -38,8 +38,8 @@
     CM.be = 'gh'; CM.db = true; CM.can = true; CM.admin = false;
     ghIdent().then(function (id) { CM.uid = id; var c = $('cmtbox').getAttribute('data-cid'); if (c) ghLoad(c); ptOnId(); }, function () { CM.failed = true; cmList(); });
   }
-  function cmAdd(cid, item) {
-    if (CM.be === 'gh') return ghDo(cid, 'POST', '/c/' + encodeURIComponent(cid), { k: CM.okey, item: { i: item.i, v: item.v, d: item.d, p: item.p } });
+  function cmAdd(cid, item, pm) { // pm: 파티 글의 슬롯 정보(평문, 검색용). 서버가 모르는 필드는 무시하니 예전 서버에서도 안전해요
+    if (CM.be === 'gh') return ghDo(cid, 'POST', '/c/' + encodeURIComponent(cid), { k: CM.okey, item: { i: item.i, v: item.v, d: item.d, p: item.p, pm: pm } });
     var cur = (CM.docs[CM.uid] || []).slice(); cur.push(item); if (cur.length > CM_CAP) cur = cur.slice(-CM_CAP);
     return cmSave(CM.uid, cur);
   }
@@ -47,8 +47,8 @@
     if (CM.be !== 'gh') return Promise.reject({ code: 'novote' });
     return ghDo(cid, 'POST', '/c/' + encodeURIComponent(cid) + '/' + encodeURIComponent(id) + '/vote', { k: CM.okey, v: dir });
   }
-  function cmReplace(cid, id, nw) {
-    if (CM.be === 'gh') return ghDo(cid, 'PUT', '/c/' + encodeURIComponent(cid) + '/' + encodeURIComponent(id), { k: CM.okey, v: nw.v, d: nw.d });
+  function cmReplace(cid, id, nw, pm) {
+    if (CM.be === 'gh') return ghDo(cid, 'PUT', '/c/' + encodeURIComponent(cid) + '/' + encodeURIComponent(id), { k: CM.okey, v: nw.v, d: nw.d, pm: pm });
     var cur = (CM.docs[CM.uid] || []).slice(), ix = -1; cur.forEach(function (x, j) { if (x.i === id) ix = j; });
     if (ix < 0) return Promise.reject({ code: 'gone' }); cur[ix] = nw; return cmSave(CM.uid, cur);
   }

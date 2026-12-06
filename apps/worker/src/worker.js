@@ -345,13 +345,14 @@ export default {
         const it = b.item;
         if (!it || typeof it !== 'object' || Array.isArray(it) || !str(it.i, ID) || !str(it.v, IV) || typeof it.d !== 'string' || it.d.length < 24 || it.d.length > 4000 || !B64.test(it.d)) return json({ error: 'bad_item' }, 400, h);
         if (it.p !== undefined && !str(it.p, ID)) return json({ error: 'bad_item' }, 400, h);
-        const r = await mutate(env, cid, list => applyAdd(list, cid, Date.now(), u, it));
+        const pm = cid === PARTY && !it.p && it.pm !== undefined ? checkMeta(it.pm) : null; // 파티 글의 슬롯 정보(선택). 잘못됐으면 글은 저장하되 검색 정보만 뺌
+        const r = await mutate(env, cid, list => applyAdd(list, cid, Date.now(), u, it, pm));
         return r.error ? json({ error: r.error }, r.status, h) : json({ items: r.items.map(clean) }, 200, h);
       }
       if ((req.method === 'PUT' || req.method === 'DELETE') && p.length === 3 && ID.test(p[2])) {
         const id = p[2];
         if (req.method === 'PUT' && (!str(b.v, IV) || typeof b.d !== 'string' || b.d.length < 24 || b.d.length > 4000 || !B64.test(b.d))) return json({ error: 'bad_item' }, 400, h);
-        const r = await mutate(env, cid, list => req.method === 'DELETE' ? applyDelete(list, cid, id, u) : applyEdit(list, cid, id, u, b.v, b.d));
+        const r = await mutate(env, cid, list => req.method === 'DELETE' ? applyDelete(list, cid, id, u) : applyEdit(list, cid, id, u, b.v, b.d, undefined, cid === PARTY && b.pm !== undefined ? checkMeta(b.pm) : null));
         return r.error ? json({ error: r.error }, r.status, h) : json({ items: r.items.map(clean) }, 200, h);
       }
       if (req.method === 'POST' && p.length === 4 && p[3] === 'vote' && ID.test(p[2])) { // 좋아요·싫어요: v = 'up' | 'down' | 'none'

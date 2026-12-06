@@ -36,7 +36,7 @@
 `apps/web`(조각 88개 + 조립 순서), `apps/worker`, `content/`, `contracts/`, `tools/{backup,deploy,sync,media}`, `tests/`. 조립 결과가 기존 `character-site/index.html` 과 **글자 단위로 같은 것**을 확인한 뒤 옮겼고, CI 가 매번 같은 검사를 해요(`node tools/deploy/build.mjs --check`). 남긴 것과 이유는 `docs/architecture.md`.
 
 ## 새 API(이슈 7번) — Worker 에 구현함, 화면 전환은 아직
-`/api/v1` 12개 엔드포인트(+답글 작성 1개)를 구현하고 구형과 같은 쓰기 규칙을 공유하게 했어요(`contracts/api-v1.md`). 커서 페이지(정렬 기준+글 ID), 수정 리비전과 충돌 구분, 코드·재시도 가능 여부·입력 위치가 있는 오류, 투표자 번호 비공개, 개인 보유 정보 없이 하는 파티 검색, 구형·새 API 중복 작성 방지를 자동 테스트로 확인했어요(`tests/worker/api-v1.test.mjs`). **화면은 아직 구형을 써요**(Worker 배포와 확인 뒤에 전환). 예전 파티 글의 슬롯 정보 채우기는 별도 도구가 필요해요.
+`/api/v1` 12개 엔드포인트(+답글 작성 1개)를 구현하고 구형과 같은 쓰기 규칙을 공유하게 했어요(`contracts/api-v1.md`). 커서 페이지(정렬 기준+글 ID), 수정 리비전과 충돌 구분, 코드·재시도 가능 여부·입력 위치가 있는 오류, 투표자 번호 비공개, 개인 보유 정보 없이 하는 파티 검색, 구형·새 API 중복 작성 방지를 자동 테스트로 확인했어요(`tests/worker/api-v1.test.mjs`). **화면의 읽기·댓글은 아직 구형을 써요**(Worker 배포와 확인 뒤에 전환). 파티 글을 올리거나 고칠 때는 이미 슬롯 정보(`pm`)를 같이 보내요. 예전 파티 글에는 `tools/migrate/backfill_party_meta.mjs` 로 채워요(실제 저장소에는 아직 돌려 보지 못함).
 
 ## 보류 (이유)
 - **WEB-01/14, ASSET-01(남은 부분)** 페이지 코드는 조각(`apps/web`)으로 나눴지만 조각은 아직 하나의 닫힌 범위(IIFE)로 이어 붙어요(ES 모듈 전환·이미지 파일화·중복 에셋 정리는 별도 단계). 배포 폴더 이전은 `docs/architecture.md`.
