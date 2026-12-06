@@ -100,3 +100,6 @@
   background: linear-gradient(90deg, rgba(0, 229, 255, .16), rgba(255, 255, 255, .06)); border-left: 3px solid var(--awc, var(--accent2)); }
 .aw-rn { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--awc, var(--accent)); color: #101218; font-weight: 800; font-size: .85rem; }
 .aw-r b { display: block; } .aw-r p { margin: 4px 0 0; font-size: .9rem; line-height: 1.5; opacity: .92; }
+.vm-src { margin: 0 4px 0 auto; padding: 6px 4px; color: #cfe3ff; font-size: .8rem; font-weight: 600; white-space: nowrap; text-decoration: underline; text-underline-offset: 3px; }
+.vm-src:hover, .vm-src:focus-visible { color: #fff; }
+.vsrc { display: inline-block; margin: 6px 0 0 8px; padding: 4px 2px; font-size: .78rem; font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 3px; }

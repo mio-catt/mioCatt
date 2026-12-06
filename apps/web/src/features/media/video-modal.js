@@ -4,10 +4,34 @@
     $('media').hidden = !c; $('media').innerHTML = c ? mediaHtml(c) : '';
     $('skins').hidden = !c; $('skins').innerHTML = c ? skinsHtml(c) : '';
   }
-  function closeVideo() {
+  // 모달을 열기 직전에 초점이 있던 요소. 닫으면 그 요소로, 사라졌다면 같은 화면의 알맞은 위치로 돌려줘요(키보드 사용자가 위치를 잃지 않도록)
+  var vmOpener = null;
+  function vmRestoreFocus() {
+    var o = vmOpener; vmOpener = null;
+    if (o && o.isConnected && !o.closest('[hidden]')) { try { o.focus({ preventScroll: true }); return; } catch (e) {} }
+    var fb = document.querySelector('#gal-box .gal-th') || document.querySelector('#media .vframe') || document.querySelector('#skins .gal-th, #skins [data-skin]');
+    if (fb && !fb.closest('[hidden]')) fb.focus({ preventScroll: true });
+  }
+  // noFocus: 화면 이동·데이터 갱신으로 닫을 때는 초점을 옮기지 않아요
+  function closeVideo(noFocus) {
     var m = $('vmodal'); if (m.hidden) return;
     galNavSet(-1); m.hidden = true; $('vm-wrap').classList.remove('skinm'); $('vm-info').innerHTML = ''; $('vm-stage').innerHTML = ''; $('vm-stage').classList.remove('img', 'vshort'); document.body.classList.remove('vm-open');
+    var src = $('vm-src'); if (src) src.remove();
+    if (noFocus === true) vmOpener = null; else vmRestoreFocus();
   }
+  function vmFocusables() {
+    return [].slice.call($('vmodal').querySelectorAll('button, a[href], iframe, video[controls], [tabindex]:not([tabindex="-1"])')).filter(function (n) { return !n.disabled && !n.closest('[hidden]') && n.getClientRects().length; });
+  }
+  // 모달 안에서만 Tab 이 돌고, 밖(또는 영상 안)으로 나가면 모달 안으로 되돌려요
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab' || $('vmodal').hidden) return;
+    var f = vmFocusables(), a = document.activeElement; if (!f.length) { e.preventDefault(); return; }
+    if (!$('vmodal').contains(a)) { e.preventDefault(); f[0].focus(); }
+    else if (e.shiftKey && a === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+    else if (!e.shiftKey && a === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+  });
+  document.addEventListener('focusin', function (e) { if (!$('vmodal').hidden && !$('vmodal').contains(e.target)) { var f = vmFocusables(); if (f.length) f[0].focus(); } });
+  function ytUrl(id, kind) { return (kind === 'short' ? 'https://www.youtube.com/shorts/' : 'https://www.youtube.com/watch?v=') + id; }
   function skinInfoHtml(b) {
     var acq = b.getAttribute('data-acq') || '', pr = b.getAttribute('data-price') || '', ds = b.getAttribute('data-desc') || '';
     var h = '';
@@ -24,6 +48,7 @@
     return h;
   }
   function openVideo(kind, ref, title, yk, info) {
+    if ($('vmodal').hidden) vmOpener = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
     bgm.pause(); galNavSet(-1);
     $('vm-wrap').classList.remove('skinm', 'postm'); $('vm-info').innerHTML = '';
     var og = $('vm-go'); if (og) og.remove();
@@ -35,7 +60,9 @@
       f.src = 'https://www.youtube-nocookie.com/embed/' + ref + '?autoplay=1&rel=0';
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.title = title || '영상';
       st.appendChild(f); if (yk === 'short') st.classList.add('vshort');
-      
+      var old = $('vm-src'); if (old) old.remove();   // 임베드가 거부되거나 안 보여도 원본으로 갈 수 있게 일반 링크를 함께 둠
+      var sa = document.createElement('a'); sa.id = 'vm-src'; sa.className = 'vm-src'; sa.href = ytUrl(ref, yk); sa.target = '_blank'; sa.rel = 'noopener noreferrer'; sa.textContent = 'YouTube 에서 열기';
+      $('vm-title').parentNode.insertBefore(sa, $('vm-close'));
     } else if (kind === 'img') {
       var im = document.createElement('img'); im.decoding = 'async'; im.referrerPolicy = 'no-referrer'; im.src = ref; im.alt = title || '';
       st.appendChild(im); st.classList.add('img');
@@ -65,7 +92,11 @@
     if (!btn) return;
     var t = btn.parentNode.querySelector('.vt'); t = t ? t.textContent : '';
     if (btn.hasAttribute('data-skin')) openSkin(btn, t);
-    else if (btn.hasAttribute('data-yt')) { if (e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return; e.preventDefault(); openVideo('yt', btn.getAttribute('data-yt'), t, btn.getAttribute('data-ytk')); }
+    else if (btn.hasAttribute('data-yt')) {
+      e.preventDefault();
+      // 수정키(Ctrl·⌘·Shift)를 누르고 누르면 새 탭에서 원본을 열어요(예전엔 아무 일도 안 일어났음)
+      if (e.ctrlKey || e.metaKey || e.shiftKey) { window.open(ytUrl(btn.getAttribute('data-yt'), btn.getAttribute('data-ytk')), '_blank', 'noopener,noreferrer'); return; }
+      openVideo('yt', btn.getAttribute('data-yt'), t, btn.getAttribute('data-ytk')); }
     else openVideo('file', btn.getAttribute('data-vid'), t);
   }
   $('media').addEventListener('click', mediaClick); $('skins').addEventListener('click', mediaClick); $('awaken').addEventListener('click', awakenClick);

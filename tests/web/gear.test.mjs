@@ -1,0 +1,54 @@
+// 아크·콘솔 화면(characters/gear.js)의 데이터 판정 시험 — 화면 없이 해당 코드만 실행해요. 이슈 §2.2 CAT-08(콘솔 유형을 ID 로), CAT-09(새 형식 콘솔 자료 인식·배치 행 검증)
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+
+const src = readFileSync(new URL('../../apps/web/src/features/characters/gear.js', import.meta.url), 'utf8');
+function load(store) {
+  const ctx = { store, EMV: {}, esc: s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => '&#' + ch.charCodeAt(0) + ';'), safeUrl: u => u || '', arkIcon: () => '', arkTypeIcon: () => '', $: () => ({ hidden: false, innerHTML: '' }), Array, Object, Math, JSON, String, parseInt };
+  vm.createContext(ctx); vm.runInContext(src, ctx); return ctx;
+}
+const C = [{ id: 'p01', name: '감정사', positions: ['서브 딜러'] }, { id: 'p02', name: '사키리', positions: ['메인 딜러'] }, { id: 'p03', name: '하토르', positions: ['버프형'] }];
+
+test('CAT-08: 명단에 이름이 있으면 그 유형, 없으면 포지션으로 추정(표시), ID 로 지정하면 이름·별칭과 무관하게 확정된다', () => {
+  const g = load(C);
+  assert.deepEqual(JSON.parse(JSON.stringify(g.consoleType(C[1]))), { t: 1, guess: false }, '명단 이름');
+  assert.deepEqual(JSON.parse(JSON.stringify(g.consoleType(C[0]))), { t: 2, guess: true }, '명단에 없는 이름은 추정');
+  const pinned = { ...C[0], name: '이름을 고쳐도', consoleType: 3 };
+  assert.deepEqual(JSON.parse(JSON.stringify(g.consoleType(pinned))), { t: 3, guess: false }, 'ID 기준 지정은 이름과 무관하고 추정이 아님');
+  assert.equal(g.consoleType({ ...C[0], consoleType: 9 }).guess, true, '허용 범위(1~4) 밖의 값은 무시하고 추정으로');
+  assert.deepEqual(JSON.parse(JSON.stringify(g.consoleType({ id: 'x', name: 'x', consoleInfo: { type: '4' } }))), { t: 4, guess: false }, 'consoleInfo.type 도 인정');
+});
+
+test('CAT-08: 같은 유형 링크에 ID 로 지정한 캐릭터가 포함되고, 본인은 링크가 아니다', () => {
+  const pinned = { ...C[0], consoleType: 3 }, g = load([pinned, C[1], C[2]]);
+  const html = g.consoleGrid({ ...C[2], name: '하토르' });   // 하토르(유형 3)가 보는 화면
+  assert.match(html, /href="#character-p01"/, 'p01 이 유형 3 목록에 링크됨');
+  assert.doesNotMatch(g.consoleGrid(pinned), /href="#character-p01"/, '본인은 링크가 아님');
+});
+
+test('CAT-09: 세트만·팁만·특성만 있는 새 형식 콘솔 문서도 미공개로 처리하지 않는다', () => {
+  const g = load(C), html = ci => g.gearHtml('console', '콘솔', { ...C[1], consoleInfo: ci });
+  assert.match(html({}), /아직 공개되지 않았어요/);
+  assert.doesNotMatch(html({ sets: [{ cartridge: '음속 블루 고슴도치', main: 'a', sub: 'b' }] }), /아직 공개되지 않았어요/);
+  assert.match(html({ sets: [{ cartridge: '음속 블루 고슴도치' }] }), /gr-sets/);
+  assert.match(html({ tips: ['메모 하나'] }), /메모 하나/);
+  assert.match(html({ trait: '특성', traitText: '설명' }), /콘솔 특성/);
+  assert.match(html({ rows: [{ label: '카트리지', value: '디아볼로스' }] }), /gr-sets/, '구형 rows 문서는 그대로');
+  assert.match(html({ sets: [{ main: '카트리지 없음' }] }), /아직 공개되지 않았어요/, '카트리지가 없는 세트만 있으면 미공개');
+});
+
+test('CAT-09: 추천 배치의 잘못된 행(빈 배열·길이 다름·허용되지 않은 문자·숫자 아님)은 건너뛰고 오류 없이 나머지를 그린다', () => {
+  const g = load(C), good = { name: '좋은 배치', rows: ['1.2', '.g3', '444'] };
+  const bad = [{ name: 'a', rows: [] }, { name: 'b', rows: ['11', '1'] }, { name: 'c', rows: ['1x1'] }, { name: 'd', rows: [123] }, { name: 'e' }, null, { name: 'f', rows: new Array(10).fill('11') }];
+  const html = g.gearHtml('console', '콘솔', { ...C[1], consoleInfo: { sets: [{ cartridge: '음속 블루 고슴도치', layouts: [...bad, good] }] } });
+  assert.match(html, /좋은 배치/); for (const n of ['>a<', '>b<', '>c<', '>d<', '>e<', '>f<']) assert.ok(!html.includes('<figcaption>' + n.slice(1, -1) + '</figcaption>'), n);
+  assert.doesNotMatch(g.gearHtml('console', '콘솔', { ...C[1], consoleInfo: { sets: [{ cartridge: '디아볼로스', layouts: bad }] } }), /lay-row/, '유효한 배치가 없으면 배치 영역 없음');
+});
+
+test('CAT-09: 시너지 자료가 깨져 있어도 화면이 죽지 않고 미공개로 표시한다', () => {
+  const g = load(C);
+  for (const syn of [{ label: 'x' }, { label: 'x', shapes: 'no' }, { label: 'x', shapes: [[1]] }, { shapes: [['1']] }])
+    assert.match(g.gearHtml('console', '콘솔', { ...C[1], consoleInfo: { sets: [{ cartridge: 'zzz', syn }] } }), /아직 공개되지 않았어요/);
+});

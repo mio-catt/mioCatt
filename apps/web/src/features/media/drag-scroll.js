@@ -1,7 +1,7 @@
 
   // PC: 영상 모음 · 스킨 목록을 마우스로 끌어서 좌우로 이동
   (function () {
-    var el = null, sx = 0, sl = 0, moved = false;
+    var el = null, sx = 0, sl = 0, moved = false, lastList = null, until = 0;   // until: 끌기가 끝난 직후 한 번 따라오는 클릭만 막는 시한
     document.addEventListener('pointerdown', function (e) {
       if (e.pointerType !== 'mouse' || e.button !== 0) return;
       var l = e.target.closest && e.target.closest('.media-list'); if (!l) return;
@@ -16,6 +16,7 @@
     function end() {
       if (!el) return; var l = el; el = null;
       if (moved) {
+        lastList = l; until = Date.now() + 300; moved = false;
         var cur = l.scrollLeft; l.classList.remove('dragging');
         // 가장 가까운 칸으로 부드럽게 맞춤
         var best = null, bd = 1e9;
@@ -23,9 +24,12 @@
         if (best) l.scrollTo({ left: best.offsetLeft - l.offsetLeft, behavior: 'smooth' });
       }
     }
-    document.addEventListener('pointerup', end); document.addEventListener('pointercancel', end);
-    // 끌고 난 뒤에는 클릭(영상 재생/크게 보기)이 실행되지 않게 함
-    document.addEventListener('click', function (e) { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+    document.addEventListener('pointerup', end); document.addEventListener('pointercancel', function () { end(); until = 0; });   // 입력이 취소되면 따라오는 클릭이 없으니 억제도 없음
+    // 끌고 난 직후(같은 제스처의 클릭)에만 영상 재생/크게 보기를 막고, 그 뒤의 다른 클릭은 그대로 둠
+    document.addEventListener('click', function (e) {
+      var hit = until && Date.now() < until && lastList && e.target.closest && lastList.contains(e.target); until = 0;
+      if (hit) { e.stopPropagation(); e.preventDefault(); }
+    }, true);
   })();
 
   // 유튜브 링크 복사 (새 탭 열기가 막히는 환경 대비)

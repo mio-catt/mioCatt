@@ -39,22 +39,24 @@
   }
   function cmStart() {
     if (CM.started) return; CM.started = true;
-    var cl = window.claude;
+    var gen = ++CM.gen, cl = window.claude;
     if (!(cl && cl.use) || isStaticMode) { if (CM_API) ghStart(); else CM.failed = true; return; }
     Promise.all([cl.use('db'), cl.use('user')]).then(function (r) {
+      if (gen !== CM.gen) return; // 그 사이 연결을 다시 골랐다면(정적 모드로 전환 등) 이 늦은 결과는 버림
       var db = r[0], user = r[1];
       if (!db) { CM.failed = true; cmList(); return; }
       CM.db = db;
       return (user ? Promise.all([user.id(), user.canEdit(), user.can('data.write')]) : Promise.resolve([null, false, null])).then(function (u) {
+        if (gen !== CM.gen) return;
         CM.uid = u[0]; CM.admin = false; CM.can = u[2];
-        var tm = setTimeout(function () { CM.slow = true; cmList(); }, 10000);
-        db.collection('comments').onSnapshot(function (snap) {
-          clearTimeout(tm); CM.slow = false; CM.ready = true;
+        var tm = setTimeout(function () { if (gen === CM.gen) { CM.slow = true; cmList(); } }, 10000);
+        CM.unsub = db.collection('comments').onSnapshot(function (snap) {
+          if (gen !== CM.gen) return;
+          clearTimeout(tm); CM.slow = false; CM.ready = true; CM.failed = false; CM.at = Date.now();
           var d = {}; snap.docs.forEach(function (x) { var v = x.data() || {}; d[x.id] = Array.isArray(v.items) ? v.items.filter(cmValid) : []; });
           if (CM.uid && CM.pendingMine && !d[CM.uid]) d[CM.uid] = CM.pendingMine;
-          CM.docs = d; cmList(); ptList(); ptSumRefresh();
-        }, function () { clearTimeout(tm); CM.failed = true; cmList(); ptList(); ptSumRefresh(); });
+          CM.docs = d; cmList(); ptList(); ptSumRefresh(); bdAllList();
+        }, function () { if (gen !== CM.gen) return; clearTimeout(tm); CM.failed = true; cmList(); ptList(); ptSumRefresh(); bdAllList(); });
       });
-    }).catch(function () { CM.failed = true; cmList(); });
+    }).catch(function () { if (gen === CM.gen) { CM.failed = true; cmList(); } });
   }
-

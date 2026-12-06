@@ -31,8 +31,11 @@
     4: { g: ['.......', '.......', '.#####.', '.#####.', '.#####.', '.#####.', '.......'], n: ['구원', '에드가', '나나리', '라크리모사', '신쿠'] }
   };
   var CROLE = { '메인 딜러': 1, '서브 딜러': 2, '버프형': 3, '생존형': 4 };
+  // 배치 유형은 캐릭터 문서의 consoleType(1~4)으로 ID 기준 지정할 수 있어요(이름·별칭을 고쳐도 유형·같은 유형 링크·추정 여부가 안 바뀜). 지정이 없으면 예전처럼 명단의 이름으로 찾고, 그것도 없으면 포지션으로 추정해요.
+  function consoleExplicit(c) { var n = c ? parseInt(c.consoleType != null ? c.consoleType : c.consoleInfo && c.consoleInfo.type, 10) : NaN; return CTYPE[n] ? n : 0; }
   function consoleType(c) {
-    var nm = c && c.name, t, guess = false;
+    var nm = c && c.name, t, guess = false, ex = consoleExplicit(c);
+    if (ex) return { t: ex, guess: false };
     for (t in CTYPE) if (CTYPE[t].n.indexOf(nm) >= 0) return { t: +t, guess: false };
     var roles = [];
     if (c && Array.isArray(c.positions) && CROLE[c.positions[0]]) roles.push(c.positions[0]);
@@ -47,10 +50,11 @@
     if (!ty) return '';
     var d = CTYPE[ty.t], pc = (typeof EMV !== 'undefined' && EMV[c.element]) || '#6a7080', cells = '';
     for (var r = 0; r < 7; r++) for (var q = 0; q < 7; q++) cells += '<rect class="cg-c' + (d.g[r].charAt(q) === '#' ? ' on' : '') + '" x="' + (q * 20 + 2) + '" y="' + (r * 20 + 2) + '" width="17" height="17" rx="3.500"/>';
-    var chips = d.n.map(function (n) {
-      var o = store.filter(function (x) { return x.name === n; })[0];
-      var me = n === c.name;
-      return o && !me ? '<a class="cg-chip" href="#character-' + esc(o.id) + '">' + esc(n) + '</a>' : '<span class="cg-chip' + (me ? ' me' : '') + '">' + esc(n) + '</span>';
+    var mem = d.n.map(function (n) { return { n: n, o: store.filter(function (x) { return x.name === n; })[0] || null }; });
+    store.forEach(function (x) { if (consoleExplicit(x) === ty.t && !mem.some(function (m) { return m.o && m.o.id === x.id; })) { var nmIx = -1; mem.forEach(function (m, i) { if (!m.o && m.n === x.name) nmIx = i; }); if (nmIx >= 0) mem[nmIx].o = x; else mem.push({ n: x.name || x.id, o: x }); } }); // ID 로 유형을 지정한 캐릭터도 같은 유형 목록에 링크됨
+    var chips = mem.map(function (m) {
+      var me = m.o ? m.o.id === c.id : m.n === c.name;
+      return m.o && !me ? '<a class="cg-chip" href="#character-' + esc(m.o.id) + '">' + esc(m.n) + '</a>' : '<span class="cg-chip' + (me ? ' me' : '') + '">' + esc(m.n) + '</span>';
     }).join('');
     return '<div class="cg-wrap cg7" style="--pc:' + pc + '"><div class="cg-one"><svg class="cg-svg" viewBox="0 0 144 144" role="img" aria-label="배치 유형 ' + ty.t + ' 콘솔 칸"><title>배치 유형 ' + ty.t + '</title>' + cells + '</svg><div class="cg-cap"><b>배치 유형 ' + ty.t + (ty.guess ? ' <small>(포지션 기준 추정)</small>' : '') + '</b><span>콘솔 드라이브 장착 가능 칸</span><div class="cg-chips">' + chips + '</div></div></div></div>';
   }
@@ -81,11 +85,16 @@
   }
   function synHtml(cart, syn) {
     syn = syn || CART_SYN[cart];
-    if (!syn) return '<div class="syn-h"><b>조합 시너지</b><span>아직 공개되지 않았어요</span></div>';
+    if (!syn || !syn.label || !Array.isArray(syn.shapes) || !syn.shapes.every(function (sh) { return Array.isArray(sh) && sh.length && sh.every(function (rw) { return typeof rw === 'string' && rw.length; }); })) return '<div class="syn-h"><b>조합 시너지</b><span>아직 공개되지 않았어요</span></div>';
     return '<div class="syn-h"><b>조합 시너지</b><span>' + esc(syn.label) + '</span></div><div class="syn-shapes">' + syn.shapes.map(function (sh) { return pieceGrid(sh.map(function (rw) { return rw.replace(/1/g, '1'); }), 11, 'sm'); }).join('') + '</div>';
   }
+  function layOk(l) { // 추천 배치 한 줄: 1~9칸의 같은 너비 문자열 행(. 장착 불가 · g 그 외 블록 · 숫자 시너지 블록)만 인정
+    var r = l && l.rows; if (!Array.isArray(r) || !r.length || r.length > 9 || typeof r[0] !== 'string') return false;
+    var w = r[0].length; return w >= 1 && w <= 9 && r.every(function (x) { return typeof x === 'string' && x.length === w && /^[.g0-9]+$/.test(x); });
+  }
   function layoutHtml(lays) {
-    if (!Array.isArray(lays) || !lays.length) return '';
+    lays = Array.isArray(lays) ? lays.filter(layOk) : [];
+    if (!lays.length) return '';
     return '<div class="syn-h"><b>추천 배치</b><span class="lg"><i class="o"></i>시너지 필요 블록 <i class="g"></i>그 외 블록 <i class="x"></i>장착 불가 칸</span></div><div class="lay-row">' + lays.map(function (l) {
       return '<figure class="lay">' + pieceGrid(l.rows, 26, '') + '<figcaption>' + esc(l.name || '배치') + '</figcaption></figure>';
     }).join('') + '</div>';
@@ -93,11 +102,11 @@
   function gearNew(kind, title, d, c) {
     var out = '<h3>' + title + '</h3><div class="media-body gr-body">';
     if (kind === 'ark') {
-      out += '<div class="gr-list">' + d.items.map(function (x) {
+      out += '<div class="gr-list">' + (Array.isArray(d.items) ? d.items : []).filter(function (x) { return x && typeof x === 'object'; }).map(function (x) {
         var tr = x.tier ? String(x.tier) : '';
         return '<div class="gr-card' + (x.own ? ' own' : ' common') + '"><div class="ark-row">' + arkIcon(x.name) + '<div class="ark-main"><div class="gr-ch">' + (tr ? '<span class="gr-tier t-' + esc(tr.charAt(0)) + '">' + esc(tr) + '</span>' : '') + arkTypeIcon(x.name) + '<b>' + esc(x.name || '') + '</b>' + (x.rank ? '<span class="gr-rank" title="아카라이브 추천 순위">추천 ' + x.rank + '순위</span>' : '') + '</div>' +
           ((x.text || x.flavor) ? '<div class="ark-tx">' + (x.text ? '<p>' + esc(x.text) + '</p>' : '') + (x.flavor ? '<p class="ark-flv">' + esc(x.flavor) + '</p>' : '') + '</div>' : '') + '</div><span class="ark-tags">' + (x.own ? '<span class="gr-own" title="이 캐릭터 전용 아크">★ 전용</span>' : (x.pct ? '<span class="gr-pct" title="전용 아크 대비 효율">' + esc(x.pct) + '</span>' : '') + '<span class="gr-com">공용·대체</span>') + '</span></div></div>';
-      }).join('') + '</div>' + (d.items.some(function (x) { return x.pct; }) ? '<p class="gr-note">전용 아크 = 100% 기준 · 수치가 확인된 대체 아크만 효율순으로 표기</p>' : '');
+      }).join('') + '</div>' + ((Array.isArray(d.items) ? d.items : []).some(function (x) { return x && x.pct; }) ? '<p class="gr-note">전용 아크 = 100% 기준 · 수치가 확인된 대체 아크만 효율순으로 표기</p>' : '');
     } else {
       out += consoleGrid(c);
       if (d.trait || d.traitText) out += '<div class="gr-trait"><span class="gr-tag">콘솔 특성</span>' + (d.trait ? '<b>' + esc(d.trait) + '</b>' : '') + (d.traitText ? '<p>' + esc(d.traitText) + '</p>' : '') + '</div>';
@@ -126,11 +135,15 @@
     }
     return out + '</div>';
   }
+  function gearIsNew(kind, d) { // 신구 형식 공통 판정: 표시할 새 형식 자료가 하나라도 있으면 새 화면(세트만·팁만·특성만 있어도)
+    if ((Array.isArray(d.items) && d.items.length) || (Array.isArray(d.rows) && d.rows.length)) return true;
+    return kind !== 'ark' && ((Array.isArray(d.sets) && d.sets.some(function (x) { return x && x.cartridge; })) || (Array.isArray(d.tips) && d.tips.some(Boolean)) || !!(d.trait || d.traitText));
+  }
   function gearHtml(kind, title, c) {
     var d = c[kind === 'ark' ? 'arkInfo' : 'consoleInfo'];
     d = d && typeof d === 'object' ? d : {};
     var has = d.name || d.image || (d.stats && d.stats.length) || (d.effects && d.effects.length);
-    if ((Array.isArray(d.items) && d.items.length) || (Array.isArray(d.rows) && d.rows.length)) return gearNew(kind, title, d, c);
+    if (gearIsNew(kind, d)) return gearNew(kind, title, d, c);
     var out = '<h3>' + title + '</h3><div class="media-body">';
     if (!has) return out + '<p class="media-empty">아직 공개되지 않았어요.</p></div>';
     var img = safeUrl(d.image), n = Math.max(0, Math.min(6, parseInt(d.stars, 10) || 0));

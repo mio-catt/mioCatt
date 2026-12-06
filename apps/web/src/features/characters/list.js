@@ -108,35 +108,40 @@
     if (location.hash === '#gallery' && typeof galRender === 'function') { galSig = ''; galRender(); }
   }
 
+  // 렌더로 버튼이 새로 만들어져도 키보드 초점이 사라지지 않게, 누른 버튼과 같은 것을 찾아 초점을 돌려줘요
+  function refocus(sig) {
+    if (!sig) return;
+    var els = document.querySelectorAll('#filters button'), i;
+    for (i = 0; i < els.length; i++) {
+      var d = els[i].dataset;
+      if ((d.toggle !== undefined ? 't' + d.toggle : d.reset ? 'r' : 'k' + d.g + '|' + d.key) === sig) { els[i].focus(); return; }
+    }
+    var first = document.querySelector('#filters button'); if (first) first.focus();   // 눌렀던 버튼이 사라졌다면(초기화 등) 첫 버튼
+  }
   $('filters').addEventListener('click', function (e) {
     var b = e.target.closest('button');
     if (!b) return;
-    if (b.dataset.reset) {
+    var d = b.dataset, sig = d.toggle !== undefined ? 't' + d.toggle : d.reset ? 'r' : 'k' + d.g + '|' + d.key;
+    if (d.reset) {
       sel = GROUPS.map(function () { return []; });
-    } else if (b.dataset.toggle !== undefined) {
-      var t = +b.dataset.toggle;
-      var was = open[t];
+    } else if (d.toggle !== undefined) {
+      // 펼침과 선택은 따로 둬요: 분류를 펼치고 접는 것은 선택을 바꾸지 않아서 속성+포지션처럼 여러 분류를 함께 고를 수 있어요(분류끼리는 모두 맞아야 표시)
+      var t = +d.toggle, was = open[t];
       open = GROUPS.map(function () { return false; });
-      if (was) {
-        // 열려 있는 분류 버튼(속성, 아크, 포지션, 소속)을 다시(두 번째) 누르면 분류 초기화
-        sel = GROUPS.map(function () { return []; });
-      } else {
-        sel = GROUPS.map(function (n, i) { return i === t ? sel[i] : []; });
-      }
       open[t] = !was;
     } else {
-      var g = +b.dataset.g, key = b.dataset.key;
+      var g = +d.g, key = d.key;
       // 항목을 눌렀을 때는 그 항목만 켜고 끈다(다른 선택은 그대로). 상위 항목을 끄면 그 아래 선택도 함께 해제된다.
       sel[g] = sel[g].indexOf(key) >= 0 ?
         sel[g].filter(function (x) { return x !== key && x.indexOf(key + '>') !== 0; }) : sel[g].concat(key);
       // 대분류를 전부 선택하면 '전체'와 같으므로 선택을 모두 초기화합니다.
       if (GROUPS[g].tree.every(function (nd) { return nd.hidden || sel[g].indexOf(nd.n) >= 0; })) sel[g] = [];
     }
-    render();
+    render(); refocus(sig);
   });
 
   // 분류 영역 밖을 누르거나 Esc를 누르면 열려 있는 분류를 닫아요(선택은 그대로 유지)
-  function closeGroups() { if (open.some(Boolean)) { open = GROUPS.map(function () { return false; }); render(); } }
+  function closeGroups(toFocus) { if (open.some(Boolean)) { var t = open.indexOf(true); open = GROUPS.map(function () { return false; }); render(); if (toFocus) refocus('t' + t); } }
   document.addEventListener('click', function (e) { if (document.body.classList.contains('dim') && e.composedPath().indexOf($('filters')) < 0) closeGroups(); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeGroups(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeGroups(true); });
 

@@ -91,9 +91,15 @@
     else { bnIdx = raw - 1; if (tr.style.scrollSnapType) { tr.style.scrollSnapType = ''; tr.style.scrollBehavior = ''; } }
     if (bnIdx !== prev) bnMark();
   }
+  // 일시 정지 신호: 마우스 올림·초점·터치는 각자 따로 켜고 끄고(하나가 끝나도 다른 신호가 남아 있으면 계속 멈춤), 사용자가 누른 일시 정지는 항상 우선
+  var bnHolds = { hover: false, focus: false, touch: false }, bnUserPause = false, bnTouchT = 0;
+  function bnHoldSet(k, v) {
+    bnHolds[k] = v; bnHold = bnHolds.hover || bnHolds.focus || bnHolds.touch || bnUserPause; bnMark();
+  }
+  function bnKey(v) { v = String(v || ''); var h = v.length | 0, i; for (i = 0; i < v.length; i += 211) h = (h * 31 + v.charCodeAt(i)) | 0; return h; }
   function bnMark() {
     document.querySelectorAll('#banner .bn-dot').forEach(function (d, j) { d.classList.toggle('on', j === bnIdx); d.setAttribute('aria-current', j === bnIdx ? 'true' : 'false'); });
-    var bx = $('banner'); bx.classList.remove('run'); void bx.offsetWidth; if (!bnHold && !document.hidden) bx.classList.add('run');
+    var bx = $('banner'); bx.classList.remove('run'); void bx.offsetWidth; if (!bnHold && !document.hidden && !bnUserPause) bx.classList.add('run');
   }
   function bnPlay() {
     clearInterval(bnTimer);
@@ -102,16 +108,17 @@
   }
   function bnRender() {
     var bx = $('banner'); if (!bx) return;
-    var items = bnItems(), sig = bnToday() + '|' + store.length + '|' + items.map(function (x) { return x.title + x.when; }).join('~');
+    var items = bnItems(), sig = bnToday() + '|' + store.length + '|' + items.map(function (x) { return [x.title, x.when, x.tag, x.sub, x.href, x.cta, bnKey(x.img), bnKey(x.evBg), bnKey(x.bg && x.bg.src), bnKey(x.art && (x.art.listImage || x.art.image)), bnKey(x.arkIcon)].join('\u0001'); }).join('~');
     if (sig === bnSig) return; bnSig = sig; bnStop();
     if (!items.length) { bx.hidden = true; clearInterval(bnTimer); return; }
     bx.hidden = false; bx.style.setProperty('--bn-ms', BN_MS + 'ms');
+    bx.setAttribute('role', 'region'); bx.setAttribute('aria-roledescription', '캐러셀'); bx.setAttribute('aria-label', '소식 배너'); bx.classList.toggle('paused', bnUserPause);
     var multi = items.length > 1;
     bx.innerHTML = '<div class="bn-track" tabindex="0" aria-live="off">' + items.map(function (x, i) {
       var art = x.bg ? '<img class="bn-char bn-art2" decoding="async" src="' + esc(x.bg.src) + '" alt="" style="object-position:' + esc(x.bg.pos) + '">' : x.art ? (function () { var src = x.art.listImage || x.art.image; return /^(\/_blob\/|assets\/|data:image\/)/.test(src || '') ? '<img class="bn-char" decoding="async" src="' + esc(src) + '" alt="">' : ''; })() : '';
       var evImg = x.evBg ? '<img class="bn-char bn-evbg" decoding="async" src="' + esc(x.evBg) + '" alt="" style="' + (BN_EVP[x.title] ? '--fx:' + BN_EVP[x.title].fx + ';--w:' + BN_EVP[x.title].w + (BN_EVP[x.title].xm ? ';--xtm:' + BN_EVP[x.title].xm : '') + ';object-position:50% ' + Math.round(BN_EVP[x.title].fy * 100) + '%' : '') + '">' : '', ext = /^https:\/\//.test(x.href), arkImg = x.arkIcon ? '<span class="bn-arkw" aria-hidden="true"><img class="bn-ark" src="' + esc(x.arkIcon) + '" alt="" decoding="async"></span>' : '';
-      return '<a class="bn-slide bn-t' + (x.hot ? 'h' : (x.k < 0 ? 3 : x.k)) + (x.hot ? ' bn-hot' : '') + (x.hero ? ' bn-hero' : '') + (x.bg ? ' bn-bgart' : '') + (x.arkIcon ? ' bn-arkb ' + esc(x.theme || '') : '') + (x.evBg ? ' bn-evb' : '') + '" href="' + esc(x.href) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + ' role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' / ' + items.length + '"><span class="bn-txt"><span class="bn-tag">' + (x.hot ? '<i class="bn-bolt" aria-hidden="true">!</i>' : '') + esc(x.tag) + '</span><h3 class="bn-title">' + esc(x.title) + '</h3><p class="bn-sub">' + bnSubHtml(x) + '</p></span>' + art + evImg + arkImg + (x.hero ? '<span class="bn-dd" aria-hidden="true">' + x.when.replace(/<[^>]+>/g, '') + '</span>' : '') + (x.cta ? '<span class="bn-cta"><svg class="bn-yt" viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><rect width="28" height="20" rx="6"></rect><path d="M11.3 5.6v8.8L19 10z"></path></svg><span>' + esc(x.cta) + '</span></span>' : '') + (x.hero ? '<img class="bn-bg" src="' + esc(x.img) + '" alt="" decoding="async">' : '') + '</a>';
-    }).join('') + '</div>' + (multi ? '<button type="button" class="bn-arrow l" aria-label="이전 배너">‹</button><button type="button" class="bn-arrow r" aria-label="다음 배너">›</button><div class="bn-ctl">' + items.map(function (x, i) { return '<button type="button" class="bn-dot" aria-label="' + (i + 1) + '번 배너"></button>'; }).join('') + '</div><div class="bn-prog"><i></i></div>' : '');
+      return '<a class="bn-slide bn-t' + (x.hot ? 'h' : (x.k < 0 ? 3 : x.k)) + (x.hot ? ' bn-hot' : '') + (x.hero ? ' bn-hero' : '') + (x.bg ? ' bn-bgart' : '') + (x.arkIcon ? ' bn-arkb ' + esc(x.theme || '') : '') + (x.evBg ? ' bn-evb' : '') + '" href="' + esc(x.href) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '><span class="bn-txt"><span class="bn-tag">' + (x.hot ? '<i class="bn-bolt" aria-hidden="true">!</i>' : '') + esc(x.tag) + '</span><h3 class="bn-title">' + esc(x.title) + '</h3><p class="bn-sub">' + bnSubHtml(x) + '</p></span>' + art + evImg + arkImg + (x.hero ? '<span class="bn-dd" aria-hidden="true">' + x.when.replace(/<[^>]+>/g, '') + '</span>' : '') + (x.cta ? '<span class="bn-cta"><svg class="bn-yt" viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><rect width="28" height="20" rx="6"></rect><path d="M11.3 5.6v8.8L19 10z"></path></svg><span>' + esc(x.cta) + '</span></span>' : '') + (x.hero ? '<img class="bn-bg" src="' + esc(x.img) + '" alt="" decoding="async">' : '') + '</a>';
+    }).join('') + '</div>' + (multi ? '<button type="button" class="bn-arrow l" aria-label="이전 배너">‹</button><button type="button" class="bn-arrow r" aria-label="다음 배너">›</button><div class="bn-ctl">' + items.map(function (x, i) { return '<button type="button" class="bn-dot" aria-label="' + (i + 1) + '번 배너: ' + esc(x.title) + '"></button>'; }).join('') + '</div><button type="button" class="bn-pause" aria-pressed="' + (bnUserPause ? 'true' : 'false') + '" aria-label="' + (bnUserPause ? '배너 자동 넘김 다시 시작' : '배너 자동 넘김 일시 정지') + '"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path class="bn-ic-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="bn-ic-play" d="M8 5l11 7-11 7z"/></svg></button><div class="bn-prog"><i></i></div>' : '');
     var trk = bx.querySelector('.bn-track');
     if (multi && trk) {
       var kids = [].slice.call(trk.children), cf = kids[0].cloneNode(true), cl = kids[kids.length - 1].cloneNode(true);
@@ -124,14 +131,20 @@
     var bx = $('banner'); if (!bx) return;
     bx.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
+      if (b.classList.contains('bn-pause')) {
+        bnUserPause = !bnUserPause; b.setAttribute('aria-pressed', bnUserPause ? 'true' : 'false'); b.setAttribute('aria-label', bnUserPause ? '배너 자동 넘김 다시 시작' : '배너 자동 넘김 일시 정지');
+        bx.classList.toggle('paused', bnUserPause); bnHoldSet('hover', bnHolds.hover); return;
+      }
       if (b.classList.contains('bn-arrow')) bnStep(b.classList.contains('r') ? 1 : -1);
       else if (b.classList.contains('bn-dot')) bnGo([].indexOf.call(b.parentNode.children, b), true);
       bnPlay();
     });
-    var hold = function (v) { return function () { bnHold = v; bnMark(); }; };
-    bx.addEventListener('mouseenter', hold(true)); bx.addEventListener('mouseleave', hold(false));
-    bx.addEventListener('focusin', hold(true)); bx.addEventListener('focusout', hold(false));
-    bx.addEventListener('touchstart', hold(true), { passive: true }); bx.addEventListener('touchend', function () { setTimeout(function () { bnHold = false; bnMark(); }, 1500); }, { passive: true });
+    bx.addEventListener('mouseenter', function () { bnHoldSet('hover', true); }); bx.addEventListener('mouseleave', function () { bnHoldSet('hover', false); });
+    bx.addEventListener('focusin', function () { bnHoldSet('focus', true); });
+    bx.addEventListener('focusout', function (e) { if (!e.relatedTarget || !bx.contains(e.relatedTarget)) bnHoldSet('focus', false); });
+    bx.addEventListener('touchstart', function () { clearTimeout(bnTouchT); bnHoldSet('touch', true); }, { passive: true });
+    bx.addEventListener('touchend', function () { clearTimeout(bnTouchT); bnTouchT = setTimeout(function () { bnHoldSet('touch', false); }, 1500); }, { passive: true });
+    bx.addEventListener('touchcancel', function () { clearTimeout(bnTouchT); bnTouchT = setTimeout(function () { bnHoldSet('touch', false); }, 1500); }, { passive: true });
     var st = 0;
     var onScroll = function (e) { var tr = e.target; if (!tr.classList || !tr.classList.contains('bn-track') || bnAnim) return; clearTimeout(st); st = setTimeout(function () { bnSettle(tr); }, 90); };
     bx.addEventListener('scroll', onScroll, { capture: true, passive: true });

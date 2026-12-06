@@ -73,3 +73,17 @@ body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px));
 }
 .burger, .nav-close, .nav-scrim, .chev { display: none; }
 .burger, .nav-close { background: none; border: 0; color: var(--ink); cursor: pointer; padding: 6px; line-height: 0; }
+
+/* 곡이 여러 개면 이전·다음·곡 선택을 보여 줘요(작은 플레이어에서도) */
+body.pl-multi .player #pl-prev, body.pl-multi .player #pl-next { display: grid; }
+.pl-tracks { max-width: min(34vw, 220px); height: 30px; padding: 0 6px; border-radius: 8px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.1); color: inherit; font: inherit; font-size: .78rem; }
+.pl-tracks option { color: #111; background: #fff; }
+.pl-src { color: inherit; font-size: .76rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.player .pl-vbtn { display: grid; }
+.player .pl-vbtn[hidden], .pl-src[hidden], .pl-tracks[hidden] { display: none; }
+@media (max-width: 560px) { .pl-src { display: none; } }
+.player.failed #pl-sub { color: #ffb4a8; }
+/* 유튜브 플레이어(최소 200×200): 평소엔 화면 밖에서 소리만, '영상' 버튼을 누르면 화면에 보여요 */
+.yt-host { position: fixed; left: -9999px; top: 0; width: 224px; height: 224px; overflow: hidden; background: #000; }
+.yt-host iframe { width: 100%; height: 100%; display: block; }
+.yt-host.show { left: auto; right: 12px; top: auto; bottom: calc(62px + env(safe-area-inset-bottom, 0px)); z-index: 79; border-radius: 12px; box-shadow: 0 10px 34px rgba(0,0,0,.5); border: 1px solid rgba(255,255,255,.25); }

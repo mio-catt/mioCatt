@@ -1,9 +1,10 @@
-# mioCatt · 이환(NTE) 캐릭터 정보 홈페이지
+# mioCatt · NTE World (이환 캐릭터 정보 · 공략 게시판)
 
 ## 어디가 '진짜' 페이지인가요?
 - **공개 주소: https://mio-catt.github.io/mioCatt/character-site/** (Pages 가 저장소 루트를 게시해서 `/character-site/` 까지 붙여야 최신 페이지가 열려요. 저장소 이름의 대소문자도 맞춰야 해요. 루트 `/mioCatt/` 는 예전 버전(레거시)이에요)
 - **대표 페이지: `character-site/index.html`** (한 파일로 된 최신 페이지이고, **`apps/web` 의 조각을 `node tools/deploy/build.mjs` 로 조립한 생성물**이라 직접 고치지 않아요). 데이터는 `character-site/data/characters.json` 을 읽어요.
 - 저장소 루트의 `index.html`·`data.js`·`icons.js`·`style.css` 와 `character-site/site/` 는 **예전 버전(레거시)** 이라 더 이상 갱신하지 않아요. 일부 이미지 경로가 맞지 않을 수 있습니다.
+- 화면 이름은 **NTE World** 예요. 캐릭터 소개에서 시작해 파티 구성·유틸리티(기타 연주, 핑크퍼스) 같은 공유 게시판까지 넓어졌어요. (댓글 암호 키 문자열과 저장소 키 이름은 기존 글을 읽으려고 예전 이름 그대로 두었어요)
 - Claude 아티팩트로 게시된 같은 페이지는 아티팩트 DB 를 쓰고, GitHub Pages 는 `characters.json` 을 읽어요. 기능은 같고, 데이터 출처만 달라요.
 
 ## 폴더 구조 (이슈 #2 의 8번 제안을 현재 배포 방식에 맞게 적용)
@@ -12,12 +13,25 @@ apps/web/        페이지 조각(src/app·features·shared)과 조립 순서(ma
 apps/worker/     댓글·파티 서버(Cloudflare Worker): src/worker.js, wrangler.toml, README
 content/         사람이 고치는 콘텐츠: 캘린더 일정·배너·공식 일러스트 목록 (README 참고)
 contracts/       화면·서버·도구가 같이 지키는, 확정된 형식(스키마·API 설명)
-tools/           backup/ deploy/(빌드·카탈로그 검사) sync/(영상 동기화) migrate/(예전 파티 글 슬롯 정보 채우기) media/
+tools/           backup/ deploy/(빌드·카탈로그·공개 파일 검사) sync/(영상 동기화) migrate/(예전 파티 글 슬롯 정보 채우기)
 tests/           tools/(Python) worker/(Node) — 한꺼번에 돌리는 법은 아래
 docs/            architecture.md(구조·의존 방향·이전 순서), as-is-architecture.md(현재 구조·공개 진입점·논리 ERD), to-be-architecture.md(제안 구조 반영 현황·모듈 책임·데이터 흐름), d1-evaluation.md(D1 검토), data-model.md, data-flow.md, issue-2-status.md
 character-site/  최신 페이지 폴더(Pages 는 저장소 루트를 게시하므로 주소에 /character-site/ 가 붙어요): 생성된 index.html + data/ art/ assets/ (이유는 docs/architecture.md)
 ```
 화면을 고치는 순서: `apps/web`(또는 `content`) 수정 → `node tools/deploy/build.mjs` → 테스트 → 커밋(생성된 `character-site/index.html` 도 함께) → 아티팩트 재게시. 푸시하면 CI 가 "생성물이 조각과 같은지" 도 확인해요.
+
+## 게시판(커뮤니티)
+메뉴의 **파티 구성**과 **유틸리티**(기타 연주 · 핑크퍼스)는 같은 방식의 글·댓글·추천 게시판이에요. 글은 브라우저에서 암호화돼 댓글 Worker(`apps/worker`)를 거쳐 비공개 저장소에 저장돼요.
+
+| 게시판 | 해시 | 코드 | 올리는 것 |
+|---|---|---|---|
+| 파티 구성 | `#party` | `apps/web/src/features/parties/` | 파티 편성·슬롯 정보 |
+| 기타 연주 | `#guitar` | `apps/web/src/features/boards/guitar.js` | 파워코드·직접 입력 코드 악보, 입력 방법 메모, 유튜브 링크 |
+| 핑크퍼스 | `#pinkpus` | `apps/web/src/features/boards/pinkpus.js` | 파밍 루트(단계별 장소·소요 시간·예상 수익·주의점), 유튜브 링크 |
+
+- 기타 연주·핑크퍼스는 공용 엔진 `boards/board-kit.js` 위에 **게시판 설정 하나**(`GUITAR`, `PINKPUS`)로 만들어졌어요. 새 게시판은 설정을 하나 더 정의해 같은 규칙(쓰기 줄·수정 충돌 검사·추천·딥링크)을 그대로 받아요.
+- 게시판 ID 는 Worker 의 `/c/<게시판>` 경로를 그대로 써서 **Worker 코드를 바꾸지 않아도 돼요**. 다만 `BOARD_PATTERN` 을 설정했다면 `guitar`, `pinkpus` 도 허용해야 해요(예: `^(party|p\d{2,3}|guitar|pinkpus)$`).
+- 영상은 **유튜브 링크만** 받아요(파일 업로드 저장소가 없어요). 글 하나는 암호화 전 JSON 이 약 2.9KB(한글 약 950자) 까지이고, 게시판 파일 하나는 1000개/900KB 상한이에요.
 
 ## 로컬에서 보기
 ```bash
@@ -41,6 +55,7 @@ python3 -m http.server 8128      # 브라우저에서 http://localhost:8128/inde
 ## 테스트 한꺼번에 돌리기
 ```bash
 node tools/deploy/build.mjs --check           # 생성된 페이지가 조각과 같은지
+node tools/deploy/check_public.mjs            # 공개해도 되는 파일만 있는지(contracts/public-files.json)
 python3 tools/deploy/model_check.py           # 카탈로그 관계·일관성(미디어·캘린더·육성·참조)
 python3 tests/tools/test_contracts.py
 python3 tests/tools/test_model_check.py
@@ -63,4 +78,4 @@ BACKUP_PASSPHRASE=… python3 tools/backup/backup_crypto.py verify character-sit
 새로 만든 백업에는 원본 커밋·생성 시각·캐릭터/영상 수·체크섬이 같이 기록돼요. 영상 자동 반영은 평문(`characters.json`)만 갱신하므로, 백업은 필요할 때 다시 만들어 주세요(`enc`). 비밀번호를 잃어버리면 이 사본은 열 수 없어요.
 
 ## 알려진 한계 · 앞으로 할 일
-이슈 #2 의 항목 중 큰 구조 변경(카탈로그/커뮤니티 데이터 모델 재설계, 새 API, 접근성 전반, 미디어 플레이어 개편, 변환 도구 보강 등)은 아직 하지 않았어요. 반영한 것과 남긴 것의 목록은 `docs/issue-2-status.md` 에 있어요.
+이슈 #2 의 77개 항목 가운데 큰 구조 변경(한 파일 구조에서 에셋 분리, 카탈로그 읽기 계약의 화면 연결, 갤러리 가상 목록, 데이터 모델 재설계 등)은 아직 하지 않았어요. 항목별 반영·일부·보류와 그 사유는 `docs/issue-2-status.md` 에 있어요.

@@ -2,7 +2,7 @@
   // 글 = 코멘트 서버의 'party' 칸에 올라가는 글(본문은 JSON 을 암호화). 추천 = 서버의 좋아요, 댓글 = 답글(p). 내 보유 캐릭터·돌파는 이 브라우저에만 저장.
   // 글 JSON: { v:1, ti:'제목', ds:'설명', m:[ { r:'역할', o:[ ['캐릭터id', 최소돌파0~6], … 첫 번째가 기본, 나머지는 대체 가능 ] }, … 최대 PT_SLOTS ] }
   var PTID = 'party', PT_SLOTS = 4, PT_DS = 800, PT_TI = 40, PT_RP = 300, PT_BYTES = 2900;
-  var PT = { owned: {}, sort: 'up', flt: 'all', cf: '', comp: null, open: {}, more: {}, jail: {}, rd: {}, shown: 15, ready: false, failed: false, tok: 0, built: false, fetchAt: 0, busy: false };
+  var PT = { owned: {}, sort: 'up', flt: 'all', cf: '', comp: null, open: {}, more: {}, jail: {}, rd: {}, shown: 15, ready: false, failed: false, tok: 0, built: false, fetchAt: 0, busy: false, ftok: 0, vb: {}, rb: {}, compSig: '' };
   try { var po0 = JSON.parse(localStorage.getItem('nte-owned') || '{}'); if (po0 && typeof po0 === 'object' && !Array.isArray(po0)) Object.keys(po0).forEach(function (k) { var v = po0[k]; if (typeof v === 'number' && v >= 0 && v <= 6) PT.owned[k] = Math.floor(v); }); } catch (e) {}
   function ptSaveOwned() { try { localStorage.setItem('nte-owned', JSON.stringify(PT.owned)); } catch (e) {} }
   function ptCh(id) { return CAT.byId[id] || null; }
@@ -34,11 +34,11 @@
   }
 
   function ptFrame() {
-    return '<p class="pt-lead">파티 구성과 공략을 올리고, <b>추천</b>을 많이 받은 글이 위로 올라가요. <b>내 보유 캐릭터와 돌파</b>를 골라 두면 지금 바로 짤 수 있는 파티만 모아 볼 수 있어요. 닉네임은 <b>감정사#0000000</b>로 자동 정해지고, 글은 암호화되어 서버에 저장돼요.</p>' +
+    return '<p class="pt-lead">파티 구성과 공략을 올리고, <b>추천</b>을 많이 받은 글이 위로 올라가요. <b>내 보유 캐릭터와 돌파</b>를 골라 두면 지금 바로 짤 수 있는 파티만 모아 볼 수 있어요. 닉네임은 <b>감정사#0000000</b>로 자동 정해져요. 글은 암호화되어 저장되지만 암호 키가 페이지 코드에 들어 있어 <b>비밀은 아니에요</b>. 삭제해도 저장소의 이전 기록에는 한동안 남을 수 있어요.</p>' +
       '<details class="pt-own" id="pt-own"><summary><span>내 보유 캐릭터 · 돌파 설정 <small id="pt-osum"></small></span><span class="pt-oq"><button type="button" class="pt-lk" data-act="oall">전체 선택</button><button type="button" class="pt-lk" data-act="onone">초기화</button></span></summary><div class="pt-og" id="pt-og"></div></details>' +
       '<div class="pt-tb"><div class="pt-chips" id="pt-flt" role="group" aria-label="구성 가능 여부"><button type="button" class="gal-chip" data-act="flt" data-f="all">전체</button><button type="button" class="gal-chip" data-act="flt" data-f="can">지금 구성 가능</button><button type="button" class="gal-chip" data-act="flt" data-f="near">1명 부족</button></div>' +
       '<div class="pt-chips" id="pt-srt" role="group" aria-label="정렬"><button type="button" class="pt-sb" data-act="srt" data-s="up">추천순</button><button type="button" class="pt-sb" data-act="srt" data-s="new">최신순</button><button type="button" class="pt-sb" data-act="srt" data-s="old">오래된순</button></div></div>' +
-      '<div class="pt-tb2"><label class="pt-cfl">캐릭터 포함 <select id="pt-cf" class="pt-sel"></select></label><button type="button" class="cm-refresh" id="pt-refresh" data-act="refresh" aria-label="새로고침"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg><span>새로고침</span></button><button type="button" class="pt-newb" data-act="new">파티 글쓰기</button></div>' +
+      '<div class="pt-tb2"><label class="pt-cfl">캐릭터 포함 <select id="pt-cf" class="pt-sel"></select></label><button type="button" class="cm-refresh" id="pt-refresh" data-act="refresh" aria-label="새로고침"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg><span>새로고침</span></button><button type="button" class="pt-newb" id="pt-new" data-act="new">파티 글쓰기</button></div>' +
       '<p class="pt-sum" id="pt-sum" role="status" aria-live="polite"></p><div id="pt-comp"></div><ul class="pt-list" id="pt-list"></ul><button type="button" class="pt-more" id="pt-more" data-act="more" hidden></button>';
   }
   function ptOwnGrid() {
@@ -60,11 +60,14 @@
     else for (i = 0; i < PT_SLOTS; i++) m.push({ r: '', o: [['', 0]] });
     return { id: p ? p.id : null, ti: p ? p.ti : '', ds: p ? p.ds : '', m: m };
   }
+  function ptCatSig() { return store.length + ':' + store.map(function (c) { return c.id; }).join(','); }
+  function ptCanWrite() { return !!(CM.db && CM.uid && CM.can !== false && !CM.noWrite); }
   function ptCompHtml() {
     var o = PT.comp, chs = store; if (!o) return '';
     var copt = function (sel) { return '<option value="">캐릭터 선택</option>' + chs.map(function (c) { return '<option value="' + esc(c.id) + '"' + (c.id === sel ? ' selected' : '') + '>' + esc(c.name || c.id) + '</option>'; }).join(''); };
     var aopt = function (sel) { var s = ''; for (var a = 0; a <= 6; a++) s += '<option value="' + a + '"' + (a === sel ? ' selected' : '') + '>' + ptLv(a) + '</option>'; return s; };
-    return '<div class="pt-form"><h3>' + (o.id ? '파티 글 수정' : '파티 글쓰기') + '</h3>' +
+    PT.compSig = ptCatSig();
+    return '<div class="pt-form"><h3>' + (o.id ? '파티 글 수정' : '파티 글쓰기') + '</h3>' + (CM.keyVol ? '<p class="cm-msg cm-warn" role="note">이 브라우저는 작성 키를 저장하지 못해요. 올린 글은 새로고침하면 <b>내 글로 수정·삭제할 수 없어요</b>. 사이트 데이터 저장을 허용해 주세요.</p>' : '') +
       '<label class="pt-fl">제목<input class="pt-in" id="pt-ti" maxlength="' + PT_TI + '" placeholder="예: 잔홍 붕괴덱" value="' + esc(o.ti) + '"></label>' +
       '<div class="pt-fs">' + o.m.map(function (s, i) {
         return '<fieldset class="pt-sl"><legend>슬롯 ' + (i + 1) + '</legend><input class="pt-in pt-r" data-f="r" data-s="' + i + '" maxlength="12" placeholder="역할 (예: 메인 딜러)" value="' + esc(s.r) + '" aria-label="슬롯 ' + (i + 1) + ' 역할">' +
@@ -102,16 +105,17 @@
       h += '<div class="pt-rpw"><ul class="pt-rps">' + ks.map(function (k) {
         var km = CM.uid && k.u === CM.uid;
         return '<li class="pt-rp"><div class="pt-rh"><b>' + esc(cmNick(k.u)) + '</b>' + (km ? '<em>나</em>' : '') + '<time>' + esc(cmTime(k.it)) + '</time>' + (km ? '<button type="button" class="pt-lk pt-del" data-act="rdel" data-u="' + esc(k.u) + '" data-i="' + esc(k.it.i) + '">삭제</button>' : '') + '</div><p>' + esc(T[k.it.i] == null ? '복호화할 수 없는 댓글이에요.' : T[k.it.i]) + '</p></li>';
-      }).join('') + '</ul>' + (canW ? '<textarea class="pt-ta pt-rta" data-i="' + esc(id) + '" maxlength="' + PT_RP + '" rows="2" placeholder="댓글을 남겨 보세요" aria-label="댓글 내용">' + esc(PT.rd[id] || '') + '</textarea><div class="pt-bar"><span></span><button type="button" class="cm-go" data-act="rsub" data-i="' + esc(id) + '">댓글 등록</button></div><p class="cm-msg" data-m="' + esc(id) + '" role="status"></p>' : '') + '</div>';
+      }).join('') + '</ul>' + (canW ? '<textarea class="pt-ta pt-rta" data-i="' + esc(id) + '" maxlength="' + PT_RP + '" rows="2" placeholder="댓글을 남겨 보세요" aria-label="댓글 내용"' + (PT.rb[id] ? ' disabled' : '') + '>' + esc(PT.rd[id] || '') + '</textarea><div class="pt-bar"><span></span><button type="button" class="cm-go" data-act="rsub" data-i="' + esc(id) + '"' + (PT.rb[id] ? ' disabled' : '') + '>댓글 등록</button></div><p class="cm-msg" data-m="' + esc(id) + '" role="status"></p>' : '') + '</div>';
     }
     return h + '</li>';
   }
   function ptList() {
     var box = $('pt-list'), v = $('party-view'); if (!box || !v || v.hidden) return;
-    var flt = $('pt-flt'), srt = $('pt-srt');
+    var flt = $('pt-flt'), srt = $('pt-srt'), S = (PT.sort === 'up' && CM.be !== 'gh') ? 'new' : PT.sort; // 추천은 중계 서버 연결에서만 지원: 아티팩트 DB 모드에는 추천순을 보이지 않음
+    var ub = srt.querySelector('[data-s="up"]'); if (ub) ub.hidden = CM.be !== 'gh';
     Array.prototype.forEach.call(flt.children, function (b) { var on = b.getAttribute('data-f') === PT.flt; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-    Array.prototype.forEach.call(srt.children, function (b) { var on = b.getAttribute('data-s') === PT.sort; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-    var nb = $('pt-new'); ptOwnSum();
+    Array.prototype.forEach.call(srt.children, function (b) { var on = b.getAttribute('data-s') === S; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    var nb = $('pt-new'); if (nb) nb.hidden = !ptCanWrite() && ptReady(); ptOwnSum();
     if (!loaded) { box.innerHTML = '<li class="pt-empty">불러오는 중…</li>'; return; }
     if (!ptReady()) { var sm0 = $('pt-sum'); if (sm0) sm0.textContent = ''; box.innerHTML = '<li class="pt-empty">' + (PT.failed || CM.failed ? '코멘트 서버에 연결하지 못했어요. 잠시 뒤 새로고침해 주세요.' : '불러오는 중…') + '</li>'; $('pt-more').hidden = true; return; }
     var rows = ptRows(), byId = {}, posts = [], kids = {};
@@ -127,13 +131,19 @@
       var inCf = list.filter(function (x) { return !PT.cf || x.p.m.some(function (sl) { return sl.o.some(function (q) { return q[0] === PT.cf; }); }); });
       var nCan = inCf.filter(function (x) { return x.p.m.length - x.mt.n === 0; }).length, nNear = inCf.filter(function (x) { return x.p.m.length - x.mt.n <= 1; }).length;
       ptCounts(all, cnt, inCf.length, nCan, nNear);
+      var full = list;
       list = list.filter(function (x) {
         if (PT.cf && !x.p.m.some(function (s) { return s.o.some(function (q) { return q[0] === PT.cf; }); })) return false;
         var miss = x.p.m.length - x.mt.n; return PT.flt === 'can' ? miss === 0 : PT.flt === 'near' ? miss <= 1 : true;
       });
-      var S = PT.sort;
       list.sort(function (a, b) { var A = a.r.it, B = b.r.it; return S === 'old' ? A.t - B.t : S === 'new' ? B.t - A.t : ((B.up || []).length - (A.up || []).length) || (B.t - A.t); });
-      var more = $('pt-more'), vis = list.slice(0, PT.shown); var sm = $('pt-sum'); if (sm) sm.innerHTML += ' · 지금 보기 <b>' + list.length + '개</b>';
+      var fid = PT.focus, fi = -1;
+      if (fid) {
+        list.forEach(function (x, i) { if (x.r.it.i === fid) fi = i; });
+        if (fi < 0 && full.some(function (x) { return x.r.it.i === fid; }) && (PT.cf || PT.flt !== 'all')) { PT.cf = ''; PT.flt = 'all'; var cfe = $('pt-cf'); if (cfe) cfe.value = ''; ptList(); return; } // 링크로 온 글이 지금 필터에 가려져 있으면 필터를 풀어 보여 줌
+        if (fi >= PT.shown) PT.shown = fi + 1;
+      }
+      var more = $('pt-more'), vis = list.slice(0, PT.shown); var sm = $('pt-sum'); if (sm) sm.innerHTML += ' · 지금 보기 <b>' + list.length + '개</b>' + (fid && !full.some(function (x) { return x.r.it.i === fid; }) ? ' · 찾는 글은 삭제되었거나 없어요. 전체 목록을 보여 드려요' : '');
       more.hidden = list.length <= PT.shown; more.textContent = '더 보기 (' + (list.length - PT.shown) + ')';
       if (!list.length) { box.innerHTML = '<li class="pt-empty">' + (all ? '조건에 맞는 파티가 아직 없어요. 필터를 바꾸거나 보유 캐릭터를 더 골라 보세요.' : '아직 올라온 파티가 없어요. 첫 파티 구성을 올려 보세요!') + '</li>'; return; }
       var need = []; vis.forEach(function (x) { if (PT.open[x.r.it.i]) (kids[x.r.it.i] || []).forEach(function (k) { if (!k.it.g) need.push(k); }); });
@@ -142,6 +152,7 @@
         var T = {}; need.forEach(function (k, i) { T[k.it.i] = rt[i]; });
         var keep = document.activeElement && document.activeElement.classList && document.activeElement.classList.contains('pt-rta') ? document.activeElement.getAttribute('data-i') : null;
         box.innerHTML = vis.map(function (x, i) { return ptPostHtml(x, S === 'up' && (x.r.it.up || []).length > 0 && i < 3 ? i + 1 : 0, kids[x.r.it.i] || [], T); }).join('');
+        if (PT.focus && PT.fdone !== PT.focus) { var fe = box.querySelector('.pt-post[data-i="' + PT.focus + '"]'); if (fe) { PT.fdone = PT.focus; fe.classList.add('pt-hit'); fe.setAttribute('tabindex', '-1'); fe.scrollIntoView({ block: 'center' }); try { fe.focus({ preventScroll: true }); } catch (e) {} } }
         if (keep) { var ta = box.querySelector('.pt-rta[data-i="' + keep + '"]'); if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } }
       });
     });
@@ -166,10 +177,23 @@
     cmStart();
     var box = $('pt-box'); if (!box) return;
     if (!PT.built) { PT.built = true; box.innerHTML = ptFrame(); }
-    ptOwnGrid(); ptList(); ptFetch(false);
+    ptOwnGrid(); if (PT.comp && PT.compSig !== ptCatSig()) ptCompShow(); // 캐릭터 데이터가 늦게 도착하면 쓰던 폼의 내용은 두고 후보 선택지만 새로 만듦
+    ptList(); ptFetch(false);
   }
 
-  function ptDone(er, fallback) { if (er && er.code === 'invalid_argument') { CM.noWrite = true; ptMsg('이 화면에서는 글을 남길 수 없어요.'); return; } if (er && er.code === 'http') { var msg = { too_fast: '잠시 뒤에 다시 올려 주세요.', not_yours: '내가 쓴 글만 고치거나 지울 수 있어요.', gone: '이미 삭제된 글이에요.', full: '게시판이 가득 찼어요.', bad_item: '내용이 너무 길어요. 설명을 줄여 주세요.', rev: '다른 곳에서 먼저 수정됐어요. 쓰던 내용은 그대로 두었어요. 바뀐 내용을 확인한 뒤 다시 저장하면 지금 내용으로 저장돼요.' }[er.err]; if (er.err === 'rev') ghSync(PTID); ptMsg(msg || (er.status === 429 ? '요청이 너무 많아요. 잠시 뒤 다시 시도해 주세요.' : '서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.')); return; } ptMsg(fallback || '저장에 실패했어요. 잠시 뒤 다시 시도해 주세요.'); }
+  function ptDone(er, form) {
+    if (form !== undefined && PT.comp !== form) return; // 다른 폼을 열었다면 그 폼에는 이전 글의 결과를 띄우지 않음
+    if (er && er.code === 'invalid_argument') { CM.noWrite = true; ptMsg('이 화면에서는 글을 남길 수 없어요.'); return; }
+    if (er && (er.code === 'timeout' || er.code === 'net' || er.code === 'bad_body')) { ptMsg('저장됐는지 확인하지 못했어요. 같은 내용으로 다시 누르면 중복 없이 저장돼요(새로고침해서 먼저 확인해도 좋아요).'); return; }
+    if (er && er.code === 'cap_full') { ptMsg('내가 남긴 글이 가득 찼어요. 이전 글을 지운 뒤 다시 올려 주세요.'); return; }
+    if (er && er.code === 'gone') { ptMsg('이미 삭제된 글이에요.'); return; }
+    if (er && er.code === 'http') {
+      var msg = { too_fast: '잠시 뒤에 다시 올려 주세요.', not_yours: '내가 쓴 글만 고치거나 지울 수 있어요.', gone: '이미 삭제된 글이에요.', full: '게시판이 가득 찼어요.', bad_item: '내용이 너무 길어요. 설명을 줄여 주세요.', rev: '다른 곳에서 먼저 수정됐어요. 쓰던 내용은 그대로 두었어요. 바뀐 내용을 확인한 뒤 다시 저장하면 지금 내용으로 저장돼요.' }[er.err];
+      if (er.err === 'rev') ghSync(PTID);
+      ptMsg(msg || (er.status === 429 ? '요청이 너무 많아요. 잠시 뒤 다시 시도해 주세요.' : '서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.')); return;
+    }
+    ptMsg('저장에 실패했어요. 잠시 뒤 다시 시도해 주세요.');
+  }
   function ptSubmit(btn) {
     var o = PT.comp; if (!o || !CM.db || !CM.uid) { ptMsg('아직 서버에 연결되지 않았어요. 잠시 뒤 다시 시도해 주세요.'); return; }
     var ti = o.ti.trim(), ds = o.ds.replace(/\r\n/g, '\n').trim();
@@ -182,18 +206,20 @@
       m.push({ r: s.r.trim().slice(0, 12), o: os.map(function (p) { return [p[0], p[1]]; }) });
     });
     if (bad === 'dup') { ptMsg('같은 캐릭터를 기본 슬롯에 두 번 넣을 수 없어요.'); return; }
+    if (!Object.keys(CAT.byId).length || m.some(function (s) { return s.o.some(function (p) { return !ptCh(p[0]); }); })) { ptMsg(Object.keys(CAT.byId).length ? '지금 고를 수 없는 캐릭터가 들어 있어요. 다른 캐릭터로 바꿔 주세요.' : '캐릭터 목록을 아직 불러오는 중이에요. 잠시 뒤 다시 눌러 주세요.'); return; }
     if (!m.length) { ptMsg('캐릭터를 한 명 이상 골라 주세요.'); return; }
     var txt = JSON.stringify({ v: 1, ti: ti, ds: ds, m: m }), pm = { ti: ti.slice(0, PT_TI), m: m }; // pm: 서버가 검색에 쓰는 평문 슬롯 정보(설명은 제외)
     if (cmEnc8(txt).length > PT_BYTES) { ptMsg('글이 너무 길어요. 설명을 조금 줄여 주세요.'); return; }
     var wait = 8000 - (Date.now() - CM.last); if (wait > 0) { ptMsg(Math.ceil(wait / 1000) + '초 뒤에 다시 올릴 수 있어요.'); return; }
     btn.disabled = true; CM.last = Date.now();
-    var id = o.id || (Date.now().toString(36) + Math.random().toString(36).slice(2, 6)), old = null;
+    var form = o, old = null, tkey = o.id ? null : 'p|' + txt; // tkey: 새 글을 같은 내용으로 다시 올릴 때 같은 작업 번호를 쓰기 위한 열쇠(저장됐는데 응답만 잃은 경우 중복 방지)
     if (o.id) old = ptRows().filter(function (r) { return r.it.i === o.id && r.u === CM.uid; }).map(function (r) { return r.it; })[0];
     if (o.id && !old) { btn.disabled = false; ptMsg('이미 삭제된 글이에요.'); return; }
-    cmSeal(txt, id, PTID).then(function (s) {
-      CM.plain[id + '.' + s.v] = txt;
-      return o.id ? cmReplace(PTID, id, Object.assign({}, old, { v: s.v, d: s.d, e: Date.now() }), pm) : cmAdd(PTID, { i: id, k: PTID, t: Date.now(), v: s.v, d: s.d }, pm);
-    }).then(function () { PT.comp = null; ptCompShow(); ptList(); }, function (er) { btn.disabled = false; CM.last = 0; ptDone(er); });
+    (o.id ? cmSeal(txt, o.id, PTID).then(function (s) { return { id: o.id, v: s.v, d: s.d }; }) : cmTryOp(tkey, txt, PTID)).then(function (s) {
+      CM.plain[s.id + '.' + s.v] = txt;
+      return o.id ? cmReplace(PTID, s.id, Object.assign({}, old, { v: s.v, d: s.d, e: Date.now() }), pm) : cmAdd(PTID, { i: s.id, k: PTID, t: Date.now(), v: s.v, d: s.d }, pm);
+    }).then(function () { if (tkey) cmTryDone(tkey); if (PT.comp === form) { PT.comp = null; ptCompShow(); } ptList(); }, // 그 사이 다른 폼을 열었다면 그 폼은 그대로 둠
+      function (er) { CM.last = 0; if (PT.comp !== form) return; btn.disabled = false; ptDone(er, form); });
   }
   function ptCompFrom(e) {
     var o = PT.comp, t = e.target; if (!o || !t) return false;
@@ -226,8 +252,8 @@
       case 'srt': PT.sort = a.getAttribute('data-s'); PT.shown = 15; ptList(); return;
       case 'more': PT.shown += 15; ptList(); return;
       case 'refresh': if (CM.be === 'gh') ptFetch(true); else ptList(); return;
-      case 'new': PT.comp = ptNew(null); ptCompShow(); var ti = $('pt-ti'); if (ti) { ti.focus(); ti.scrollIntoView({ block: 'center' }); } return;
-      case 'cancel': PT.comp = null; ptCompShow(); return;
+      case 'new': PT.ftok++; PT.comp = ptNew(null); ptCompShow(); var ti = $('pt-ti'); if (ti) { ti.focus(); ti.scrollIntoView({ block: 'center' }); } return;
+      case 'cancel': PT.ftok++; PT.comp = null; ptCompShow(); return;
       case 'adds': if (o && o.m.length < PT_SLOTS) { o.m.push({ r: '', o: [['', 0]] }); ptCompShow(); } return;
       case 'dels': if (o && o.m.length > 1) { o.m.splice(+a.getAttribute('data-s'), 1); ptCompShow(); } return;
       case 'addo': s = o && o.m[+a.getAttribute('data-s')]; if (s && s.o.length < 4) { s.o.push(['', 0]); ptCompShow(); } return;
@@ -235,18 +261,19 @@
       case 'submit': ptSubmit(a); return;
       case 'edit':
         var r = ptRows().filter(function (x) { return x.it.i === id && x.u === CM.uid; })[0]; if (!r) return;
-        cmOpen(r.it).then(function (t) { var p = ptParse(t); if (!p) return; p.id = id; PT.comp = ptNew(p); ptCompShow(); var c = $('pt-comp'); if (c) c.scrollIntoView({ block: 'start' }); });
+        var ft = ++PT.ftok;
+        cmOpen(r.it).then(function (t) { if (ft !== PT.ftok) return; var p = ptParse(t); if (!p) return; p.id = id; PT.comp = ptNew(p); ptCompShow(); var c = $('pt-comp'); if (c) c.scrollIntoView({ block: 'start' }); });
         return;
       case 'jail': PT.jail[id] = !PT.jail[id]; ptList(); return;
       case 'mo': PT.more[id] = !PT.more[id]; ptList(); return;
       case 'rp': PT.open[id] = !PT.open[id]; ptList(); return;
       case 'vote':
         if (a.getAttribute('aria-disabled') === 'true') { cmFlash(a, a.getAttribute('data-why') === 'mine' ? '내 글에는 투표할 수 없어요.' : '지금은 투표할 수 없어요.'); return; }
-        if (!CM.uid || a.classList.contains('busy')) return;
+        if (!CM.uid || PT.vb[id]) return; // 같은 글의 앞선 투표가 끝나기 전에는 다음 입력을 받지 않음
         var vd = a.getAttribute('data-v'), vit = (ptRows().filter(function (x) { return x.it.i === id; })[0] || { it: {} }).it, vm = CM.uid.slice(0, 12);
         var cur = (vit.up || []).indexOf(vm) >= 0 ? 'up' : (vit.dn || []).indexOf(vm) >= 0 ? 'down' : '';
-        a.classList.add('busy');
-        cmVote(PTID, id, cur === vd ? 'none' : vd).then(function () { ptList(); }, function (er) { a.classList.remove('busy'); cmFlash(a, cmVoteMsg(er)); });
+        PT.vb[id] = 1; var vbs = a.parentNode.querySelectorAll('.pt-vt'); Array.prototype.forEach.call(vbs, function (b) { b.classList.add('busy'); b.setAttribute('aria-busy', 'true'); });
+        cmVote(PTID, id, cur === vd ? 'none' : vd).then(function () { delete PT.vb[id]; ptList(); }, function (er) { delete PT.vb[id]; Array.prototype.forEach.call(vbs, function (b) { b.classList.remove('busy'); b.removeAttribute('aria-busy'); }); cmFlash(a, cmVoteMsg(er)); });
         return;
       case 'del': case 'rdel':
         if (!a.classList.contains('ask')) { a.classList.add('ask'); a.textContent = '정말 삭제?'; setTimeout(function () { if (a.isConnected) { a.classList.remove('ask'); a.textContent = '삭제'; } }, 3000); return; }
@@ -259,10 +286,11 @@
         if (!tx) { say('내용을 입력해 주세요.'); return; }
         if (!CM.db || !CM.uid) return;
         var w = 8000 - (Date.now() - CM.last); if (w > 0) { say(Math.ceil(w / 1000) + '초 뒤에 다시 남길 수 있어요.'); return; }
-        a.disabled = true; ta.disabled = true; CM.last = Date.now();
-        var rid = Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-        cmSeal(tx.slice(0, PT_RP), rid, PTID).then(function (sl) { CM.plain[rid + '.' + sl.v] = tx.slice(0, PT_RP); return cmAdd(PTID, { i: rid, k: PTID, t: Date.now(), v: sl.v, d: sl.d, p: id }); })
-          .then(function () { PT.rd[id] = ''; ptList(); }, function (er) { a.disabled = false; ta.disabled = false; CM.last = 0; say(er && er.code === 'http' && er.err === 'too_fast' ? '잠시 뒤에 다시 남겨 주세요.' : '댓글을 남기지 못했어요. 잠시 뒤 다시 시도해 주세요.'); });
+        var rtx = tx.slice(0, PT_RP), rkey = 'pr|' + id + '|' + rtx;
+        a.disabled = true; ta.disabled = true; CM.last = Date.now(); PT.rb[id] = 1;
+        cmTryOp(rkey, rtx, PTID).then(function (op) { CM.plain[op.id + '.' + op.v] = rtx; return cmAdd(PTID, { i: op.id, k: PTID, t: Date.now(), v: op.v, d: op.d, p: id }); })
+          .then(function () { cmTryDone(rkey); delete PT.rb[id]; if ((PT.rd[id] || '').replace(/\r\n/g, '\n').trim() === tx) PT.rd[id] = ''; ptList(); }, // 보낸 내용과 같은 초안만 비움
+            function (er) { CM.last = 0; delete PT.rb[id]; if (!ta.isConnected) { ptList(); return; } a.disabled = false; ta.disabled = false; say(er && (er.code === 'timeout' || er.code === 'net' || er.code === 'bad_body') ? '저장됐는지 확인하지 못했어요. 같은 내용으로 다시 누르면 중복 없이 저장돼요.' : er && er.code === 'cap_full' ? '내가 남긴 글이 가득 찼어요. 이전 글을 지운 뒤 다시 남겨 주세요.' : er && er.code === 'http' && er.err === 'too_fast' ? '잠시 뒤에 다시 남겨 주세요.' : '댓글을 남기지 못했어요. 잠시 뒤 다시 시도해 주세요.'); });
         return;
     }
   });

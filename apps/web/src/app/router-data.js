@@ -1,5 +1,19 @@
-  function route(noScroll) {
-    closeGroups();
+  // 화면 이동 전환(카드 확대·홈 입장 효과)을 한 곳에서 관리해요: 한 번에 하나만, 다른 이동이 시작되면 대기 중인 전환을 취소(늦게 주소를 바꾸지 않음)
+  var NAV = window.__nav = { t: 0, els: [], undo: null };
+  NAV.cancel = function () {
+    if (!NAV.t) return;
+    clearTimeout(NAV.t); NAV.t = 0;
+    NAV.els.forEach(function (n) { if (n && n.remove) n.remove(); }); NAV.els = [];
+    if (NAV.undo) { var u = NAV.undo; NAV.undo = null; u(); }
+  };
+  // 지금 상세 화면에 그려 둔 캐릭터(데이터가 갱신돼도 같으면 모달·재생 위치·입력을 건드리지 않기 위한 표시)
+  var DET = { id: '', sig: '' };
+  function detSig(c) { try { return JSON.stringify(c); } catch (e) { return String(Math.random()); } }
+  var TITLES = { list: '캐릭터 목록', calendar: '캘린더', gallery: '갤러리', party: '파티 구성', guitar: '기타 연주', pinkpus: '핑크퍼스' };
+  // route: 주소가 바뀌었을 때(hashchange·직접 호출). dataOnly: 카탈로그가 갱신됐을 때 — 주소는 그대로라서 보던 모달·전환·펼친 분류를 닫지 않고,
+  // 상세는 보던 캐릭터가 실제로 바뀌었을 때만 다시 그려요
+  function route(noScroll, dataOnly) {
+    if (!dataOnly) { NAV.cancel(); closeGroups(); }
     var h = location.hash.slice(1);
     var m = /^character-([A-Za-z0-9-]+)$/.exec(h);
     var home = (h === '' || h === 'home');
@@ -7,24 +21,35 @@
     $('site-header').hidden = home;
     $('site-main').hidden = home;
     var cal = (h === 'calendar');
-    var gal = (h === 'gallery'), pty = (h === 'party');
-    $('list-view').hidden = !!m || cal || gal || pty;
+    var pm = /^party-([A-Za-z0-9_-]{1,40})$/.exec(h), gal = (h === 'gallery'), pty = (h === 'party') || !!pm;   // #party-<글 번호>: 파티 게시판에서 그 글로 바로 이동(새 탭·새로고침·뒤로 가기에서도 같은 글)
+    PT.focus = pm ? pm[1] : ''; if (!pm) PT.fdone = '';
+    var bdm = /^(guitar|pinkpus)(?:-([A-Za-z0-9_-]{1,40}))?$/.exec(h), bdk = bdm ? bdm[1] : '';   // 유틸리티 게시판: #guitar · #pinkpus (끝에 -<글 번호>를 붙이면 그 글로 바로 이동)
+    bdFocus(bdk, bdm && bdm[2] || '');
+    $('list-view').hidden = !!m || cal || gal || pty || !!bdk;
     $('party-view').hidden = !pty;
+    $('guitar-view').hidden = bdk !== 'guitar'; $('pinkpus-view').hidden = bdk !== 'pinkpus';
     $('calendar-view').hidden = !cal;
     $('gallery-view').hidden = !gal;
     if (!$('list-view').hidden && window.__bnSync) setTimeout(window.__bnSync, 0);
     if (cal) calRender();
     if (gal) galRender();
     if (pty) ptRender();
+    if (bdk) bdRender(bdk);
     $('detail-view').hidden = !m;
     var c = m ? store.filter(function (x) { return x.id === m[1]; })[0] : null;
-    if (m) {
+    var keep = !!(dataOnly && m && c && DET.id === c.id && DET.sig === detSig(c));   // 보던 캐릭터가 그대로면 아무것도 다시 그리지 않음
+    if (m && !keep) {
+      var gone = !c && loaded && DET.id === m[1];   // 보던 캐릭터가 카탈로그에서 사라진 경우: 이유와 돌아갈 길을 알려 줌
       $('infobox').hidden = !c;
       $('infobox').innerHTML = c ? detailHtml(c) : '';
-      $('detail-msg').textContent = c ? '' : (loaded ? '캐릭터를 찾을 수 없어요.' : '불러오는 중…');
+      if (c) $('detail-msg').textContent = '';
+      else $('detail-msg').innerHTML = loaded ? (gone ? '보고 있던 캐릭터가 목록에서 없어졌어요(삭제되었거나 이름이 바뀌었을 수 있어요). ' : '캐릭터를 찾을 수 없어요. ') + '<a href="#list">캐릭터 목록으로 돌아가기</a>' : '불러오는 중…';
+      DET.id = c ? c.id : (gone ? '' : DET.id); DET.sig = c ? detSig(c) : '';
     }
-    closeVideo(); mediaUpdate(c); themeUpdate(c);
-    if (!noScroll && (m || home || cal || gal || pty || h === 'list')) window.scrollTo(0, 0);
+    if (!(dataOnly && (!m || keep))) { closeVideo(true); mediaUpdate(c); themeUpdate(c); }   // 데이터 갱신 때 상세가 아닌 화면(갤러리 등)의 모달은 닫지 않음
+    if (!m) { DET.id = ''; DET.sig = ''; }
+    try { document.title = (m ? (c && c.name ? c.name : '캐릭터') : home ? '' : (TITLES[pm ? 'party' : bdk || h] || TITLES.list)) + (m || !home ? ' · ' : '') + 'NTE World'; } catch (e) {}
+    if (!noScroll && !dataOnly && (m || home || cal || gal || pty || bdk || h === 'list')) window.scrollTo(0, 0);
   }
   // 캐릭터 상세 주소로 바로 들어와도 뒤로가기를 누르면 캐릭터 목록으로 가도록, 기록에 목록을 한 칸 끼워 둡니다.
   try {
@@ -35,30 +60,18 @@
     }
   } catch (e) {}
   window.addEventListener('hashchange', function () { route(); });
-  document.addEventListener('click', function (ev) {
-    var a = ev.target.closest && ev.target.closest('#grid a.mini');
-    if (!a || ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    ev.preventDefault();
-    var g = $('grid'); if (g.classList.contains('picking')) return;
-    var r = a.getBoundingClientRect(), href = a.getAttribute('href');
-    g.classList.add('picking'); a.classList.add('picked');
-    var w = document.createElement('div'); w.className = 'pw2'; document.body.appendChild(w);
-    setTimeout(function () { w.classList.add('on'); }, 220);
-    setTimeout(function () {
-      location.hash = href; g.classList.remove('picking'); a.classList.remove('picked');
-      requestAnimationFrame(function () { requestAnimationFrame(function () { w.classList.add('out'); setTimeout(function () { w.remove(); }, 700); }); });
-    }, 760);
-  });
-
   (function () {
     var en = document.querySelector('#home-view .enter'); if (!en) return;
     en.addEventListener('click', function (ev) {
+      if (ev.defaultPrevented || ev.button || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;   // 새 탭 열기 등은 링크 그대로
+      if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;               // 동작 줄이기: 효과 없이 링크 이동
       ev.preventDefault();
-      var hv = $('home-view'); if (hv.classList.contains('leaving')) return;
+      var hv = $('home-view'); if (hv.classList.contains('leaving') || NAV.t) return;
       hv.classList.add('leaving');
       var wp = document.createElement('div'); wp.className = 'enter-wipe'; document.body.appendChild(wp); setTimeout(function () { wp.remove(); }, 1600);
-      setTimeout(function () {
+      NAV.els = [wp]; NAV.undo = function () { hv.classList.remove('leaving'); };
+      NAV.t = setTimeout(function () {
+        NAV.t = 0; NAV.els = []; NAV.undo = null;
         hv.classList.remove('leaving');
         var g = $('grid'); g.classList.add('stag'); window.__stag = 1;
         location.hash = '#list';
@@ -80,7 +93,7 @@
     store = catRows(snap.docs); CAT.byId = catIndex(store); CAT.state = 'ready'; CAT.source = isStaticMode ? 'static' : 'artifact'; CAT.raw = snap.raw || function () { return catRawOf(snap.docs); }; CAT.rev = null;
     store.forEach(function (c) { if (!first && !seen[c.id]) fresh[c.id] = 1; seen[c.id] = 1; });
     loaded = true; failed = false; clearTimeout(timer);
-    render(); route(true);
+    render(); route(true, true);
     setTimeout(function () { fresh = {}; }, 1200);
   }
   function fail() {
@@ -89,7 +102,7 @@
       store = [];
       for (var n = 1; n <= 12; n++) store.push({ id: 'c' + (n < 10 ? '0' : '') + n, order: n });
     }
-    render(); route(true);
+    render(); route(true, true);
   }
   var cl = window.claude;
   if (cl && cl.use) {
@@ -104,6 +117,7 @@
   var staticTry = 0;
   function loadStatic() {
     isStaticMode = true; AW_RES = 'assets/' + AW_RES_ID + '.webp';
+    cmOnStatic(); // 게시판이 아직 아티팩트 DB 를 기다리거나 실패한 상태면 중계 서버 연결로 다시 고름
     fetch('data/characters.json', { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status); // 404·500 을 빈 카탈로그로 착각하지 않음
       return r.text();

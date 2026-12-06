@@ -25,7 +25,7 @@
 .bn-dot.on { width: 22px; background: #fff; }
 .bn-arrow { position: absolute; top: 50%; width: 34px; height: 34px; margin-top: -17px; border: 0; border-radius: 50%; background: rgba(8,12,24,.6); color: #fff; font-size: 1.3rem; line-height: 1; cursor: pointer; display: none; z-index: 2; }
 .bn-arrow.l { left: 10px; } .bn-arrow.r { right: 10px; }
-@media (hover: hover) and (min-width: 700px) { .bn-arrow { display: block; } .bn:not(:hover) .bn-arrow { opacity: 0; } .bn-arrow { transition: opacity .2s; } }
+@media (hover: hover) and (min-width: 700px) { .bn-arrow { display: block; } .bn:not(:hover):not(:focus-within) .bn-arrow { opacity: 0; } .bn-arrow { transition: opacity .2s; } }   /* 키보드 초점이 배너 안에 있으면 화살표도 보임 */
 @media (min-width: 700px) { .bn-slide { min-height: 150px; padding: 22px 64px 34px; } .bn-art { width: 108px; height: 108px; } }
 @media (max-width: 380px) { .bn-art { display: none; } }
 .bn-prog { position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: rgba(255,255,255,.18); z-index: 2; }
@@ -33,3 +33,12 @@
 .bn.run .bn-prog i { animation: bnp var(--bn-ms, 6000ms) linear forwards; }
 @keyframes bnp { from { width: 0; } to { width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .bn.run .bn-prog i { animation: none; } .bn-track { scroll-behavior: auto; } }
+
+/* 자동 넘김 일시 정지 버튼: 눌러서 멈추면 사용자가 다시 누를 때까지 멈춰 있어요 */
+.bn-pause { position: absolute; right: 10px; bottom: 6px; z-index: 3; width: 26px; height: 26px; padding: 0; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(8,12,24,.6); color: #fff; cursor: pointer; }
+.bn-pause::after { content: ""; position: absolute; inset: -9px; }
+.bn-pause .bn-ic-play, .bn-pause[aria-pressed="true"] .bn-ic-pause { display: none; }
+.bn-pause[aria-pressed="true"] .bn-ic-play { display: block; }
+.bn-pause path { fill: currentColor; }
+.bn-pause:focus-visible, .bn-arrow:focus-visible, .bn-dot:focus-visible, .bn-slide:focus-visible, .bn-track:focus-visible { outline: 2px solid #5cfffe; outline-offset: 2px; }
+.bn.paused .bn-prog { opacity: .35; }
