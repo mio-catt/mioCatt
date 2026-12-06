@@ -1,4 +1,4 @@
-  // ── 유틸리티 게시판 공용 모듈 (기타 연주 · 핑크퍼스) ──
+  // ── 유틸리티 게시판 공용 모듈 (연주 · 핑크퍼스) ──
   // 파티 구성 게시판(parties/board.js)과 같은 규칙을 글 종류만 바꿔 다시 쓰는 틀이에요: 추천·비추천, 댓글, 내 글 수정·삭제, '#<게시판>-<글 번호>' 바로가기,
   // 저장 여부가 불확실할 때 같은 작업 번호로 다시 보내기(중복 방지), 낡은 응답 무시, 쓰기 불가(읽기 전용) 안내를 똑같이 따릅니다.
   // 글 = 코멘트 서버의 게시판 칸(B.id)에 올라가는 암호화된 JSON  { v:1, ti:'제목', ds:'설명', y:[[유튜브ID, 이름], …(최대 2)], …게시판별 필드 }
@@ -163,7 +163,7 @@
         var T = {}; need.forEach(function (kk, i) { T[kk.it.i] = rt[i]; });
         var keep = document.activeElement && document.activeElement.classList && document.activeElement.classList.contains('pt-rta') && box.contains(document.activeElement) ? document.activeElement.getAttribute('data-i') : null;
         box.innerHTML = vis.map(function (x, i) { return bdPostHtml(B, x, SO === 'up' && (x.r.it.up || []).length > 0 && i < 3 ? i + 1 : 0, kids[x.r.it.i] || [], T); }).join('');
-        if (S.focus && S.fdone !== S.focus) { var fe = box.querySelector('.pt-post[data-i="' + S.focus + '"]'); if (fe) { S.fdone = S.focus; fe.classList.add('pt-hit'); fe.setAttribute('tabindex', '-1'); fe.scrollIntoView({ block: 'center' }); try { fe.focus({ preventScroll: true }); } catch (e) {} } }
+        if (S.focus && S.fdone !== S.focus) { var fe = box.querySelector('.pt-post[data-i="' + S.focus + '"]'); if (fe) { S.fdone = S.focus; fe.classList.add('pt-hit'); fe.setAttribute('tabindex', '-1'); fe.scrollIntoView({ block: 'center' }); try { fe.focus({ preventScroll: true }); } catch (e) {} } } else if (S.focus && S.fdone === S.focus) { var fh = box.querySelector('.pt-post[data-i="' + S.focus + '"]'); if (fh) fh.classList.add('pt-hit'); } // 늦게 도착한 새 목록으로 다시 그려도 강조는 유지(스크롤·포커스는 한 번만)
         if (keep) { var ta = box.querySelector('.pt-rta[data-i="' + keep + '"]'); if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } }
       });
     });
@@ -259,6 +259,10 @@
         case 'new': S.ftok++; S.comp = bdBlank(B, null); bdCompShow(B); var ti = $(k + '-ti'); if (ti) { ti.focus(); ti.scrollIntoView({ block: 'center' }); } return;
         case 'cancel': S.ftok++; S.comp = null; bdCompShow(B); var nb = $(k + '-new'); if (nb && !nb.hidden) nb.focus(); return;
         case 'submit': bdSubmit(B, a); return;
+        case 'copy': // 글 안의 복사 버튼(data-t 의 글자를 클립보드로). 막히면 직접 복사하라고 안내
+          var cpt = a.getAttribute('data-t') || '';
+          (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(cpt) : Promise.reject(0)).then(function () { cmFlash(a, '복사했어요.'); }, function () { cmFlash(a, '복사하지 못했어요. 글자를 직접 선택해 복사해 주세요.'); });
+          return;
         case 'yt': openVideo('yt', a.getAttribute('data-id'), a.getAttribute('data-t') || B.title); return;
         case 'edit':
           var r = bdRows(B).filter(function (x) { return x.it.i === id && x.u === CM.uid; })[0]; if (!r) return;

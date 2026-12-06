@@ -13,7 +13,7 @@
 | `DELETE /c/:cid/:id` | 글 삭제(작성자만, 내용을 비우고 `g:1` 표시) | 403, 404 |
 | `POST /c/:cid/:id/vote` | 좋아요·추천(`v` = `up`/`down`/`none`) | 403 `self_vote`, 404 `gone`, 507 `full` |
 
-- `cid`: 영문·숫자·`_`·`-` 40자 이하. `BOARD_PATTERN` 변수가 있으면 그 정규식도 통과해야 해요. 지금 화면이 쓰는 게시판: 캐릭터 `pNN`, `party`, `guitar`, `pinkpus`.
+- `cid`: 영문·숫자·`_`·`-` 40자 이하. `BOARD_PATTERN` 변수가 있으면 그 정규식도 통과해야 해요. 지금 화면이 쓰는 게시판: 캐릭터 `pNN`, `party`, `play`, `pinkpus`.
 - 본문(`v`, `d`)은 브라우저에서 AES-GCM 으로 암호화돼 오고, 서버는 평문을 보지 못해요. 본문 상한 8KB.
 - 같은 작업 ID(`i`)를 같은 내용으로 다시 보내면 중복 없이 성공으로 답해요.
 - 허용 출처는 `ALLOWED_ORIGINS` 변수의 사이트만(그 밖은 CORS 헤더 없음, 쓰기 403).

@@ -9,12 +9,13 @@
   // 지금 상세 화면에 그려 둔 캐릭터(데이터가 갱신돼도 같으면 모달·재생 위치·입력을 건드리지 않기 위한 표시)
   var DET = { id: '', sig: '' };
   function detSig(c) { try { return JSON.stringify(c); } catch (e) { return String(Math.random()); } }
-  var TITLES = { list: '캐릭터 목록', calendar: '캘린더', gallery: '갤러리', party: '파티 구성', guitar: '기타 연주', pinkpus: '핑크퍼스' };
+  var TITLES = { list: '캐릭터 목록', calendar: '캘린더', gallery: '갤러리', party: '파티 구성', play: '연주', pinkpus: '핑크퍼스' };
   // route: 주소가 바뀌었을 때(hashchange·직접 호출). dataOnly: 카탈로그가 갱신됐을 때 — 주소는 그대로라서 보던 모달·전환·펼친 분류를 닫지 않고,
   // 상세는 보던 캐릭터가 실제로 바뀌었을 때만 다시 그려요
   function route(noScroll, dataOnly) {
     if (!dataOnly) { NAV.cancel(); closeGroups(); }
     var h = location.hash.slice(1);
+    if (/^guitar(-|$)/.test(h)) { h = 'play' + h.slice(6); try { history.replaceState(history.state, '', '#' + h); } catch (e) {} }   // 예전 주소 #guitar 는 #play 로 이어 줘요
     var m = /^character-([A-Za-z0-9-]+)$/.exec(h);
     var home = (h === '' || h === 'home');
     $('home-view').hidden = !home;
@@ -23,11 +24,11 @@
     var cal = (h === 'calendar');
     var pm = /^party-([A-Za-z0-9_-]{1,40})$/.exec(h), gal = (h === 'gallery'), pty = (h === 'party') || !!pm;   // #party-<글 번호>: 파티 게시판에서 그 글로 바로 이동(새 탭·새로고침·뒤로 가기에서도 같은 글)
     PT.focus = pm ? pm[1] : ''; if (!pm) PT.fdone = '';
-    var bdm = /^(guitar|pinkpus)(?:-([A-Za-z0-9_-]{1,40}))?$/.exec(h), bdk = bdm ? bdm[1] : '';   // 유틸리티 게시판: #guitar · #pinkpus (끝에 -<글 번호>를 붙이면 그 글로 바로 이동)
+    var bdm = /^(play|pinkpus)(?:-([A-Za-z0-9_-]{1,40}))?$/.exec(h), bdk = bdm ? bdm[1] : '';   // 유틸리티 게시판: #play · #pinkpus (끝에 -<글 번호>를 붙이면 그 글로 바로 이동)
     bdFocus(bdk, bdm && bdm[2] || '');
     $('list-view').hidden = !!m || cal || gal || pty || !!bdk;
     $('party-view').hidden = !pty;
-    $('guitar-view').hidden = bdk !== 'guitar'; $('pinkpus-view').hidden = bdk !== 'pinkpus';
+    $('play-view').hidden = bdk !== 'play'; $('pinkpus-view').hidden = bdk !== 'pinkpus';
     $('calendar-view').hidden = !cal;
     $('gallery-view').hidden = !gal;
     if (!$('list-view').hidden && window.__bnSync) setTimeout(window.__bnSync, 0);

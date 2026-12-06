@@ -239,10 +239,10 @@ test('배포 확인: /meta 와 /api/v1/meta 는 버전·기능·한도만 돌려
   assert.equal((await call('POST', '/meta', {})).status, 404, '쓰기 메서드는 막힘');
 });
 
-test('유틸리티 게시판(guitar·pinkpus)은 코드 변경 없이 일반 게시판처럼 저장·수정·추천·삭제되고, 서로의 파일과 섞이지 않는다', async () => {
+test('유틸리티 게시판(play·pinkpus)은 코드 변경 없이 일반 게시판처럼 저장·수정·추천·삭제되고, 서로의 파일과 섞이지 않는다', async () => {
   const st = mockGitHub();
   const D = 'D'.repeat(3900); // 글 하나의 암호문 상한에 가까운 크기(기타 악보·파밍 루트 글)
-  for (const cid of ['guitar', 'pinkpus']) {
+  for (const cid of ['play', 'pinkpus']) {
     const r = await post(cid, item('g' + cid, { d: D })); assert.equal(r.status, 200, cid + ' POST');
     assert.equal((await post(cid, item('g' + cid, { d: D }))).status, 200, '같은 작업 재전송은 중복 없이 성공');
     assert.equal(stored(st, cid).filter(x => x.i === 'g' + cid).length, 1, cid + ' 중복 저장 없음');
@@ -251,16 +251,16 @@ test('유틸리티 게시판(guitar·pinkpus)은 코드 변경 없이 일반 게
     const stale = await call('PUT', '/c/' + cid + '/g' + cid, { k: KEY, v: 'AAAAAAAAAAAAAAAA', d: 'F'.repeat(40), rev: 1 }); assert.equal(stale.status, 409, cid + ' 낡은 수정 번호는 409');
     assert.equal((await call('DELETE', '/c/' + cid + '/g' + cid, { k: KEY })).status, 200, cid + ' 삭제');
   }
-  assert.ok('comments/guitar.json' in st.files && 'comments/pinkpus.json' in st.files, '게시판마다 따로 저장');
-  assert.equal(stored(st, 'guitar').some(x => x.i === 'gpinkpus'), false);
+  assert.ok('comments/play.json' in st.files && 'comments/pinkpus.json' in st.files, '게시판마다 따로 저장');
+  assert.equal(stored(st, 'play').some(x => x.i === 'gpinkpus'), false);
 });
 
-test('BOARD_PATTERN 을 설정하면 guitar·pinkpus 도 허용 목록에 있어야 열린다(문서의 예시 정규식 확인)', async () => {
+test('BOARD_PATTERN 을 설정하면 play·pinkpus 도 허용 목록에 있어야 열린다(문서의 예시 정규식 확인)', async () => {
   const st = mockGitHub();
-  const old = { ...env, BOARD_PATTERN: '^(party|p\\d{2,3})$' }, withUtil = { ...env, BOARD_PATTERN: '^(party|p\\d{2,3}|guitar|pinkpus)$' };
-  assert.equal((await worker.fetch(req('GET', '/c/guitar'), old)).status, 404, '허용 목록에 없으면 404');
+  const old = { ...env, BOARD_PATTERN: '^(party|p\\d{2,3})$' }, withUtil = { ...env, BOARD_PATTERN: '^(party|p\\d{2,3}|play|pinkpus)$' };
+  assert.equal((await worker.fetch(req('GET', '/c/play'), old)).status, 404, '허용 목록에 없으면 404');
   assert.equal((await worker.fetch(req('GET', '/c/pinkpus'), old)).status, 404);
   assert.equal(st.calls.length, 0, '허용되지 않은 게시판은 GitHub 를 부르지 않음');
-  for (const cid of ['guitar', 'pinkpus', 'party', 'p01']) assert.equal((await worker.fetch(req('GET', '/c/' + cid), withUtil)).status, 200, cid);
-  assert.equal((await worker.fetch(req('GET', '/c/guitar2'), withUtil)).status, 404, '정규식 밖의 이름은 막힘');
+  for (const cid of ['play', 'pinkpus', 'party', 'p01']) assert.equal((await worker.fetch(req('GET', '/c/' + cid), withUtil)).status, 200, cid);
+  assert.equal((await worker.fetch(req('GET', '/c/play2'), withUtil)).status, 404, '정규식 밖의 이름은 막힘');
 });

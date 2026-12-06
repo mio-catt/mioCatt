@@ -10,7 +10,7 @@
    - `GITHUB_TOKEN` — 종류 **Secret**, 값은 `nte-comments` 저장소 하나에만 Contents(읽기·쓰기) 권한을 준 토큰
    - `REPO` — 종류 Text, 값 `mio-catt/nte-comments`
    - `ALLOWED_ORIGINS` — 종류 Text, 값 `https://mio-catt.github.io`
-   - `BOARD_PATTERN` — (선택) 허용할 게시판 ID 정규식. 예: `^(party|p\d{2,3}|guitar|pinkpus)$` (캐릭터 `pNN`, 파티, 유틸리티 게시판 기타 연주·핑크퍼스). 비워 두면 형식만 검사해요. **설정한다면 `guitar`, `pinkpus` 를 꼭 넣으세요**(빠지면 두 게시판이 404 가 돼요)
+   - `BOARD_PATTERN` — (선택) 허용할 게시판 ID 정규식. 예: `^(party|p\d{2,3}|play|pinkpus)$` (캐릭터 `pNN`, 파티, 유틸리티 게시판 연주·핑크퍼스). 비워 두면 형식만 검사해요. **설정한다면 `play`, `pinkpus` 를 꼭 넣으세요**(빠지면 두 게시판이 404 가 돼요. 예전 `guitar` 는 더 쓰지 않아요)
 4. 배포된 주소(`https://nte-comments.<계정>.workers.dev`)를 `index.html` 의 `var CM_API = '';` 에 넣으면 코멘트가 켜집니다.
 
 ## API

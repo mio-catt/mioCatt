@@ -67,7 +67,7 @@
   "src/features/parties/board.js",
   "src/features/parties/detail-summary.js",
   "src/features/boards/board-kit.js",
-  "src/features/boards/guitar.js",
+  "src/features/boards/play.js",
   "src/features/boards/pinkpus.js",
   "src/features/characters/gear.js",
   "src/features/characters/element-map.js",
@@ -96,6 +96,7 @@
   "src/app/card-transition.js",
   "src/app/script-break.html",
   "src/app/nav-menu.js",
+  "src/app/home-video.js",
   "src/features/media/drag-scroll.js",
   "src/app/epilogue.html"
  ]
