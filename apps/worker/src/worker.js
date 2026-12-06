@@ -148,7 +148,7 @@ function checkMeta(m) { // 파티 슬롯 정보(평문): 검색·정렬용. 본�
   const out = [];
   for (const s of m.m) {
     if (!s || !Array.isArray(s.o) || s.o.length < 1 || s.o.length > 4 || (s.r !== undefined && (typeof s.r !== 'string' || s.r.length > 12))) return null;
-    const o = []; for (const q of s.o) { if (!Array.isArray(q) || !str(q[0], CID) || !Number.isInteger(q[1]) || q[1] < 0 || q[1] > 6) return null; o.push([q[0], q[1]]); }
+    const o = [], seen = new Set(); for (const q of s.o) { if (!Array.isArray(q) || !str(q[0], CID) || !Number.isInteger(q[1]) || q[1] < 0 || q[1] > 6 || seen.has(q[0])) return null; seen.add(q[0]); o.push([q[0], q[1]]); } // 한 슬롯에 같은 후보를 두 번 넣으면(돌파 조건이 달라 우선순위가 충돌) 받지 않아요
     out.push({ r: s.r || '', o });
   }
   return { ti: m.ti, m: out };

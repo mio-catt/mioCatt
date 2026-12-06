@@ -26,7 +26,7 @@ export function metaFrom(text) {
   const m = [];
   for (const s of o.m) {
     if (!s || !Array.isArray(s.o) || !s.o.length || s.o.length > 4) return null;
-    const os = []; for (const p of s.o) if (Array.isArray(p) && typeof p[0] === 'string' && /^[A-Za-z0-9_-]{1,40}$/.test(p[0]) && typeof p[1] === 'number' && p[1] >= 0 && p[1] <= 6) os.push([p[0], Math.floor(p[1])]);
+    const os = [], seen = new Set(); for (const p of s.o) if (Array.isArray(p) && typeof p[0] === 'string' && !seen.has(p[0]) && seen.add(p[0]) && /^[A-Za-z0-9_-]{1,40}$/.test(p[0]) && typeof p[1] === 'number' && p[1] >= 0 && p[1] <= 6) os.push([p[0], Math.floor(p[1])]);
     if (!os.length) return null;
     m.push({ r: typeof s.r === 'string' ? s.r.slice(0, 12) : '', o: os });
   }

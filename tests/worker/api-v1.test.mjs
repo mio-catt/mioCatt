@@ -216,3 +216,23 @@ test('CORS: PATCH 와 X-Author-Key 를 허용한 출처에만 알린다', async 
   assert.match(ok.headers.get('Access-Control-Allow-Methods'), /PATCH/); assert.match(ok.headers.get('Access-Control-Allow-Headers'), /X-Author-Key/);
   const no = await worker.fetch(new Request('http://w/api/v1/parties', { method: 'OPTIONS', headers: { Origin: 'https://evil.example' } }), env); assert.equal(no.status, 403); assert.equal(no.headers.get('Access-Control-Allow-Origin'), null);
 });
+
+test('§6 파티 제약: 슬롯 1~4, 후보 1~4, 돌파 0~6, 한 슬롯의 같은 후보 중복은 meta 가 거절된다', async () => {
+  mockGitHub(); const post = (wk, m, key = K1) => api('POST', '/parties', { key, body: { workKey: wk, iv: IV, data: DATA, meta: m } });
+  const ok = (id, lv = 0) => ({ r: '', o: [[id, lv]] });
+  assert.equal((await post('w1', { ti: 't', m: [ok('p01'), ok('p02'), ok('p03'), ok('p04')] })).status, 201);   // 슬롯 4개까지
+  const bads = {
+    '슬롯 0개': { ti: 't', m: [] },
+    '슬롯 5개': { ti: 't', m: [ok('p01'), ok('p02'), ok('p03'), ok('p04'), ok('p05')] },
+    '후보 0개': { ti: 't', m: [{ r: '', o: [] }] },
+    '후보 5개': { ti: 't', m: [{ r: '', o: [['p01', 0], ['p02', 0], ['p03', 0], ['p04', 0], ['p05', 0]] }] },
+    '돌파 7': { ti: 't', m: [ok('p01', 7)] },
+    '돌파 -1': { ti: 't', m: [ok('p01', -1)] },
+    '돌파 소수': { ti: 't', m: [ok('p01', 1.5)] },
+    '같은 슬롯에 같은 후보(우선순위 충돌)': { ti: 't', m: [{ r: '', o: [['p01', 0], ['p01', 3]] }] },
+  };
+  let n = 0;
+  for (const [why, m] of Object.entries(bads)) assert.equal((await post('b' + n++, m)).status, 400, why);
+  // 서로 다른 슬롯에 같은 캐릭터가 올라오는 건 허용(실제 배치에서 한 슬롯만 채우는 건 화면의 짝짓기가 맡아요)
+  assert.equal((await post('w2', { ti: 't', m: [{ r: '', o: [['p01', 0], ['p02', 1]] }, { r: '', o: [['p01', 0]] }] }, K2)).status, 201);
+});

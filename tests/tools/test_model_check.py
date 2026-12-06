@@ -1,0 +1,156 @@
+#!/usr/bin/env python3
+"""tools/deploy/model_check.py · comments_check.py 의 검사가 '실제로 잡아내는지'를 합성 자료로 확인합니다. 실행: python3 tests/tools/test_model_check.py"""
+import copy, importlib.util, json, os, subprocess, unittest
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+
+
+def mod(name):
+    sp = importlib.util.spec_from_file_location(name, os.path.join(ROOT, 'tools', 'deploy', name + '.py'))
+    m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); return m
+
+
+mc, cc = mod('model_check'), mod('comments_check')
+CALT = {'c': [], 'e': [], 'm': [], 'p': []}
+
+
+def cal(**vers):
+    return {'basis': 'UTC+8', 'CALT': CALT, 'CALV': [['1.n', list(vers)]], 'CALD': vers}
+
+
+def errs(r): return '\n'.join(r['err'])
+
+
+class Media(unittest.TestCase):
+    def run_(self, data, glob=None): return mc.run(data, {'illusts': glob or [], 'calendar': cal(**{'1.0': {'period': ['4/1', '5/1'], 'ev': []}})}, retired={})
+
+    def test_keys(self):
+        self.assertEqual(mc.media_key({'url': 'https://www.youtube.com/watch?v=abcdefghijk&t=3'}), ('youtube', 'abcdefghijk'))
+        self.assertEqual(mc.media_key('https://youtu.be/abcdefghijk'), ('youtube', 'abcdefghijk'))
+        self.assertEqual(mc.media_key({'url': 'https://www.youtube.com/shorts/abcdefghijk'}), ('youtube', 'abcdefghijk'))
+        self.assertEqual(mc.media_key({'url': 'https://x.com/NTE_KO/status/123'}), ('x', '123'))
+        self.assertIsNone(mc.media_key({'url': 'https://example.com/a'}))
+
+    def test_duplicate_in_one_character_is_error_but_across_characters_is_info(self):
+        v = {'url': 'https://youtu.be/abcdefghijk'}
+        r = self.run_({'a': {'name': 'A', 'videos': [v, v]}})
+        self.assertIn('두 번', errs(r))
+        r = self.run_({'a': {'name': 'A', 'videos': [v]}, 'b': {'name': 'B', 'videos': [v]}})
+        self.assertFalse(r['err']); self.assertEqual(r['stat']['mediaShared'], 1); self.assertTrue(any('여러 명을 연결' in m for m in r['info']))
+
+    def test_global_illust_without_character_is_allowed(self):
+        r = self.run_({'a': {'name': 'A'}}, [{'url': 'https://x.com/NTE_KO/status/9', 'title': 't'}])
+        self.assertFalse(r['err']); self.assertEqual(r['stat']['media'], 1)
+
+
+class Calendar(unittest.TestCase):
+    def go(self, **v):
+        out = {'err': [], 'warn': [], 'info': [], 'stat': {}}; mc.check_calendar(cal(**v), out); return out
+
+    def test_clean_with_year_rollover(self):
+        r = self.go(**{'1.5': {'period': ['11/5', '12/23'], 'ev': []}, '1.6': {'period': ['12/23', '2/3'], 'ev': [['e', 'x', '12/30', '1/20']]}})
+        self.assertEqual(r['err'], [])
+
+    def test_gap_and_overlap_between_versions(self):
+        self.assertIn('공백', errs(self.go(**{'1.0': {'period': ['4/1', '5/1'], 'ev': []}, '1.1': {'period': ['5/3', '6/1'], 'ev': []}})))
+        self.assertIn('겹쳐', errs(self.go(**{'1.0': {'period': ['4/1', '5/1'], 'ev': []}, '1.1': {'period': ['4/28', '6/1'], 'ev': []}})))
+
+    def test_event_outside_version_and_reversed(self):
+        r = self.go(**{'1.0': {'period': ['4/1', '5/1'], 'ev': [['e', '밖', '4/20', '5/9'], ['e', '거꾸로', '4/20', '4/2']]}})
+        self.assertIn('벗어나요', errs(r)); self.assertIn('끝이 시작보다 빨라요', errs(r))
+
+    def test_server_stagger_overlap_is_allowed_only_when_servers_explain_it(self):
+        v1 = {'period': ['4/1', '5/10'], 'ev': []}
+        ok = {'period': ['5/1', '6/1'], 'servers': [{'name': 'A', 'start': '5/1', 'end': '5/25'}, {'name': 'B', 'start': '5/10', 'end': '6/1'}], 'ev': []}
+        r = self.go(**{'1.0': v1, '1.1': ok}); self.assertEqual(r['err'], []); self.assertTrue(any('시작일 차이' in m for m in r['info']))
+        bad = dict(ok, servers=[{'name': 'A', 'start': '5/1', 'end': '6/1'}])
+        self.assertIn('겹쳐', errs(self.go(**{'1.0': v1, '1.1': bad})))
+
+    def test_standing_events_may_cross_versions_but_must_chain(self):
+        a = {'period': ['4/1', '5/1'], 'ev': [['p', 'a', '4/5', '4/19'], ['p', 'b', '4/19', '5/3']]}
+        b = {'period': ['5/1', '6/1'], 'ev': [['p', 'c', '5/3', '5/17']]}
+        self.assertEqual(self.go(**{'1.0': a, '1.1': b})['err'], [])
+        b2 = {'period': ['5/1', '6/1'], 'ev': [['p', 'c', '5/6', '5/17']]}
+        self.assertIn('공백', errs(self.go(**{'1.0': a, '1.1': b2})))
+
+    def test_missing_time_basis_is_error(self):
+        c = cal(**{'1.0': {'period': ['4/1', '5/1'], 'ev': []}}); c['basis'] = None
+        out = {'err': [], 'warn': [], 'info': [], 'stat': {}}; mc.check_calendar(c, out); self.assertIn('시각 기준', errs(out))
+
+    def test_impossible_date(self):
+        self.assertIn('없는 날짜', errs(self.go(**{'1.0': {'period': ['2/30', '3/5'], 'ev': []}})))
+
+
+class Growth(unittest.TestCase):
+    def go(self, cost):
+        out = {'err': [], 'warn': [], 'info': [], 'stat': {}}
+        mc.check_growth({'a': {'name': 'A', 'growth': {'level': {'min': 1, 'max': 5, 'cost': cost}}}}, out); return out
+
+    def test_zero_and_missing_are_different_states(self):
+        r = self.go([[{'id': 'm1', 'count': 3}], [], None, [{'name': '돈', 'count': 0}]])
+        self.assertEqual(r['err'], [])
+        self.assertEqual(r['stat']['growth'], {'chars': 1, 'zero': 1, 'missing': 1, 'filled': 2})
+
+    def test_bad_quantities_and_ids(self):
+        r = self.go([[{'id': 'm1', 'count': -1}], [{'id': 'm1', 'count': 1.5}], [{'count': 2}], [{'id': 'm', 'count': '3'}]])
+        self.assertEqual(len([m for m in r['err']]), 4)
+
+
+class Refs(unittest.TestCase):
+    def test_removed_character_must_be_retired_and_community_refs_must_resolve(self):
+        old = {'a': {'name': 'A'}, 'b': {'name': 'B'}}; new = {'a': {'name': 'A'}}
+        out = {'err': [], 'warn': [], 'info': [], 'stat': {}}; mc.check_refs(new, old, ['a', 'b', 'zz'], {}, out)
+        self.assertIn('b 가 새 판에서 사라졌는데', errs(out)); self.assertIn('zz', errs(out))
+        out = {'err': [], 'warn': [], 'info': [], 'stat': {}}; mc.check_refs(new, old, ['a', 'b'], {'b': {'name': 'B', 'redirectTo': 'a'}}, out)
+        self.assertEqual(out['err'], [])
+
+    def test_retired_must_not_be_in_catalog_and_redirect_must_exist(self):
+        out = {'err': [], 'warn': [], 'info': [], 'stat': {}}; mc.check_refs({'a': {'name': 'A'}}, None, None, {'a': {'name': 'A'}, 'c': {'name': 'C', 'redirectTo': 'nope'}}, out)
+        self.assertIn('은퇴 목록에 있는데', errs(out)); self.assertIn('redirectTo', errs(out))
+
+    def test_real_catalog_passes(self):
+        with open(os.path.join(ROOT, 'character-site', 'data', 'characters.json'), encoding='utf-8') as f: data = json.load(f)
+        r = mc.run(data, mc.content_json()); self.assertEqual(r['err'], [], r['err'])
+
+
+def item(i, k='party', **o):
+    return dict({'i': i, 'k': k, 't': 1, 'v': 'x', 'd': 'y', 'u': 'a' * 24}, **o)
+
+
+class Community(unittest.TestCase):
+    def test_clean(self):
+        pm = {'ti': 't', 'm': [{'r': '', 'o': [['p01', 0], ['p02', 6]]}]}
+        b = {'party': [item('p1', pm=pm), item('r1', p='p1', u='b' * 24, up=['a' * 12])], 'p01': [item('c1', k='p01')]}
+        r = cc.audit(b); self.assertEqual(r['err'], []); self.assertEqual(r['stat']['partyIndexed'], 1); self.assertEqual(r['stat']['votesLinkable'], 1)
+
+    def test_target_and_parent_constraints(self):
+        b = {'p01': [item('c1', k='p01'), item('r1', k='p01', p='nope'), item('r2', k='p01', p='r3'), item('r3', k='p01', p='c1'), item('w', k='other')]}
+        e = errs(cc.audit(b)); self.assertIn('부모 nope', e); self.assertIn('최상위 글이 아니에요', e); self.assertIn('게시판(k=', e)
+
+    def test_duplicate_work_key(self):
+        self.assertIn('두 번 있어요', errs(cc.audit({'p01': [item('c1', k='p01'), item('c1', k='p01')]})))
+
+    def test_vote_constraints(self):
+        a, b = 'b' * 12, 'c' * 12
+        e = errs(cc.audit({'p01': [item('c1', k='p01', up=[a, a], dn=[]), item('c2', k='p01', up=[b], dn=[b]), item('c3', k='p01', up=['a' * 12])]}))
+        self.assertIn('두 번', e); self.assertIn('추천과 비추천에 모두', e); self.assertIn('본인의 표', e)
+
+    def test_party_meta_constraints(self):
+        def bad(pm): return errs(cc.audit({'party': [item('p1', pm=pm)]}))
+        s = lambda *o: {'r': '', 'o': list(o)}
+        self.assertIn('슬롯은 1~4', bad({'ti': 't', 'm': []}))
+        self.assertIn('슬롯은 1~4', bad({'ti': 't', 'm': [s(['a', 0])] * 5}))
+        self.assertIn('후보는 1~4', bad({'ti': 't', 'm': [s(*[['a%d' % i, 0] for i in range(5)])]}))
+        self.assertIn('돌파', bad({'ti': 't', 'm': [s(['a', 7])]}))
+        self.assertIn('같은 후보가 두 번', bad({'ti': 't', 'm': [s(['a', 0], ['a', 2])]}))
+        self.assertEqual(bad({'ti': 't', 'm': [s(['a', 0]), s(['a', 0])]}), '')  # 다른 슬롯의 같은 캐릭터는 허용
+
+    def test_party_without_meta_is_counted_not_failed(self):
+        r = cc.audit({'party': [item('p1')]}); self.assertEqual(r['err'], []); self.assertEqual(r['stat']['partyUnindexed'], 1)
+
+    def test_pm_on_reply_is_error(self):
+        self.assertIn('답글에 슬롯 정보', errs(cc.audit({'party': [item('p1'), item('r', p='p1', pm={'ti': 't', 'm': []})]})))
+
+
+if __name__ == '__main__':
+    unittest.main()

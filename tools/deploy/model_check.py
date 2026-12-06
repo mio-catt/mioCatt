@@ -1,0 +1,209 @@
+#!/usr/bin/env python3
+"""카탈로그 데이터 모델 검사 — 이슈 §6.1 의 요구를 지금 데이터에서 확인 가능한 범위로 옮긴 것이에요.
+catalog_check.py 가 '형식'이라면 이쪽은 '관계와 일관성'입니다.
+
+  미디어   공급자(provider)+공급자 안의 ID 로 한 건씩. 같은 캐릭터 안의 중복은 오류, 여러 캐릭터에 걸친 같은 영상은
+           '한 레코드에 여러 캐릭터 연결'이 필요하다는 안내(info). 캐릭터 없는 공용 일러스트는 그대로 허용.
+  캘린더   일정은 연도 없이 M/D 로 적혀 있어서, 앞 일정보다 거꾸로 가면 연도가 넘어간 것으로 보고 풀어서 비교해요.
+           버전 사이 공백·겹침, 일정이 버전 기간 밖으로 나감, 서버별 기간이 버전 기간을 덮는지, 시각 기준(UTC+8) 명시 여부.
+  육성     growth.<탭>.cost[i] 가 [] 이면 '재료가 안 드는 구간', 배열이 아니면 '자료 없음' — 서로 다른 상태로 세요.
+           재료 count 는 0 이상 정수, 재료 id(없으면 name) 필요. (지금 카탈로그에는 growth 자료가 아직 없어요)
+  참조     --against 이전 판: 사라진 캐릭터 ID 는 contracts/retired-characters.json 에 은퇴로 적혀 있어야 해요.
+           --refs 커뮤니티가 가리키는 캐릭터 ID 목록(파티 글의 슬롯 등)이 카탈로그나 은퇴 목록에 있어야 해요.
+사용:
+  python3 tools/deploy/model_check.py [characters.json] [--against 이전판.json] [--refs ids.txt] [--strict]
+오류가 있으면 종료 코드 1. --strict 는 경고도 오류로 봐요.
+"""
+import json, os, re, subprocess, sys
+from datetime import date
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
+DEFAULT = os.path.join(ROOT, 'character-site', 'data', 'characters.json')
+RETIRED = os.path.join(ROOT, 'contracts', 'retired-characters.json')
+BASE_YEAR = 2026  # 1.0 버전 시작(4/29)의 해. 연도 전환 검사용 기준
+
+
+# ── 미디어 ──
+def media_key(m):
+    """영상/일러스트 주소 → (공급자, 공급자 안의 ID). 모르는 형식이면 None."""
+    u = m.get('url') if isinstance(m, dict) else m
+    if not isinstance(u, str): return None
+    r = re.match(r'^https?://(?:www\.|m\.)?(?:youtube\.com/(?:watch\?(?:[^#]*&)?v=|shorts/|live/)|youtu\.be/)([A-Za-z0-9_-]{11})(?![A-Za-z0-9_-])', u)
+    if r: return ('youtube', r.group(1))
+    r = re.match(r'^https?://(?:www\.)?(?:x|twitter)\.com/([A-Za-z0-9_]+)/status/(\d+)', u)
+    if r: return ('x', r.group(2))
+    return None
+
+
+def check_media(data, global_illusts, out):
+    seen = {}  # key → [(캐릭터 or '(공용)', 종류)]
+    for cid, c in data.items():
+        for kind in ('videos', 'illusts'):
+            mine = set()
+            for i, m in enumerate(c.get(kind) or []):
+                k = media_key(m)
+                if k is None:
+                    out['warn'].append('%s: %s[%d] 의 주소에서 공급자·ID 를 알 수 없어요' % (cid, kind, i)); continue
+                if k in mine: out['err'].append('%s: %s 에 같은 %s:%s 가 두 번 있어요' % (cid, kind, *k))
+                mine.add(k); seen.setdefault(k, []).append((cid, kind))
+    for i, m in enumerate(global_illusts or []):
+        k = media_key(m)
+        if k is None: out['warn'].append('공용 일러스트[%d] 주소에서 공급자·ID 를 알 수 없어요' % i); continue
+        seen.setdefault(k, []).append(('(공용)', 'illusts'))
+    shared = {k: v for k, v in seen.items() if len(v) > 1}
+    for k, v in sorted(shared.items()):
+        out['info'].append('같은 미디어 %s:%s 가 %d 곳에 있어요 → 한 레코드에 캐릭터 여러 명을 연결하는 형태가 필요해요: %s' % (k[0], k[1], len(v), ', '.join('%s/%s' % x for x in v)))
+    out['stat']['media'] = len(seen); out['stat']['mediaShared'] = len(shared)
+
+
+# ── 캘린더 ──
+def md(s):
+    r = re.match(r'^(\d{1,2})/(\d{1,2})$', s) if isinstance(s, str) else None
+    if not r: return None
+    m, d = int(r.group(1)), int(r.group(2))
+    return (m, d) if 1 <= m <= 12 and 1 <= d <= 31 else None
+
+
+def near(x, ref):
+    """M/D → ref 날짜에서 가장 가까운 해의 날짜(연도 전환: 12/23 다음 1/6 이면 다음 해). 없는 날짜(2/30 등)면 None."""
+    best = None
+    for y in (ref.year - 1, ref.year, ref.year + 1):
+        try: d = date(y, x[0], x[1])
+        except ValueError: return None
+        if best is None or abs((d - ref).days) < abs((best - ref).days): best = d
+    return best
+
+
+def check_calendar(cal, out):
+    if not cal: out['err'].append('캘린더 자료를 읽지 못했어요'); return
+    if not cal.get('basis'):
+        out['err'].append('캘린더의 시각 기준(UTC+8 등)이 적혀 있지 않아요')
+    CALD, CALV, CALT = cal['CALD'], cal['CALV'], cal['CALT']
+    order = [v for g in CALV for v in g[1]]
+    prev_end, res, standing = None, {}, []
+    for v in order:
+        if v not in CALD:
+            out['warn'].append('%s: 일정 자료가 아직 없어요(버전 목록에는 있음)' % v); continue
+        c = CALD[v]; p = c.get('period') or []
+        s0, e0 = (md(p[0]), md(p[1])) if len(p) == 2 else (None, None)
+        if not s0 or not e0: out['err'].append('%s: period 가 M/D 두 개가 아니에요 %r' % (v, p)); continue
+        ref = prev_end or date(BASE_YEAR, s0[0], 1)
+        S = near(s0, ref)
+        if S is None: out['err'].append('%s: 없는 날짜예요 %r' % (v, p)); continue
+        E = near(e0, S)
+        if E is None or E <= S: out['err'].append('%s: 끝이 시작보다 늦지 않아요 %r' % (v, p)); continue
+        if (E - S).days > 190: out['warn'].append('%s: 한 버전이 6개월보다 길어요 — 연도 전환이 잘못 해석됐는지 확인해 주세요' % v)
+        servers = []
+        for x in c.get('servers') or []:
+            xs, xe = md(x.get('start')), md(x.get('end'))
+            a_, b_ = (near(xs, S), None) if xs else (None, None)
+            b_ = near(xe, a_) if (a_ and xe) else None
+            if not a_ or not b_ or b_ < a_: out['err'].append('%s: 서버 "%s" 기간이 올바르지 않아요' % (v, x.get('name'))); continue
+            servers.append((x.get('name'), a_, b_))
+            if a_ < S or b_ > E: out['err'].append('%s: 서버 "%s" 기간이 버전 기간을 벗어나요' % (v, x.get('name')))
+        if servers:
+            if min(x[1] for x in servers) != S or max(x[2] for x in servers) != E:
+                out['warn'].append('%s: 서버별 기간을 합쳐도 버전 기간(%s~%s)과 같지 않아요' % (v, p[0], p[1]))
+            out['info'].append('%s: 서버별 기간은 있지만 서버마다의 시각 기준(시차)은 자료에 없어요 — 모두 %s 로 보고 있어요' % (v, cal.get('basis') or '?'))
+        if prev_end is not None:
+            if S > prev_end: out['err'].append('%s: 앞 버전 끝(%s)과 시작(%s) 사이에 공백이 있어요' % (v, prev_end, S))
+            elif S < prev_end:
+                # 서버별로 시작이 다른 버전이면(예: 중국 먼저) 앞 버전과 겹치는 게 정상 — 가장 늦은 서버 시작이 앞 버전 끝과 맞아야 해요
+                if servers and max(x[1] for x in servers) == prev_end: out['info'].append('%s: 앞 버전과 %s~%s 가 겹치는 건 서버별 시작일 차이 때문이에요' % (v, S, prev_end))
+                else: out['err'].append('%s: 앞 버전과 기간이 겹쳐요(앞 끝 %s, 시작 %s)' % (v, prev_end, S))
+        res[v] = (S, E); prev_end = E
+        for ev in c.get('ev') or []:
+            if len(ev) != 4 or ev[0] not in CALT: out['err'].append('%s: 일정 형식이 올바르지 않아요 %r' % (v, ev)); continue
+            xs, xe = md(ev[2]), md(ev[3])
+            a_ = near(xs, S) if xs else None; b_ = near(xe, a_) if (a_ and xe) else None
+            if not a_ or not b_: out['err'].append('%s: 일정 날짜가 올바르지 않아요 %r' % (v, ev)); continue
+            if b_ < a_: out['err'].append('%s: "%s" 끝이 시작보다 빨라요' % (v, ev[1])); continue
+            if ev[0] == 'p': standing.append((a_, b_, ev[1], v)); continue  # 상시 이벤트는 버전 경계와 상관없이 이어져요 — 아래에서 따로 이어짐을 확인
+            if a_ < S or b_ > E: out['err'].append('%s: "%s" 가 버전 기간(%s~%s)을 벗어나요' % (v, ev[1], p[0], p[1]))
+    standing.sort()
+    for x, y in zip(standing, standing[1:]):
+        if y[0] > x[1]: out['err'].append('상시 이벤트 "%s"(끝 %s)와 "%s"(시작 %s) 사이에 공백이 있어요' % (x[2], x[1], y[2], y[0]))
+        elif y[0] < x[1]: out['err'].append('상시 이벤트 "%s" 와 "%s" 기간이 겹쳐요' % (x[2], y[2]))
+    out['stat']['calendarVersions'] = len(res); out['stat']['standingEvents'] = len(standing)
+
+
+# ── 육성 ──
+def check_growth(data, out):
+    st = {'chars': 0, 'zero': 0, 'missing': 0, 'filled': 0}
+    for cid, c in data.items():
+        g = c.get('growth')
+        if g is None: continue
+        if not isinstance(g, dict): out['err'].append('%s: growth 가 객체가 아니에요' % cid); continue
+        st['chars'] += 1
+        for tab, t in g.items():
+            if not isinstance(t, dict) or 'cost' not in t: continue
+            cost = t['cost']
+            if not isinstance(cost, list): out['err'].append('%s: growth.%s.cost 가 배열이 아니에요' % (cid, tab)); continue
+            lo, hi = t.get('min'), t.get('max')
+            if isinstance(lo, int) and isinstance(hi, int) and hi > lo and len(cost) not in (hi - lo, 0):
+                out['warn'].append('%s: growth.%s.cost 길이 %d 가 구간 수 %d 와 달라요' % (cid, tab, len(cost), hi - lo))
+            for i, mats in enumerate(cost):
+                if mats is None or not isinstance(mats, list): st['missing'] += 1; continue  # 자료 없음
+                if not mats: st['zero'] += 1; continue  # 재료가 안 드는 구간
+                st['filled'] += 1
+                for m in mats:
+                    n = m.get('count') if isinstance(m, dict) else None
+                    if not isinstance(m, dict) or not (m.get('id') or m.get('name')): out['err'].append('%s: growth.%s.cost[%d] 재료에 id/name 이 없어요' % (cid, tab, i))
+                    elif isinstance(n, bool) or not isinstance(n, int) or n < 0: out['err'].append('%s: growth.%s.cost[%d] 수량이 0 이상 정수가 아니에요 %r' % (cid, tab, i, n))
+    out['stat']['growth'] = st
+
+
+# ── 참조 보존 ──
+def load_retired():
+    try:
+        with open(RETIRED, encoding='utf-8') as f: return json.load(f)
+    except (OSError, ValueError): return {}
+
+
+def check_refs(data, old, refs, retired, out):
+    known = set(data) | set(retired)
+    if old is not None:
+        for cid in old:
+            if cid not in data and cid not in retired:
+                out['err'].append('캐릭터 %s 가 새 판에서 사라졌는데 contracts/retired-characters.json 에 은퇴로 적혀 있지 않아요(예전 글이 가리킬 수 있어요)' % cid)
+        om = {k for c in old.values() for kind in ('videos', 'illusts') for k in [media_key(m) for m in (c.get(kind) or [])] if k}
+        nm = {k for c in data.values() for kind in ('videos', 'illusts') for k in [media_key(m) for m in (c.get(kind) or [])] if k}
+        gone = om - nm
+        if gone: out['warn'].append('이전 판보다 사라진 미디어 %d개(예: %s:%s) — 삭제인지 주소 변경인지 확인해 주세요' % ((len(gone),) + sorted(gone)[0]))
+    for r in refs or []:
+        if r not in known: out['err'].append('커뮤니티 글이 카탈로그에 없는 캐릭터 ID %s 를 가리켜요' % r)
+    for cid, r in retired.items():
+        if cid in data: out['err'].append('%s 는 은퇴 목록에 있는데 카탈로그에도 있어요' % cid)
+        if not isinstance(r, dict) or not r.get('name'): out['err'].append('은퇴 목록 %s 에 name 이 필요해요' % cid)
+        elif r.get('redirectTo') and r['redirectTo'] not in data: out['err'].append('은퇴 %s 의 redirectTo %s 가 카탈로그에 없어요' % (cid, r['redirectTo']))
+
+
+def content_json():
+    return json.loads(subprocess.check_output(['node', os.path.join(ROOT, 'tools', 'deploy', 'extract_content.mjs')]))
+
+
+def run(data, content=None, old=None, refs=None, retired=None):
+    out = {'err': [], 'warn': [], 'info': [], 'stat': {}}
+    content = content or {}
+    check_media(data, content.get('illusts'), out)
+    check_calendar(content.get('calendar'), out)
+    check_growth(data, out)
+    check_refs(data, old, refs, load_retired() if retired is None else retired, out)
+    return out
+
+
+if __name__ == '__main__':
+    a = sys.argv[1:]; strict = '--strict' in a; a = [x for x in a if x != '--strict']
+    opt = {}
+    while '--against' in a or '--refs' in a:
+        for f in ('--against', '--refs'):
+            if f in a: i = a.index(f); opt[f] = a[i + 1]; del a[i:i + 2]
+    path = a[0] if a else DEFAULT
+    data = json.load(open(path, encoding='utf-8'))
+    old = json.load(open(opt['--against'], encoding='utf-8')) if '--against' in opt else None
+    refs = [l.strip() for l in open(opt['--refs'], encoding='utf-8') if l.strip()] if '--refs' in opt else None
+    r = run(data, content_json(), old, refs)
+    for k, lab in (('err', '오류'), ('warn', '경고'), ('info', '안내')):
+        for m in r[k]: print('[%s] %s' % (lab, m))
+    print('요약:', json.dumps(r['stat'], ensure_ascii=False), '— 오류 %d, 경고 %d, 안내 %d' % (len(r['err']), len(r['warn']), len(r['info'])))
+    sys.exit(1 if r['err'] or (strict and r['warn']) else 0)

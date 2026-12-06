@@ -27,6 +27,10 @@ jobs:
         run: node tools/deploy/build.mjs --check
       - name: 카탈로그 형식
         run: python3 tools/deploy/catalog_check.py character-site/data/characters.json
+      - name: 카탈로그 관계·일관성(미디어·캘린더·육성·참조)
+        run: python3 tools/deploy/model_check.py character-site/data/characters.json
+      - name: 데이터 모델 검사기 시험
+        run: python3 tests/tools/test_model_check.py
       - name: 공통 계약(실제 데이터와 일치)
         run: python3 tests/tools/test_contracts.py
       - name: 영상 동기화 도구

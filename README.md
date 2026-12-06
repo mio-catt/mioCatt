@@ -40,7 +40,9 @@ python3 -m http.server 8128      # 브라우저에서 http://localhost:8128/inde
 ## 테스트 한꺼번에 돌리기
 ```bash
 node tools/deploy/build.mjs --check           # 생성된 페이지가 조각과 같은지
+python3 tools/deploy/model_check.py           # 카탈로그 관계·일관성(미디어·캘린더·육성·참조)
 python3 tests/tools/test_contracts.py
+python3 tests/tools/test_model_check.py
 python3 tests/tools/test_sync_youtube.py
 python3 tests/tools/test_backup_crypto.py     # cryptography 패키지 필요
 node --test tests/worker/*.test.mjs
