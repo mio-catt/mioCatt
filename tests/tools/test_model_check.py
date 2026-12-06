@@ -15,7 +15,7 @@ CALT = {'c': [], 'e': [], 'm': [], 'p': []}
 
 
 def cal(**vers):
-    return {'basis': 'UTC+8', 'CALT': CALT, 'CALV': [['1.n', list(vers)]], 'CALD': vers}
+    return {'basis': 'GMT+9', 'CALT': CALT, 'CALV': [['1.n', list(vers)]], 'CALD': vers}
 
 
 def errs(r): return '\n'.join(r['err'])

@@ -14,8 +14,9 @@
     return L;
   }
   var CAL_DONE = '#7b8294'; // 종료된 일정의 회색(칩·막대의 --c 로 쓰임)
-  // 오늘 = 게임 일자(한국 시간 오전 5시에 바뀜). 일정의 종료일은 그날 오전 5시(KST)에 끝나므로, 게임 일자가 종료일에 닿으면 '종료'로 봅니다(배너와 같은 기준).
-  function calToday() { var t = new Date(Date.now() + 9 * 3600000 - 5 * 3600000), m = t.getUTCMonth() + 1, d = t.getUTCDate(); return t.getUTCFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (d < 10 ? '0' : '') + d; }
+  // 오늘 = 게임 일자. 모든 일정·픽업은 종료일 오전 5시(각 서버 현지 시각)에 끝나므로, 게임 일자가 종료일에 닿으면 '종료'로 봅니다.
+  // 한국 시간(UTC+9) 서버는 한국 시간 오전 5시, 중국 서버(UTC+8)는 중국 시간 오전 5시(= 한국 시간 오전 6시)에 하루가 바뀝니다. 서버를 따로 적지 않은 일정·배너는 한국 서버 기준이에요.
+  function calToday(tz) { var h = typeof tz === 'string' && /^GMT[+-]\d{1,2}$/.test(tz) ? +tz.slice(3) : +CALTZ.slice(3), t = new Date(Date.now() + h * 3600000 - 5 * 3600000), m = t.getUTCMonth() + 1, d = t.getUTCDate(); return t.getUTCFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (d < 10 ? '0' : '') + d; }
   function calRender() {
     var box = $('cal-box'); if (!box) return;
     var todayK = calToday(), anyDone = false;
@@ -35,7 +36,7 @@
     evs.forEach(function (x) { var m2 = +x.e.slice(0, 4) * 12 + (+x.e.slice(5, 7) - 1); if (m2 > maxM) maxM = m2; });
     if (calMonth === null || calMonth < minM || calMonth > maxM) { var cur = +todayK.slice(0, 4) * 12 + (+todayK.slice(5, 7) - 1); calMonth = Math.min(Math.max(cur, minM), maxM); }
     var y = Math.floor(calMonth / 12), m = calMonth % 12, dow = new Date(y, m, 1).getDay(), dim = new Date(y, m + 1, 0).getDate();
-    var out = verBar + '<p class="cal-per"><b>' + calVer + ' 버전</b> ' + (svs.length ? svs.map(function (sv) { var sd = sv.e <= todayK; anyDone = anyDone || sd; return '<span class="' + (sd ? 'cal-pdone' : '') + '"><b class="cal-sv" style="--c:' + (sd ? CAL_DONE : sv.color) + '">' + esc(sv.name) + '</b>' + (sv.tz ? ' <small class="cal-tz">' + esc(sv.tz) + '</small>' : '') + ' ' + calLabel(sv.s) + ' ~ ' + calLabel(sv.e) + (sd ? ' <b class="cal-endtag">종료</b>' : '') + '</span>'; }).join(' <em>/</em> ') : '<span class="' + (pe <= todayK ? 'cal-pdone' : '') + '">' + calLabel(ps) + ' ~ ' + calLabel(pe) + (pe <= todayK ? ' <b class="cal-endtag">종료</b>' : '') + '</span>') + ' <span>(일정 날짜 UTC+8 · 종료는 한국 시간 오전 5시 기준)</span></p><ul class="cal-legend">';
+    var out = verBar + '<p class="cal-per"><b>' + calVer + ' 버전</b> ' + (svs.length ? svs.map(function (sv) { var sd = sv.e <= calToday(sv.tz); anyDone = anyDone || sd; return '<span class="' + (sd ? 'cal-pdone' : '') + '"><b class="cal-sv" style="--c:' + (sd ? CAL_DONE : sv.color) + '">' + esc(sv.name) + '</b>' + (sv.tz ? ' <small class="cal-tz">' + esc(sv.tz) + '</small>' : '') + ' ' + calLabel(sv.s) + ' ~ ' + calLabel(sv.e) + (sd ? ' <b class="cal-endtag">종료</b>' : '') + '</span>'; }).join(' <em>/</em> ') : '<span class="' + (pe <= todayK ? 'cal-pdone' : '') + '">' + calLabel(ps) + ' ~ ' + calLabel(pe) + (pe <= todayK ? ' <b class="cal-endtag">종료</b>' : '') + '</span>') + ' <span>(종료는 각 서버 현지 오전 5시 — 중국 UTC+8, 그 외 서버 한국 시간 UTC+9)</span></p><ul class="cal-legend">';
     if (pe <= todayK) anyDone = true;
     Object.keys(CALT).forEach(function (k) { if (evs.some(function (x) { return x.t === k; })) out += '<li><i style="--c:' + CALT[k][1] + '"></i><span>' + CALT[k][0] + '</span></li>'; });
     if (evs.some(function (x) { return x.e <= todayK; })) anyDone = true;
@@ -51,7 +52,7 @@
       svs.forEach(function (sv) {
         var bl = calBound(k, sv.s, sv.e, calVer);
         if (!bl.length) return;
-        var sd = sv.e <= todayK;
+        var sd = sv.e <= calToday(sv.tz);
         out += '<span class="cal-ev vb' + (sd ? ' done' : '') + '" style="--c:' + (sd ? CAL_DONE : sv.color) + '" title="' + esc(sv.name) + (sd ? ' (종료)' : '') + '">' + bl.map(esc).join('<br>') + '</span>';
       });
       if (!svs.length) { var bl2 = calBound(k, ps, pe, calVer); if (bl2.length) out += '<span class="cal-ev vb' + (pe <= todayK ? ' done' : '') + '" style="--c:' + (pe <= todayK ? CAL_DONE : '#6a6fd0') + '"' + (pe <= todayK ? ' title="종료된 버전"' : '') + '>' + bl2.map(esc).join('<br>') + '</span>'; }
