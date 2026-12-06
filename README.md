@@ -1,6 +1,7 @@
 # mioCatt · 이환(NTE) 캐릭터 정보 홈페이지
 
 ## 어디가 '진짜' 페이지인가요?
+- **공개 주소: https://mio-catt.github.io/mioCatt/character-site/** (Pages 가 저장소 루트를 게시해서 `/character-site/` 까지 붙여야 최신 페이지가 열려요. 저장소 이름의 대소문자도 맞춰야 해요. 루트 `/mioCatt/` 는 예전 버전(레거시)이에요)
 - **대표 페이지: `character-site/index.html`** (한 파일로 된 최신 페이지이고, **`apps/web` 의 조각을 `node tools/deploy/build.mjs` 로 조립한 생성물**이라 직접 고치지 않아요). 데이터는 `character-site/data/characters.json` 을 읽어요.
 - 저장소 루트의 `index.html`·`data.js`·`icons.js`·`style.css` 와 `character-site/site/` 는 **예전 버전(레거시)** 이라 더 이상 갱신하지 않아요. 일부 이미지 경로가 맞지 않을 수 있습니다.
 - Claude 아티팩트로 게시된 같은 페이지는 아티팩트 DB 를 쓰고, GitHub Pages 는 `characters.json` 을 읽어요. 기능은 같고, 데이터 출처만 달라요.
@@ -14,7 +15,7 @@ contracts/       화면·서버·도구가 같이 지키는, 확정된 형식(�
 tools/           backup/ deploy/(빌드·카탈로그 검사) sync/(영상 동기화) migrate/(예전 파티 글 슬롯 정보 채우기) media/
 tests/           tools/(Python) worker/(Node) — 한꺼번에 돌리는 법은 아래
 docs/            architecture.md(구조·의존 방향·이전 순서), to-be-architecture.md(제안 구조 반영 현황·모듈 책임·데이터 흐름), d1-evaluation.md(D1 검토), data-model.md, data-flow.md, issue-2-status.md
-character-site/  GitHub Pages 가 게시하는 폴더: 생성된 index.html + data/ art/ assets/ (이유는 docs/architecture.md)
+character-site/  최신 페이지 폴더(Pages 는 저장소 루트를 게시하므로 주소에 /character-site/ 가 붙어요): 생성된 index.html + data/ art/ assets/ (이유는 docs/architecture.md)
 ```
 화면을 고치는 순서: `apps/web`(또는 `content`) 수정 → `node tools/deploy/build.mjs` → 테스트 → 커밋(생성된 `character-site/index.html` 도 함께) → 아티팩트 재게시. 푸시하면 CI 가 "생성물이 조각과 같은지" 도 확인해요.
 
