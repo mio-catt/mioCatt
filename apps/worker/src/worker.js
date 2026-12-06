@@ -25,7 +25,7 @@ const fail = (code, status) => { const e = new Error(code); e.code = code; e.sta
 function cors(req, env) {
   const o = req.headers.get('Origin') || '', ok = (env.ALLOWED_ORIGINS || '').split(',').map(s => s.trim()).filter(Boolean);
   const h = { 'Vary': 'Origin', 'Cache-Control': 'no-store' };
-  if (ok.includes(o)) { h['Access-Control-Allow-Origin'] = o; h['Access-Control-Allow-Methods'] = 'GET,POST,PUT,DELETE,OPTIONS'; h['Access-Control-Allow-Headers'] = 'Content-Type'; h['Access-Control-Max-Age'] = '86400'; }
+  if (ok.includes(o)) { h['Access-Control-Allow-Origin'] = o; h['Access-Control-Allow-Methods'] = 'GET,POST,PUT,PATCH,DELETE,OPTIONS'; h['Access-Control-Allow-Headers'] = 'Content-Type,X-Author-Key'; h['Access-Control-Max-Age'] = '86400'; }
   return { h, allowed: ok.includes(o) };
 }
 const json = (o, status, h) => new Response(JSON.stringify(o), { status, headers: { ...h, 'Content-Type': 'application/json; charset=utf-8' } });
@@ -81,10 +81,254 @@ const str = (x, re) => typeof x === 'string' && re.test(x); // 문자열일 때�
 const clean = it => ({ i: it.i, k: it.k, t: it.t, v: it.v, d: it.d, e: it.e, u: it.u, p: it.p, g: it.g, up: it.up, dn: it.dn });
 const sid = u => u.slice(0, 12); // 좋아요·싫어요 표시용 짧은 번호
 
+// ── 쓰기 규칙: 구형(/c/…)과 새 API(/api/v1/…)가 같은 함수를 부릅니다(저장 규칙의 단일 정본) ──
+const REV = it => it.r || 1; // 수정 번호(리비전). 예전 글은 필드가 없으니 1
+function applyAdd(list, cid, now, u, it, pm) { // it: {i, v, d, p?}  pm: 파티 슬롯 정보(선택)
+  const same = list.find(x => x.i === it.i); // 같은 작업 ID 의 재전송: 내용이 같으면 이미 저장된 것으로 보고 성공(중복 글 방지), 다르면 충돌
+  if (same) return same.u === u && same.v === it.v && same.d === it.d ? { items: list, item: same, replayed: true } : { error: 'dup', status: 409 };
+  if (list.length >= MAX_ITEMS) return { error: 'full', status: 507 };
+  const recent = list.find(x => x.u === u && now - x.t < MIN_GAP_MS);
+  if (recent) return { error: 'too_fast', status: 429, wait: MIN_GAP_MS - (now - recent.t) };
+  const o = { i: it.i, k: cid, t: now, v: it.v, d: it.d, u };
+  if (it.p) { // 답글: 답글에 단 답글은 맨 위 코멘트 아래로 모음(한 단계만)
+    const par = list.find(x => x.i === it.p);
+    if (!par || par.g) return { error: 'gone', status: 404 };
+    o.p = par.p || par.i;
+  }
+  if (pm) o.pm = pm;
+  list.push(o); return { items: list, item: o };
+}
+function applyEdit(list, cid, id, u, v, d, rev, pm) { // rev: 보던 시점의 수정 번호(구형 요청은 없음 = 검사 생략)
+  const ix = list.findIndex(x => x.i === id);
+  if (ix < 0) return { error: 'gone', status: 404 };
+  if (list[ix].u !== u) return { error: 'not_yours', status: 403 };
+  if (list[ix].g) return { error: 'gone', status: 404 };
+  if (rev !== undefined && rev !== REV(list[ix])) return { error: 'rev', status: 409, currentRev: REV(list[ix]) };
+  const o = { ...list[ix], v, d, e: Date.now(), r: REV(list[ix]) + 1 };
+  if (pm) o.pm = pm; else delete o.pm; // 본문이 바뀌었는데 슬롯 정보를 안 주면 검색에서 빼서 낡은 정보가 남지 않게 함
+  list[ix] = o; return { items: list, item: o };
+}
+function applyDelete(list, cid, id, u) {
+  const ix = list.findIndex(x => x.i === id);
+  if (ix < 0) return { error: 'gone', status: 404 };
+  if (list[ix].u !== u) return { error: 'not_yours', status: 403 };
+  if (list[ix].g) return { error: 'gone', status: 404 };
+  const par = list[ix].p, hasKids = list.some(x => x.p === id); let tomb = null;
+  if (hasKids) tomb = list[ix] = { i: list[ix].i, k: cid, t: list[ix].t, v: '', d: '', u: list[ix].u, g: 1, r: REV(list[ix]) + 1 }; // 답글이 달려 있으면 '삭제된 코멘트'로 남김
+  else list.splice(ix, 1);
+  if (par) { const pi = list.findIndex(x => x.i === par); if (pi >= 0 && list[pi].g && !list.some(x => x.p === par)) list.splice(pi, 1); }
+  return { items: list, item: tomb };
+}
+function applyVote(list, id, u, value) { // value: 'up' | 'down' | 'none'
+  const me = sid(u), ix = list.findIndex(x => x.i === id);
+  if (ix < 0 || list[ix].g) return { error: 'gone', status: 404 };
+  if (list[ix].u === u) return { error: 'self_vote', status: 403 };
+  const up = (list[ix].up || []).filter(x => x !== me), dn = (list[ix].dn || []).filter(x => x !== me);
+  if (value === 'up') up.push(me); else if (value === 'down') dn.push(me);
+  const sk = a => a.slice().sort().join(',');
+  if (sk(up) === sk(list[ix].up || []) && sk(dn) === sk(list[ix].dn || [])) return { items: list, item: list[ix] }; // 이미 같은 선택이면 쓰지 않음
+  if (up.length > 5000 || dn.length > 5000) return { error: 'full', status: 507 };
+  const o = { ...list[ix] }; if (up.length) o.up = up; else delete o.up; if (dn.length) o.dn = dn; else delete o.dn;
+  list[ix] = o; return { items: list, item: o };
+}
+
+// ── 새 API (/api/v1) ──
+// 글 ID: '<게시판>.<작업키>' (게시판 안에서만 유일한 작업키를 공개 ID 로 쓰려고 게시판 이름을 붙임). 파티 글은 게시판 'party'.
+// 작성자 확인: 요청 헤더 X-Author-Key(브라우저의 비밀값 k). 공개 응답에는 추천·비추천을 한 사람의 번호를 싣지 않고 개수와 '내 선택'만 줍니다.
+// 오류: { error: { code, message, retryable, field?, retryAfterMs?, currentRev? } }
+const PARTY = 'party';
+const V1_ERR = { gone: ['not_found', 404, false, '대상을 찾을 수 없어요'], not_yours: ['not_author', 403, false, '작성자만 할 수 있어요'], dup: ['duplicate_key', 409, false, '같은 작업 키로 다른 내용이 이미 저장돼 있어요'],
+  full: ['board_full', 507, false, '더 저장할 수 없어요'], too_fast: ['rate_limited', 429, true, '잠시 뒤에 다시 시도해 주세요'], self_vote: ['self_vote', 403, false, '내 글에는 투표할 수 없어요'], rev: ['revision_conflict', 409, false, '그 사이 다른 곳에서 수정됐어요. 다시 불러온 뒤 고쳐 주세요'] };
+const SORTS = { new: [['t', -1], ['i', -1]], old: [['t', 1], ['i', 1]], up: [['up', -1], ['t', -1], ['i', -1]], comments: [['kids', -1], ['t', -1], ['i', -1]] };
+const b64u = s => btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+const unb64u = s => atob(s.replace(/-/g, '+').replace(/_/g, '/'));
+function parsePid(s) { const x = typeof s === 'string' ? s.indexOf('.') : -1; if (x < 1) return null; const cid = s.slice(0, x), i = s.slice(x + 1); return CID.test(cid) && ID.test(i) ? { cid, i } : null; }
+function checkMeta(m) { // 파티 슬롯 정보(평문): 검색·정렬용. 본문(암호문)과 별개로, 형식이 맞을 때만 저장
+  if (!m || typeof m !== 'object' || Array.isArray(m) || typeof m.ti !== 'string' || !m.ti.trim() || m.ti.length > 40 || !Array.isArray(m.m) || m.m.length < 1 || m.m.length > 4) return null;
+  const out = [];
+  for (const s of m.m) {
+    if (!s || !Array.isArray(s.o) || s.o.length < 1 || s.o.length > 4 || (s.r !== undefined && (typeof s.r !== 'string' || s.r.length > 12))) return null;
+    const o = []; for (const q of s.o) { if (!Array.isArray(q) || !str(q[0], CID) || !Number.isInteger(q[1]) || q[1] < 0 || q[1] > 6) return null; o.push([q[0], q[1]]); }
+    out.push({ r: s.r || '', o });
+  }
+  return { ti: m.ti, m: out };
+}
+const need = pm => Math.max(...pm.m.map(s => Math.min(...s.o.map(q => q[1])))); // 각 슬롯에서 요구 돌파가 가장 낮은 후보를 골랐을 때 필요한 가장 높은 돌파
+function view(it, me, kids) {
+  const up = it.up || [], dn = it.dn || [], s = me ? sid(me) : '';
+  const o = { id: it.k + '.' + it.i, boardId: it.k, workKey: it.i, parentId: it.p ? it.k + '.' + it.p : null, authorId: it.u, createdAt: it.t, editedAt: typeof it.e === 'number' ? it.e : null, rev: REV(it), deleted: !!it.g,
+    iv: it.g ? '' : it.v, data: it.g ? '' : it.d, counts: { up: up.length, down: dn.length }, replyCount: kids };
+  if (me) { o.mine = it.u === me; o.myVote = up.includes(s) ? 'up' : dn.includes(s) ? 'down' : null; }
+  if (it.k === PARTY && !it.p) o.meta = it.pm || null;
+  return o;
+}
+function pageOf(rows, sort, q) { // 정렬 기준 + 글 ID 를 함께 써서 같은 시각의 글에서도 안정적으로 넘김. 커서는 '마지막으로 본 위치'(번호 위치가 아님)
+  const spec = SORTS[sort], bad = (m, f) => ({ bad: { field: f, message: m } });
+  let limit = 20; if (q.get('limit') !== null) { limit = Number(q.get('limit')); if (!Number.isInteger(limit) || limit < 1 || limit > 100) return bad('limit 은 1~100 의 정수여야 해요', 'query.limit'); }
+  const cmp = (a, bv) => { for (let n = 0; n < spec.length; n++) { const x = a[n], y = bv[n]; if (x !== y) return (x < y ? -1 : 1) * spec[n][1]; } return 0; };
+  const keyOf = r => spec.map(([k]) => r[k]);
+  rows.sort((a, b) => cmp(keyOf(a), keyOf(b)));
+  const c = q.get('cursor');
+  if (c) {
+    let o; try { o = JSON.parse(unb64u(c)); } catch (e) { return bad('cursor 가 올바르지 않아요', 'query.cursor'); }
+    if (!o || o.s !== sort || !Array.isArray(o.v) || o.v.length !== spec.length || o.v.some((x, n) => typeof x !== (spec[n][0] === 'i' ? 'string' : 'number'))) return bad('cursor 가 올바르지 않거나 정렬 기준이 달라요', 'query.cursor');
+    rows = rows.filter(r => cmp(keyOf(r), o.v) > 0);
+  }
+  const more = rows.length > limit; rows = rows.slice(0, limit);
+  return { rows, next: more && rows.length ? b64u(JSON.stringify({ s: sort, v: keyOf(rows[rows.length - 1]) })) : null };
+}
+const rowsOf = (items, pick) => { const kids = {}; for (const x of items) if (x.p && !x.g) kids[x.p] = (kids[x.p] || 0) + 1; return items.filter(pick).map(it => ({ it, t: it.t, i: it.i, up: (it.up || []).length, kids: kids[it.i] || 0 })); };
+
+async function v1(req, env, p, h, allowed) {
+  const E = (code, status, retryable, message, extra) => json({ error: { code, message, retryable, ...extra } }, status, h);
+  const bad = (field, message) => E('invalid_request', 400, false, message, { field });
+  const fromApply = r => { const [code, status, retry, msg] = V1_ERR[r.error]; return E(code, status, retry, msg, r.wait ? { retryAfterMs: r.wait } : r.currentRev ? { currentRev: r.currentRev } : undefined); };
+  const board = cid => CID.test(cid) && (!env.BOARD_PATTERN || new RegExp(env.BOARD_PATTERN).test(cid));
+  const r = p.slice(2), m = req.method, q = new URL(req.url).searchParams;
+  try {
+    // 작성자 키(선택: 읽을 때는 '내 선택' 표시용, 쓸 때는 필수)
+    let me = null; const raw = req.headers.get('X-Author-Key');
+    if (raw !== null) { if (!KEY.test(raw)) return bad('header.X-Author-Key', 'X-Author-Key 형식이 올바르지 않아요'); me = await pub(raw); }
+    const write = m !== 'GET';
+    if (write) {
+      if (!allowed) return E('forbidden_origin', 403, false, '허용되지 않은 사이트예요');
+      if (!me) return E('author_key_required', 401, false, '작성자 키(X-Author-Key)가 필요해요', { field: 'header.X-Author-Key' });
+    }
+    let b = {};
+    if (write && m !== 'DELETE') {
+      const len = Number(req.headers.get('Content-Length')); if (len > MAX_BODY) return E('too_large', 413, false, '요청이 너무 커요');
+      try { const txt = await req.text(); if (txt.length > MAX_BODY) return E('too_large', 413, false, '요청이 너무 커요'); b = JSON.parse(txt); } catch (e) { return E('invalid_json', 400, false, 'JSON 을 읽을 수 없어요'); }
+      if (!b || typeof b !== 'object' || Array.isArray(b)) return bad('body', '본문은 객체여야 해요');
+    }
+    const body = () => { // 암호문 본문 검사(서버는 내용을 읽지 못해요)
+      if (!str(b.iv, IV)) return bad('body.iv', 'iv 형식이 올바르지 않아요');
+      if (typeof b.data !== 'string' || b.data.length < 24 || b.data.length > 4000 || !B64.test(b.data)) return bad('body.data', 'data 형식이나 길이가 올바르지 않아요');
+      return null;
+    };
+    const rev = () => Number.isInteger(b.rev) && b.rev >= 1 ? null : bad('body.rev', '조회 당시의 rev(1 이상의 정수)가 필요해요');
+    const key = () => str(b.workKey, ID) ? null : bad('body.workKey', 'workKey 형식이 올바르지 않아요(영문·숫자 40자 이하)');
+    const out = (res, status, it, items, extra) => json({ item: view(it, me, items.filter(x => x.p === it.i && !x.g).length), ...extra }, status, h);
+    const isTop = it => it.k === PARTY && !it.p; // 파티 글 자체
+    const guard = (list, i, party) => { const it = list.find(x => x.i === i); return it && !it.g && isTop(it) === party; }; // 댓글 API 는 파티 글을, 파티 API 는 댓글을 건드리지 않게
+
+    // ── 목록·작성: 캐릭터 댓글 ──
+    if (r[0] === 'characters' && r[2] === 'comments' && r.length === 3) {
+      const cid = r[1]; if (!board(cid) || cid === PARTY) return E('not_found', 404, false, '알 수 없는 게시판이에요');
+      if (m === 'GET') {
+        const sort = q.get('sort') || 'new'; if (!SORTS[sort] || sort === 'comments') return bad('query.sort', 'sort 는 new · old · up 중 하나예요');
+        const f = await load(env, cid, false), items = f.items.filter(x => x && x.k === cid), pg = pageOf(rowsOf(items, x => !x.p), sort, q);
+        if (pg.bad) return bad(pg.bad.field, pg.bad.message);
+        return json({ items: pg.rows.map(x => view(x.it, me, x.kids)), nextCursor: pg.next }, 200, h);
+      }
+      if (m === 'POST') {
+        const e = key() || body(); if (e) return e;
+        const res = await mutate(env, cid, list => applyAdd(list, cid, Date.now(), me, { i: b.workKey, v: b.iv, d: b.data }));
+        return res.error ? fromApply(res) : out(res, res.replayed ? 200 : 201, res.item, res.items, { replayed: !!res.replayed });
+      }
+    }
+
+    // ── 댓글 하나·답글·추천 ──
+    if (r[0] === 'comments') {
+      const id = parsePid(r[1]); if (!id || !board(id.cid)) return E('not_found', 404, false, '알 수 없는 글이에요');
+      const { cid, i } = id, party = false, sub = r[2];
+      if (!sub && r.length === 2 && m === 'PATCH') {
+        const e = rev() || body(); if (e) return e;
+        const res = await mutate(env, cid, list => guard(list, i, party) || list.some(x => x.i === i && x.g) ? applyEdit(list, cid, i, me, b.iv, b.data, b.rev) : { error: 'gone', status: 404 });
+        return res.error ? fromApply(res) : out(res, 200, res.item, res.items);
+      }
+      if (!sub && r.length === 2 && m === 'DELETE') {
+        const res = await mutate(env, cid, list => guard(list, i, party) || list.some(x => x.i === i && x.g) ? applyDelete(list, cid, i, me) : { error: 'gone', status: 404 });
+        return res.error ? fromApply(res) : json({ id: r[1], deleted: true, tombstone: !!res.item }, 200, h);
+      }
+      if (sub === 'replies' && r.length === 3 && m === 'GET') {
+        const sort = q.get('sort') || 'old'; if (!SORTS[sort] || sort === 'comments') return bad('query.sort', 'sort 는 new · old · up 중 하나예요');
+        const f = await load(env, cid, false), items = f.items.filter(x => x && x.k === cid);
+        if (!items.some(x => x.i === i && isTop(x) === party)) return E('not_found', 404, false, '알 수 없는 글이에요');
+        const pg = pageOf(rowsOf(items, x => x.p === i), sort, q); if (pg.bad) return bad(pg.bad.field, pg.bad.message);
+        return json({ items: pg.rows.map(x => view(x.it, me, 0)), nextCursor: pg.next }, 200, h);
+      }
+      if (sub === 'replies' && r.length === 3 && m === 'POST') {
+        const e = key() || body(); if (e) return e;
+        const res = await mutate(env, cid, list => guard(list, i, party) ? applyAdd(list, cid, Date.now(), me, { i: b.workKey, v: b.iv, d: b.data, p: i }) : { error: 'gone', status: 404 });
+        return res.error ? fromApply(res) : out(res, res.replayed ? 200 : 201, res.item, res.items, { replayed: !!res.replayed });
+      }
+      if (sub === 'vote' && r.length === 3 && (m === 'PUT' || m === 'DELETE')) {
+        if (m === 'PUT' && !['up', 'down'].includes(b.value)) return bad('body.value', 'value 는 up 또는 down 이에요');
+        const res = await mutate(env, cid, list => guard(list, i, party) ? applyVote(list, i, me, m === 'PUT' ? b.value : 'none') : { error: 'gone', status: 404 });
+        return res.error ? fromApply(res) : out(res, 200, res.item, res.items);
+      }
+    }
+
+    // ── 파티 ──
+    if (r[0] === 'parties') {
+      if (r.length === 1 && m === 'GET') {
+        const sort = q.get('sort') || 'up'; if (!SORTS[sort]) return bad('query.sort', 'sort 는 up · new · old · comments 중 하나예요');
+        const chars = q.get('char') ? q.get('char').split(',') : []; if (chars.some(c => !CID.test(c))) return bad('query.char', 'char 는 캐릭터 ID 를 쉼표로 이은 값이에요');
+        let maxA = null; if (q.get('maxAwakening') !== null) { maxA = Number(q.get('maxAwakening')); if (!Number.isInteger(maxA) || maxA < 0 || maxA > 6) return bad('query.maxAwakening', 'maxAwakening 은 0~6 의 정수예요'); }
+        const filtering = chars.length > 0 || maxA !== null;
+        const f = await load(env, PARTY, false), items = f.items.filter(x => x && x.k === PARTY);
+        let excluded = 0;
+        const rows = rowsOf(items, x => {
+          if (x.p || x.g) return false;
+          if (!filtering) return true;
+          if (!x.pm) { excluded++; return false; } // 슬롯 정보가 없는 예전 글은 조건 검색에서 빠져요(응답의 unindexedExcluded 로 알림)
+          return chars.every(c => x.pm.m.some(s => s.o.some(q2 => q2[0] === c))) && (maxA === null || need(x.pm) <= maxA);
+        });
+        const pg = pageOf(rows, sort, q); if (pg.bad) return bad(pg.bad.field, pg.bad.message);
+        return json({ items: pg.rows.map(x => view(x.it, me, x.kids)), nextCursor: pg.next, ...(filtering ? { unindexedExcluded: excluded } : {}) }, 200, h);
+      }
+      if (r.length === 1 && m === 'POST') {
+        const meta = checkMeta(b.meta), e = key() || body(); if (e) return e;
+        if (!meta) return bad('body.meta', 'meta 는 { ti: 제목, m: [ { r, o: [[캐릭터ID, 돌파0~6], …] }, … ] } 형식이에요(슬롯 1~4개, 후보 1~4개)');
+        const res = await mutate(env, PARTY, list => applyAdd(list, PARTY, Date.now(), me, { i: b.workKey, v: b.iv, d: b.data }, meta));
+        return res.error ? fromApply(res) : out(res, res.replayed ? 200 : 201, res.item, res.items, { replayed: !!res.replayed });
+      }
+      const id = parsePid(r[1]); if (!id || id.cid !== PARTY) return E('not_found', 404, false, '알 수 없는 파티예요');
+      const i = id.i, party = true, sub = r[2];
+      if (!sub && r.length === 2 && m === 'GET') {
+        const f = await load(env, PARTY, false), items = f.items.filter(x => x && x.k === PARTY), it = items.find(x => x.i === i && isTop(x));
+        return it ? out(null, 200, it, items) : E('not_found', 404, false, '알 수 없는 파티예요');
+      }
+      if (!sub && r.length === 2 && m === 'PATCH') {
+        const meta = checkMeta(b.meta), e = rev() || body(); if (e) return e;
+        if (!meta) return bad('body.meta', 'meta 형식이 올바르지 않아요');
+        const res = await mutate(env, PARTY, list => guard(list, i, party) ? applyEdit(list, PARTY, i, me, b.iv, b.data, b.rev, meta) : { error: 'gone', status: 404 });
+        return res.error ? fromApply(res) : out(res, 200, res.item, res.items);
+      }
+      if (!sub && r.length === 2 && m === 'DELETE') {
+        const res = await mutate(env, PARTY, list => guard(list, i, party) ? applyDelete(list, PARTY, i, me) : { error: 'gone', status: 404 });
+        return res.error ? fromApply(res) : json({ id: r[1], deleted: true, tombstone: !!res.item }, 200, h);
+      }
+      if (sub === 'comments' && r.length === 3 && m === 'GET') {
+        const sort = q.get('sort') || 'old'; if (!SORTS[sort] || sort === 'comments') return bad('query.sort', 'sort 는 new · old · up 중 하나예요');
+        const f = await load(env, PARTY, false), items = f.items.filter(x => x && x.k === PARTY);
+        if (!items.some(x => x.i === i && isTop(x))) return E('not_found', 404, false, '알 수 없는 파티예요');
+        const pg = pageOf(rowsOf(items, x => x.p === i), sort, q); if (pg.bad) return bad(pg.bad.field, pg.bad.message);
+        return json({ items: pg.rows.map(x => view(x.it, me, 0)), nextCursor: pg.next }, 200, h);
+      }
+      if (sub === 'comments' && r.length === 3 && m === 'POST') {
+        const e = key() || body(); if (e) return e;
+        const res = await mutate(env, PARTY, list => guard(list, i, party) ? applyAdd(list, PARTY, Date.now(), me, { i: b.workKey, v: b.iv, d: b.data, p: i }) : { error: 'gone', status: 404 });
+        return res.error ? fromApply(res) : out(res, res.replayed ? 200 : 201, res.item, res.items, { replayed: !!res.replayed });
+      }
+      if (sub === 'vote' && r.length === 3 && (m === 'PUT' || m === 'DELETE')) {
+        if (m === 'PUT' && !['up', 'down'].includes(b.value)) return bad('body.value', 'value 는 up 또는 down 이에요');
+        const res = await mutate(env, PARTY, list => guard(list, i, party) ? applyVote(list, i, me, m === 'PUT' ? b.value : 'none') : { error: 'gone', status: 404 });
+        return res.error ? fromApply(res) : out(res, 200, res.item, res.items);
+      }
+    }
+    return E('not_found', 404, false, '알 수 없는 주소예요');
+  } catch (e) {
+    if (e && e.code && e.status) return E(e.code, e.status, e.code === 'upstream', e.code === 'corrupt' ? '저장된 파일을 읽을 수 없어서 멈췄어요' : '저장소 오류예요');
+    return E('upstream', 502, true, '저장소에 연결하지 못했어요. 같은 workKey 로 다시 보내도 중복되지 않아요');
+  }
+}
+
 export default {
   async fetch(req, env) {
     const { h, allowed } = cors(req, env), url = new URL(req.url), p = url.pathname.split('/').filter(Boolean);
     if (req.method === 'OPTIONS') return new Response(null, { status: allowed ? 204 : 403, headers: h });
+    if (p[0] === 'api' && p[1] === 'v1') return v1(req, env, p, h, allowed);
     if (p[0] !== 'c' || !p[1] || !CID.test(p[1]) || (env.BOARD_PATTERN && !new RegExp(env.BOARD_PATTERN).test(p[1]))) return json({ error: 'not_found' }, 404, h);
     const cid = p[1];
     try {
@@ -101,55 +345,18 @@ export default {
         const it = b.item;
         if (!it || typeof it !== 'object' || Array.isArray(it) || !str(it.i, ID) || !str(it.v, IV) || typeof it.d !== 'string' || it.d.length < 24 || it.d.length > 4000 || !B64.test(it.d)) return json({ error: 'bad_item' }, 400, h);
         if (it.p !== undefined && !str(it.p, ID)) return json({ error: 'bad_item' }, 400, h);
-        const r = await mutate(env, cid, list => {
-          const now = Date.now();
-          const same = list.find(x => x.i === it.i); // 같은 작업 ID 의 재전송: 내용이 같으면 이미 저장된 것으로 보고 성공(중복 글 방지), 다르면 충돌
-          if (same) return same.u === u && same.v === it.v && same.d === it.d ? { items: list } : { error: 'dup', status: 409 };
-          if (list.length >= MAX_ITEMS) return { error: 'full', status: 507 };
-          if (list.some(x => x.u === u && now - x.t < MIN_GAP_MS)) return { error: 'too_fast', status: 429 };
-          const o = { i: it.i, k: cid, t: now, v: it.v, d: it.d, u };
-          if (it.p) { // 답글: 답글에 단 답글은 맨 위 코멘트 아래로 모음(한 단계만)
-            const par = list.find(x => x.i === it.p);
-            if (!par || par.g) return { error: 'gone', status: 404 };
-            o.p = par.p || par.i;
-          }
-          list.push(o); return { items: list };
-        });
+        const r = await mutate(env, cid, list => applyAdd(list, cid, Date.now(), u, it));
         return r.error ? json({ error: r.error }, r.status, h) : json({ items: r.items.map(clean) }, 200, h);
       }
       if ((req.method === 'PUT' || req.method === 'DELETE') && p.length === 3 && ID.test(p[2])) {
         const id = p[2];
         if (req.method === 'PUT' && (!str(b.v, IV) || typeof b.d !== 'string' || b.d.length < 24 || b.d.length > 4000 || !B64.test(b.d))) return json({ error: 'bad_item' }, 400, h);
-        const r = await mutate(env, cid, list => {
-          const ix = list.findIndex(x => x.i === id);
-          if (ix < 0) return { error: 'gone', status: 404 };
-          if (list[ix].u !== u) return { error: 'not_yours', status: 403 };
-          if (list[ix].g) return { error: 'gone', status: 404 };
-          if (req.method === 'DELETE') {
-            const par = list[ix].p, hasKids = list.some(x => x.p === id);
-            if (hasKids) list[ix] = { i: list[ix].i, k: cid, t: list[ix].t, v: '', d: '', u: list[ix].u, g: 1 }; // 답글이 달려 있으면 '삭제된 코멘트'로 남김
-            else list.splice(ix, 1);
-            if (par) { const pi = list.findIndex(x => x.i === par); if (pi >= 0 && list[pi].g && !list.some(x => x.p === par)) list.splice(pi, 1); }
-          } else list[ix] = { ...list[ix], v: b.v, d: b.d, e: Date.now() };
-          return { items: list };
-        });
+        const r = await mutate(env, cid, list => req.method === 'DELETE' ? applyDelete(list, cid, id, u) : applyEdit(list, cid, id, u, b.v, b.d));
         return r.error ? json({ error: r.error }, r.status, h) : json({ items: r.items.map(clean) }, 200, h);
       }
       if (req.method === 'POST' && p.length === 4 && p[3] === 'vote' && ID.test(p[2])) { // 좋아요·싫어요: v = 'up' | 'down' | 'none'
         if (!['up', 'down', 'none'].includes(b.v)) return json({ error: 'bad_item' }, 400, h);
-        const id = p[2], me = sid(u);
-        const r = await mutate(env, cid, list => {
-          const ix = list.findIndex(x => x.i === id);
-          if (ix < 0 || list[ix].g) return { error: 'gone', status: 404 };
-          if (list[ix].u === u) return { error: 'self_vote', status: 403 };
-          const up = (list[ix].up || []).filter(x => x !== me), dn = (list[ix].dn || []).filter(x => x !== me);
-          if (b.v === 'up') up.push(me); else if (b.v === 'down') dn.push(me);
-          const sk = a => a.slice().sort().join(',');
-          if (sk(up) === sk(list[ix].up || []) && sk(dn) === sk(list[ix].dn || [])) return { items: list }; // 이미 같은 선택이면 쓰지 않음
-          if (up.length > 5000 || dn.length > 5000) return { error: 'full', status: 507 };
-          const o = { ...list[ix] }; if (up.length) o.up = up; else delete o.up; if (dn.length) o.dn = dn; else delete o.dn;
-          list[ix] = o; return { items: list };
-        });
+        const r = await mutate(env, cid, list => applyVote(list, p[2], u, b.v));
         return r.error ? json({ error: r.error }, r.status, h) : json({ items: r.items.map(clean) }, 200, h);
       }
       return json({ error: 'not_found' }, 404, h);

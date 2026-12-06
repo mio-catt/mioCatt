@@ -13,6 +13,10 @@
    - `BOARD_PATTERN` — (선택) 허용할 게시판 ID 정규식. 예: `^(party|p\d{2,3})$`. 비워 두면 형식만 검사해요
 4. 배포된 주소(`https://nte-comments.<계정>.workers.dev`)를 `index.html` 의 `var CM_API = '';` 에 넣으면 코멘트가 켜집니다.
 
+## API
+- 구형 `/c/…`(지금 화면이 씀)과 새 `/api/v1/…`(이슈 7번)가 **같은 저장 파일·같은 쓰기 규칙**을 써요. 새 `worker.js` 를 배포해도 구형 화면은 그대로 동작해요. 자세한 내용은 `contracts/api-v1.md`.
+- 새 API 용 설정은 따로 없어요(같은 변수). 브라우저가 보내는 `X-Author-Key` 헤더와 `PATCH` 는 CORS 로 허용돼 있어요.
+
 ## 동작 원칙(저장 안전)
 - 저장 파일이 **없으면(404)** 새로 만들고, 있는데 **읽거나 해석할 수 없으면** 쓰지 않고 `503 corrupt` 로 멈춰요(손상된 파일 위에 새 글만 덮어쓰지 않도록). 복구는 비공개 저장소의 해당 파일 커밋 이력에서 하세요.
 - 요청 본문은 8KB 까지, 필드 타입을 먼저 검사한 뒤 GitHub 를 호출해요. GitHub 요청은 8초 안에 끝나지 않으면 중단(502).
@@ -21,7 +25,7 @@
 - 서버 메모리 캐시는 게시판 100개까지이고, 조회 도중 저장이 끝났다면 그 조회 결과는 캐시하지 않아요.
 
 ## 시험
-- `node --test tests/worker/worker.test.mjs` — GitHub 를 흉내 내는 가짜 fetch 로 위 원칙을 단언하는 자동 테스트(배포하지 않음).
+- `node --test tests/worker/*.test.mjs` — (`worker.test.mjs`: 저장 안전·구형 API, `api-v1.test.mjs`: 새 API·호환) GitHub 를 흉내 내는 가짜 fetch 로 위 원칙을 단언하는 자동 테스트(배포하지 않음).
 - `node tests/worker/mock_server.mjs` — 사이트를 로컬에서 띄워 볼 때 쓰는 모조 서버(포트 8790, 단언 없음, 배포하지 않음).
 - 배포 후 확인: 허용한 사이트에서 읽기·쓰기가 되는지, `ALLOWED_ORIGINS` 가 틀렸을 때 쓰기가 403 으로 거절되는지. 이전 버전으로 되돌리려면 대시보드의 Deployments 에서 이전 배포를 선택하세요.
 

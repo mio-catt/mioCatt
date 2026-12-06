@@ -43,7 +43,7 @@ node tools/deploy/build.mjs --check           # 생성된 페이지가 조각과
 python3 tests/tools/test_contracts.py
 python3 tests/tools/test_sync_youtube.py
 python3 tests/tools/test_backup_crypto.py     # cryptography 패키지 필요
-node --test tests/worker/worker.test.mjs
+node --test tests/worker/*.test.mjs
 ```
 
 ## 백업과 복원

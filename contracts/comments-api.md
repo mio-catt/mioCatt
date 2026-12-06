@@ -1,4 +1,6 @@
-# 댓글·파티 게시판 API (Cloudflare Worker)
+# 댓글·파티 게시판 구형 API (Cloudflare Worker)
+
+> 새 API 는 `api-v1.md`. 이 구형 경로는 지금 화면이 쓰고 있어서 전환이 끝날 때까지 그대로 둡니다.
 
 구현: `apps/worker/src/worker.js` · 자동 검증: `tests/worker/worker.test.mjs` · 호출하는 쪽: 페이지의 `features/comments/relay-backend.js`.
 아래는 **지금 코드가 실제로 처리하는 것만** 적었어요(새 기능의 약속이 아니에요).

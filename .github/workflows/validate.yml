@@ -36,4 +36,4 @@ jobs:
           pip install 'cryptography>=42,<60'
           python3 tests/tools/test_backup_crypto.py
       - name: 댓글 Worker
-        run: node --test tests/worker/worker.test.mjs
+        run: node --test tests/worker/*.test.mjs
