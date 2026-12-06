@@ -4,7 +4,7 @@
   // 글 = 코멘트 서버의 게시판 칸(B.id)에 올라가는 암호화된 JSON  { v:1, ti:'제목', ds:'설명', y:[[유튜브ID, 이름], …(최대 2)], …게시판별 필드 }
   // 게시판은 설정 객체(bdDefine)로 만들어요 — 아래 '설정' 항목만 채우면 화면·저장·검증은 이 파일이 맡아요.
   //   id/key/view/box  게시판 ID(서버 칸) · DOM 접두사 · 화면 section id · 본문 div id        lead/newTitle/editTitle/newBtn/tiPh/dsLabel/dsPh/jail/empty  문구
-  //   flt:[{k,t,f(p)}]  분류 칩(첫 번째가 '전체')   xs:[{k,t,cmp(a,b)}]  추가 정렬                ds  설명 최대 글자 수
+  //   flt:[{k,t,f(p),x}]  분류 칩(첫 번째가 '전체'. x:true 인 칩은 다른 칩과 함께 고를 수 있는 추가 조건 — 예: '영상 있음')   xs:[{k,t,cmp(a,b)}]  추가 정렬                ds  설명 최대 글자 수
   //   parse(raw)→필드|null   pack(o)→저장할 필드   check(o)→오류 문구('' 이면 통과)   blank(p)→입력 상태   form(o)→입력칸 HTML   input(o,t)→0|1|2   act(o,act,a)→다시 그릴지
   //   badge(p)→머리말 옆 표시 HTML   body(p)→본문 HTML
   // 스타일은 파티 게시판의 pt-* 를 그대로 씁니다(.pt-view 아래). 글 하나는 암호문 4000자 이하라 JSON 이 UTF-8 로 2900바이트를 넘을 수 없어요(한글 약 950자).
@@ -57,7 +57,7 @@
   function bdFrame(B) {
     var k = B.key, srt = [['up', '추천순'], ['new', '최신순'], ['old', '오래된순']].concat(B.xs.map(function (x) { return [x.k, x.t]; }));
     return '<p class="pt-lead">' + B.lead + ' 닉네임은 <b>감정사#0000000</b>로 자동 정해져요. 글은 암호화되어 저장되지만 암호 키가 페이지 코드에 들어 있어 <b>비밀은 아니에요</b>. 삭제해도 저장소의 이전 기록에는 한동안 남을 수 있어요.</p>' +
-      '<div class="pt-tb">' + (B.flt.length > 1 ? '<div class="pt-chips" id="' + k + '-flt" role="group" aria-label="' + esc(B.fltLabel) + '">' + B.flt.map(function (f) { return '<button type="button" class="gal-chip" data-act="flt" data-f="' + f.k + '">' + esc(f.t) + '</button>'; }).join('') + '</div>' : '<span></span>') +
+      '<div class="pt-tb">' + (B.flt.length > 1 ? '<div class="pt-chips" id="' + k + '-flt" role="group" aria-label="' + esc(B.fltLabel) + '">' + B.flt.map(function (f) { return '<button type="button" class="gal-chip' + (f.x ? ' fx' : '') + '" data-act="flt" data-f="' + f.k + '">' + esc(f.t) + '</button>'; }).join('') + '</div>' : '<span></span>') +
       '<div class="pt-chips" id="' + k + '-srt" role="group" aria-label="정렬">' + srt.map(function (s) { return '<button type="button" class="pt-sb" data-act="srt" data-s="' + s[0] + '">' + esc(s[1]) + '</button>'; }).join('') + '</div></div>' +
       '<div class="pt-tb2"><button type="button" class="cm-refresh" id="' + k + '-refresh" data-act="refresh" aria-label="새로고침"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg><span>새로고침</span></button><button type="button" class="pt-newb" id="' + k + '-new" data-act="new">' + esc(B.newBtn) + '</button></div>' +
       '<p class="pt-sum" id="' + k + '-sum" role="status" aria-live="polite"></p><div id="' + k + '-comp"></div><ul class="pt-list" id="' + k + '-list"></ul><button type="button" class="pt-more" id="' + k + '-more" data-act="more" hidden></button>';
@@ -128,7 +128,7 @@
     var k = B.key, S = B.S, box = $(k + '-list'), v = $(B.view); if (!box || !v || v.hidden) return;
     var flt = $(k + '-flt'), srt = $(k + '-srt'), SO = (S.sort === 'up' && CM.be !== 'gh') ? 'new' : S.sort; // 추천은 중계 서버 연결에서만 지원
     var ub = srt.querySelector('[data-s="up"]'); if (ub) ub.hidden = CM.be !== 'gh';
-    if (flt) Array.prototype.forEach.call(flt.children, function (b) { var on = b.getAttribute('data-f') === S.flt; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    if (flt) Array.prototype.forEach.call(flt.children, function (b) { var fk = b.getAttribute('data-f'), fd = B.flt.filter(function (g) { return g.k === fk; })[0], on = fd && fd.x ? !!S.fx[fk] : fk === S.flt; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     Array.prototype.forEach.call(srt.children, function (b) { var on = b.getAttribute('data-s') === SO; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     var nb = $(k + '-new'); if (nb) nb.hidden = !bdCanWrite() && bdReady(B);
     var sm = $(k + '-sum'), more = $(k + '-more');
@@ -142,19 +142,21 @@
       var list = [];
       posts.forEach(function (r, i) { var p = bdParse(B, tx[i]); if (p) list.push({ r: r, p: p }); });
       var all = list.length;
-      if (flt) B.flt.forEach(function (f) { var b = flt.querySelector('[data-f="' + f.k + '"]'); if (b) b.innerHTML = esc(f.t) + '<span class="pt-n">' + list.filter(function (x) { return !f.f || f.f(x.p); }).length + '</span>'; });
-      var fo = B.flt.filter(function (f) { return f.k === S.flt; })[0] || B.flt[0], full = list;
-      list = list.filter(function (x) { return !fo.f || fo.f(x.p); });
+      var fo = B.flt.filter(function (f) { return !f.x && f.k === S.flt; })[0] || B.flt[0], fxOn = B.flt.filter(function (f) { return f.x && S.fx[f.k]; }), full = list;
+      var tgOk = function (p, skip) { return fxOn.every(function (g) { return g === skip || g.f(p); }); };   // 켜 둔 추가 조건(영상 있음 등)을 모두 만족하는지(한 칩만 제외 가능)
+      var cnt = function (f) { return list.filter(function (x) { return f.x ? ((!fo.f || fo.f(x.p)) && tgOk(x.p, f) && f.f(x.p)) : ((!f.f || f.f(x.p)) && tgOk(x.p)); }).length; };   // 칩 숫자 = 지금 고른 다른 조건과 함께 적용했을 때의 글 수
+      if (flt) B.flt.forEach(function (f) { var b = flt.querySelector('[data-f="' + f.k + '"]'); if (b) b.innerHTML = esc(f.t) + '<span class="pt-n">' + cnt(f) + '</span>'; });
+      list = list.filter(function (x) { return (!fo.f || fo.f(x.p)) && tgOk(x.p); });
       var xs = B.xs.filter(function (z) { return z.k === SO; })[0];
       list.sort(function (a, b) { var A = a.r.it, Bt = b.r.it; return xs ? (xs.cmp(a.p, b.p) || (Bt.t - A.t)) : SO === 'old' ? A.t - Bt.t : SO === 'new' ? Bt.t - A.t : ((Bt.up || []).length - (A.up || []).length) || (Bt.t - A.t); });
       var fid = S.focus, fi = -1;
       if (fid) {
         list.forEach(function (x, i) { if (x.r.it.i === fid) fi = i; });
-        if (fi < 0 && full.some(function (x) { return x.r.it.i === fid; }) && S.flt !== B.flt[0].k) { S.flt = B.flt[0].k; bdList(B); return; } // 링크로 온 글이 지금 분류에 가려져 있으면 분류를 풀어 보여 줌
+        if (fi < 0 && full.some(function (x) { return x.r.it.i === fid; }) && (S.flt !== B.flt[0].k || fxOn.length)) { S.flt = B.flt[0].k; S.fx = {}; bdList(B); return; } // 링크로 온 글이 지금 분류에 가려져 있으면 분류를 풀어 보여 줌
         if (fi >= S.shown) S.shown = fi + 1;
       }
       var vis = list.slice(0, S.shown), lost = fid && !full.some(function (x) { return x.r.it.i === fid; });
-      if (sm) sm.innerHTML = '올라온 글 <b>' + all + '개</b>' + (S.flt !== B.flt[0].k ? ' · 지금 보기 <b>' + list.length + '개</b>' : '') + (lost ? ' · 찾는 글은 삭제되었거나 없어요. 전체 목록을 보여 드려요' : '');
+      if (sm) sm.innerHTML = '올라온 글 <b>' + all + '개</b>' + ((S.flt !== B.flt[0].k || fxOn.length) ? ' · 지금 보기 <b>' + list.length + '개</b>' : '') + (lost ? ' · 찾는 글은 삭제되었거나 없어요. 전체 목록을 보여 드려요' : '');
       more.hidden = list.length <= S.shown; more.textContent = '더 보기 (' + (list.length - S.shown) + ')';
       if (!list.length) { box.innerHTML = '<li class="pt-empty">' + esc(all ? B.emptyFilter : B.empty) + '</li>'; return; }
       var need = []; vis.forEach(function (x) { if (S.open[x.r.it.i]) (kids[x.r.it.i] || []).forEach(function (kk) { if (!kk.it.g) need.push(kk); }); });
@@ -233,7 +235,7 @@
   }
 
   function bdDefine(B) {
-    B.S = { sort: 'up', flt: B.flt[0].k, shown: BD_PAGE, open: {}, more: {}, jail: {}, rd: {}, vb: {}, rb: {}, comp: null, ready: false, failed: false, tok: 0, built: false, fetchAt: 0, ftok: 0, focus: '', fdone: '', catSig: '' };
+    B.S = { sort: 'up', flt: B.flt[0].k, fx: {}, shown: BD_PAGE, open: {}, more: {}, jail: {}, rd: {}, vb: {}, rb: {}, comp: null, ready: false, failed: false, tok: 0, built: false, fetchAt: 0, ftok: 0, focus: '', fdone: '', catSig: '' };
     B.xs = B.xs || []; B.fltLabel = B.fltLabel || '분류';
     BD.all[B.id] = B; BD.ids.push(B.id);
     var box = $(B.box); if (!box) return B;
@@ -252,7 +254,7 @@
       var a = e.target.closest ? e.target.closest('[data-act]') : null; if (!a) return;
       var act = a.getAttribute('data-act'), id = a.getAttribute('data-i'), o = B.S.comp, S = B.S, k = B.key;
       switch (act) {
-        case 'flt': S.flt = a.getAttribute('data-f'); S.shown = BD_PAGE; bdList(B); return;
+        case 'flt': var fk = a.getAttribute('data-f'), fd = B.flt.filter(function (g) { return g.k === fk; })[0]; if (fd && fd.x) S.fx[fk] = !S.fx[fk]; else S.flt = fk; S.shown = BD_PAGE; bdList(B); return;   // x 칩은 켜고 끄는 추가 조건, 나머지는 하나만 고르는 분류
         case 'srt': S.sort = a.getAttribute('data-s'); S.shown = BD_PAGE; bdList(B); return;
         case 'more': S.shown += BD_PAGE; bdList(B); return;
         case 'refresh': if (CM.be === 'gh') bdFetch(B, true); else bdList(B); return;

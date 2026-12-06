@@ -1,5 +1,5 @@
   // ── 연주 게시판 (#play) — 기타 · 피아노 · 드럼 악보 공유 ──
-  // 글 JSON: { v:1, ti, ds, y, ia:'g'|'p'|'d'(악기, 기타는 생략), md:'f'(기타 프렛 모드, 건반 모드는 생략), sg:'원곡·출처', tn:'음색', ky:'조', bp:BPM, cd:'악보 공유 코드(32자리 16진수)', sq:'악보' }
+  // 글 JSON: { v:1, ti, ds, y, ia:'g'|'p'|'d'(악기, 기타는 생략), md:'f'(기타 프렛 모드, 건반 모드는 생략), sg:'원곡·출처', tn:'음색', ky:'조', bp:BPM, cd:'악보 공유 코드(영문 알파벳+숫자 32자리)', sq:'악보' }
   // 악보(sq) = 공백으로 나눈 조각들. 조각 하나 = 한 박(여러 음은 +로 묶어 동시에 누름), '-' = 쉼표, '|' = 마디선.
   //   기타·건반 모드 : 음 이름 E3~D#6 — 게임 화면의 3줄×12칸(고음 1~= · 중음 Q~] · 저음 A~Enter)            예) E4 G#4+B4 - | A3
   //   기타·프렛 모드 : 코드 휠 번호 1~30(페이지당 6칸) + 스트로크 d(다운)/u(업)                              예) 1d 4u 5d | 2
@@ -7,7 +7,7 @@
   //   드럼           : 자유 입력(패드·키 이름)                                                                 예) 킥 스네어 킥+하이햇
   // 배치는 게임 화면(영상)에서 확인한 것만 넣었어요. 드럼은 키 배치를 확인하지 못해 자유 입력으로 열어 두었어요.
   // 입력 방법 3가지(서로 섞어 써도 돼요): ① 입력 패드·코드 휠 버튼 ② 악보 칸에 직접 글자로 ③ 키보드로 바로(게임 키 그대로 누르기, 한글 입력 상태여도 됨).
-  var PL_MAX = 240, PL_DS = 500, PL_ROWS = ['H', 'M', 'L'], PL_RN = { H: '고음', M: '중음', L: '저음' }, PL_WH = 30, PL_CD = 32;   // PL_CD: 악보 공유 코드 자리수(0~9·A~F)
+  var PL_MAX = 240, PL_DS = 500, PL_ROWS = ['H', 'M', 'L'], PL_RN = { H: '고음', M: '중음', L: '저음' }, PL_WH = 30, PL_CD = 32;   // PL_CD: 악보 공유 코드 자리수(영문 알파벳+숫자, 대소문자는 입력한 그대로)
   var PL_IA = { g: '기타', p: '피아노', d: '드럼' }, PL_MD = { k: '건반 모드', f: '프렛 모드' };
   var PL_CHR = ['E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B', 'C', 'C#', 'D', 'D#'];
   var PL_GKEYS = { H: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '='], M: ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', '[', ']'], L: ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', ';', "'", '↵'] };
@@ -101,12 +101,12 @@
     var md = o.md === undefined ? 'k' : o.md; if (md !== 'k' && md !== 'f') return null; if (md === 'f' && ia !== 'g') return null;
     var bp = o.bp === undefined ? 0 : o.bp; if (bp !== 0 && !bdInt(bp, 40, 240)) return null;
     if ((o.sg !== undefined && !bdStr(o.sg, 40)) || (o.tn !== undefined && !bdStr(o.tn, 10)) || (o.ky !== undefined && !bdStr(o.ky, 8))) return null;
-    if (o.cd !== undefined && !(typeof o.cd === 'string' && /^[0-9A-F]{32}$/.test(o.cd))) return null;
+    if (o.cd !== undefined && !(typeof o.cd === 'string' && /^[0-9A-Za-z]{32}$/.test(o.cd))) return null;
     if (typeof o.sq !== 'string' || o.sq.length > 1600) return null;
     var r = plSeq(plKind(ia, md), o.sq); if (r.err || !r.notes) return null;
     return { ia: ia, md: md, sg: o.sg || '', tn: o.tn || '', ky: o.ky || '', bp: bp, cd: o.cd || '', st: r.steps };
   }
-  function plCode(v) { return String(v == null ? '' : v).replace(/[\s-]/g, '').toUpperCase(); }
+  function plCode(v) { return String(v == null ? '' : v).replace(/[\s-]/g, ''); }
   function plPack(o) {
     var x = {}, kind = plKind(o.ia, o.md), r = plSeq(kind, o.sq), sg = o.sg.trim(), tn = o.ia === 'g' ? o.tn.trim() : '', ky = o.ky.trim(), bp = parseInt(o.bp, 10), cd = plCode(o.cd);
     if (o.ia !== 'g') x.ia = o.ia; if (o.ia === 'g' && o.md === 'f') x.md = 'f';
@@ -116,7 +116,7 @@
   }
   function plCheck(o) {
     var bp = o.bp.trim(); if (bp && !(/^\d{2,3}$/.test(bp) && +bp >= 40 && +bp <= 240)) return 'BPM 은 40~240 사이 숫자로 적어 주세요(비워 둬도 돼요).';
-    var cd = plCode(o.cd); if (cd && !/^[0-9A-F]{32}$/.test(cd)) return '악보 공유 코드는 0~9·A~F 로 된 ' + PL_CD + '자리예요(지금 ' + cd.length + '자리). 코드가 없으면 비워 두세요.';
+    var cd = plCode(o.cd); if (cd && !/^[0-9A-Za-z]{32}$/.test(cd)) return '악보 공유 코드는 영문 알파벳과 숫자로 된 ' + PL_CD + '자리예요(지금 ' + cd.length + '자리). 코드가 없으면 비워 두세요.';
     var r = plSeq(plKind(o.ia, o.md), o.sq); if (r.err) return r.err;
     if (!r.notes) return '악보를 한 박 이상 넣어 주세요. 입력 패드·키보드로 바로 입력·악보 칸에 직접 쓰기 중 편한 방법으로 추가할 수 있어요.';
     if (o.sq.length > 1600) return '악보가 너무 길어요. 나눠서 올려 주세요.';
@@ -262,7 +262,7 @@
       (o.ia === 'g' ? '<label class="pt-fl">음색 (선택)<input class="pt-in" data-f="tn" maxlength="10" placeholder="예: 디스토션" value="' + esc(o.tn) + '"></label>' : '') +
       '<label class="pt-fl">조 (선택)<input class="pt-in" data-f="ky" maxlength="8" placeholder="예: C, Am" value="' + esc(o.ky) + '"></label>' +
       '<label class="pt-fl">BPM (선택)<input class="pt-in" data-f="bp" inputmode="numeric" maxlength="3" placeholder="예: 120" value="' + esc(o.bp) + '"></label></div>' +
-      '<label class="pt-fl">악보 공유 코드 (선택) <small>게임에서 복사한 악보 공유 코드(0~9·A~F, 정확히 ' + PL_CD + '자리)가 있다면 붙여 넣어요 · <b id="pf-cdn" class="pf-cdn' + (o.cd.length === PL_CD ? ' ok' : '') + '">' + o.cd.length + ' / ' + PL_CD + '자리</b></small><input class="pt-in pf-cdi" data-f="cd" maxlength="48" autocomplete="off" spellcheck="false" placeholder="예: E02CC72671E24ABA20B24AE632579551" value="' + esc(o.cd) + '"></label>' +
+      '<label class="pt-fl">악보 공유 코드 (선택) <small>게임에서 복사한 악보 공유 코드(영문 알파벳+숫자, 정확히 ' + PL_CD + '자리)가 있다면 붙여 넣어요 · <b id="pf-cdn" class="pf-cdn' + (o.cd.length === PL_CD ? ' ok' : '') + '">' + o.cd.length + ' / ' + PL_CD + '자리</b></small><input class="pt-in pf-cdi" data-f="cd" maxlength="48" autocomplete="off" spellcheck="false" placeholder="예: GYH41TQ5KO8F9NJL66IK7SYYICRI1R6Z" value="' + esc(o.cd) + '"></label>' +
       '<div class="pf-ed"><label class="pt-fl" for="pf-sq">악보 <small id="pf-sqs" role="status">' + plSqInfo(o) + '</small></label>' +
       '<textarea class="pt-ta pf-sq" id="pf-sq" data-f="sq" rows="4" spellcheck="false" autocomplete="off" placeholder="' + esc(kind === 'gk' ? 'E4 G#4+B4 - | A3' : kind === 'gf' ? '1d 4u 5d | 2' : kind === 'p' ? 'M1 M3+M5 H1# | L6b' : '킥 스네어 킥+하이햇') + '">' + esc(o.sq) + '</textarea>' +
       '<p class="bd-yh">' + esc(PL_HINT[kind]) + ' 한 칸 = 한 박, 쉼표는 -, 마디선은 | 예요.</p>';
@@ -282,9 +282,9 @@
     if (f === 'cm') { o.cm = !!t.checked; o.pend = []; return 2; }
     if (f === 'acc') { o.acc = v === '#' || v === 'b' ? v : ''; o.pend = []; return 2; }
     if (f === 'sq') { o.sq = v; plSqShow(o); return 1; }
-    if (f === 'cd') { // 악보 공유 코드: 0~9·A~F 만, 대문자로, 32자리까지만(띄어쓰기·하이픈·그 밖의 글자는 지움)
-      var cl = String(v).replace(/[^0-9A-Fa-f]/g, '').toUpperCase().slice(0, PL_CD);
-      if (cl !== v) { var c0 = typeof t.selectionStart === 'number' ? String(v).slice(0, t.selectionStart).replace(/[^0-9A-Fa-f]/g, '').length : -1; t.value = cl; if (c0 >= 0 && t.setSelectionRange) { try { t.setSelectionRange(Math.min(c0, cl.length), Math.min(c0, cl.length)); } catch (e) {} } }
+    if (f === 'cd') { // 악보 공유 코드: 영문 알파벳·숫자만, 32자리까지만(띄어쓰기·하이픈·그 밖의 글자는 지움, 대소문자는 그대로)
+      var cl = String(v).replace(/[^0-9A-Za-z]/g, '').slice(0, PL_CD);
+      if (cl !== v) { var c0 = typeof t.selectionStart === 'number' ? String(v).slice(0, t.selectionStart).replace(/[^0-9A-Za-z]/g, '').length : -1; t.value = cl; if (c0 >= 0 && t.setSelectionRange) { try { t.setSelectionRange(Math.min(c0, cl.length), Math.min(c0, cl.length)); } catch (e) {} } }
       o.cd = cl; plCdShow(o); return 1;
     }
     if (f === 'sg' || f === 'tn' || f === 'ky' || f === 'bp' || f === 'kq') { o[f] = v; return 1; }
@@ -327,6 +327,6 @@
     lead: '게임 안에서 <b>기타·피아노·드럼</b>으로 연주한 악보를 올려 보세요. 기타는 <b>건반 모드</b>(3줄×12칸)와 <b>프렛 모드</b>(코드 휠)를, 피아노는 3줄×7음 배치를 게임 화면 그대로 입력할 수 있어요. <b>버튼으로 누르거나, 키보드를 게임처럼 직접 치거나, 글자로 써 넣어도</b> 돼요. 내가 올린 <b>연주 영상(유튜브 링크)</b>도 붙여 모두와 공유할 수 있고, <b>추천</b>을 많이 받은 글이 위로 올라가요.',
     newBtn: '악보 올리기', newTitle: '연주 악보 올리기', editTitle: '연주 악보 수정', tiPh: '예: God Knows… 건반 모드', dsLabel: '설명 · 연주 팁', dsPh: '악보를 어떻게 넣었는지, 연주 방법, 난이도, 필요한 음색 등을 적어 주세요.',
     jail: '추천이 낮아 가려진 악보예요. 눌러서 보기', empty: '아직 올라온 악보가 없어요. 첫 악보를 올려 보세요!', emptyFilter: '조건에 맞는 악보가 없어요. 분류를 바꿔 보세요.', fltLabel: '분류별 보기',
-    flt: [{ k: 'all', t: '전체' }, { k: 'g', t: '기타', f: function (p) { return p.ia === 'g'; } }, { k: 'p', t: '피아노', f: function (p) { return p.ia === 'p'; } }, { k: 'd', t: '드럼', f: function (p) { return p.ia === 'd'; } }, { k: 'vid', t: '영상 있음', f: function (p) { return p.y.length > 0; } }],
+    flt: [{ k: 'all', t: '전체' }, { k: 'g', t: '기타', f: function (p) { return p.ia === 'g'; } }, { k: 'p', t: '피아노', f: function (p) { return p.ia === 'p'; } }, { k: 'd', t: '드럼', f: function (p) { return p.ia === 'd'; } }, { k: 'vid', t: '영상 있음', x: true, f: function (p) { return p.y.length > 0; } }],
     parse: plParse, pack: plPack, check: plCheck, blank: plBlank, form: plForm, input: plInput, act: plAct, badge: plBadge, body: plBody
   });

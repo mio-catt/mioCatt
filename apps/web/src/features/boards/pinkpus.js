@@ -98,7 +98,7 @@
     lead: '「핑크퍼스를 털어라」의 <b>파밍 루트</b>를 올려 보세요. <b>최대 4명의 파티 구성</b>과 어디를 어떤 순서로 도는지, 한 판에 걸리는 시간과 폰즈·발바닥 코인 예상 수익, 탈출 지점과 주의할 점을 적고, 공략 <b>영상(유튜브 링크)</b>도 붙일 수 있어요. <b>추천</b>을 많이 받은 루트가 위로 올라가고, 정렬을 바꿔 <b>수익순·빠른순</b>으로도 볼 수 있어요.',
     newBtn: '루트 올리기', newTitle: '파밍 루트 올리기', editTitle: '파밍 루트 수정', tiPh: '예: 8분 컷 폰즈 루트', dsLabel: '설명 · 팁', dsPh: '이 루트를 고른 이유, 필요한 캐릭터·장비, 변수와 대처법을 적어 주세요.',
     jail: '추천이 낮아 가려진 루트예요. 눌러서 보기', empty: '아직 올라온 루트가 없어요. 첫 파밍 루트를 올려 보세요!', emptyFilter: '조건에 맞는 루트가 없어요. 분류를 바꿔 보세요.', fltLabel: '분류별 보기',
-    flt: [{ k: 'all', t: '전체' }, { k: 'full', t: '4인 파티', f: function (p) { return p.pt.length === 4; } }, { k: 'few', t: '1~3인', f: function (p) { return p.pt.length > 0 && p.pt.length < 4; } }, { k: 'vid', t: '영상 있음', f: function (p) { return p.y.length > 0; } }, { k: 'fast', t: '10분 이내', f: function (p) { return p.mn > 0 && p.mn <= 10; } }],
+    flt: [{ k: 'all', t: '전체' }, { k: 'full', t: '4인 파티', f: function (p) { return p.pt.length === 4; } }, { k: 'few', t: '1~3인', f: function (p) { return p.pt.length > 0 && p.pt.length < 4; } }, { k: 'vid', t: '영상 있음', x: true, f: function (p) { return p.y.length > 0; } }, { k: 'fast', t: '10분 이내', x: true, f: function (p) { return p.mn > 0 && p.mn <= 10; } }],
     xs: [{ k: 'fz', t: '수익순', cmp: function (a, b) { return b.fz - a.fz; } }, { k: 'rate', t: '분당 수익순', cmp: function (a, b) { return ppRate(b) - ppRate(a); } }, { k: 'mn', t: '빠른순', cmp: function (a, b) { return (a.mn || 9999) - (b.mn || 9999); } }],
     parse: ppParse, pack: ppPack, check: ppCheck, blank: ppBlank, form: ppForm, input: ppInput, act: ppAct, badge: ppBadge, body: ppBody
   });

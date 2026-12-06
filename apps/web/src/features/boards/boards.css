@@ -48,6 +48,7 @@
 .pf-wb { padding: 8px 0 6px; } .pf-wb b { font-size: 1rem; }
 .pf-pv { display: grid; gap: 4px; padding: 8px 10px; border: 1px dashed var(--line); border-radius: 12px; } .pf-pvh { font-size: .74rem; font-weight: 800; color: var(--muted); }
 .pf-pv .pf-cs { margin: 0; max-height: 14em; overflow: auto; }
+.pt-chips .gal-chip.fx { border-style: dashed; } .pt-chips .gal-chip.fx.on { border-style: solid; } .pt-chips .gal-chip.fx.on::before { content: "✓ "; }   /* 함께 고를 수 있는 추가 조건(영상 있음 등) */
 .pf-kb { display: block; padding: 10px 12px; border: 1px dashed var(--line); border-radius: 12px; background: var(--surface2); color: var(--muted); font-size: .86rem; cursor: text; } .pf-kb b { color: var(--ink); }
 .pf-kb:hover { border-color: var(--accent); } .pf-kb:focus { outline: 2px solid var(--accent); outline-offset: 1px; border-style: solid; border-color: var(--accent); color: var(--ink); }
 .pf-kb .pf-kb-on { display: none; } .pf-kb:focus .pf-kb-on { display: block; } .pf-kb:focus .pf-kb-off { display: none; }

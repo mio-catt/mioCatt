@@ -67,13 +67,13 @@ test('게임 키 빠른 입력: 기타는 1~= · Q~] · A~↵, 피아노는 Q~U 
 
 test('연주 글: 저장 JSON 은 기본값을 빼 작고, 다시 읽으면 같은 악보가 된다(악기별)', () => {
   const c = load(), B = c.PLAY, base = () => { const o = c.bdBlank(B, null); o.ti = ' 테스트 곡 '; return o; };
-  let o = base(); o.sg = '곡 – 가수'; o.tn = '디스토션'; o.ky = 'C'; o.bp = '120'; o.cd = ' 3e056cd4-4779 db8e7d4e6fa6aa8add2d '; o.sq = 'e4  g#4+b4 - | a3';
+  let o = base(); o.sg = '곡 – 가수'; o.tn = '디스토션'; o.ky = 'C'; o.bp = '120'; o.cd = ' Gyh41tq5-KO8F9NJL 66ik7syy ICRI1R6Z '; o.sq = 'e4  g#4+b4 - | a3';
   o.y[0].u = 'https://youtu.be/dQw4w9WgXcQ'; o.y[0].l = '내 연주'; o.y[1].u = '   ';
   assert.equal(B.check(o), '');
   let x = c.bdPack(B, o);
-  assert.deepEqual(plain(x), { v: 1, ti: '테스트 곡', ds: '', y: [['dQw4w9WgXcQ', '내 연주']], sg: '곡 – 가수', tn: '디스토션', ky: 'C', bp: 120, cd: '3E056CD44779DB8E7D4E6FA6AA8ADD2D', sq: 'E4 G#4+B4 - | A3' }, '기타 건반은 ia·md 를 저장하지 않음');
+  assert.deepEqual(plain(x), { v: 1, ti: '테스트 곡', ds: '', y: [['dQw4w9WgXcQ', '내 연주']], sg: '곡 – 가수', tn: '디스토션', ky: 'C', bp: 120, cd: 'Gyh41tq5KO8F9NJL66ik7syyICRI1R6Z', sq: 'E4 G#4+B4 - | A3' }, '기타 건반은 ia·md 를 저장하지 않음');
   let p = c.bdParse(B, JSON.stringify(x));
-  assert.equal(p.ia, 'g'); assert.equal(p.md, 'k'); assert.equal(p.bp, 120); assert.equal(p.cd, '3E056CD44779DB8E7D4E6FA6AA8ADD2D'); assert.equal(c.plJoin(p.st), 'E4 G#4+B4 - | A3');
+  assert.equal(p.ia, 'g'); assert.equal(p.md, 'k'); assert.equal(p.bp, 120); assert.equal(p.cd, 'Gyh41tq5KO8F9NJL66ik7syyICRI1R6Z', '영문 대소문자는 그대로'); assert.equal(c.plJoin(p.st), 'E4 G#4+B4 - | A3');
   const back = c.bdBlank(B, p); back.id = 'x'; assert.equal(JSON.stringify(c.bdPack(B, back)), JSON.stringify(x), '수정: 읽어 온 글 → 입력 상태 → 다시 저장해도 같다');
   o = base(); o.ia = 'g'; o.md = 'f'; o.tn = '클린'; o.sq = '1d 4u 5d | 2'; x = c.bdPack(B, o); assert.equal(x.md, 'f'); assert.equal(x.ia, undefined); p = c.bdParse(B, JSON.stringify(x)); assert.equal(p.md, 'f');
   o = base(); o.ia = 'p'; o.md = 'f'; o.tn = '무시됨'; o.sq = 'M1 M3+M5 H1#'; x = c.bdPack(B, o); assert.equal(x.ia, 'p'); assert.equal(x.md, undefined, '피아노는 연주 방식이 없음'); assert.equal(x.tn, undefined, '음색은 기타만');
@@ -83,9 +83,9 @@ test('연주 글: 저장 JSON 은 기본값을 빼 작고, 다시 읽으면 같�
 
 test('연주 글: 규칙에 어긋나는 저장본은 통째로 거부한다', () => {
   const c = load(), B = c.PLAY, good = { v: 1, ti: 't', ds: '', sq: 'E4' };
-  assert.ok(parseTxt(c, B, good), '최소 글은 통과'); assert.ok(parseTxt(c, B, { ...good, ia: 'p', sq: 'M1' })); assert.ok(parseTxt(c, B, { ...good, md: 'f', sq: '1d' }));
+  assert.ok(parseTxt(c, B, good), '최소 글은 통과'); assert.ok(parseTxt(c, B, { ...good, cd: 'Gyh41tq5KO8F9NJL66ik7syyICRI1R6Z' }), '영문 대소문자+숫자 32자리는 통과'); assert.ok(parseTxt(c, B, { ...good, cd: 'D11B36E44F9A1B925C13FBA141C323BD' }), '16진수 모양도 통과'); assert.ok(parseTxt(c, B, { ...good, ia: 'p', sq: 'M1' })); assert.ok(parseTxt(c, B, { ...good, md: 'f', sq: '1d' }));
   const bad = [{ ia: 'x' }, { ia: 'p' }, { ia: 'g', md: 'z' }, { ia: 'p', md: 'f', sq: 'M1' }, { sq: '' }, { sq: 5 }, { sq: '- -' }, { sq: 'E2' }, { sq: 'E4+E4' }, { sq: 'E4 '.repeat(500) }, { bp: 10 }, { bp: 300 }, { bp: 1.5 },
-    { sg: 'x'.repeat(41) }, { tn: 'x'.repeat(11) }, { ky: 'x'.repeat(9) }, { cd: 'abc' }, { cd: '3e056cd44779db8e7d4e6fa6aa8add2d' }, { cd: 'G'.repeat(32) }, { cd: 5 },
+    { sg: 'x'.repeat(41) }, { tn: 'x'.repeat(11) }, { ky: 'x'.repeat(9) }, { cd: 'abc' }, { cd: 'a'.repeat(31) }, { cd: 'a'.repeat(33) }, { cd: 'ab-d'.repeat(8) }, { cd: 'é'.repeat(32) }, { cd: 5 },
     { y: 'abc' }, { y: [['short', 'x']] }, { y: [['dQw4w9WgXcQ'], 5] }, { y: [['dQw4w9WgXcQ', ''], ['aaaaaaaaaaa', ''], ['bbbbbbbbbbb', '']] }];
   for (const b of bad) assert.equal(parseTxt(c, B, { ...good, ...b }), null, JSON.stringify(b).slice(0, 60));
   assert.equal(c.bdParse(B, 'not json'), null); assert.equal(c.bdParse(B, null), null); assert.equal(c.bdParse(B, '[1]'), null); assert.equal(c.bdParse(B, '"x"'), null);
@@ -95,7 +95,7 @@ test('연주 글: 입력 확인 — BPM·악보 코드·악보 오류·빈 악�
   const c = load(), B = c.PLAY, mk = () => { const o = c.bdBlank(B, null); o.sq = 'E4 G4'; return o; };
   assert.equal(B.check(mk()), '');
   const a = mk(); a.bp = '30'; assert.match(B.check(a), /BPM/); a.bp = 'abc'; assert.match(B.check(a), /BPM/); a.bp = '240'; assert.equal(B.check(a), '');
-  a.cd = 'xyz'; assert.match(B.check(a), /32자리/); a.cd = '3E056CD44779DB8E7D4E6FA6AA8ADD2D'; assert.equal(B.check(a), '');
+  a.cd = 'xyz'; assert.match(B.check(a), /32자리/); a.cd = 'Gyh41tq5KO8F9NJL66ik7syyICRI1R6Z'; assert.equal(B.check(a), '');
   assert.match(B.check(c.bdBlank(B, null)), /한 박 이상/); const r = mk(); r.sq = '- - |'; assert.match(B.check(r), /한 박 이상/);
   const z = mk(); z.sq = 'E4 Q9'; assert.match(B.check(z), /쓸 수 없는 글자/); z.ia = 'p'; z.sq = 'E4'; assert.match(B.check(z), /쓸 수 없는 글자/, '악기를 바꾸면 그 악기 규칙으로 확인');
 });
@@ -125,8 +125,8 @@ test('연주 글: 화면 표시는 글자를 이스케이프하고 악기별 악
   assert.match(html, /<b>G#4<\/b><i>T<\/i>/, '음 이름과 게임 키'); assert.ok(html.indexOf('>B4<') < html.indexOf('>G#4<'), '화면에는 화음의 높은 음이 위'); assert.match(html, /pf-bar/); assert.match(html, /pf-rest/); assert.match(html, /기타 · 건반 모드/);
   const gf = { ...base, ia: 'g', md: 'f', bp: 100, st: plain(c.plSeq('gf', '1d 7u 30')).steps };
   html = B.body(gf) + B.badge(gf); assert.match(html, /<b>VII<\/b><i>↑<\/i><small>2쪽 1번<\/small>/); assert.match(html, /<b>XXX<\/b><i>·<\/i>/); assert.match(html, /프렛 모드 · 100 BPM/);
-  const pi = { ...base, ia: 'p', md: 'k', cd: '3E056CD44779DB8E7D4E6FA6AA8ADD2D', st: plain(c.plSeq('p', 'M1 H3#+L7b')).steps };
-  html = B.body(pi) + B.badge(pi); assert.match(html, /pf-pd rH"><b>♯3<\/b><i>E<\/i>/, '고음 줄: 위 점 + 올림표 + 키 E'); assert.match(html, /pf-pd rL"><b>♭7<\/b><i>M<\/i>/); assert.match(html, /data-act="copy" data-t="3E056CD44779DB8E7D4E6FA6AA8ADD2D"/); assert.match(html, /피아노/); assert.doesNotMatch(html, /프렛 모드|건반 모드/);
+  const pi = { ...base, ia: 'p', md: 'k', cd: 'Gyh41tq5KO8F9NJL66ik7syyICRI1R6Z', st: plain(c.plSeq('p', 'M1 H3#+L7b')).steps };
+  html = B.body(pi) + B.badge(pi); assert.match(html, /pf-pd rH"><b>♯3<\/b><i>E<\/i>/, '고음 줄: 위 점 + 올림표 + 키 E'); assert.match(html, /pf-pd rL"><b>♭7<\/b><i>M<\/i>/); assert.match(html, /data-act="copy" data-t="Gyh41tq5KO8F9NJL66ik7syyICRI1R6Z"/); assert.match(html, /피아노/); assert.doesNotMatch(html, /프렛 모드|건반 모드/);
   const dr = { ...base, ia: 'd', md: 'k', st: plain(c.plSeq('d', '킥 ' + 'a<b' + '+하이햇')).steps };
   html = B.body(dr); assert.ok(!html.includes('<b>a<b'), '드럼 자유 입력도 이스케이프'); assert.match(html, /하이햇/);
 });
@@ -137,6 +137,7 @@ test('연주 분류별 보기: 전체·기타·피아노·드럼·영상 있음 
   const by = k => B.flt.find(f => f.k === k).f;
   assert.deepEqual([mk('g'), mk('p'), mk('d')].map(by('g')), [true, false, false]); assert.deepEqual([mk('g'), mk('p'), mk('d')].map(by('p')), [false, true, false]); assert.deepEqual([mk('g'), mk('p'), mk('d')].map(by('d')), [false, false, true]);
   assert.equal(by('vid')({ y: [['a']] }), true); assert.equal(by('vid')({ y: [] }), false);
+  assert.deepEqual(plain(B.flt.map(f => !!f.x)), [false, false, false, false, true], '영상 있음만 다른 칩과 함께 고르는 추가 조건');
 });
 
 test('유튜브 링크: 주소 형식·ID 만 받고 그 밖(스크립트 주소·짧은 글자)은 거부한다', () => {
@@ -193,6 +194,7 @@ test('핑크퍼스 입력·분류별 보기: 칸마다 캐릭터·역할이 들�
   const by = k => B.flt.find(f => f.k === k).f, m = n => ({ pt: new Array(n).fill(['a', '']), y: [], mn: 0 });
   assert.deepEqual([0, 1, 3, 4].map(n => by('full')(m(n))), [false, false, false, true]); assert.deepEqual([0, 1, 3, 4].map(n => by('few')(m(n))), [false, true, true, false]);
   assert.equal(by('vid')({ y: [['a']] }), true); assert.equal(by('vid')({ y: [] }), false); assert.deepEqual([0, 5, 10, 11].map(mn => by('fast')({ mn })), [false, true, true, false]);
+  assert.deepEqual(plain(B.flt.map(f => !!f.x)), [false, false, false, true, true], '영상 있음·10분 이내는 함께 고를 수 있는 추가 조건');
 });
 
 test('용량: 글자·악보를 가득 채워도 UTF-8 2900바이트 안에 들어오는지 미리 알려 준다(넘으면 meter 가 over)', () => {
@@ -321,17 +323,76 @@ test('키보드로 바로 입력: 최대 240박·드럼 제외·입력 상자 �
 });
 
 // ── 악보 공유 코드(사용자 요청: 이름 변경 · 32자리 제한 · 임의 예시 코드) ──
-test('악보 공유 코드: 0~9·A~F 32자리까지만 받고(대문자로), 자리수를 보여 주며, 이름·예시가 바뀌었다', () => {
-  const c = load(), B = c.PLAY, code = 'D11B36E44F9A1B925C13FBA141C323BD';
-  assert.equal(code.length, 32, '사용자가 알려 준 코드는 32자리'); assert.equal(c.PL_CD, 32);
+test('악보 공유 코드: 영문 알파벳+숫자 32자리까지만 받고(대소문자 그대로), 자리수를 보여 주며, 이름·예시가 바뀌었다', () => {
+  const c = load(), B = c.PLAY, code = 'D11B36E44F9A1B925C13FBA141C323BD', mix = 'Gyh41tq5KO8F9NJL66ik7syyICRI1R6Z';
+  assert.equal(code.length, 32, '사용자가 알려 준 코드는 32자리'); assert.equal(mix.length, 32); assert.equal(c.PL_CD, 32);
   const o = c.plBlank(), mk = v => ({ value: v, getAttribute: () => 'cd' });
-  let t = mk('d11b-36e4 4f9a1b92 5c13fba1 41c323bd'); assert.equal(c.plInput(o, t), 1); assert.equal(o.cd, code, '띄어쓰기·하이픈은 지우고 대문자로'); assert.equal(t.value, code, '입력칸도 바로 고쳐 줌'); assert.equal(c.$('pf-cdn').textContent, '32 / 32자리');
-  t = mk(code + 'FFFF'); c.plInput(o, t); assert.equal(o.cd, code, '33번째부터는 받지 않음'); assert.equal(t.value, code);
-  t = mk('ZZ12xyz'); c.plInput(o, t); assert.equal(o.cd, '12', '0~9·A~F 가 아닌 글자는 받지 않음'); assert.equal(c.$('pf-cdn').textContent, '2 / 32자리');
-  const a = c.bdBlank(B, null); a.sq = 'E4 G4'; a.cd = code; assert.equal(B.check(a), ''); a.cd = code.slice(0, 31); assert.match(B.check(a), /악보 공유 코드는.*32자리.*지금 31자리/); a.cd = code + '0'; assert.match(B.check(a), /32자리/, '길어도 거부');
-  const f = B.form(c.plBlank()); assert.match(f, /악보 공유 코드 \(선택\)/); assert.doesNotMatch(f, /게임 악보 코드/); assert.match(f, /id="pf-cdn"[^>]*>0 \/ 32자리/);
-  const ph = /data-f="cd"[^>]*placeholder="예: ([0-9A-F]+)"/.exec(f); assert.ok(ph, '예시 코드'); assert.equal(ph[1].length, 32, '예시도 32자리'); assert.notEqual(ph[1], code, '사용자의 코드를 예시로 쓰지 않음'); assert.notEqual(ph[1], '3E056CD44779DB8E7D4E6FA6AA8ADD2D', '이전 예시와 다른 임의 값');
-  const pi = { ia: 'g', md: 'k', sg: '', tn: '', ky: '', bp: 0, cd: code, st: [{ k: 'n', t: ['E4'] }], ti: 'x', ds: '', y: [] };
-  assert.match(B.body(pi), /악보 공유 코드<\/b>/); assert.doesNotMatch(B.body(pi), /<b>악보 코드<\/b>/);
-  const e = c.plBlank({ ia: 'g', md: 'k', sg: '', tn: '', ky: '', bp: 0, cd: code, st: [{ k: 'n', t: ['E4'] }] }); assert.match(B.form(e), /32 \/ 32자리/); assert.match(B.form(e), /pf-cdn ok/);
+  let t = mk('Gyh4-1tq5 KO8F9NJL 66ik7syy ICRI1R6Z'); assert.equal(c.plInput(o, t), 1); assert.equal(o.cd, mix, '띄어쓰기·하이픈은 지우고 대소문자는 그대로'); assert.equal(t.value, mix, '입력칸도 바로 고쳐 줌'); assert.equal(c.$('pf-cdn').textContent, '32 / 32자리');
+  t = mk(mix + 'ffff'); c.plInput(o, t); assert.equal(o.cd, mix, '33번째부터는 받지 않음'); assert.equal(t.value, mix);
+  t = mk('ZZ12xyz'); c.plInput(o, t); assert.equal(o.cd, 'ZZ12xyz', '0~9·A~F 밖의 영문(G~Z, 소문자)도 받음'); assert.equal(c.$('pf-cdn').textContent, '7 / 32자리');
+  t = mk('ab_c#d 한글!e'); c.plInput(o, t); assert.equal(o.cd, 'abcde', '영문·숫자가 아닌 글자는 받지 않음'); assert.equal(c.$('pf-cdn').textContent, '5 / 32자리');
+  const a = c.bdBlank(B, null); a.sq = 'E4 G4'; a.cd = code; assert.equal(B.check(a), '', '16진수 모양 코드도 그대로 통과'); a.cd = mix; assert.equal(B.check(a), ''); a.cd = mix.slice(0, 31); assert.match(B.check(a), /악보 공유 코드는.*영문 알파벳과 숫자.*32자리.*지금 31자리/); a.cd = mix + '0'; assert.match(B.check(a), /32자리/, '길어도 거부'); a.cd = mix.slice(0, 31) + '_'; assert.match(B.check(a), /32자리/, '기호가 섞이면 거부');
+  const f = B.form(c.plBlank()); assert.match(f, /악보 공유 코드 \(선택\)/); assert.match(f, /영문 알파벳\+숫자/); assert.doesNotMatch(f, /게임 악보 코드/); assert.match(f, /id="pf-cdn"[^>]*>0 \/ 32자리/);
+  const ph = /data-f="cd"[^>]*placeholder="예: ([0-9A-Za-z]+)"/.exec(f); assert.ok(ph, '예시 코드'); assert.equal(ph[1].length, 32, '예시도 32자리'); assert.match(ph[1], /[G-Z]/, '16진수(A~F)가 아니라 영문+숫자 조합'); assert.match(ph[1], /[0-9]/); assert.notEqual(ph[1], code, '사용자의 코드를 예시로 쓰지 않음'); assert.notEqual(ph[1], '3E056CD44779DB8E7D4E6FA6AA8ADD2D', '이전 예시와 다른 임의 값');
+  const pi = { ia: 'g', md: 'k', sg: '', tn: '', ky: '', bp: 0, cd: mix, st: [{ k: 'n', t: ['E4'] }], ti: 'x', ds: '', y: [] };
+  assert.match(B.body(pi), /악보 공유 코드<\/b>/); assert.match(B.body(pi), new RegExp(mix)); assert.doesNotMatch(B.body(pi), /<b>악보 코드<\/b>/);
+  const e = c.plBlank({ ia: 'g', md: 'k', sg: '', tn: '', ky: '', bp: 0, cd: mix, st: [{ k: 'n', t: ['E4'] }] }); assert.match(B.form(e), /32 \/ 32자리/); assert.match(B.form(e), /pf-cdn ok/);
+});
+
+// ── 분류 칩: '영상 있음' 은 기타/피아노/드럼과 함께 고른다(사용자 요청) ──
+// 칩(분류)·목록 그리기·링크로 온 글 보이기를 실제 bdList/클릭 처리로 확인해요.
+async function chipRig(B0, posts) {
+  const E = {}, mkEl = id => { const e = el(); e.id = id; e.ls = {}; e.addEventListener = (t, f) => { e.ls[t] = f; }; return e; };
+  const $ = id => (E[id] || (E[id] = mkEl(id)));
+  const c = load({ $, cmOpen: async it => it.txt }), B = c[B0];
+  const chip = f => { const b = el(); b.cls = new Set(); b.aria = ''; b.getAttribute = n => (n === 'data-f' ? f.k : null); b.classList = { toggle: (n, on) => { on ? b.cls.add(n) : b.cls.delete(n); }, add() {}, remove() {}, contains: n => b.cls.has(n) }; b.setAttribute = (n, v) => { if (n === 'aria-pressed') b.aria = String(v); }; return b; };
+  const btns = B.flt.map(chip), flt = $(B.key + '-flt'); flt.children = btns; flt.querySelector = s => btns[B.flt.findIndex(f => s === '[data-f="' + f.k + '"]')] || null;
+  $(B.key + '-srt').children = []; $(B.view).hidden = false;
+  B.S.ready = true; B.S.sort = 'new';
+  c.CM.cache[B.id] = posts.map((p, i) => ({ i: p.id, k: B.id, u: 'u' + i, t: 100 - i, txt: JSON.stringify(p.o), up: [], dn: [] }));
+  const list = $(B.key + '-list'), sum = $(B.key + '-sum');
+  const tick = () => new Promise(r => setTimeout(r, 5));
+  const click = async k => { E[B.box].ls.click({ target: { closest: () => ({ getAttribute: n => ({ 'data-act': 'flt', 'data-f': k })[n] ?? null }) } }); await tick(); };
+  const shown = () => plain([...list.innerHTML.matchAll(/data-i="([^"]+)"/g)].map(m => m[1]).filter((v, i, a) => a.indexOf(v) === i && posts.some(p => p.id === v)));
+  const on = () => plain(B.flt.filter((f, i) => btns[i].cls.has('on')).map(f => f.k)), pressed = () => plain(btns.map(b => b.aria));
+  const counts = () => plain(btns.map(b => +/pt-n">(\d+)</.exec(b.innerHTML)[1]));
+  c.bdList(B); await tick();
+  return { c, B, S: B.S, click, shown, on, pressed, counts, sum: () => sum.innerHTML, tick };
+}
+const Y = [['dQw4w9WgXcQ', 'x']];
+
+test('연주 분류 칩: 영상 있음 + 기타/피아노/드럼을 함께 고르면 둘 다 만족하는 글만(켜고 끄기, 칩 숫자·요약 포함)', async () => {
+  const mk = (id, ia, vid) => ({ id, o: { v: 1, ti: 't' + id, ds: '', sq: ia === 'p' ? 'M1' : ia === 'd' ? '킥' : 'E4', ...(ia === 'g' ? {} : { ia }), ...(vid ? { y: Y } : {}) } });
+  const r = await chipRig('PLAY', [mk('a', 'g', 1), mk('b', 'g', 0), mk('c', 'p', 1), mk('d', 'd', 0), mk('e', 'd', 1)]);
+  assert.deepEqual(r.shown(), ['a', 'b', 'c', 'd', 'e']); assert.deepEqual(r.on(), ['all']); assert.deepEqual(r.counts(), [5, 2, 1, 2, 3], '전체·기타·피아노·드럼·영상 있음');
+  await r.click('g'); assert.deepEqual(r.shown(), ['a', 'b']); assert.deepEqual(r.on(), ['g']); assert.equal(r.counts()[4], 1, '영상 있음 칩 숫자 = 기타 중 영상 있는 글');
+  await r.click('vid'); assert.deepEqual(r.shown(), ['a'], '기타 + 영상 있음 = 둘 다 만족'); assert.deepEqual(r.on(), ['g', 'vid'], '두 칩이 함께 눌려 있음'); assert.deepEqual(r.pressed(), ['false', 'true', 'false', 'false', 'true']);
+  assert.deepEqual(r.counts(), [3, 1, 1, 1, 1], '칩 숫자는 영상 있음을 켠 채로 센 글 수'); assert.match(r.sum(), /올라온 글 <b>5개<\/b> · 지금 보기 <b>1개<\/b>/);
+  await r.click('d'); assert.deepEqual(r.shown(), ['e'], '악기만 바꿔도 영상 있음은 그대로'); assert.deepEqual(r.on(), ['d', 'vid']);
+  await r.click('p'); assert.deepEqual(r.shown(), ['c']);
+  await r.click('vid'); assert.deepEqual(r.shown(), ['c'], '피아노는 1개뿐'); assert.deepEqual(r.on(), ['p']); await r.click('d'); assert.deepEqual(r.shown(), ['d', 'e'], '영상 있음을 끄면 드럼 전체');
+  await r.click('vid'); await r.click('all'); assert.deepEqual(r.shown(), ['a', 'c', 'e'], '전체 + 영상 있음 = 영상 있는 글 모두'); assert.deepEqual(r.on(), ['all', 'vid']);
+  assert.match(r.sum(), /지금 보기 <b>3개<\/b>/, '영상 있음만 켜도 지금 보기 개수를 보여 줌'); await r.click('vid'); assert.deepEqual(r.on(), ['all']); assert.doesNotMatch(r.sum(), /지금 보기/);
+  assert.equal(r.S.fx.vid, false);
+});
+
+test('연주 분류 칩: 링크로 온 글이 영상 있음 조건에 가려져 있으면 분류와 추가 조건을 풀어서 보여 준다', async () => {
+  const mk = (id, ia, vid) => ({ id, o: { v: 1, ti: 't' + id, ds: '', sq: 'E4', ...(ia === 'g' ? {} : { ia: 'd', sq: '킥' }), ...(vid ? { y: Y } : {}) } });
+  const r = await chipRig('PLAY', [mk('a', 'g', 1), mk('b', 'g', 0), mk('c', 'd', 1)]);
+  await r.click('g'); await r.click('vid'); assert.deepEqual(r.shown(), ['a']);
+  r.S.focus = 'b'; r.c.bdList(r.B); await r.tick();
+  assert.deepEqual(r.on(), ['all'], '분류를 전체로'); assert.equal(r.S.fx.vid, undefined, '영상 있음도 꺼짐'); assert.deepEqual(r.shown(), ['a', 'b', 'c']);
+  r.S.focus = ''; await r.click('vid'); r.S.focus = 'a'; r.c.bdList(r.B); await r.tick(); assert.deepEqual(r.on(), ['all', 'vid'], '보이는 글이면 조건을 그대로 둠'); assert.deepEqual(r.shown(), ['a', 'c']);
+});
+
+test('핑크퍼스 분류 칩: 4인 파티/1~3인 + 영상 있음 + 10분 이내를 함께 고른다', async () => {
+  const ids = ['p01', 'p02', 'p03', 'p04'], mk = (id, n, vid, mn) => ({ id, o: { v: 1, ti: 't' + id, ds: '', st: [['A']], pt: ids.slice(0, n).map(x => [x]), ...(vid ? { y: Y } : {}), ...(mn ? { mn } : {}) } });
+  const r = await chipRig('PINKPUS', [mk('a', 4, 1, 8), mk('b', 4, 0, 5), mk('c', 2, 1, 20), mk('d', 2, 0, 0), mk('e', 3, 1, 9)]);
+  assert.deepEqual(plain(r.B.flt.map(f => f.k)), ['all', 'full', 'few', 'vid', 'fast']); assert.deepEqual(r.counts(), [5, 2, 3, 3, 3], '전체·4인·1~3인·영상 있음·10분 이내');
+  await r.click('full'); assert.deepEqual(r.shown(), ['a', 'b']); await r.click('vid'); assert.deepEqual(r.shown(), ['a'], '4인 파티 + 영상 있음'); assert.deepEqual(r.on(), ['full', 'vid']);
+  await r.click('fast'); assert.deepEqual(r.shown(), ['a'], '4인 파티 + 영상 있음 + 10분 이내'); assert.deepEqual(r.on(), ['full', 'vid', 'fast']); assert.deepEqual(r.counts(), [2, 1, 1, 1, 1], '전체 칩 숫자 = 영상 있음 + 10분 이내인 글(a·e)');
+  await r.click('few'); assert.deepEqual(r.shown(), ['e'], '분류를 바꿔도 추가 조건 두 개는 그대로'); assert.deepEqual(r.on(), ['few', 'vid', 'fast']);
+  await r.click('vid'); assert.deepEqual(r.shown(), ['e'], '10분 이내만 남음(c 는 20분)'); assert.deepEqual(r.on(), ['few', 'fast']);
+  await r.click('fast'); await r.click('few'); assert.deepEqual(r.shown(), ['c', 'd', 'e']); assert.deepEqual(r.on(), ['few']);
+  await r.click('fast'); await r.click('vid'); await r.click('full'); await r.click('few'); await r.click('all'); assert.deepEqual(r.shown(), ['a', 'e'], '영상 있음 + 10분 이내(전체 중)');
 });
