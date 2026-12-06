@@ -2256,6 +2256,14 @@ input, select, textarea { font-size: max(16px, 1em); }
     }
     var skc = store.filter(function (x) { return x.id === awCur(); })[0]; if (skc) skUpdate(skc);
   }
+  // ── 스킬 수치 계산(순수 함수) ── 배열이면 레벨 칸, {base, step, dec, unit} 이면 레벨에 따른 값. DOM 을 모르고 문자열만 돌려줘요.
+  function skVal(v, lv) {
+    var x;
+    if (Array.isArray(v)) x = v[Math.min(lv, v.length) - 1];
+    else if (v && typeof v === 'object') { x = (+v.base || 0) + (+v.step || 0) * (lv - 1); var d = v.dec != null ? +v.dec : ((String(v.step || '').split('.')[1] || '').length); x = x.toFixed(d); x = String(x) + (v.unit || ''); return x; }
+    else x = v;
+    return x == null ? '' : String(x);
+  }
   // ── 스킬 (각성 위) ──
   // 캐릭터 데이터 항목(모두 선택): skills = { normal / bile / ult / support / support2 / support3(서포트 최대 3개) / city / city2(도시 스킬 최대 2개): { name: '스킬명', text: '설명 {1}은 레벨에 따라 바뀝니다 {2}', vals: [ {base: 100, step: 10, unit: '%'}, [1, 2, 3, ...레벨별 배열] ], max: 10 } }
   // {1}, {2}… 자리에 vals 의 1번째, 2번째 값(현재 레벨 기준)이 들어갑니다. 기본 최고 레벨은 10(도시 스킬은 5)이고 시작은 Lv.1입니다.
@@ -2276,13 +2284,6 @@ input, select, textarea { font-size: max(16px, 1em); }
   var skState = {}, skLast = '', skOpen = {};
   function skBonus(id) { return awN(awGet(id)) >= 3 ? 1 : 0; } // 공명 효과 1(각성 3개) → 전투·서포트 스킬 +1레벨, 최대 11
   function skGet(id) { return skState[id] || (skState[id] = {}); }
-  function skVal(v, lv) {
-    var x;
-    if (Array.isArray(v)) x = v[Math.min(lv, v.length) - 1];
-    else if (v && typeof v === 'object') { x = (+v.base || 0) + (+v.step || 0) * (lv - 1); var d = v.dec != null ? +v.dec : ((String(v.step || '').split('.')[1] || '').length); x = x.toFixed(d); x = String(x) + (v.unit || ''); return x; }
-    else x = v;
-    return x == null ? '' : String(x);
-  }
   function skFmt(t) {
     var K = function (x) { return esc(x).replace(/「([^」]+)」/g, '<span class="sk-kw">「$1」</span>'); };
     return String(t).split(/\n{2,}/).map(function (blk, bi) {
@@ -2453,6 +2454,36 @@ input, select, textarea { font-size: max(16px, 1em); }
     }).join('') + '</div>';
     return out + '</div>';
   }
+  // ── 육성 계산(순수 함수) ── 구간 검증과 재료 id별 합계. DOM·화면 상태를 모르고 입력만으로 결과를 돌려줘요.
+  function gwNum(v, d) { v = Number(v); return isFinite(v) ? Math.floor(v) : d; }
+  // 현재/목표 레벨을 범위 안으로 맞춰요(입력 g = { min, max, rec }, st = 보는 사람이 정한 { cur, tgt }). st 를 바꾸지 않아요.
+  function gwClamp(g, st) {
+    var min = gwNum(g.min, 1), max = gwNum(g.max, NaN), known = isFinite(max);
+    if (!known) return { known: false, min: min, max: null, cur: min, tgt: null };
+    var cur = Math.max(min, Math.min(max, gwNum(st.cur, min))), tgt = st.tgt == null ? Math.min(max, gwNum(g.rec, max)) : gwNum(st.tgt, max);
+    tgt = Math.max(cur, Math.min(max, tgt));
+    return { known: true, min: min, max: max, cur: cur, tgt: tgt };
+  }
+  function gwSum(cost, S) { // cur→tgt 구간의 재료 합계. 재료 id(없으면 이름·이미지)로 묶고, 빠진 구간·잘못된 수량은 숨기지 않고 알려 줌
+    var map = {}, order = [], missing = [], invalid = 0;
+    for (var lv = S.cur; lv < S.tgt; lv++) {
+      var step = cost[lv - S.min]; if (!Array.isArray(step)) { missing.push(lv); continue; } // [] 는 '실제로 재료가 안 드는 구간', 배열이 아니면 '자료 없음'
+      step.forEach(function (it) {
+        if (!it || typeof it !== 'object') { invalid++; return; }
+        var n = Number(it.count); if (!isFinite(n) || n < 0 || Math.floor(n) !== n) { invalid++; return; }
+        var key = it.id != null ? 'id:' + it.id : it.name ? 'n:' + it.name : it.img ? 'i:' + it.img : 'x' + order.length;
+        if (!map[key]) { map[key] = { name: it.name, img: it.img, count: 0, row: gwNum(it.row, 0) }; order.push(key); } map[key].count += n;
+      });
+    }
+    var rows = {}, keys = [];
+    order.forEach(function (k2) { var r = map[k2].row; if (!rows[r]) { rows[r] = []; keys.push(r); } rows[r].push({ name: map[k2].name, img: map[k2].img, count: map[k2].count.toLocaleString('ko-KR') }); });
+    keys.sort(function (a, b) { return a - b; });
+    return { rows: keys.map(function (r) { return rows[r]; }), missing: missing, invalid: invalid };
+  }
+  function gwRuns(lvs) { // [5,6,7,9] → 'Lv.5→8, Lv.9→10'
+    var out = [], i = 0; while (i < lvs.length) { var j = i; while (j + 1 < lvs.length && lvs[j + 1] === lvs[j] + 1) j++; out.push('Lv.' + lvs[i] + '→' + (lvs[j] + 1)); i = j + 1; }
+    return out.length > 4 ? out.slice(0, 4).join(', ') + ' 외 ' + (out.length - 4) + '곳' : out.join(', ');
+  }
   // ── 육성(레벨·아크·이능력·콘솔) ── 사진은 나중에 채울 수 있게, 값이 없으면 임시 아이콘으로 표시해요.
   // 데이터(선택): growth = {
   //   level: { min:1, max:80, rec:80, cost:[ 1→2 레벨에 드는 재료[], 2→3 …], mats:[ [ {name,img,count}, … ], … ] },
@@ -2481,33 +2512,10 @@ input, select, textarea { font-size: max(16px, 1em); }
     return '<div class="gw-card"><h4>' + h + '</h4><ul class="gw-st">' + items.map(function (t) { return '<li' + (t ? '' : ' class="ph"') + '><i aria-hidden="true"></i>' + (t ? esc(String(t)) : '준비 중') + '</li>'; }).join('') + '</ul></div>';
   }
   var GW = { id: null, c: null, st: {} };
-  function gwNum(v, d) { v = Number(v); return isFinite(v) ? Math.floor(v) : d; }
-  function gwState(k, g) { // 현재/목표 레벨(보는 사람이 바꿈)
-    var min = gwNum(g.min, 1), max = gwNum(g.max, NaN), known = isFinite(max), st = GW.st[k] || (GW.st[k] = {});
-    if (!known) return { known: false, min: min, max: null, cur: min, tgt: null };
-    var cur = Math.max(min, Math.min(max, gwNum(st.cur, min))), tgt = st.tgt == null ? Math.min(max, gwNum(g.rec, max)) : gwNum(st.tgt, max);
-    tgt = Math.max(cur, Math.min(max, tgt)); st.cur = cur; st.tgt = tgt;
-    return { known: true, min: min, max: max, cur: cur, tgt: tgt };
-  }
-  function gwSum(cost, S) { // cur→tgt 구간의 재료 합계. 재료 id(없으면 이름·이미지)로 묶고, 빠진 구간·잘못된 수량은 숨기지 않고 알려 줌
-    var map = {}, order = [], missing = [], invalid = 0;
-    for (var lv = S.cur; lv < S.tgt; lv++) {
-      var step = cost[lv - S.min]; if (!Array.isArray(step)) { missing.push(lv); continue; } // [] 는 '실제로 재료가 안 드는 구간', 배열이 아니면 '자료 없음'
-      step.forEach(function (it) {
-        if (!it || typeof it !== 'object') { invalid++; return; }
-        var n = Number(it.count); if (!isFinite(n) || n < 0 || Math.floor(n) !== n) { invalid++; return; }
-        var key = it.id != null ? 'id:' + it.id : it.name ? 'n:' + it.name : it.img ? 'i:' + it.img : 'x' + order.length;
-        if (!map[key]) { map[key] = { name: it.name, img: it.img, count: 0, row: gwNum(it.row, 0) }; order.push(key); } map[key].count += n;
-      });
-    }
-    var rows = {}, keys = [];
-    order.forEach(function (k2) { var r = map[k2].row; if (!rows[r]) { rows[r] = []; keys.push(r); } rows[r].push({ name: map[k2].name, img: map[k2].img, count: map[k2].count.toLocaleString('ko-KR') }); });
-    keys.sort(function (a, b) { return a - b; });
-    return { rows: keys.map(function (r) { return rows[r]; }), missing: missing, invalid: invalid };
-  }
-  function gwRuns(lvs) { // [5,6,7,9] → 'Lv.5→8, Lv.9→10'
-    var out = [], i = 0; while (i < lvs.length) { var j = i; while (j + 1 < lvs.length && lvs[j + 1] === lvs[j] + 1) j++; out.push('Lv.' + lvs[i] + '→' + (lvs[j] + 1)); i = j + 1; }
-    return out.length > 4 ? out.slice(0, 4).join(', ') + ' 외 ' + (out.length - 4) + '곳' : out.join(', ');
+  function gwState(k, g) { // 화면 상태(GW.st)를 읽고 고친 값을 되돌려 저장하는 얇은 껍데기 — 계산은 calculator.js 의 gwClamp
+    var st = GW.st[k] || (GW.st[k] = {}), S = gwClamp(g, st);
+    if (S.known) { st.cur = S.cur; st.tgt = S.tgt; }
+    return S;
   }
   function gwCtl(k, S) { // 현재 레벨 입력 + 목표 레벨 + 버튼
     var dis = S.known ? '' : ' disabled title="레벨 정보가 정리되면 쓸 수 있어요"', pre = k === 'level' ? 'Lv.' : '';
@@ -2902,6 +2910,22 @@ input, select, textarea { font-size: max(16px, 1em); }
     del.disabled = true;
     cmRemove(cid, u, i).then(cmList, function (er) { del.disabled = false; cmErr(er); });
   });
+  // ── 파티 매칭(계산만) ── DOM·저장소·서버를 모르는 순수 함수예요. 입력 = 슬롯 목록 + 보유 자료, 출력 = 배치 결과.
+  // slots: [ { o: [ [캐릭터id, 최소돌파0~6], … ] }, … ]   owned: { 캐릭터id: 보유 돌파(0~6) }   → { n: 채운 슬롯 수, as: [슬롯별 배치된 캐릭터id 또는 null] }
+  // 규칙: 보유 돌파가 후보의 최소 돌파 이상일 때만 채우고, 같은 캐릭터는 한 파티 안에서 한 슬롯만 채워요. 가능한 모든 배치를 따져 가장 많이 채우는 것을 골라요.
+  // 내가 가진 캐릭터로 슬롯을 최대한 채우기(같은 캐릭터는 한 슬롯에만)
+  function ptMatch(slots, owned) {
+    var best = { n: -1, as: [] };
+    (function go(i, used, as, n) {
+      if (n + (slots.length - i) <= best.n) return;
+      if (i === slots.length) { best = { n: n, as: as.slice() }; return; }
+      slots[i].o.forEach(function (p) {
+        if (owned[p[0]] !== undefined && owned[p[0]] >= p[1] && !used[p[0]]) { used[p[0]] = 1; as[i] = p[0]; go(i + 1, used, as, n + 1); used[p[0]] = 0; as[i] = null; }
+      });
+      as[i] = null; go(i + 1, used, as, n);
+    })(0, {}, [], 0);
+    return best;
+  }
   // ── 파티 구성 게시판 ──
   // 글 = 코멘트 서버의 'party' 칸에 올라가는 글(본문은 JSON 을 암호화). 추천 = 서버의 좋아요, 댓글 = 답글(p). 내 보유 캐릭터·돌파는 이 브라우저에만 저장.
   // 글 JSON: { v:1, ti:'제목', ds:'설명', m:[ { r:'역할', o:[ ['캐릭터id', 최소돌파0~6], … 첫 번째가 기본, 나머지는 대체 가능 ] }, … 최대 PT_SLOTS ] }
@@ -2909,7 +2933,7 @@ input, select, textarea { font-size: max(16px, 1em); }
   var PT = { owned: {}, sort: 'up', flt: 'all', cf: '', comp: null, open: {}, more: {}, jail: {}, rd: {}, shown: 15, ready: false, failed: false, tok: 0, built: false, fetchAt: 0, busy: false };
   try { var po0 = JSON.parse(localStorage.getItem('nte-owned') || '{}'); if (po0 && typeof po0 === 'object' && !Array.isArray(po0)) Object.keys(po0).forEach(function (k) { var v = po0[k]; if (typeof v === 'number' && v >= 0 && v <= 6) PT.owned[k] = Math.floor(v); }); } catch (e) {}
   function ptSaveOwned() { try { localStorage.setItem('nte-owned', JSON.stringify(PT.owned)); } catch (e) {} }
-  function ptCh(id) { for (var i = 0; i < store.length; i++) if (store[i].id === id) return store[i]; return null; }
+  function ptCh(id) { return CAT.byId[id] || null; }
   function ptNm(id) { var c = ptCh(id); return c ? (c.name || id) : '알 수 없음'; }
   function ptLv(a) { return a ? a + '돌 이상' : '돌파 무관'; }
   function ptAv(id) { var c = ptCh(id), u = c ? safeUrl(c.listImage || c.image) : ''; return '<span class="pt-av">' + (u ? '<img src="' + esc(u) + '" alt="" loading="lazy" draggable="false">' : '') + '</span>'; }
@@ -2930,19 +2954,6 @@ input, select, textarea { font-size: max(16px, 1em); }
       if (!os.length) return null; m.push({ r: typeof s.r === 'string' ? s.r.slice(0, 12) : '', o: os });
     }
     return { ti: o.ti.slice(0, PT_TI), ds: o.ds.slice(0, PT_DS), m: m };
-  }
-  // 내가 가진 캐릭터로 슬롯을 최대한 채우기(같은 캐릭터는 한 슬롯에만)
-  function ptMatch(slots) {
-    var best = { n: -1, as: [] };
-    (function go(i, used, as, n) {
-      if (n + (slots.length - i) <= best.n) return;
-      if (i === slots.length) { best = { n: n, as: as.slice() }; return; }
-      slots[i].o.forEach(function (p) {
-        if (PT.owned[p[0]] !== undefined && PT.owned[p[0]] >= p[1] && !used[p[0]]) { used[p[0]] = 1; as[i] = p[0]; go(i + 1, used, as, n + 1); used[p[0]] = 0; as[i] = null; }
-      });
-      as[i] = null; go(i + 1, used, as, n);
-    })(0, {}, [], 0);
-    return best;
   }
   function ptStat(p, mt) {
     if (!Object.keys(PT.owned).length) return { k: 'none', t: '보유 캐릭터를 고르면 구성 가능 여부가 표시돼요' };
@@ -3038,7 +3049,7 @@ input, select, textarea { font-size: max(16px, 1em); }
     Promise.all(posts.map(function (r) { return cmOpen(r.it); })).then(function (tx) {
       if (tok !== PT.tok) return;
       var list = [];
-      posts.forEach(function (r, i) { var p = ptParse(tx[i]); if (p) list.push({ r: r, p: p, mt: ptMatch(p.m) }); });
+      posts.forEach(function (r, i) { var p = ptParse(tx[i]); if (p) list.push({ r: r, p: p, mt: ptMatch(p.m, PT.owned) }); });
       var all = list.length, cnt = {};
       list.forEach(function (x) { var seen = {}; x.p.m.forEach(function (sl) { sl.o.forEach(function (q) { if (!seen[q[0]]) { seen[q[0]] = 1; cnt[q[0]] = (cnt[q[0]] || 0) + 1; } }); }); });
       var inCf = list.filter(function (x) { return !PT.cf || x.p.m.some(function (sl) { return sl.o.some(function (q) { return q[0] === PT.cf; }); }); });
@@ -3209,7 +3220,7 @@ input, select, textarea { font-size: max(16px, 1em); }
       var tot = list.length; list = list.slice(0, 3);
       if (!list.length) { put('<p class="ps-none">아직 이 캐릭터가 들어간 추천 조합이 없어요. 첫 조합을 올려 보세요!</p>' + more(0)); return; }
       put('<ol class="ps-l">' + list.map(function (x, i) {
-        var mt = ptMatch(x.p.m), st = ptStat(x.p, mt), n = (x.r.it.up || []).length;
+        var mt = ptMatch(x.p.m, PT.owned), st = ptStat(x.p, mt), n = (x.r.it.up || []).length;
         return '<li><a class="ps-it ps-go" href="#party" data-c="' + esc(cid) + '"><span class="ps-rk">' + (i + 1) + '</span><span class="ps-bd"><b class="ps-t">' + esc(x.p.ti) + '</b><span class="ps-ms">' +
           x.p.m.map(function (sl, si) { var fi = -1; x.p.m.some(function (t, j) { if (t.o.some(function (z) { return z[0] === cid; })) { fi = j; return true; } return false; }); var me = si === fi, q = me ? [cid] : sl.o[0]; return '<span class="ps-m' + (me ? ' me' : '') + '">' + ptAv(q[0]) + '<em>' + esc(ptNm(q[0])) + '</em></span>'; }).join('') +
           '</span></span><span class="ps-rt">' + (st.k === 'ok' ? '<i class="ps-ok">구성 가능</i>' : '') + '<span class="ps-up">' + vtIc('up') + '<b>' + n + '</b></span></span></a></li>';
@@ -4013,6 +4024,55 @@ input, select, textarea { font-size: max(16px, 1em); }
       if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.6 && dt < 700) galStep(dx < 0 ? 1 : -1);
     }, { passive: true });
   })();
+  // ── 카탈로그 읽기 경계(정규화 · ID 인덱스 · 로딩 상태 · 리비전) ──
+  // 정적 JSON(GitHub Pages)과 아티팩트 DB 는 읽는 방법만 다르고, 둘 다 여기를 지나 같은 모델이 돼요(contracts/catalog-read.md).
+  //   모델: store = [ { id, …캐릭터 문서의 필드 } ] (order → id 순) · CAT.byId[id] = store 안의 같은 객체
+  //   읽기 쪽이 넘기는 것: { docs: [ { id, data() } ], raw?: () => 문서 id→내용 객체 }  (아티팩트는 onSnapshot 의 문서 묶음 하나가 한 시점)
+  // 이 파일의 함수는 DOM·네트워크를 모르고 입력만으로 결과를 돌려줘요.
+  var CAT = { state: 'loading', source: '', byId: {}, raw: null, rev: null }; // state: loading | ready | failed, source: static | artifact
+  function catRows(docs) {
+    return docs.map(function (d) { var o = Object.assign({}, d.data() || {}); o.id = d.id; return o; })
+      .sort(function (a, b) { return (a.order || 0) - (b.order || 0) || (a.id < b.id ? -1 : 1); });
+  }
+  function catIndex(rows) { var m = {}; rows.forEach(function (c) { m[c.id] = c; }); return m; }
+  function catValid(obj) { // { id: 캐릭터 객체, … } 이고 비어 있지 않을 것(404·500·빈 파일을 빈 카탈로그로 착각하지 않음)
+    return !!obj && typeof obj === 'object' && !Array.isArray(obj) && Object.keys(obj).length > 0 && Object.keys(obj).every(function (id) { var c = obj[id]; return !!c && typeof c === 'object' && !Array.isArray(c); });
+  }
+  function catDocs(obj) { return Object.keys(obj).map(function (id) { return { id: id, data: function () { return obj[id]; } }; }); }
+  function catRawOf(docs) { var o = {}; docs.forEach(function (d) { o[d.id] = d.data(); }); return o; }
+  function catFromText(txt) { // 정적 JSON 글자 → 읽기 결과. 에셋 주소(/_blob/<id>)는 값이 정확히 그 형식일 때만 바꿈(일반 문장 속 같은 글자는 건드리지 않음)
+    var obj = JSON.parse(txt, function (k, v) { return typeof v === 'string' ? v.replace(/^\/_blob\/([0-9a-f]{32})$/, 'assets/$1.webp') : v; });
+    if (!catValid(obj)) throw new Error('카탈로그 형식 오류');
+    return { docs: catDocs(obj), raw: function () { return JSON.parse(txt); } }; // 리비전은 치환 전 원본으로 계산해요
+  }
+  // 리비전 = 정본(characters.json) 내용의 해시 16자리 — tools/deploy/build_catalog.mjs 가 만드는 data/catalog/index.json 의 revision 과 같은 값이에요.
+  function catCanon(v) { return Array.isArray(v) ? v.map(catCanon) : v && typeof v === 'object' ? Object.keys(v).sort().reduce(function (o, k) { o[k] = catCanon(v[k]); return o; }, {}) : v; }
+  function catSha256(s) { // 동기식 SHA-256(브라우저의 crypto.subtle 은 비동기라서). 입력은 UTF-8 로 바꿔 계산
+    var m = unescape(encodeURIComponent(s)), l = m.length, n = (((l + 8) >> 6) + 1) * 16, w = [], i, j, t;
+    for (i = 0; i < n; i++) w[i] = 0;
+    for (i = 0; i < l; i++) w[i >> 2] |= m.charCodeAt(i) << (24 - (i % 4) * 8);
+    w[l >> 2] |= 0x80 << (24 - (l % 4) * 8); w[n - 1] = l * 8;
+    var K = [], H = [], p = 2, pr, d;
+    while (K.length < 64) { pr = true; for (d = 2; d * d <= p; d++) if (p % d === 0) { pr = false; break; } if (pr) { if (K.length < 8) H.push(Math.pow(p, 0.5) * 4294967296 | 0); K.push(Math.pow(p, 1 / 3) * 4294967296 | 0); } p++; }
+    var rr = function (x, k) { return (x >>> k) | (x << (32 - k)); }, W = new Array(64);
+    for (j = 0; j < n; j += 16) {
+      for (i = 0; i < 64; i++) W[i] = i < 16 ? w[j + i] : (W[i - 16] + (rr(W[i - 15], 7) ^ rr(W[i - 15], 18) ^ (W[i - 15] >>> 3)) + W[i - 7] + (rr(W[i - 2], 17) ^ rr(W[i - 2], 19) ^ (W[i - 2] >>> 10))) | 0;
+      var a = H.slice();
+      for (i = 0; i < 64; i++) {
+        var t1 = (a[7] + (rr(a[4], 6) ^ rr(a[4], 11) ^ rr(a[4], 25)) + ((a[4] & a[5]) ^ (~a[4] & a[6])) + K[i] + W[i]) | 0,
+          t2 = ((rr(a[0], 2) ^ rr(a[0], 13) ^ rr(a[0], 22)) + ((a[0] & a[1]) ^ (a[0] & a[2]) ^ (a[1] & a[2]))) | 0;
+        a = [(t1 + t2) | 0, a[0], a[1], a[2], (a[3] + t1) | 0, a[4], a[5], a[6]];
+      }
+      for (i = 0; i < 8; i++) H[i] = (H[i] + a[i]) | 0;
+    }
+    return H.map(function (x) { t = (x >>> 0).toString(16); return ('00000000' + t).slice(-8); }).join('');
+  }
+  function catRevision(obj) { return catSha256(JSON.stringify(catCanon(obj))).slice(0, 16); }
+  function catRevisionNow() { // 지금 화면에 올라온 카탈로그의 리비전(처음 부를 때만 계산). 아직 못 읽었으면 ''
+    if (CAT.rev === null && CAT.state === 'ready' && CAT.raw) CAT.rev = catRevision(CAT.raw());
+    return CAT.rev || '';
+  }
+  window.NTE_CAT = { state: function () { return CAT.state; }, source: function () { return CAT.source; }, get: function (id) { return CAT.byId[id] || null; }, revision: catRevisionNow }; // 읽기 전용 조회(점검·확장용)
   function route(noScroll) {
     closeGroups();
     var h = location.hash.slice(1);
@@ -4092,15 +4152,14 @@ input, select, textarea { font-size: max(16px, 1em); }
   var timer = setTimeout(function () { if (!loaded) fail(); }, 10000);
   function onData(snap) {
     var first = !loaded;
-    store = snap.docs.map(function (d) { var o = Object.assign({}, d.data() || {}); o.id = d.id; return o; })
-      .sort(function (a, b) { return (a.order || 0) - (b.order || 0) || (a.id < b.id ? -1 : 1); });
+    store = catRows(snap.docs); CAT.byId = catIndex(store); CAT.state = 'ready'; CAT.source = isStaticMode ? 'static' : 'artifact'; CAT.raw = snap.raw || function () { return catRawOf(snap.docs); }; CAT.rev = null;
     store.forEach(function (c) { if (!first && !seen[c.id]) fresh[c.id] = 1; seen[c.id] = 1; });
     loaded = true; failed = false; clearTimeout(timer);
     render(); route(true);
     setTimeout(function () { fresh = {}; }, 1200);
   }
   function fail() {
-    failed = true;
+    failed = true; if (!loaded) CAT.state = 'failed';
     if (!loaded) {
       store = [];
       for (var n = 1; n <= 12; n++) store.push({ id: 'c' + (n < 10 ? '0' : '') + n, order: n });
@@ -4124,11 +4183,8 @@ input, select, textarea { font-size: max(16px, 1em); }
       if (!r.ok) throw new Error('HTTP ' + r.status); // 404·500 을 빈 카탈로그로 착각하지 않음
       return r.text();
     }).then(function (txt) {
-      // 에셋 주소(/_blob/<id>)는 값이 정확히 그 형식일 때만 바꿈(일반 문장 속 같은 글자는 건드리지 않음)
-      var obj = JSON.parse(txt, function (k, v) { return typeof v === 'string' ? v.replace(/^\/_blob\/([0-9a-f]{32})$/, 'assets/$1.webp') : v; });
-      var ids = obj && typeof obj === 'object' && !Array.isArray(obj) ? Object.keys(obj) : [];
-      if (!ids.length || ids.some(function (id) { var c = obj[id]; return !c || typeof c !== 'object' || Array.isArray(c); })) throw new Error('카탈로그 형식 오류');
-      onData({ docs: ids.map(function (id) { return { id: id, data: function () { return obj[id]; } }; }) });
+      var c = catFromText(txt); // 읽기 방식만 다르고 모델은 같아요(characters/repository.js)
+      onData({ docs: c.docs, raw: c.raw });
     }).catch(function (e) {
       if (window.console) console.warn('카탈로그를 읽지 못했어요:', e && e.message);
       fail(); // 이미 불러온 정상 데이터가 있으면 그대로 두고, 없으면 준비 중 표시

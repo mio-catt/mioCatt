@@ -18,13 +18,6 @@
   var skState = {}, skLast = '', skOpen = {};
   function skBonus(id) { return awN(awGet(id)) >= 3 ? 1 : 0; } // 공명 효과 1(각성 3개) → 전투·서포트 스킬 +1레벨, 최대 11
   function skGet(id) { return skState[id] || (skState[id] = {}); }
-  function skVal(v, lv) {
-    var x;
-    if (Array.isArray(v)) x = v[Math.min(lv, v.length) - 1];
-    else if (v && typeof v === 'object') { x = (+v.base || 0) + (+v.step || 0) * (lv - 1); var d = v.dec != null ? +v.dec : ((String(v.step || '').split('.')[1] || '').length); x = x.toFixed(d); x = String(x) + (v.unit || ''); return x; }
-    else x = v;
-    return x == null ? '' : String(x);
-  }
   function skFmt(t) {
     var K = function (x) { return esc(x).replace(/「([^」]+)」/g, '<span class="sk-kw">「$1」</span>'); };
     return String(t).split(/\n{2,}/).map(function (blk, bi) {

@@ -43,3 +43,6 @@
 
 ## 데이터 흐름(이슈 5번)
 카탈로그 읽기 계약(목록+상세+같은 리비전, `build_catalog.mjs`, 자동 갱신·검사), 수정 충돌 시 쓰던 내용 보존(구형 경로에도 `rev` 검사), 오류·로그에 열쇠·본문이 없음을 시험으로 고정, 파티 매칭 자동 시험을 추가했어요. 요구별 현황과 남은 것은 `docs/data-flow.md`.
+
+## 제안 구조(이슈 4번)
+공개 콘텐츠(Git+읽기 전용 JSON)·캐릭터 ID 공통 참조·Worker HTTP API 는 앞 항목들로 이미 갖춰져 있어요. 이번에 ① 계산 로직 4개(파티 매칭 `parties/matcher.js`, 스킬 수치 `skills/calculator.js`, 육성 합산 `growth/calculator.js`, 카탈로그 읽기 `characters/repository.js`)를 DOM 없는 파일로 떼고 DOM 없는 시험을 붙였고, ② 정적 JSON 과 아티팩트 DB 가 **같은 카탈로그 모델·같은 리비전**을 돌려주도록 읽기 경계를 한 곳으로 모았어요(분리 전 빌드와 8개 화면 렌더가 같은 것을 브라우저로 확인, 브라우저가 계산한 리비전이 `data/catalog/index.json` 과 일치). ③ **D1 은 이전하지 않고 검토만** 했어요: 제안 스키마(`apps/worker/d1/schema.sql`)·쓰기 문장·시험(제약, 리비전 검사, 배치 취소, 삭제·투표 규칙, 현재 Worker 와 같은 검색 결과 120조합)·실제 데이터 이전 연습(차이 0)을 만들고, 지연·비용·복구 절차는 `docs/d1-evaluation.md` 에 적었어요. **D1 서비스 위에서의 측정은 못 했어요**(확인표로 남김). 함수별 책임표와 System Data Flow 는 `docs/to-be-architecture.md`. 아직 DOM 과 얽힌 함수(라우터·목록 렌더·돌파·파티 작성·댓글 화면·캘린더·갤러리)는 표에 '아직'으로 남겼어요.

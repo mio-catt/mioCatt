@@ -45,3 +45,6 @@
 ## 구조 변경 후보(합의 후)
 - 미디어 레코드 분리: `content/media/*.json` 에 `{provider, providerId, characterIds[], …}` 를 두고, 캐릭터 파일은 ID 만 참조. 지금의 중복 4건이 사라지고, 영상 동기화 봇(`sync_youtube.py`)과 갤러리 예약 작업이 둘 다 이 파일을 읽고 쓰게 바뀌어요 → **자동화 두 개를 같이 고쳐야 해서** 별도 작업으로 두었어요.
 - 캘린더에 연도·서버별 시각 기준을 넣은 `calendar.json`(`YYYY-MM-DD` + 서버 ID + 시차).
+
+## D1 로 옮길 경우의 스키마
+위 모델(글·답글·파티 슬롯/후보·투표)을 Cloudflare D1 로 옮긴다면 `apps/worker/d1/schema.sql` 이 제안 스키마예요(검토만, 적용 안 함 — `docs/d1-evaluation.md`). **정책 결정 3번(예전 투표 20표를 개수로만 보존)을 이미 가정**하고 있어서 다른 결정이 나면 스키마가 바뀌어요.

@@ -13,7 +13,7 @@ content/         사람이 고치는 콘텐츠: 캘린더 일정·배너·공식
 contracts/       화면·서버·도구가 같이 지키는, 확정된 형식(스키마·API 설명)
 tools/           backup/ deploy/(빌드·카탈로그 검사) sync/(영상 동기화) migrate/(예전 파티 글 슬롯 정보 채우기) media/
 tests/           tools/(Python) worker/(Node) — 한꺼번에 돌리는 법은 아래
-docs/            architecture.md(구조·의존 방향·이전 순서), issue-2-status.md
+docs/            architecture.md(구조·의존 방향·이전 순서), to-be-architecture.md(제안 구조 반영 현황·모듈 책임·데이터 흐름), d1-evaluation.md(D1 검토), data-model.md, data-flow.md, issue-2-status.md
 character-site/  GitHub Pages 가 게시하는 폴더: 생성된 index.html + data/ art/ assets/ (이유는 docs/architecture.md)
 ```
 화면을 고치는 순서: `apps/web`(또는 `content`) 수정 → `node tools/deploy/build.mjs` → 테스트 → 커밋(생성된 `character-site/index.html` 도 함께) → 아티팩트 재게시. 푸시하면 CI 가 "생성물이 조각과 같은지" 도 확인해요.
@@ -45,9 +45,10 @@ python3 tests/tools/test_contracts.py
 python3 tests/tools/test_model_check.py
 python3 tests/tools/test_sync_youtube.py
 python3 tests/tools/test_backup_crypto.py     # cryptography 패키지 필요
-node --test tests/worker/*.test.mjs
-node --test tests/web/*.test.mjs tests/tools/*.test.mjs   # 파티 매칭·카탈로그 생성
+node --test tests/worker/*.test.mjs                        # 댓글 Worker·새 API·D1 제안 스키마(node:sqlite 를 쓰므로 Node 22.13 이상)
+node --test tests/web/*.test.mjs tests/tools/*.test.mjs   # 파티 매칭·계산 로직·카탈로그 읽기·카탈로그 생성
 node tools/deploy/build_catalog.mjs --check   # 목록·상세(읽기 계약)가 정본과 같은지
+node tools/migrate/d1_dryrun.mjs <comments 폴더>   # (선택) 실제 저장 데이터를 메모리 DB 로 옮겨 원본과 대조 — 운영 저장소는 건드리지 않아요
 ```
 
 ## 백업과 복원

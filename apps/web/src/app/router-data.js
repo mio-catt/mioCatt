@@ -77,15 +77,14 @@
   var timer = setTimeout(function () { if (!loaded) fail(); }, 10000);
   function onData(snap) {
     var first = !loaded;
-    store = snap.docs.map(function (d) { var o = Object.assign({}, d.data() || {}); o.id = d.id; return o; })
-      .sort(function (a, b) { return (a.order || 0) - (b.order || 0) || (a.id < b.id ? -1 : 1); });
+    store = catRows(snap.docs); CAT.byId = catIndex(store); CAT.state = 'ready'; CAT.source = isStaticMode ? 'static' : 'artifact'; CAT.raw = snap.raw || function () { return catRawOf(snap.docs); }; CAT.rev = null;
     store.forEach(function (c) { if (!first && !seen[c.id]) fresh[c.id] = 1; seen[c.id] = 1; });
     loaded = true; failed = false; clearTimeout(timer);
     render(); route(true);
     setTimeout(function () { fresh = {}; }, 1200);
   }
   function fail() {
-    failed = true;
+    failed = true; if (!loaded) CAT.state = 'failed';
     if (!loaded) {
       store = [];
       for (var n = 1; n <= 12; n++) store.push({ id: 'c' + (n < 10 ? '0' : '') + n, order: n });
@@ -109,11 +108,8 @@
       if (!r.ok) throw new Error('HTTP ' + r.status); // 404·500 을 빈 카탈로그로 착각하지 않음
       return r.text();
     }).then(function (txt) {
-      // 에셋 주소(/_blob/<id>)는 값이 정확히 그 형식일 때만 바꿈(일반 문장 속 같은 글자는 건드리지 않음)
-      var obj = JSON.parse(txt, function (k, v) { return typeof v === 'string' ? v.replace(/^\/_blob\/([0-9a-f]{32})$/, 'assets/$1.webp') : v; });
-      var ids = obj && typeof obj === 'object' && !Array.isArray(obj) ? Object.keys(obj) : [];
-      if (!ids.length || ids.some(function (id) { var c = obj[id]; return !c || typeof c !== 'object' || Array.isArray(c); })) throw new Error('카탈로그 형식 오류');
-      onData({ docs: ids.map(function (id) { return { id: id, data: function () { return obj[id]; } }; }) });
+      var c = catFromText(txt); // 읽기 방식만 다르고 모델은 같아요(characters/repository.js)
+      onData({ docs: c.docs, raw: c.raw });
     }).catch(function (e) {
       if (window.console) console.warn('카탈로그를 읽지 못했어요:', e && e.message);
       fail(); // 이미 불러온 정상 데이터가 있으면 그대로 두고, 없으면 준비 중 표시

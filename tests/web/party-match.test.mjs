@@ -1,4 +1,4 @@
-// 파티 매칭·보유 저장(apps/web/src/features/parties/board.js)의 자동 시험. 화면 전체를 띄우지 않고, 그 파일에서 해당 함수만 꺼내 실행해요.
+// 파티 매칭(parties/matcher.js)·글 해석·보유 저장(parties/board.js)의 자동 시험. 화면 전체를 띄우지 않고 해당 코드만 꺼내 실행해요.
 // 이슈 §5.3: 슬롯별 후보의 돌파 조건을 확인하고, 한 캐릭터를 한 파티의 여러 슬롯에 배치하지 않는다. 보유 목록은 브라우저 저장소에서만.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -6,6 +6,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const src = readFileSync(new URL('../../apps/web/src/features/parties/board.js', import.meta.url), 'utf8');
+const matcher = readFileSync(new URL('../../apps/web/src/features/parties/matcher.js', import.meta.url), 'utf8');
 const between = (a, b) => { const i = src.indexOf(a), j = src.indexOf(b, i); assert.ok(i >= 0 && j > i, a + ' ~ ' + b); return src.slice(i, j); };
 
 function load(stored) {
@@ -14,7 +15,8 @@ function load(stored) {
     'var PT_SLOTS = 4, PT_DS = 800, PT_TI = 40;',
     'var PT = { owned: {} };',
     between('try { var po0', 'function ptCh('),   // 저장된 보유 목록 읽기 + 저장 함수
-    between('function ptParse(', 'function ptStat('), // 글 해석 + 매칭
+    between('function ptParse(', 'function ptStat('), // 글 해석
+    matcher,                                          // 매칭(parties/matcher.js, 순수 함수)
     'this.api = { PT: PT, ptParse: ptParse, ptMatch: ptMatch, ptSaveOwned: ptSaveOwned };'
   ].join('\n');
   const ctx = { localStorage: ls, JSON, Object, Math, Array, Date }; vm.runInNewContext(code, ctx);
@@ -22,7 +24,7 @@ function load(stored) {
 }
 const plain = x => JSON.parse(JSON.stringify(x)); // vm 안에서 만든 배열은 prototype 이 달라 deepEqual 전에 평범한 값으로 바꿔요
 const slot = (...o) => ({ r: '', o });
-const run = (owned, slots) => { const t = load(); Object.assign(t.PT.owned, owned); return t.ptMatch(slots); };
+const run = (owned, slots) => load().ptMatch(slots, owned);   // 매칭은 보유 자료를 인자로 받는 순수 함수
 
 test('돌파 조건: 보유 돌파가 후보의 최소 돌파 이상일 때만 채운다(0돌 보유도 보유)', () => {
   assert.equal(run({ a: 2 }, [slot(['a', 2])]).n, 1);
@@ -80,4 +82,11 @@ test('보유 목록은 브라우저 저장소에서만 읽고, 이상한 값은 
   t.PT.owned.z = 4; t.ptSaveOwned(); assert.equal(JSON.parse(t.ls.data['nte-owned']).z, 4);
   // 서버로 보내는 코드 경로에 보유 목록이 섞이지 않는다
   assert.ok(!/pm\s*=\s*\{[^}]*owned/.test(src) && !/ghCall\([^)]*owned/.test(src));
+});
+
+test('매칭은 순수 함수다: 같은 입력이면 같은 결과, 입력을 바꾸지 않고, 화면·저장소·서버 이름을 쓰지 않는다', () => {
+  const owned = { a: 1, b: 2 }, slots = [slot(['a', 0], ['b', 0]), slot(['b', 2])], snap = JSON.stringify([owned, slots]);
+  assert.deepEqual(plain(run(owned, slots)), plain(run(owned, slots)));
+  assert.equal(JSON.stringify([owned, slots]), snap);
+  assert.ok(!/\b(PT|CM|document|window|localStorage|fetch|\$)\b/.test(matcher.replace(/\/\/.*$/gm, '')), 'matcher.js 는 화면 상태·DOM·저장소·네트워크를 쓰면 안 돼요');
 });

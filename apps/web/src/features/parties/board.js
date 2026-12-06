@@ -5,7 +5,7 @@
   var PT = { owned: {}, sort: 'up', flt: 'all', cf: '', comp: null, open: {}, more: {}, jail: {}, rd: {}, shown: 15, ready: false, failed: false, tok: 0, built: false, fetchAt: 0, busy: false };
   try { var po0 = JSON.parse(localStorage.getItem('nte-owned') || '{}'); if (po0 && typeof po0 === 'object' && !Array.isArray(po0)) Object.keys(po0).forEach(function (k) { var v = po0[k]; if (typeof v === 'number' && v >= 0 && v <= 6) PT.owned[k] = Math.floor(v); }); } catch (e) {}
   function ptSaveOwned() { try { localStorage.setItem('nte-owned', JSON.stringify(PT.owned)); } catch (e) {} }
-  function ptCh(id) { for (var i = 0; i < store.length; i++) if (store[i].id === id) return store[i]; return null; }
+  function ptCh(id) { return CAT.byId[id] || null; }
   function ptNm(id) { var c = ptCh(id); return c ? (c.name || id) : '알 수 없음'; }
   function ptLv(a) { return a ? a + '돌 이상' : '돌파 무관'; }
   function ptAv(id) { var c = ptCh(id), u = c ? safeUrl(c.listImage || c.image) : ''; return '<span class="pt-av">' + (u ? '<img src="' + esc(u) + '" alt="" loading="lazy" draggable="false">' : '') + '</span>'; }
@@ -26,19 +26,6 @@
       if (!os.length) return null; m.push({ r: typeof s.r === 'string' ? s.r.slice(0, 12) : '', o: os });
     }
     return { ti: o.ti.slice(0, PT_TI), ds: o.ds.slice(0, PT_DS), m: m };
-  }
-  // 내가 가진 캐릭터로 슬롯을 최대한 채우기(같은 캐릭터는 한 슬롯에만)
-  function ptMatch(slots) {
-    var best = { n: -1, as: [] };
-    (function go(i, used, as, n) {
-      if (n + (slots.length - i) <= best.n) return;
-      if (i === slots.length) { best = { n: n, as: as.slice() }; return; }
-      slots[i].o.forEach(function (p) {
-        if (PT.owned[p[0]] !== undefined && PT.owned[p[0]] >= p[1] && !used[p[0]]) { used[p[0]] = 1; as[i] = p[0]; go(i + 1, used, as, n + 1); used[p[0]] = 0; as[i] = null; }
-      });
-      as[i] = null; go(i + 1, used, as, n);
-    })(0, {}, [], 0);
-    return best;
   }
   function ptStat(p, mt) {
     if (!Object.keys(PT.owned).length) return { k: 'none', t: '보유 캐릭터를 고르면 구성 가능 여부가 표시돼요' };
@@ -134,7 +121,7 @@
     Promise.all(posts.map(function (r) { return cmOpen(r.it); })).then(function (tx) {
       if (tok !== PT.tok) return;
       var list = [];
-      posts.forEach(function (r, i) { var p = ptParse(tx[i]); if (p) list.push({ r: r, p: p, mt: ptMatch(p.m) }); });
+      posts.forEach(function (r, i) { var p = ptParse(tx[i]); if (p) list.push({ r: r, p: p, mt: ptMatch(p.m, PT.owned) }); });
       var all = list.length, cnt = {};
       list.forEach(function (x) { var seen = {}; x.p.m.forEach(function (sl) { sl.o.forEach(function (q) { if (!seen[q[0]]) { seen[q[0]] = 1; cnt[q[0]] = (cnt[q[0]] || 0) + 1; } }); }); });
       var inCf = list.filter(function (x) { return !PT.cf || x.p.m.some(function (sl) { return sl.o.some(function (q) { return q[0] === PT.cf; }); }); });
