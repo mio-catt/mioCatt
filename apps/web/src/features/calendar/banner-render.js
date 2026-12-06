@@ -27,29 +27,69 @@
     out.sort(function (a, b) { return a.k - b.k || (a.hot ? a.left - b.left : 0); });
     return out.slice(0, 14);
   }
-  // 무한 순환 캐러셀: [끝 복제][1..n][처음 복제] 구조. 복제 칸에서 멈추면 진짜 칸으로 눈에 안 띄게 순간 이동
+  // 무한 순환 캐러셀: [끝 복제][1..n][처음 복제] 구조. 트랙 좌표로 0=끝 복제, 1..n=진짜 칸, n+1=처음 복제.
+  // 칸 이동은 브라우저 기본 부드러운 스크롤(scroll-snap 과 서로 방해해 되감김·튐이 생김) 대신 직접 움직여요:
+  //  · 연타해도 '목표 칸' 하나만 바꾸고 지금 위치에서 이어서 움직임(되감기 없음)
+  //  · 위치를 '끝없이 이어지는 값(u)'으로 계산하고 그릴 때만 한 바퀴 안으로 접어요(banner-motion.js) → 끝↔처음도 가던 방향으로 계속
+  //  · 움직이는 동안에는 '멈춘 위치 보정(bnSettle)'이 중간 위치를 읽지 않음
+  var bnAnim = null; // 진행 중인 이동 {tr, u(지금 위치), to(목표), t0, from, dur, raf} — 위치는 모두 '끝없이 이어지는 u'
+  function bnW(tr) { return Math.max(1, tr.getBoundingClientRect().width || tr.clientWidth); }
+  function bnReal(tr) { return tr.querySelectorAll('.bn-slide:not(.bn-clone)').length; }
+  function bnReduced() { return !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); }
   function bnJump(tr, left) {
     tr.style.scrollSnapType = 'none'; tr.style.scrollBehavior = 'auto'; tr.scrollLeft = left;
-    requestAnimationFrame(function () { tr.style.scrollSnapType = ''; tr.style.scrollBehavior = ''; });
+    requestAnimationFrame(function () { if (!bnAnim) { tr.style.scrollSnapType = ''; tr.style.scrollBehavior = ''; } });
   }
-  function bnReal(tr) { return tr.querySelectorAll('.bn-slide:not(.bn-clone)').length; }
+  function bnStop(tr) {
+    if (!bnAnim) return;
+    cancelAnimationFrame(bnAnim.raf); bnAnim = null;
+    if (tr) { tr.style.scrollSnapType = ''; tr.style.scrollBehavior = ''; }
+  }
+  function bnTick(a, now) {
+    if (bnAnim !== a) return;
+    var tr = a.tr; if (!tr.isConnected) { bnAnim = null; return; }
+    if (!a.t0) a.t0 = now;
+    var k = Math.min(1, (now - a.t0) / a.dur), e = 1 - Math.pow(1 - k, 3), n = bnReal(tr);
+    a.u = a.from + (a.to - a.from) * e;
+    tr.scrollLeft = bnPhys(a.u, n) * bnW(tr);
+    if (k < 1) { a.raf = requestAnimationFrame(function (t) { bnTick(a, t); }); return; }
+    bnAnim = null; bnSettle(tr);
+  }
+  // 목표 u(끝없이 이어지는 위치)로 이동. 연타하면 가는 중에 목표만 바꾸고 지금 위치에서 이어서 가요
+  function bnTo(tr, to) {
+    var n = bnReal(tr); if (n < 2) return;
+    bnIdx = bnIdxOf(to, n);
+    if (bnReduced()) { bnStop(tr); bnJump(tr, (bnIdx + 1) * bnW(tr)); bnMark(); return; }
+    var u = bnAnim && bnAnim.tr === tr ? bnAnim.u : tr.scrollLeft / bnW(tr);
+    if (bnAnim) cancelAnimationFrame(bnAnim.raf);
+    tr.style.scrollSnapType = 'none'; tr.style.scrollBehavior = 'auto';
+    var a = bnAnim = { tr: tr, u: u, from: u, to: to, t0: 0, dur: Math.min(720, 380 + 70 * Math.abs(to - u)), raf: 0 };
+    a.raf = requestAnimationFrame(function (t) { bnTick(a, t); });
+    bnMark();
+  }
+  // i: 보이고 싶은 진짜 칸 번호(점 클릭·처음 표시·크기 변경). smooth=false 면 애니메이션 없이 바로
   function bnGo(i, smooth) {
     var tr = document.querySelector('#banner .bn-track'); if (!tr) return;
     var n = bnReal(tr); if (!n) return;
-    var w = Math.max(1, tr.clientWidth);
-    if (n < 2) { bnIdx = 0; tr.scrollTo({ left: 0, behavior: 'auto' }); bnMark(); return; }
-    bnIdx = ((i % n) + n) % n;
-    if (smooth) tr.scrollTo({ left: (i + 1) * w, behavior: 'smooth' });
-    else bnJump(tr, (bnIdx + 1) * w);
-    bnMark();
+    if (n < 2) { bnStop(tr); bnIdx = 0; tr.scrollTo({ left: 0, behavior: 'auto' }); bnMark(); return; }
+    var j = ((i % n) + n) % n;
+    if (smooth) { bnTo(tr, bnAim(bnAnim && bnAnim.tr === tr ? bnAnim.to : tr.scrollLeft / bnW(tr), j, n)); return; }
+    bnStop(tr); bnIdx = j; bnJump(tr, (j + 1) * bnW(tr)); bnMark();
   }
+  // 이전/다음: 지금 가는 중인 목표에서 한 칸 더(연타 대응)
+  function bnStep(d) {
+    var tr = document.querySelector('#banner .bn-track'); if (!tr || bnReal(tr) < 2) return;
+    bnTo(tr, (bnAnim && bnAnim.tr === tr ? bnAnim.to : Math.round(tr.scrollLeft / bnW(tr))) + d);
+  }
+  // 손가락·트랙패드로 직접 넘기기 시작하면 내 애니메이션을 멈추고 맡겨요. 멈춘 뒤 현재 칸 확정
   function bnSettle(tr) {
+    if (bnAnim) return;
     var n = bnReal(tr); if (n < 2) return;
-    var w = Math.max(1, tr.clientWidth), raw = Math.round(tr.scrollLeft / w);
+    var w = bnW(tr), raw = Math.round(tr.scrollLeft / w), prev = bnIdx;
     if (raw <= 0) { bnIdx = n - 1; bnJump(tr, n * w); }
     else if (raw >= n + 1) { bnIdx = 0; bnJump(tr, w); }
-    else bnIdx = raw - 1;
-    bnMark();
+    else { bnIdx = raw - 1; if (tr.style.scrollSnapType) { tr.style.scrollSnapType = ''; tr.style.scrollBehavior = ''; } }
+    if (bnIdx !== prev) bnMark();
   }
   function bnMark() {
     document.querySelectorAll('#banner .bn-dot').forEach(function (d, j) { d.classList.toggle('on', j === bnIdx); d.setAttribute('aria-current', j === bnIdx ? 'true' : 'false'); });
@@ -57,18 +97,18 @@
   }
   function bnPlay() {
     clearInterval(bnTimer);
-    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    bnTimer = setInterval(function () { if (!bnHold && !document.hidden && !$('list-view').hidden) bnGo(bnIdx + 1, true); }, BN_MS);
+    if (bnReduced()) return;
+    bnTimer = setInterval(function () { if (!bnHold && !document.hidden && !$('list-view').hidden) bnStep(1); }, BN_MS);
   }
   function bnRender() {
     var bx = $('banner'); if (!bx) return;
     var items = bnItems(), sig = bnToday() + '|' + store.length + '|' + items.map(function (x) { return x.title + x.when; }).join('~');
-    if (sig === bnSig) return; bnSig = sig;
+    if (sig === bnSig) return; bnSig = sig; bnStop();
     if (!items.length) { bx.hidden = true; clearInterval(bnTimer); return; }
     bx.hidden = false; bx.style.setProperty('--bn-ms', BN_MS + 'ms');
     var multi = items.length > 1;
     bx.innerHTML = '<div class="bn-track" tabindex="0" aria-live="off">' + items.map(function (x, i) {
-      var art = x.bg ? '<img class="bn-char bn-art2" decoding="async" src="' + esc(x.bg.src) + '" alt="" style="object-position:' + esc(x.bg.pos) + '">' : x.art ? (function () { var src = x.art.listImage || x.art.image; return /^(\/_blob\/|assets\/|data:image\/)/.test(src || '') ? '<img class="bn-char" loading="lazy" decoding="async" src="' + esc(src) + '" alt="">' : ''; })() : '';
+      var art = x.bg ? '<img class="bn-char bn-art2" decoding="async" src="' + esc(x.bg.src) + '" alt="" style="object-position:' + esc(x.bg.pos) + '">' : x.art ? (function () { var src = x.art.listImage || x.art.image; return /^(\/_blob\/|assets\/|data:image\/)/.test(src || '') ? '<img class="bn-char" decoding="async" src="' + esc(src) + '" alt="">' : ''; })() : '';
       var evImg = x.evBg ? '<img class="bn-char bn-evbg" decoding="async" src="' + esc(x.evBg) + '" alt="" style="' + (BN_EVP[x.title] ? '--fx:' + BN_EVP[x.title].fx + ';--w:' + BN_EVP[x.title].w + (BN_EVP[x.title].xm ? ';--xtm:' + BN_EVP[x.title].xm : '') + ';object-position:50% ' + Math.round(BN_EVP[x.title].fy * 100) + '%' : '') + '">' : '', ext = /^https:\/\//.test(x.href), arkImg = x.arkIcon ? '<span class="bn-arkw" aria-hidden="true"><img class="bn-ark" src="' + esc(x.arkIcon) + '" alt="" decoding="async"></span>' : '';
       return '<a class="bn-slide bn-t' + (x.hot ? 'h' : (x.k < 0 ? 3 : x.k)) + (x.hot ? ' bn-hot' : '') + (x.hero ? ' bn-hero' : '') + (x.bg ? ' bn-bgart' : '') + (x.arkIcon ? ' bn-arkb ' + esc(x.theme || '') : '') + (x.evBg ? ' bn-evb' : '') + '" href="' + esc(x.href) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + ' role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' / ' + items.length + '"><span class="bn-txt"><span class="bn-tag">' + (x.hot ? '<i class="bn-bolt" aria-hidden="true">!</i>' : '') + esc(x.tag) + '</span><h3 class="bn-title">' + esc(x.title) + '</h3><p class="bn-sub">' + bnSubHtml(x) + '</p></span>' + art + evImg + arkImg + (x.hero ? '<span class="bn-dd" aria-hidden="true">' + x.when.replace(/<[^>]+>/g, '') + '</span>' : '') + (x.cta ? '<span class="bn-cta"><svg class="bn-yt" viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><rect width="28" height="20" rx="6"></rect><path d="M11.3 5.6v8.8L19 10z"></path></svg><span>' + esc(x.cta) + '</span></span>' : '') + (x.hero ? '<img class="bn-bg" src="' + esc(x.img) + '" alt="" decoding="async">' : '') + '</a>';
     }).join('') + '</div>' + (multi ? '<button type="button" class="bn-arrow l" aria-label="이전 배너">‹</button><button type="button" class="bn-arrow r" aria-label="다음 배너">›</button><div class="bn-ctl">' + items.map(function (x, i) { return '<button type="button" class="bn-dot" aria-label="' + (i + 1) + '번 배너"></button>'; }).join('') + '</div><div class="bn-prog"><i></i></div>' : '');
@@ -84,7 +124,7 @@
     var bx = $('banner'); if (!bx) return;
     bx.addEventListener('click', function (e) {
       var b = e.target.closest('button'); if (!b) return;
-      if (b.classList.contains('bn-arrow')) bnGo(bnIdx + (b.classList.contains('r') ? 1 : -1), true);
+      if (b.classList.contains('bn-arrow')) bnStep(b.classList.contains('r') ? 1 : -1);
       else if (b.classList.contains('bn-dot')) bnGo([].indexOf.call(b.parentNode.children, b), true);
       bnPlay();
     });
@@ -93,13 +133,16 @@
     bx.addEventListener('focusin', hold(true)); bx.addEventListener('focusout', hold(false));
     bx.addEventListener('touchstart', hold(true), { passive: true }); bx.addEventListener('touchend', function () { setTimeout(function () { bnHold = false; bnMark(); }, 1500); }, { passive: true });
     var st = 0;
-    var onScroll = function (e) { var tr = e.target; if (!tr.classList || !tr.classList.contains('bn-track')) return; clearTimeout(st); st = setTimeout(function () { bnSettle(tr); }, 90); };
+    var onScroll = function (e) { var tr = e.target; if (!tr.classList || !tr.classList.contains('bn-track') || bnAnim) return; clearTimeout(st); st = setTimeout(function () { bnSettle(tr); }, 90); };
     bx.addEventListener('scroll', onScroll, { capture: true, passive: true });
-    bx.addEventListener('scrollend', function (e) { var tr = e.target; if (tr.classList && tr.classList.contains('bn-track')) { clearTimeout(st); bnSettle(tr); } }, { capture: true, passive: true });
+    bx.addEventListener('scrollend', function (e) { var tr = e.target; if (tr.classList && tr.classList.contains('bn-track') && !bnAnim) { clearTimeout(st); bnSettle(tr); } }, { capture: true, passive: true });
+    // 손가락/트랙패드로 직접 넘기면 내 애니메이션은 멈춰요(브라우저 스냅이 이어받음)
+    bx.addEventListener('touchstart', function (e) { var tr = e.target.closest && e.target.closest('.bn-track'); if (tr) bnStop(tr); }, { passive: true });
+    bx.addEventListener('wheel', function (e) { var tr = e.target.closest && e.target.closest('.bn-track'); if (tr && bnAnim && Math.abs(e.deltaX) > Math.abs(e.deltaY)) bnStop(tr); }, { passive: true });
     bx.addEventListener('keydown', function (e) {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       var tr = bx.querySelector('.bn-track'); if (!tr || bnReal(tr) < 2) return;
-      e.preventDefault(); bnGo(bnIdx + (e.key === 'ArrowRight' ? 1 : -1), true); bnPlay();
+      e.preventDefault(); bnStep(e.key === 'ArrowRight' ? 1 : -1); bnPlay();
     });
     var rz = 0; window.addEventListener('resize', function () { cancelAnimationFrame(rz); rz = requestAnimationFrame(function () { bnGo(bnIdx, false); }); });
     window.__bnSync = function () { var tr = bx.querySelector('.bn-track'); if (tr && tr.clientWidth) bnGo(bnIdx, false); };

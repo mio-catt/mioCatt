@@ -87,6 +87,7 @@
   "../../content/events/banner-focus.js",
   "src/features/calendar/banner-img.js",
   "src/shared/assets/banner-art.js",
+  "src/features/calendar/banner-motion.js",
   "src/features/calendar/banner-render.js",
   "src/app/card-transition.js",
   "src/app/script-break.html",
