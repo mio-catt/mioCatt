@@ -9,7 +9,8 @@
     try { var cn = navigator.connection; if (cn && (cn.saveData || /(^|-)2g$/.test(cn.effectiveType || ''))) return false; } catch (e) {}
     return true;
   }
-  function hvCmd(fn) { try { if (HV.fr && HV.fr.contentWindow) HV.fr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: fn, args: [] }), HV.host); } catch (e) {} }
+  function hvCmd(fn, args) { try { if (HV.fr && HV.fr.contentWindow) HV.fr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: fn, args: args || [] }), HV.host); } catch (e) {} }
+  function hvNoCc() { hvCmd('unloadModule', ['captions']); hvCmd('unloadModule', ['cc']); } // 유튜브 자막은 항상 끔(계정·언어 설정으로 자막이 켜져 있어도 배경에는 띄우지 않음)
   function hvStop() {
     clearTimeout(HV.tm); clearInterval(HV.tl); HV.tm = 0; HV.tl = 0; window.removeEventListener('message', hvMsg);
     var hv = document.getElementById('home-view'), bg = hv && hv.querySelector('.home-bg');
@@ -26,10 +27,10 @@
     var d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (x) { return; }
     if (!d || typeof d !== 'object') return;
     if (HV.tl) { clearInterval(HV.tl); HV.tl = 0; }          // 플레이어가 답했으니 더 부르지 않음
-    if (d.event === 'onReady') { hvCmd('mute'); hvCmd('playVideo'); return; }
+    if (d.event === 'onReady') { hvCmd('mute'); hvNoCc(); hvCmd('playVideo'); return; }
     if (d.event === 'onError') { hvStop(); return; }          // 이 영상은 삽입할 수 없어요(비공개·삽입 금지 등)
-    if (d.event === 'onStateChange' && d.info === 1) { hvCmd('mute'); hvShow(); return; }
-    if (d.event === 'infoDelivery' && d.info && d.info.playerState === 1) { hvCmd('mute'); hvShow(); }
+    if (d.event === 'onStateChange' && d.info === 1) { hvCmd('mute'); hvNoCc(); hvShow(); return; }
+    if (d.event === 'infoDelivery' && d.info && d.info.playerState === 1) { hvCmd('mute'); hvNoCc(); hvShow(); }
   }
   function hvStart() {
     var hv = document.getElementById('home-view'), bg = hv && hv.querySelector('.home-bg');

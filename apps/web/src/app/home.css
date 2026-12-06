@@ -2,6 +2,9 @@
 .home { min-height: 100vh; min-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 24px; text-align: center; position: relative; overflow: hidden; }
 .home > * { position: relative; z-index: 1; }
+/* 홈에서는 옆 스크롤바를 없애요(router-data.js 가 html 에 on-home 을 달아요) */
+html.on-home { overflow-y: hidden; scrollbar-gutter: auto; scrollbar-width: none; }
+html.on-home::-webkit-scrollbar, html.on-home body::-webkit-scrollbar { display: none; width: 0; }
 /* 배경 영상(YouTube, 소리 없음): home-video.js 가 영상이 실제로 재생될 때만 .on 을 달아 서서히 보여 줘요. 그 전까지·실패하면 기존 배경 그대로예요 */
 .home { isolation: isolate; }
 .home > .home-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 1.4s ease; background: #05070d; }

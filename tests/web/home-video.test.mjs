@@ -60,9 +60,9 @@ test('홈 배경 영상: 소리 끄고 반복 재생하는 주소로 삽입하�
 test('홈 배경 영상: 플레이어가 재생 중이라고 답해야 보이고, 이때 보내는 명령에는 소리 켜기가 없다', () => {
   const t = setup(); t.ctx.hvStart(); const f = t.frames[0];
   f.on.load(); assert.equal(t.posts.at(-1)[0].event, 'listening'); assert.equal(t.posts.at(-1)[1], ORIGIN, '대상 주소를 지정해서만 보냄');
-  t.msg({ event: 'onReady' }); const cmds = t.posts.map(p => p[0].func).filter(Boolean); assert.deepEqual(cmds, ['mute', 'playVideo']); assert.equal(t.bg.classList.contains('on'), false, 'ready 만으로는 보이지 않음');
+  t.msg({ event: 'onReady' }); const cmds = t.posts.map(p => p[0].func).filter(Boolean); assert.deepEqual(cmds, ['mute', 'unloadModule', 'unloadModule', 'playVideo']); assert.deepEqual(t.posts.filter(p => p[0].func === 'unloadModule').map(p => p[0].args[0]), ['captions', 'cc'], '유튜브 자막 끄기'); assert.equal(t.bg.classList.contains('on'), false, 'ready 만으로는 보이지 않음');
   t.msg({ event: 'onStateChange', info: 3 }); assert.equal(t.bg.classList.contains('on'), false, '버퍼링 중에는 보이지 않음');
-  t.msg({ event: 'onStateChange', info: 1 }); assert.equal(t.bg.classList.contains('on'), true); assert.equal(t.hv.classList.contains('vid'), true);
+  t.msg({ event: 'onStateChange', info: 1 }); assert.equal(t.bg.classList.contains('on'), true); assert.equal(t.hv.classList.contains('vid'), true); assert.ok(t.posts.filter(p => p[0].func === 'unloadModule').length >= 4, '재생이 시작될 때도 자막을 다시 끔');
   assert.ok(t.posts.every(p => !/unmute/i.test(JSON.stringify(p[0]))), '소리를 켜는 명령은 한 번도 보내지 않음');
   assert.equal(t.timers.filter(x => x.ms === 15000).every(x => !x.on), true, '재생 확인되면 15초 대기 취소');
   // infoDelivery(상태 보고)로도 확인

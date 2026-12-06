@@ -195,6 +195,9 @@ body.dim #filters { position: relative; z-index: 35; }
 .home { min-height: 100vh; min-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 24px; text-align: center; position: relative; overflow: hidden; }
 .home > * { position: relative; z-index: 1; }
+/* 홈에서는 옆 스크롤바를 없애요(router-data.js 가 html 에 on-home 을 달아요) */
+html.on-home { overflow-y: hidden; scrollbar-gutter: auto; scrollbar-width: none; }
+html.on-home::-webkit-scrollbar, html.on-home body::-webkit-scrollbar { display: none; width: 0; }
 /* 배경 영상(YouTube, 소리 없음): home-video.js 가 영상이 실제로 재생될 때만 .on 을 달아 서서히 보여 줘요. 그 전까지·실패하면 기존 배경 그대로예요 */
 .home { isolation: isolate; }
 .home > .home-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 1.4s ease; background: #05070d; }
@@ -5046,7 +5049,7 @@ input, select, textarea { font-size: max(16px, 1em); }
     if (/^guitar(-|$)/.test(h)) { h = 'play' + h.slice(6); try { history.replaceState(history.state, '', '#' + h); } catch (e) {} }   // 예전 주소 #guitar 는 #play 로 이어 줘요
     var m = /^character-([A-Za-z0-9-]+)$/.exec(h);
     var home = (h === '' || h === 'home');
-    $('home-view').hidden = !home;
+    $('home-view').hidden = !home; document.documentElement.classList.toggle('on-home', !!home); // 홈에서는 옆 스크롤바를 숨김(홈은 화면 한 장에 딱 맞아요)
     $('site-header').hidden = home;
     $('site-main').hidden = home;
     var cal = (h === 'calendar');
@@ -5489,7 +5492,8 @@ input, select, textarea { font-size: max(16px, 1em); }
     try { var cn = navigator.connection; if (cn && (cn.saveData || /(^|-)2g$/.test(cn.effectiveType || ''))) return false; } catch (e) {}
     return true;
   }
-  function hvCmd(fn) { try { if (HV.fr && HV.fr.contentWindow) HV.fr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: fn, args: [] }), HV.host); } catch (e) {} }
+  function hvCmd(fn, args) { try { if (HV.fr && HV.fr.contentWindow) HV.fr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: fn, args: args || [] }), HV.host); } catch (e) {} }
+  function hvNoCc() { hvCmd('unloadModule', ['captions']); hvCmd('unloadModule', ['cc']); } // 유튜브 자막은 항상 끔(계정·언어 설정으로 자막이 켜져 있어도 배경에는 띄우지 않음)
   function hvStop() {
     clearTimeout(HV.tm); clearInterval(HV.tl); HV.tm = 0; HV.tl = 0; window.removeEventListener('message', hvMsg);
     var hv = document.getElementById('home-view'), bg = hv && hv.querySelector('.home-bg');
@@ -5506,10 +5510,10 @@ input, select, textarea { font-size: max(16px, 1em); }
     var d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (x) { return; }
     if (!d || typeof d !== 'object') return;
     if (HV.tl) { clearInterval(HV.tl); HV.tl = 0; }          // 플레이어가 답했으니 더 부르지 않음
-    if (d.event === 'onReady') { hvCmd('mute'); hvCmd('playVideo'); return; }
+    if (d.event === 'onReady') { hvCmd('mute'); hvNoCc(); hvCmd('playVideo'); return; }
     if (d.event === 'onError') { hvStop(); return; }          // 이 영상은 삽입할 수 없어요(비공개·삽입 금지 등)
-    if (d.event === 'onStateChange' && d.info === 1) { hvCmd('mute'); hvShow(); return; }
-    if (d.event === 'infoDelivery' && d.info && d.info.playerState === 1) { hvCmd('mute'); hvShow(); }
+    if (d.event === 'onStateChange' && d.info === 1) { hvCmd('mute'); hvNoCc(); hvShow(); return; }
+    if (d.event === 'infoDelivery' && d.info && d.info.playerState === 1) { hvCmd('mute'); hvNoCc(); hvShow(); }
   }
   function hvStart() {
     var hv = document.getElementById('home-view'), bg = hv && hv.querySelector('.home-bg');

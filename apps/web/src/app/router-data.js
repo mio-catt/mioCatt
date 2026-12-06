@@ -18,7 +18,7 @@
     if (/^guitar(-|$)/.test(h)) { h = 'play' + h.slice(6); try { history.replaceState(history.state, '', '#' + h); } catch (e) {} }   // 예전 주소 #guitar 는 #play 로 이어 줘요
     var m = /^character-([A-Za-z0-9-]+)$/.exec(h);
     var home = (h === '' || h === 'home');
-    $('home-view').hidden = !home;
+    $('home-view').hidden = !home; document.documentElement.classList.toggle('on-home', !!home); // 홈에서는 옆 스크롤바를 숨김(홈은 화면 한 장에 딱 맞아요)
     $('site-header').hidden = home;
     $('site-main').hidden = home;
     var cal = (h === 'calendar');
