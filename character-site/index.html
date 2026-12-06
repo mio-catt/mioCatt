@@ -5599,7 +5599,8 @@ input, select, textarea { font-size: max(16px, 1em); }
   // 보여 주는 조건(hvTick 이 0.5초마다·메시지가 올 때마다 확인): 홈이 보임 · 재생 중 · 재생을 시작한 지 rvMs 가 지나고 영상 위치가 safe 초를 넘음(시작 직후 플레이어가 잠깐 띄우는 재생·일시정지 표시와 맨 앞 로고가 사라진 뒤).
   // 끊김 없이 이어지기: 원본 영상의 2분 37초(cut=157초)부터 끝(2분 45초)까지는 보여 주지 않아요. 그래서 끝 구간에 닿기 전에(xb 초 전) 같은 영상을 처음부터 하나 더 보이지 않게 틀어 두고(대기 플레이어 s),
   // 그 영상이 '보여도 되는 상태'(재생 중·4.5초 경과)가 되면 두 영상을 겹쳐서 서서히 바꿔요(크로스페이드). 지난 영상은 치워요. 대기 플레이어가 제때 준비되지 않으면(느린 연결 등) 예전처럼 숨겼다가 처음부터 다시 재생해요.
-  var HV = { id: 'AVC0Xtpglh4', host: 'https://www.youtube-nocookie.com', m: null, s: null, o: null, iv: 0, wait: 0, lp: 0, sx: false, shown: false, rvMs: 4500, safe: 4.5, cut: 157, pre: 1.5, xb: 5, wl: 14, fade: 1800, rs: 0 };
+// 두 번째 반복부터도 첫 재생과 같은 장면(맨 앞 로고 뒤, 약 4.6초)에서 시작하게: 대기 영상은 미리 틀어 두느라 이미 10초 넘게 흘러 있으므로, 바꾸기 lead 초 전에 보이지 않는 상태로 (4.6−남은 시간)초 지점으로 되감아 두어요 — 바뀌는 순간 4.6초가 되도록.
+  var HV = { id: 'AVC0Xtpglh4', host: 'https://www.youtube-nocookie.com', m: null, s: null, o: null, iv: 0, wait: 0, lp: 0, sx: false, shown: false, rvMs: 4500, safe: 4.5, cut: 157, pre: 1.5, xb: 5, wl: 14, fade: 1800, rs: 0, st: 4.6, lead: 3 };
   function hvAllowed() {
     if (!/^https?:$/.test(location.protocol)) return false;
     try { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return false; } catch (e) {}
@@ -5637,6 +5638,9 @@ input, select, textarea { font-size: max(16px, 1em); }
     hvKill(HV.s); HV.s = null; HV.sx = false;
     m.t0 = Date.now(); m.ct = 0; m.cts = m.t0; hvCmd(m, 'seekTo', [0, true]); hvCmd(m, 'playVideo');
   }
+  function hvAlign(s, p, xf) { // 대기 영상(안 보이는 상태)을 되감아 두기: 바뀌는 순간(주 영상이 xf 초에 닿을 때) 첫 재생과 같은 st 초 지점이 되도록
+    var tg = Math.max(0, HV.st - (xf - p)); s.sk = Date.now(); s.skT = tg; s.ct = tg; s.cts = s.sk; hvCmd(s, 'seekTo', [tg, true]);
+  }
   function hvSwap() { // 대기 플레이어를 앞으로: 두 영상을 겹쳐 서서히 바꾸고(CSS 투명도 전환) 지난 영상은 전환이 끝난 뒤 치움
     var o = HV.m, n = HV.s; if (!o || !n) return;
     HV.m = n; HV.s = null; HV.sx = false; hvKill(HV.o); HV.o = o; hvOn(n, true); hvOn(o, false);
@@ -5647,6 +5651,7 @@ input, select, textarea { font-size: max(16px, 1em); }
     var p = hvPos(m), e = hvEnd(m), xf = e - HV.xb, now = Date.now();
     if (p >= 0 && p < xf - HV.wl - 3) HV.sx = false;                                                       // 새 주기가 시작되면 대기 플레이어를 다시 시도할 수 있음
     if (m.ps === 1 && p >= xf - HV.wl && !HV.s && !HV.sx) hvWarm();                                        // 끝 구간에 닿기 전에 같은 영상을 처음부터 보이지 않게 틀어 둠
+    if (HV.s && !HV.s.sk && m.ps === 1 && p >= xf - HV.lead && p < xf && hvReady(HV.s)) hvAlign(HV.s, p, xf);   // 이미 흘러간 대기 영상을 바꾸기 직전에 4.6초 지점으로 맞춤(두 번째 반복부터도 처음과 같은 장면에서 시작)
     if (HV.s && m.ps === 1 && p >= xf && p < e && hvReady(HV.s)) { hvSwap(); m = HV.m; p = hvPos(m); e = hvEnd(m); }   // 준비됐으면 겹쳐서 바꿈 — 화면은 한 번도 비지 않음
     if (m.ps === 1 && p >= e) { hvLoop(); return; }
     if (m.ok && (m.ps === 2 || m.ps === 5) && !hv.hidden && now - HV.rs > 3000) { HV.rs = now; hvCmd(m, 'playVideo'); }   // 브라우저가 멈춰 둔 영상은 다시 재생
@@ -5665,7 +5670,7 @@ input, select, textarea { font-size: max(16px, 1em); }
     else if (d.event === 'infoDelivery' && d.info && typeof d.info === 'object') {
       var i = d.info;
       if (typeof i.duration === 'number') p.dur = i.duration;
-      if (typeof i.currentTime === 'number') { p.ct = i.currentTime; p.cts = Date.now(); }
+      if (typeof i.currentTime === 'number' && !(p.sk && Date.now() - p.sk < 800 && i.currentTime > p.skT + 2.5)) { p.ct = i.currentTime; p.cts = Date.now(); }   // 되감은 직후에 도착한 옛 위치 보고는 무시
       if (typeof i.playerState === 'number') hvSet(p, i.playerState);
     } else return;
     hvTick();

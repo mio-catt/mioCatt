@@ -126,8 +126,12 @@ test('끊김 없이 이어지기: 끝 구간 전에 같은 영상을 처음부�
   t.msg(info(139)); assert.equal(t.frames.length, 2, '중복해서 만들지 않음');
   t.msgN(1, { event: 'onReady' }); assert.deepEqual(t.cmds(0, 1), ['mute', 'unloadModule', 'unloadModule', 'playVideo'], '대기 영상도 소리 끄고 자막 끄고 재생');
   t.msgN(1, { event: 'onStateChange', info: 1 }); t.adv(1000); t.msgN(1, info(1.2, { playerState: 1 })); t.msg(info(145)); assert.equal(t.frames[0].classList.contains('on'), true, '대기 영상이 준비되기 전에는 바꾸지 않음');
-  t.adv(3700); t.msgN(1, info(5.0)); t.msg(info(150)); assert.equal(t.frames[0].classList.contains('on'), true, '준비됐어도 보이는 영상이 2분 32초에 닿기 전에는 그대로 둠');
-  const n = t.posts.length; t.msg(info(152.1));
+  t.adv(3700); t.msgN(1, info(13.0)); t.msg(info(148.5)); assert.equal(t.cmds(0, 1).includes('seekTo'), false, '바꾸기 3초 전(2분 29초)이 되기 전에는 대기 영상을 건드리지 않음');
+  const k = t.posts.length; t.msg(info(150)); assert.equal(t.frames[0].classList.contains('on'), true, '준비됐어도 보이는 영상이 2분 32초에 닿기 전에는 그대로 둠');
+  const sk = t.posts.slice(k).filter(x => x[2] === 1 && x[0].func === 'seekTo'); assert.equal(sk.length, 1, '대기 영상을 한 번 되감음'); assert.ok(Math.abs(sk[0][0].args[0] - 2.6) < 1e-9 && sk[0][0].args[1] === true, '2초 뒤(2분 32초)에 4.6초 지점이 되도록 2.6초로(이미 13초 넘게 흘러 있었음)');
+  t.msg(info(150.6)); assert.equal(t.posts.slice(k).filter(x => x[0].func === 'seekTo').length, 1, '되감기는 한 번만'); assert.equal(t.frames[0].classList.contains('on'), true);
+  t.adv(1500); t.msg(info(151.9)); assert.equal(t.frames[0].classList.contains('on'), true);
+  const n = t.posts.length; t.adv(100); t.msgN(1, info(4.5, { playerState: 1 })); t.msg(info(152.1));
   assert.equal(s.classList.contains('on'), true, '2분 32초에 대기 영상을 보이게'); assert.equal(t.frames[0].classList.contains('on'), false, '지난 영상은 투명하게(서서히 바뀜)');
   assert.equal(t.on(), true, '바꾸는 동안 화면은 한 번도 숨겨지지 않음'); assert.equal(t.hv.classList.contains('vid'), true); assert.equal(t.cmds(n).includes('seekTo'), false, '되감지 않음(끊기지 않음)');
   assert.equal(t.frames[0].removed, undefined, '전환이 끝나기 전에는 지난 영상을 치우지 않음'); const rm = t.timers.find(x => x.on && x.ms === 1800); assert.ok(rm, '전환(1.8초)이 끝나면 치우는 타이머'); rm.fn(); assert.equal(t.frames[0].removed, true);
@@ -135,8 +139,30 @@ test('끊김 없이 이어지기: 끝 구간 전에 같은 영상을 처음부�
   t.adv(300); t.msg(info(160)); assert.equal(t.on(), true, '치운 영상의 메시지는 무시'); t.msgN(1, info(8, { playerState: 1 })); assert.equal(t.on(), true);
   // 새 영상이 다시 끝 구간 앞에 가면 또 하나 더 만들고 같은 방식으로 이어감
   t.adv(130000); t.msgN(1, info(138.6)); assert.equal(t.frames.length, 3, '다음 주기에도 대기 영상을 만듦'); assert.equal(t.frames[2].classList.contains('on'), false);
-  t.msgN(2, { event: 'onStateChange', info: 1 }); t.adv(4800); t.msgN(2, info(5.1, { playerState: 1 })); t.msgN(1, info(152.2)); assert.equal(t.frames[2].classList.contains('on'), true); assert.equal(t.frames[1].classList.contains('on'), false); assert.equal(t.on(), true);
-  assert.ok(t.posts.every(p => !/unmute|seekTo/i.test(JSON.stringify(p[0]))), '소리를 켜지도, 되감지도 않음');
+  t.msgN(2, { event: 'onStateChange', info: 1 }); t.adv(4800); t.msgN(2, info(5.1, { playerState: 1 })); t.msgN(1, info(152.2)); assert.equal(t.frames[2].classList.contains('on'), true, '대기 영상을 건드리지 못한 채 닿아도(보고가 뜸함) 그냥 바꿈'); assert.equal(t.frames[1].classList.contains('on'), false); assert.equal(t.on(), true);
+  assert.ok(t.posts.every(p => !/unmute/i.test(JSON.stringify(p[0]))), '소리를 켜지 않음'); assert.ok(t.posts.filter(p => p[0].func === 'seekTo').every(p => p[0].args[0] > 0 && p[0].args[0] <= 4.6 && p[2] !== 0), '되감는 것은 대기 영상뿐이고 맨 앞 영상은 되감지 않음(0초로도)');
+});
+
+test('끊김 없이 이어지기: 두 번째 반복부터도 첫 재생과 같은 장면(약 4.6초)에서 시작한다 — 미리 틀어 둔 대기 영상은 바꾸기 직전에 되감아 맞춤', () => {
+  // 바뀌는 순간의 새 영상 위치 = 대기 영상 위치(되감은 지점 + 흐른 시간)
+  const run = (mainAt, standbyAt, flow) => {
+    const t = setup(); playing(t, 100); t.msg(info(138.5)); t.msgN(1, { event: 'onStateChange', info: 1 }); t.adv(4700); t.msgN(1, info(standbyAt, { playerState: 1 }));
+    t.msg(info(mainAt)); const sk = t.posts.filter(x => x[2] === 1 && x[0].func === 'seekTo').map(x => x[0].args[0]);
+    t.adv(flow * 1000); return { t, sk };
+  };
+  // 14초 먼저 틀어 둔 대기 영상(13초 지점)도 바뀔 때는 4.6초 근처: 3초 전·2초 전·1초 전에 되감으면 각각 1.6·2.6·3.6초로
+  for (const [at, tg] of [[149.0, 1.6], [150.0, 2.6], [151.0, 3.6]]) { const r = run(at, 13, 0); assert.equal(r.sk.length, 1); assert.ok(Math.abs(r.sk[0] - tg) < 1e-9, at + '초에 되감은 위치 ' + r.sk[0]); assert.ok(Math.abs(r.sk[0] + (152 - at) - 4.6) < 1e-9, '152초에 닿을 때 4.6초가 됨'); }
+  // 되감기 직후 도착한 옛 보고(13초대)는 무시해서, 섣불리 '준비됨'으로 보고 바꾸지 않음
+  const r = run(149.2, 13, 0), t = r.t; assert.equal(r.sk.length, 1); t.msgN(1, info(13.4, { playerState: 1 })); t.msg(info(152.0)); assert.equal(t.frames[0].classList.contains('on'), true, '옛 보고를 믿고 바꾸지 않음'); assert.equal(t.frames[1].classList.contains('on'), false);
+  // 되감기 중(버퍼링 상태 3)에는 바꾸지 않고, 다시 재생(1)되고 4.5초를 넘으면 그때 바꿈(바꾼 시점의 영상은 4.5~5초 무렵)
+  const u = run(149.0, 13, 0).t; u.msgN(1, { event: 'onStateChange', info: 3 }); u.adv(3000); u.msg(info(152.0)); assert.equal(u.frames[0].classList.contains('on'), true, '되감은 영상이 아직 버퍼링 중이면 기다림'); assert.equal(u.on(), true, '그동안 보이는 영상은 그대로(화면은 비지 않음)');
+  u.msgN(1, { event: 'onStateChange', info: 1 }); u.msgN(1, info(4.7, { playerState: 1 })); u.msg(info(152.4)); assert.equal(u.frames[1].classList.contains('on'), true, '재생되면 바로 바꿈'); assert.equal(u.frames[0].classList.contains('on'), false);
+  // 대기 영상이 늦게 준비되면(느린 연결) 되감지 않고 자연스러운 위치(4.5초 무렵) 그대로 바꿈
+  const w = setup(); playing(w, 100); w.msg(info(138.5)); w.msgN(1, { event: 'onStateChange', info: 1 }); w.adv(1000); w.msgN(1, info(1.0, { playerState: 1 })); w.msg(info(150)); w.msg(info(152.1));
+  assert.equal(w.posts.filter(x => x[0].func === 'seekTo').length, 0, '준비 전에는 되감지 않음'); w.adv(3600); w.msgN(1, info(4.6, { playerState: 1 })); w.msg(info(152.9)); assert.equal(w.frames[1].classList.contains('on'), true, '준비되면 그 자리에서 바꿈'); assert.equal(w.posts.filter(x => x[0].func === 'seekTo').length, 0);
+  // 되감지 못한 채 위치가 어긋나도 안전: 되감은 명령이 먹히지 않아 13초에서 계속 오면 예전처럼 그 자리에서 바꿈
+  const v = run(150.0, 13, 0).t; v.adv(2000); v.msgN(1, info(15.0, { playerState: 1 })); v.msg(info(152.1)); assert.equal(v.frames[1].classList.contains('on'), true);
+  assert.equal(v.on(), true);
 });
 
 test('끊김 없이 이어지기: 대기 영상이 늦거나 실패하면 예전 방식(숨겼다가 처음부터)으로 안전하게 되돌아간다', () => {
