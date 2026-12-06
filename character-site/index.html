@@ -45,7 +45,8 @@ nav a:hover { color: var(--accent); }
 .sitemap-menu { display: none; position: absolute; top: 100%; right: 0; z-index: 20; min-width: 200px;
   background: var(--surface); border: 1px solid var(--line); border-radius: 2px; border-top: 2px solid var(--accent);
   padding: 8px 16px; box-shadow: 0 12px 32px rgba(0, 0, 0, .55); }
-.has-menu:hover .sitemap-menu, .has-menu:focus-within .sitemap-menu { display: block; }
+.has-menu:hover .sitemap-menu, .has-menu.open .sitemap-menu { display: block; }
+.has-menu.esc .sitemap-menu { display: none; } /* Esc 로 닫은 직후: 마우스가 올라와 있어도 닫힌 채 유지 */
 .sitemap-menu, .sitemap-menu ul { list-style: none; margin: 0; }
 .sitemap-menu ul { padding: 0 0 0 16px; }
 .sitemap-menu li { padding: 6px 0; font-size: .92rem; }
@@ -1635,18 +1636,17 @@ input, select, textarea { font-size: max(16px, 1em); }
     <a href="#gallery">갤러리</a>
     <a href="#party">파티 구성</a>
     <div class="has-menu">
-      <button type="button" class="menu-btn" aria-haspopup="true">사이트맵<svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-      <ul class="sitemap-menu">
+      <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false" aria-controls="sitemap-menu">사이트맵<svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <ul class="sitemap-menu" id="sitemap-menu">
         <li><a href="#home">홈</a></li>
+        <li><a href="#list">캐릭터 목록</a>
+          <ul>
+            <li><a href="#filters">분류(속성·역할·등급 필터)</a></li>
+          </ul>
+        </li>
         <li><a href="#calendar">버전 캘린더 일정</a></li>
         <li><a href="#gallery">갤러리</a></li>
         <li><a href="#party">파티 구성</a></li>
-        <li><a href="#list">이능력자</a>
-          <ul>
-            <li><a href="#filters">분류</a></li>
-            <li><a href="#list">이능력자 목록</a></li>
-          </ul>
-        </li>
       </ul>
     </div>
     <button type="button" class="theme-btn" id="dark-toggle" aria-pressed="false">
@@ -4329,14 +4329,32 @@ input, select, textarea { font-size: max(16px, 1em); }
 <script>
 (function () {
   var b = document.body, nav = document.getElementById('site-nav');
-  function setNav(on) { b.classList.toggle('nav-open', on); var o = document.getElementById('nav-open'); if (o) o.setAttribute('aria-expanded', on ? 'true' : 'false'); }
-  document.getElementById('nav-open').addEventListener('click', function () { setNav(true); });
-  document.getElementById('nav-close').addEventListener('click', function () { setNav(false); });
+  var mq = window.matchMedia('(max-width: 800px)'), hm = nav.querySelector('.has-menu'), mb = hm.querySelector('.menu-btn'), burger = document.getElementById('nav-open'), closeBtn = document.getElementById('nav-close');
+  var behind = [document.getElementById('site-main'), document.getElementById('home-view')];
+  function setSub(on) { hm.classList.toggle('open', on); mb.setAttribute('aria-expanded', on ? 'true' : 'false'); if (on) hm.classList.remove('esc'); }
+  function setNav(on, back) { // back=false: 링크 이동·화면 크기 변화처럼 초점을 옮기지 않아야 할 때
+    var was = b.classList.contains('nav-open'); b.classList.toggle('nav-open', on);
+    if (burger) burger.setAttribute('aria-expanded', on ? 'true' : 'false');
+    behind.forEach(function (el) { if (el) el.inert = !!(on && mq.matches); }); // 드로어가 열려 있는 동안 뒤 화면으로 Tab 이동 금지
+    if (on && !was && closeBtn) closeBtn.focus();
+    if (!on && was && back !== false && burger) burger.focus();
+  }
+  burger.addEventListener('click', function () { setNav(true); });
+  closeBtn.addEventListener('click', function () { setNav(false); });
   document.getElementById('nav-scrim').addEventListener('click', function () { setNav(false); });
-  nav.querySelector('.menu-btn').addEventListener('click', function () { this.parentNode.classList.toggle('open'); });
-  nav.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a'); if (a) setNav(false); });
-  window.addEventListener('hashchange', function () { setNav(false); });
-  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setNav(false); });
+  mb.addEventListener('click', function () { setSub(!hm.classList.contains('open')); });
+  hm.addEventListener('mouseleave', function () { hm.classList.remove('esc'); });
+  hm.addEventListener('focusout', function (e) { if (!mq.matches && !hm.contains(e.relatedTarget)) setSub(false); }); // 데스크톱: 초점이 메뉴 밖으로 나가면 닫기
+  document.addEventListener('click', function (e) { if (!mq.matches && hm.classList.contains('open') && !hm.contains(e.target)) setSub(false); });
+  nav.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('a'); if (a) { setNav(false, false); if (!mq.matches) { setSub(false); hm.classList.add('esc'); } } }); // 이동한 뒤에는 마우스가 올라와 있어도 메뉴를 접음
+  window.addEventListener('hashchange', function () { setNav(false, false); });
+  var onMq = function () { setNav(false, false); setSub(false); hm.classList.remove('esc'); }; // 화면 크기 구간이 바뀌면 열린 메뉴 상태를 모두 초기화
+  if (mq.addEventListener) mq.addEventListener('change', onMq); else if (mq.addListener) mq.addListener(onMq);
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if (b.classList.contains('nav-open')) { setNav(false); return; }
+    if (hm.classList.contains('open') || hm.matches(':hover')) { var had = hm.contains(document.activeElement); setSub(false); hm.classList.add('esc'); if (had) mb.focus(); }
+  });
 })();
 
   // PC: 영상 모음 · 스킨 목록을 마우스로 끌어서 좌우로 이동
