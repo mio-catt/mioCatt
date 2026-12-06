@@ -93,15 +93,30 @@ test('홈 배경 영상: 홈을 떠나면 치우고 되돌아오면 다시 불�
   t.hv.hidden = false; t.win.mo(); const w = t.timers.filter(x => x.ms === 600 && x.on); assert.equal(w.length, 1, '돌아오면 0.6초 뒤 시도'); w[0].fn(); assert.equal(t.frames.length, 2);
 });
 
-test('홈 배경 영상: 끝나기 전에 숨기고 처음부터 다시 재생(버튼 표시가 비치지 않게), 다시 재생되면 같은 방식으로 보여 줌', () => {
+test('홈 배경 영상: 2분 37초부터 끝(2분 45초)까지는 보여 주지 않고, 그 직전에 숨긴 뒤 처음부터 다시 재생한다', () => {
   const t = setup(); t.ctx.hvStart(); t.msg({ event: 'onStateChange', info: 1 }); t.timers.find(x => x.ms === 4500 && x.on).fn(); assert.equal(t.bg.classList.contains('on'), true);
-  t.msg({ event: 'infoDelivery', info: { playerState: 1, currentTime: 50, duration: 120 } }); assert.equal(t.bg.classList.contains('on'), true, '중간에는 계속 보임');
-  t.msg({ event: 'infoDelivery', info: { playerState: 1, currentTime: 119, duration: 120 } }); assert.equal(t.bg.classList.contains('on'), false, '끝나기 1.5초 전에 숨김'); assert.equal(t.hv.classList.contains('vid'), false);
-  t.msg({ event: 'infoDelivery', info: { playerState: 1, currentTime: 119.5, duration: 120 } }); assert.equal(t.timers.filter(x => x.ms === 4500 && x.on).length, 0, '끝 근처에서는 다시 보여 주려는 타이머를 걸지 않음');
-  const n = t.posts.length; t.msg({ event: 'onStateChange', info: 0 });
-  const added = t.posts.slice(n).map(p => [p[0].func, p[0].args]); assert.deepEqual(added, [['seekTo', [0, true]], ['playVideo', []]], '끝나면 처음으로 되감아 재생');
-  t.msg({ event: 'onStateChange', info: 0 }); assert.equal(t.posts.length, n + 2, '끝남 알림이 겹쳐 와도 한 번만 되감음');
-  t.msg({ event: 'onStateChange', info: 1 }); assert.equal(t.bg.classList.contains('on'), false); t.timers.filter(x => x.ms === 4500 && x.on).at(-1).fn(); assert.equal(t.bg.classList.contains('on'), true, '다시 재생되면 보여 줌');
+  const D = 165, info = (ct, extra = {}) => ({ event: 'infoDelivery', info: { currentTime: ct, duration: D, ...extra } });
+  t.msg(info(50, { playerState: 1 })); assert.equal(t.bg.classList.contains('on'), true, '중간에는 계속 보임');
+  t.msg(info(155.4)); assert.equal(t.bg.classList.contains('on'), true, '2분 35.5초 전까지는 보임');
+  t.msg(info(155.6)); assert.equal(t.bg.classList.contains('on'), false, '2분 37초 1.5초 전부터 숨김(서서히 사라져 2분 37초에는 이미 안 보임)'); assert.equal(t.hv.classList.contains('vid'), false);
+  const n = t.posts.length; t.msg(info(156.9)); assert.equal(t.posts.length, n, '아직 되감지 않음'); assert.equal(t.timers.filter(x => x.ms === 4500 && x.on).length, 0, '이 구간에서는 다시 보여 주려는 타이머를 걸지 않음');
+  t.msg(info(157.0)); const added = t.posts.slice(n).map(p => [p[0].func, p[0].args]); assert.deepEqual(added, [['seekTo', [0, true]], ['playVideo', []]], '2분 37초에 도달하면 처음으로 되감아 재생');
+  t.msg(info(157.3)); t.msg({ event: 'onStateChange', info: 0 }); assert.equal(t.posts.length, n + 2, '겹쳐 와도 한 번만 되감음');
+  assert.equal(t.bg.classList.contains('on'), false);
+  t.msg({ event: 'onStateChange', info: 1 }); assert.equal(t.bg.classList.contains('on'), false); t.timers.filter(x => x.ms === 4500 && x.on).at(-1).fn(); assert.equal(t.bg.classList.contains('on'), true, '다시 재생되면 처음 때처럼 4.5초 뒤 보여 줌');
   assert.ok(t.posts.every(p => !/unmute/i.test(JSON.stringify(p[0]))));
-  t.hv.hidden = true; t.win.mo(); assert.equal(t.timers.filter(x => x.ms === 4500 && x.on).length, 0, '홈을 떠나면 대기 중인 타이머도 취소');
+  t.hv.hidden = true; t.win.mo(); assert.equal(t.timers.filter(x => (x.ms === 4500 || x.ms > 100000) && x.on).length, 0, '홈을 떠나면 대기 중인 타이머도 취소');
+});
+
+test('홈 배경 영상: 상태 보고가 뜸해도 2분 37초에 되감는 안전장치가 있고, 멈춤·버퍼링 중에는 멈춘다', () => {
+  const t = setup(); t.ctx.hvStart(); t.msg({ event: 'onStateChange', info: 1 });
+  t.msg({ event: 'infoDelivery', info: { currentTime: 100, duration: 165 } });
+  const w = t.timers.find(x => x.on && Math.abs(x.ms - ((157 - 100) * 1000 + 250)) < 1); assert.ok(w, '남은 시간만큼 뒤에 되감는 타이머');
+  t.msg({ event: 'infoDelivery', info: { currentTime: 101, duration: 165 } }); assert.equal(w.on, false, '새 보고가 오면 이전 타이머는 취소하고 다시 계산'); assert.equal(t.timers.filter(x => x.on && x.ms > 50000).length, 1);
+  t.msg({ event: 'onStateChange', info: 3 }); assert.equal(t.timers.filter(x => x.on && x.ms > 50000).length, 0, '버퍼링 중에는 타이머 없음');
+  t.msg({ event: 'infoDelivery', info: { currentTime: 150, duration: 165 } }); assert.equal(t.timers.filter(x => x.on && x.ms > 5000).length, 0, '재생 중이 아니면 걸지 않음');
+  t.msg({ event: 'onStateChange', info: 1 }); t.msg({ event: 'infoDelivery', info: { currentTime: 150 } });
+  const w2 = t.timers.filter(x => x.on && x.ms > 5000 && x.ms < 10000).at(-1); assert.ok(w2); const n = t.posts.length; w2.fn(); assert.deepEqual(t.posts.slice(n).map(p => p[0].func), ['seekTo', 'playVideo']);
+  const u = setup(); u.ctx.hvStart(); u.msg({ event: 'onStateChange', info: 1 }); u.timers.find(x => x.ms === 4500 && x.on).fn();   // 짧은 영상이면 그 길이에 맞춰 끝나기 전에 처리
+  u.msg({ event: 'infoDelivery', info: { currentTime: 17, duration: 20 } }); assert.equal(u.bg.classList.contains('on'), false); const m = u.posts.length; u.msg({ event: 'infoDelivery', info: { currentTime: 18.6, duration: 20 } }); assert.deepEqual(u.posts.slice(m).map(p => p[0].func), ['seekTo', 'playVideo']);
 });

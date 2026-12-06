@@ -2,7 +2,8 @@
   // 홈 화면이 보일 때만 영상을 불러오고(다른 화면으로 가면 바로 치워 데이터·배터리를 아껴요), 소리는 처음부터 끄고 켜지 않아요.
   // 영상이 정말 재생되는 것을 YouTube 플레이어의 메시지로 확인한 뒤에만 보여 줘요. 막힌 환경(아티팩트 등)·삽입이 허용되지 않은 영상·느린 연결이면 아무것도 바꾸지 않고 기존 배경 그대로예요.
   // 동작 줄이기 설정·데이터 절약 모드·느린 연결(2g)에서는 아예 불러오지 않아요.
-  var HV = { id: 'AVC0Xtpglh4', host: 'https://www.youtube-nocookie.com', fr: null, tm: 0, tl: 0, wait: 0, rv: 0, lp: 0, shown: false, rvMs: 4500 };
+  var HV = { id: 'AVC0Xtpglh4', host: 'https://www.youtube-nocookie.com', fr: null, tm: 0, tl: 0, wait: 0, rv: 0, lp: 0, cw: 0, ps: -1, shown: false, rvMs: 4500, cut: 157, pre: 1.5 };
+  // 원본 영상의 2분 37초(157초)부터 끝(2분 45초)까지는 보여 주지 않아요: 그 앞에서 숨기고(pre초 전부터 서서히) 처음부터 다시 재생해요.
   function hvAllowed() {
     if (!/^https?:$/.test(location.protocol)) return false;
     try { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return false; } catch (e) {}
@@ -12,7 +13,7 @@
   function hvCmd(fn, args) { try { if (HV.fr && HV.fr.contentWindow) HV.fr.contentWindow.postMessage(JSON.stringify({ event: 'command', func: fn, args: args || [] }), HV.host); } catch (e) {} }
   function hvNoCc() { hvCmd('unloadModule', ['captions']); hvCmd('unloadModule', ['cc']); } // 유튜브 자막은 항상 끔(계정·언어 설정으로 자막이 켜져 있어도 배경에는 띄우지 않음)
   function hvStop() {
-    clearTimeout(HV.tm); clearInterval(HV.tl); clearTimeout(HV.rv); clearTimeout(HV.lp); HV.tm = 0; HV.tl = 0; HV.rv = 0; HV.lp = 0; HV.shown = false; window.removeEventListener('message', hvMsg);
+    clearTimeout(HV.tm); clearInterval(HV.tl); clearTimeout(HV.rv); clearTimeout(HV.lp); clearTimeout(HV.cw); HV.tm = 0; HV.tl = 0; HV.rv = 0; HV.lp = 0; HV.cw = 0; HV.ps = -1; HV.shown = false; window.removeEventListener('message', hvMsg);
     var hv = document.getElementById('home-view'), bg = hv && hv.querySelector('.home-bg');
     if (HV.fr) { HV.fr.remove(); HV.fr = null; }
     if (bg) bg.classList.remove('on'); if (hv) hv.classList.remove('vid');
@@ -27,8 +28,8 @@
     if (HV.rv || HV.shown) return;
     HV.rv = setTimeout(function () { HV.rv = 0; hvShow(); }, HV.rvMs);
   }
-  function hvLoop() { // 끝까지 가면 처음부터 다시: 끝나기 전에 먼저 숨겨 끝 화면·시작 때 버튼 표시가 보이지 않게 하고, 다시 재생이 확인되면 같은 방식으로 보여 줘요
-    if (HV.lp) return; hvHide(); clearTimeout(HV.rv); HV.rv = 0;
+  function hvLoop() { // 구간 끝(2분 37초)이나 영상 끝에서 처음부터 다시: 먼저 숨겨 끝 로고·시작 때 버튼 표시가 보이지 않게 하고, 다시 재생이 확인되면 같은 방식으로 보여 줘요
+    if (HV.lp) return; hvHide(); clearTimeout(HV.rv); HV.rv = 0; clearTimeout(HV.cw); HV.cw = 0;
     HV.lp = setTimeout(function () { HV.lp = 0; }, 3000); hvCmd('seekTo', [0, true]); hvCmd('playVideo');
   }
   function hvMsg(e) {
@@ -38,11 +39,23 @@
     if (HV.tl) { clearInterval(HV.tl); HV.tl = 0; }          // 플레이어가 답했으니 더 부르지 않음
     if (d.event === 'onReady') { hvCmd('mute'); hvNoCc(); hvCmd('playVideo'); return; }
     if (d.event === 'onError') { hvStop(); return; }          // 이 영상은 삽입할 수 없어요(비공개·삽입 금지 등)
+    if (d.event === 'onStateChange' && typeof d.info === 'number') { HV.ps = d.info; if (d.info !== 1) { clearTimeout(HV.cw); HV.cw = 0; } }   // 재생이 멈추거나 버퍼링 중이면 안전장치도 멈춤
     if (d.event === 'onStateChange' && d.info === 1) { hvCmd('mute'); hvNoCc(); hvArm(); return; }
     if (d.event === 'onStateChange' && d.info === 0) { hvLoop(); return; }
     var i = d.event === 'infoDelivery' ? d.info : null; if (!i) return;
+    if (typeof i.playerState === 'number') { HV.ps = i.playerState; if (i.playerState !== 1) { clearTimeout(HV.cw); HV.cw = 0; } }
     if (i.playerState === 0) { hvLoop(); return; }
-    if (i.duration > 6 && i.currentTime >= i.duration - 1.5) { if (HV.shown) hvHide(); return; }   // 끝나기 직전: 미리 숨김(곧 처음부터 다시 시작해요)
+    var ct = i.currentTime, end = HV.cut; if (i.duration > 6 && i.duration - HV.pre < end) end = i.duration - HV.pre;   // 영상이 더 짧아도 끝나기 전에 처리
+    if (typeof ct === 'number') {
+      if (ct >= end) { hvLoop(); return; }                                         // 2분 37초 도달: 처음부터 다시
+      if (ct >= end - HV.pre) {                                                    // 곧 도달: 미리 숨김(끝 로고·버튼 표시가 비치지 않게)
+        if (HV.shown) hvHide(); clearTimeout(HV.rv); HV.rv = 0;
+        if (HV.ps === 1) { clearTimeout(HV.cw); HV.cw = setTimeout(function () { HV.cw = 0; hvLoop(); }, Math.max(0, end - ct) * 1000 + 250); }   // 상태 보고가 뜸해도 놓치지 않게 안전장치
+        return;
+      }
+      if (HV.ps === 1) { clearTimeout(HV.cw); HV.cw = setTimeout(function () { HV.cw = 0; hvLoop(); }, Math.max(0, end - ct) * 1000 + 250); }   // 보고가 끊겨도 그 시각에 처음으로
+      else { clearTimeout(HV.cw); HV.cw = 0; }
+    }
     if (i.playerState === 1) { hvCmd('mute'); hvNoCc(); hvArm(); }
   }
   function hvStart() {
