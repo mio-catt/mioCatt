@@ -29,7 +29,7 @@ function setup({ protocol = 'https:', reduced = false, conn = null, hidden = fal
       createElement: tag => { const f = { tag, attrs: {}, setAttribute(k, v) { f.attrs[k] = v; }, addEventListener(t, fn) { f.on = f.on || {}; f.on[t] = fn; }, remove() { f.removed = true; if (f.parent) f.parent.kids = f.parent.kids.filter(x => x !== f); },
         contentWindow: { postMessage: (m, o) => posts.push([JSON.parse(m), o]) } }; frames.push(f); return f; },
     },
-    setTimeout: (fn, ms) => { timers.push({ fn, ms, on: true }); return timers.length; }, clearTimeout: id => { if (timers[id - 1]) timers[id - 1].on = false; },
+    setTimeout: (fn, ms) => { const r = { ms, on: true }; r.fn = () => { r.on = false; fn(); }; timers.push(r); return timers.length; }, clearTimeout: id => { if (timers[id - 1]) timers[id - 1].on = false; },
     setInterval: (fn, ms) => { intervals.push({ fn, ms, on: true }); return intervals.length; }, clearInterval: id => { if (intervals[id - 1]) intervals[id - 1].on = false; },
   };
   vm.createContext(ctx); vm.runInContext(SRC, ctx);
@@ -50,8 +50,8 @@ test('홈 배경 영상: 소리 끄고 반복 재생하는 주소로 삽입하�
   const t = setup(); t.ctx.hvStart();
   assert.equal(t.frames.length, 1); const f = t.frames[0], u = new URL(f.src);
   assert.equal(u.origin, ORIGIN); assert.equal(u.pathname, '/embed/AVC0Xtpglh4'); const q = u.searchParams;
-  assert.equal(q.get('mute'), '1'); assert.equal(q.get('autoplay'), '1'); assert.equal(q.get('controls'), '0'); assert.equal(q.get('loop'), '1'); assert.equal(q.get('playlist'), 'AVC0Xtpglh4'); assert.equal(q.get('enablejsapi'), '1');
-  assert.match(f.attrs.allow, /autoplay/); assert.equal(f.attrs['aria-hidden'], 'true'); assert.equal(f.tabIndex, -1); assert.equal(String(f.title).includes('소리 없음'), true);
+  assert.equal(q.get('mute'), '1'); assert.equal(q.get('autoplay'), '1'); assert.equal(q.get('controls'), '0'); assert.equal(q.get('loop'), null, 'loop·playlist 를 쓰면 플레이어에 이전/다음 버튼이 떠서 직접 반복해요'); assert.equal(q.get('playlist'), null); assert.equal(q.get('enablejsapi'), '1');
+  assert.match(f.attrs.allow, /autoplay/); assert.equal(f.attrs.inert, '', '포커스·조작을 받지 않음'); assert.equal(f.attrs['aria-hidden'], 'true'); assert.equal(f.tabIndex, -1); assert.equal(String(f.title).includes('소리 없음'), true);
   assert.equal(t.bg.classList.contains('on'), false, '재생이 확인되기 전에는 보이지 않음');
   for (const o of [{ reduced: true }, { protocol: 'file:' }, { conn: { saveData: true } }, { hidden: true }]) { const x = setup(o); x.ctx.hvStart(); assert.equal(x.frames.length, 0, JSON.stringify(o)); }
   t.ctx.hvStart(); assert.equal(t.frames.length, 1, '이미 있으면 또 만들지 않음');
@@ -62,11 +62,13 @@ test('홈 배경 영상: 플레이어가 재생 중이라고 답해야 보이고
   f.on.load(); assert.equal(t.posts.at(-1)[0].event, 'listening'); assert.equal(t.posts.at(-1)[1], ORIGIN, '대상 주소를 지정해서만 보냄');
   t.msg({ event: 'onReady' }); const cmds = t.posts.map(p => p[0].func).filter(Boolean); assert.deepEqual(cmds, ['mute', 'unloadModule', 'unloadModule', 'playVideo']); assert.deepEqual(t.posts.filter(p => p[0].func === 'unloadModule').map(p => p[0].args[0]), ['captions', 'cc'], '유튜브 자막 끄기'); assert.equal(t.bg.classList.contains('on'), false, 'ready 만으로는 보이지 않음');
   t.msg({ event: 'onStateChange', info: 3 }); assert.equal(t.bg.classList.contains('on'), false, '버퍼링 중에는 보이지 않음');
-  t.msg({ event: 'onStateChange', info: 1 }); assert.equal(t.bg.classList.contains('on'), true); assert.equal(t.hv.classList.contains('vid'), true); assert.ok(t.posts.filter(p => p[0].func === 'unloadModule').length >= 4, '재생이 시작될 때도 자막을 다시 끔');
+  t.msg({ event: 'onStateChange', info: 1 }); assert.equal(t.bg.classList.contains('on'), false, '재생이 시작돼도 바로 보이지 않음(시작 직후 플레이어 버튼 표시가 사라질 때까지)');
+  const rv = t.timers.find(x => x.ms === 4500 && x.on); assert.ok(rv, '4.5초 뒤 보여 주는 타이머'); t.msg({ event: 'onStateChange', info: 1 }); assert.equal(t.timers.filter(x => x.ms === 4500).length, 1, '재생 알림이 또 와도 타이머를 새로 걸지 않음');
+  rv.fn(); assert.equal(t.bg.classList.contains('on'), true); assert.equal(t.hv.classList.contains('vid'), true); assert.ok(t.posts.filter(p => p[0].func === 'unloadModule').length >= 4, '재생이 시작될 때도 자막을 다시 끔');
   assert.ok(t.posts.every(p => !/unmute/i.test(JSON.stringify(p[0]))), '소리를 켜는 명령은 한 번도 보내지 않음');
   assert.equal(t.timers.filter(x => x.ms === 15000).every(x => !x.on), true, '재생 확인되면 15초 대기 취소');
   // infoDelivery(상태 보고)로도 확인
-  const u = setup(); u.ctx.hvStart(); u.msg({ event: 'infoDelivery', info: { playerState: 1 } }); assert.equal(u.bg.classList.contains('on'), true);
+  const u = setup(); u.ctx.hvStart(); u.msg({ event: 'infoDelivery', info: { playerState: 1 } }); u.timers.find(x => x.ms === 4500 && x.on).fn(); assert.equal(u.bg.classList.contains('on'), true);
   const w = setup(); w.ctx.hvStart(); w.msg({ event: 'infoDelivery', info: { playerState: 2 } }); assert.equal(w.bg.classList.contains('on'), false);
 });
 
@@ -86,7 +88,20 @@ test('홈 배경 영상: 삽입 불가(onError)·15초 무응답이면 영상을
 });
 
 test('홈 배경 영상: 홈을 떠나면 치우고 되돌아오면 다시 불러온다(hidden 감시)', () => {
-  const t = setup(); t.ctx.hvStart(); t.msg({ event: 'onStateChange', info: 1 }); assert.equal(t.bg.classList.contains('on'), true);
+  const t = setup(); t.ctx.hvStart(); t.msg({ event: 'onStateChange', info: 1 }); t.timers.find(x => x.ms === 4500 && x.on).fn(); assert.equal(t.bg.classList.contains('on'), true);
   t.hv.hidden = true; t.win.mo(); assert.equal(t.frames[0].removed, true); assert.equal(t.bg.classList.contains('on'), false); assert.equal(t.hv.classList.contains('vid'), false);
   t.hv.hidden = false; t.win.mo(); const w = t.timers.filter(x => x.ms === 600 && x.on); assert.equal(w.length, 1, '돌아오면 0.6초 뒤 시도'); w[0].fn(); assert.equal(t.frames.length, 2);
+});
+
+test('홈 배경 영상: 끝나기 전에 숨기고 처음부터 다시 재생(버튼 표시가 비치지 않게), 다시 재생되면 같은 방식으로 보여 줌', () => {
+  const t = setup(); t.ctx.hvStart(); t.msg({ event: 'onStateChange', info: 1 }); t.timers.find(x => x.ms === 4500 && x.on).fn(); assert.equal(t.bg.classList.contains('on'), true);
+  t.msg({ event: 'infoDelivery', info: { playerState: 1, currentTime: 50, duration: 120 } }); assert.equal(t.bg.classList.contains('on'), true, '중간에는 계속 보임');
+  t.msg({ event: 'infoDelivery', info: { playerState: 1, currentTime: 119, duration: 120 } }); assert.equal(t.bg.classList.contains('on'), false, '끝나기 1.5초 전에 숨김'); assert.equal(t.hv.classList.contains('vid'), false);
+  t.msg({ event: 'infoDelivery', info: { playerState: 1, currentTime: 119.5, duration: 120 } }); assert.equal(t.timers.filter(x => x.ms === 4500 && x.on).length, 0, '끝 근처에서는 다시 보여 주려는 타이머를 걸지 않음');
+  const n = t.posts.length; t.msg({ event: 'onStateChange', info: 0 });
+  const added = t.posts.slice(n).map(p => [p[0].func, p[0].args]); assert.deepEqual(added, [['seekTo', [0, true]], ['playVideo', []]], '끝나면 처음으로 되감아 재생');
+  t.msg({ event: 'onStateChange', info: 0 }); assert.equal(t.posts.length, n + 2, '끝남 알림이 겹쳐 와도 한 번만 되감음');
+  t.msg({ event: 'onStateChange', info: 1 }); assert.equal(t.bg.classList.contains('on'), false); t.timers.filter(x => x.ms === 4500 && x.on).at(-1).fn(); assert.equal(t.bg.classList.contains('on'), true, '다시 재생되면 보여 줌');
+  assert.ok(t.posts.every(p => !/unmute/i.test(JSON.stringify(p[0]))));
+  t.hv.hidden = true; t.win.mo(); assert.equal(t.timers.filter(x => x.ms === 4500 && x.on).length, 0, '홈을 떠나면 대기 중인 타이머도 취소');
 });
