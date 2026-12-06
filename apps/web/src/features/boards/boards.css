@@ -31,6 +31,7 @@
 .pf-bad { color: #ff9b94; } .pf-none { font-size: .8rem; color: var(--muted); }
 .pf-ed { display: grid; gap: 8px; }
 .pf-sq { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; font-size: .86rem; line-height: 1.6; }
+.pf-cdn { font-weight: 800; color: var(--ink); } .pf-cdn.ok { color: var(--accent); }
 .pf-cdi { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace; letter-spacing: .02em; }
 .pf-pads { display: grid; gap: 6px; }
 .pf-pr { display: grid; grid-template-columns: 2.6em repeat(12, minmax(0, 1fr)); gap: 4px; align-items: center; }

@@ -9,7 +9,8 @@ html.on-home::-webkit-scrollbar, html.on-home body::-webkit-scrollbar { display:
 .home { isolation: isolate; }
 .home > .home-bg { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; opacity: 0; transition: opacity 1.4s ease; background: #05070d; }
 .home > .home-bg.on { opacity: 1; }
-.home-bg iframe { position: absolute; top: 50%; left: 50%; width: max(100vw, 177.78vh); height: max(56.25vw, 100vh); transform: translate(-50%, -50%) scale(1.08); border: 0; pointer-events: none; }
+.home-bg iframe { position: absolute; top: 50%; left: 50%; width: max(100vw, 177.78vh); height: max(56.25vw, 100vh); transform: translate(-50%, -50%) scale(1.08); border: 0; pointer-events: none; opacity: 0; transition: opacity 1.4s ease; }
+.home-bg iframe.on { opacity: 1; }
 .home-bg::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 50%, rgba(5, 8, 16, .42), rgba(5, 8, 16, .8) 90%), linear-gradient(rgba(5, 8, 16, .35), rgba(5, 8, 16, .35)); }
 .home.vid { color: #eef3ff; --accent: #2fe6ff; }
 .home.vid .home-name { color: #eef3ff; text-shadow: 0 2px 22px rgba(0, 0, 0, .65), 0 0 28px rgba(47, 230, 255, .5); }

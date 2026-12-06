@@ -1,5 +1,5 @@
   // ── 연주 게시판 (#play) — 기타 · 피아노 · 드럼 악보 공유 ──
-  // 글 JSON: { v:1, ti, ds, y, ia:'g'|'p'|'d'(악기, 기타는 생략), md:'f'(기타 프렛 모드, 건반 모드는 생략), sg:'원곡·출처', tn:'음색', ky:'조', bp:BPM, cd:'게임 악보 코드(32자리 16진수)', sq:'악보' }
+  // 글 JSON: { v:1, ti, ds, y, ia:'g'|'p'|'d'(악기, 기타는 생략), md:'f'(기타 프렛 모드, 건반 모드는 생략), sg:'원곡·출처', tn:'음색', ky:'조', bp:BPM, cd:'악보 공유 코드(32자리 16진수)', sq:'악보' }
   // 악보(sq) = 공백으로 나눈 조각들. 조각 하나 = 한 박(여러 음은 +로 묶어 동시에 누름), '-' = 쉼표, '|' = 마디선.
   //   기타·건반 모드 : 음 이름 E3~D#6 — 게임 화면의 3줄×12칸(고음 1~= · 중음 Q~] · 저음 A~Enter)            예) E4 G#4+B4 - | A3
   //   기타·프렛 모드 : 코드 휠 번호 1~30(페이지당 6칸) + 스트로크 d(다운)/u(업)                              예) 1d 4u 5d | 2
@@ -7,7 +7,7 @@
   //   드럼           : 자유 입력(패드·키 이름)                                                                 예) 킥 스네어 킥+하이햇
   // 배치는 게임 화면(영상)에서 확인한 것만 넣었어요. 드럼은 키 배치를 확인하지 못해 자유 입력으로 열어 두었어요.
   // 입력 방법 3가지(서로 섞어 써도 돼요): ① 입력 패드·코드 휠 버튼 ② 악보 칸에 직접 글자로 ③ 키보드로 바로(게임 키 그대로 누르기, 한글 입력 상태여도 됨).
-  var PL_MAX = 240, PL_DS = 500, PL_ROWS = ['H', 'M', 'L'], PL_RN = { H: '고음', M: '중음', L: '저음' }, PL_WH = 30;
+  var PL_MAX = 240, PL_DS = 500, PL_ROWS = ['H', 'M', 'L'], PL_RN = { H: '고음', M: '중음', L: '저음' }, PL_WH = 30, PL_CD = 32;   // PL_CD: 악보 공유 코드 자리수(0~9·A~F)
   var PL_IA = { g: '기타', p: '피아노', d: '드럼' }, PL_MD = { k: '건반 모드', f: '프렛 모드' };
   var PL_CHR = ['E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B', 'C', 'C#', 'D', 'D#'];
   var PL_GKEYS = { H: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '0', '-', '='], M: ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P', '[', ']'], L: ['A', 'S', 'D', 'F', 'G', 'H', 'J', 'K', 'L', ';', "'", '↵'] };
@@ -116,7 +116,7 @@
   }
   function plCheck(o) {
     var bp = o.bp.trim(); if (bp && !(/^\d{2,3}$/.test(bp) && +bp >= 40 && +bp <= 240)) return 'BPM 은 40~240 사이 숫자로 적어 주세요(비워 둬도 돼요).';
-    var cd = plCode(o.cd); if (cd && !/^[0-9A-F]{32}$/.test(cd)) return '게임 악보 코드는 0~9·A~F 로 된 32자리예요. 코드가 없으면 비워 두세요.';
+    var cd = plCode(o.cd); if (cd && !/^[0-9A-F]{32}$/.test(cd)) return '악보 공유 코드는 0~9·A~F 로 된 ' + PL_CD + '자리예요(지금 ' + cd.length + '자리). 코드가 없으면 비워 두세요.';
     var r = plSeq(plKind(o.ia, o.md), o.sq); if (r.err) return r.err;
     if (!r.notes) return '악보를 한 박 이상 넣어 주세요. 입력 패드·키보드로 바로 입력·악보 칸에 직접 쓰기 중 편한 방법으로 추가할 수 있어요.';
     if (o.sq.length > 1600) return '악보가 너무 길어요. 나눠서 올려 주세요.';
@@ -262,7 +262,7 @@
       (o.ia === 'g' ? '<label class="pt-fl">음색 (선택)<input class="pt-in" data-f="tn" maxlength="10" placeholder="예: 디스토션" value="' + esc(o.tn) + '"></label>' : '') +
       '<label class="pt-fl">조 (선택)<input class="pt-in" data-f="ky" maxlength="8" placeholder="예: C, Am" value="' + esc(o.ky) + '"></label>' +
       '<label class="pt-fl">BPM (선택)<input class="pt-in" data-f="bp" inputmode="numeric" maxlength="3" placeholder="예: 120" value="' + esc(o.bp) + '"></label></div>' +
-      '<label class="pt-fl">게임 악보 코드 (선택) <small>게임 안에서 악보를 불러오는 32자리 코드가 있다면 붙여 넣어요</small><input class="pt-in pf-cdi" data-f="cd" maxlength="40" autocomplete="off" spellcheck="false" placeholder="예: 3E056CD44779DB8E7D4E6FA6AA8ADD2D" value="' + esc(o.cd) + '"></label>' +
+      '<label class="pt-fl">악보 공유 코드 (선택) <small>게임에서 복사한 악보 공유 코드(0~9·A~F, 정확히 ' + PL_CD + '자리)가 있다면 붙여 넣어요 · <b id="pf-cdn" class="pf-cdn' + (o.cd.length === PL_CD ? ' ok' : '') + '">' + o.cd.length + ' / ' + PL_CD + '자리</b></small><input class="pt-in pf-cdi" data-f="cd" maxlength="48" autocomplete="off" spellcheck="false" placeholder="예: E02CC72671E24ABA20B24AE632579551" value="' + esc(o.cd) + '"></label>' +
       '<div class="pf-ed"><label class="pt-fl" for="pf-sq">악보 <small id="pf-sqs" role="status">' + plSqInfo(o) + '</small></label>' +
       '<textarea class="pt-ta pf-sq" id="pf-sq" data-f="sq" rows="4" spellcheck="false" autocomplete="off" placeholder="' + esc(kind === 'gk' ? 'E4 G#4+B4 - | A3' : kind === 'gf' ? '1d 4u 5d | 2' : kind === 'p' ? 'M1 M3+M5 H1# | L6b' : '킥 스네어 킥+하이햇') + '">' + esc(o.sq) + '</textarea>' +
       '<p class="bd-yh">' + esc(PL_HINT[kind]) + ' 한 칸 = 한 박, 쉼표는 -, 마디선은 | 예요.</p>';
@@ -282,9 +282,15 @@
     if (f === 'cm') { o.cm = !!t.checked; o.pend = []; return 2; }
     if (f === 'acc') { o.acc = v === '#' || v === 'b' ? v : ''; o.pend = []; return 2; }
     if (f === 'sq') { o.sq = v; plSqShow(o); return 1; }
-    if (f === 'sg' || f === 'tn' || f === 'ky' || f === 'bp' || f === 'cd' || f === 'kq') { o[f] = v; return 1; }
+    if (f === 'cd') { // 악보 공유 코드: 0~9·A~F 만, 대문자로, 32자리까지만(띄어쓰기·하이픈·그 밖의 글자는 지움)
+      var cl = String(v).replace(/[^0-9A-Fa-f]/g, '').toUpperCase().slice(0, PL_CD);
+      if (cl !== v) { var c0 = typeof t.selectionStart === 'number' ? String(v).slice(0, t.selectionStart).replace(/[^0-9A-Fa-f]/g, '').length : -1; t.value = cl; if (c0 >= 0 && t.setSelectionRange) { try { t.setSelectionRange(Math.min(c0, cl.length), Math.min(c0, cl.length)); } catch (e) {} } }
+      o.cd = cl; plCdShow(o); return 1;
+    }
+    if (f === 'sg' || f === 'tn' || f === 'ky' || f === 'bp' || f === 'kq') { o[f] = v; return 1; }
     return 0;
   }
+  function plCdShow(o) { var e = $('pf-cdn'); if (e) { e.textContent = o.cd.length + ' / ' + PL_CD + '자리'; e.className = 'pf-cdn' + (o.cd.length === PL_CD ? ' ok' : ''); } }
   function plAdd(o, tok) { o.sq = (o.sq.trim() ? o.sq.trim() + ' ' : '') + tok; }
   function plAct(o, act, a) {
     var kind = plKind(o.ia, o.md), n, tk, r;
@@ -312,7 +318,7 @@
   function plBody(p) {
     var kind = plKind(p.ia, p.md), meta = [p.tn ? '음색 ' + p.tn : '', p.ky ? '조 ' + p.ky : ''].filter(Boolean);
     return (p.sg ? '<p class="pf-sg">♪ ' + esc(p.sg) + '</p>' : '') + (meta.length ? '<p class="pf-meta">' + esc(meta.join(' · ')) + '</p>' : '') +
-      (p.cd ? '<p class="pf-cd"><b>악보 코드</b> <code>' + esc(p.cd) + '</code> <button type="button" class="pt-lk" data-act="copy" data-t="' + esc(p.cd) + '">복사</button></p>' : '') +
+      (p.cd ? '<p class="pf-cd"><b>악보 공유 코드</b> <code>' + esc(p.cd) + '</code> <button type="button" class="pt-lk" data-act="copy" data-t="' + esc(p.cd) + '">복사</button></p>' : '') +
       plSheet(kind, p.st);
   }
   function plBadge(p) { return '<span class="pt-st">' + esc([PL_IA[p.ia], p.ia === 'g' ? PL_MD[p.md] : '', p.bp ? p.bp + ' BPM' : ''].filter(Boolean).join(' · ')) + '</span>'; }

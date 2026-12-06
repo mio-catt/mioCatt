@@ -319,3 +319,19 @@ test('키보드로 바로 입력: 최대 240박·드럼 제외·입력 상자 �
   assert.match(html('gk'), /data-act="pad"/, '입력 패드 버튼 유지'); assert.match(html('p'), /data-act="pad"/); assert.match(html('gf'), /data-act="wh"/, '코드 휠 버튼 유지'); assert.match(html('gf'), /data-act="wst"/);
   assert.doesNotMatch(html('d'), /id="pf-kb"/); assert.match(html('gk'), /id="pf-sq"/, '악보 칸에 직접 쓰기도 유지');
 });
+
+// ── 악보 공유 코드(사용자 요청: 이름 변경 · 32자리 제한 · 임의 예시 코드) ──
+test('악보 공유 코드: 0~9·A~F 32자리까지만 받고(대문자로), 자리수를 보여 주며, 이름·예시가 바뀌었다', () => {
+  const c = load(), B = c.PLAY, code = 'D11B36E44F9A1B925C13FBA141C323BD';
+  assert.equal(code.length, 32, '사용자가 알려 준 코드는 32자리'); assert.equal(c.PL_CD, 32);
+  const o = c.plBlank(), mk = v => ({ value: v, getAttribute: () => 'cd' });
+  let t = mk('d11b-36e4 4f9a1b92 5c13fba1 41c323bd'); assert.equal(c.plInput(o, t), 1); assert.equal(o.cd, code, '띄어쓰기·하이픈은 지우고 대문자로'); assert.equal(t.value, code, '입력칸도 바로 고쳐 줌'); assert.equal(c.$('pf-cdn').textContent, '32 / 32자리');
+  t = mk(code + 'FFFF'); c.plInput(o, t); assert.equal(o.cd, code, '33번째부터는 받지 않음'); assert.equal(t.value, code);
+  t = mk('ZZ12xyz'); c.plInput(o, t); assert.equal(o.cd, '12', '0~9·A~F 가 아닌 글자는 받지 않음'); assert.equal(c.$('pf-cdn').textContent, '2 / 32자리');
+  const a = c.bdBlank(B, null); a.sq = 'E4 G4'; a.cd = code; assert.equal(B.check(a), ''); a.cd = code.slice(0, 31); assert.match(B.check(a), /악보 공유 코드는.*32자리.*지금 31자리/); a.cd = code + '0'; assert.match(B.check(a), /32자리/, '길어도 거부');
+  const f = B.form(c.plBlank()); assert.match(f, /악보 공유 코드 \(선택\)/); assert.doesNotMatch(f, /게임 악보 코드/); assert.match(f, /id="pf-cdn"[^>]*>0 \/ 32자리/);
+  const ph = /data-f="cd"[^>]*placeholder="예: ([0-9A-F]+)"/.exec(f); assert.ok(ph, '예시 코드'); assert.equal(ph[1].length, 32, '예시도 32자리'); assert.notEqual(ph[1], code, '사용자의 코드를 예시로 쓰지 않음'); assert.notEqual(ph[1], '3E056CD44779DB8E7D4E6FA6AA8ADD2D', '이전 예시와 다른 임의 값');
+  const pi = { ia: 'g', md: 'k', sg: '', tn: '', ky: '', bp: 0, cd: code, st: [{ k: 'n', t: ['E4'] }], ti: 'x', ds: '', y: [] };
+  assert.match(B.body(pi), /악보 공유 코드<\/b>/); assert.doesNotMatch(B.body(pi), /<b>악보 코드<\/b>/);
+  const e = c.plBlank({ ia: 'g', md: 'k', sg: '', tn: '', ky: '', bp: 0, cd: code, st: [{ k: 'n', t: ['E4'] }] }); assert.match(B.form(e), /32 \/ 32자리/); assert.match(B.form(e), /pf-cdn ok/);
+});
