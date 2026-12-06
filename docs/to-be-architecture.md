@@ -1,6 +1,6 @@
 # 제안 구조(TO-BE) 반영 현황 (이슈 #2 의 4번)
 
-이슈 4번의 요구는 네 가지예요. 아래에 **요구 → 지금 상태 → 무엇으로 확인했는지 → 남은 것** 순서로 정리했어요. (폴더 구조는 `docs/architecture.md`, 데이터 모델은 `docs/data-model.md`, 데이터 흐름은 `docs/data-flow.md`, D1 검토는 `docs/d1-evaluation.md`)
+이슈 4번의 요구는 네 가지예요. 아래에 **요구 → 지금 상태 → 무엇으로 확인했는지 → 남은 것** 순서로 정리했어요. (현재 구조·공개 진입점은 `docs/as-is-architecture.md`, 폴더 구조는 `docs/architecture.md`, 데이터 모델은 `docs/data-model.md`, 데이터 흐름은 `docs/data-flow.md`, D1 검토는 `docs/d1-evaluation.md`)
 
 | 요구 | 상태 | 확인 방법 |
 |---|---|---|

@@ -90,6 +90,31 @@ class Calendar(unittest.TestCase):
         self.assertIn('없는 날짜', errs(self.go(**{'1.0': {'period': ['2/30', '3/5'], 'ev': []}})))
 
 
+class EventLinks(unittest.TestCase):
+    def run_links(self, chars, ev):
+        out = {'err': [], 'warn': [], 'info': [], 'stat': {}}
+        mc.check_event_links(chars, {'CALD': {'1.0': {'period': ['1/1', '2/1'], 'ev': ev}}}, out); return out
+    CH = {'p01': {'name': '엘림'}, 'p02': {'name': '신쿠'}}
+
+    def test_linked_pickups_are_counted(self):
+        o = self.run_links(self.CH, [['c', '디지털 드림 (엘림)', '1/1', '1/20'], ['e', '시즌 선물', '1/1', '2/1']])
+        self.assertEqual(o['warn'], []); self.assertEqual(o['stat']['pickupLinks'], {'total': 1, 'linked': 1})
+
+    def test_renamed_or_missing_name_warns(self):
+        o = self.run_links(self.CH, [['c', '뚱틀 녈 (신쿠 개명)', '1/1', '1/20'], ['c', '이름 없는 제목', '1/1', '1/20']])
+        self.assertEqual(len(o['warn']), 2); self.assertIn('신쿠 개명', o['warn'][0]); self.assertIn('표시 이름', o['warn'][1])
+        self.assertEqual(o['stat']['pickupLinks'], {'total': 2, 'linked': 0}); self.assertEqual(o['err'], [])
+
+    def test_duplicate_names_warn(self):
+        o = self.run_links({'p01': {'name': '엘림'}, 'p09': {'name': '엘림'}}, [['c', '디지털 드림 (엘림)', '1/1', '1/20']])
+        self.assertTrue(any('여럿' in w for w in o['warn']))
+
+    def test_real_pickups_all_link(self):
+        content = mc.content_json(); data = json.load(open(mc.DEFAULT, encoding='utf-8'))
+        out = {'err': [], 'warn': [], 'info': [], 'stat': {}}; mc.check_event_links(data, content['calendar'], out)
+        self.assertEqual(out['warn'], []); self.assertEqual(out['stat']['pickupLinks']['total'], out['stat']['pickupLinks']['linked'])
+
+
 class Growth(unittest.TestCase):
     def go(self, cost):
         out = {'err': [], 'warn': [], 'info': [], 'stat': {}}

@@ -132,6 +132,26 @@ def check_calendar(cal, out):
 
 
 # ── 육성 ──
+def check_event_links(data, cal, out):
+    """픽업(c) 일정은 제목 끝 '(표시 이름)' 으로 캐릭터를 찾아요(화면의 bnFind). 이름을 고치거나 오타가 나면 조용히 연결이 끊겨서(배너에서 캐릭터가 빠짐) 경고로 알려요.
+    등록 전의 신규 캐릭터를 미리 적어 두는 경우도 있어서 오류가 아니라 경고예요."""
+    if not cal: return
+    names = {}
+    for cid, c in data.items():
+        if isinstance(c, dict): names.setdefault(c.get('name'), []).append(cid)
+    total = linked = 0
+    for v, o in cal['CALD'].items():
+        for e in o.get('ev', []):
+            if not e or e[0] != 'c' or len(e) < 2 or not isinstance(e[1], str): continue
+            total += 1
+            m = re.search(r'\(([^)]+)\)\s*$', e[1]); ids = names.get(m.group(1)) if m else None
+            if not m: out['warn'].append('%s: 픽업 일정 %r 의 제목 끝에 (캐릭터 표시 이름)이 없어요' % (v, e[1]))
+            elif not ids: out['warn'].append('%s: 픽업 일정 %r 의 캐릭터 이름 %r 이 카탈로그에 없어요(표시 이름이 바뀌었거나 아직 등록 전이에요)' % (v, e[1], m.group(1)))
+            elif len(ids) > 1: out['warn'].append('%s: 픽업 일정 %r 의 이름 %r 을 가진 캐릭터가 여럿이에요(%s) — 화면은 첫 번째만 써요' % (v, e[1], m.group(1), ', '.join(ids)))
+            else: linked += 1
+    out['stat']['pickupLinks'] = {'total': total, 'linked': linked}
+
+
 def check_growth(data, out):
     st = {'chars': 0, 'zero': 0, 'missing': 0, 'filled': 0}
     for cid, c in data.items():
@@ -191,6 +211,7 @@ def run(data, content=None, old=None, refs=None, retired=None):
     content = content or {}
     check_media(data, content.get('illusts'), out)
     check_calendar(content.get('calendar'), out)
+    check_event_links(data, content.get('calendar'), out)
     check_growth(data, out)
     check_refs(data, old, refs, load_retired() if retired is None else retired, out)
     return out
