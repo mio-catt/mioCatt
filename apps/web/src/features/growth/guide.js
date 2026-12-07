@@ -1,7 +1,7 @@
   // ── 육성 가이드 ── 원작자(아카라이브 이환 채널 silly1034)의 「한 눈에 보는 모든 캐릭터 육성」 카드를 글로 옮겨 정리한 칸이에요.
   // 데이터(선택): c.growthGuide = {
   //   status:'pending'|'unreleased'  — 아직 옮기지 못했거나 출시 전. 이 값만 있으면 '준비 중' 카드만 보여요(계산 결과처럼 보이지 않게 점선으로 구별).
-  //   source:{ author, authorUrl(https), site, title, ver, date }  — 출처·적용 버전(필수). 화면 맨 위에 항상 보여요.
+  //   source:{ author, authorUrl(https), site, title, ver, date }  — 출처·적용 버전(필수) — 칸의 맨 아래에 글자로 보여요.
   //   cardLabel(원본 카드의 표기가 다를 때), position, city:{ hl, lines[] }, cycle, skillOrder, materials[4],
   //   stats:{ title, cols[], rows:[ {label, cells[]} | {label, text} ] }, awaken:[ {label, text} ], notes[],
   //   img(선택: 원본 카드 사진 — 올리면 '원본 카드 이미지 보기'로 접어서 보여줘요)
@@ -55,6 +55,7 @@
     var fig = im ? '<details class="gd-img"><summary>원본 카드 이미지 보기</summary><figure><img src="' + esc(im) + '" alt="' + esc(String(c.name || '') + ' 육성 가이드 카드' + who) + '" loading="lazy" decoding="async"><figcaption>' + gdCredit(g.source) + '</figcaption></figure></details>' : '';
     var fine = '표는 원작자의 가이드 카드를 글로 옮겨 정리한 것이에요. 내용의 권리는 원작자에게 있고, 옮겨 적다 생긴 오류는 이 사이트의 몫이에요.' +
       (g.cardLabel ? ' 원본 카드에는 「' + esc(String(g.cardLabel)) + '」로 적혀 있어요.' : '') + ' 추천 무기·콘솔 세팅·파티 추천은 아크·콘솔·추천 조합 칸에서 볼 수 있어 여기에는 옮기지 않았어요.';
-    return '<div class="gd"><p class="gd-credit">' + gdCredit(g.source) + '</p><div class="gw-two">' + (info ? '<div class="gw-card"><h4>기본 정보</h4>' + info + '</div>' : '') + mats + '</div>' +
-      gdStats(g.stats) + (aw ? '<div class="gw-card"><h4>각성</h4>' + aw + '</div>' : '') + nt + '<p class="gw-note gd-fine">' + fine + '</p>' + fig + '</div>';
+    return '<div class="gd"><div class="gw-two">' + (info ? '<div class="gw-card"><h4>기본 정보</h4>' + info + '</div>' : '') + mats + '</div>' +
+      gdStats(g.stats) + (aw ? '<div class="gw-card"><h4>각성</h4>' + aw + '</div>' : '') + nt + fig +
+      '<div class="gd-foot"><p class="gd-credit">' + gdCredit(g.source) + '</p><p class="gw-note gd-fine">' + fine + '</p></div></div>'; // 출처는 이 칸의 맨 아래(테두리·배경 없이 글자로)
   }

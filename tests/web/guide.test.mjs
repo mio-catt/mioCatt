@@ -19,12 +19,13 @@ const G = () => ({
 });
 const html = (g, c = {}) => ctx.gdHtml({ id: 'p21', name: '아카네 린', growthGuide: g, ...c });
 
-test('CAT-02: 출처(원작자 링크·채널·글 제목·적용 버전)가 항상 맨 위에 보인다', () => {
+test('CAT-02: 출처(원작자 링크·채널·글 제목·적용 버전)가 이 칸의 맨 아래에 항상 보인다', () => {
   const h = html(G());
   assert.match(h, /class="gd-credit"[^>]*><span class="gd-tag">출처<\/span>/);
   assert.match(h, /원작자 <a href="https:\/\/arca\.live\/u\/@silly1034" target="_blank" rel="noopener noreferrer">silly1034<\/a>/);
   assert.match(h, /아카라이브 이환 채널 · 「한 눈에 보는 모든 캐릭터 육성」 1\.5 \(2026-12-01 수정\) 기준/);
-  assert.ok(h.indexOf('gd-credit') < h.indexOf('기본 정보'), '출처가 표보다 먼저');
+  assert.ok(h.indexOf('gd-credit') > h.indexOf('참고사항'), '출처는 표·참고사항 뒤, 칸의 맨 아래');
+  assert.ok(h.indexOf('gd-credit') < h.indexOf('권리는 원작자에게'), '출처 바로 아래에 권리 안내');
   assert.match(h, /권리는 원작자에게 있고/, '권리 안내');
 });
 

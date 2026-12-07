@@ -24,7 +24,7 @@
 | 필드 | 뜻 |
 |---|---|
 | `status` | `pending`(카드를 아직 옮기지 못함) · `unreleased`(출시 전). 이 값이 있으면 다른 내용은 없어야 하고, 화면은 점선 '준비 중/출시 전' 카드만 보여요 |
-| `source` | **필수**: `author`·`authorUrl`(https)·`site`·`title`·`ver`(적용 버전)·`date`(YYYY-MM-DD). 화면 맨 위에 항상 보여요 |
+| `source` | **필수**: `author`·`authorUrl`(https)·`site`·`title`·`ver`(적용 버전)·`date`(YYYY-MM-DD). 가이드 칸의 맨 아래에 테두리·배경 없이 글자로 항상 보여요 |
 | `cardLabel` | 원본 카드의 표기가 사이트 이름과 다를 때(감정사 = 카드의 「제로」) |
 | `position` · `cycle` · `skillOrder` | 포지션 · 사이클 패시브 · 스킬 육성 순서 |
 | `city` | 도시 일상: `hl`(카드의 빨간 첫 줄) + `lines[]` |
