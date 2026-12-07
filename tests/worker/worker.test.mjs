@@ -3,6 +3,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../../apps/worker/src/worker.js';
+import { readFileSync } from 'node:fs';
 
 const ORIGIN = 'https://site.example';
 const KEY = 'a'.repeat(32), KEY2 = 'b'.repeat(32);
@@ -263,4 +264,17 @@ test('BOARD_PATTERN 을 설정하면 play·pinkpus 도 허용 목록에 있어�
   assert.equal(st.calls.length, 0, '허용되지 않은 게시판은 GitHub 를 부르지 않음');
   for (const cid of ['play', 'pinkpus', 'party', 'p01']) assert.equal((await worker.fetch(req('GET', '/c/' + cid), withUtil)).status, 200, cid);
   assert.equal((await worker.fetch(req('GET', '/c/play2'), withUtil)).status, 404, '정규식 밖의 이름은 막힘');
+});
+
+test('wrangler.toml 의 BOARD_PATTERN 은 사이트가 쓰는 모든 게시판(캐릭터·파티·연주·핑크퍼스)을 열고 그 밖은 막는다', async () => {
+  const toml = readFileSync(new URL('../../apps/worker/wrangler.toml', import.meta.url), 'utf8');
+  const line = toml.split('\n').find(l => /^BOARD_PATTERN\s*=/.test(l)); assert.ok(line, 'wrangler.toml 에 BOARD_PATTERN 이 켜져 있어야 함(주석 아님)');
+  const pat = JSON.parse(/=\s*(".*?")\s*(#|$)/.exec(line)[1]); // TOML 기본 문자열 → 실제 정규식
+  assert.equal(pat, '^(party|p\\d{2,3}|play|pinkpus)$', 'README·worker.js 주석의 예시와 같은 값'); assert.ok(pat.includes('play') && pat.includes('pinkpus'), 'play·pinkpus 포함');
+  const e = { ...env, BOARD_PATTERN: pat }; mockGitHub();
+  // 사이트 코드에 적힌 게시판 이름과 같은지(이름이 바뀌면 이 시험이 알려 줌)
+  const play = readFileSync(new URL('../../apps/web/src/features/boards/play.js', import.meta.url), 'utf8'), pink = readFileSync(new URL('../../apps/web/src/features/boards/pinkpus.js', import.meta.url), 'utf8');
+  assert.match(play, /\bid: 'play'/); assert.match(pink, /\bid: 'pinkpus'/);
+  for (const cid of ['play', 'pinkpus', 'party', 'p01', 'p28', 'p100']) assert.equal((await worker.fetch(req('GET', '/c/' + cid), e)).status, 200, cid + ' 열림');
+  for (const cid of ['guitar', 'admin', 'play2', 'p1']) assert.equal((await worker.fetch(req('GET', '/c/' + cid), e)).status, 404, cid + ' 막힘');
 });

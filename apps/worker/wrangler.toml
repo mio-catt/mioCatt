@@ -8,6 +8,6 @@ compatibility_date = "2025-01-01"
 [vars]
 REPO = "mio-catt/nte-comments"
 ALLOWED_ORIGINS = "https://mio-catt.github.io"
-# BOARD_PATTERN = "^(party|p\\d{2,3}|play|pinkpus)$"   # (선택) 허용할 게시판 ID. 설정하면 play·pinkpus 를 꼭 포함
+BOARD_PATTERN = "^(party|p\\d{2,3}|play|pinkpus)$"   # 허용할 게시판 ID: 캐릭터 pNN · 파티 · 유틸리티(연주 play, 핑크퍼스 pinkpus). 새 게시판을 만들면 여기도 추가(tests/worker 가 확인)
 
 # GITHUB_TOKEN 은 비밀 값이라 여기에 쓰지 않아요:  wrangler secret put GITHUB_TOKEN
