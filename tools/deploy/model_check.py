@@ -187,9 +187,11 @@ def _txt(v): return isinstance(v, str) and v.strip() != ''
 
 
 def check_growth_guide(data, out):
-    """growthGuide — docs/data-model.md '육성 가이드'. 출처·적용 버전이 빠진 칸이나 짝이 안 맞는 표를 화면에 올리지 않도록 막아요."""
+    """growthGuide — docs/data-model.md '육성 가이드'. 출처가 빠진 칸이나 짝이 안 맞는 표를 화면에 올리지 않도록 막아요.
+    카드마다 담긴 항목이 달라서(도시 일상·사이클 패시브·추천 스탯은 없는 카드도 있어요) 그 셋은 선택이고, 버전·날짜도 원본에 적혀 있을 때만 받아요."""
     st = {'ok': 0, 'pending': 0, 'unreleased': 0, 'missing': 0}
-    TEXT_KEYS = ('position', 'cycle', 'skillOrder')
+    TEXT_KEYS = ('position', 'skillOrder')  # 필수 글 항목
+    OPT_TEXT_KEYS = ('cycle',)  # 있으면 비어 있지 않아야 하는 항목
     for cid, c in data.items():
         g = c.get('growthGuide')
         if g is None: st['missing'] += 1; continue
@@ -206,24 +208,31 @@ def check_growth_guide(data, out):
         src = g.get('source')
         if not isinstance(src, dict): w('source(출처)가 없어요')
         else:
-            for k in ('author', 'site', 'title', 'ver', 'date'):
-                if not _txt(src.get(k)): w('source.%s 가 비었어요 — 출처와 적용 버전을 적어야 해요' % k)
-            if not (isinstance(src.get('authorUrl'), str) and src['authorUrl'].startswith('https://')): w('source.authorUrl 은 https:// 주소여야 해요')
+            for k in ('author', 'site'):
+                if not _txt(src.get(k)): w('source.%s 가 비었어요 — 원작자와 출처 사이트는 꼭 적어야 해요' % k)
+            for k in ('title', 'ver', 'date', 'authorUrl', 'siteUrl'):  # 원본에 적혀 있을 때만 — 없는 버전·날짜는 지어 쓰지 않아요
+                if k in src and not _txt(src[k]): w('source.%s 는 없으면 항목째 빼세요(빈 글자는 안 돼요)' % k)
+            for k in ('authorUrl', 'siteUrl'):
+                if _txt(src.get(k)) and not src[k].startswith('https://'): w('source.%s 은 https:// 주소여야 해요' % k)
             if _txt(src.get('date')) and not re.match(r'^\d{4}-\d{2}-\d{2}$', src['date']): w('source.date 는 YYYY-MM-DD 여야 해요(%r)' % src['date'])
         for k in TEXT_KEYS:
             if not _txt(g.get(k)): w('%s 가 비었어요' % k)
+        for k in OPT_TEXT_KEYS:
+            if k in g and not _txt(g[k]): w('%s 는 없으면 항목째 빼세요(빈 글자는 안 돼요)' % k)
         city = g.get('city')
-        if not isinstance(city, dict) or not (_txt(city.get('hl')) or (isinstance(city.get('lines'), list) and city['lines'])): w('city 에 hl 이나 lines 가 있어야 해요')
-        elif not all(_txt(x) for x in city.get('lines', [])) or ('hl' in city and not _txt(city['hl'])): w('city 의 글이 비었어요')
+        if city is not None:  # 도시 일상은 없는 카드도 있어요
+            if not isinstance(city, dict) or not (_txt(city.get('hl')) or (isinstance(city.get('lines'), list) and city['lines'])): w('city 에 hl 이나 lines 가 있어야 해요')
+            elif not all(_txt(x) for x in city.get('lines', [])) or ('hl' in city and not _txt(city['hl'])): w('city 의 글이 비었어요')
         mats = g.get('materials')
         if not isinstance(mats, list) or not all(_txt(x) for x in mats): w('materials 는 글자 목록이어야 해요')
         elif len(mats) != 4: w('materials 는 4개여야 해요(지금 %d개)' % len(mats))
         wp = g.get('weapons')
         if not isinstance(wp, list) or not wp or not all(_txt(x) for x in wp): w('weapons(추천 무기)는 글자 목록이어야 해요')
         cn = g.get('console')
-        if not isinstance(cn, list) or not cn or not all(isinstance(x, dict) and _txt(x.get('label')) and _txt(x.get('set')) and _txt(x.get('text')) for x in cn): w('console(콘솔 세팅)은 {label, set, text} 목록이어야 해요')
+        if not isinstance(cn, list) or not cn or not all(isinstance(x, dict) and _txt(x.get('label')) and (_txt(x.get('set')) or _txt(x.get('text'))) and all(k not in x or _txt(x[k]) for k in ('set', 'text')) for x in cn): w('console(콘솔 세팅)은 {label, set 또는 text(둘 다 가능)} 목록이어야 해요')
         stats = g.get('stats')
-        if not isinstance(stats, dict) or not _txt(stats.get('title')) or not isinstance(stats.get('rows'), list) or not stats['rows']: w('stats 에 title 과 rows 가 있어야 해요')
+        if stats is None: pass  # 추천 스탯 표는 없는 카드도 있어요
+        elif not isinstance(stats, dict) or not _txt(stats.get('title')) or not isinstance(stats.get('rows'), list) or not stats['rows']: w('stats 에 title 과 rows 가 있어야 해요')
         else:
             cols = stats.get('cols')
             if cols is not None:
@@ -240,7 +249,7 @@ def check_growth_guide(data, out):
         if notes is not None and (not isinstance(notes, list) or not all(_txt(x) for x in notes)): w('notes 는 글자 목록이어야 해요')
         img = g.get('img')
         if img is not None and not (isinstance(img, str) and re.match(r'^(https://|/_blob/|assets/)', img)): w('img 는 https:// · assets/ · /_blob/ 로 시작해야 해요')
-        texts = [g.get(k) for k in TEXT_KEYS] + (wp if isinstance(wp, list) else []) + [x.get(k) for x in (cn if isinstance(cn, list) else []) if isinstance(x, dict) for k in ('set', 'text')] + [x.get('text') for x in aw if isinstance(x, dict)] + (notes if isinstance(notes, list) else []) + [r.get('text') for r in (stats or {}).get('rows', []) if isinstance(r, dict) and isinstance(stats, dict)]
+        texts = [g.get(k) for k in TEXT_KEYS + OPT_TEXT_KEYS] + (wp if isinstance(wp, list) else []) + [x.get(k) for x in (cn if isinstance(cn, list) else []) if isinstance(x, dict) for k in ('set', 'text')] + [x.get('text') for x in aw if isinstance(x, dict)] + (notes if isinstance(notes, list) else []) + [r.get('text') for r in (stats or {}).get('rows', []) if isinstance(r, dict) and isinstance(stats, dict)]
         for t in texts:
             if isinstance(t, str) and t.count('**') % 2: w('강조(**) 표시의 짝이 안 맞아요: %r' % t)
     for cid, c in data.items():  # 출시 여부는 스킬 자료 유무로 가늠해요(출시 전 캐릭터는 스킬이 비어 있어요)

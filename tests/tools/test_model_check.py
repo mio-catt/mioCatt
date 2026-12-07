@@ -148,12 +148,28 @@ class GrowthGuide(unittest.TestCase):
         r = self.go({'status': 'pending'}); self.assertEqual(r['err'], []); self.assertEqual(r['stat']['growthGuide']['pending'], 1)
         r = self.go({'status': 'unreleased'}, skills=False); self.assertEqual((r['err'], r['warn']), ([], [])); self.assertEqual(r['stat']['growthGuide']['unreleased'], 1)
 
-    def test_source_and_version_are_required(self):
-        for k in ('author', 'ver', 'date', 'title', 'site'):
+    def test_source_author_and_site_are_required(self):
+        for k in ('author', 'site'):
             g = self.good(); g['source'][k] = ''; self.assertIn('source.%s' % k, errs(self.go(g)))
+            g = self.good(); del g['source'][k]; self.assertIn('source.%s' % k, errs(self.go(g)))
         g = self.good(); g['source']['authorUrl'] = 'http://arca.live/u/@silly1034'; self.assertIn('https://', errs(self.go(g)))
+        g = self.good(); g['source']['siteUrl'] = 'http://nte.inven.co.kr/'; self.assertIn('source.siteUrl', errs(self.go(g)))
         g = self.good(); g['source']['date'] = '2026/12/01'; self.assertIn('YYYY-MM-DD', errs(self.go(g)))
         g = self.good(); del g['source']; self.assertIn('source(출처)', errs(self.go(g)))
+
+    def test_version_title_and_author_link_are_optional_but_not_blank(self):
+        # 원본 카드에 버전·날짜·글 제목이 적혀 있지 않으면 지어 쓰지 않고 항목째 뺀다(이환 인벤 카드)
+        g = self.good(); g['source'] = {'author': 'Rune', 'site': '이환 인벤', 'siteUrl': 'https://nte.inven.co.kr/'}; self.assertEqual(self.go(g)['err'], [])
+        for k in ('title', 'ver', 'date', 'authorUrl', 'siteUrl'):
+            g = self.good(); g['source'][k] = ''; self.assertIn('source.%s' % k, errs(self.go(g)), '빈 글자는 안 돼요(%s)' % k)
+
+    def test_city_cycle_and_stats_are_optional(self):
+        g = self.good()
+        for k in ('city', 'cycle', 'stats'): del g[k]
+        self.assertEqual(self.go(g)['err'], [])
+        g = self.good(); g['cycle'] = ''; self.assertIn('cycle', errs(self.go(g)))
+        g = self.good(); g['city'] = {}; self.assertIn('city', errs(self.go(g)))
+        g = self.good(); g['stats'] = {'title': '추천 스탯'}; self.assertIn('stats', errs(self.go(g)))
 
     def test_status_state_must_not_carry_content_and_must_match_release(self):
         self.assertIn('status 를 빼세요', errs(self.go(dict(self.good(), status='pending'))))
@@ -172,7 +188,10 @@ class GrowthGuide(unittest.TestCase):
         g = self.good(); del g['weapons']; self.assertIn('weapons', errs(self.go(g)))
         g = self.good(); g['weapons'] = ['전무', '']; self.assertIn('weapons', errs(self.go(g)))
         g = self.good(); del g['console']; self.assertIn('console', errs(self.go(g)))
-        g = self.good(); g['console'][1]['set'] = ''; self.assertIn('console', errs(self.go(g)))
+        g = self.good(); g['console'][1]['set'] = ''; self.assertIn('console', errs(self.go(g)), '빈 글자는 항목째 빼야 해요')
+        g = self.good(); g['console'][1].update(set='', text=''); self.assertIn('console', errs(self.go(g)))
+        g = self.good(); del g['console'][1]['set']; self.assertEqual(self.go(g)['err'], [], '옵션만 있는 줄은 허용')
+        g = self.good(); del g['console'][0]['text']; self.assertEqual(self.go(g)['err'], [], '세트 이름만 있는 줄은 허용')
         g = self.good(); g['console'][0]['text'] = '**치피'; self.assertIn('짝이', errs(self.go(g)))
 
     def test_unbalanced_emphasis_and_bad_image_are_errors(self):

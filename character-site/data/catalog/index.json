@@ -1,4 +1,4 @@
-{"schema":1,"revision":"a31198ffcf1c44db","count":28,"items":[
+{"schema":1,"revision":"91107928bbadf70b","count":28,"items":[
 {"id":"p01","name":"감정사","nameAlt":"Zero","nameJp":"零","nameCn":"零","listImage":"/_blob/8cea8259d5566d8a7a2f58a37813ed4b","cardX":50,"cardY":-5.1,"cardZoom":1.7,"element":"빛","ark":"고체","ability":"제로 센스","positions":["서브 딜러"],"affiliation":"에이본 골동품 가게","version":"최초 출시","order":1},
 {"id":"p08","name":"구원","nameAlt":"Jiuyuan","nameJp":"九原","nameCn":"九原","image":"/_blob/80b74b3af3bb647d715dcc85bdfeac91","imageFile":"jiuyuan_image.webp","cardX":36.4,"cardY":1.7,"cardZoom":2.1,"element":"령","ark":"고체","ability":"쇠락과 번영의 조례","positions":["서브 딜러"],"affiliation":"스테리 익스프레스","version":"최초 출시","order":2},
 {"id":"p04","name":"다포딜","nameAlt":"Daffodill","nameJp":"ダフォディール","nameCn":"達芬蒂爾","image":"/_blob/829a9685ed7c83d96d4f740f21af7670","imageFile":"daffodill_image.webp","cardX":36.3,"cardY":-3.3,"cardZoom":1.75,"element":"암","ark":"액체","ability":"천 개의 날과 눈","positions":["서브 딜러"],"affiliation":"에이본 골동품 가게","version":"최초 출시","order":3},

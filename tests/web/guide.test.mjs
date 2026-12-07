@@ -88,3 +88,28 @@ test('원본 카드와 이름이 다르면(cardLabel) 알려 준다', () => {
   const g = G(); g.cardLabel = '제로'; assert.match(html(g, { name: '감정사' }), /원본 카드에는 「제로」로 적혀 있어요/);
   assert.doesNotMatch(html(G()), /원본 카드에는/);
 });
+
+test('이환 인벤 카드(버전·글 제목·작성자 링크 없음): 출처는 원작자·사이트만, 사이트 이름에 https 링크', () => {
+  const g = G(); g.source = { author: 'Rune', site: '이환 인벤', siteUrl: 'https://nte.inven.co.kr/' };
+  const h = html(g);
+  assert.match(h, /<span class="gd-tag">출처<\/span><span>원작자 <b>Rune<\/b> · <a href="https:\/\/nte\.inven\.co\.kr\/" target="_blank" rel="noopener noreferrer">이환 인벤<\/a><\/span>/);
+  assert.doesNotMatch(h.slice(h.indexOf('gd-credit'), h.indexOf('gd-fine')), /기준|수정|「/, '없는 버전·날짜·제목은 만들어 쓰지 않음');
+  g.source.siteUrl = 'javascript:alert(1)'; const h2 = html(g); assert.doesNotMatch(h2, /href="javascript:/); assert.match(h2, /원작자 <b>Rune<\/b> · 이환 인벤<\/span>/);
+});
+
+test('도시 일상·사이클 패시브·추천 스탯이 없는 카드도 빈 줄·빈 표 없이 그린다', () => {
+  const g = G(); delete g.city; delete g.cycle; delete g.stats;
+  const h = html(g);
+  assert.doesNotMatch(h, /도시 일상|사이클 패시브|추천 스탯|<dt><\/dt>|<dd><\/dd>/);
+  assert.match(h, /<dt>포지션<\/dt>/); assert.match(h, /<dt>스킬 육성<\/dt>/); assert.match(h, /<h4>콘솔 세팅<\/h4>/);
+});
+
+test('콘솔 세팅: 세트 이름만 / 옵션만 있는 줄은 두 칸을 합치고, 둘 다 없는 줄은 만들지 않는다', () => {
+  const g = G(); g.console = [{ label: '카트리지', set: '숲속 반딧불의 마음' }, { label: '추천 콘솔 속성', text: '치명 피해 % / 공격력 %' }, { label: '드라이브 모듈', set: 'Ⅲ형 치명 확률 +8%' }, { label: '빈 줄' }];
+  const h = html(g);
+  assert.match(h, /<th scope="row">카트리지<\/th><td class="s" colspan="2">숲속 반딧불의 마음<\/td><\/tr>/);
+  assert.match(h, /<th scope="row">추천 콘솔 속성<\/th><td class="t" colspan="2">치명 피해 % \/ 공격력 %<\/td><\/tr>/);
+  assert.match(h, /<th scope="row">드라이브 모듈<\/th><td class="s" colspan="2">Ⅲ형 치명 확률 \+8%<\/td>/);
+  assert.doesNotMatch(h, /빈 줄/);
+  assert.match(html(G()), /<td class="s">스트리트 복서<\/td><td class="t">상속성 피해 증가/, '둘 다 있으면 colspan 없이 두 칸');
+});

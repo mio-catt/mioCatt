@@ -53,7 +53,7 @@ python3 -m http.server 8128      # 브라우저에서 http://localhost:8128/inde
 
 ## 데이터 수정
 - 캐릭터 정보: `character-site/data/characters.json` (캐릭터 ID → 정보). 육성(`growth`) 항목의 형식은 `apps/web/src/features/growth/growth.js` 안 `데이터(선택): growth = {` 주석에 있어요.
-- 육성 가이드(`growthGuide`): 원작자 카드를 글로 옮겨 정리한 칸이에요(육성 재료 영역 맨 위). 출처(원작자·https 링크·글 제목·적용 버전·날짜)가 필수이고, 형식은 `docs/data-model.md` 의 '육성 가이드'에 있어요. 카드 사진을 올릴 때는 파일을 `character-site/assets/guide/<캐릭터ID>.webp` 처럼 두고 그 캐릭터의 `growthGuide.img` 에 `assets/guide/…` 주소를 적으면 '원본 카드 이미지 보기'로 나와요.
+- 육성 가이드(`growthGuide`): 원작자 카드를 글로 옮겨 정리한 칸이에요(육성 재료 영역 맨 위). 출처는 원작자·사이트가 필수이고(링크·글 제목·적용 버전·날짜는 원본에 있을 때만, 없는 값은 지어 쓰지 않아요), 형식은 `docs/data-model.md` 의 '육성 가이드'에 있어요. 카드 사진을 올릴 때는 파일을 `character-site/assets/guide/<캐릭터ID>.webp` 처럼 두고 그 캐릭터의 `growthGuide.img` 에 `assets/guide/…` 주소를 적으면 '원본 카드 이미지 보기'로 나와요.
 - 수정한 뒤에는 `python3 tools/deploy/catalog_check.py character-site/data/characters.json` 로 형식을 확인하세요(푸시하면 자동으로도 확인돼요).
 
 ## 자동화
