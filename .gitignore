@@ -3,3 +3,6 @@
 .sync-*.tmp
 __pycache__/
 node_modules/
+
+# 아티팩트용 한 파일 산출물(tools/deploy/build.mjs 가 만들며 저장소에는 올리지 않아요)
+dist/

@@ -1,5 +1,7 @@
 {
  "output": "character-site/index.html",
+ "singleOutput": "dist/artifact.html",
+ "splitAssets": { "dir": "character-site/assets/inline", "urlPrefix": "assets/inline/", "minBytes": 3000 },
  "parts": [
   "src/app/head.html",
   "src/shared/styles/base.css",

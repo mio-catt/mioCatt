@@ -1,9 +1,10 @@
 # mioCatt · NTE World (이환 캐릭터 정보 · 공략 게시판)
 
 ## 어디가 '진짜' 페이지인가요?
-- **공개 주소: https://mio-catt.github.io/mioCatt/character-site/** (Pages 가 저장소 루트를 게시해서 `/character-site/` 까지 붙여야 최신 페이지가 열려요. 저장소 이름의 대소문자도 맞춰야 해요. 루트 `/mioCatt/` 는 예전 버전(레거시)이에요)
-- **대표 페이지: `character-site/index.html`** (한 파일로 된 최신 페이지이고, **`apps/web` 의 조각을 `node tools/deploy/build.mjs` 로 조립한 생성물**이라 직접 고치지 않아요). 데이터는 `character-site/data/characters.json` 을 읽어요.
-- 저장소 루트의 `index.html`·`data.js`·`icons.js`·`style.css` 와 `character-site/site/` 는 **예전 버전(레거시)** 이라 더 이상 갱신하지 않아요. 일부 이미지 경로가 맞지 않을 수 있습니다.
+- **공개 주소: https://mio-catt.github.io/mioCatt/character-site/** (Pages 가 저장소 루트를 게시해서 `/character-site/` 까지 붙여야 최신 페이지가 열려요. 저장소 이름의 대소문자도 맞춰야 해요. 루트 `/mioCatt/` 로 들어와도 `index.html` 안내 페이지가 자동으로 `/character-site/` 로 보내 줘요. `#character-p01` 같은 뒤쪽 주소 조각과 `?쿼리`는 그대로 넘겨요)
+- **대표 페이지: `character-site/index.html`** (최신 페이지이고, **`apps/web` 의 조각을 `node tools/deploy/build.mjs` 로 조립한 생성물**이라 직접 고치지 않아요). 큰 이미지 75개는 `character-site/assets/inline/` 의 파일로 분리돼 있어서 페이지 자체는 약 0.7MB 예요. 데이터는 `character-site/data/characters.json` 을 읽어요.
+- **Claude 아티팩트용 한 파일은 `dist/artifact.html`** 이에요(빌드가 함께 만들고 저장소에는 올리지 않아요). 아티팩트는 외부 이미지를 불러올 수 없어서 이미지가 전부 안에 들어 있는 한 파일이 필요해요.
+- 저장소 루트의 `index.html` 은 **자동 이동 안내 페이지**예요(예전 "캐릭터 정보" 화면과 그 `data.js`·`icons.js`·`style.css` 는 정리했어요. 필요하면 git 기록에서 볼 수 있어요). `character-site/site/` 는 **예전 버전(레거시)** 이라 더 이상 갱신하지 않아요. 일부 이미지 경로가 맞지 않을 수 있습니다.
 - 화면 이름은 **NTE World** 예요. 캐릭터 소개에서 시작해 파티 구성·유틸리티(연주, 핑크퍼스) 같은 공유 게시판까지 넓어졌어요. (댓글 암호 키 문자열과 저장소 키 이름은 기존 글을 읽으려고 예전 이름 그대로 두었어요)
 - Claude 아티팩트로 게시된 같은 페이지는 아티팩트 DB 를 쓰고, GitHub Pages 는 `characters.json` 을 읽어요. 기능은 같고, 데이터 출처만 달라요.
 
@@ -18,7 +19,7 @@ tests/           tools/(Python) worker/(Node) — 한꺼번에 돌리는 법은 
 docs/            architecture.md(구조·의존 방향·이전 순서), as-is-architecture.md(현재 구조·공개 진입점·논리 ERD), to-be-architecture.md(제안 구조 반영 현황·모듈 책임·데이터 흐름), d1-evaluation.md(D1 검토), data-model.md, data-flow.md, issue-2-status.md
 character-site/  최신 페이지 폴더(Pages 는 저장소 루트를 게시하므로 주소에 /character-site/ 가 붙어요): 생성된 index.html + data/ art/ assets/ (이유는 docs/architecture.md)
 ```
-화면을 고치는 순서: `apps/web`(또는 `content`) 수정 → `node tools/deploy/build.mjs` → 테스트 → 커밋(생성된 `character-site/index.html` 도 함께) → 아티팩트 재게시. 푸시하면 CI 가 "생성물이 조각과 같은지" 도 확인해요.
+화면을 고치는 순서: `apps/web`(또는 `content`) 수정 → `node tools/deploy/build.mjs` → 테스트 → 커밋(생성된 `character-site/index.html` 과 `character-site/assets/inline/` 도 함께) → 아티팩트 재게시(`dist/artifact.html` 을 올려요). 푸시하면 CI 가 "생성물이 조각과 같은지" 도 확인해요.
 
 ## 게시판(커뮤니티)
 메뉴의 **파티 구성**과 **유틸리티**(연주 · 핑크퍼스)는 같은 방식의 글·댓글·추천 게시판이에요. 글은 브라우저에서 암호화돼 댓글 Worker(`apps/worker`)를 거쳐 비공개 저장소에 저장돼요.
@@ -64,7 +65,7 @@ python3 -m http.server 8128      # 브라우저에서 http://localhost:8128/inde
 
 ## 테스트 한꺼번에 돌리기
 ```bash
-node tools/deploy/build.mjs --check           # 생성된 페이지가 조각과 같은지
+node tools/deploy/build.mjs --check           # 생성된 페이지·분리된 이미지 파일이 조각과 같은지
 node tools/deploy/check_public.mjs            # 공개해도 되는 파일만 있는지(contracts/public-files.json)
 python3 tools/deploy/model_check.py           # 카탈로그 관계·일관성(미디어·캘린더·육성·참조)
 python3 tests/tools/test_contracts.py
@@ -88,4 +89,4 @@ BACKUP_PASSPHRASE=… python3 tools/backup/backup_crypto.py verify character-sit
 새로 만든 백업에는 원본 커밋·생성 시각·캐릭터/영상 수·체크섬이 같이 기록돼요. 영상 자동 반영은 평문(`characters.json`)만 갱신하므로, 백업은 필요할 때 다시 만들어 주세요(`enc`). 비밀번호를 잃어버리면 이 사본은 열 수 없어요.
 
 ## 알려진 한계 · 앞으로 할 일
-이슈 #2 의 77개 항목 가운데 큰 구조 변경(한 파일 구조에서 에셋 분리, 카탈로그 읽기 계약의 화면 연결, 갤러리 가상 목록, 데이터 모델 재설계 등)은 아직 하지 않았어요. 항목별 반영·일부·보류와 그 사유는 `docs/issue-2-status.md` 에 있어요.
+이슈 #2 의 77개 항목 가운데 큰 구조 변경(카탈로그 읽기 계약의 화면 연결, 갤러리 가상 목록, 데이터 모델 재설계 등)은 아직 하지 않았어요. 항목별 반영·일부·보류와 그 사유는 `docs/issue-2-status.md` 에 있어요.

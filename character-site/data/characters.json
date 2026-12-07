@@ -101,6 +101,7 @@
       "traitText": "Ⅲ형 드라이브를 1개 장착할 때마다 공격력+10%",
       "source": "민트용 이환 가이드 「한 눈에 보는 모든 캐릭터 육성(1.5)」 (silly1034, 2026-12-01 수정) 기준"
     },
+    "consoleType": 3,
     "detailimagefh": "/_blob/d5554e8e334b25fbc80eb89a2ab1b969",
     "detailimagefhFile": "zero_detailimagefh.webp",
     "element": "빛",

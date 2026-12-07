@@ -135,6 +135,19 @@ test('답글: 작성·커서 조회, 부모를 지우면 삭제 표시로 남고
   const after = (await J(await api('GET', `/characters/${cid}/comments`))).items[0]; assert.equal(after.deleted, true); assert.equal(after.data, ''); assert.equal(after.replyCount, 2);
 });
 
+test('COM-04: 부모가 지워진 뒤에도 답글은 남고, 마지막 답글을 지우면 삭제 표시도 함께 사라진다', async () => {
+  const st = mockGitHub(), cid = nid();
+  const top = (await J(await api('POST', `/characters/${cid}/comments`, { key: K1, body: cm('t1') }))).item;
+  const r1 = (await J(await api('POST', `/comments/${top.id}/replies`, { key: K2, body: cm('r1') }))).item;
+  const r2 = (await J(await api('POST', `/comments/${top.id}/replies`, { key: K3, body: cm('r2') }))).item;
+  assert.equal((await J(await api('DELETE', `/comments/${top.id}`, { key: K1 }))).tombstone, true);
+  let reps = await J(await api('GET', `/comments/${top.id}/replies`)); assert.equal(reps.items.length, 2, '부모가 지워져도 답글은 보여요');
+  assert.equal((await J(await api('DELETE', `/comments/${r1.id}`, { key: K2 }))).deleted, true);
+  assert.equal((await J(await api('GET', `/characters/${cid}/comments`))).items[0].deleted, true, '답글이 남아 있으면 삭제 표시도 남아요');
+  assert.equal((await J(await api('DELETE', `/comments/${r2.id}`, { key: K3 }))).deleted, true);
+  assert.deepEqual((await J(await api('GET', `/characters/${cid}/comments`))).items, [], '마지막 답글까지 지우면 삭제 표시도 사라져요');
+});
+
 test('파티: 슬롯 정보와 함께 작성, 캐릭터·돌파 조건으로 검색, 정렬, 예전(구형) 글은 조건 검색에서 빠지고 알려 준다', async () => {
   const st = mockGitHub();
   const a = await api('POST', '/parties', { key: K1, body: { ...cm('pa'), meta: meta('A팀', [{ r: '딜러', o: [['p18', 1], ['p11', 0]] }, { r: '서포터', o: [['p02', 2]] }]) } }); assert.equal(a.status, 201);

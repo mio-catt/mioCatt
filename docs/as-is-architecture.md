@@ -8,7 +8,7 @@ GitHub 저장소 설정(Settings → Pages)을 읽기만 해서 확인했어요(
 - 그래서 **저장소 루트가 그대로 게시돼요**:
   | 주소 | 무엇이 열리나 |
   |---|---|
-  | `https://mio-catt.github.io/mioCatt/` | **예전 버전(레거시)** — 저장소 루트의 `index.html`·`data.js`·`style.css`. 이 페이지에는 카탈로그 읽기·검증·새 코드가 없어요 |
+  | `https://mio-catt.github.io/mioCatt/` | **자동 이동 안내** — 저장소 루트의 `index.html` 이 `/character-site/` 로 보내요(주소 조각·쿼리 유지, JS 없으면 meta refresh). 예전 레거시 화면(`data.js`·`style.css`·`icons.js`)은 정리했어요(OPS-03) |
   | **`https://mio-catt.github.io/mioCatt/character-site/`** | **최신 페이지**(생성된 `character-site/index.html`, 정적 JSON 모드, 카탈로그 리비전 `a1ae756332ac905a` 확인) |
   | `https://claude.ai/artifact/LCtCi8mwA9Ka76pnnjN8nb` | 같은 최신 페이지의 아티팩트판(아티팩트 DB 모드) |
 - 저장소 이름이 `mioCatt` 로 바뀌었어요. 게시 주소는 **대소문자를 구분**해서 예전 `/miocatt/` 는 "Site not found" 가 나와요(GitHub 가 저장소 주소는 이어 주지만 Pages 주소는 이어 주지 않아요).

@@ -52,3 +52,12 @@ test('CAT-09: 시너지 자료가 깨져 있어도 화면이 죽지 않고 미�
   for (const syn of [{ label: 'x' }, { label: 'x', shapes: 'no' }, { label: 'x', shapes: [[1]] }, { shapes: [['1']] }])
     assert.match(g.gearHtml('console', '콘솔', { ...C[1], consoleInfo: { sets: [{ cartridge: 'zzz', syn }] } }), /아직 공개되지 않았어요/);
 });
+
+test('CAT-08: 정본 데이터의 감정사(p01, 옛 이름 제로)는 배치 유형 3으로 확정돼 있고 추정이 아니다', () => {
+  const data = JSON.parse(readFileSync(new URL('../../character-site/data/characters.json', import.meta.url), 'utf8'));
+  assert.equal(data.p01.consoleType, 3, 'p01 문서에 consoleType 3');
+  const store = Object.entries(data).map(([id, c]) => ({ id, ...c })), g = load(store);
+  assert.deepEqual(JSON.parse(JSON.stringify(g.consoleType(store.find(c => c.id === 'p01')))), { t: 3, guess: false });
+  assert.match(g.consoleGrid(store.find(c => c.id === 'p01')), /배치 유형 3/);
+  assert.doesNotMatch(g.consoleGrid(store.find(c => c.id === 'p01')), /포지션 기준/, '추정 표기가 없어야 해요');
+});

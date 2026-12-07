@@ -3,9 +3,9 @@ name: 검증
 # 데이터·페이지 조각·도구·Worker 를 바꾸는 푸시/PR 마다 자동으로 확인합니다. (영상 자동 반영 봇의 커밋은 sync-youtube 워크플로가 직접 검증해요)
 on:
   push:
-    paths: ['character-site/**', 'apps/**', 'content/**', 'contracts/**', 'tools/**', 'tests/**', '.github/workflows/**', 'index.html', 'style.css', 'data.js', 'icons.js']
+    paths: ['character-site/**', 'apps/**', 'content/**', 'contracts/**', 'tools/**', 'tests/**', '.github/workflows/**', 'index.html']
   pull_request:
-    paths: ['character-site/**', 'apps/**', 'content/**', 'contracts/**', 'tools/**', 'tests/**', '.github/workflows/**', 'index.html', 'style.css', 'data.js', 'icons.js']
+    paths: ['character-site/**', 'apps/**', 'content/**', 'contracts/**', 'tools/**', 'tests/**', '.github/workflows/**', 'index.html']
   workflow_dispatch:
 
 permissions:

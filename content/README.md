@@ -1,6 +1,6 @@
 # content — 사람이 고치는 콘텐츠
 
-코드와 분리해 두었고, `node tools/deploy/build.mjs` 가 페이지(`character-site/index.html`)에 그대로 끼워 넣어요.
+코드와 분리해 두었고, `node tools/deploy/build.mjs` 가 페이지(`character-site/index.html` 과 아티팩트용 `dist/artifact.html`)에 그대로 끼워 넣어요.
 
 | 파일 | 내용 | 고친 뒤 |
 |---|---|---|
