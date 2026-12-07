@@ -1,0 +1,77 @@
+// 육성 가이드(growth/guide.js) 표시 시험 — 화면 없이 해당 코드만 실행해요. 이슈 §2.2 CAT-02(출처·적용 버전 표기, 준비 중은 계산 결과와 구별)
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+
+const src = readFileSync(new URL('../../apps/web/src/features/growth/guide.js', import.meta.url), 'utf8');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch])); // 사이트의 esc 와 같은 결과
+const safeUrl = u => (typeof u === 'string' && /^(https:\/\/|\/_blob\/|assets\/)/.test(u) ? u : '');
+const ctx = { esc, safeUrl, Array, String, Object, RegExp };
+vm.createContext(ctx); vm.runInContext(src, ctx);
+
+const SRC = { author: 'silly1034', authorUrl: 'https://arca.live/u/@silly1034', site: '아카라이브 이환 채널', title: '한 눈에 보는 모든 캐릭터 육성', ver: '1.5', date: '2026-12-01' };
+const G = () => ({
+  source: { ...SRC }, position: '상속 메인딜', city: { hl: '음악 연주', lines: ['카페 효율'] }, cycle: '레모라 무한 지속', skillOrder: '**평>E=Q** > 서포트, **패시브2**',
+  materials: ['라이더', '망상', '하트', '모픽스'],
+  stats: { title: '추천 스탯(공격/치확/치피/통피증), 주옵 상피증 기준', cols: ['공격', '치확', '치피', '통피증'], rows: [{ label: '대충 잘 키웠다', cells: ['2150+', '45+', '145+', '15+'] }, { label: '명전 종결 스탯', cells: ['2400+', '50+', '155+', '25+'] }] },
+  awaken: [{ label: '우선순위', text: '**2** > 4 > 6' }, { label: '6공명', text: '줄\n바꿈' }], notes: ['메모 하나', '**강조** 메모'],
+});
+const html = (g, c = {}) => ctx.gdHtml({ id: 'p21', name: '아카네 린', growthGuide: g, ...c });
+
+test('CAT-02: 출처(원작자 링크·채널·글 제목·적용 버전)가 항상 맨 위에 보인다', () => {
+  const h = html(G());
+  assert.match(h, /class="gd-credit"[^>]*><span class="gd-tag">출처<\/span>/);
+  assert.match(h, /원작자 <a href="https:\/\/arca\.live\/u\/@silly1034" target="_blank" rel="noopener noreferrer">silly1034<\/a>/);
+  assert.match(h, /아카라이브 이환 채널 · 「한 눈에 보는 모든 캐릭터 육성」 1\.5 \(2026-12-01 수정\) 기준/);
+  assert.ok(h.indexOf('gd-credit') < h.indexOf('기본 정보'), '출처가 표보다 먼저');
+  assert.match(h, /권리는 원작자에게 있고/, '권리 안내');
+});
+
+test('본문: 칸 이름은 표 머리글로, 제목에는 주옵 기준만, **강조** 는 빨간 글씨, \\n 은 줄바꿈', () => {
+  const h = html(G());
+  assert.match(h, /<h4>추천 스탯<em>주옵 상피증 기준<\/em><\/h4>/);
+  assert.match(h, /<th scope="col">공격<\/th><th scope="col">치확<\/th><th scope="col">치피<\/th><th scope="col">통피증<\/th>/);
+  assert.match(h, /<th scope="row">명전 종결 스탯<\/th><td>2400\+<\/td><td>50\+<\/td><td>155\+<\/td><td>25\+<\/td>/);
+  assert.match(h, /<b class="gd-hl">평&gt;E=Q<\/b> &gt; 서포트, <b class="gd-hl">패시브2<\/b>/);
+  assert.match(h, /<dt>도시 일상<\/dt><dd><b class="gd-hl">음악 연주<\/b><br>카페 효율<\/dd>/);
+  assert.match(h, /줄<br>바꿈/);
+  for (const m of ['라이더', '망상', '하트', '모픽스']) assert.ok(h.includes('</i>' + m + '</li>'), m);
+});
+
+test('머리글이 없는 표(글 행·cells 만 있는 행)도 칸 수를 맞춰 그린다', () => {
+  const g = G(); g.stats = { title: '추천 스탯(사이클 강도/치확 치피 피증 공퍼), 주옵 사강 기준', rows: [{ label: '사이클 강도', text: '사강 300' }, { label: '명전 종결 스탯', cells: ['2300+', '55+'] }] };
+  const h = html(g);
+  assert.doesNotMatch(h, /<thead>/);
+  assert.match(h, /<h4>추천 스탯<em>\(사이클 강도\/치확 치피 피증 공퍼\), 주옵 사강 기준<\/em><\/h4>/, '머리글이 없으면 괄호도 그대로 둔다');
+  assert.match(h, /<td class="t">사강 300<\/td>/); assert.match(h, /<td class="t">2300\+ \/ 55\+<\/td>/);
+});
+
+test('준비 중·출시 전은 점선 카드 하나로 알리고, 표나 출처 줄을 만들지 않는다', () => {
+  const p = html({ status: 'pending' }), u = html({ status: 'unreleased' });
+  assert.match(p, /gd-wait[^>]*role="status"/); assert.match(p, /<em>준비 중<\/em>/); assert.doesNotMatch(p, /gd-tb|gd-credit|기본 정보/);
+  assert.match(u, /<em>출시 전<\/em>/); assert.match(u, /아직 출시되지 않은/);
+  assert.equal(ctx.gdHtml({ id: 'x' }), '', 'growthGuide 가 없으면 아무것도 그리지 않음(옛 화면 그대로)');
+  assert.equal(ctx.gdHtml({ id: 'x', growthGuide: 'oops' }), '');
+});
+
+test('자료 속 글은 마크업이 아니다: 태그·따옴표는 이스케이프, https 가 아닌 원작자 링크는 글자로만', () => {
+  const g = G(); g.position = '<img src=x onerror=alert(1)>'; g.notes = ['"><script>x</script>']; g.source.author = '<b>나</b>'; g.source.authorUrl = 'javascript:alert(1)';
+  const h = html(g);
+  assert.doesNotMatch(h, /<img src=x|<script>|<b>나<\/b>/); assert.match(h, /&lt;img src=x/); assert.doesNotMatch(h, /href="javascript:/);
+  assert.match(h, /원작자 <b>&lt;b&gt;나&lt;\/b&gt;<\/b>/, '링크가 아니면 굵은 글자로만');
+  g.source.authorUrl = 'http://arca.live/x'; assert.doesNotMatch(html(g), /<a href=/, 'http 도 링크로 만들지 않음');
+});
+
+test('원본 카드 이미지는 img 가 있을 때만, 안전한 주소일 때만, 접어서 보여준다(나중에 올릴 자리)', () => {
+  assert.doesNotMatch(html(G()), /gd-img/, '지금은 이미지 없음');
+  const g = G(); g.img = 'assets/guide/p21.webp'; const h = html(g);
+  assert.match(h, /<details class="gd-img"><summary>원본 카드 이미지 보기<\/summary><figure><img src="assets\/guide\/p21\.webp" alt="아카네 린 육성 가이드 카드 \(원작자 silly1034\)" loading="lazy"/);
+  assert.match(h, /<figcaption><span class="gd-tag">출처<\/span>/, '이미지 아래에도 출처');
+  g.img = 'javascript:alert(1)'; assert.doesNotMatch(html(g), /gd-img/); g.img = 'http://x/y.png'; assert.doesNotMatch(html(g), /gd-img/);
+});
+
+test('원본 카드와 이름이 다르면(cardLabel) 알려 준다', () => {
+  const g = G(); g.cardLabel = '제로'; assert.match(html(g, { name: '감정사' }), /원본 카드에는 「제로」로 적혀 있어요/);
+  assert.doesNotMatch(html(G()), /원본 카드에는/);
+});

@@ -61,6 +61,7 @@
   "src/features/characters/bond.js",
   "src/features/growth/materials-legacy.js",
   "src/features/growth/calculator.js",
+  "src/features/growth/guide.js",
   "src/features/growth/growth.js",
   "src/features/comments/core.js",
   "src/features/comments/relay-backend.js",

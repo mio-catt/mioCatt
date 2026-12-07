@@ -130,6 +130,50 @@ class Growth(unittest.TestCase):
         self.assertEqual(len([m for m in r['err']]), 4)
 
 
+class GrowthGuide(unittest.TestCase):
+    """CAT-02: 원작자 카드를 옮긴 육성 가이드 — 출처·적용 버전이 없거나 표가 어긋난 칸은 오류"""
+    SRC = {'author': 'silly1034', 'authorUrl': 'https://arca.live/u/@silly1034', 'site': '아카라이브 이환 채널', 'title': '한 눈에 보는 모든 캐릭터 육성', 'ver': '1.5', 'date': '2026-12-01'}
+
+    def good(self):
+        return {'source': dict(self.SRC), 'position': '메인딜', 'city': {'hl': '활공', 'lines': ['카페']}, 'cycle': '지속', 'skillOrder': '**평>E=Q** > 서포트',
+                'materials': ['a', 'b', 'c', 'd'], 'stats': {'title': '추천 스탯(공격/치확/치피/통피증), 주옵 치확 기준', 'cols': ['공격', '치확', '치피', '통피증'], 'rows': [{'label': '대충', 'cells': ['1', '2', '3', '4']}]},
+                'awaken': [{'label': '우선순위', 'text': '1 > 2'}], 'notes': ['메모']}
+
+    def go(self, g, skills=True, **extra):
+        out = {'err': [], 'warn': [], 'info': [], 'stat': {}}
+        mc.check_growth_guide({'a': dict({'name': 'A', 'skills': [1] if skills else [], 'growthGuide': g}, **extra)}, out); return out
+
+    def test_good_passes_and_states_are_counted(self):
+        r = self.go(self.good()); self.assertEqual((r['err'], r['warn']), ([], [])); self.assertEqual(r['stat']['growthGuide']['ok'], 1)
+        r = self.go({'status': 'pending'}); self.assertEqual(r['err'], []); self.assertEqual(r['stat']['growthGuide']['pending'], 1)
+        r = self.go({'status': 'unreleased'}, skills=False); self.assertEqual((r['err'], r['warn']), ([], [])); self.assertEqual(r['stat']['growthGuide']['unreleased'], 1)
+
+    def test_source_and_version_are_required(self):
+        for k in ('author', 'ver', 'date', 'title', 'site'):
+            g = self.good(); g['source'][k] = ''; self.assertIn('source.%s' % k, errs(self.go(g)))
+        g = self.good(); g['source']['authorUrl'] = 'http://arca.live/u/@silly1034'; self.assertIn('https://', errs(self.go(g)))
+        g = self.good(); g['source']['date'] = '2026/12/01'; self.assertIn('YYYY-MM-DD', errs(self.go(g)))
+        g = self.good(); del g['source']; self.assertIn('source(출처)', errs(self.go(g)))
+
+    def test_status_state_must_not_carry_content_and_must_match_release(self):
+        self.assertIn('status 를 빼세요', errs(self.go(dict(self.good(), status='pending'))))
+        self.assertIn('pending/unreleased', errs(self.go({'status': 'done'})))
+        self.assertIn('unreleased 예요', errs(self.go({'status': 'unreleased'}, skills=True)))
+        self.assertTrue(any('unreleased 로 두세요' in m for m in self.go({'status': 'pending'}, skills=False)['warn']))
+
+    def test_table_must_line_up(self):
+        g = self.good(); g['stats']['rows'][0]['cells'] = ['1', '2']; self.assertIn('cols 칸 수', errs(self.go(g)))
+        g = self.good(); g['stats']['cols'] = ['공격', '치확']; self.assertIn('머리글', errs(self.go(g)))
+        g = self.good(); g['stats']['rows'][0]['text'] = 'x'; self.assertIn('label 과 cells/text 중 하나', errs(self.go(g)))
+        g = self.good(); g['materials'] = ['a', 'b']; self.assertIn('4개', errs(self.go(g)))
+        g = self.good(); del g['stats']['cols']; g['stats']['rows'] = [{'label': 'x', 'text': '글'}]; self.assertEqual(self.go(g)['err'], [], '머리글 없는 글 행은 허용')
+
+    def test_unbalanced_emphasis_and_bad_image_are_errors(self):
+        g = self.good(); g['skillOrder'] = '**평>E=Q > 서포트'; self.assertIn('짝이', errs(self.go(g)))
+        g = self.good(); g['img'] = 'javascript:alert(1)'; self.assertIn('img', errs(self.go(g)))
+        g = self.good(); g['img'] = 'assets/guide/a.webp'; self.assertEqual(self.go(g)['err'], [])
+
+
 class Refs(unittest.TestCase):
     def test_removed_character_must_be_retired_and_community_refs_must_resolve(self):
         old = {'a': {'name': 'A'}, 'b': {'name': 'B'}}; new = {'a': {'name': 'A'}}

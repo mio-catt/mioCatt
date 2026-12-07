@@ -8,6 +8,8 @@ catalog_check.py 가 '형식'이라면 이쪽은 '관계와 일관성'입니다.
            버전 사이 공백·겹침, 일정이 버전 기간 밖으로 나감, 서버별 기간이 버전 기간을 덮는지, 서버를 적지 않은 일정의 시각 기준(CALTZ=GMT+9) 명시 여부, 서버마다 tz(중국 GMT+8, 그 외 GMT+9) 명시 여부.
   육성     growth.<탭>.cost[i] 가 [] 이면 '재료가 안 드는 구간', 배열이 아니면 '자료 없음' — 서로 다른 상태로 세요.
            재료 count 는 0 이상 정수, 재료 id(없으면 name) 필요. (지금 카탈로그에는 growth 자료가 아직 없어요)
+  육성가이드 growthGuide(원작자 카드를 글로 옮긴 칸): status 는 pending/unreleased 만(그땐 다른 내용 없음). 그 밖에는 출처(원작자·https 링크·글 제목·적용 버전·날짜)가 반드시 있어야 하고,
+           포지션·사이클·스킬 육성·소재 4개·추천 스탯(칸 수 = 머리글 수, 제목 괄호 = 머리글)·각성·참고사항 형식과 **강조** 짝이 맞아야 해요. 미출시 캐릭터는 unreleased 여야 해요.
   스킬     설명의 {n} 자리표시마다 vals[n-1] 가 있어야 하고, 계수(coef) 행은 최대 레벨+공명 보너스(1) 만큼의 값을 가져야 해요(모자라면 마지막 값이 반복돼
            틀린 수치가 조용히 나와요). 도시 스킬의 레벨별 효과는 최대 레벨 이하, 중간이 비면 경고.
   콘솔     새 형식(sets·rows·tips·trait)의 추천 배치 행은 1~9칸 같은 너비의 [.g0-9] 문자열, sets 의 시너지(syn)는 label+shapes. 콘솔 유형(consoleType)은 1~4.
@@ -181,6 +183,71 @@ def check_growth(data, out):
     out['stat']['growth'] = st
 
 
+def _txt(v): return isinstance(v, str) and v.strip() != ''
+
+
+def check_growth_guide(data, out):
+    """growthGuide — docs/data-model.md '육성 가이드'. 출처·적용 버전이 빠진 칸이나 짝이 안 맞는 표를 화면에 올리지 않도록 막아요."""
+    st = {'ok': 0, 'pending': 0, 'unreleased': 0, 'missing': 0}
+    TEXT_KEYS = ('position', 'cycle', 'skillOrder')
+    for cid, c in data.items():
+        g = c.get('growthGuide')
+        if g is None: st['missing'] += 1; continue
+        if not isinstance(g, dict): out['err'].append('%s: growthGuide 가 객체가 아니에요' % cid); continue
+        stt = g.get('status')
+        if stt is not None:
+            if stt not in ('pending', 'unreleased'): out['err'].append('%s: growthGuide.status 는 pending/unreleased 만 쓸 수 있어요(%r)' % (cid, stt)); continue
+            st[stt] += 1
+            extra = [k for k in g if k != 'status']
+            if extra: out['err'].append('%s: growthGuide 가 %s 인데 내용(%s)이 같이 있어요 — 내용이 있으면 status 를 빼세요' % (cid, stt, ', '.join(extra)))
+            continue
+        st['ok'] += 1
+        w = lambda m: out['err'].append('%s: growthGuide %s' % (cid, m))
+        src = g.get('source')
+        if not isinstance(src, dict): w('source(출처)가 없어요')
+        else:
+            for k in ('author', 'site', 'title', 'ver', 'date'):
+                if not _txt(src.get(k)): w('source.%s 가 비었어요 — 출처와 적용 버전을 적어야 해요' % k)
+            if not (isinstance(src.get('authorUrl'), str) and src['authorUrl'].startswith('https://')): w('source.authorUrl 은 https:// 주소여야 해요')
+            if _txt(src.get('date')) and not re.match(r'^\d{4}-\d{2}-\d{2}$', src['date']): w('source.date 는 YYYY-MM-DD 여야 해요(%r)' % src['date'])
+        for k in TEXT_KEYS:
+            if not _txt(g.get(k)): w('%s 가 비었어요' % k)
+        city = g.get('city')
+        if not isinstance(city, dict) or not (_txt(city.get('hl')) or (isinstance(city.get('lines'), list) and city['lines'])): w('city 에 hl 이나 lines 가 있어야 해요')
+        elif not all(_txt(x) for x in city.get('lines', [])) or ('hl' in city and not _txt(city['hl'])): w('city 의 글이 비었어요')
+        mats = g.get('materials')
+        if not isinstance(mats, list) or not all(_txt(x) for x in mats): w('materials 는 글자 목록이어야 해요')
+        elif len(mats) != 4: w('materials 는 4개여야 해요(지금 %d개)' % len(mats))
+        stats = g.get('stats')
+        if not isinstance(stats, dict) or not _txt(stats.get('title')) or not isinstance(stats.get('rows'), list) or not stats['rows']: w('stats 에 title 과 rows 가 있어야 해요')
+        else:
+            cols = stats.get('cols')
+            if cols is not None:
+                if not isinstance(cols, list) or not cols or not all(_txt(x) for x in cols): w('stats.cols 는 글자 목록이어야 해요')
+                elif '(' + '/'.join(cols) + ')' not in stats['title']: w('stats.title 괄호의 칸 이름이 cols(%s)와 달라요 — 머리글이 틀려져요' % '/'.join(cols))
+            for i, r in enumerate(stats['rows']):
+                cells, text = (r.get('cells'), r.get('text')) if isinstance(r, dict) else (None, None)
+                if not isinstance(r, dict) or not _txt(r.get('label')) or (cells is None) == (text is None): w('stats.rows[%d] 는 label 과 cells/text 중 하나가 있어야 해요' % i)
+                elif cells is not None and (not isinstance(cells, list) or not all(_txt(x) for x in cells) or (isinstance(cols, list) and len(cells) != len(cols))): w('stats.rows[%d].cells 가 글자 목록이 아니거나 cols 칸 수와 달라요' % i)
+                elif text is not None and not _txt(text): w('stats.rows[%d].text 가 비었어요' % i)
+        aw = g.get('awaken')
+        if not isinstance(aw, list) or not aw or not all(isinstance(x, dict) and _txt(x.get('label')) and _txt(x.get('text')) for x in aw): w('awaken 은 {label, text} 목록이어야 해요')
+        notes = g.get('notes')
+        if notes is not None and (not isinstance(notes, list) or not all(_txt(x) for x in notes)): w('notes 는 글자 목록이어야 해요')
+        img = g.get('img')
+        if img is not None and not (isinstance(img, str) and re.match(r'^(https://|/_blob/|assets/)', img)): w('img 는 https:// · assets/ · /_blob/ 로 시작해야 해요')
+        texts = [g.get(k) for k in TEXT_KEYS] + [x.get('text') for x in aw if isinstance(x, dict)] + (notes if isinstance(notes, list) else []) + [r.get('text') for r in (stats or {}).get('rows', []) if isinstance(r, dict) and isinstance(stats, dict)]
+        for t in texts:
+            if isinstance(t, str) and t.count('**') % 2: w('강조(**) 표시의 짝이 안 맞아요: %r' % t)
+    for cid, c in data.items():  # 출시 여부는 스킬 자료 유무로 가늠해요(출시 전 캐릭터는 스킬이 비어 있어요)
+        g = c.get('growthGuide')
+        if not isinstance(g, dict): continue
+        has_skills = bool(c.get('skills'))
+        if g.get('status') == 'unreleased' and has_skills: out['err'].append('%s: 스킬이 있는 캐릭터인데 growthGuide.status 가 unreleased 예요' % cid)
+        elif g.get('status') != 'unreleased' and not has_skills: out['warn'].append('%s: 스킬이 없는 캐릭터(출시 전?)는 growthGuide.status 를 unreleased 로 두세요' % cid)
+    out['stat']['growthGuide'] = st
+
+
 # ── 스킬 · 콘솔 ──
 SKILL_BONUS = 1  # 공명 효과로 전투·서포트 스킬 레벨이 +1 (화면의 skBonus)
 CONSOLE_ROSTER = {1: ['사키리', '아들러', '하니엘', '호토리', '일로이', 'Exe'], 2: ['민트', '백장', '스키아', '치즈', '카오스', '잔홍', '링코'], 3: ['감정사', '다포딜', '우미츠키', '파디아', '하토르'], 4: ['구원', '에드가', '나나리', '라크리모사', '신쿠']}  # gear.js 의 CTYPE 와 같아야 해요
@@ -282,6 +349,7 @@ def run(data, content=None, old=None, refs=None, retired=None):
     check_calendar(content.get('calendar'), out)
     check_event_links(data, content.get('calendar'), out)
     check_growth(data, out)
+    check_growth_guide(data, out)
     check_skills(data, out)
     check_console(data, out)
     check_refs(data, old, refs, load_retired() if retired is None else retired, out)

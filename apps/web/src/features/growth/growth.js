@@ -1,4 +1,5 @@
   // ── 육성(레벨·아크·이능력·콘솔) ── 사진은 나중에 채울 수 있게, 값이 없으면 임시 아이콘으로 표시해요.
+  // (원작자 카드를 옮긴 '육성 가이드'는 별도 필드 growthGuide — guide.js. 이 파일은 그 위에 붙여 그리기만 해요)
   // 데이터(선택): growth = {
   //   level: { min:1, max:80, rec:80, cost:[ 1→2 레벨에 드는 재료[], 2→3 …], mats:[ [ {name,img,count}, … ], … ] },
   //   ark:   { min:1, max:80, rec:80, img:'', picks:[ {name,img,tag:'시스템 추천'} ], cost:[…], mats:[…] },
@@ -69,7 +70,7 @@
   function matsHtml(c) {
     var g = c.growth && typeof c.growth === 'object' ? c.growth : null;
     if (!g && Array.isArray(c.materials) && c.materials.some(function (x) { return x && Array.isArray(x.items) && x.items.length; })) return matsLegacy(c);
-    var out = '<h3>육성 재료</h3><div class="media-body"><div class="sk-tabs gw-tabs" role="tablist" aria-label="육성 항목">' + GW_TABS.map(function (t) { return '<button type="button" role="tab" class="' + (t[0] === gwTab ? 'on' : '') + '" data-gw="' + t[0] + '" aria-selected="' + (t[0] === gwTab) + '">' + t[1] + '</button>'; }).join('') + '</div>';
+    var out = '<h3>육성 재료</h3><div class="media-body">' + gdHtml(c) + '<div class="sk-tabs gw-tabs" role="tablist" aria-label="육성 항목">' + GW_TABS.map(function (t) { return '<button type="button" role="tab" class="' + (t[0] === gwTab ? 'on' : '') + '" data-gw="' + t[0] + '" aria-selected="' + (t[0] === gwTab) + '">' + t[1] + '</button>'; }).join('') + '</div>';
     GW_TABS.forEach(function (t) { out += '<div class="gw-pn" data-gwp="' + t[0] + '" role="tabpanel"' + (t[0] === gwTab ? '' : ' hidden') + '>' + gwPanel(t[0], g && g[t[0]]) + '</div>'; });
     return out + (g ? '' : '<p class="gw-note">아직 정리 중인 항목은 임시 아이콘으로 표시돼요.</p>') + '</div>';
   }

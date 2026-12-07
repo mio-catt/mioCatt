@@ -1699,6 +1699,40 @@ input, select, textarea { font-size: max(16px, 1em); }
 :root[data-theme="dark"] .mats .mt-g h4 { color: #c5cad6; }
 :root[data-theme="dark"] .mats .mt-n { color: #e8ecf5; } :root[data-theme="dark"] .mats .mt-c { color: #5fd4e0; } :root[data-theme="dark"] .mats .mt-none { color: #aab2c4; }
 
+
+/* 육성 가이드 — 원작자 카드를 글로 옮긴 칸(growth.css 의 .gw-card 와 같은 모양) */
+.mats .gd { display: grid; gap: 10px; } .mats .gd > * { min-width: 0; }
+.mats .gd + .gw-tabs { margin-top: 16px; }
+.mats .gd-credit { margin: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; padding: 8px 12px; border-radius: 10px; background: #eceef2; border: 1px solid #d8dbe2; font-size: .84rem; line-height: 1.55; color: #292d36; }
+.mats .gd-credit > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+.mats .gd-tag { flex: none; font-size: .7rem; font-weight: 800; padding: 1px 8px; border-radius: 999px; background: #2a2b30; color: #f2c75c; } .mats .gd-tag.warn { background: #fff4d6; color: #5c4300; }
+.mats .gd-credit a { color: #0a6f7a; font-weight: 800; text-underline-offset: 2px; }
+.mats .gd-kv { margin: 0; display: grid; gap: 6px; }
+.mats .gd-kv > div { display: grid; grid-template-columns: 6.4em minmax(0, 1fr); gap: 2px 10px; padding: 6px 10px; border-radius: 8px; background: #eceef2; border: 1px solid #d8dbe2; font-size: .88rem; }
+.mats .gd-kv dt { margin: 0; padding-top: 1px; font-size: .8rem; font-weight: 700; color: #566072; }
+.mats .gd-kv dd { margin: 0; min-width: 0; overflow-wrap: anywhere; line-height: 1.55; color: #292d36; }
+.mats .gd-hl { font-weight: 800; color: #c0392b; }
+.mats .gd-scroll { overflow-x: auto; }
+.mats .gd-tb { width: 100%; border-collapse: separate; border-spacing: 0 6px; margin: -6px 0; font-size: .88rem; font-variant-numeric: tabular-nums; color: #292d36; }
+.mats .gd-tb th, .mats .gd-tb td { padding: 6px 10px; text-align: center; background: #eceef2; border: 0 solid #d8dbe2; border-width: 1px 0; }
+.mats .gd-tb thead th, .mats .gd-tb thead td { padding: 0 10px; background: none; border: 0; font-size: .74rem; font-weight: 700; color: #566072; }
+.mats .gd-tb tbody th { text-align: left; white-space: nowrap; font-size: .8rem; font-weight: 700; color: #566072; border-left-width: 1px; border-radius: 8px 0 0 8px; }
+.mats .gd-tb tbody td:last-child { border-right-width: 1px; border-radius: 0 8px 8px 0; } .mats .gd-tb tbody td.t { text-align: left; line-height: 1.55; }
+.mats .gd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.mats .gd-nt li { align-items: flex-start; line-height: 1.55; } .mats .gd-nt li i { margin-top: .5em; } .mats .gd-nt li span { min-width: 0; overflow-wrap: anywhere; }
+.mats .gd-fine { margin: 0; line-height: 1.6; }
+.mats .gd-wait { background: none; border-style: dashed; } .mats .gd-wait h4 em { padding: 1px 8px; border-radius: 999px; border: 1px dashed #8b93a6; } .mats .gd-wait p { margin: 0; font-size: .88rem; line-height: 1.6; color: #566072; }
+.mats .gd-img summary { display: inline-block; cursor: pointer; font-size: .82rem; font-weight: 800; padding: 5px 12px; border-radius: 999px; border: 1px solid #b7bcc7; background: #fff; color: #292d36; } .mats .gd-img[open] summary { border-color: #2a2b30; }
+.mats .gd-img figure { margin: 10px 0 0; } .mats .gd-img img { display: block; width: 100%; max-width: 640px; margin: 0 auto; border-radius: 10px; border: 1px solid #cdd1d9; } .mats .gd-img figcaption { margin-top: 8px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: .78rem; color: #566072; }
+:root[data-theme="dark"] .mats .gd-credit, :root[data-theme="dark"] .mats .gd-kv > div, :root[data-theme="dark"] .mats .gd-tb th, :root[data-theme="dark"] .mats .gd-tb td { background: #1b1d25; border-color: #353a48; }
+:root[data-theme="dark"] .mats .gd-tb thead th, :root[data-theme="dark"] .mats .gd-tb thead td { background: none; }
+:root[data-theme="dark"] .mats .gd-credit, :root[data-theme="dark"] .mats .gd-kv dd, :root[data-theme="dark"] .mats .gd-tb { color: #e8ecf5; }
+:root[data-theme="dark"] .mats .gd-kv dt, :root[data-theme="dark"] .mats .gd-tb th, :root[data-theme="dark"] .mats .gd-wait p, :root[data-theme="dark"] .mats .gd-img figcaption { color: #aab2c4; }
+:root[data-theme="dark"] .mats .gd-credit a { color: #5fd4e0; } :root[data-theme="dark"] .mats .gd-tag { background: #11141b; } :root[data-theme="dark"] .mats .gd-tag.warn { background: #3a2f12; color: #f3dfa6; }
+:root[data-theme="dark"] .mats .gd-hl { color: #ff9a8f; }
+:root[data-theme="dark"] .mats .gd-wait { background: none; } :root[data-theme="dark"] .mats .gd-wait h4 em { border-color: #5a6275; }
+:root[data-theme="dark"] .mats .gd-img summary { background: #1b1d25; border-color: #3f4658; color: #e8ecf5; } :root[data-theme="dark"] .mats .gd-img[open] summary { border-color: #5fd4e0; } :root[data-theme="dark"] .mats .gd-img img { border-color: #353a48; }
+@media (max-width: 480px) { .mats .gd-kv > div { grid-template-columns: minmax(0, 1fr); } .mats .gd-tb th, .mats .gd-tb td { padding: 6px 6px; } }
 /* 코멘트: 정렬·좋아요/싫어요·답글 (정렬 글자는 색만 바뀜) */
 .cm-sort { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 0 0 10px; }
 .cm-sb { border: 0; background: none; padding: 2px 0; font: inherit; font-size: .84rem; font-weight: 600; color: #6a7080; cursor: pointer; }
@@ -2651,7 +2685,68 @@ input, select, textarea { font-size: max(16px, 1em); }
     var out = [], i = 0; while (i < lvs.length) { var j = i; while (j + 1 < lvs.length && lvs[j + 1] === lvs[j] + 1) j++; out.push('Lv.' + lvs[i] + '→' + (lvs[j] + 1)); i = j + 1; }
     return out.length > 4 ? out.slice(0, 4).join(', ') + ' 외 ' + (out.length - 4) + '곳' : out.join(', ');
   }
+  // ── 육성 가이드 ── 원작자(아카라이브 이환 채널 silly1034)의 「한 눈에 보는 모든 캐릭터 육성」 카드를 글로 옮겨 정리한 칸이에요.
+  // 데이터(선택): c.growthGuide = {
+  //   status:'pending'|'unreleased'  — 아직 옮기지 못했거나 출시 전. 이 값만 있으면 '준비 중' 카드만 보여요(계산 결과처럼 보이지 않게 점선으로 구별).
+  //   source:{ author, authorUrl(https), site, title, ver, date }  — 출처·적용 버전(필수). 화면 맨 위에 항상 보여요.
+  //   cardLabel(원본 카드의 표기가 다를 때), position, city:{ hl, lines[] }, cycle, skillOrder, materials[4],
+  //   stats:{ title, cols[], rows:[ {label, cells[]} | {label, text} ] }, awaken:[ {label, text} ], notes[],
+  //   img(선택: 원본 카드 사진 — 올리면 '원본 카드 이미지 보기'로 접어서 보여줘요)
+  // }  텍스트의 **강조** 는 카드의 빨간 글씨, 줄바꿈(\n)은 그대로 줄을 바꿔요. 자세한 약속은 docs/data-model.md.
+  function gdT(s) { return esc(String(s == null ? '' : s)).replace(/\*\*([^*\n]+)\*\*/g, '<b class="gd-hl">$1</b>').replace(/\n/g, '<br>'); }
+  function gdCredit(s) { // 출처 한 줄 — 원작자(링크는 https 만)·채널·글 제목·적용 버전
+    s = s && typeof s === 'object' ? s : {};
+    var u = typeof s.authorUrl === 'string' && /^https:\/\//.test(s.authorUrl) ? s.authorUrl : '';
+    if (!s.author) return '<span class="gd-tag warn">출처</span><span>원작자 정보가 빠져 있어요</span>';
+    var parts = ['원작자 ' + (u ? '<a href="' + esc(u) + '" target="_blank" rel="noopener noreferrer">' + esc(s.author) + '</a>' : '<b>' + esc(s.author) + '</b>')];
+    if (s.site) parts.push(esc(s.site));
+    if (s.title) parts.push('「' + esc(s.title) + '」' + (s.ver ? ' ' + esc(s.ver) : '') + (s.date ? ' (' + esc(s.date) + ' 수정)' : '') + ' 기준');
+    return '<span class="gd-tag">출처</span><span>' + parts.join(' · ') + '</span>';
+  }
+  function gdKv(rows) { // [[이름, 이미 만든 HTML], …] — 값이 없는 줄은 빼요
+    var r = rows.filter(function (x) { return x[1]; });
+    return r.length ? '<dl class="gd-kv">' + r.map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + x[1] + '</dd></div>'; }).join('') + '</dl>' : '';
+  }
+  function gdStats(s) {
+    s = s && typeof s === 'object' ? s : {};
+    var rows = Array.isArray(s.rows) ? s.rows.filter(function (r) { return r && typeof r === 'object'; }) : [];
+    if (!rows.length) return '';
+    var cols = Array.isArray(s.cols) && s.cols.length ? s.cols : null, h = String(s.title || '추천 스탯'), em = '';
+    var pi = h.indexOf('('); // 제목은 '추천 스탯' 만 크게, 나머지(주옵 기준 등)는 오른쪽 작은 글씨로 — 칸 이름 괄호는 표 머리글로 옮겼으니 덜어요
+    if (pi > 0) { em = h.slice(pi); h = h.slice(0, pi).trim(); if (cols) em = em.replace(/^\([^)]*\)[\s,]*/, ''); }
+    var span = cols ? cols.length : 1;
+    var body = rows.map(function (r) {
+      var cells = Array.isArray(r.cells) ? r.cells : null, td;
+      if (cells && cols) td = cols.map(function (_, i) { return '<td>' + (cells[i] == null ? '—' : esc(String(cells[i]))) + '</td>'; }).join('');
+      else td = '<td class="t"' + (span > 1 ? ' colspan="' + span + '"' : '') + '>' + (cells ? esc(cells.join(' / ')) : gdT(r.text)) + '</td>';
+      return '<tr><th scope="row">' + esc(String(r.label || '')) + '</th>' + td + '</tr>';
+    }).join('');
+    var head = cols ? '<thead><tr><td><span class="gd-sr">구분</span></td>' + cols.map(function (x) { return '<th scope="col">' + esc(String(x)) + '</th>'; }).join('') + '</tr></thead>' : '';
+    return '<div class="gw-card"><h4>' + esc(h) + (em ? '<em>' + esc(em) + '</em>' : '') + '</h4><div class="gd-scroll"><table class="gd-tb">' + head + '<tbody>' + body + '</tbody></table></div></div>';
+  }
+  function gdHtml(c) {
+    var g = c && c.growthGuide;
+    if (!g || typeof g !== 'object') return '';
+    if (g.status === 'pending' || g.status === 'unreleased') { // 값이 없는 상태 — 빈 표 대신 이유를 알려요
+      var un = g.status === 'unreleased';
+      return '<div class="gd"><div class="gw-card gd-wait" role="status"><h4>육성 가이드<em>' + (un ? '출시 전' : '준비 중') + '</em></h4><p>' +
+        (un ? '아직 출시되지 않은 캐릭터예요. 출시된 뒤 원작 가이드 카드가 나오면 옮겨 정리할게요.' : '이 캐릭터의 가이드 카드는 아직 옮겨 적지 못했어요. 정리되는 대로 채울게요.') + '</p></div></div>';
+    }
+    var cy = g.city && typeof g.city === 'object' ? g.city : {}, lines = Array.isArray(cy.lines) ? cy.lines : [];
+    var city = (cy.hl ? '<b class="gd-hl">' + esc(String(cy.hl)) + '</b>' : '') + (cy.hl && lines.length ? '<br>' : '') + lines.map(function (x) { return esc(String(x)); }).join('<br>');
+    var info = gdKv([['포지션', gdT(g.position)], ['도시 일상', city], ['사이클 패시브', gdT(g.cycle)], ['스킬 육성', gdT(g.skillOrder)]]);
+    var mats = Array.isArray(g.materials) && g.materials.length ? '<div class="gw-card"><h4>육성 소재</h4><ul class="gw-st">' + g.materials.map(function (t) { return '<li><i aria-hidden="true"></i>' + esc(String(t)) + '</li>'; }).join('') + '</ul></div>' : '';
+    var aw = Array.isArray(g.awaken) ? gdKv(g.awaken.filter(function (x) { return x && typeof x === 'object'; }).map(function (x) { return [String(x.label || ''), gdT(x.text)]; })) : '';
+    var nt = Array.isArray(g.notes) && g.notes.length ? '<div class="gw-card"><h4>참고사항</h4><ul class="gw-st gd-nt">' + g.notes.map(function (t) { return '<li><i aria-hidden="true"></i><span>' + gdT(t) + '</span></li>'; }).join('') + '</ul></div>' : '';
+    var im = typeof g.img === 'string' ? safeUrl(g.img) : '', who = g.source && g.source.author ? ' (원작자 ' + String(g.source.author) + ')' : '';
+    var fig = im ? '<details class="gd-img"><summary>원본 카드 이미지 보기</summary><figure><img src="' + esc(im) + '" alt="' + esc(String(c.name || '') + ' 육성 가이드 카드' + who) + '" loading="lazy" decoding="async"><figcaption>' + gdCredit(g.source) + '</figcaption></figure></details>' : '';
+    var fine = '표는 원작자의 가이드 카드를 글로 옮겨 정리한 것이에요. 내용의 권리는 원작자에게 있고, 옮겨 적다 생긴 오류는 이 사이트의 몫이에요.' +
+      (g.cardLabel ? ' 원본 카드에는 「' + esc(String(g.cardLabel)) + '」로 적혀 있어요.' : '') + ' 추천 무기·콘솔 세팅·파티 추천은 아크·콘솔·추천 조합 칸에서 볼 수 있어 여기에는 옮기지 않았어요.';
+    return '<div class="gd"><p class="gd-credit">' + gdCredit(g.source) + '</p><div class="gw-two">' + (info ? '<div class="gw-card"><h4>기본 정보</h4>' + info + '</div>' : '') + mats + '</div>' +
+      gdStats(g.stats) + (aw ? '<div class="gw-card"><h4>각성</h4>' + aw + '</div>' : '') + nt + '<p class="gw-note gd-fine">' + fine + '</p>' + fig + '</div>';
+  }
   // ── 육성(레벨·아크·이능력·콘솔) ── 사진은 나중에 채울 수 있게, 값이 없으면 임시 아이콘으로 표시해요.
+  // (원작자 카드를 옮긴 '육성 가이드'는 별도 필드 growthGuide — guide.js. 이 파일은 그 위에 붙여 그리기만 해요)
   // 데이터(선택): growth = {
   //   level: { min:1, max:80, rec:80, cost:[ 1→2 레벨에 드는 재료[], 2→3 …], mats:[ [ {name,img,count}, … ], … ] },
   //   ark:   { min:1, max:80, rec:80, img:'', picks:[ {name,img,tag:'시스템 추천'} ], cost:[…], mats:[…] },
@@ -2722,7 +2817,7 @@ input, select, textarea { font-size: max(16px, 1em); }
   function matsHtml(c) {
     var g = c.growth && typeof c.growth === 'object' ? c.growth : null;
     if (!g && Array.isArray(c.materials) && c.materials.some(function (x) { return x && Array.isArray(x.items) && x.items.length; })) return matsLegacy(c);
-    var out = '<h3>육성 재료</h3><div class="media-body"><div class="sk-tabs gw-tabs" role="tablist" aria-label="육성 항목">' + GW_TABS.map(function (t) { return '<button type="button" role="tab" class="' + (t[0] === gwTab ? 'on' : '') + '" data-gw="' + t[0] + '" aria-selected="' + (t[0] === gwTab) + '">' + t[1] + '</button>'; }).join('') + '</div>';
+    var out = '<h3>육성 재료</h3><div class="media-body">' + gdHtml(c) + '<div class="sk-tabs gw-tabs" role="tablist" aria-label="육성 항목">' + GW_TABS.map(function (t) { return '<button type="button" role="tab" class="' + (t[0] === gwTab ? 'on' : '') + '" data-gw="' + t[0] + '" aria-selected="' + (t[0] === gwTab) + '">' + t[1] + '</button>'; }).join('') + '</div>';
     GW_TABS.forEach(function (t) { out += '<div class="gw-pn" data-gwp="' + t[0] + '" role="tabpanel"' + (t[0] === gwTab ? '' : ' hidden') + '>' + gwPanel(t[0], g && g[t[0]]) + '</div>'; });
     return out + (g ? '' : '<p class="gw-note">아직 정리 중인 항목은 임시 아이콘으로 표시돼요.</p>') + '</div>';
   }
