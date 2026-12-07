@@ -14,10 +14,11 @@ const C = [{ id: 'p01', name: '감정사', positions: ['서브 딜러'] }, { id:
 test('CAT-08: 명단에 이름이 있으면 그 유형, 없으면 포지션으로 추정(표시), ID 로 지정하면 이름·별칭과 무관하게 확정된다', () => {
   const g = load(C);
   assert.deepEqual(JSON.parse(JSON.stringify(g.consoleType(C[1]))), { t: 1, guess: false }, '명단 이름');
-  assert.deepEqual(JSON.parse(JSON.stringify(g.consoleType(C[0]))), { t: 2, guess: true }, '명단에 없는 이름은 추정');
+  assert.deepEqual(JSON.parse(JSON.stringify(g.consoleType({ ...C[0], name: '미등록 이름' }))), { t: 2, guess: true }, '명단에 없는 이름은 추정');
+  assert.deepEqual(JSON.parse(JSON.stringify(g.consoleType(C[0]))), { t: 3, guess: false }, '감정사(옛 이름 제로)는 명단(유형 3)에 있음');
   const pinned = { ...C[0], name: '이름을 고쳐도', consoleType: 3 };
   assert.deepEqual(JSON.parse(JSON.stringify(g.consoleType(pinned))), { t: 3, guess: false }, 'ID 기준 지정은 이름과 무관하고 추정이 아님');
-  assert.equal(g.consoleType({ ...C[0], consoleType: 9 }).guess, true, '허용 범위(1~4) 밖의 값은 무시하고 추정으로');
+  assert.equal(g.consoleType({ ...C[0], name: '미등록 이름', consoleType: 9 }).guess, true, '허용 범위(1~4) 밖의 값은 무시하고 추정으로');
   assert.deepEqual(JSON.parse(JSON.stringify(g.consoleType({ id: 'x', name: 'x', consoleInfo: { type: '4' } }))), { t: 4, guess: false }, 'consoleInfo.type 도 인정');
 });
 
@@ -60,4 +61,5 @@ test('CAT-08: 정본 데이터의 감정사(p01, 옛 이름 제로)는 배치 �
   assert.deepEqual(JSON.parse(JSON.stringify(g.consoleType(store.find(c => c.id === 'p01')))), { t: 3, guess: false });
   assert.match(g.consoleGrid(store.find(c => c.id === 'p01')), /배치 유형 3/);
   assert.doesNotMatch(g.consoleGrid(store.find(c => c.id === 'p01')), /포지션 기준/, '추정 표기가 없어야 해요');
+  assert.doesNotMatch(g.consoleGrid(store.find(c => c.id === 'p01')), />제로</, '옛 이름 칩이 따로 생기지 않아야 해요');
 });

@@ -222,7 +222,7 @@ class SkillsConsole(unittest.TestCase):
     def test_console_type_pin_and_roster(self):
         c = {'name': '감정사', 'consoleType': 3}; self.assertEqual([m for m in self.run_(c)['err'] if 'consoleType' in m], [])
         c['consoleType'] = 9; self.assertIn('consoleType', errs(self.run_(c)))
-        r = self.run_({'name': '감정사'}); self.assertTrue(any('"제로"' in m and 'consoleType' in m for m in r['info']))
+        r = self.run_({'name': '감정사'}); self.assertTrue(any('"다포딜"' in m and 'consoleType' in m for m in r['info'])); self.assertFalse(any('"감정사"' in m for m in r['info']))
 
 
 if __name__ == '__main__':
