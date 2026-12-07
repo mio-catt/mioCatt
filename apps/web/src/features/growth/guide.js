@@ -2,7 +2,8 @@
   // 데이터(선택): c.growthGuide = {
   //   status:'pending'|'unreleased'  — 아직 옮기지 못했거나 출시 전. 이 값만 있으면 '준비 중' 카드만 보여요(계산 결과처럼 보이지 않게 점선으로 구별).
   //   source:{ author, authorUrl(https), site, title, ver, date }  — 출처·적용 버전(필수) — 칸의 맨 아래에 글자로 보여요.
-  //   cardLabel(원본 카드의 표기가 다를 때), position, city:{ hl, lines[] }, cycle, skillOrder, materials[4],
+  //   cardLabel(원본 카드의 표기가 다를 때), position, city:{ hl, lines[] }, cycle, skillOrder, materials[4], weapons[](추천 무기, 위가 우선),
+  //   console:[ {label, set, text} ](카트리지·드라이브 모듈의 세트 이름과 추천 옵션),
   //   stats:{ title, cols[], rows:[ {label, cells[]} | {label, text} ] }, awaken:[ {label, text} ], notes[],
   //   img(선택: 원본 카드 사진 — 올리면 '원본 카드 이미지 보기'로 접어서 보여줘요)
   // }  텍스트의 **강조** 는 카드의 빨간 글씨, 줄바꿈(\n)은 그대로 줄을 바꿔요. 자세한 약속은 docs/data-model.md.
@@ -37,6 +38,13 @@
     var head = cols ? '<thead><tr><td><span class="gd-sr">구분</span></td>' + cols.map(function (x) { return '<th scope="col">' + esc(String(x)) + '</th>'; }).join('') + '</tr></thead>' : '';
     return '<div class="gw-card"><h4>' + esc(h) + (em ? '<em>' + esc(em) + '</em>' : '') + '</h4><div class="gd-scroll"><table class="gd-tb">' + head + '<tbody>' + body + '</tbody></table></div></div>';
   }
+  function gdConsole(rows) { // 콘솔 세팅: 카트리지·드라이브 모듈 — 세트 이름과 추천 옵션
+    var r = Array.isArray(rows) ? rows.filter(function (x) { return x && typeof x === 'object' && (x.set || x.text); }) : [];
+    if (!r.length) return '';
+    return '<div class="gw-card"><h4>콘솔 세팅</h4><div class="gd-scroll"><table class="gd-tb gd-cn"><tbody>' + r.map(function (x) {
+      return '<tr><th scope="row">' + esc(String(x.label || '')) + '</th><td class="s">' + gdT(x.set) + '</td><td class="t">' + gdT(x.text) + '</td></tr>';
+    }).join('') + '</tbody></table></div></div>';
+  }
   function gdHtml(c) {
     var g = c && c.growthGuide;
     if (!g || typeof g !== 'object') return '';
@@ -49,13 +57,14 @@
     var city = (cy.hl ? '<b class="gd-hl">' + esc(String(cy.hl)) + '</b>' : '') + (cy.hl && lines.length ? '<br>' : '') + lines.map(function (x) { return esc(String(x)); }).join('<br>');
     var info = gdKv([['포지션', gdT(g.position)], ['도시 일상', city], ['사이클 패시브', gdT(g.cycle)], ['스킬 육성', gdT(g.skillOrder)]]);
     var mats = Array.isArray(g.materials) && g.materials.length ? '<div class="gw-card"><h4>육성 소재</h4><ul class="gw-st">' + g.materials.map(function (t) { return '<li><i aria-hidden="true"></i>' + esc(String(t)) + '</li>'; }).join('') + '</ul></div>' : '';
+    var wp = Array.isArray(g.weapons) && g.weapons.length ? '<div class="gw-card"><h4>추천 무기</h4><ul class="gw-st">' + g.weapons.map(function (t) { return '<li><i aria-hidden="true"></i><span>' + gdT(t) + '</span></li>'; }).join('') + '</ul></div>' : '';
     var aw = Array.isArray(g.awaken) ? gdKv(g.awaken.filter(function (x) { return x && typeof x === 'object'; }).map(function (x) { return [String(x.label || ''), gdT(x.text)]; })) : '';
     var nt = Array.isArray(g.notes) && g.notes.length ? '<div class="gw-card"><h4>참고사항</h4><ul class="gw-st gd-nt">' + g.notes.map(function (t) { return '<li><i aria-hidden="true"></i><span>' + gdT(t) + '</span></li>'; }).join('') + '</ul></div>' : '';
     var im = typeof g.img === 'string' ? safeUrl(g.img) : '', who = g.source && g.source.author ? ' (원작자 ' + String(g.source.author) + ')' : '';
     var fig = im ? '<details class="gd-img"><summary>원본 카드 이미지 보기</summary><figure><img src="' + esc(im) + '" alt="' + esc(String(c.name || '') + ' 육성 가이드 카드' + who) + '" loading="lazy" decoding="async"><figcaption>' + gdCredit(g.source) + '</figcaption></figure></details>' : '';
     var fine = '표는 원작자의 가이드 카드를 글로 옮겨 정리한 것이에요. 내용의 권리는 원작자에게 있고, 옮겨 적다 생긴 오류는 이 사이트의 몫이에요.' +
-      (g.cardLabel ? ' 원본 카드에는 「' + esc(String(g.cardLabel)) + '」로 적혀 있어요.' : '') + ' 추천 무기·콘솔 세팅·파티 추천은 아크·콘솔·추천 조합 칸에서 볼 수 있어 여기에는 옮기지 않았어요.';
+      (g.cardLabel ? ' 원본 카드에는 「' + esc(String(g.cardLabel)) + '」로 적혀 있어요.' : '') + ' 파티 추천은 추천 조합 칸에서 볼 수 있어 여기에는 옮기지 않았어요.';
     return '<div class="gd"><div class="gw-two">' + (info ? '<div class="gw-card"><h4>기본 정보</h4>' + info + '</div>' : '') + mats + '</div>' +
-      gdStats(g.stats) + (aw ? '<div class="gw-card"><h4>각성</h4>' + aw + '</div>' : '') + nt + fig +
+      wp + gdConsole(g.console) + gdStats(g.stats) + (aw ? '<div class="gw-card"><h4>각성</h4>' + aw + '</div>' : '') + nt + fig +
       '<div class="gd-foot"><p class="gd-credit">' + gdCredit(g.source) + '</p><p class="gw-note gd-fine">' + fine + '</p></div></div>'; // 출처는 이 칸의 맨 아래(테두리·배경 없이 글자로)
   }

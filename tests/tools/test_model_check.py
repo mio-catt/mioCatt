@@ -136,7 +136,7 @@ class GrowthGuide(unittest.TestCase):
 
     def good(self):
         return {'source': dict(self.SRC), 'position': '메인딜', 'city': {'hl': '활공', 'lines': ['카페']}, 'cycle': '지속', 'skillOrder': '**평>E=Q** > 서포트',
-                'materials': ['a', 'b', 'c', 'd'], 'stats': {'title': '추천 스탯(공격/치확/치피/통피증), 주옵 치확 기준', 'cols': ['공격', '치확', '치피', '통피증'], 'rows': [{'label': '대충', 'cells': ['1', '2', '3', '4']}]},
+                'materials': ['a', 'b', 'c', 'd'], 'weapons': ['**전무**', '솜뭉치(패스)'], 'console': [{'label': '카트리지', 'set': '스트리트 복서', 'text': '치피'}, {'label': '드라이브 모듈', 'set': 'Ⅲ형 공격력 +10%', 'text': '치확치피'}], 'stats': {'title': '추천 스탯(공격/치확/치피/통피증), 주옵 치확 기준', 'cols': ['공격', '치확', '치피', '통피증'], 'rows': [{'label': '대충', 'cells': ['1', '2', '3', '4']}]},
                 'awaken': [{'label': '우선순위', 'text': '1 > 2'}], 'notes': ['메모']}
 
     def go(self, g, skills=True, **extra):
@@ -167,6 +167,13 @@ class GrowthGuide(unittest.TestCase):
         g = self.good(); g['stats']['rows'][0]['text'] = 'x'; self.assertIn('label 과 cells/text 중 하나', errs(self.go(g)))
         g = self.good(); g['materials'] = ['a', 'b']; self.assertIn('4개', errs(self.go(g)))
         g = self.good(); del g['stats']['cols']; g['stats']['rows'] = [{'label': 'x', 'text': '글'}]; self.assertEqual(self.go(g)['err'], [], '머리글 없는 글 행은 허용')
+
+    def test_weapons_and_console_are_required_and_shaped(self):
+        g = self.good(); del g['weapons']; self.assertIn('weapons', errs(self.go(g)))
+        g = self.good(); g['weapons'] = ['전무', '']; self.assertIn('weapons', errs(self.go(g)))
+        g = self.good(); del g['console']; self.assertIn('console', errs(self.go(g)))
+        g = self.good(); g['console'][1]['set'] = ''; self.assertIn('console', errs(self.go(g)))
+        g = self.good(); g['console'][0]['text'] = '**치피'; self.assertIn('짝이', errs(self.go(g)))
 
     def test_unbalanced_emphasis_and_bad_image_are_errors(self):
         g = self.good(); g['skillOrder'] = '**평>E=Q > 서포트'; self.assertIn('짝이', errs(self.go(g)))
