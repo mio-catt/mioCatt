@@ -2768,14 +2768,16 @@ input, select, textarea { font-size: max(16px, 1em); }
   //  · 보는 사람이 '현재 레벨'을 정하고 +1 / +10 / Max 로 목표 레벨을 올리면 그 구간의 cost 를 합산해 '필요한 재료'로 보여줘요.
   //  · cost 가 없으면 mats(고정 목록) 또는 임시 아이콘을 보여줘요. (예전 materials 필드만 있으면 예전 방식)
   //  · mats 의 칸은 {name, img, count} — 아는 칸만 채우고 모르는 칸은 {} 로 두면 그 자리에 임시 아이콘이 나와요(줄 수·칸 수는 mats 가 정해요).
+  //  · basis: '필요한 재료' 개수가 어느 구간 기준인지('Lv.1 → 80' 등). 있으면 제목 오른쪽에 '… 기준'으로 작게 보여줘요. count 는 3자리마다 쉼표를 찍어요.
   var GW_TABS = [['level', '레벨'], ['ark', '아크'], ['skill', '이능력'], ['console', '콘솔']], gwTab = 'level';
   var GW_PH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500l7.500 8.500-7.500 8.500L4.500 12z"/></svg>';
   function gwIc(img, cls) { var u = img ? safeUrl(img) : ''; return u ? '<img class="gw-ic' + (cls || '') + '" src="' + esc(u) + '" alt="" loading="lazy" decoding="async">' : '<span class="gw-ic ph' + (cls || '') + '" aria-hidden="true">' + GW_PH + '</span>'; }
-  function gwRows(rows, def) {
+  function gwN(n) { return /^\d+$/.test(String(n)) ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : String(n); } // 1927765 → 1,927,765
+  function gwRows(rows, def, basis) { // basis: 이 개수가 어느 구간 기준인지(예: 'Lv.1 → 80') — 있으면 제목 오른쪽에 작게
     var rs = Array.isArray(rows) && rows.length ? rows : def;
-    return '<div class="gw-card"><h4>필요한 재료</h4><ul class="gw-rows">' + rs.map(function (r) {
+    return '<div class="gw-card"><h4>필요한 재료' + (typeof basis === 'string' && basis.trim() ? '<em>' + esc(basis.trim()) + ' 기준</em>' : '') + '</h4><ul class="gw-rows">' + rs.map(function (r) {
       var its = Array.isArray(r) ? r : (r && Array.isArray(r.items) ? r.items : []);
-      return '<li class="gw-row">' + its.map(function (it) { it = it || {}; return '<span class="gw-it" title="' + esc(String(it.name || '')) + '">' + gwIc(it.img) + '<small>' + (it.count != null && it.count !== '' ? '×' + esc(String(it.count)) : (it.name ? esc(String(it.name)) : '—')) + '</small></span>'; }).join('') + '</li>';
+      return '<li class="gw-row">' + its.map(function (it) { it = it || {}; return '<span class="gw-it" title="' + esc(String(it.name || '')) + '">' + gwIc(it.img) + '<small>' + (it.count != null && it.count !== '' ? '×' + esc(gwN(it.count)) : (it.name ? esc(String(it.name)) : '—')) + '</small></span>'; }).join('') + '</li>';
     }).join('') + '</ul></div>';
   }
   function gwDef(sizes) { return sizes.map(function (n) { var r = []; for (var i = 0; i < n; i++) r.push({}); return r; }); }
@@ -2802,7 +2804,7 @@ input, select, textarea { font-size: max(16px, 1em); }
       if (sm.rows.length) return gwRows(sm.rows, def).replace(/<\/ul><\/div>$/, '</ul>' + warn + '</div>');
       return '<div class="gw-card"><h4>필요한 재료</h4>' + (warn || '<p class="gw-none">' + (S.tgt > S.cur ? '이 구간에는 필요한 재료가 없어요.' : '목표 레벨을 현재보다 높게 정하면 필요한 재료가 나와요.') + '</p>') + '</div>';
     }
-    return gwRows(g.mats, def);
+    return gwRows(g.mats, def, g.basis);
   }
   function gwPanel(k, g) {
     g = g || {};
@@ -2818,7 +2820,7 @@ input, select, textarea { font-size: max(16px, 1em); }
     if (k === 'skill') {
       var nd = Array.isArray(g.nodes) && g.nodes.length ? g.nodes : [{}, {}, {}, {}];
       return '<div class="gw-card"><h4>이능력 강화</h4><ul class="gw-nd">' + nd.map(function (x) { x = x || {}; return '<li title="' + esc(String(x.name || '')) + '">' + gwIc(x.img, ' lg') + '<small>' + esc(String(x.lv || '—/10')) + '</small></li>'; }).join('') +
-        '<li class="lk" aria-label="잠금"><span class="gw-ic lg ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.500" width="14" height="9.500" rx="2"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></svg></span><small>' + esc(String(g.locked || '돌파 레벨 ?')) + '</small></li></ul></div>' + gwRows(g.mats, gwDef([3, 1, 3, 1]));
+        '<li class="lk" aria-label="잠금"><span class="gw-ic lg ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.500" width="14" height="9.500" rx="2"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></svg></span><small>' + esc(String(g.locked || '돌파 레벨 ?')) + '</small></li></ul></div>' + gwRows(g.mats, gwDef([3, 1, 3, 1]), g.basis);
     }
     var cn = g.now || {}, rc = g.rec || {};
     var set = function (h, o) { var im = Array.isArray(o.imgs) && o.imgs.length ? o.imgs : [0, 0, 0, 0, 0, 0, 0]; return '<div class="gw-set"><p><span>' + h + '</span><b>' + esc(String(o.name || '준비 중')) + '</b></p><div class="gw-sic">' + im.map(function (u) { return gwIc(u || ''); }).join('') + '</div></div>'; };

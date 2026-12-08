@@ -874,91 +874,141 @@
           [
             {
               "name": "라이징 헌터 가이드",
-              "img": "/_blob/4e27f7290a666a230505dac8fec13503"
+              "img": "/_blob/4e27f7290a666a230505dac8fec13503",
+              "count": 0
             },
             {
               "name": "베테랑 헌터 가이드",
-              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9"
+              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9",
+              "count": 0
             },
             {
               "name": "특급 헌터 가이드",
-              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea"
+              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea",
+              "count": 325
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "장전한 기사의 점화 플러그",
-              "img": "/_blob/fab831d2be888df6c0a1f8c96c959aff"
+              "img": "/_blob/fab831d2be888df6c0a1f8c96c959aff",
+              "count": 86
+            }
+          ],
+          [
+            {
+              "name": "잃어버린 속삭임",
+              "img": "/_blob/67e1a4192a6a8dd4e86298ce6202fdd9",
+              "count": 17
+            },
+            {
+              "name": "모호한 속삭임",
+              "img": "/_blob/6eb3bd49942d0f28d03036ef4be95f01",
+              "count": 18
+            },
+            {
+              "name": "모순된 속삭임",
+              "img": "/_blob/ab6af712887d336ae3908f0504f15e75",
+              "count": 15
+            }
+          ],
+          [
+            {
+              "count": 2150000
             }
           ]
-        ]
+        ],
+        "basis": "Lv.1 → 80"
       },
       "ark": {
         "mats": [
           [
             {
-              "name": "나선형 선율 조각",
-              "img": "/_blob/6000d6000bc5b7d95b358973510965cc"
+              "name": "연한 염료",
+              "img": "/_blob/d3ec0dbe3d214304f800abfc4522ab4e",
+              "count": 0
             },
             {
-              "name": "나선형 선율 소절",
-              "img": "/_blob/4d96c1d741c61c3cf350402ceeeb619c"
+              "name": "무채색 염료",
+              "img": "/_blob/3dd314964c171633a77c877ae8c294ef",
+              "count": 0
             },
             {
-              "name": "나선형 선율 합주",
-              "img": "/_blob/6125c834356d2af0b31c6e63491a3277"
+              "name": "혼돈 염료",
+              "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
+              "count": 161
             }
           ],
           [
-            {}
+            {
+              "name": "나선형 선율 합주",
+              "img": "/_blob/6125c834356d2af0b31c6e63491a3277",
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 603000
+            }
           ]
-        ]
+        ],
+        "basis": "아크 Lv.68 → 80"
       },
       "skill": {
         "mats": [
           [
             {
               "name": "어린 새의 희망",
-              "img": "/_blob/e9753c255afac5c6b00bc85405ad85b4"
+              "img": "/_blob/e9753c255afac5c6b00bc85405ad85b4",
+              "count": 40
             },
             {
               "name": "비둘기의 날갯짓",
-              "img": "/_blob/284157afd1453f52be22ff1f3c32dbf1"
+              "img": "/_blob/284157afd1453f52be22ff1f3c32dbf1",
+              "count": 42
             },
             {
               "name": "「올리브 가지」",
-              "img": "/_blob/14febb70d59fe2ea215dea206376f31b"
+              "img": "/_blob/14febb70d59fe2ea215dea206376f31b",
+              "count": 64
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "착한 강아지 도장",
-              "img": "/_blob/a49940aed18bdba5626442aa821c115a"
+              "img": "/_blob/a49940aed18bdba5626442aa821c115a",
+              "count": 33
+            }
+          ],
+          [
+            {
+              "name": "잃어버린 속삭임",
+              "img": "/_blob/67e1a4192a6a8dd4e86298ce6202fdd9",
+              "count": 40
+            },
+            {
+              "name": "모호한 속삭임",
+              "img": "/_blob/6eb3bd49942d0f28d03036ef4be95f01",
+              "count": 40
+            },
+            {
+              "name": "모순된 속삭임",
+              "img": "/_blob/ab6af712887d336ae3908f0504f15e75",
+              "count": 64
+            }
+          ],
+          [
+            {
+              "count": 1778000
             }
           ]
-        ]
+        ],
+        "basis": "이능력 4종 1 → 10레벨"
       },
       "console": {
         "main": [
@@ -2383,91 +2433,141 @@
           [
             {
               "name": "라이징 헌터 가이드",
-              "img": "/_blob/4e27f7290a666a230505dac8fec13503"
+              "img": "/_blob/4e27f7290a666a230505dac8fec13503",
+              "count": 0
             },
             {
               "name": "베테랑 헌터 가이드",
-              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9"
+              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9",
+              "count": 0
             },
             {
               "name": "특급 헌터 가이드",
-              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea"
+              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea",
+              "count": 325
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "망상 저편의 한 페이지",
-              "img": "/_blob/d04567de42746c138bf3ec6ae86ff06c"
+              "img": "/_blob/d04567de42746c138bf3ec6ae86ff06c",
+              "count": 86
+            }
+          ],
+          [
+            {
+              "name": "빛바랜 실루엣",
+              "img": "/_blob/9b05cfe79237fe813fa1aed9194bd106",
+              "count": 17
+            },
+            {
+              "name": "초점 잃은 실루엣",
+              "img": "/_blob/aa884cf9fc49d7444ba53838071101c8",
+              "count": 18
+            },
+            {
+              "name": "어두운 실루엣",
+              "img": "/_blob/5cdc2725d3c38a0a0b182846251248a7",
+              "count": 15
+            }
+          ],
+          [
+            {
+              "count": 2150000
             }
           ]
-        ]
+        ],
+        "basis": "Lv.1 → 80"
       },
       "ark": {
         "mats": [
           [
             {
-              "name": "나선형 선율 조각",
-              "img": "/_blob/6000d6000bc5b7d95b358973510965cc"
+              "name": "연한 염료",
+              "img": "/_blob/d3ec0dbe3d214304f800abfc4522ab4e",
+              "count": 0
             },
             {
-              "name": "나선형 선율 소절",
-              "img": "/_blob/4d96c1d741c61c3cf350402ceeeb619c"
+              "name": "무채색 염료",
+              "img": "/_blob/3dd314964c171633a77c877ae8c294ef",
+              "count": 0
             },
             {
-              "name": "나선형 선율 합주",
-              "img": "/_blob/6125c834356d2af0b31c6e63491a3277"
+              "name": "혼돈 염료",
+              "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
+              "count": 161
             }
           ],
           [
-            {}
+            {
+              "name": "나선형 선율 합주",
+              "img": "/_blob/6125c834356d2af0b31c6e63491a3277",
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 603000
+            }
           ]
-        ]
+        ],
+        "basis": "아크 Lv.68 → 80"
       },
       "skill": {
         "mats": [
           [
             {
               "name": "신병의 두려움",
-              "img": "/_blob/fd743dc3bb55b0410b85194c8676bdb2"
+              "img": "/_blob/fd743dc3bb55b0410b85194c8676bdb2",
+              "count": 40
             },
             {
               "name": "장교의 신중함",
-              "img": "/_blob/12ee51efda1a3fa9f44e5072d0717a6d"
+              "img": "/_blob/12ee51efda1a3fa9f44e5072d0717a6d",
+              "count": 42
             },
             {
               "name": "「백장미」",
-              "img": "/_blob/e7b32f65a92e0a7a66deb46ea7236c99"
+              "img": "/_blob/e7b32f65a92e0a7a66deb46ea7236c99",
+              "count": 64
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "착한 강아지 도장",
-              "img": "/_blob/a49940aed18bdba5626442aa821c115a"
+              "img": "/_blob/a49940aed18bdba5626442aa821c115a",
+              "count": 33
+            }
+          ],
+          [
+            {
+              "name": "빛바랜 실루엣",
+              "img": "/_blob/9b05cfe79237fe813fa1aed9194bd106",
+              "count": 40
+            },
+            {
+              "name": "초점 잃은 실루엣",
+              "img": "/_blob/aa884cf9fc49d7444ba53838071101c8",
+              "count": 40
+            },
+            {
+              "name": "어두운 실루엣",
+              "img": "/_blob/5cdc2725d3c38a0a0b182846251248a7",
+              "count": 64
+            }
+          ],
+          [
+            {
+              "count": 1778000
             }
           ]
-        ]
+        ],
+        "basis": "이능력 4종 1 → 10레벨"
       },
       "console": {
         "main": [
@@ -3493,91 +3593,141 @@
           [
             {
               "name": "라이징 헌터 가이드",
-              "img": "/_blob/4e27f7290a666a230505dac8fec13503"
+              "img": "/_blob/4e27f7290a666a230505dac8fec13503",
+              "count": 0
             },
             {
               "name": "베테랑 헌터 가이드",
-              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9"
+              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9",
+              "count": 0
             },
             {
               "name": "특급 헌터 가이드",
-              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea"
+              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea",
+              "count": 325
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "장전한 기사의 점화 플러그",
-              "img": "/_blob/fab831d2be888df6c0a1f8c96c959aff"
+              "img": "/_blob/fab831d2be888df6c0a1f8c96c959aff",
+              "count": 86
+            }
+          ],
+          [
+            {
+              "name": "흐릿한 숫자 부호",
+              "img": "/_blob/436ca12322af574283b21bf0839b5ec8",
+              "count": 17
+            },
+            {
+              "name": "미해독 숫자 부호",
+              "img": "/_blob/8462748c16fdcc2689eca7cdd92c6331",
+              "count": 18
+            },
+            {
+              "name": "뒤틀린 숫자 부호",
+              "img": "/_blob/4ed48b828ade291384ebf05a187dbe01",
+              "count": 15
+            }
+          ],
+          [
+            {
+              "count": 2150000
             }
           ]
-        ]
+        ],
+        "basis": "Lv.1 → 80"
       },
       "ark": {
         "mats": [
           [
             {
-              "name": "무미 냉디저트",
-              "img": "/_blob/cbed47dce8227acec2e252f95f329e46"
+              "name": "연한 염료",
+              "img": "/_blob/d3ec0dbe3d214304f800abfc4522ab4e",
+              "count": 0
             },
             {
-              "name": "오리지널 냉디저트",
-              "img": "/_blob/e28dd3d3586d0e4465b6fef4bfb6c99a"
+              "name": "무채색 염료",
+              "img": "/_blob/3dd314964c171633a77c877ae8c294ef",
+              "count": 0
             },
             {
-              "name": "스페셜 냉디저트",
-              "img": "/_blob/52e83e59fc5a6152d08737d9e1ed1d0f"
+              "name": "혼돈 염료",
+              "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
+              "count": 161
             }
           ],
           [
-            {}
+            {
+              "name": "스페셜 냉디저트",
+              "img": "/_blob/52e83e59fc5a6152d08737d9e1ed1d0f",
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 603000
+            }
           ]
-        ]
+        ],
+        "basis": "아크 Lv.68 → 80"
       },
       "skill": {
         "mats": [
           [
             {
               "name": "첫 번째 기대",
-              "img": "/_blob/838e857a48fd697e6ffec28ac21c3cf4"
+              "img": "/_blob/838e857a48fd697e6ffec28ac21c3cf4",
+              "count": 40
             },
             {
               "name": "익숙한 권태",
-              "img": "/_blob/8dc2e156833882b26ea7fecb2bf775f6"
+              "img": "/_blob/8dc2e156833882b26ea7fecb2bf775f6",
+              "count": 42
             },
             {
               "name": "「검은 모자」",
-              "img": "/_blob/6dd1d5935c30f0b3e817c29c40593cfe"
+              "img": "/_blob/6dd1d5935c30f0b3e817c29c40593cfe",
+              "count": 64
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "착한 강아지 도장",
-              "img": "/_blob/a49940aed18bdba5626442aa821c115a"
+              "img": "/_blob/a49940aed18bdba5626442aa821c115a",
+              "count": 33
+            }
+          ],
+          [
+            {
+              "name": "흐릿한 숫자 부호",
+              "img": "/_blob/436ca12322af574283b21bf0839b5ec8",
+              "count": 40
+            },
+            {
+              "name": "미해독 숫자 부호",
+              "img": "/_blob/8462748c16fdcc2689eca7cdd92c6331",
+              "count": 40
+            },
+            {
+              "name": "뒤틀린 숫자 부호",
+              "img": "/_blob/4ed48b828ade291384ebf05a187dbe01",
+              "count": 64
+            }
+          ],
+          [
+            {
+              "count": 1778000
             }
           ]
-        ]
+        ],
+        "basis": "이능력 4종 1 → 10레벨"
       },
       "console": {
         "main": [
@@ -4598,91 +4748,141 @@
           [
             {
               "name": "라이징 헌터 가이드",
-              "img": "/_blob/4e27f7290a666a230505dac8fec13503"
+              "img": "/_blob/4e27f7290a666a230505dac8fec13503",
+              "count": 0
             },
             {
               "name": "베테랑 헌터 가이드",
-              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9"
+              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9",
+              "count": 0
             },
             {
               "name": "특급 헌터 가이드",
-              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea"
+              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea",
+              "count": 325
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "장전한 기사의 점화 플러그",
-              "img": "/_blob/fab831d2be888df6c0a1f8c96c959aff"
+              "img": "/_blob/fab831d2be888df6c0a1f8c96c959aff",
+              "count": 86
+            }
+          ],
+          [
+            {
+              "name": "허황된 망상",
+              "img": "/_blob/f08d37fd064bb5c1e3708f3dd6343921",
+              "count": 17
+            },
+            {
+              "name": "간절한 망상",
+              "img": "/_blob/e8ba49dc92247cd68ebe5aaf1222a561",
+              "count": 18
+            },
+            {
+              "name": "초월적 망상",
+              "img": "/_blob/4e9d9691ba2e840d07ab6c16178a147e",
+              "count": 15
+            }
+          ],
+          [
+            {
+              "count": 2150000
             }
           ]
-        ]
+        ],
+        "basis": "Lv.1 → 80"
       },
       "ark": {
         "mats": [
           [
             {
-              "name": "리퀴드 드림 샘플 키트",
-              "img": "/_blob/9faebe36572d728ce801291649cc28ef"
+              "name": "연한 염료",
+              "img": "/_blob/d3ec0dbe3d214304f800abfc4522ab4e",
+              "count": 0
             },
             {
-              "name": "리퀴드 드림 여행 키트",
-              "img": "/_blob/2b0e1ea5807f9e0c4d165b5d0c65e210"
+              "name": "무채색 염료",
+              "img": "/_blob/3dd314964c171633a77c877ae8c294ef",
+              "count": 0
             },
             {
-              "name": "리퀴드 드림 캔",
-              "img": "/_blob/1a7804a04d5cb5eb6ba6a01b630332ad"
+              "name": "혼돈 염료",
+              "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
+              "count": 161
             }
           ],
           [
-            {}
+            {
+              "name": "리퀴드 드림 캔",
+              "img": "/_blob/1a7804a04d5cb5eb6ba6a01b630332ad",
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 603000
+            }
           ]
-        ]
+        ],
+        "basis": "아크 Lv.68 → 80"
       },
       "skill": {
         "mats": [
           [
             {
               "name": "물결의 망설임",
-              "img": "/_blob/da1f3a2b8ab286842becc19ede83a5ce"
+              "img": "/_blob/da1f3a2b8ab286842becc19ede83a5ce",
+              "count": 40
             },
             {
               "name": "떠도는 속삭임",
-              "img": "/_blob/a67afeac09dc5fd1290785aded6020d2"
+              "img": "/_blob/a67afeac09dc5fd1290785aded6020d2",
+              "count": 42
             },
             {
               "name": "「제2의 자아」",
-              "img": "/_blob/924b24e05e391d8989418f7146e25252"
+              "img": "/_blob/924b24e05e391d8989418f7146e25252",
+              "count": 64
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "휘날리는 드레스 자락",
-              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c"
+              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c",
+              "count": 33
+            }
+          ],
+          [
+            {
+              "name": "허황된 망상",
+              "img": "/_blob/f08d37fd064bb5c1e3708f3dd6343921",
+              "count": 40
+            },
+            {
+              "name": "간절한 망상",
+              "img": "/_blob/e8ba49dc92247cd68ebe5aaf1222a561",
+              "count": 40
+            },
+            {
+              "name": "초월적 망상",
+              "img": "/_blob/4e9d9691ba2e840d07ab6c16178a147e",
+              "count": 64
+            }
+          ],
+          [
+            {
+              "count": 1778000
             }
           ]
-        ]
+        ],
+        "basis": "이능력 4종 1 → 10레벨"
       },
       "console": {
         "main": [
@@ -6224,91 +6424,141 @@
           [
             {
               "name": "라이징 헌터 가이드",
-              "img": "/_blob/4e27f7290a666a230505dac8fec13503"
+              "img": "/_blob/4e27f7290a666a230505dac8fec13503",
+              "count": 0
             },
             {
               "name": "베테랑 헌터 가이드",
-              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9"
+              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9",
+              "count": 0
             },
             {
               "name": "특급 헌터 가이드",
-              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea"
+              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea",
+              "count": 325
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "고백의 꽃씨",
-              "img": "/_blob/10c91874e3112e8532f28f6b22150d23"
+              "img": "/_blob/10c91874e3112e8532f28f6b22150d23",
+              "count": 86
+            }
+          ],
+          [
+            {
+              "name": "잃어버린 속삭임",
+              "img": "/_blob/67e1a4192a6a8dd4e86298ce6202fdd9",
+              "count": 17
+            },
+            {
+              "name": "모호한 속삭임",
+              "img": "/_blob/6eb3bd49942d0f28d03036ef4be95f01",
+              "count": 18
+            },
+            {
+              "name": "모순된 속삭임",
+              "img": "/_blob/ab6af712887d336ae3908f0504f15e75",
+              "count": 15
+            }
+          ],
+          [
+            {
+              "count": 2150000
             }
           ]
-        ]
+        ],
+        "basis": "Lv.1 → 80"
       },
       "ark": {
         "mats": [
           [
             {
-              "name": "철 사과씨",
-              "img": "/_blob/59b70bc56b88468c02b3d4887d5f11c7"
+              "name": "연한 염료",
+              "img": "/_blob/d3ec0dbe3d214304f800abfc4522ab4e",
+              "count": 0
             },
             {
-              "name": "은 사과씨",
-              "img": "/_blob/65feb81f7813d80140298634ea74a295"
+              "name": "무채색 염료",
+              "img": "/_blob/3dd314964c171633a77c877ae8c294ef",
+              "count": 0
             },
             {
-              "name": "금 사과씨",
-              "img": "/_blob/058fba27b3a6c19d1b8d2c6aba2543e4"
+              "name": "혼돈 염료",
+              "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
+              "count": 161
             }
           ],
           [
-            {}
+            {
+              "name": "금 사과씨",
+              "img": "/_blob/058fba27b3a6c19d1b8d2c6aba2543e4",
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 603000
+            }
           ]
-        ]
+        ],
+        "basis": "아크 Lv.68 → 80"
       },
       "skill": {
         "mats": [
           [
             {
               "name": "물결의 망설임",
-              "img": "/_blob/da1f3a2b8ab286842becc19ede83a5ce"
+              "img": "/_blob/da1f3a2b8ab286842becc19ede83a5ce",
+              "count": 40
             },
             {
               "name": "떠도는 속삭임",
-              "img": "/_blob/a67afeac09dc5fd1290785aded6020d2"
+              "img": "/_blob/a67afeac09dc5fd1290785aded6020d2",
+              "count": 42
             },
             {
               "name": "「제2의 자아」",
-              "img": "/_blob/924b24e05e391d8989418f7146e25252"
+              "img": "/_blob/924b24e05e391d8989418f7146e25252",
+              "count": 64
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "휘날리는 드레스 자락",
-              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c"
+              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c",
+              "count": 33
+            }
+          ],
+          [
+            {
+              "name": "잃어버린 속삭임",
+              "img": "/_blob/67e1a4192a6a8dd4e86298ce6202fdd9",
+              "count": 40
+            },
+            {
+              "name": "모호한 속삭임",
+              "img": "/_blob/6eb3bd49942d0f28d03036ef4be95f01",
+              "count": 40
+            },
+            {
+              "name": "모순된 속삭임",
+              "img": "/_blob/ab6af712887d336ae3908f0504f15e75",
+              "count": 64
+            }
+          ],
+          [
+            {
+              "count": 1778000
             }
           ]
-        ]
+        ],
+        "basis": "이능력 4종 1 → 10레벨"
       },
       "console": {
         "main": [
@@ -7573,91 +7823,141 @@
           [
             {
               "name": "라이징 헌터 가이드",
-              "img": "/_blob/4e27f7290a666a230505dac8fec13503"
+              "img": "/_blob/4e27f7290a666a230505dac8fec13503",
+              "count": 0
             },
             {
               "name": "베테랑 헌터 가이드",
-              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9"
+              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9",
+              "count": 0
             },
             {
               "name": "특급 헌터 가이드",
-              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea"
+              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea",
+              "count": 325
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "워터문 피크",
-              "img": "/_blob/0bf3a7fc1995750dfb5aa97ebde72f10"
+              "img": "/_blob/0bf3a7fc1995750dfb5aa97ebde72f10",
+              "count": 86
+            }
+          ],
+          [
+            {
+              "name": "빛바랜 실루엣",
+              "img": "/_blob/9b05cfe79237fe813fa1aed9194bd106",
+              "count": 17
+            },
+            {
+              "name": "초점 잃은 실루엣",
+              "img": "/_blob/aa884cf9fc49d7444ba53838071101c8",
+              "count": 18
+            },
+            {
+              "name": "어두운 실루엣",
+              "img": "/_blob/5cdc2725d3c38a0a0b182846251248a7",
+              "count": 15
+            }
+          ],
+          [
+            {
+              "count": 2150000
             }
           ]
-        ]
+        ],
+        "basis": "Lv.1 → 80"
       },
       "ark": {
         "mats": [
           [
             {
-              "name": "무미 냉디저트",
-              "img": "/_blob/cbed47dce8227acec2e252f95f329e46"
+              "name": "연한 염료",
+              "img": "/_blob/d3ec0dbe3d214304f800abfc4522ab4e",
+              "count": 0
             },
             {
-              "name": "오리지널 냉디저트",
-              "img": "/_blob/e28dd3d3586d0e4465b6fef4bfb6c99a"
+              "name": "무채색 염료",
+              "img": "/_blob/3dd314964c171633a77c877ae8c294ef",
+              "count": 0
             },
             {
-              "name": "스페셜 냉디저트",
-              "img": "/_blob/52e83e59fc5a6152d08737d9e1ed1d0f"
+              "name": "혼돈 염료",
+              "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
+              "count": 161
             }
           ],
           [
-            {}
+            {
+              "name": "스페셜 냉디저트",
+              "img": "/_blob/52e83e59fc5a6152d08737d9e1ed1d0f",
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 603000
+            }
           ]
-        ]
+        ],
+        "basis": "아크 Lv.68 → 80"
       },
       "skill": {
         "mats": [
           [
             {
               "name": "사유의 동기화",
-              "img": "/_blob/136218ba6f35fddb172b92333391b5d3"
+              "img": "/_blob/136218ba6f35fddb172b92333391b5d3",
+              "count": 40
             },
             {
               "name": "믿음의 공명",
-              "img": "/_blob/6cde7547d1f103d172bfccee5034a892"
+              "img": "/_blob/6cde7547d1f103d172bfccee5034a892",
+              "count": 42
             },
             {
               "name": "「두근대는 밤」",
-              "img": "/_blob/e39dce4fc5d4a4f3eeab6bc75186c50f"
+              "img": "/_blob/e39dce4fc5d4a4f3eeab6bc75186c50f",
+              "count": 64
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "휘날리는 드레스 자락",
-              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c"
+              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c",
+              "count": 33
+            }
+          ],
+          [
+            {
+              "name": "빛바랜 실루엣",
+              "img": "/_blob/9b05cfe79237fe813fa1aed9194bd106",
+              "count": 40
+            },
+            {
+              "name": "초점 잃은 실루엣",
+              "img": "/_blob/aa884cf9fc49d7444ba53838071101c8",
+              "count": 40
+            },
+            {
+              "name": "어두운 실루엣",
+              "img": "/_blob/5cdc2725d3c38a0a0b182846251248a7",
+              "count": 64
+            }
+          ],
+          [
+            {
+              "count": 1778000
             }
           ]
-        ]
+        ],
+        "basis": "이능력 4종 1 → 10레벨"
       },
       "console": {
         "main": [
@@ -8833,91 +9133,141 @@
           [
             {
               "name": "라이징 헌터 가이드",
-              "img": "/_blob/4e27f7290a666a230505dac8fec13503"
+              "img": "/_blob/4e27f7290a666a230505dac8fec13503",
+              "count": 0
             },
             {
               "name": "베테랑 헌터 가이드",
-              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9"
+              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9",
+              "count": 0
             },
             {
               "name": "특급 헌터 가이드",
-              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea"
+              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea",
+              "count": 325
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "둥지 수호 조각",
-              "img": "/_blob/02f97233c00fd38150ccb73eb9e12717"
+              "img": "/_blob/02f97233c00fd38150ccb73eb9e12717",
+              "count": 86
+            }
+          ],
+          [
+            {
+              "name": "흐릿한 숫자 부호",
+              "img": "/_blob/436ca12322af574283b21bf0839b5ec8",
+              "count": 17
+            },
+            {
+              "name": "미해독 숫자 부호",
+              "img": "/_blob/8462748c16fdcc2689eca7cdd92c6331",
+              "count": 18
+            },
+            {
+              "name": "뒤틀린 숫자 부호",
+              "img": "/_blob/4ed48b828ade291384ebf05a187dbe01",
+              "count": 15
+            }
+          ],
+          [
+            {
+              "count": 2150000
             }
           ]
-        ]
+        ],
+        "basis": "Lv.1 → 80"
       },
       "ark": {
         "mats": [
           [
             {
-              "name": "입문자 드라마 코어",
-              "img": "/_blob/e650f135a56cfbe57bf4cf196116ec16"
+              "name": "연한 염료",
+              "img": "/_blob/d3ec0dbe3d214304f800abfc4522ab4e",
+              "count": 0
             },
             {
-              "name": "마스터 드라마 코어",
-              "img": "/_blob/a93669335b44860a8a9804e64686c9b6"
+              "name": "무채색 염료",
+              "img": "/_blob/3dd314964c171633a77c877ae8c294ef",
+              "count": 0
             },
             {
-              "name": "콜렉터 드라마 코어",
-              "img": "/_blob/6ae7e4155825e97e284c93239c690a62"
+              "name": "혼돈 염료",
+              "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
+              "count": 161
             }
           ],
           [
-            {}
+            {
+              "name": "콜렉터 드라마 코어",
+              "img": "/_blob/6ae7e4155825e97e284c93239c690a62",
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 603000
+            }
           ]
-        ]
+        ],
+        "basis": "아크 Lv.68 → 80"
       },
       "skill": {
         "mats": [
           [
             {
               "name": "첫 번째 기대",
-              "img": "/_blob/838e857a48fd697e6ffec28ac21c3cf4"
+              "img": "/_blob/838e857a48fd697e6ffec28ac21c3cf4",
+              "count": 40
             },
             {
               "name": "익숙한 권태",
-              "img": "/_blob/8dc2e156833882b26ea7fecb2bf775f6"
+              "img": "/_blob/8dc2e156833882b26ea7fecb2bf775f6",
+              "count": 42
             },
             {
               "name": "「검은 모자」",
-              "img": "/_blob/6dd1d5935c30f0b3e817c29c40593cfe"
+              "img": "/_blob/6dd1d5935c30f0b3e817c29c40593cfe",
+              "count": 64
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "착한 강아지 도장",
-              "img": "/_blob/a49940aed18bdba5626442aa821c115a"
+              "img": "/_blob/a49940aed18bdba5626442aa821c115a",
+              "count": 33
+            }
+          ],
+          [
+            {
+              "name": "흐릿한 숫자 부호",
+              "img": "/_blob/436ca12322af574283b21bf0839b5ec8",
+              "count": 40
+            },
+            {
+              "name": "미해독 숫자 부호",
+              "img": "/_blob/8462748c16fdcc2689eca7cdd92c6331",
+              "count": 40
+            },
+            {
+              "name": "뒤틀린 숫자 부호",
+              "img": "/_blob/4ed48b828ade291384ebf05a187dbe01",
+              "count": 64
+            }
+          ],
+          [
+            {
+              "count": 1778000
             }
           ]
-        ]
+        ],
+        "basis": "이능력 4종 1 → 10레벨"
       },
       "console": {
         "main": [
@@ -9979,91 +10329,141 @@
           [
             {
               "name": "라이징 헌터 가이드",
-              "img": "/_blob/4e27f7290a666a230505dac8fec13503"
+              "img": "/_blob/4e27f7290a666a230505dac8fec13503",
+              "count": 0
             },
             {
               "name": "베테랑 헌터 가이드",
-              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9"
+              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9",
+              "count": 0
             },
             {
               "name": "특급 헌터 가이드",
-              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea"
+              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea",
+              "count": 325
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "바다의 눈물",
-              "img": "/_blob/2df5936fdc7f96705ae1fd9297b88606"
+              "img": "/_blob/2df5936fdc7f96705ae1fd9297b88606",
+              "count": 86
+            }
+          ],
+          [
+            {
+              "name": "빛바랜 실루엣",
+              "img": "/_blob/9b05cfe79237fe813fa1aed9194bd106",
+              "count": 17
+            },
+            {
+              "name": "초점 잃은 실루엣",
+              "img": "/_blob/aa884cf9fc49d7444ba53838071101c8",
+              "count": 18
+            },
+            {
+              "name": "어두운 실루엣",
+              "img": "/_blob/5cdc2725d3c38a0a0b182846251248a7",
+              "count": 15
+            }
+          ],
+          [
+            {
+              "count": 2150000
             }
           ]
-        ]
+        ],
+        "basis": "Lv.1 → 80"
       },
       "ark": {
         "mats": [
           [
             {
-              "name": "입문자 드라마 코어",
-              "img": "/_blob/e650f135a56cfbe57bf4cf196116ec16"
+              "name": "연한 염료",
+              "img": "/_blob/d3ec0dbe3d214304f800abfc4522ab4e",
+              "count": 0
             },
             {
-              "name": "마스터 드라마 코어",
-              "img": "/_blob/a93669335b44860a8a9804e64686c9b6"
+              "name": "무채색 염료",
+              "img": "/_blob/3dd314964c171633a77c877ae8c294ef",
+              "count": 0
             },
             {
-              "name": "콜렉터 드라마 코어",
-              "img": "/_blob/6ae7e4155825e97e284c93239c690a62"
+              "name": "혼돈 염료",
+              "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
+              "count": 161
             }
           ],
           [
-            {}
+            {
+              "name": "콜렉터 드라마 코어",
+              "img": "/_blob/6ae7e4155825e97e284c93239c690a62",
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 603000
+            }
           ]
-        ]
+        ],
+        "basis": "아크 Lv.68 → 80"
       },
       "skill": {
         "mats": [
           [
             {
               "name": "신병의 두려움",
-              "img": "/_blob/fd743dc3bb55b0410b85194c8676bdb2"
+              "img": "/_blob/fd743dc3bb55b0410b85194c8676bdb2",
+              "count": 40
             },
             {
               "name": "장교의 신중함",
-              "img": "/_blob/12ee51efda1a3fa9f44e5072d0717a6d"
+              "img": "/_blob/12ee51efda1a3fa9f44e5072d0717a6d",
+              "count": 42
             },
             {
               "name": "「백장미」",
-              "img": "/_blob/e7b32f65a92e0a7a66deb46ea7236c99"
+              "img": "/_blob/e7b32f65a92e0a7a66deb46ea7236c99",
+              "count": 64
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "착한 강아지 도장",
-              "img": "/_blob/a49940aed18bdba5626442aa821c115a"
+              "img": "/_blob/a49940aed18bdba5626442aa821c115a",
+              "count": 33
+            }
+          ],
+          [
+            {
+              "name": "빛바랜 실루엣",
+              "img": "/_blob/9b05cfe79237fe813fa1aed9194bd106",
+              "count": 40
+            },
+            {
+              "name": "초점 잃은 실루엣",
+              "img": "/_blob/aa884cf9fc49d7444ba53838071101c8",
+              "count": 40
+            },
+            {
+              "name": "어두운 실루엣",
+              "img": "/_blob/5cdc2725d3c38a0a0b182846251248a7",
+              "count": 64
+            }
+          ],
+          [
+            {
+              "count": 1778000
             }
           ]
-        ]
+        ],
+        "basis": "이능력 4종 1 → 10레벨"
       },
       "console": {
         "main": [
@@ -11184,91 +11584,141 @@
           [
             {
               "name": "라이징 헌터 가이드",
-              "img": "/_blob/4e27f7290a666a230505dac8fec13503"
+              "img": "/_blob/4e27f7290a666a230505dac8fec13503",
+              "count": 0
             },
             {
               "name": "베테랑 헌터 가이드",
-              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9"
+              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9",
+              "count": 0
             },
             {
               "name": "특급 헌터 가이드",
-              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea"
+              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea",
+              "count": 325
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "알록달록 티켓 조각",
-              "img": "/_blob/5751b0e5d4ed8697c87092ae56cadf4f"
+              "img": "/_blob/5751b0e5d4ed8697c87092ae56cadf4f",
+              "count": 86
+            }
+          ],
+          [
+            {
+              "name": "허황된 망상",
+              "img": "/_blob/f08d37fd064bb5c1e3708f3dd6343921",
+              "count": 17
+            },
+            {
+              "name": "간절한 망상",
+              "img": "/_blob/e8ba49dc92247cd68ebe5aaf1222a561",
+              "count": 18
+            },
+            {
+              "name": "초월적 망상",
+              "img": "/_blob/4e9d9691ba2e840d07ab6c16178a147e",
+              "count": 15
+            }
+          ],
+          [
+            {
+              "count": 2150000
             }
           ]
-        ]
+        ],
+        "basis": "Lv.1 → 80"
       },
       "ark": {
         "mats": [
           [
             {
-              "name": "리퀴드 드림 샘플 키트",
-              "img": "/_blob/9faebe36572d728ce801291649cc28ef"
+              "name": "연한 염료",
+              "img": "/_blob/d3ec0dbe3d214304f800abfc4522ab4e",
+              "count": 0
             },
             {
-              "name": "리퀴드 드림 여행 키트",
-              "img": "/_blob/2b0e1ea5807f9e0c4d165b5d0c65e210"
+              "name": "무채색 염료",
+              "img": "/_blob/3dd314964c171633a77c877ae8c294ef",
+              "count": 0
             },
             {
-              "name": "리퀴드 드림 캔",
-              "img": "/_blob/1a7804a04d5cb5eb6ba6a01b630332ad"
+              "name": "혼돈 염료",
+              "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
+              "count": 161
             }
           ],
           [
-            {}
+            {
+              "name": "리퀴드 드림 캔",
+              "img": "/_blob/1a7804a04d5cb5eb6ba6a01b630332ad",
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 603000
+            }
           ]
-        ]
+        ],
+        "basis": "아크 Lv.68 → 80"
       },
       "skill": {
         "mats": [
           [
             {
               "name": "사유의 동기화",
-              "img": "/_blob/136218ba6f35fddb172b92333391b5d3"
+              "img": "/_blob/136218ba6f35fddb172b92333391b5d3",
+              "count": 40
             },
             {
               "name": "믿음의 공명",
-              "img": "/_blob/6cde7547d1f103d172bfccee5034a892"
+              "img": "/_blob/6cde7547d1f103d172bfccee5034a892",
+              "count": 42
             },
             {
               "name": "「두근대는 밤」",
-              "img": "/_blob/e39dce4fc5d4a4f3eeab6bc75186c50f"
+              "img": "/_blob/e39dce4fc5d4a4f3eeab6bc75186c50f",
+              "count": 64
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "착한 강아지 도장",
-              "img": "/_blob/a49940aed18bdba5626442aa821c115a"
+              "img": "/_blob/a49940aed18bdba5626442aa821c115a",
+              "count": 33
+            }
+          ],
+          [
+            {
+              "name": "허황된 망상",
+              "img": "/_blob/f08d37fd064bb5c1e3708f3dd6343921",
+              "count": 40
+            },
+            {
+              "name": "간절한 망상",
+              "img": "/_blob/e8ba49dc92247cd68ebe5aaf1222a561",
+              "count": 40
+            },
+            {
+              "name": "초월적 망상",
+              "img": "/_blob/4e9d9691ba2e840d07ab6c16178a147e",
+              "count": 64
+            }
+          ],
+          [
+            {
+              "count": 1778000
             }
           ]
-        ]
+        ],
+        "basis": "이능력 4종 1 → 10레벨"
       },
       "console": {
         "main": [
@@ -12389,91 +12839,141 @@
           [
             {
               "name": "라이징 헌터 가이드",
-              "img": "/_blob/4e27f7290a666a230505dac8fec13503"
+              "img": "/_blob/4e27f7290a666a230505dac8fec13503",
+              "count": 0
             },
             {
               "name": "베테랑 헌터 가이드",
-              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9"
+              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9",
+              "count": 0
             },
             {
               "name": "특급 헌터 가이드",
-              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea"
+              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea",
+              "count": 325
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "바다의 눈물",
-              "img": "/_blob/2df5936fdc7f96705ae1fd9297b88606"
+              "img": "/_blob/2df5936fdc7f96705ae1fd9297b88606",
+              "count": 86
+            }
+          ],
+          [
+            {
+              "name": "잃어버린 속삭임",
+              "img": "/_blob/67e1a4192a6a8dd4e86298ce6202fdd9",
+              "count": 17
+            },
+            {
+              "name": "모호한 속삭임",
+              "img": "/_blob/6eb3bd49942d0f28d03036ef4be95f01",
+              "count": 18
+            },
+            {
+              "name": "모순된 속삭임",
+              "img": "/_blob/ab6af712887d336ae3908f0504f15e75",
+              "count": 15
+            }
+          ],
+          [
+            {
+              "count": 2150000
             }
           ]
-        ]
+        ],
+        "basis": "Lv.1 → 80"
       },
       "ark": {
         "mats": [
           [
             {
-              "name": "리퀴드 드림 샘플 키트",
-              "img": "/_blob/9faebe36572d728ce801291649cc28ef"
+              "name": "연한 염료",
+              "img": "/_blob/d3ec0dbe3d214304f800abfc4522ab4e",
+              "count": 0
             },
             {
-              "name": "리퀴드 드림 여행 키트",
-              "img": "/_blob/2b0e1ea5807f9e0c4d165b5d0c65e210"
+              "name": "무채색 염료",
+              "img": "/_blob/3dd314964c171633a77c877ae8c294ef",
+              "count": 0
             },
             {
-              "name": "리퀴드 드림 캔",
-              "img": "/_blob/1a7804a04d5cb5eb6ba6a01b630332ad"
+              "name": "혼돈 염료",
+              "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
+              "count": 161
             }
           ],
           [
-            {}
+            {
+              "name": "리퀴드 드림 캔",
+              "img": "/_blob/1a7804a04d5cb5eb6ba6a01b630332ad",
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 603000
+            }
           ]
-        ]
+        ],
+        "basis": "아크 Lv.68 → 80"
       },
       "skill": {
         "mats": [
           [
             {
               "name": "어린 새의 희망",
-              "img": "/_blob/e9753c255afac5c6b00bc85405ad85b4"
+              "img": "/_blob/e9753c255afac5c6b00bc85405ad85b4",
+              "count": 40
             },
             {
               "name": "비둘기의 날갯짓",
-              "img": "/_blob/284157afd1453f52be22ff1f3c32dbf1"
+              "img": "/_blob/284157afd1453f52be22ff1f3c32dbf1",
+              "count": 42
             },
             {
               "name": "「올리브 가지」",
-              "img": "/_blob/14febb70d59fe2ea215dea206376f31b"
+              "img": "/_blob/14febb70d59fe2ea215dea206376f31b",
+              "count": 64
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "착한 강아지 도장",
-              "img": "/_blob/a49940aed18bdba5626442aa821c115a"
+              "img": "/_blob/a49940aed18bdba5626442aa821c115a",
+              "count": 33
+            }
+          ],
+          [
+            {
+              "name": "잃어버린 속삭임",
+              "img": "/_blob/67e1a4192a6a8dd4e86298ce6202fdd9",
+              "count": 40
+            },
+            {
+              "name": "모호한 속삭임",
+              "img": "/_blob/6eb3bd49942d0f28d03036ef4be95f01",
+              "count": 40
+            },
+            {
+              "name": "모순된 속삭임",
+              "img": "/_blob/ab6af712887d336ae3908f0504f15e75",
+              "count": 64
+            }
+          ],
+          [
+            {
+              "count": 1778000
             }
           ]
-        ]
+        ],
+        "basis": "이능력 4종 1 → 10레벨"
       },
       "console": {
         "main": [
@@ -13744,91 +14244,141 @@
           [
             {
               "name": "라이징 헌터 가이드",
-              "img": "/_blob/4e27f7290a666a230505dac8fec13503"
+              "img": "/_blob/4e27f7290a666a230505dac8fec13503",
+              "count": 0
             },
             {
               "name": "베테랑 헌터 가이드",
-              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9"
+              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9",
+              "count": 0
             },
             {
               "name": "특급 헌터 가이드",
-              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea"
+              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea",
+              "count": 325
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "고백의 꽃씨",
-              "img": "/_blob/10c91874e3112e8532f28f6b22150d23"
+              "img": "/_blob/10c91874e3112e8532f28f6b22150d23",
+              "count": 86
+            }
+          ],
+          [
+            {
+              "name": "잃어버린 속삭임",
+              "img": "/_blob/67e1a4192a6a8dd4e86298ce6202fdd9",
+              "count": 17
+            },
+            {
+              "name": "모호한 속삭임",
+              "img": "/_blob/6eb3bd49942d0f28d03036ef4be95f01",
+              "count": 18
+            },
+            {
+              "name": "모순된 속삭임",
+              "img": "/_blob/ab6af712887d336ae3908f0504f15e75",
+              "count": 15
+            }
+          ],
+          [
+            {
+              "count": 2150000
             }
           ]
-        ]
+        ],
+        "basis": "Lv.1 → 80"
       },
       "ark": {
         "mats": [
           [
             {
-              "name": "입문자 드라마 코어",
-              "img": "/_blob/e650f135a56cfbe57bf4cf196116ec16"
+              "name": "연한 염료",
+              "img": "/_blob/d3ec0dbe3d214304f800abfc4522ab4e",
+              "count": 0
             },
             {
-              "name": "마스터 드라마 코어",
-              "img": "/_blob/a93669335b44860a8a9804e64686c9b6"
+              "name": "무채색 염료",
+              "img": "/_blob/3dd314964c171633a77c877ae8c294ef",
+              "count": 0
             },
             {
-              "name": "콜렉터 드라마 코어",
-              "img": "/_blob/6ae7e4155825e97e284c93239c690a62"
+              "name": "혼돈 염료",
+              "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
+              "count": 161
             }
           ],
           [
-            {}
+            {
+              "name": "콜렉터 드라마 코어",
+              "img": "/_blob/6ae7e4155825e97e284c93239c690a62",
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 603000
+            }
           ]
-        ]
+        ],
+        "basis": "아크 Lv.68 → 80"
       },
       "skill": {
         "mats": [
           [
             {
               "name": "어린 새의 희망",
-              "img": "/_blob/e9753c255afac5c6b00bc85405ad85b4"
+              "img": "/_blob/e9753c255afac5c6b00bc85405ad85b4",
+              "count": 40
             },
             {
               "name": "비둘기의 날갯짓",
-              "img": "/_blob/284157afd1453f52be22ff1f3c32dbf1"
+              "img": "/_blob/284157afd1453f52be22ff1f3c32dbf1",
+              "count": 42
             },
             {
               "name": "「올리브 가지」",
-              "img": "/_blob/14febb70d59fe2ea215dea206376f31b"
+              "img": "/_blob/14febb70d59fe2ea215dea206376f31b",
+              "count": 64
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "휘날리는 드레스 자락",
-              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c"
+              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c",
+              "count": 33
+            }
+          ],
+          [
+            {
+              "name": "잃어버린 속삭임",
+              "img": "/_blob/67e1a4192a6a8dd4e86298ce6202fdd9",
+              "count": 40
+            },
+            {
+              "name": "모호한 속삭임",
+              "img": "/_blob/6eb3bd49942d0f28d03036ef4be95f01",
+              "count": 40
+            },
+            {
+              "name": "모순된 속삭임",
+              "img": "/_blob/ab6af712887d336ae3908f0504f15e75",
+              "count": 64
+            }
+          ],
+          [
+            {
+              "count": 1778000
             }
           ]
-        ]
+        ],
+        "basis": "이능력 4종 1 → 10레벨"
       },
       "console": {
         "main": [
@@ -14743,91 +15293,141 @@
           [
             {
               "name": "라이징 헌터 가이드",
-              "img": "/_blob/4e27f7290a666a230505dac8fec13503"
+              "img": "/_blob/4e27f7290a666a230505dac8fec13503",
+              "count": 0
             },
             {
               "name": "베테랑 헌터 가이드",
-              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9"
+              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9",
+              "count": 0
             },
             {
               "name": "특급 헌터 가이드",
-              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea"
+              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea",
+              "count": 325
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "알록달록 티켓 조각",
-              "img": "/_blob/5751b0e5d4ed8697c87092ae56cadf4f"
+              "img": "/_blob/5751b0e5d4ed8697c87092ae56cadf4f",
+              "count": 86
+            }
+          ],
+          [
+            {
+              "name": "잃어버린 속삭임",
+              "img": "/_blob/67e1a4192a6a8dd4e86298ce6202fdd9",
+              "count": 17
+            },
+            {
+              "name": "모호한 속삭임",
+              "img": "/_blob/6eb3bd49942d0f28d03036ef4be95f01",
+              "count": 18
+            },
+            {
+              "name": "모순된 속삭임",
+              "img": "/_blob/ab6af712887d336ae3908f0504f15e75",
+              "count": 15
+            }
+          ],
+          [
+            {
+              "count": 2150000
             }
           ]
-        ]
+        ],
+        "basis": "Lv.1 → 80"
       },
       "ark": {
         "mats": [
           [
             {
-              "name": "입문자 드라마 코어",
-              "img": "/_blob/e650f135a56cfbe57bf4cf196116ec16"
+              "name": "연한 염료",
+              "img": "/_blob/d3ec0dbe3d214304f800abfc4522ab4e",
+              "count": 0
             },
             {
-              "name": "마스터 드라마 코어",
-              "img": "/_blob/a93669335b44860a8a9804e64686c9b6"
+              "name": "무채색 염료",
+              "img": "/_blob/3dd314964c171633a77c877ae8c294ef",
+              "count": 0
             },
             {
-              "name": "콜렉터 드라마 코어",
-              "img": "/_blob/6ae7e4155825e97e284c93239c690a62"
+              "name": "혼돈 염료",
+              "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
+              "count": 161
             }
           ],
           [
-            {}
+            {
+              "name": "콜렉터 드라마 코어",
+              "img": "/_blob/6ae7e4155825e97e284c93239c690a62",
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 603000
+            }
           ]
-        ]
+        ],
+        "basis": "아크 Lv.68 → 80"
       },
       "skill": {
         "mats": [
           [
             {
               "name": "어린 새의 희망",
-              "img": "/_blob/e9753c255afac5c6b00bc85405ad85b4"
+              "img": "/_blob/e9753c255afac5c6b00bc85405ad85b4",
+              "count": 40
             },
             {
               "name": "비둘기의 날갯짓",
-              "img": "/_blob/284157afd1453f52be22ff1f3c32dbf1"
+              "img": "/_blob/284157afd1453f52be22ff1f3c32dbf1",
+              "count": 42
             },
             {
               "name": "「올리브 가지」",
-              "img": "/_blob/14febb70d59fe2ea215dea206376f31b"
+              "img": "/_blob/14febb70d59fe2ea215dea206376f31b",
+              "count": 64
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "착한 강아지 도장",
-              "img": "/_blob/a49940aed18bdba5626442aa821c115a"
+              "img": "/_blob/a49940aed18bdba5626442aa821c115a",
+              "count": 33
+            }
+          ],
+          [
+            {
+              "name": "잃어버린 속삭임",
+              "img": "/_blob/67e1a4192a6a8dd4e86298ce6202fdd9",
+              "count": 40
+            },
+            {
+              "name": "모호한 속삭임",
+              "img": "/_blob/6eb3bd49942d0f28d03036ef4be95f01",
+              "count": 40
+            },
+            {
+              "name": "모순된 속삭임",
+              "img": "/_blob/ab6af712887d336ae3908f0504f15e75",
+              "count": 64
+            }
+          ],
+          [
+            {
+              "count": 1778000
             }
           ]
-        ]
+        ],
+        "basis": "이능력 4종 1 → 10레벨"
       },
       "console": {
         "main": [
@@ -15823,91 +16423,141 @@
           [
             {
               "name": "라이징 헌터 가이드",
-              "img": "/_blob/4e27f7290a666a230505dac8fec13503"
+              "img": "/_blob/4e27f7290a666a230505dac8fec13503",
+              "count": 0
             },
             {
               "name": "베테랑 헌터 가이드",
-              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9"
+              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9",
+              "count": 0
             },
             {
               "name": "특급 헌터 가이드",
-              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea"
+              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea",
+              "count": 325
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "워터문 피크",
-              "img": "/_blob/0bf3a7fc1995750dfb5aa97ebde72f10"
+              "img": "/_blob/0bf3a7fc1995750dfb5aa97ebde72f10",
+              "count": 86
+            }
+          ],
+          [
+            {
+              "name": "흐릿한 숫자 부호",
+              "img": "/_blob/436ca12322af574283b21bf0839b5ec8",
+              "count": 17
+            },
+            {
+              "name": "미해독 숫자 부호",
+              "img": "/_blob/8462748c16fdcc2689eca7cdd92c6331",
+              "count": 18
+            },
+            {
+              "name": "뒤틀린 숫자 부호",
+              "img": "/_blob/4ed48b828ade291384ebf05a187dbe01",
+              "count": 15
+            }
+          ],
+          [
+            {
+              "count": 2150000
             }
           ]
-        ]
+        ],
+        "basis": "Lv.1 → 80"
       },
       "ark": {
         "mats": [
           [
             {
-              "name": "무미 냉디저트",
-              "img": "/_blob/cbed47dce8227acec2e252f95f329e46"
+              "name": "연한 염료",
+              "img": "/_blob/d3ec0dbe3d214304f800abfc4522ab4e",
+              "count": 0
             },
             {
-              "name": "오리지널 냉디저트",
-              "img": "/_blob/e28dd3d3586d0e4465b6fef4bfb6c99a"
+              "name": "무채색 염료",
+              "img": "/_blob/3dd314964c171633a77c877ae8c294ef",
+              "count": 0
             },
             {
-              "name": "스페셜 냉디저트",
-              "img": "/_blob/52e83e59fc5a6152d08737d9e1ed1d0f"
+              "name": "혼돈 염료",
+              "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
+              "count": 161
             }
           ],
           [
-            {}
+            {
+              "name": "스페셜 냉디저트",
+              "img": "/_blob/52e83e59fc5a6152d08737d9e1ed1d0f",
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 603000
+            }
           ]
-        ]
+        ],
+        "basis": "아크 Lv.68 → 80"
       },
       "skill": {
         "mats": [
           [
             {
               "name": "첫 번째 기대",
-              "img": "/_blob/838e857a48fd697e6ffec28ac21c3cf4"
+              "img": "/_blob/838e857a48fd697e6ffec28ac21c3cf4",
+              "count": 40
             },
             {
               "name": "익숙한 권태",
-              "img": "/_blob/8dc2e156833882b26ea7fecb2bf775f6"
+              "img": "/_blob/8dc2e156833882b26ea7fecb2bf775f6",
+              "count": 42
             },
             {
               "name": "「검은 모자」",
-              "img": "/_blob/6dd1d5935c30f0b3e817c29c40593cfe"
+              "img": "/_blob/6dd1d5935c30f0b3e817c29c40593cfe",
+              "count": 64
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "휘날리는 드레스 자락",
-              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c"
+              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c",
+              "count": 33
+            }
+          ],
+          [
+            {
+              "name": "흐릿한 숫자 부호",
+              "img": "/_blob/436ca12322af574283b21bf0839b5ec8",
+              "count": 40
+            },
+            {
+              "name": "미해독 숫자 부호",
+              "img": "/_blob/8462748c16fdcc2689eca7cdd92c6331",
+              "count": 40
+            },
+            {
+              "name": "뒤틀린 숫자 부호",
+              "img": "/_blob/4ed48b828ade291384ebf05a187dbe01",
+              "count": 64
+            }
+          ],
+          [
+            {
+              "count": 1778000
             }
           ]
-        ]
+        ],
+        "basis": "이능력 4종 1 → 10레벨"
       },
       "console": {
         "main": [
@@ -17059,91 +17709,141 @@
           [
             {
               "name": "라이징 헌터 가이드",
-              "img": "/_blob/4e27f7290a666a230505dac8fec13503"
+              "img": "/_blob/4e27f7290a666a230505dac8fec13503",
+              "count": 0
             },
             {
               "name": "베테랑 헌터 가이드",
-              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9"
+              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9",
+              "count": 0
             },
             {
               "name": "특급 헌터 가이드",
-              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea"
+              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea",
+              "count": 325
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "망상 저편의 한 페이지",
-              "img": "/_blob/d04567de42746c138bf3ec6ae86ff06c"
+              "img": "/_blob/d04567de42746c138bf3ec6ae86ff06c",
+              "count": 86
+            }
+          ],
+          [
+            {
+              "name": "빛바랜 실루엣",
+              "img": "/_blob/9b05cfe79237fe813fa1aed9194bd106",
+              "count": 17
+            },
+            {
+              "name": "초점 잃은 실루엣",
+              "img": "/_blob/aa884cf9fc49d7444ba53838071101c8",
+              "count": 18
+            },
+            {
+              "name": "어두운 실루엣",
+              "img": "/_blob/5cdc2725d3c38a0a0b182846251248a7",
+              "count": 15
+            }
+          ],
+          [
+            {
+              "count": 2150000
             }
           ]
-        ]
+        ],
+        "basis": "Lv.1 → 80"
       },
       "ark": {
         "mats": [
           [
             {
-              "name": "리퀴드 드림 샘플 키트",
-              "img": "/_blob/9faebe36572d728ce801291649cc28ef"
+              "name": "연한 염료",
+              "img": "/_blob/d3ec0dbe3d214304f800abfc4522ab4e",
+              "count": 0
             },
             {
-              "name": "리퀴드 드림 여행 키트",
-              "img": "/_blob/2b0e1ea5807f9e0c4d165b5d0c65e210"
+              "name": "무채색 염료",
+              "img": "/_blob/3dd314964c171633a77c877ae8c294ef",
+              "count": 0
             },
             {
-              "name": "리퀴드 드림 캔",
-              "img": "/_blob/1a7804a04d5cb5eb6ba6a01b630332ad"
+              "name": "혼돈 염료",
+              "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
+              "count": 161
             }
           ],
           [
-            {}
+            {
+              "name": "리퀴드 드림 캔",
+              "img": "/_blob/1a7804a04d5cb5eb6ba6a01b630332ad",
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 603000
+            }
           ]
-        ]
+        ],
+        "basis": "아크 Lv.68 → 80"
       },
       "skill": {
         "mats": [
           [
             {
               "name": "신병의 두려움",
-              "img": "/_blob/fd743dc3bb55b0410b85194c8676bdb2"
+              "img": "/_blob/fd743dc3bb55b0410b85194c8676bdb2",
+              "count": 40
             },
             {
               "name": "장교의 신중함",
-              "img": "/_blob/12ee51efda1a3fa9f44e5072d0717a6d"
+              "img": "/_blob/12ee51efda1a3fa9f44e5072d0717a6d",
+              "count": 42
             },
             {
               "name": "「백장미」",
-              "img": "/_blob/e7b32f65a92e0a7a66deb46ea7236c99"
+              "img": "/_blob/e7b32f65a92e0a7a66deb46ea7236c99",
+              "count": 64
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "착한 강아지 도장",
-              "img": "/_blob/a49940aed18bdba5626442aa821c115a"
+              "img": "/_blob/a49940aed18bdba5626442aa821c115a",
+              "count": 33
+            }
+          ],
+          [
+            {
+              "name": "빛바랜 실루엣",
+              "img": "/_blob/9b05cfe79237fe813fa1aed9194bd106",
+              "count": 40
+            },
+            {
+              "name": "초점 잃은 실루엣",
+              "img": "/_blob/aa884cf9fc49d7444ba53838071101c8",
+              "count": 40
+            },
+            {
+              "name": "어두운 실루엣",
+              "img": "/_blob/5cdc2725d3c38a0a0b182846251248a7",
+              "count": 64
+            }
+          ],
+          [
+            {
+              "count": 1778000
             }
           ]
-        ]
+        ],
+        "basis": "이능력 4종 1 → 10레벨"
       },
       "console": {
         "main": [
@@ -18139,91 +18839,141 @@
           [
             {
               "name": "라이징 헌터 가이드",
-              "img": "/_blob/4e27f7290a666a230505dac8fec13503"
+              "img": "/_blob/4e27f7290a666a230505dac8fec13503",
+              "count": 0
             },
             {
               "name": "베테랑 헌터 가이드",
-              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9"
+              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9",
+              "count": 0
             },
             {
               "name": "특급 헌터 가이드",
-              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea"
+              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea",
+              "count": 325
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "고백의 꽃씨",
-              "img": "/_blob/10c91874e3112e8532f28f6b22150d23"
+              "img": "/_blob/10c91874e3112e8532f28f6b22150d23",
+              "count": 86
+            }
+          ],
+          [
+            {
+              "name": "허황된 망상",
+              "img": "/_blob/f08d37fd064bb5c1e3708f3dd6343921",
+              "count": 17
+            },
+            {
+              "name": "간절한 망상",
+              "img": "/_blob/e8ba49dc92247cd68ebe5aaf1222a561",
+              "count": 18
+            },
+            {
+              "name": "초월적 망상",
+              "img": "/_blob/4e9d9691ba2e840d07ab6c16178a147e",
+              "count": 15
+            }
+          ],
+          [
+            {
+              "count": 2150000
             }
           ]
-        ]
+        ],
+        "basis": "Lv.1 → 80"
       },
       "ark": {
         "mats": [
           [
             {
-              "name": "나선형 선율 조각",
-              "img": "/_blob/6000d6000bc5b7d95b358973510965cc"
+              "name": "연한 염료",
+              "img": "/_blob/d3ec0dbe3d214304f800abfc4522ab4e",
+              "count": 0
             },
             {
-              "name": "나선형 선율 소절",
-              "img": "/_blob/4d96c1d741c61c3cf350402ceeeb619c"
+              "name": "무채색 염료",
+              "img": "/_blob/3dd314964c171633a77c877ae8c294ef",
+              "count": 0
             },
             {
-              "name": "나선형 선율 합주",
-              "img": "/_blob/6125c834356d2af0b31c6e63491a3277"
+              "name": "혼돈 염료",
+              "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
+              "count": 161
             }
           ],
           [
-            {}
+            {
+              "name": "나선형 선율 합주",
+              "img": "/_blob/6125c834356d2af0b31c6e63491a3277",
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 603000
+            }
           ]
-        ]
+        ],
+        "basis": "아크 Lv.68 → 80"
       },
       "skill": {
         "mats": [
           [
             {
               "name": "사유의 동기화",
-              "img": "/_blob/136218ba6f35fddb172b92333391b5d3"
+              "img": "/_blob/136218ba6f35fddb172b92333391b5d3",
+              "count": 40
             },
             {
               "name": "믿음의 공명",
-              "img": "/_blob/6cde7547d1f103d172bfccee5034a892"
+              "img": "/_blob/6cde7547d1f103d172bfccee5034a892",
+              "count": 42
             },
             {
               "name": "「두근대는 밤」",
-              "img": "/_blob/e39dce4fc5d4a4f3eeab6bc75186c50f"
+              "img": "/_blob/e39dce4fc5d4a4f3eeab6bc75186c50f",
+              "count": 64
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "휘날리는 드레스 자락",
-              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c"
+              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c",
+              "count": 33
+            }
+          ],
+          [
+            {
+              "name": "허황된 망상",
+              "img": "/_blob/f08d37fd064bb5c1e3708f3dd6343921",
+              "count": 40
+            },
+            {
+              "name": "간절한 망상",
+              "img": "/_blob/e8ba49dc92247cd68ebe5aaf1222a561",
+              "count": 40
+            },
+            {
+              "name": "초월적 망상",
+              "img": "/_blob/4e9d9691ba2e840d07ab6c16178a147e",
+              "count": 64
+            }
+          ],
+          [
+            {
+              "count": 1778000
             }
           ]
-        ]
+        ],
+        "basis": "이능력 4종 1 → 10레벨"
       },
       "console": {
         "main": [
@@ -19218,91 +19968,141 @@
           [
             {
               "name": "라이징 헌터 가이드",
-              "img": "/_blob/4e27f7290a666a230505dac8fec13503"
+              "img": "/_blob/4e27f7290a666a230505dac8fec13503",
+              "count": 0
             },
             {
               "name": "베테랑 헌터 가이드",
-              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9"
+              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9",
+              "count": 0
             },
             {
               "name": "특급 헌터 가이드",
-              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea"
+              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea",
+              "count": 325
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "둥지 수호 조각",
-              "img": "/_blob/02f97233c00fd38150ccb73eb9e12717"
+              "img": "/_blob/02f97233c00fd38150ccb73eb9e12717",
+              "count": 86
+            }
+          ],
+          [
+            {
+              "name": "흐릿한 숫자 부호",
+              "img": "/_blob/436ca12322af574283b21bf0839b5ec8",
+              "count": 17
+            },
+            {
+              "name": "미해독 숫자 부호",
+              "img": "/_blob/8462748c16fdcc2689eca7cdd92c6331",
+              "count": 18
+            },
+            {
+              "name": "뒤틀린 숫자 부호",
+              "img": "/_blob/4ed48b828ade291384ebf05a187dbe01",
+              "count": 15
+            }
+          ],
+          [
+            {
+              "count": 2150000
             }
           ]
-        ]
+        ],
+        "basis": "Lv.1 → 80"
       },
       "ark": {
         "mats": [
           [
             {
-              "name": "나선형 선율 조각",
-              "img": "/_blob/6000d6000bc5b7d95b358973510965cc"
+              "name": "연한 염료",
+              "img": "/_blob/d3ec0dbe3d214304f800abfc4522ab4e",
+              "count": 0
             },
             {
-              "name": "나선형 선율 소절",
-              "img": "/_blob/4d96c1d741c61c3cf350402ceeeb619c"
+              "name": "무채색 염료",
+              "img": "/_blob/3dd314964c171633a77c877ae8c294ef",
+              "count": 0
             },
             {
-              "name": "나선형 선율 합주",
-              "img": "/_blob/6125c834356d2af0b31c6e63491a3277"
+              "name": "혼돈 염료",
+              "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
+              "count": 161
             }
           ],
           [
-            {}
+            {
+              "name": "나선형 선율 합주",
+              "img": "/_blob/6125c834356d2af0b31c6e63491a3277",
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 603000
+            }
           ]
-        ]
+        ],
+        "basis": "아크 Lv.68 → 80"
       },
       "skill": {
         "mats": [
           [
             {
               "name": "물결의 망설임",
-              "img": "/_blob/da1f3a2b8ab286842becc19ede83a5ce"
+              "img": "/_blob/da1f3a2b8ab286842becc19ede83a5ce",
+              "count": 40
             },
             {
               "name": "떠도는 속삭임",
-              "img": "/_blob/a67afeac09dc5fd1290785aded6020d2"
+              "img": "/_blob/a67afeac09dc5fd1290785aded6020d2",
+              "count": 42
             },
             {
               "name": "「제2의 자아」",
-              "img": "/_blob/924b24e05e391d8989418f7146e25252"
+              "img": "/_blob/924b24e05e391d8989418f7146e25252",
+              "count": 64
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "휘날리는 드레스 자락",
-              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c"
+              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c",
+              "count": 33
+            }
+          ],
+          [
+            {
+              "name": "흐릿한 숫자 부호",
+              "img": "/_blob/436ca12322af574283b21bf0839b5ec8",
+              "count": 40
+            },
+            {
+              "name": "미해독 숫자 부호",
+              "img": "/_blob/8462748c16fdcc2689eca7cdd92c6331",
+              "count": 40
+            },
+            {
+              "name": "뒤틀린 숫자 부호",
+              "img": "/_blob/4ed48b828ade291384ebf05a187dbe01",
+              "count": 64
+            }
+          ],
+          [
+            {
+              "count": 1778000
             }
           ]
-        ]
+        ],
+        "basis": "이능력 4종 1 → 10레벨"
       },
       "console": {
         "main": [
@@ -20467,64 +21267,102 @@
           [
             {
               "name": "라이징 헌터 가이드",
-              "img": "/_blob/4e27f7290a666a230505dac8fec13503"
+              "img": "/_blob/4e27f7290a666a230505dac8fec13503",
+              "count": 0
             },
             {
               "name": "베테랑 헌터 가이드",
-              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9"
+              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9",
+              "count": 0
             },
             {
               "name": "특급 헌터 가이드",
-              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea"
+              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea",
+              "count": 325
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "바다의 눈물",
-              "img": "/_blob/2df5936fdc7f96705ae1fd9297b88606"
+              "img": "/_blob/2df5936fdc7f96705ae1fd9297b88606",
+              "count": 86
+            }
+          ],
+          [
+            {
+              "name": "허황된 망상",
+              "img": "/_blob/f08d37fd064bb5c1e3708f3dd6343921",
+              "count": 17
+            },
+            {
+              "name": "간절한 망상",
+              "img": "/_blob/e8ba49dc92247cd68ebe5aaf1222a561",
+              "count": 18
+            },
+            {
+              "name": "초월적 망상",
+              "img": "/_blob/4e9d9691ba2e840d07ab6c16178a147e",
+              "count": 15
+            }
+          ],
+          [
+            {
+              "count": 2150000
             }
           ]
-        ]
+        ],
+        "basis": "Lv.1 → 80"
       },
       "skill": {
         "mats": [
           [
             {
               "name": "사유의 동기화",
-              "img": "/_blob/136218ba6f35fddb172b92333391b5d3"
+              "img": "/_blob/136218ba6f35fddb172b92333391b5d3",
+              "count": 40
             },
             {
               "name": "믿음의 공명",
-              "img": "/_blob/6cde7547d1f103d172bfccee5034a892"
+              "img": "/_blob/6cde7547d1f103d172bfccee5034a892",
+              "count": 42
             },
             {
               "name": "「두근대는 밤」",
-              "img": "/_blob/e39dce4fc5d4a4f3eeab6bc75186c50f"
+              "img": "/_blob/e39dce4fc5d4a4f3eeab6bc75186c50f",
+              "count": 64
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "기억의 영속성",
-              "img": "/_blob/c484311fcc4a8fed828c992dc74a70a0"
+              "img": "/_blob/c484311fcc4a8fed828c992dc74a70a0",
+              "count": 33
+            }
+          ],
+          [
+            {
+              "name": "허황된 망상",
+              "img": "/_blob/f08d37fd064bb5c1e3708f3dd6343921",
+              "count": 40
+            },
+            {
+              "name": "간절한 망상",
+              "img": "/_blob/e8ba49dc92247cd68ebe5aaf1222a561",
+              "count": 40
+            },
+            {
+              "name": "초월적 망상",
+              "img": "/_blob/4e9d9691ba2e840d07ab6c16178a147e",
+              "count": 64
+            }
+          ],
+          [
+            {
+              "count": 1778000
             }
           ]
-        ]
+        ],
+        "basis": "이능력 4종 1 → 10레벨"
       },
       "console": {
         "main": [
@@ -20552,6 +21390,43 @@
             }
           ]
         ]
+      },
+      "ark": {
+        "mats": [
+          [
+            {
+              "name": "연한 염료",
+              "img": "/_blob/d3ec0dbe3d214304f800abfc4522ab4e",
+              "count": 0
+            },
+            {
+              "name": "무채색 염료",
+              "img": "/_blob/3dd314964c171633a77c877ae8c294ef",
+              "count": 0
+            },
+            {
+              "name": "혼돈 염료",
+              "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
+              "count": 161
+            }
+          ],
+          [
+            {
+              "count": 12
+            }
+          ],
+          [
+            {
+              "count": 12
+            }
+          ],
+          [
+            {
+              "count": 603000
+            }
+          ]
+        ],
+        "basis": "아크 Lv.68 → 80"
       }
     }
   },
@@ -21956,64 +22831,102 @@
           [
             {
               "name": "라이징 헌터 가이드",
-              "img": "/_blob/4e27f7290a666a230505dac8fec13503"
+              "img": "/_blob/4e27f7290a666a230505dac8fec13503",
+              "count": 0
             },
             {
               "name": "베테랑 헌터 가이드",
-              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9"
+              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9",
+              "count": 0
             },
             {
               "name": "특급 헌터 가이드",
-              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea"
+              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea",
+              "count": 325
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "장전한 기사의 점화 플러그",
-              "img": "/_blob/fab831d2be888df6c0a1f8c96c959aff"
+              "img": "/_blob/fab831d2be888df6c0a1f8c96c959aff",
+              "count": 86
+            }
+          ],
+          [
+            {
+              "name": "잃어버린 속삭임",
+              "img": "/_blob/67e1a4192a6a8dd4e86298ce6202fdd9",
+              "count": 17
+            },
+            {
+              "name": "모호한 속삭임",
+              "img": "/_blob/6eb3bd49942d0f28d03036ef4be95f01",
+              "count": 18
+            },
+            {
+              "name": "모순된 속삭임",
+              "img": "/_blob/ab6af712887d336ae3908f0504f15e75",
+              "count": 15
+            }
+          ],
+          [
+            {
+              "count": 2150000
             }
           ]
-        ]
+        ],
+        "basis": "Lv.1 → 80"
       },
       "skill": {
         "mats": [
           [
             {
               "name": "어린 새의 희망",
-              "img": "/_blob/e9753c255afac5c6b00bc85405ad85b4"
+              "img": "/_blob/e9753c255afac5c6b00bc85405ad85b4",
+              "count": 40
             },
             {
               "name": "비둘기의 날갯짓",
-              "img": "/_blob/284157afd1453f52be22ff1f3c32dbf1"
+              "img": "/_blob/284157afd1453f52be22ff1f3c32dbf1",
+              "count": 42
             },
             {
               "name": "「올리브 가지」",
-              "img": "/_blob/14febb70d59fe2ea215dea206376f31b"
+              "img": "/_blob/14febb70d59fe2ea215dea206376f31b",
+              "count": 64
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "휘날리는 드레스 자락",
-              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c"
+              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c",
+              "count": 33
+            }
+          ],
+          [
+            {
+              "name": "잃어버린 속삭임",
+              "img": "/_blob/67e1a4192a6a8dd4e86298ce6202fdd9",
+              "count": 40
+            },
+            {
+              "name": "모호한 속삭임",
+              "img": "/_blob/6eb3bd49942d0f28d03036ef4be95f01",
+              "count": 40
+            },
+            {
+              "name": "모순된 속삭임",
+              "img": "/_blob/ab6af712887d336ae3908f0504f15e75",
+              "count": 64
+            }
+          ],
+          [
+            {
+              "count": 1778000
             }
           ]
-        ]
+        ],
+        "basis": "이능력 4종 1 → 10레벨"
       },
       "console": {
         "main": [
@@ -22043,6 +22956,43 @@
             }
           ]
         ]
+      },
+      "ark": {
+        "mats": [
+          [
+            {
+              "name": "연한 염료",
+              "img": "/_blob/d3ec0dbe3d214304f800abfc4522ab4e",
+              "count": 0
+            },
+            {
+              "name": "무채색 염료",
+              "img": "/_blob/3dd314964c171633a77c877ae8c294ef",
+              "count": 0
+            },
+            {
+              "name": "혼돈 염료",
+              "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
+              "count": 161
+            }
+          ],
+          [
+            {
+              "count": 12
+            }
+          ],
+          [
+            {
+              "count": 12
+            }
+          ],
+          [
+            {
+              "count": 603000
+            }
+          ]
+        ],
+        "basis": "아크 Lv.68 → 80"
       }
     }
   },
@@ -23440,64 +24390,102 @@
           [
             {
               "name": "라이징 헌터 가이드",
-              "img": "/_blob/4e27f7290a666a230505dac8fec13503"
+              "img": "/_blob/4e27f7290a666a230505dac8fec13503",
+              "count": 0
             },
             {
               "name": "베테랑 헌터 가이드",
-              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9"
+              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9",
+              "count": 0
             },
             {
               "name": "특급 헌터 가이드",
-              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea"
+              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea",
+              "count": 325
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "망상 저편의 한 페이지",
-              "img": "/_blob/d04567de42746c138bf3ec6ae86ff06c"
+              "img": "/_blob/d04567de42746c138bf3ec6ae86ff06c",
+              "count": 86
+            }
+          ],
+          [
+            {
+              "name": "빛바랜 실루엣",
+              "img": "/_blob/9b05cfe79237fe813fa1aed9194bd106",
+              "count": 17
+            },
+            {
+              "name": "초점 잃은 실루엣",
+              "img": "/_blob/aa884cf9fc49d7444ba53838071101c8",
+              "count": 18
+            },
+            {
+              "name": "어두운 실루엣",
+              "img": "/_blob/5cdc2725d3c38a0a0b182846251248a7",
+              "count": 15
+            }
+          ],
+          [
+            {
+              "count": 2150000
             }
           ]
-        ]
+        ],
+        "basis": "Lv.1 → 80"
       },
       "skill": {
         "mats": [
           [
             {
               "name": "신병의 두려움",
-              "img": "/_blob/fd743dc3bb55b0410b85194c8676bdb2"
+              "img": "/_blob/fd743dc3bb55b0410b85194c8676bdb2",
+              "count": 40
             },
             {
               "name": "장교의 신중함",
-              "img": "/_blob/12ee51efda1a3fa9f44e5072d0717a6d"
+              "img": "/_blob/12ee51efda1a3fa9f44e5072d0717a6d",
+              "count": 42
             },
             {
               "name": "「백장미」",
-              "img": "/_blob/e7b32f65a92e0a7a66deb46ea7236c99"
+              "img": "/_blob/e7b32f65a92e0a7a66deb46ea7236c99",
+              "count": 64
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "착한 강아지 도장",
-              "img": "/_blob/a49940aed18bdba5626442aa821c115a"
+              "img": "/_blob/a49940aed18bdba5626442aa821c115a",
+              "count": 33
+            }
+          ],
+          [
+            {
+              "name": "빛바랜 실루엣",
+              "img": "/_blob/9b05cfe79237fe813fa1aed9194bd106",
+              "count": 40
+            },
+            {
+              "name": "초점 잃은 실루엣",
+              "img": "/_blob/aa884cf9fc49d7444ba53838071101c8",
+              "count": 40
+            },
+            {
+              "name": "어두운 실루엣",
+              "img": "/_blob/5cdc2725d3c38a0a0b182846251248a7",
+              "count": 64
+            }
+          ],
+          [
+            {
+              "count": 1778000
             }
           ]
-        ]
+        ],
+        "basis": "이능력 4종 1 → 10레벨"
       },
       "console": {
         "main": [
@@ -23523,6 +24511,43 @@
             }
           ]
         ]
+      },
+      "ark": {
+        "mats": [
+          [
+            {
+              "name": "연한 염료",
+              "img": "/_blob/d3ec0dbe3d214304f800abfc4522ab4e",
+              "count": 0
+            },
+            {
+              "name": "무채색 염료",
+              "img": "/_blob/3dd314964c171633a77c877ae8c294ef",
+              "count": 0
+            },
+            {
+              "name": "혼돈 염료",
+              "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
+              "count": 161
+            }
+          ],
+          [
+            {
+              "count": 12
+            }
+          ],
+          [
+            {
+              "count": 12
+            }
+          ],
+          [
+            {
+              "count": 603000
+            }
+          ]
+        ],
+        "basis": "아크 Lv.68 → 80"
       }
     }
   },
@@ -24982,64 +26007,102 @@
           [
             {
               "name": "라이징 헌터 가이드",
-              "img": "/_blob/4e27f7290a666a230505dac8fec13503"
+              "img": "/_blob/4e27f7290a666a230505dac8fec13503",
+              "count": 0
             },
             {
               "name": "베테랑 헌터 가이드",
-              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9"
+              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9",
+              "count": 0
             },
             {
               "name": "특급 헌터 가이드",
-              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea"
+              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea",
+              "count": 325
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "바다의 눈물",
-              "img": "/_blob/2df5936fdc7f96705ae1fd9297b88606"
+              "img": "/_blob/2df5936fdc7f96705ae1fd9297b88606",
+              "count": 86
+            }
+          ],
+          [
+            {
+              "name": "빛바랜 실루엣",
+              "img": "/_blob/9b05cfe79237fe813fa1aed9194bd106",
+              "count": 17
+            },
+            {
+              "name": "초점 잃은 실루엣",
+              "img": "/_blob/aa884cf9fc49d7444ba53838071101c8",
+              "count": 18
+            },
+            {
+              "name": "어두운 실루엣",
+              "img": "/_blob/5cdc2725d3c38a0a0b182846251248a7",
+              "count": 15
+            }
+          ],
+          [
+            {
+              "count": 2150000
             }
           ]
-        ]
+        ],
+        "basis": "Lv.1 → 80"
       },
       "skill": {
         "mats": [
           [
             {
               "name": "어린 새의 희망",
-              "img": "/_blob/e9753c255afac5c6b00bc85405ad85b4"
+              "img": "/_blob/e9753c255afac5c6b00bc85405ad85b4",
+              "count": 40
             },
             {
               "name": "비둘기의 날갯짓",
-              "img": "/_blob/284157afd1453f52be22ff1f3c32dbf1"
+              "img": "/_blob/284157afd1453f52be22ff1f3c32dbf1",
+              "count": 42
             },
             {
               "name": "「올리브 가지」",
-              "img": "/_blob/14febb70d59fe2ea215dea206376f31b"
+              "img": "/_blob/14febb70d59fe2ea215dea206376f31b",
+              "count": 64
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "속 빈 꽃씨",
-              "img": "/_blob/7256af48ed177d42fa3c646cc6108f81"
+              "img": "/_blob/7256af48ed177d42fa3c646cc6108f81",
+              "count": 33
+            }
+          ],
+          [
+            {
+              "name": "빛바랜 실루엣",
+              "img": "/_blob/9b05cfe79237fe813fa1aed9194bd106",
+              "count": 40
+            },
+            {
+              "name": "초점 잃은 실루엣",
+              "img": "/_blob/aa884cf9fc49d7444ba53838071101c8",
+              "count": 40
+            },
+            {
+              "name": "어두운 실루엣",
+              "img": "/_blob/5cdc2725d3c38a0a0b182846251248a7",
+              "count": 64
+            }
+          ],
+          [
+            {
+              "count": 1778000
             }
           ]
-        ]
+        ],
+        "basis": "이능력 4종 1 → 10레벨"
       },
       "console": {
         "main": [
@@ -25067,6 +26130,43 @@
             }
           ]
         ]
+      },
+      "ark": {
+        "mats": [
+          [
+            {
+              "name": "연한 염료",
+              "img": "/_blob/d3ec0dbe3d214304f800abfc4522ab4e",
+              "count": 0
+            },
+            {
+              "name": "무채색 염료",
+              "img": "/_blob/3dd314964c171633a77c877ae8c294ef",
+              "count": 0
+            },
+            {
+              "name": "혼돈 염료",
+              "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
+              "count": 161
+            }
+          ],
+          [
+            {
+              "count": 12
+            }
+          ],
+          [
+            {
+              "count": 12
+            }
+          ],
+          [
+            {
+              "count": 603000
+            }
+          ]
+        ],
+        "basis": "아크 Lv.68 → 80"
       }
     }
   },
@@ -26322,64 +27422,102 @@
           [
             {
               "name": "라이징 헌터 가이드",
-              "img": "/_blob/4e27f7290a666a230505dac8fec13503"
+              "img": "/_blob/4e27f7290a666a230505dac8fec13503",
+              "count": 0
             },
             {
               "name": "베테랑 헌터 가이드",
-              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9"
+              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9",
+              "count": 0
             },
             {
               "name": "특급 헌터 가이드",
-              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea"
+              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea",
+              "count": 325
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "장전한 기사의 점화 플러그",
-              "img": "/_blob/fab831d2be888df6c0a1f8c96c959aff"
+              "img": "/_blob/fab831d2be888df6c0a1f8c96c959aff",
+              "count": 86
+            }
+          ],
+          [
+            {
+              "name": "허황된 망상",
+              "img": "/_blob/f08d37fd064bb5c1e3708f3dd6343921",
+              "count": 17
+            },
+            {
+              "name": "간절한 망상",
+              "img": "/_blob/e8ba49dc92247cd68ebe5aaf1222a561",
+              "count": 18
+            },
+            {
+              "name": "초월적 망상",
+              "img": "/_blob/4e9d9691ba2e840d07ab6c16178a147e",
+              "count": 15
+            }
+          ],
+          [
+            {
+              "count": 2150000
             }
           ]
-        ]
+        ],
+        "basis": "Lv.1 → 80"
       },
       "skill": {
         "mats": [
           [
             {
               "name": "사유의 동기화",
-              "img": "/_blob/136218ba6f35fddb172b92333391b5d3"
+              "img": "/_blob/136218ba6f35fddb172b92333391b5d3",
+              "count": 40
             },
             {
               "name": "믿음의 공명",
-              "img": "/_blob/6cde7547d1f103d172bfccee5034a892"
+              "img": "/_blob/6cde7547d1f103d172bfccee5034a892",
+              "count": 42
             },
             {
               "name": "「두근대는 밤」",
-              "img": "/_blob/e39dce4fc5d4a4f3eeab6bc75186c50f"
+              "img": "/_blob/e39dce4fc5d4a4f3eeab6bc75186c50f",
+              "count": 64
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "착한 강아지 도장",
-              "img": "/_blob/a49940aed18bdba5626442aa821c115a"
+              "img": "/_blob/a49940aed18bdba5626442aa821c115a",
+              "count": 33
+            }
+          ],
+          [
+            {
+              "name": "허황된 망상",
+              "img": "/_blob/f08d37fd064bb5c1e3708f3dd6343921",
+              "count": 40
+            },
+            {
+              "name": "간절한 망상",
+              "img": "/_blob/e8ba49dc92247cd68ebe5aaf1222a561",
+              "count": 40
+            },
+            {
+              "name": "초월적 망상",
+              "img": "/_blob/4e9d9691ba2e840d07ab6c16178a147e",
+              "count": 64
+            }
+          ],
+          [
+            {
+              "count": 1778000
             }
           ]
-        ]
+        ],
+        "basis": "이능력 4종 1 → 10레벨"
       },
       "console": {
         "main": [
@@ -26408,6 +27546,43 @@
             }
           ]
         ]
+      },
+      "ark": {
+        "mats": [
+          [
+            {
+              "name": "연한 염료",
+              "img": "/_blob/d3ec0dbe3d214304f800abfc4522ab4e",
+              "count": 0
+            },
+            {
+              "name": "무채색 염료",
+              "img": "/_blob/3dd314964c171633a77c877ae8c294ef",
+              "count": 0
+            },
+            {
+              "name": "혼돈 염료",
+              "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
+              "count": 161
+            }
+          ],
+          [
+            {
+              "count": 12
+            }
+          ],
+          [
+            {
+              "count": 12
+            }
+          ],
+          [
+            {
+              "count": 603000
+            }
+          ]
+        ],
+        "basis": "아크 Lv.68 → 80"
       }
     }
   },
@@ -27847,64 +29022,102 @@
           [
             {
               "name": "라이징 헌터 가이드",
-              "img": "/_blob/4e27f7290a666a230505dac8fec13503"
+              "img": "/_blob/4e27f7290a666a230505dac8fec13503",
+              "count": 0
             },
             {
               "name": "베테랑 헌터 가이드",
-              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9"
+              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9",
+              "count": 0
             },
             {
               "name": "특급 헌터 가이드",
-              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea"
+              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea",
+              "count": 325
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "알록달록 티켓 조각",
-              "img": "/_blob/5751b0e5d4ed8697c87092ae56cadf4f"
+              "img": "/_blob/5751b0e5d4ed8697c87092ae56cadf4f",
+              "count": 86
+            }
+          ],
+          [
+            {
+              "name": "흐릿한 숫자 부호",
+              "img": "/_blob/436ca12322af574283b21bf0839b5ec8",
+              "count": 17
+            },
+            {
+              "name": "미해독 숫자 부호",
+              "img": "/_blob/8462748c16fdcc2689eca7cdd92c6331",
+              "count": 18
+            },
+            {
+              "name": "뒤틀린 숫자 부호",
+              "img": "/_blob/4ed48b828ade291384ebf05a187dbe01",
+              "count": 15
+            }
+          ],
+          [
+            {
+              "count": 2150000
             }
           ]
-        ]
+        ],
+        "basis": "Lv.1 → 80"
       },
       "skill": {
         "mats": [
           [
             {
               "name": "물결의 망설임",
-              "img": "/_blob/da1f3a2b8ab286842becc19ede83a5ce"
+              "img": "/_blob/da1f3a2b8ab286842becc19ede83a5ce",
+              "count": 40
             },
             {
               "name": "떠도는 속삭임",
-              "img": "/_blob/a67afeac09dc5fd1290785aded6020d2"
+              "img": "/_blob/a67afeac09dc5fd1290785aded6020d2",
+              "count": 42
             },
             {
               "name": "「제2의 자아」",
-              "img": "/_blob/924b24e05e391d8989418f7146e25252"
+              "img": "/_blob/924b24e05e391d8989418f7146e25252",
+              "count": 64
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "기억의 영속성",
-              "img": "/_blob/c484311fcc4a8fed828c992dc74a70a0"
+              "img": "/_blob/c484311fcc4a8fed828c992dc74a70a0",
+              "count": 33
+            }
+          ],
+          [
+            {
+              "name": "흐릿한 숫자 부호",
+              "img": "/_blob/436ca12322af574283b21bf0839b5ec8",
+              "count": 40
+            },
+            {
+              "name": "미해독 숫자 부호",
+              "img": "/_blob/8462748c16fdcc2689eca7cdd92c6331",
+              "count": 40
+            },
+            {
+              "name": "뒤틀린 숫자 부호",
+              "img": "/_blob/4ed48b828ade291384ebf05a187dbe01",
+              "count": 64
+            }
+          ],
+          [
+            {
+              "count": 1778000
             }
           ]
-        ]
+        ],
+        "basis": "이능력 4종 1 → 10레벨"
       },
       "console": {
         "main": [
@@ -27932,6 +29145,43 @@
             }
           ]
         ]
+      },
+      "ark": {
+        "mats": [
+          [
+            {
+              "name": "연한 염료",
+              "img": "/_blob/d3ec0dbe3d214304f800abfc4522ab4e",
+              "count": 0
+            },
+            {
+              "name": "무채색 염료",
+              "img": "/_blob/3dd314964c171633a77c877ae8c294ef",
+              "count": 0
+            },
+            {
+              "name": "혼돈 염료",
+              "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
+              "count": 161
+            }
+          ],
+          [
+            {
+              "count": 12
+            }
+          ],
+          [
+            {
+              "count": 12
+            }
+          ],
+          [
+            {
+              "count": 603000
+            }
+          ]
+        ],
+        "basis": "아크 Lv.68 → 80"
       }
     }
   },
@@ -29370,64 +30620,102 @@
           [
             {
               "name": "라이징 헌터 가이드",
-              "img": "/_blob/4e27f7290a666a230505dac8fec13503"
+              "img": "/_blob/4e27f7290a666a230505dac8fec13503",
+              "count": 0
             },
             {
               "name": "베테랑 헌터 가이드",
-              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9"
+              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9",
+              "count": 0
             },
             {
               "name": "특급 헌터 가이드",
-              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea"
+              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea",
+              "count": 325
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "둥지 수호 조각",
-              "img": "/_blob/02f97233c00fd38150ccb73eb9e12717"
+              "img": "/_blob/02f97233c00fd38150ccb73eb9e12717",
+              "count": 86
+            }
+          ],
+          [
+            {
+              "name": "흐릿한 숫자 부호",
+              "img": "/_blob/436ca12322af574283b21bf0839b5ec8",
+              "count": 17
+            },
+            {
+              "name": "미해독 숫자 부호",
+              "img": "/_blob/8462748c16fdcc2689eca7cdd92c6331",
+              "count": 18
+            },
+            {
+              "name": "뒤틀린 숫자 부호",
+              "img": "/_blob/4ed48b828ade291384ebf05a187dbe01",
+              "count": 15
+            }
+          ],
+          [
+            {
+              "count": 2150000
             }
           ]
-        ]
+        ],
+        "basis": "Lv.1 → 80"
       },
       "skill": {
         "mats": [
           [
             {
               "name": "첫 번째 기대",
-              "img": "/_blob/838e857a48fd697e6ffec28ac21c3cf4"
+              "img": "/_blob/838e857a48fd697e6ffec28ac21c3cf4",
+              "count": 40
             },
             {
               "name": "익숙한 권태",
-              "img": "/_blob/8dc2e156833882b26ea7fecb2bf775f6"
+              "img": "/_blob/8dc2e156833882b26ea7fecb2bf775f6",
+              "count": 42
             },
             {
               "name": "「검은 모자」",
-              "img": "/_blob/6dd1d5935c30f0b3e817c29c40593cfe"
+              "img": "/_blob/6dd1d5935c30f0b3e817c29c40593cfe",
+              "count": 64
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "기억의 영속성",
-              "img": "/_blob/c484311fcc4a8fed828c992dc74a70a0"
+              "img": "/_blob/c484311fcc4a8fed828c992dc74a70a0",
+              "count": 33
+            }
+          ],
+          [
+            {
+              "name": "흐릿한 숫자 부호",
+              "img": "/_blob/436ca12322af574283b21bf0839b5ec8",
+              "count": 40
+            },
+            {
+              "name": "미해독 숫자 부호",
+              "img": "/_blob/8462748c16fdcc2689eca7cdd92c6331",
+              "count": 40
+            },
+            {
+              "name": "뒤틀린 숫자 부호",
+              "img": "/_blob/4ed48b828ade291384ebf05a187dbe01",
+              "count": 64
+            }
+          ],
+          [
+            {
+              "count": 1778000
             }
           ]
-        ]
+        ],
+        "basis": "이능력 4종 1 → 10레벨"
       },
       "console": {
         "main": [
@@ -29455,6 +30743,43 @@
             }
           ]
         ]
+      },
+      "ark": {
+        "mats": [
+          [
+            {
+              "name": "연한 염료",
+              "img": "/_blob/d3ec0dbe3d214304f800abfc4522ab4e",
+              "count": 0
+            },
+            {
+              "name": "무채색 염료",
+              "img": "/_blob/3dd314964c171633a77c877ae8c294ef",
+              "count": 0
+            },
+            {
+              "name": "혼돈 염료",
+              "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
+              "count": 161
+            }
+          ],
+          [
+            {
+              "count": 12
+            }
+          ],
+          [
+            {
+              "count": 12
+            }
+          ],
+          [
+            {
+              "count": 603000
+            }
+          ]
+        ],
+        "basis": "아크 Lv.68 → 80"
       }
     }
   },
@@ -30758,64 +32083,102 @@
           [
             {
               "name": "라이징 헌터 가이드",
-              "img": "/_blob/4e27f7290a666a230505dac8fec13503"
+              "img": "/_blob/4e27f7290a666a230505dac8fec13503",
+              "count": 0
             },
             {
               "name": "베테랑 헌터 가이드",
-              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9"
+              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9",
+              "count": 0
             },
             {
               "name": "특급 헌터 가이드",
-              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea"
+              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea",
+              "count": 325
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "워터문 피크",
-              "img": "/_blob/0bf3a7fc1995750dfb5aa97ebde72f10"
+              "img": "/_blob/0bf3a7fc1995750dfb5aa97ebde72f10",
+              "count": 86
+            }
+          ],
+          [
+            {
+              "name": "잃어버린 속삭임",
+              "img": "/_blob/67e1a4192a6a8dd4e86298ce6202fdd9",
+              "count": 17
+            },
+            {
+              "name": "모호한 속삭임",
+              "img": "/_blob/6eb3bd49942d0f28d03036ef4be95f01",
+              "count": 18
+            },
+            {
+              "name": "모순된 속삭임",
+              "img": "/_blob/ab6af712887d336ae3908f0504f15e75",
+              "count": 15
+            }
+          ],
+          [
+            {
+              "count": 2150000
             }
           ]
-        ]
+        ],
+        "basis": "Lv.1 → 80"
       },
       "skill": {
         "mats": [
           [
             {
               "name": "신병의 두려움",
-              "img": "/_blob/fd743dc3bb55b0410b85194c8676bdb2"
+              "img": "/_blob/fd743dc3bb55b0410b85194c8676bdb2",
+              "count": 40
             },
             {
               "name": "장교의 신중함",
-              "img": "/_blob/12ee51efda1a3fa9f44e5072d0717a6d"
+              "img": "/_blob/12ee51efda1a3fa9f44e5072d0717a6d",
+              "count": 42
             },
             {
               "name": "「백장미」",
-              "img": "/_blob/e7b32f65a92e0a7a66deb46ea7236c99"
+              "img": "/_blob/e7b32f65a92e0a7a66deb46ea7236c99",
+              "count": 64
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "휘날리는 드레스 자락",
-              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c"
+              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c",
+              "count": 33
+            }
+          ],
+          [
+            {
+              "name": "잃어버린 속삭임",
+              "img": "/_blob/67e1a4192a6a8dd4e86298ce6202fdd9",
+              "count": 40
+            },
+            {
+              "name": "모호한 속삭임",
+              "img": "/_blob/6eb3bd49942d0f28d03036ef4be95f01",
+              "count": 40
+            },
+            {
+              "name": "모순된 속삭임",
+              "img": "/_blob/ab6af712887d336ae3908f0504f15e75",
+              "count": 64
+            }
+          ],
+          [
+            {
+              "count": 1778000
             }
           ]
-        ]
+        ],
+        "basis": "이능력 4종 1 → 10레벨"
       },
       "console": {
         "main": [
@@ -30844,6 +32207,43 @@
             }
           ]
         ]
+      },
+      "ark": {
+        "mats": [
+          [
+            {
+              "name": "연한 염료",
+              "img": "/_blob/d3ec0dbe3d214304f800abfc4522ab4e",
+              "count": 0
+            },
+            {
+              "name": "무채색 염료",
+              "img": "/_blob/3dd314964c171633a77c877ae8c294ef",
+              "count": 0
+            },
+            {
+              "name": "혼돈 염료",
+              "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
+              "count": 161
+            }
+          ],
+          [
+            {
+              "count": 12
+            }
+          ],
+          [
+            {
+              "count": 12
+            }
+          ],
+          [
+            {
+              "count": 603000
+            }
+          ]
+        ],
+        "basis": "아크 Lv.68 → 80"
       }
     }
   },
@@ -31642,91 +33042,141 @@
           [
             {
               "name": "라이징 헌터 가이드",
-              "img": "/_blob/4e27f7290a666a230505dac8fec13503"
+              "img": "/_blob/4e27f7290a666a230505dac8fec13503",
+              "count": 0
             },
             {
               "name": "베테랑 헌터 가이드",
-              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9"
+              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9",
+              "count": 0
             },
             {
               "name": "특급 헌터 가이드",
-              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea"
+              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea",
+              "count": 325
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
-              "name": "둥지 수호 조각",
-              "img": "/_blob/02f97233c00fd38150ccb73eb9e12717"
+              "name": "알록달록 티켓 조각",
+              "img": "/_blob/5751b0e5d4ed8697c87092ae56cadf4f",
+              "count": 86
+            }
+          ],
+          [
+            {
+              "name": "허황된 망상",
+              "img": "/_blob/f08d37fd064bb5c1e3708f3dd6343921",
+              "count": 17
+            },
+            {
+              "name": "간절한 망상",
+              "img": "/_blob/e8ba49dc92247cd68ebe5aaf1222a561",
+              "count": 18
+            },
+            {
+              "name": "초월적 망상",
+              "img": "/_blob/4e9d9691ba2e840d07ab6c16178a147e",
+              "count": 15
+            }
+          ],
+          [
+            {
+              "count": 2150000
             }
           ]
-        ]
+        ],
+        "basis": "Lv.1 → 80"
       },
       "ark": {
         "mats": [
           [
             {
-              "name": "철 사과씨",
-              "img": "/_blob/59b70bc56b88468c02b3d4887d5f11c7"
+              "name": "연한 염료",
+              "img": "/_blob/d3ec0dbe3d214304f800abfc4522ab4e",
+              "count": 0
             },
             {
-              "name": "은 사과씨",
-              "img": "/_blob/65feb81f7813d80140298634ea74a295"
+              "name": "무채색 염료",
+              "img": "/_blob/3dd314964c171633a77c877ae8c294ef",
+              "count": 0
             },
             {
-              "name": "금 사과씨",
-              "img": "/_blob/058fba27b3a6c19d1b8d2c6aba2543e4"
+              "name": "혼돈 염료",
+              "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
+              "count": 161
             }
           ],
           [
-            {}
+            {
+              "name": "금 사과씨",
+              "img": "/_blob/058fba27b3a6c19d1b8d2c6aba2543e4",
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 12
+            }
           ],
           [
-            {}
+            {
+              "count": 603000
+            }
           ]
-        ]
+        ],
+        "basis": "아크 Lv.68 → 80"
       },
       "skill": {
         "mats": [
           [
             {
               "name": "신병의 두려움",
-              "img": "/_blob/fd743dc3bb55b0410b85194c8676bdb2"
+              "img": "/_blob/fd743dc3bb55b0410b85194c8676bdb2",
+              "count": 40
             },
             {
               "name": "장교의 신중함",
-              "img": "/_blob/12ee51efda1a3fa9f44e5072d0717a6d"
+              "img": "/_blob/12ee51efda1a3fa9f44e5072d0717a6d",
+              "count": 42
             },
             {
               "name": "「백장미」",
-              "img": "/_blob/e7b32f65a92e0a7a66deb46ea7236c99"
+              "img": "/_blob/e7b32f65a92e0a7a66deb46ea7236c99",
+              "count": 64
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "착한 강아지 도장",
-              "img": "/_blob/a49940aed18bdba5626442aa821c115a"
+              "img": "/_blob/a49940aed18bdba5626442aa821c115a",
+              "count": 33
+            }
+          ],
+          [
+            {
+              "name": "허황된 망상",
+              "img": "/_blob/f08d37fd064bb5c1e3708f3dd6343921",
+              "count": 40
+            },
+            {
+              "name": "간절한 망상",
+              "img": "/_blob/e8ba49dc92247cd68ebe5aaf1222a561",
+              "count": 40
+            },
+            {
+              "name": "초월적 망상",
+              "img": "/_blob/4e9d9691ba2e840d07ab6c16178a147e",
+              "count": 64
+            }
+          ],
+          [
+            {
+              "count": 1778000
             }
           ]
-        ]
+        ],
+        "basis": "이능력 4종 1 → 10레벨"
       }
     }
   },
@@ -32650,64 +34100,102 @@
           [
             {
               "name": "라이징 헌터 가이드",
-              "img": "/_blob/4e27f7290a666a230505dac8fec13503"
+              "img": "/_blob/4e27f7290a666a230505dac8fec13503",
+              "count": 0
             },
             {
               "name": "베테랑 헌터 가이드",
-              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9"
+              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9",
+              "count": 0
             },
             {
               "name": "특급 헌터 가이드",
-              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea"
+              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea",
+              "count": 325
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "고백의 꽃씨",
-              "img": "/_blob/10c91874e3112e8532f28f6b22150d23"
+              "img": "/_blob/10c91874e3112e8532f28f6b22150d23",
+              "count": 86
+            }
+          ],
+          [
+            {
+              "name": "흐릿한 숫자 부호",
+              "img": "/_blob/436ca12322af574283b21bf0839b5ec8",
+              "count": 17
+            },
+            {
+              "name": "미해독 숫자 부호",
+              "img": "/_blob/8462748c16fdcc2689eca7cdd92c6331",
+              "count": 18
+            },
+            {
+              "name": "뒤틀린 숫자 부호",
+              "img": "/_blob/4ed48b828ade291384ebf05a187dbe01",
+              "count": 15
+            }
+          ],
+          [
+            {
+              "count": 2150000
             }
           ]
-        ]
+        ],
+        "basis": "Lv.1 → 80"
       },
       "skill": {
         "mats": [
           [
             {
               "name": "물결의 망설임",
-              "img": "/_blob/da1f3a2b8ab286842becc19ede83a5ce"
+              "img": "/_blob/da1f3a2b8ab286842becc19ede83a5ce",
+              "count": 40
             },
             {
               "name": "떠도는 속삭임",
-              "img": "/_blob/a67afeac09dc5fd1290785aded6020d2"
+              "img": "/_blob/a67afeac09dc5fd1290785aded6020d2",
+              "count": 42
             },
             {
               "name": "「제2의 자아」",
-              "img": "/_blob/924b24e05e391d8989418f7146e25252"
+              "img": "/_blob/924b24e05e391d8989418f7146e25252",
+              "count": 64
             }
-          ],
-          [
-            {}
-          ],
-          [
-            {},
-            {},
-            {}
           ],
           [
             {
               "name": "속 빈 꽃씨",
-              "img": "/_blob/7256af48ed177d42fa3c646cc6108f81"
+              "img": "/_blob/7256af48ed177d42fa3c646cc6108f81",
+              "count": 33
+            }
+          ],
+          [
+            {
+              "name": "흐릿한 숫자 부호",
+              "img": "/_blob/436ca12322af574283b21bf0839b5ec8",
+              "count": 40
+            },
+            {
+              "name": "미해독 숫자 부호",
+              "img": "/_blob/8462748c16fdcc2689eca7cdd92c6331",
+              "count": 40
+            },
+            {
+              "name": "뒤틀린 숫자 부호",
+              "img": "/_blob/4ed48b828ade291384ebf05a187dbe01",
+              "count": 64
+            }
+          ],
+          [
+            {
+              "count": 1778000
             }
           ]
-        ]
+        ],
+        "basis": "이능력 4종 1 → 10레벨"
       },
       "console": {
         "main": [
@@ -32736,6 +34224,43 @@
             }
           ]
         ]
+      },
+      "ark": {
+        "mats": [
+          [
+            {
+              "name": "연한 염료",
+              "img": "/_blob/d3ec0dbe3d214304f800abfc4522ab4e",
+              "count": 0
+            },
+            {
+              "name": "무채색 염료",
+              "img": "/_blob/3dd314964c171633a77c877ae8c294ef",
+              "count": 0
+            },
+            {
+              "name": "혼돈 염료",
+              "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
+              "count": 161
+            }
+          ],
+          [
+            {
+              "count": 12
+            }
+          ],
+          [
+            {
+              "count": 12
+            }
+          ],
+          [
+            {
+              "count": 603000
+            }
+          ]
+        ],
+        "basis": "아크 Lv.68 → 80"
       }
     }
   }

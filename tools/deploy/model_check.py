@@ -31,6 +31,12 @@ BASE_YEAR = 2026  # 1.0 버전 시작(4/29)의 해. 연도 전환 검사용 기�
 # (원작 카드의 줄임말 '라이더·고래·아라크네·T여사·부호·장미·하트·컵·모자' 나 소재 이름이 섞이지 않게). 새 적·스테이지가 나오면 여기와 docs/data-model.md 를 같이 고쳐요.
 STRONG_ENEMIES = ('머리 없는 라이더', '둥지새', '왕나비', '심해 감옥', '비트 마왕', '세레니티', '검은 책')
 BOSS_ENEMIES = ('멈추지 않는 아라크네', '모픽스', '수금원', '우아한 부패자, 둥지 어미')
+MATERIAL_FAMILY_TIERS = {  # 계열 → 1·2·3단계 소재 이름(레벨·이능력 탭 '필요한 재료' 셋째 줄이 가이드의 계열과 맞는지 검사해요)
+    '속삭임': ('잃어버린 속삭임', '모호한 속삭임', '모순된 속삭임'),
+    '실루엣': ('빛바랜 실루엣', '초점 잃은 실루엣', '어두운 실루엣'),
+    '숫자 부호': ('흐릿한 숫자 부호', '미해독 숫자 부호', '뒤틀린 숫자 부호'),
+    '망상': ('허황된 망상', '간절한 망상', '초월적 망상'),
+}
 MATERIAL_FAMILIES = ('속삭임', '실루엣', '숫자 부호', '망상')  # 둘째 칸: 일반 적이 주는 계열 이름(모순된·모호한·잃어버린 속삭임처럼 3단계 소재의 묶음 이름)
 MATERIAL_STAGES = ('비둘기 조심', '포커 티 파티', '서프라이즈 파티', '텔레파시', '탈옥의 예술')  # 셋째 칸: 후디니의 계략 무대 — 이능력 강화 소재(「올리브 가지」·「백장미」·「검은 모자」·「두근대는 밤」·「제2의 자아」 계열)를 주는 스테이지
 
@@ -180,6 +186,18 @@ def _check_mats(cid, tab, mats, out):
             if n is not None and (isinstance(n, bool) or not isinstance(n, int) or n < 0): out['err'].append('%s.count 가 0 이상 정수가 아니에요 %r' % (at, n))
 
 
+def _check_family_row(cid, tab, mats, c, out):
+    """레벨·이능력 탭 '필요한 재료' 셋째 줄(3칸) = 가이드(growthGuide.materials[1])가 가리키는 일반 적 소재 계열의 1→3단계. 이름이 있는 칸이 하나라도 있으면 계열과 순서가 맞아야 해요."""
+    if not isinstance(mats, list) or len(mats) < 3 or not isinstance(mats[2], list): return
+    names = [it.get('name') if isinstance(it, dict) else None for it in mats[2]]
+    if not any(names): return
+    gm = ((c.get('growthGuide') or {}).get('materials')) or []
+    fam = gm[1] if len(gm) > 1 else None
+    want = MATERIAL_FAMILY_TIERS.get(fam)
+    if want is None: out['err'].append('%s: growth.%s.mats 셋째 줄에 소재 이름이 있는데 가이드의 일반 소재 계열(%r)을 알 수 없어요' % (cid, tab, fam)); return
+    if tuple(names) != want: out['err'].append('%s: growth.%s.mats 셋째 줄 %s 이(가) 가이드 계열 %s 의 1→3단계 %s 와 달라요' % (cid, tab, names, fam, list(want)))
+
+
 def _check_console_stats(cid, t, out):
     """growth.console.main / .sub — 콘솔 탭의 '메인·서브 속성 스탯 추천' 글줄. 빈 글줄 없이 문자열 목록이어야 해요."""
     for k in ('main', 'sub'):
@@ -197,6 +215,8 @@ def check_growth(data, out):
         st['chars'] += 1
         for tab, t in g.items():
             if isinstance(t, dict) and 'mats' in t: _check_mats(cid, tab, t['mats'], out)
+            if isinstance(t, dict) and 'basis' in t and not _txt(t['basis']): out['err'].append('%s: growth.%s.basis 는 비어 있지 않은 글이어야 해요(%r)' % (cid, tab, t['basis']))
+            if tab in ('level', 'skill') and isinstance(t, dict): _check_family_row(cid, tab, t.get('mats'), c, out)
             if tab == 'console' and isinstance(t, dict): _check_console_stats(cid, t, out)
             if not isinstance(t, dict) or 'cost' not in t: continue
             cost = t['cost']

@@ -103,3 +103,22 @@ test('레벨·이능력 탭: 마지막 줄 1칸에 강적·보스 드롭 아이�
   assert.ok(panel(h, 'skill').includes('<small>착한 강아지 도장</small>'));
   assert.equal((panel(h, 'level').match(/<img class="gw-ic"/g) || []).length, 1);
 });
+
+test('필요한 재료: 칸에 count 가 있으면 ×개수(3자리마다 쉼표)로, 이름·그림 없는 칸({count})은 임시 아이콘과 개수만 그린다', () => {
+  const g = { level: { mats: [[{ name: '특급 헌터 가이드', img: ID('g'), count: 325 }, { name: '베테랑 헌터 가이드', img: ID('h'), count: 0 }], [{ name: '알록달록 티켓 조각', img: ID('t'), count: 86 }], [{}], [{ count: 2150000 }]] } };
+  const p = panel(ctx.matsHtml({ id: 'p09', name: '하토르', growth: g }), 'level');
+  for (const t of ['<small>×325</small>', '<small>×0</small>', '<small>×86</small>', '<small>×2,150,000</small>']) assert.ok(p.includes(t), t);
+  assert.ok(p.includes('title="특급 헌터 가이드"'), '개수를 보여줘도 이름은 title 로 남는다');
+  assert.ok(!p.includes('×2150000'), '쉼표 없는 큰 수는 쓰지 않는다');
+  assert.equal((p.match(/class="gw-ic ph"/g) || []).length, 1 + 1, '이름·그림 없는 칸 {} · {count} 만 임시 아이콘');
+});
+
+test('필요한 재료: basis 가 있으면 제목 오른쪽에 "… 기준"으로 보여주고, 없거나 빈 글이면 보여주지 않는다(HTML 은 이스케이프)', () => {
+  const mk = basis => panel(ctx.matsHtml({ id: 'p01', name: 'a', growth: { level: { basis, mats: [[{}]] }, ark: { basis: '아크 Lv.68 → 80', mats: [[{}]] }, skill: { mats: [[{}]] } } }), 'level');
+  assert.ok(mk('Lv.1 → 80').includes('<h4>필요한 재료<em>Lv.1 → 80 기준</em></h4>'));
+  assert.ok(mk('<b>x</b>').includes('&lt;b&gt;x&lt;/b&gt; 기준') && !mk('<b>x</b>').includes('<b>x</b>'));
+  for (const none of [undefined, '', '  ', 5]) assert.ok(mk(none).includes('<h4>필요한 재료</h4>'), String(none));
+  const h = ctx.matsHtml({ id: 'p01', name: 'a', growth: { ark: { basis: '아크 Lv.68 → 80', mats: [[{}]] }, skill: { mats: [[{}]] } } });
+  assert.ok(panel(h, 'ark').includes('아크 Lv.68 → 80 기준'));
+  assert.ok(panel(h, 'skill').includes('<h4>필요한 재료</h4>'), 'basis 가 없는 탭은 그대로');
+});

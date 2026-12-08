@@ -142,6 +142,27 @@ class Growth(unittest.TestCase):
         for bad in ([], 'x', [[]], [{}], [['x']], [[{'name': ' '}]], [[{'img': 'http://x/a.png'}]], [[{'img': '/_blob/zz'}]], [[{'count': -1}]], [[{'count': True}]]):
             self.assertTrue(self.mats(bad)['err'], bad)
 
+    def test_family_row_matches_guide(self):
+        # 레벨·이능력 탭 셋째 줄은 가이드의 일반 소재 계열(1→3단계)과 이름·순서가 같아야 한다 — 비어 있는({}) 줄은 통과
+        def go(tab, row, fam='실루엣'):
+            out = {'err': [], 'warn': [], 'info': [], 'stat': {}}
+            c = {'name': 'A', 'growthGuide': {'materials': ['머리 없는 라이더', fam, '비둘기 조심', '모픽스']}, 'growth': {tab: {'mats': [[{}], [{}], row, [{}]]}}}
+            mc.check_growth({'a': c}, out); return out['err']
+        tiers = [{'name': n} for n in ('빛바랜 실루엣', '초점 잃은 실루엣', '어두운 실루엣')]
+        for tab in ('level', 'skill'):
+            self.assertEqual(go(tab, tiers), [])
+            self.assertEqual(go(tab, [{}, {}, {}]), [])
+            self.assertTrue(go(tab, list(reversed(tiers))))  # 순서가 뒤바뀜
+            self.assertTrue(go(tab, tiers, fam='망상'))  # 다른 계열
+            self.assertTrue(go(tab, tiers, fam='없는 계열'))
+
+    def test_basis_must_be_text(self):
+        def go(b):
+            out = {'err': [], 'warn': [], 'info': [], 'stat': {}}
+            mc.check_growth({'a': {'name': 'A', 'growth': {'level': {'basis': b, 'mats': [[{}]]}}}}, out); return out['err']
+        self.assertEqual(go('Lv.1 → 80'), [])
+        for bad in ('', '  ', None, 5, ['x']): self.assertTrue(go(bad), bad)
+
     def test_console_stat_lists(self):
         def go(c):
             out = {'err': [], 'warn': [], 'info': [], 'stat': {}}
