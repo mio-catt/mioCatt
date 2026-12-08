@@ -268,6 +268,23 @@ test('레벨 탭(calc): 이름·아이콘은 mats 그대로, 수량은 최대 �
   assert.ok(ctx.gwCost(level, { known: true, min: 1, max: 80, cur: 1, tgt: 45 }, ctx.gwDef([3, 1, 3, 1])).includes('gw-hint'), '단위 사이(1→45)는 추정 안내');
 });
 
+test('필요한 재료 색 구분: 레벨·아크 탭은 레벨업(경험치)·돌파(드롭·돌파)·코인 타일 색 + 색 설명, 이능력·콘솔 탭은 색 구분이 없다', () => {
+  const cell = (n, i) => ({ name: n, img: ID(i) });
+  const grid = [[cell('라이징', 'a'), cell('베테랑', 'b'), cell('특급', 'c')], [cell('보스', 'd')], [cell('빛바랜', 'e'), cell('초점', 'f'), cell('어두운', 'g')], [cell('코인', 'h')]];
+  const level = { min: 1, max: 80, calc: 'char', basis: 'Lv.1 → 80', mats: grid };
+  let p = panel(ctx.matsHtml({ id: 'p98', name: '시험', growth: { level } }), 'level');
+  const tiles = [...p.matchAll(/<li class="gw-row k-(\w+)"[^>]*>/g)].map(m => m[1]);
+  assert.deepEqual(tiles, ['lv', 'up', 'up', 'cn'], '경험치 → 레벨업, 드롭·돌파 → 돌파, 코인 → 코인(0 인 라이징·베테랑이 숨겨져도 순서로 정해진다)');
+  assert.ok(p.includes('aria-label="레벨업 재료"') && p.includes('aria-label="돌파 재료"'));
+  assert.ok(/<p class="gw-lg"[^>]*><span class="lv"><i aria-hidden="true"><\/i>레벨업<\/span><span class="up"><i aria-hidden="true"><\/i>돌파<\/span><span class="cn"><i aria-hidden="true"><\/i>코인<\/span><\/p>/.test(p), '색 설명 한 줄');
+  const sk = panel(ctx.matsHtml({ id: 'p98', name: '시험', growth: { skill: { mats: grid } } }), 'skill');
+  assert.ok(!/ k-(lv|up|cn)"/.test(sk) && !sk.includes('gw-lg'), '이능력 탭은 색 구분·색 설명 없음');
+  const co = panel(ctx.matsHtml({ id: 'p98', name: '시험', growth: { console: { mats: [[cell('맨홀', 'a')]] } } }), 'console');
+  assert.ok(!/ k-(lv|up|cn)"/.test(co) && !co.includes('gw-lg'), '콘솔 탭도 색 구분 없음');
+  const ark = panel(ctx.matsHtml({ id: 'p98', name: '시험', growth: { ark: { min: 1, max: 80, calc: 'ark-a', basis: '아크 Lv.1 → 80', mats: grid } } }), 'ark');
+  assert.deepEqual([...ark.matchAll(/<li class="gw-row k-(\w+)"/g)].map(m => m[1]), ['lv', 'up', 'up', 'cn'], '아크 탭도 같은 색 구분');
+});
+
 test('아크 탭(calc): S급은 계산값(추정) 안내가 붙고 A급은 확인된 값이라 안내가 없다 / 모델을 못 쓰면(min·max 가 1~80 아님) 예전 방식 mats', () => {
   const mats = [[{ name: '연한' }, { name: '무채색' }, { name: '혼돈' }], [{ name: '통조림1' }, { name: '통조림2' }, { name: '통조림3' }], [{ name: '계열1' }, { name: '계열2' }, { name: '계열3' }], [{ name: '코인' }]];
   const ark = calc => ({ min: 1, max: 80, calc, basis: '뒤틀린 도시의 부름 Lv.1 → 80', mats });

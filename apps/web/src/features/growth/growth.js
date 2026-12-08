@@ -8,6 +8,7 @@
   // }
   //  · 레벨·아크 탭의 '필요한 재료'는 **최대 레벨(min → max, 보통 Lv.1 → 80)까지 드는 재료**만 보여줘요 — 레벨을 고르는 버튼·입력·슬라이더는 없어요.
   //  · 재료는 한 줄에 칸마다 [그림 · ×개수 · 작은 이름]으로 보여주고, 개수가 0 인 칸은 안 드는 재료라 숨겨요(묶음마다 작은 타일, 한 줄에 들어가면 한 줄·모자라면 타일 단위로 자동 줄바꿈 — 가로 스크롤 없음). 모르는 칸 {} 은 임시 아이콘이에요.
+  //  · 레벨·아크 탭은 묶음마다 색으로 '레벨업'(경험치 재료)·'돌파'(드롭·돌파 재료)·'코인'을 구분하고 카드 위에 색 설명 한 줄을 달아요. 이능력·콘솔 탭은 어느 재료가 돌파용인지 자료가 없어서 색 구분 없이 그대로예요.
   //  · calc: 'char'(레벨) · 'ark-s' · 'ark-a'(아크) 를 적으면(min 1 · max 80 일 때만) calculator.js 의 계산 모델로 수량을 만들고, 이름·아이콘·칸 배치는 mats 를 그대로 써요.
   //    계산 모델은 구간(현재→목표)도 계산할 수 있지만 화면은 min→max 하나만 써요. 추정값이 섞인 합계(S급 아크 등)에는 .gw-hint 안내가 붙어요.
   //  · cost[i] = (min+i)레벨 → (min+i+1)레벨에 드는 재료 목록 [ {id?,name,img,count,row?} ] — calc 가 없고 cost 가 있으면 min→max 구간을 합산해 보여줘요.
@@ -19,17 +20,24 @@
   var GW_PH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500l7.500 8.500-7.500 8.500L4.500 12z"/></svg>';
   function gwIc(img, cls) { var u = img ? safeUrl(img) : ''; return u ? '<img class="gw-ic' + (cls || '') + '" src="' + esc(u) + '" alt="" loading="lazy" decoding="async">' : '<span class="gw-ic ph' + (cls || '') + '" aria-hidden="true">' + GW_PH + '</span>'; }
   function gwN(n) { return /^\d+$/.test(String(n)) ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : String(n); } // 1927765 → 1,927,765
+  var GW_KIND = { lv: '레벨업', up: '돌파', cn: '코인' }, GW_K4 = ['lv', 'up', 'up', 'cn']; // 묶음 종류(레벨 올리는 경험치 재료 · 돌파 재료 · 코인)
   function gwRows(rows, def, basis) { // basis: 이 개수가 어느 구간 기준인지(예: 'Lv.1 → 80') — 있으면 제목 오른쪽에 작게
     var rs = Array.isArray(rows) && rows.length ? rows : def;
-    var groups = rs.map(function (r) { return Array.isArray(r) ? r : (r && Array.isArray(r.items) ? r.items : []); }).map(function (its) {
-      return its.filter(function (it) { return !(it && it.count != null && String(it.count).replace(/,/g, '') === '0'); }); // 개수가 0 인 칸은 안 드는 재료라 숨겨요
+    var kd = !!(def && def.kinds); // 레벨·아크 탭: 4묶음의 순서가 [경험치 · 드롭 · 돌파 · 코인] 이라 묶음마다 '레벨업/돌파/코인' 색을 입혀요
+    var groups = rs.map(function (r, i) {
+      var its = Array.isArray(r) ? r : (r && Array.isArray(r.items) ? r.items : []);
+      var k = r && !Array.isArray(r) && GW_KIND[r.k] ? r.k : (kd && rs.length === 4 ? GW_K4[i] : ''); // 0 을 걸러내기 전의 순서로 정해요
+      its = its.filter(function (it) { return !(it && it.count != null && String(it.count).replace(/,/g, '') === '0'); }); // 개수가 0 인 칸은 안 드는 재료라 숨겨요
+      its.k = k; return its;
     }).filter(function (its) { return its.length; });
-    return '<div class="gw-card"><h4>필요한 재료' + (typeof basis === 'string' && basis.trim() ? '<em>' + esc(basis.trim()) + ' 기준</em>' : '') + '</h4><ul class="gw-rows">' + groups.map(function (its) { // 묶음(경험치·드롭·돌파·코인)마다 작은 타일 — 한 줄에 다 들어가면 한 줄, 모자라면 타일 단위로 줄바꿈
-      return '<li class="gw-row" style="--n:' + its.length + '">' + its.map(function (it) { it = it || {}; var nm = String(it.name || ''), has = it.count != null && it.count !== '';
+    var ks = []; groups.forEach(function (its) { if (its.k && ks.indexOf(its.k) < 0) ks.push(its.k); });
+    var lg = ks.length > 1 ? '<p class="gw-lg" aria-label="색 설명">' + ['lv', 'up', 'cn'].filter(function (k) { return ks.indexOf(k) >= 0; }).map(function (k) { return '<span class="' + k + '"><i aria-hidden="true"></i>' + GW_KIND[k] + '</span>'; }).join('') + '</p>' : ''; // 색 설명(범례) — 두 가지 이상 나올 때만
+    return '<div class="gw-card"><h4>필요한 재료' + (typeof basis === 'string' && basis.trim() ? '<em>' + esc(basis.trim()) + ' 기준</em>' : '') + '</h4>' + lg + '<ul class="gw-rows">' + groups.map(function (its) { // 묶음(경험치·드롭·돌파·코인)마다 작은 타일 — 한 줄에 다 들어가면 한 줄, 모자라면 타일 단위로 줄바꿈
+      return '<li class="gw-row' + (its.k ? ' k-' + its.k : '') + '"' + (its.k ? ' aria-label="' + GW_KIND[its.k] + ' 재료"' : '') + ' style="--n:' + its.length + '">' + its.map(function (it) { it = it || {}; var nm = String(it.name || ''), has = it.count != null && it.count !== '';
         return '<span class="gw-it" title="' + esc(nm) + '">' + gwIc(it.img) + (has ? '<b>×' + esc(gwN(it.count)) + '</b>' : '') + '<small>' + (nm ? esc(nm) : '—') + '</small></span>'; }).join('') + '</li>';
     }).join('') + '</ul></div>';
   }
-  function gwDef(sizes) { return sizes.map(function (n) { var r = []; for (var i = 0; i < n; i++) r.push({}); return r; }); }
+  function gwDef(sizes, kinds) { var d = sizes.map(function (n) { var r = []; for (var i = 0; i < n; i++) r.push({}); return r; }); if (kinds) d.kinds = true; return d; } // kinds: 묶음마다 레벨업/돌파/코인 색을 입혀요(레벨·아크 탭)
   function gwList(h, arr, n) {
     var a = Array.isArray(arr) && arr.length ? arr : null, items = a || (function () { var r = []; for (var i = 0; i < n; i++) r.push(''); return r; })();
     return '<div class="gw-card"><h4>' + h + '</h4><ul class="gw-st">' + items.map(function (t) { return '<li' + (t ? '' : ' class="ph"') + '><i aria-hidden="true"></i>' + (t ? esc(String(t)) : '준비 중') + '</li>'; }).join('') + '</ul></div>';
@@ -48,7 +56,7 @@
         if ((ri === 1 || ri === 2) && !n) return; // 돌파 재료는 이번 구간에서 드는 것만
         out.push({ name: (it || {}).name, img: (it || {}).img, count: n });
       });
-      if (out.length) rows.push(out);
+      if (out.length) rows.push(def && def.kinds && tpl.length === 4 ? { items: out, k: GW_K4[ri] } : out);
     });
     var note = r.est ? (g.calc === 'char' ? '10레벨 단위(Lv.20·30·…·80) 사이 경험치는 추정값이라 수량이 조금 다를 수 있어요. 경험치 재료는 특급 헌터 가이드 하나로 올림해 보여줘요.' : '아크 염료·코인은 게임 화면으로 확인한 구간을 바탕으로 계산한 추정값이라 수량이 조금 다를 수 있어요.') : '';
     var card = gwRows(rows, def, gwBasis(g.basis, S));
@@ -68,7 +76,7 @@
       all = all.replace(/<\/ul><\/div>$/, '</ul><p class="gw-hint" role="status">선택한 구간(Lv.' + S.cur + ' → ' + S.tgt + ')별 수량은 아직 정리 중이에요. 위 수량은 전체 구간(Lv.' + S.min + ' → ' + S.max + ') 기준이에요.</p></div>');
     return all;
   }
-  function gwCw(k, g) { return gwCost(g, gwFull(g), gwDef(k === 'ark' ? [3, 3, 3, 1] : [3, 1, 3, 1])); } // 최대 레벨까지의 '필요한 재료' 카드
+  function gwCw(k, g) { return gwCost(g, gwFull(g), gwDef(k === 'ark' ? [3, 3, 3, 1] : [3, 1, 3, 1], true)); } // 최대 레벨까지의 '필요한 재료' 카드
   var GW_ND = [['normal', '일반 공격', '평타'], ['bile', '바이레일 스킬', 'E'], ['ult', '울티메이트', 'Q'], ['support', '서포트 스킬', '서포트']]; // 이능력 강화 4종 — 스킬 탭과 같은 순서
   function gwObj(o) { return o && typeof o === 'object' ? o : {}; }
   function gwSkillNodes(c) { // 이능력 4종 칸을 그 캐릭터의 스킬 아이콘·이름으로(icons: c.skillIcons, 이름: c.skills)
