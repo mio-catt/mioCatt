@@ -21,12 +21,14 @@
 /* 필요한 재료: 가로 스크롤 없이 화면 너비에 맞춰 칸이 줄어들며 한 줄에 다 들어가면 무조건 한 줄, 정말 모자랄 때만 묶음(타일) 단위로 줄바꿈.
    묶음(.gw-row, --n = 칸 수)은 flex-basis 0 + min-width:auto(= 안의 글·개수가 요구하는 최소 너비)라, 최소 너비 합이 넘칠 때만 줄을 바꿔요. 칸 그림은 칸 너비에 맞춰(최대 56px) 줄어요 */
 .mats .gw-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
-.mats .gw-row { display: flex; gap: 4px; align-items: flex-start; padding: 8px 6px; box-sizing: border-box; border-radius: 10px; background: #eceef2; border: 1px solid #d8dbe2; flex: var(--n, 1) 1 0; max-width: calc(var(--n, 1) * 88px + 14px); min-width: auto; }
+.mats .gw-row { display: flex; gap: 4px; align-items: stretch; padding: 8px 6px; box-sizing: border-box; border-radius: 10px; background: #eceef2; border: 1px solid #d8dbe2; flex: var(--n, 1) 1 0; max-width: calc(var(--n, 1) * 88px + 14px); min-width: auto; }
 /* 레벨업(경험치 재료)·돌파(드롭·돌파 재료)·코인 구분 — 타일 색 + 카드 위 색 설명 한 줄 */
 .mats .gw-row.k-lv { background: #e6eefb; border-color: #bccfee; } .mats .gw-row.k-up { background: #fbeedb; border-color: #eccf9f; } .mats .gw-row.k-cn { background: #eceef2; border-color: #d8dbe2; }
 .mats .gw-lg { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: -2px 0 8px; font-size: .74rem; font-weight: 700; color: #566072; } .mats .gw-lg span { display: inline-flex; align-items: center; gap: 5px; }
 .mats .gw-lg i { width: 11px; height: 11px; border-radius: 3px; background: #e6eefb; border: 1px solid #9db8e6; box-sizing: border-box; } .mats .gw-lg .up i { background: #fbeedb; border-color: #dfae5e; } .mats .gw-lg .cn i { background: #eceef2; border-color: #aeb4c1; }
-.mats .gw-it { display: flex; flex: 1 1 0; flex-direction: column; align-items: center; gap: 2px; min-width: auto; }
+.mats .gw-it { display: flex; flex: 1 1 0; flex-direction: column; align-items: center; gap: 2px; min-width: auto; box-sizing: border-box; }
+/* 한 타일에 재료가 2·3개 이상이면 사이마다 가느다란 점선 구분선(타일 높이만큼) */
+.mats .gw-it + .gw-it { padding-left: 5px; border-left: 1px dotted rgba(70, 80, 100, .42); } :root[data-theme="dark"] .mats .gw-it + .gw-it { border-left-color: rgba(200, 210, 235, .3); }
 /* 소재 그림(카드형 아이콘)은 임시 아이콘 칸의 어두운 바탕 없이 크게 — 투명 배경 그림이라 바탕이 있으면 작아 보여요 */
 .mats .gw-it img.gw-ic, :root[data-theme="dark"] .mats .gw-it img.gw-ic { width: 100%; max-width: 56px; height: auto; aspect-ratio: 1; border-radius: 0; background: none; }
 .mats .gw-it .gw-ic.ph { width: 100%; max-width: 44px; height: auto; aspect-ratio: 1; }
