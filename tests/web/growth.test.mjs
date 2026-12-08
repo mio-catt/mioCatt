@@ -1,5 +1,5 @@
 // 육성 재료(growth/growth.js) 표시 시험 — 화면 없이 해당 코드만 실행해요.
-// 이능력 탭의 '필요한 재료'는 growth.skill.mats 의 줄·칸 그대로(아는 칸은 아이콘+이름, 모르는 칸 {} 은 임시 아이콘)로 그려야 해요.
+// 이능력·레벨·아크 탭의 '필요한 재료'는 growth.<탭>.mats 의 줄·칸 그대로(아는 칸은 아이콘+이름, 모르는 칸 {} 은 임시 아이콘)로 그려야 해요.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -44,4 +44,21 @@ test('네 탭 자료가 모두 있으면 임시 아이콘 안내를 감춘다', 
 test('이미지 주소가 안전하지 않으면(http://) 그리지 않고 임시 아이콘으로 둔다', () => {
   const h = ctx.matsHtml({ id: 'p10', name: '치즈', growth: { skill: { mats: [[{ name: 'x', img: 'http://evil/a.png' }]] } } });
   assert.doesNotMatch(panel(h, 'skill'), /<img class="gw-ic" src="http/);
+});
+
+test('레벨·아크 탭: 첫 줄에 3단계 아이콘과 이름, 나머지 칸은 임시 아이콘(레벨 3·1·3·1, 아크 3·1·1·1)', () => {
+  const T = (a, b, c) => [{ name: a, img: ID(a.length) }, { name: b, img: ID(b.length + 10) }, { name: c, img: ID(c.length + 20) }];
+  const g = {
+    level: { mats: [T('라이징 헌터 가이드', '베테랑 헌터 가이드', '특급 헌터 가이드'), [{}], [{}, {}, {}], [{}]] },
+    ark: { mats: [T('철 사과씨', '은 사과씨', '금 사과씨'), [{}], [{}], [{}]] },
+    skill: SKILL,
+  };
+  const h = ctx.matsHtml({ id: 'p10', name: '치즈', growth: g });
+  const lv = panel(h, 'level'), ak = panel(h, 'ark');
+  for (const n of ['라이징 헌터 가이드', '베테랑 헌터 가이드', '특급 헌터 가이드']) assert.ok(lv.includes('<small>' + n + '</small>'), n);
+  for (const n of ['철 사과씨', '은 사과씨', '금 사과씨']) assert.ok(ak.includes('<small>' + n + '</small>'), n);
+  assert.equal((lv.match(/<span class="gw-it"/g) || []).length, 3 + 1 + 3 + 1);
+  assert.equal((ak.match(/<span class="gw-it"/g) || []).length, 3 + 1 + 1 + 1);
+  assert.equal((lv.match(/<img class="gw-ic"/g) || []).length, 3);
+  assert.equal((ak.match(/<img class="gw-ic"/g) || []).length, 3);
 });
