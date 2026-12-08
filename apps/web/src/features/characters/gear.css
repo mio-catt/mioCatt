@@ -93,8 +93,9 @@
 /* 블록 아이콘(128px 투명 그림, 한 칸 19px) — 칸 하나가 8px 쯤 되게 키우고 가운데에 둬요(바깥 투명 여백은 동그란 칸이 잘라 내요) */
 .syn-sh { position: absolute; left: 50%; top: 50%; display: block; width: 130%; height: 130%; max-width: none; transform: translate(-50%, -50%); }
 @media (max-width: 440px) { .syn-row { --ring: 40px; gap: 8px; } .syn-row .syn-shapes { gap: 8px; } }   /* 좁은 화면에서도 코인 + 블록 4개가 한 줄에 들어가게 */
-/* 흰색 문양 그림(512px 알파)을 금색(#f6c453)으로 칠해요 — 색 필터로 흰색→금색 */
-.syn-emb { position: absolute; left: 3px; top: 3px; width: calc(100% - 6px); height: calc(100% - 6px); max-width: none; object-fit: contain; filter: brightness(0) saturate(100%) invert(86%) sepia(65%) saturate(759%) hue-rotate(-44deg) brightness(101%) contrast(93%); }
+/* 흰색 문양 그림(512px 알파)·블록 아이콘(연보라)을 같은 금색(#f6c453)으로 칠해요 — 색 필터로 그림 색→금색, 옆 칸의 문양과 블록 색이 같아요 */
+.syn-emb, .syn-sh { filter: brightness(0) saturate(100%) invert(86%) sepia(65%) saturate(759%) hue-rotate(-44deg) brightness(101%) contrast(93%); }
+.syn-emb { position: absolute; left: 3px; top: 3px; width: calc(100% - 6px); height: calc(100% - 6px); max-width: none; object-fit: contain; }
 /* 문양 그림이 없는 세트: 코인 그림(가장자리 여백이 커서 키우고, 그림 중심이 왼쪽 위로 6·2px 치우친 만큼 되돌려요) */
 .syn-cn { position: absolute; left: 50%; top: 50%; display: block; width: 128%; height: 128%; max-width: none; object-fit: contain; transform: translate(-47.7%, -49.2%); }
 .syn-plus { flex: none; font-size: 1.35rem; font-weight: 900; line-height: 1; color: #e0991f; }
