@@ -91,6 +91,7 @@ h2 { font-size: 1.05rem; font-weight: 700; margin: 0 0 16px; padding-left: 12px;
 /* 목록 카드: 전신 일러스트의 윗부분(상반신)을 비율 그대로 크게 보여줌 */
 .mini .art { overflow: hidden; }
 .mini .art img { object-position: 50% 0; transform: scale(var(--cz, 2.2)); transform-origin: var(--cx, 56%) var(--cy, 9%); }
+.mini .art.th img { object-position: 50% 50%; transform: none; }   /* 작은 그림(.th)은 보이는 부분만 이미 잘라 놨어요 — 확대를 끄고 상자에 꽉 채움(tools/deploy/make_card_thumbs.py) */
 .mini .art.pair { position: relative; }
 .mini .art.pair .w { position: absolute; inset: 0; }
 .mini .art.pair .w img { position: absolute; inset: 0; transform: scale(var(--cz, 1.5)); }
@@ -1510,6 +1511,7 @@ input, select, textarea { font-size: max(16px, 1em); }
 .pt-ol { font: inherit; font-size: .78rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 2px 2px; }
 .pt-av { flex: none; width: 34px; height: 34px; border-radius: 50%; overflow: hidden; background: #1c2540; display: inline-block; }
 .pt-av img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform: scale(2.4); transform-origin: 50% 13%; display: block; }
+.pt-av.th img { object-position: 50% 50%; transform: none; }   /* 얼굴만 잘라 만든 작은 그림(tools/deploy/make_card_thumbs.py)은 확대를 끔 */
 .pt-s1 .pt-av { width: 46px; height: 46px; }
 .pt-lk { border: 0; background: none; padding: 2px 0; font: inherit; font-size: .84rem; font-weight: 700; color: var(--accent); cursor: pointer; }
 .pt-lk:hover { text-decoration: underline; }
@@ -2311,6 +2313,60 @@ body > #site-main { flex: 1 0 auto; }
     "a0451d5c016de5bf82be004baea48140": "NTE_img_Character_하니엘.webp",
     "88125d6d73bb1b876c81b5b68c42b0e5": "NTE_img_Character_하토르.webp",
     "2b99d37f7521b4de7cb775d62b2c70c1": "NTE_img_Character_호토리.webp",
+    // CharacterFace
+    "59ce3c5bb7f23183d429618a7b3f5d45": "NTE_img_CharacterFace_Exe.webp",
+    "01c1686b9c1feef8a4ab30380c3b421a": "NTE_img_CharacterFace_감정사-목록.webp",
+    "4ee7aec5d05b19249d001a6e19e84fd5": "NTE_img_CharacterFace_구원.webp",
+    "d19b87f0cd98022acff4bef40a21fdfa": "NTE_img_CharacterFace_나나리.webp",
+    "8e1211d8527c087c651470350ccc0ed6": "NTE_img_CharacterFace_다포딜.webp",
+    "7ec2fe9789d179ea3e089fd8574832f6": "NTE_img_CharacterFace_라크리모사.webp",
+    "db191b692b9fc3af92f8c751817f0cf0": "NTE_img_CharacterFace_레이븐.webp",
+    "a04d6de841b9c3f3abe1a90b61d8f90e": "NTE_img_CharacterFace_링코.webp",
+    "77b831c9a683ff1af3b50ae734cf60d1": "NTE_img_CharacterFace_민트.webp",
+    "a0ebdf6d46488f04b85382464a5eb587": "NTE_img_CharacterFace_백장.webp",
+    "eb521ac3e18fc8602d269f308e1a00ff": "NTE_img_CharacterFace_사키리.webp",
+    "5f3e81b73333a1fd7f874cebfd0678ed": "NTE_img_CharacterFace_스키아.webp",
+    "6896c029cc7fdfd7cf32d258f10954c5": "NTE_img_CharacterFace_신쿠.webp",
+    "7b2b4efdb48c6696dd0783a1ecadd3b3": "NTE_img_CharacterFace_아들러.webp",
+    "4d9fb87f861bd01bd48401c90b6b1560": "NTE_img_CharacterFace_아카네-린.webp",
+    "845499751f2495a575047bfe5e9586ac": "NTE_img_CharacterFace_에드가.webp",
+    "f69eeab284cf3556e17b1a15822bfa47": "NTE_img_CharacterFace_엘림.webp",
+    "1257afc202931758430e6f615a00d354": "NTE_img_CharacterFace_우미츠키.webp",
+    "d30572eb33e90dc07688c67014673aee": "NTE_img_CharacterFace_일로이.webp",
+    "793a1b6ea0a679928953e8db48db88c6": "NTE_img_CharacterFace_잔홍.webp",
+    "222bc06835ddac8ffd949e896a51404a": "NTE_img_CharacterFace_치즈.webp",
+    "3c29b793516204705e9512aef740be11": "NTE_img_CharacterFace_카오스.webp",
+    "6510909eed86b43acc585a4b9dd5414d": "NTE_img_CharacterFace_파디아.webp",
+    "4f1efa2b09283a49e562e867b9182325": "NTE_img_CharacterFace_하니엘.webp",
+    "bb59bb8c92e8a175a71028a77745caab": "NTE_img_CharacterFace_하토르.webp",
+    "58bd813db5ee263a8c3f173aaf268799": "NTE_img_CharacterFace_호토리.webp",
+    // CharacterThumb
+    "6399e7c4787da45041ee1a424e61f4fc": "NTE_img_CharacterThumb_Exe.webp",
+    "7ba414b5f1ce95790e98a203fc15cd00": "NTE_img_CharacterThumb_감정사-목록.webp",
+    "0ba32742b41e4b75b0aed84e56cb5dea": "NTE_img_CharacterThumb_구원.webp",
+    "cdbc1673e364c9662eb3cb84dc7db14e": "NTE_img_CharacterThumb_나나리.webp",
+    "a13cb7a5b94677a74c53a44eab158d2e": "NTE_img_CharacterThumb_다포딜.webp",
+    "2c30ca53f796b529d5d8dc3839ea5764": "NTE_img_CharacterThumb_라크리모사.webp",
+    "77831904add193c307d81d1f4a345ae1": "NTE_img_CharacterThumb_레이븐.webp",
+    "884fbc98d057264a3285aa8a51b76d7f": "NTE_img_CharacterThumb_링코.webp",
+    "0f673a36f5e512105cce4a1112ea3771": "NTE_img_CharacterThumb_민트.webp",
+    "c9cc46402f805f34af065c4fa73062e4": "NTE_img_CharacterThumb_백장.webp",
+    "4b1ea36c09b07f30eb20097bf1a00a40": "NTE_img_CharacterThumb_사키리.webp",
+    "911821ab95e403e18288ba8ce1e35ca0": "NTE_img_CharacterThumb_스키아.webp",
+    "bae958e73a8def558b5e41bf30ca6482": "NTE_img_CharacterThumb_신쿠.webp",
+    "a42c7ab714a51eb6ffb70893ccddc9e4": "NTE_img_CharacterThumb_아들러.webp",
+    "45cb55f10ec78b3ed8b0ebcaddd815a0": "NTE_img_CharacterThumb_아카네-린.webp",
+    "dd90e33beff19e1bcef8ee4773ec1fbb": "NTE_img_CharacterThumb_에드가.webp",
+    "38061dc879e1e918da414369e04bcefe": "NTE_img_CharacterThumb_엘림.webp",
+    "18c902d7dbada208fa53c996a8ec6436": "NTE_img_CharacterThumb_우미츠키.webp",
+    "9906b875066b4edb13a8c5b2cc72c543": "NTE_img_CharacterThumb_일로이.webp",
+    "4b804b62437ab546e8071ba3f712efc1": "NTE_img_CharacterThumb_잔홍.webp",
+    "83eed394334fc21b140b205b7afdcc2d": "NTE_img_CharacterThumb_치즈.webp",
+    "dfef59f72fbdcfc4a18c9dfdcbcaa79d": "NTE_img_CharacterThumb_카오스.webp",
+    "b3204cdd5ad6e939fd1b11e5213c9046": "NTE_img_CharacterThumb_파디아.webp",
+    "a7a34e9b68177a7faff34325c90a0c45": "NTE_img_CharacterThumb_하니엘.webp",
+    "e461904a54393d5a6de53c37c7d3fb2e": "NTE_img_CharacterThumb_하토르.webp",
+    "ddb557101e38e735cedc48ec9f77f139": "NTE_img_CharacterThumb_호토리.webp",
     // ConsoleCoin
     "25e0216f2368ba0c30a9eee74931c263": "NTE_img_ConsoleCoin_고요한-산장.webp",
     "86ab07f4bdf4f98149d7191498137bc6": "NTE_img_ConsoleCoin_그림자-신조.webp",
@@ -3057,11 +3113,24 @@ body > #site-main { flex: 1 0 auto; }
     map.forEach(function (r) { var n = parseFloat(c[r[0]]); if (isFinite(n)) out += r[1] + ':' + n + r[2] + ';'; });
     return out ? ' style="' + out + '"' : '';
   }
+  // 작은 그림(tools/deploy/make_card_thumbs.py): 원본(2160×2560, 0.2~1.5MB) 대신 화면에 실제로 보이는 부분만 잘라 만든 작은 파일을 써서 전송량을 줄여요(이슈 #2 WEB-14).
+  //   카드: 지금 데이터의 cardZoom·cardX·cardY 가 만들 때(CARD_TH 의 값)와 같을 때만 써요 — 값을 고쳤거나 원본을 바꿨으면 원래 그림 + 확대로 돌아가서 낡은 그림이 보이지 않아요
+  //   파티 아바타: 확대가 CSS 에 고정(scale 2.4)이라 원본 id 만 맞으면 돼요(FACE_TH)
+  function thumbNum(v, d) { var n = parseFloat(v); return isFinite(n) ? n : d; }
+  function cardThumb(c, src) {
+    var id = typeof assetId === 'function' ? assetId(src) : '', t = id && typeof CARD_TH !== 'undefined' && Object.prototype.hasOwnProperty.call(CARD_TH, id) ? CARD_TH[id] : null;
+    if (!t) return '';
+    return Math.abs(t[1] - thumbNum(c.cardZoom, 2.2)) < 1e-9 && Math.abs(t[2] - thumbNum(c.cardX, 56)) < 1e-9 && Math.abs(t[3] - thumbNum(c.cardY, 9)) < 1e-9 ? assetUrl(t[0]) : '';
+  }
+  function faceThumb(src) {
+    var id = typeof assetId === 'function' ? assetId(src) : '';
+    return id && typeof FACE_TH !== 'undefined' && Object.prototype.hasOwnProperty.call(FACE_TH, id) ? assetUrl(FACE_TH[id]) : '';
+  }
   function artHtml(c, card) {
     // 일반 캐릭터는 image(파일명 *_image), 제로처럼 목록/상세가 다른 경우는 listImage(*_listImage) / detailimagefh(*_detailimagefh)를 사용
     var src = card ? (c.listImage || c.image) : (c.detailimagefh || c.image);
-    var ok = typeof src === 'string' && /^(\/_blob\/|assets\/|data:image\/)/.test(src);
-    return '<div class="art"' + artStyle(c) + '>' + (ok ? '<img loading="lazy" decoding="async" src="' + esc(src) + '" alt="' + esc(c.name) + '">' : '') + '</div>';
+    var ok = typeof src === 'string' && /^(\/_blob\/|assets\/|data:image\/)/.test(src), th = ok && card ? cardThumb(c, src) : '';
+    return '<div class="art' + (th ? ' th' : '') + '"' + artStyle(c) + '>' + (ok ? '<img loading="lazy" decoding="async" src="' + esc(th || src) + '" alt="' + esc(c.name) + '">' : '') + '</div>';
   }
   function nameHtml(c) { return c.name ? esc(c.name) : '<span class="ph"></span>'; }
   // 현재 진행 중인 버전(캘린더에서 시작일이 지난 가장 최근 버전)에 출시된 캐릭터에 New! 태그
@@ -4372,7 +4441,7 @@ function statIcHtml(label) {
   function ptCh(id) { return CAT.byId[id] || null; }
   function ptNm(id) { var c = ptCh(id); return c ? (c.name || id) : '알 수 없음'; }
   function ptLv(a) { return a ? a + '돌 이상' : '돌파 무관'; }
-  function ptAv(id) { var c = ptCh(id), u = c ? safeUrl(c.listImage || c.image) : ''; return '<span class="pt-av">' + (u ? '<img src="' + esc(u) + '" alt="" loading="lazy" draggable="false">' : '') + '</span>'; }
+  function ptAv(id) { var c = ptCh(id), u = c ? safeUrl(c.listImage || c.image) : '', f = u ? faceThumb(u) : ''; return '<span class="pt-av' + (f ? ' th' : '') + '">' + (u ? '<img src="' + esc(f || u) + '" alt="" loading="lazy" draggable="false">' : '') + '</span>'; }   // 얼굴 부분만 잘라 만든 작은 그림이 있으면 그걸로(characters/list.js 의 faceThumb)
   function ptReady() { return CM.be === 'gh' ? PT.ready : CM.ready; }
   function ptRows() {
     var out = [];
@@ -6194,6 +6263,11 @@ function statIcHtml(label) {
   }
   // 스킨 작은 이미지(360px): 원본(2160px, 최대 1.5MB) 대신 목록 타일에 사용해 렉을 줄입니다
   var SKIN_TH = {"035869e221407d3e218106087860859c":"073df40469ee8160b6a6ec779cfa5a75","0670610ec0723814d128c4b15d715a08":"dcfacbdd913b650afeed2e9767eff9e3","0910c78f136a72dcbf27967ab4ccd47a":"072ed838b86b72637f1ab729e9607bb8","098b0f8f98717193f9fa294b0838137c":"bb1e441981dc800a1370f739e58845ad","0d670271c18fb91f9a2880e975172e1b":"4520611f9bcdef84bf147498808ae01e","13f51a84a4e7df80f76a1467c1d39d3b":"1d33686d2f52f19f066d10cddd7c0432","140ec5cb1e691ba3afc3ec5fd220880d":"dabf3e9c91a59b131058c618595b985f","17b1dd83f3faa4e559f5365225cfef74":"344f833e88a1056e46b285449525430b","1af118269cb9ddb5421dacb00bbaff87":"550a14fd775d66d59542d18a6535a12c","1ca8a4c5e65595ff60dd53597a087ced":"9e411cba9accf377800e9b2b9d4c4781","1df0d9da680710a1c89cc17049fb6684":"793c780de4fee6937d00724c3e4c0d38","20fdc92b4b1107ad8753485c90340dea":"01152bf50daab0eaf6701e307b6f9b12","2173363b43be545f31cd148898998b33":"a9a9aec1aace02ad5e31055ee0cfefb9","2addb329e12df57d354410b44314ffdc":"ebb9abc4d6632ef5b5f0374d6bb35439","2aecb2e365ddf021b119ee924a5e960b":"fa210e176268f4e023b1f09d7991c7ef","2be3e830e000dae8f62a5aa47cc94cc5":"07be3246672e6f690b6fb18a7e54a7bf","2ed453338b88068bb5d3e58cc70e7952":"bcf4b8fb51205f7d02ec16d77306acd1","2f5031c60e40cbadc68f037b8730ce21":"8e1ad68a406130e7f1bd1c7f66998949","2f6b5a7fe9fab1b671d9093d941bf3b9":"fb70c1b9eef16c978efa6d1435a13b10","37ca9ede693235abbd4d6c4912e32aa9":"c86cef7ce59390fbbb06877e9c318785","384db608c9eb886cad63c71d5766d468":"a454f6447e9b033794167957749b33f1","39a9634ad09625a973e63e7e2f79596b":"da80b9bfc6e0a8075ac88e527a665b82","3f731f23df9cdfd666b3d951780bfea3":"5f9edb231b3dc583b525e854dfea6ce2","3fa608f560c55b8b15c3b61bd63aeda1":"8330f3b067f392b48665b56e65175b62","40dafc80ec60f871ef76f230755870bc":"860c0c6d68e28def339162e69a8e7a52","41246f73cadd6e9e352661b7da3c4e68":"ef745b0d4d64c64f514d46a6f7a458a1","41867706305159397b4bee071e3b41a5":"a083264692017e22020abee2c152269c","437bed801e12f93b8630fc4c717734dc":"156f38dd880352d32b2656347b7b4855","468f505d2c8e2656a84abeb2ca5d8c5a":"3f62fcb750449327198e8f6b9f0177f7","479eedea223a5258243bff3a0486d2de":"fa1810e6fcf2f4614bcc1b3a84182f1b","492c2ea8737085251bfdd652e63070bd":"2ba28db2d1a9ec866034e79824abf6f1","4a58e6a25f5c0703ae0ee9e2c4c43ca8":"9efbacd65c6c1c50cde34cb9e3eb2558","4a95f9878161e23443f77b9941106ad4":"43b832335d98d3615e06d25c59061ac2","4bcf4791ba98eb24fea8e9b294dd5a70":"ee3eedeaea51dc3f3514dfb9a09f1b92","4c362ebf88b697fa5330a6d90e6f8552":"2bbc98fd5a3584147ca534d3ea6d04a3","4d41612452f15ddda72251dc25b75b74":"b8969c2255f76f481701f58b9bf0d3aa","4d652e8426a95ba360a5221a4a480310":"2497e8ec2326d642a72ad59377307dc4","4f6dde50e71b08e53f1c60e77b6bb9c1":"ecac3f34fecbeeeaa4c542c0ecc20c3e","5051c5b572d71e0a5dd866e13b34e778":"4e6f26925297d0823e7880c353570563","510bfff7616b5a0559edd498b1b1c4da":"fc5f51e5f71a7af19291d769ad30b7b0","536841a2a96a2d2664bc5b7dd315d071":"cc99ae429c3d1bd077535cf570fc95b2","555553f10df38097030416868da44370":"78d81255783e6828ac73ceed67cb482a","578b084e99fc5f845a450baf83dd8622":"a0accdfc804a5aa47b80d502bf7fa7f3","587aaa0d8dafd1d1d9b581c7ecf9d430":"c93a2100cb683dd0ac04202985914999","590fc4b8a4ae526243d1cb17e3ca7767":"062055c52ce5db8c2a258780eb88cb1f","596d32f0a08bf83935b34c83bdc46ff3":"873991ba38ac7ef1f6adabaecf64d4f6","5b91ff6ad89bcc5cbe535dc3dfcf2334":"f1af12ac822914b783f17cb889c54ed7","611b2130f1d16facd493218ce4a72c24":"1539d8cd816330defec6ba9f9e5b0690","62122fd4ae742aee0c72d86479a20a9d":"f88f9f0c68ff094699f92004172945f7","662770f8fdfae0d2eac9ab10d60f6c10":"52d65deaa377f5ba88ffc429cb126f9c","6a199c0807bd49a5f48b7fd56f34391d":"aeb5dc7270f0f1e191bd00208d2806be","6b9b71981596b2398e39c0b4d8374d82":"cd97713077292bca3918456f2f04b8b4","6c227ffbbe06a6b427eec0fd6053fda6":"7f063e85fdffc442a3bda69b28d0f3e2","705578c9077866d5504b9465e19a45b1":"01abce8aa5119716ea725087e2aff16b","71fed65b4c07b3d70c78a412241f0c15":"dc0a64354b5f56cb9e8b7368501d439a","73c34afaa31326fc144fc71564db6eac":"5710e0cb7ba571e83153730aa148d393","763a42a1f47bd1f4e81c9a159a4fa44c":"16370a482958491209da4e6b1ef9f3b9","79d8e9183791eb7312a20bb3fc93d712":"f4588405d34428ae43c944d53f54b1eb","79ecf849bab0c47fd068c49fa46e4734":"96ad79eb112eac39d44cea1635e2ef57","7b29ddbb7c463b0d23bd6b875043a016":"a01b2967b2d8d6ad7760c3b88cf6eb2e","7c70e461c0cd49ea1a05c49ce59e2be6":"989842eb7a6bd6ea1b0203813ac43690","7e8142f0961995ad67f752c1060662d4":"fc098116010bc4a2e1dec4493e8833c8","85f2b69b8e45541b0054c3c70c8f083e":"95581378d8c0395f08935b71209a0775","8d49f2d88c671ba58dabaf149e6e892f":"bad7f80d31efbb7c3530757f0527495a","8d86d8fbd0862bc84825f1e44d1c91b8":"ecf5fac509e18e214fa80115cab6986a","8db0b9dc5bd83f4152b06a55bc9eb01c":"1324b2b854dd59b0d1d05723fedaef9e","92e1e7c6b90e1da07cb11d45df0684ab":"c6c2db733566828c8a38b578ef84db4e","94ed3e9b1dca48f8096a77f89050ae80":"1c46018621b689455c2f30471be9b01e","97f2b327c53e0b36bac0d93049fc5534":"022c0f9ef857f1885cfa7244765993ad","99cfff6e6d6ccba0774211b0d376ce26":"5dff31dd93a05db4243ad6e76e6a7bc2","9a52e2db6c6eeed11776e95b7dc314f0":"38c25649ba607146ded4c233ada35973","9c17c6e37ac3f35b6974a60f9a5b2dae":"ef401b94047efa7d7aabb3406dabb0b6","a0d7dd9bc36fee22873c0eff7b6d94b6":"dff0fa03597120f27324035eb4f6e9d8","a0fe9fdc5e64d49f29fab8680ff97ac0":"c54056e5d3772dc6b5346e5287486366","a167691ccb1638e27fa869944fb71e24":"8a171658c5d8cf07092eb1867ad6329f","a3b7c0cc11d777528d2e2ce22804c9f4":"20e06503695da9fd98332fa087d91844","a45d7b72468ecc8e3ad862055d44d8f9":"38feba5902fe8e963bbc2204cef1cbfe","aad9a224e82f7441252e024071e31978":"012159894f2c5c991234afea311cefe4","ab2a530cab4eb38b4f2a29cecac35047":"e48d15ef26284878c60da3d767ba835b","ac4b7ee1335c6ca22a732ad8c2eefd59":"4f9cc47b43c5b6bbf0da99ec473afcf4","ae12ebf3bfdffdf011a3c06b15024489":"192992ab0ebbcd6cbe52a77483426f2d","b122ab6f3fd24fba7147954372b7a0fc":"0cc37b2aad58db627d6c87fd8fbcee3b","b1ddabec0ad1a3577bacce5e387812ce":"20ffb810350f4386b45e7331aaaa7bc6","b798a0b25cb0188887b6ba73c2f05c7d":"12282476978407cbf3165a43bebb6fe7","b959bd7f023a5e1f4e948f14426b0a7f":"1bc9708e44685a21a194271bd2466d34","c02475ae6caa1e6328dfe44463eafdbf":"d9f82ab35edb0e0fe4734c57eb0e682c","c0bf2875f4d1e42cdfed83dbfb6b75c8":"2fc2141a3b5ed9480ee78717a0f32d3b","c199cae64fe30e50d12dcf40102a77f9":"782d2caaa021fc03017c77e1640eb621","c2caa465b845eb253faf22a10d98b435":"bb2375cac84640252db8faa44012482f","c617985ddfcd3e4e946e2ec2d07cf11f":"2583d5da66939bc23c177bc9b4bc0abd","ca7c7b8d4014c1b3533838d5f10a4889":"8cb0fea47171dfa9dc6d86b473b7fb5e","ce5ba7ea272f186224abf9bab6c1189d":"bb0ecbdb0d765ec49d545086637a8955","d1a59b51affd1a57ebe598a5136d7a5f":"5e05324c95709690f6d815d31b4a1f5a","d1fd389c0b80b991be3741da88376efa":"b345e5d7dc4301581afc4e61a7e8a77f","d3081aa921f345c1a9e51d354748cd8e":"c314d5c941cf53c307520a4d4fd5a95c","d47ef5d5bfd12efb28cb86b6aa3fbdf2":"917dd3fa64fd2a245e88a2a502f7be15","d6d495e5253533cd7282348a33bc8c73":"9e6c12cefecbde9a2b236c468aea77b6","d7db32e27ffd93e30f2c154c0c534d23":"d4df195766bc5ca341e91c846c6ee9bd","df2aeac359b518ac4a3dc2d7cf2324b5":"e56c0b2d50dadd3f3f683b19d36f6919","dfe7e507445c435bb41f5b946a3fa06e":"116cb2a2cb73382cfa8882aef54c4122","e458cdf49fbe11d0792a6202f0e9a05e":"3fe52331d7ad3c9faf5f839f1f3f3c4c","e7a87f8b61d739d69a0dea7a3ac1268f":"d46b8951aad0df1fe8798d4922845a1e","e8ab982c18e3a0cb4e7a3548a600971d":"b68bde0fb9d6ae99b1598917026c9d2e","ec226d8a41c1e597c2e4ae675acb36be":"9898e7f34e16f1916984080ce0c7a7c9","f12f6cc8d79d9cc040fcef22a436a50c":"5933cf150be69bb1f7aa96d3e78ed065","f74b2ff9918e8f50734d431d53f9a518":"d143ad16f9d1432703d6720f07834d48","f7c80daf00d84b2832d2a43df0d04795":"e6d73184be170d1eb03945a19e53de56","fbdd4fc560318546180288167d8c68fb":"0768a55e52b8475122732907b430daa5","fd7bb26410d834af09d36bd9c4e5bafe":"1714538fda0dbaba15133fba2053ab9e"};
+  // 카드 · 파티 아바타용 작은 그림 짝 표 — tools/deploy/make_card_thumbs.py 가 써요(손으로 고치지 마세요).
+  //   CARD_TH[원본 그림 id] = [작은 그림 id, 만들 때의 cardZoom, cardX, cardY]  → 지금 데이터의 값이 같을 때만 써요(characters/list.js)
+  //   FACE_TH[원본 그림 id] = 얼굴 그림 id(144px, 고정 확대라 값 조건이 없어요)
+  var CARD_TH = {"8cea8259d5566d8a7a2f58a37813ed4b":["7ba414b5f1ce95790e98a203fc15cd00",1.7,50.0,-5.1],"80b74b3af3bb647d715dcc85bdfeac91":["0ba32742b41e4b75b0aed84e56cb5dea",2.1,36.4,1.7],"829a9685ed7c83d96d4f740f21af7670":["a13cb7a5b94677a74c53a44eab158d2e",1.75,36.3,-3.3],"a9056395b8587a849a3c94812bef4ef7":["0f673a36f5e512105cce4a1112ea3771",1.6,56.4,-1.3],"4c3a90a95d3ef42e5fab0c7818767a95":["c9cc46402f805f34af065c4fa73062e4",1.6,63.0,2.1],"6bdda25f6de1ec657ad36a5f902055c9":["4b1ea36c09b07f30eb20097bf1a00a40",1.8,45.5,3.1],"5048d8b7f2fe29cde4c03b493c524966":["911821ab95e403e18288ba8ce1e35ca0",1.6,41.2,0.0],"d09d5d2a16de52152bb0f759fd35603a":["a42c7ab714a51eb6ffb70893ccddc9e4",2.1,46.2,6.4],"9b83541e35d28190523fcde3256b05cd":["dd90e33beff19e1bcef8ee4773ec1fbb",1.85,49.5,0.0],"60d037e4deb9842ecba08ddb3aceef89":["18c902d7dbada208fa53c996a8ec6436",1.7,43.7,0.4],"5f8e327bf732a9139d5c32b575507f2c":["83eed394334fc21b140b205b7afdcc2d",1.8,44.2,-1.5],"c3217256649feadecb84bb6e9bc30583":["b3204cdd5ad6e939fd1b11e5213c9046",2.1,48.0,4.4],"a0451d5c016de5bf82be004baea48140":["a7a34e9b68177a7faff34325c90a0c45",2.0,39.4,3.0],"88125d6d73bb1b876c81b5b68c42b0e5":["e461904a54393d5a6de53c37c7d3fb2e",2.05,37.3,0.0],"86a4f8c22ef6c4f13da00615badae937":["cdbc1673e364c9662eb3cb84dc7db14e",2.0,49.8,0.9],"2b99d37f7521b4de7cb775d62b2c70c1":["ddb557101e38e735cedc48ec9f77f139",1.85,29.4,-3.0],"19cbc922995a76f61f73995fe5e0ca14":["2c30ca53f796b529d5d8dc3839ea5764",1.99,55.8,14.6],"521036a07c4d0ee74242d65cf54b4244":["dfef59f72fbdcfc4a18c9dfdcbcaa79d",2.3,44.1,5.7],"630d57c813398975e7b6c7a8e62ec657":["bae958e73a8def558b5e41bf30ca6482",1.85,55.0,9.5],"99d4431ad58c9b3e1e8947ee95b1e8c0":["9906b875066b4edb13a8c5b2cc72c543",2.05,58.9,14.6],"7bbc790911923dc41d742986a266b60d":["4b804b62437ab546e8071ba3f712efc1",2.05,50.1,4.6],"3ad88a812e07e59aaaa7f54a421f1595":["884fbc98d057264a3285aa8a51b76d7f",1.94,38.6,13.3],"8535053a60bdf0f027c376337aafce9d":["77831904add193c307d81d1f4a345ae1",1.8,50.0,5.8],"7215898d6631c1e665d01c1c984dff76":["45cb55f10ec78b3ed8b0ebcaddd815a0",1.94,50.0,11.3],"e3e4581f074fc8c56b4052c7b6200327":["38061dc879e1e918da414369e04bcefe",2.1,58.1,9.0],"78eea0f183670820fc4b03b44f47e6a0":["6399e7c4787da45041ee1a424e61f4fc",2.1,49.0,3.9]};
+  var FACE_TH = {"8cea8259d5566d8a7a2f58a37813ed4b":"01c1686b9c1feef8a4ab30380c3b421a","80b74b3af3bb647d715dcc85bdfeac91":"4ee7aec5d05b19249d001a6e19e84fd5","829a9685ed7c83d96d4f740f21af7670":"8e1211d8527c087c651470350ccc0ed6","a9056395b8587a849a3c94812bef4ef7":"77b831c9a683ff1af3b50ae734cf60d1","4c3a90a95d3ef42e5fab0c7818767a95":"a0ebdf6d46488f04b85382464a5eb587","6bdda25f6de1ec657ad36a5f902055c9":"eb521ac3e18fc8602d269f308e1a00ff","5048d8b7f2fe29cde4c03b493c524966":"5f3e81b73333a1fd7f874cebfd0678ed","d09d5d2a16de52152bb0f759fd35603a":"7b2b4efdb48c6696dd0783a1ecadd3b3","9b83541e35d28190523fcde3256b05cd":"845499751f2495a575047bfe5e9586ac","60d037e4deb9842ecba08ddb3aceef89":"1257afc202931758430e6f615a00d354","5f8e327bf732a9139d5c32b575507f2c":"222bc06835ddac8ffd949e896a51404a","c3217256649feadecb84bb6e9bc30583":"6510909eed86b43acc585a4b9dd5414d","a0451d5c016de5bf82be004baea48140":"4f1efa2b09283a49e562e867b9182325","88125d6d73bb1b876c81b5b68c42b0e5":"bb59bb8c92e8a175a71028a77745caab","86a4f8c22ef6c4f13da00615badae937":"d19b87f0cd98022acff4bef40a21fdfa","2b99d37f7521b4de7cb775d62b2c70c1":"58bd813db5ee263a8c3f173aaf268799","19cbc922995a76f61f73995fe5e0ca14":"7ec2fe9789d179ea3e089fd8574832f6","521036a07c4d0ee74242d65cf54b4244":"3c29b793516204705e9512aef740be11","630d57c813398975e7b6c7a8e62ec657":"6896c029cc7fdfd7cf32d258f10954c5","99d4431ad58c9b3e1e8947ee95b1e8c0":"d30572eb33e90dc07688c67014673aee","7bbc790911923dc41d742986a266b60d":"793a1b6ea0a679928953e8db48db88c6","3ad88a812e07e59aaaa7f54a421f1595":"a04d6de841b9c3f3abe1a90b61d8f90e","8535053a60bdf0f027c376337aafce9d":"db191b692b9fc3af92f8c751817f0cf0","7215898d6631c1e665d01c1c984dff76":"4d9fb87f861bd01bd48401c90b6b1560","e3e4581f074fc8c56b4052c7b6200327":"f69eeab284cf3556e17b1a15822bfa47","78eea0f183670820fc4b03b44f47e6a0":"59ce3c5bb7f23183d429618a7b3f5d45"};
   function skinThumb(u) {
     var id = typeof assetId === 'function' ? assetId(u) : ((/([0-9a-f]{32})/.exec(u || '') || [])[1] || ''), t = id && SKIN_TH[id];
     return t ? (/^assets\//.test(u) ? (typeof assetPath === 'function' ? assetPath(t) : 'assets/' + t + '.webp') : '/_blob/' + t) : u;

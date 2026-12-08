@@ -8,7 +8,7 @@
   function ptCh(id) { return CAT.byId[id] || null; }
   function ptNm(id) { var c = ptCh(id); return c ? (c.name || id) : '알 수 없음'; }
   function ptLv(a) { return a ? a + '돌 이상' : '돌파 무관'; }
-  function ptAv(id) { var c = ptCh(id), u = c ? safeUrl(c.listImage || c.image) : ''; return '<span class="pt-av">' + (u ? '<img src="' + esc(u) + '" alt="" loading="lazy" draggable="false">' : '') + '</span>'; }
+  function ptAv(id) { var c = ptCh(id), u = c ? safeUrl(c.listImage || c.image) : '', f = u ? faceThumb(u) : ''; return '<span class="pt-av' + (f ? ' th' : '') + '">' + (u ? '<img src="' + esc(f || u) + '" alt="" loading="lazy" draggable="false">' : '') + '</span>'; }   // 얼굴 부분만 잘라 만든 작은 그림이 있으면 그걸로(characters/list.js 의 faceThumb)
   function ptReady() { return CM.be === 'gh' ? PT.ready : CM.ready; }
   function ptRows() {
     var out = [];

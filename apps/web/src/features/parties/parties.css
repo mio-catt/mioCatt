@@ -34,6 +34,7 @@
 .pt-ol { font: inherit; font-size: .78rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 2px 2px; }
 .pt-av { flex: none; width: 34px; height: 34px; border-radius: 50%; overflow: hidden; background: #1c2540; display: inline-block; }
 .pt-av img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; transform: scale(2.4); transform-origin: 50% 13%; display: block; }
+.pt-av.th img { object-position: 50% 50%; transform: none; }   /* 얼굴만 잘라 만든 작은 그림(tools/deploy/make_card_thumbs.py)은 확대를 끔 */
 .pt-s1 .pt-av { width: 46px; height: 46px; }
 .pt-lk { border: 0; background: none; padding: 2px 0; font: inherit; font-size: .84rem; font-weight: 700; color: var(--accent); cursor: pointer; }
 .pt-lk:hover { text-decoration: underline; }

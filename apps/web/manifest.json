@@ -91,6 +91,7 @@
   "../../content/media/global-illusts.js",
   "src/features/media/gallery-posts.js",
   "src/shared/assets/skin-thumbs.js",
+  "src/shared/assets/card-thumbs.js",
   "src/features/media/gallery.js",
   "src/features/characters/repository.js",
   "src/app/router-data.js",

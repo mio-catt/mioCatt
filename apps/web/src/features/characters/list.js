@@ -6,11 +6,24 @@
     map.forEach(function (r) { var n = parseFloat(c[r[0]]); if (isFinite(n)) out += r[1] + ':' + n + r[2] + ';'; });
     return out ? ' style="' + out + '"' : '';
   }
+  // 작은 그림(tools/deploy/make_card_thumbs.py): 원본(2160×2560, 0.2~1.5MB) 대신 화면에 실제로 보이는 부분만 잘라 만든 작은 파일을 써서 전송량을 줄여요(이슈 #2 WEB-14).
+  //   카드: 지금 데이터의 cardZoom·cardX·cardY 가 만들 때(CARD_TH 의 값)와 같을 때만 써요 — 값을 고쳤거나 원본을 바꿨으면 원래 그림 + 확대로 돌아가서 낡은 그림이 보이지 않아요
+  //   파티 아바타: 확대가 CSS 에 고정(scale 2.4)이라 원본 id 만 맞으면 돼요(FACE_TH)
+  function thumbNum(v, d) { var n = parseFloat(v); return isFinite(n) ? n : d; }
+  function cardThumb(c, src) {
+    var id = typeof assetId === 'function' ? assetId(src) : '', t = id && typeof CARD_TH !== 'undefined' && Object.prototype.hasOwnProperty.call(CARD_TH, id) ? CARD_TH[id] : null;
+    if (!t) return '';
+    return Math.abs(t[1] - thumbNum(c.cardZoom, 2.2)) < 1e-9 && Math.abs(t[2] - thumbNum(c.cardX, 56)) < 1e-9 && Math.abs(t[3] - thumbNum(c.cardY, 9)) < 1e-9 ? assetUrl(t[0]) : '';
+  }
+  function faceThumb(src) {
+    var id = typeof assetId === 'function' ? assetId(src) : '';
+    return id && typeof FACE_TH !== 'undefined' && Object.prototype.hasOwnProperty.call(FACE_TH, id) ? assetUrl(FACE_TH[id]) : '';
+  }
   function artHtml(c, card) {
     // 일반 캐릭터는 image(파일명 *_image), 제로처럼 목록/상세가 다른 경우는 listImage(*_listImage) / detailimagefh(*_detailimagefh)를 사용
     var src = card ? (c.listImage || c.image) : (c.detailimagefh || c.image);
-    var ok = typeof src === 'string' && /^(\/_blob\/|assets\/|data:image\/)/.test(src);
-    return '<div class="art"' + artStyle(c) + '>' + (ok ? '<img loading="lazy" decoding="async" src="' + esc(src) + '" alt="' + esc(c.name) + '">' : '') + '</div>';
+    var ok = typeof src === 'string' && /^(\/_blob\/|assets\/|data:image\/)/.test(src), th = ok && card ? cardThumb(c, src) : '';
+    return '<div class="art' + (th ? ' th' : '') + '"' + artStyle(c) + '>' + (ok ? '<img loading="lazy" decoding="async" src="' + esc(th || src) + '" alt="' + esc(c.name) + '">' : '') + '</div>';
   }
   function nameHtml(c) { return c.name ? esc(c.name) : '<span class="ph"></span>'; }
   // 현재 진행 중인 버전(캘린더에서 시작일이 지난 가장 최근 버전)에 출시된 캐릭터에 New! 태그

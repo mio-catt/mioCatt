@@ -11,6 +11,7 @@
 /* 목록 카드: 전신 일러스트의 윗부분(상반신)을 비율 그대로 크게 보여줌 */
 .mini .art { overflow: hidden; }
 .mini .art img { object-position: 50% 0; transform: scale(var(--cz, 2.2)); transform-origin: var(--cx, 56%) var(--cy, 9%); }
+.mini .art.th img { object-position: 50% 50%; transform: none; }   /* 작은 그림(.th)은 보이는 부분만 이미 잘라 놨어요 — 확대를 끄고 상자에 꽉 채움(tools/deploy/make_card_thumbs.py) */
 .mini .art.pair { position: relative; }
 .mini .art.pair .w { position: absolute; inset: 0; }
 .mini .art.pair .w img { position: absolute; inset: 0; transform: scale(var(--cz, 1.5)); }

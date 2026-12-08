@@ -252,6 +252,7 @@
 | --- | --- | --- |
 | `Character` / `CharacterArt` | 캐릭터 이미지(`image`·`listImage`·`detailimagefh`) / 원본(`art/`, `imageFile`) | `<캐릭터>` (감정사는 `-목록`·`-상세`) |
 | `Awaken` | 각성 아이콘(`awakenIcons`), 공명 효과 아이콘 | `<캐릭터>-<번호>-<제목>` · `공명-효과` |
+| `CharacterThumb` / `CharacterFace` | 목록 카드용(실제로 보이는 부분만 잘라 600×800) / 파티 아바타용(얼굴만 144×144) 작은 그림 — 원본 `Character` 일러스트(2160×2560, 0.2~1.5MB) 대신 써서 전송량을 줄여요. 짝 표 `CARD_TH` · `FACE_TH`(`shared/assets/card-thumbs.js`)는 `tools/deploy/make_card_thumbs.py` 가 써요 | 원본 이름과 같아요(`<캐릭터>` · `<캐릭터>-목록`) |
 | `Skin` / `SkinThumb` | 스킨 그림 / 목록용 작은 그림(`SKIN_TH`) | `<캐릭터>-<스킨 이름>` |
 | `Skill` | 스킬 아이콘(`skillIcons`) | `<캐릭터>-<일반·바이레일·울티메이트·지원·도시·특성·패시브1·2>-<스킬 이름>` |
 | `Material` | 육성 재료(`growth.*.mats[].img`) | `<재료 이름>` |
