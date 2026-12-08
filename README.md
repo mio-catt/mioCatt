@@ -99,4 +99,4 @@ BACKUP_PASSPHRASE=… python3 tools/backup/backup_crypto.py verify character-sit
 새로 만든 백업에는 원본 커밋·생성 시각·캐릭터/영상 수·체크섬이 같이 기록돼요. 영상 자동 반영은 평문(`characters.json`)만 갱신하므로, 백업은 필요할 때 다시 만들어 주세요(`enc`). 비밀번호를 잃어버리면 이 사본은 열 수 없어요.
 
 ## 알려진 한계 · 앞으로 할 일
-이슈 #2 의 77개 항목 가운데 큰 구조 변경(카탈로그 읽기 계약의 화면 연결, 갤러리 가상 목록, 데이터 모델 재설계 등)은 아직 하지 않았어요. 항목별 반영·일부·보류와 그 사유는 `docs/issue-2-status.md` 에 있어요.
+이슈 #2 의 77개 항목 가운데 큰 구조 변경(카탈로그 읽기 계약의 화면 연결, 갤러리 가상 목록, 데이터 모델 재설계 등)은 아직 하지 않았어요. 항목별 반영·일부·보류와 그 사유는 `docs/issue-2-status.md` 에 있어요. 화면별 첫 로딩 전송량의 전후 비교와 측정 방법(`python3 tools/deploy/measure_load.py`)은 `docs/performance.md` 에 있어요.
