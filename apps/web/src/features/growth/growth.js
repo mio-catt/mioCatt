@@ -59,7 +59,7 @@
     if (k === 'ark') {
       var SA = gwState(k, g), pk = Array.isArray(g.picks) && g.picks.length ? g.picks : [{}, {}];
       return '<div class="gw-two"><div class="gw-card"><h4>아크 강화' + (g.rec ? '<em>권장 레벨 ' + esc(String(g.rec)) + '</em>' : '') + '</h4><div class="gw-ah">' + gwIc(g.img, ' lg') + gwCtl(k, SA) + '</div></div>' +
-        '<div class="gw-card"><h4>아크 추천</h4><ul class="gw-pk">' + pk.map(function (x) { x = x || {}; return '<li>' + gwIc(x.img, ' lg') + '<span><b>' + esc(String(x.name || '준비 중')) + '</b>' + (x.tag ? '<em>' + esc(String(x.tag)) + '</em>' : '') + '</span></li>'; }).join('') + '</ul></div></div>' + gwCost(g, SA, gwDef([3, 1, 1, 1]));
+        '<div class="gw-card"><h4>아크 추천</h4><ul class="gw-pk">' + pk.map(function (x) { x = x || {}; return '<li>' + gwIc(x.img, ' lg') + '<span><b>' + esc(String(x.name || '준비 중')) + '</b>' + (x.tag ? '<em>' + esc(String(x.tag)) + '</em>' : '') + '</span></li>'; }).join('') + '</ul></div></div>' + gwCost(g, SA, gwDef([3, 3, 3, 1]));
     }
     if (k === 'skill') {
       var nd = Array.isArray(g.nodes) && g.nodes.length ? g.nodes : [{}, {}, {}, {}];

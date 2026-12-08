@@ -936,28 +936,44 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 161
+              "count": 365
             }
           ],
           [
+            {
+              "name": "나선형 선율 조각",
+              "img": "/_blob/6000d6000bc5b7d95b358973510965cc",
+              "count": 11
+            },
+            {
+              "name": "나선형 선율 소절",
+              "img": "/_blob/4d96c1d741c61c3cf350402ceeeb619c",
+              "count": 15
+            },
             {
               "name": "나선형 선율 합주",
               "img": "/_blob/6125c834356d2af0b31c6e63491a3277",
-              "count": 12
+              "count": 15
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 603000
+              "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.68 → 80"
+        "basis": "아크 Lv.1 → 80"
       },
       "skill": {
         "mats": [
@@ -970,7 +986,7 @@
             {
               "name": "비둘기의 날갯짓",
               "img": "/_blob/284157afd1453f52be22ff1f3c32dbf1",
-              "count": 42
+              "count": 40
             },
             {
               "name": "「올리브 가지」",
@@ -981,8 +997,7 @@
           [
             {
               "name": "착한 강아지 도장",
-              "img": "/_blob/a49940aed18bdba5626442aa821c115a",
-              "count": 33
+              "img": "/_blob/a49940aed18bdba5626442aa821c115a"
             }
           ],
           [
@@ -1004,7 +1019,7 @@
           ],
           [
             {
-              "count": 1778000
+              "count": 1748000
             }
           ]
         ],
@@ -2495,28 +2510,44 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 161
+              "count": 365
             }
           ],
           [
+            {
+              "name": "나선형 선율 조각",
+              "img": "/_blob/6000d6000bc5b7d95b358973510965cc",
+              "count": 11
+            },
+            {
+              "name": "나선형 선율 소절",
+              "img": "/_blob/4d96c1d741c61c3cf350402ceeeb619c",
+              "count": 15
+            },
             {
               "name": "나선형 선율 합주",
               "img": "/_blob/6125c834356d2af0b31c6e63491a3277",
-              "count": 12
+              "count": 15
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 603000
+              "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.68 → 80"
+        "basis": "아크 Lv.1 → 80"
       },
       "skill": {
         "mats": [
@@ -2529,7 +2560,7 @@
             {
               "name": "장교의 신중함",
               "img": "/_blob/12ee51efda1a3fa9f44e5072d0717a6d",
-              "count": 42
+              "count": 40
             },
             {
               "name": "「백장미」",
@@ -2540,8 +2571,7 @@
           [
             {
               "name": "착한 강아지 도장",
-              "img": "/_blob/a49940aed18bdba5626442aa821c115a",
-              "count": 33
+              "img": "/_blob/a49940aed18bdba5626442aa821c115a"
             }
           ],
           [
@@ -2563,7 +2593,7 @@
           ],
           [
             {
-              "count": 1778000
+              "count": 1748000
             }
           ]
         ],
@@ -3655,28 +3685,44 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 161
+              "count": 365
             }
           ],
           [
+            {
+              "name": "무미 냉디저트",
+              "img": "/_blob/cbed47dce8227acec2e252f95f329e46",
+              "count": 11
+            },
+            {
+              "name": "오리지널 냉디저트",
+              "img": "/_blob/e28dd3d3586d0e4465b6fef4bfb6c99a",
+              "count": 15
+            },
             {
               "name": "스페셜 냉디저트",
               "img": "/_blob/52e83e59fc5a6152d08737d9e1ed1d0f",
-              "count": 12
+              "count": 15
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 603000
+              "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.68 → 80"
+        "basis": "아크 Lv.1 → 80"
       },
       "skill": {
         "mats": [
@@ -3689,7 +3735,7 @@
             {
               "name": "익숙한 권태",
               "img": "/_blob/8dc2e156833882b26ea7fecb2bf775f6",
-              "count": 42
+              "count": 40
             },
             {
               "name": "「검은 모자」",
@@ -3700,8 +3746,7 @@
           [
             {
               "name": "착한 강아지 도장",
-              "img": "/_blob/a49940aed18bdba5626442aa821c115a",
-              "count": 33
+              "img": "/_blob/a49940aed18bdba5626442aa821c115a"
             }
           ],
           [
@@ -3723,7 +3768,7 @@
           ],
           [
             {
-              "count": 1778000
+              "count": 1748000
             }
           ]
         ],
@@ -4810,28 +4855,44 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 161
+              "count": 365
             }
           ],
           [
+            {
+              "name": "리퀴드 드림 샘플 키트",
+              "img": "/_blob/9faebe36572d728ce801291649cc28ef",
+              "count": 11
+            },
+            {
+              "name": "리퀴드 드림 여행 키트",
+              "img": "/_blob/2b0e1ea5807f9e0c4d165b5d0c65e210",
+              "count": 15
+            },
             {
               "name": "리퀴드 드림 캔",
               "img": "/_blob/1a7804a04d5cb5eb6ba6a01b630332ad",
-              "count": 12
+              "count": 15
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 603000
+              "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.68 → 80"
+        "basis": "아크 Lv.1 → 80"
       },
       "skill": {
         "mats": [
@@ -4844,7 +4905,7 @@
             {
               "name": "떠도는 속삭임",
               "img": "/_blob/a67afeac09dc5fd1290785aded6020d2",
-              "count": 42
+              "count": 40
             },
             {
               "name": "「제2의 자아」",
@@ -4855,8 +4916,7 @@
           [
             {
               "name": "휘날리는 드레스 자락",
-              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c",
-              "count": 33
+              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c"
             }
           ],
           [
@@ -4878,7 +4938,7 @@
           ],
           [
             {
-              "count": 1778000
+              "count": 1748000
             }
           ]
         ],
@@ -6486,28 +6546,44 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 161
+              "count": 365
             }
           ],
           [
+            {
+              "name": "철 사과씨",
+              "img": "/_blob/59b70bc56b88468c02b3d4887d5f11c7",
+              "count": 11
+            },
+            {
+              "name": "은 사과씨",
+              "img": "/_blob/65feb81f7813d80140298634ea74a295",
+              "count": 15
+            },
             {
               "name": "금 사과씨",
               "img": "/_blob/058fba27b3a6c19d1b8d2c6aba2543e4",
-              "count": 12
+              "count": 15
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 603000
+              "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.68 → 80"
+        "basis": "아크 Lv.1 → 80"
       },
       "skill": {
         "mats": [
@@ -6520,7 +6596,7 @@
             {
               "name": "떠도는 속삭임",
               "img": "/_blob/a67afeac09dc5fd1290785aded6020d2",
-              "count": 42
+              "count": 40
             },
             {
               "name": "「제2의 자아」",
@@ -6531,8 +6607,7 @@
           [
             {
               "name": "휘날리는 드레스 자락",
-              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c",
-              "count": 33
+              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c"
             }
           ],
           [
@@ -6554,7 +6629,7 @@
           ],
           [
             {
-              "count": 1778000
+              "count": 1748000
             }
           ]
         ],
@@ -7885,28 +7960,44 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 161
+              "count": 365
             }
           ],
           [
+            {
+              "name": "무미 냉디저트",
+              "img": "/_blob/cbed47dce8227acec2e252f95f329e46",
+              "count": 11
+            },
+            {
+              "name": "오리지널 냉디저트",
+              "img": "/_blob/e28dd3d3586d0e4465b6fef4bfb6c99a",
+              "count": 15
+            },
             {
               "name": "스페셜 냉디저트",
               "img": "/_blob/52e83e59fc5a6152d08737d9e1ed1d0f",
-              "count": 12
+              "count": 15
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 603000
+              "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.68 → 80"
+        "basis": "아크 Lv.1 → 80"
       },
       "skill": {
         "mats": [
@@ -7919,7 +8010,7 @@
             {
               "name": "믿음의 공명",
               "img": "/_blob/6cde7547d1f103d172bfccee5034a892",
-              "count": 42
+              "count": 40
             },
             {
               "name": "「두근대는 밤」",
@@ -7930,8 +8021,7 @@
           [
             {
               "name": "휘날리는 드레스 자락",
-              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c",
-              "count": 33
+              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c"
             }
           ],
           [
@@ -7953,7 +8043,7 @@
           ],
           [
             {
-              "count": 1778000
+              "count": 1748000
             }
           ]
         ],
@@ -9195,28 +9285,44 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 161
+              "count": 365
             }
           ],
           [
+            {
+              "name": "입문자 드라마 코어",
+              "img": "/_blob/e650f135a56cfbe57bf4cf196116ec16",
+              "count": 11
+            },
+            {
+              "name": "마스터 드라마 코어",
+              "img": "/_blob/a93669335b44860a8a9804e64686c9b6",
+              "count": 15
+            },
             {
               "name": "콜렉터 드라마 코어",
               "img": "/_blob/6ae7e4155825e97e284c93239c690a62",
-              "count": 12
+              "count": 15
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 603000
+              "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.68 → 80"
+        "basis": "아크 Lv.1 → 80"
       },
       "skill": {
         "mats": [
@@ -9229,7 +9335,7 @@
             {
               "name": "익숙한 권태",
               "img": "/_blob/8dc2e156833882b26ea7fecb2bf775f6",
-              "count": 42
+              "count": 40
             },
             {
               "name": "「검은 모자」",
@@ -9240,8 +9346,7 @@
           [
             {
               "name": "착한 강아지 도장",
-              "img": "/_blob/a49940aed18bdba5626442aa821c115a",
-              "count": 33
+              "img": "/_blob/a49940aed18bdba5626442aa821c115a"
             }
           ],
           [
@@ -9263,7 +9368,7 @@
           ],
           [
             {
-              "count": 1778000
+              "count": 1748000
             }
           ]
         ],
@@ -10391,28 +10496,44 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 161
+              "count": 365
             }
           ],
           [
+            {
+              "name": "입문자 드라마 코어",
+              "img": "/_blob/e650f135a56cfbe57bf4cf196116ec16",
+              "count": 11
+            },
+            {
+              "name": "마스터 드라마 코어",
+              "img": "/_blob/a93669335b44860a8a9804e64686c9b6",
+              "count": 15
+            },
             {
               "name": "콜렉터 드라마 코어",
               "img": "/_blob/6ae7e4155825e97e284c93239c690a62",
-              "count": 12
+              "count": 15
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 603000
+              "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.68 → 80"
+        "basis": "아크 Lv.1 → 80"
       },
       "skill": {
         "mats": [
@@ -10425,7 +10546,7 @@
             {
               "name": "장교의 신중함",
               "img": "/_blob/12ee51efda1a3fa9f44e5072d0717a6d",
-              "count": 42
+              "count": 40
             },
             {
               "name": "「백장미」",
@@ -10436,8 +10557,7 @@
           [
             {
               "name": "착한 강아지 도장",
-              "img": "/_blob/a49940aed18bdba5626442aa821c115a",
-              "count": 33
+              "img": "/_blob/a49940aed18bdba5626442aa821c115a"
             }
           ],
           [
@@ -10459,7 +10579,7 @@
           ],
           [
             {
-              "count": 1778000
+              "count": 1748000
             }
           ]
         ],
@@ -11646,28 +11766,44 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 161
+              "count": 365
             }
           ],
           [
+            {
+              "name": "리퀴드 드림 샘플 키트",
+              "img": "/_blob/9faebe36572d728ce801291649cc28ef",
+              "count": 11
+            },
+            {
+              "name": "리퀴드 드림 여행 키트",
+              "img": "/_blob/2b0e1ea5807f9e0c4d165b5d0c65e210",
+              "count": 15
+            },
             {
               "name": "리퀴드 드림 캔",
               "img": "/_blob/1a7804a04d5cb5eb6ba6a01b630332ad",
-              "count": 12
+              "count": 15
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 603000
+              "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.68 → 80"
+        "basis": "아크 Lv.1 → 80"
       },
       "skill": {
         "mats": [
@@ -11680,7 +11816,7 @@
             {
               "name": "믿음의 공명",
               "img": "/_blob/6cde7547d1f103d172bfccee5034a892",
-              "count": 42
+              "count": 40
             },
             {
               "name": "「두근대는 밤」",
@@ -11691,8 +11827,7 @@
           [
             {
               "name": "착한 강아지 도장",
-              "img": "/_blob/a49940aed18bdba5626442aa821c115a",
-              "count": 33
+              "img": "/_blob/a49940aed18bdba5626442aa821c115a"
             }
           ],
           [
@@ -11714,7 +11849,7 @@
           ],
           [
             {
-              "count": 1778000
+              "count": 1748000
             }
           ]
         ],
@@ -12901,28 +13036,44 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 161
+              "count": 365
             }
           ],
           [
+            {
+              "name": "리퀴드 드림 샘플 키트",
+              "img": "/_blob/9faebe36572d728ce801291649cc28ef",
+              "count": 11
+            },
+            {
+              "name": "리퀴드 드림 여행 키트",
+              "img": "/_blob/2b0e1ea5807f9e0c4d165b5d0c65e210",
+              "count": 15
+            },
             {
               "name": "리퀴드 드림 캔",
               "img": "/_blob/1a7804a04d5cb5eb6ba6a01b630332ad",
-              "count": 12
+              "count": 15
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 603000
+              "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.68 → 80"
+        "basis": "아크 Lv.1 → 80"
       },
       "skill": {
         "mats": [
@@ -12935,7 +13086,7 @@
             {
               "name": "비둘기의 날갯짓",
               "img": "/_blob/284157afd1453f52be22ff1f3c32dbf1",
-              "count": 42
+              "count": 40
             },
             {
               "name": "「올리브 가지」",
@@ -12946,8 +13097,7 @@
           [
             {
               "name": "착한 강아지 도장",
-              "img": "/_blob/a49940aed18bdba5626442aa821c115a",
-              "count": 33
+              "img": "/_blob/a49940aed18bdba5626442aa821c115a"
             }
           ],
           [
@@ -12969,7 +13119,7 @@
           ],
           [
             {
-              "count": 1778000
+              "count": 1748000
             }
           ]
         ],
@@ -14306,28 +14456,44 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 161
+              "count": 365
             }
           ],
           [
+            {
+              "name": "입문자 드라마 코어",
+              "img": "/_blob/e650f135a56cfbe57bf4cf196116ec16",
+              "count": 11
+            },
+            {
+              "name": "마스터 드라마 코어",
+              "img": "/_blob/a93669335b44860a8a9804e64686c9b6",
+              "count": 15
+            },
             {
               "name": "콜렉터 드라마 코어",
               "img": "/_blob/6ae7e4155825e97e284c93239c690a62",
-              "count": 12
+              "count": 15
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 603000
+              "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.68 → 80"
+        "basis": "아크 Lv.1 → 80"
       },
       "skill": {
         "mats": [
@@ -14340,7 +14506,7 @@
             {
               "name": "비둘기의 날갯짓",
               "img": "/_blob/284157afd1453f52be22ff1f3c32dbf1",
-              "count": 42
+              "count": 40
             },
             {
               "name": "「올리브 가지」",
@@ -14351,8 +14517,7 @@
           [
             {
               "name": "휘날리는 드레스 자락",
-              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c",
-              "count": 33
+              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c"
             }
           ],
           [
@@ -14374,7 +14539,7 @@
           ],
           [
             {
-              "count": 1778000
+              "count": 1748000
             }
           ]
         ],
@@ -15355,28 +15520,44 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 161
+              "count": 365
             }
           ],
           [
+            {
+              "name": "입문자 드라마 코어",
+              "img": "/_blob/e650f135a56cfbe57bf4cf196116ec16",
+              "count": 11
+            },
+            {
+              "name": "마스터 드라마 코어",
+              "img": "/_blob/a93669335b44860a8a9804e64686c9b6",
+              "count": 15
+            },
             {
               "name": "콜렉터 드라마 코어",
               "img": "/_blob/6ae7e4155825e97e284c93239c690a62",
-              "count": 12
+              "count": 15
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 603000
+              "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.68 → 80"
+        "basis": "아크 Lv.1 → 80"
       },
       "skill": {
         "mats": [
@@ -15389,7 +15570,7 @@
             {
               "name": "비둘기의 날갯짓",
               "img": "/_blob/284157afd1453f52be22ff1f3c32dbf1",
-              "count": 42
+              "count": 40
             },
             {
               "name": "「올리브 가지」",
@@ -15400,8 +15581,7 @@
           [
             {
               "name": "착한 강아지 도장",
-              "img": "/_blob/a49940aed18bdba5626442aa821c115a",
-              "count": 33
+              "img": "/_blob/a49940aed18bdba5626442aa821c115a"
             }
           ],
           [
@@ -15423,7 +15603,7 @@
           ],
           [
             {
-              "count": 1778000
+              "count": 1748000
             }
           ]
         ],
@@ -16485,28 +16665,44 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 161
+              "count": 365
             }
           ],
           [
+            {
+              "name": "무미 냉디저트",
+              "img": "/_blob/cbed47dce8227acec2e252f95f329e46",
+              "count": 11
+            },
+            {
+              "name": "오리지널 냉디저트",
+              "img": "/_blob/e28dd3d3586d0e4465b6fef4bfb6c99a",
+              "count": 15
+            },
             {
               "name": "스페셜 냉디저트",
               "img": "/_blob/52e83e59fc5a6152d08737d9e1ed1d0f",
-              "count": 12
+              "count": 15
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 603000
+              "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.68 → 80"
+        "basis": "아크 Lv.1 → 80"
       },
       "skill": {
         "mats": [
@@ -16519,7 +16715,7 @@
             {
               "name": "익숙한 권태",
               "img": "/_blob/8dc2e156833882b26ea7fecb2bf775f6",
-              "count": 42
+              "count": 40
             },
             {
               "name": "「검은 모자」",
@@ -16530,8 +16726,7 @@
           [
             {
               "name": "휘날리는 드레스 자락",
-              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c",
-              "count": 33
+              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c"
             }
           ],
           [
@@ -16553,7 +16748,7 @@
           ],
           [
             {
-              "count": 1778000
+              "count": 1748000
             }
           ]
         ],
@@ -17771,28 +17966,44 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 161
+              "count": 365
             }
           ],
           [
+            {
+              "name": "리퀴드 드림 샘플 키트",
+              "img": "/_blob/9faebe36572d728ce801291649cc28ef",
+              "count": 11
+            },
+            {
+              "name": "리퀴드 드림 여행 키트",
+              "img": "/_blob/2b0e1ea5807f9e0c4d165b5d0c65e210",
+              "count": 15
+            },
             {
               "name": "리퀴드 드림 캔",
               "img": "/_blob/1a7804a04d5cb5eb6ba6a01b630332ad",
-              "count": 12
+              "count": 15
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 603000
+              "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.68 → 80"
+        "basis": "아크 Lv.1 → 80"
       },
       "skill": {
         "mats": [
@@ -17805,7 +18016,7 @@
             {
               "name": "장교의 신중함",
               "img": "/_blob/12ee51efda1a3fa9f44e5072d0717a6d",
-              "count": 42
+              "count": 40
             },
             {
               "name": "「백장미」",
@@ -17816,8 +18027,7 @@
           [
             {
               "name": "착한 강아지 도장",
-              "img": "/_blob/a49940aed18bdba5626442aa821c115a",
-              "count": 33
+              "img": "/_blob/a49940aed18bdba5626442aa821c115a"
             }
           ],
           [
@@ -17839,7 +18049,7 @@
           ],
           [
             {
-              "count": 1778000
+              "count": 1748000
             }
           ]
         ],
@@ -18901,28 +19111,44 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 161
+              "count": 365
             }
           ],
           [
+            {
+              "name": "나선형 선율 조각",
+              "img": "/_blob/6000d6000bc5b7d95b358973510965cc",
+              "count": 11
+            },
+            {
+              "name": "나선형 선율 소절",
+              "img": "/_blob/4d96c1d741c61c3cf350402ceeeb619c",
+              "count": 15
+            },
             {
               "name": "나선형 선율 합주",
               "img": "/_blob/6125c834356d2af0b31c6e63491a3277",
-              "count": 12
+              "count": 15
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 603000
+              "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.68 → 80"
+        "basis": "아크 Lv.1 → 80"
       },
       "skill": {
         "mats": [
@@ -18935,7 +19161,7 @@
             {
               "name": "믿음의 공명",
               "img": "/_blob/6cde7547d1f103d172bfccee5034a892",
-              "count": 42
+              "count": 40
             },
             {
               "name": "「두근대는 밤」",
@@ -18946,8 +19172,7 @@
           [
             {
               "name": "휘날리는 드레스 자락",
-              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c",
-              "count": 33
+              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c"
             }
           ],
           [
@@ -18969,7 +19194,7 @@
           ],
           [
             {
-              "count": 1778000
+              "count": 1748000
             }
           ]
         ],
@@ -20030,28 +20255,44 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 161
+              "count": 365
             }
           ],
           [
+            {
+              "name": "나선형 선율 조각",
+              "img": "/_blob/6000d6000bc5b7d95b358973510965cc",
+              "count": 11
+            },
+            {
+              "name": "나선형 선율 소절",
+              "img": "/_blob/4d96c1d741c61c3cf350402ceeeb619c",
+              "count": 15
+            },
             {
               "name": "나선형 선율 합주",
               "img": "/_blob/6125c834356d2af0b31c6e63491a3277",
-              "count": 12
+              "count": 15
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 603000
+              "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.68 → 80"
+        "basis": "아크 Lv.1 → 80"
       },
       "skill": {
         "mats": [
@@ -20064,7 +20305,7 @@
             {
               "name": "떠도는 속삭임",
               "img": "/_blob/a67afeac09dc5fd1290785aded6020d2",
-              "count": 42
+              "count": 40
             },
             {
               "name": "「제2의 자아」",
@@ -20075,8 +20316,7 @@
           [
             {
               "name": "휘날리는 드레스 자락",
-              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c",
-              "count": 33
+              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c"
             }
           ],
           [
@@ -20098,7 +20338,7 @@
           ],
           [
             {
-              "count": 1778000
+              "count": 1748000
             }
           ]
         ],
@@ -21324,7 +21564,7 @@
             {
               "name": "믿음의 공명",
               "img": "/_blob/6cde7547d1f103d172bfccee5034a892",
-              "count": 42
+              "count": 40
             },
             {
               "name": "「두근대는 밤」",
@@ -21335,8 +21575,7 @@
           [
             {
               "name": "기억의 영속성",
-              "img": "/_blob/c484311fcc4a8fed828c992dc74a70a0",
-              "count": 33
+              "img": "/_blob/c484311fcc4a8fed828c992dc74a70a0"
             }
           ],
           [
@@ -21358,7 +21597,7 @@
           ],
           [
             {
-              "count": 1778000
+              "count": 1748000
             }
           ]
         ],
@@ -21407,26 +21646,38 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 161
+              "count": 365
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 603000
+              "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.68 → 80"
+        "basis": "아크 Lv.1 → 80"
       }
     }
   },
@@ -22888,7 +23139,7 @@
             {
               "name": "비둘기의 날갯짓",
               "img": "/_blob/284157afd1453f52be22ff1f3c32dbf1",
-              "count": 42
+              "count": 40
             },
             {
               "name": "「올리브 가지」",
@@ -22899,8 +23150,7 @@
           [
             {
               "name": "휘날리는 드레스 자락",
-              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c",
-              "count": 33
+              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c"
             }
           ],
           [
@@ -22922,7 +23172,7 @@
           ],
           [
             {
-              "count": 1778000
+              "count": 1748000
             }
           ]
         ],
@@ -22973,26 +23223,38 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 161
+              "count": 365
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 603000
+              "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.68 → 80"
+        "basis": "아크 Lv.1 → 80"
       }
     }
   },
@@ -24447,7 +24709,7 @@
             {
               "name": "장교의 신중함",
               "img": "/_blob/12ee51efda1a3fa9f44e5072d0717a6d",
-              "count": 42
+              "count": 40
             },
             {
               "name": "「백장미」",
@@ -24458,8 +24720,7 @@
           [
             {
               "name": "착한 강아지 도장",
-              "img": "/_blob/a49940aed18bdba5626442aa821c115a",
-              "count": 33
+              "img": "/_blob/a49940aed18bdba5626442aa821c115a"
             }
           ],
           [
@@ -24481,7 +24742,7 @@
           ],
           [
             {
-              "count": 1778000
+              "count": 1748000
             }
           ]
         ],
@@ -24528,26 +24789,38 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 161
+              "count": 365
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 603000
+              "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.68 → 80"
+        "basis": "아크 Lv.1 → 80"
       }
     }
   },
@@ -26064,7 +26337,7 @@
             {
               "name": "비둘기의 날갯짓",
               "img": "/_blob/284157afd1453f52be22ff1f3c32dbf1",
-              "count": 42
+              "count": 40
             },
             {
               "name": "「올리브 가지」",
@@ -26075,8 +26348,7 @@
           [
             {
               "name": "속 빈 꽃씨",
-              "img": "/_blob/7256af48ed177d42fa3c646cc6108f81",
-              "count": 33
+              "img": "/_blob/7256af48ed177d42fa3c646cc6108f81"
             }
           ],
           [
@@ -26098,7 +26370,7 @@
           ],
           [
             {
-              "count": 1778000
+              "count": 1748000
             }
           ]
         ],
@@ -26147,26 +26419,38 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 161
+              "count": 365
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 603000
+              "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.68 → 80"
+        "basis": "아크 Lv.1 → 80"
       }
     }
   },
@@ -27479,7 +27763,7 @@
             {
               "name": "믿음의 공명",
               "img": "/_blob/6cde7547d1f103d172bfccee5034a892",
-              "count": 42
+              "count": 40
             },
             {
               "name": "「두근대는 밤」",
@@ -27490,8 +27774,7 @@
           [
             {
               "name": "착한 강아지 도장",
-              "img": "/_blob/a49940aed18bdba5626442aa821c115a",
-              "count": 33
+              "img": "/_blob/a49940aed18bdba5626442aa821c115a"
             }
           ],
           [
@@ -27513,7 +27796,7 @@
           ],
           [
             {
-              "count": 1778000
+              "count": 1748000
             }
           ]
         ],
@@ -27563,26 +27846,38 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 161
+              "count": 365
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 603000
+              "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.68 → 80"
+        "basis": "아크 Lv.1 → 80"
       }
     }
   },
@@ -29079,7 +29374,7 @@
             {
               "name": "떠도는 속삭임",
               "img": "/_blob/a67afeac09dc5fd1290785aded6020d2",
-              "count": 42
+              "count": 40
             },
             {
               "name": "「제2의 자아」",
@@ -29090,8 +29385,7 @@
           [
             {
               "name": "기억의 영속성",
-              "img": "/_blob/c484311fcc4a8fed828c992dc74a70a0",
-              "count": 33
+              "img": "/_blob/c484311fcc4a8fed828c992dc74a70a0"
             }
           ],
           [
@@ -29113,7 +29407,7 @@
           ],
           [
             {
-              "count": 1778000
+              "count": 1748000
             }
           ]
         ],
@@ -29162,26 +29456,38 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 161
+              "count": 365
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 603000
+              "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.68 → 80"
+        "basis": "아크 Lv.1 → 80"
       }
     }
   },
@@ -30677,7 +30983,7 @@
             {
               "name": "익숙한 권태",
               "img": "/_blob/8dc2e156833882b26ea7fecb2bf775f6",
-              "count": 42
+              "count": 40
             },
             {
               "name": "「검은 모자」",
@@ -30688,8 +30994,7 @@
           [
             {
               "name": "기억의 영속성",
-              "img": "/_blob/c484311fcc4a8fed828c992dc74a70a0",
-              "count": 33
+              "img": "/_blob/c484311fcc4a8fed828c992dc74a70a0"
             }
           ],
           [
@@ -30711,7 +31016,7 @@
           ],
           [
             {
-              "count": 1778000
+              "count": 1748000
             }
           ]
         ],
@@ -30760,26 +31065,38 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 161
+              "count": 365
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 603000
+              "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.68 → 80"
+        "basis": "아크 Lv.1 → 80"
       }
     }
   },
@@ -32140,7 +32457,7 @@
             {
               "name": "장교의 신중함",
               "img": "/_blob/12ee51efda1a3fa9f44e5072d0717a6d",
-              "count": 42
+              "count": 40
             },
             {
               "name": "「백장미」",
@@ -32151,8 +32468,7 @@
           [
             {
               "name": "휘날리는 드레스 자락",
-              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c",
-              "count": 33
+              "img": "/_blob/fa84cbb1b3f94ebb4ecb3596ec05683c"
             }
           ],
           [
@@ -32174,7 +32490,7 @@
           ],
           [
             {
-              "count": 1778000
+              "count": 1748000
             }
           ]
         ],
@@ -32224,26 +32540,38 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 161
+              "count": 365
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 603000
+              "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.68 → 80"
+        "basis": "아크 Lv.1 → 80"
       }
     }
   },
@@ -33104,28 +33432,44 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 161
+              "count": 365
             }
           ],
           [
+            {
+              "name": "철 사과씨",
+              "img": "/_blob/59b70bc56b88468c02b3d4887d5f11c7",
+              "count": 11
+            },
+            {
+              "name": "은 사과씨",
+              "img": "/_blob/65feb81f7813d80140298634ea74a295",
+              "count": 15
+            },
             {
               "name": "금 사과씨",
               "img": "/_blob/058fba27b3a6c19d1b8d2c6aba2543e4",
-              "count": 12
+              "count": 15
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 603000
+              "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.68 → 80"
+        "basis": "아크 Lv.1 → 80"
       },
       "skill": {
         "mats": [
@@ -34157,7 +34501,7 @@
             {
               "name": "떠도는 속삭임",
               "img": "/_blob/a67afeac09dc5fd1290785aded6020d2",
-              "count": 42
+              "count": 40
             },
             {
               "name": "「제2의 자아」",
@@ -34168,8 +34512,7 @@
           [
             {
               "name": "속 빈 꽃씨",
-              "img": "/_blob/7256af48ed177d42fa3c646cc6108f81",
-              "count": 33
+              "img": "/_blob/7256af48ed177d42fa3c646cc6108f81"
             }
           ],
           [
@@ -34191,7 +34534,7 @@
           ],
           [
             {
-              "count": 1778000
+              "count": 1748000
             }
           ]
         ],
@@ -34241,26 +34584,38 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 161
+              "count": 365
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 12
+              "count": 11
+            },
+            {
+              "count": 15
+            },
+            {
+              "count": 15
             }
           ],
           [
             {
-              "count": 603000
+              "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.68 → 80"
+        "basis": "아크 Lv.1 → 80"
       }
     }
   }

@@ -66,7 +66,7 @@ test('이미지 주소가 안전하지 않으면(http://) 그리지 않고 임�
   assert.doesNotMatch(panel(h, 'skill'), /<img class="gw-ic" src="http/);
 });
 
-test('레벨·아크 탭: 첫 줄에 3단계 아이콘과 이름, 나머지 칸은 임시 아이콘(레벨 3·1·3·1, 아크 3·1·1·1)', () => {
+test('레벨·아크 탭: 첫 줄에 3단계 아이콘과 이름, 나머지 칸은 임시 아이콘(줄·칸 수는 mats 가 정한다)', () => {
   const T = (a, b, c) => [{ name: a, img: ID(a.length) }, { name: b, img: ID(b.length + 10) }, { name: c, img: ID(c.length + 20) }];
   const g = {
     level: { mats: [T('라이징 헌터 가이드', '베테랑 헌터 가이드', '특급 헌터 가이드'), [{}], [{}, {}, {}], [{}]] },
@@ -121,4 +121,12 @@ test('필요한 재료: basis 가 있으면 제목 오른쪽에 "… 기준"으�
   const h = ctx.matsHtml({ id: 'p01', name: 'a', growth: { ark: { basis: '아크 Lv.68 → 80', mats: [[{}]] }, skill: { mats: [[{}]] } } });
   assert.ok(panel(h, 'ark').includes('아크 Lv.68 → 80 기준'));
   assert.ok(panel(h, 'skill').includes('<h4>필요한 재료</h4>'), 'basis 가 없는 탭은 그대로');
+});
+
+test('자료가 없는 탭의 필요한 재료 기본 칸은 게임 화면 모양(레벨·이능력 3·1·3·1, 아크 3·3·3·1)', () => {
+  const h = ctx.matsHtml({ id: 'p10', name: '치즈', growth: { console: { main: ['a'] } } });
+  const cnt = k => (panel(h, k).match(/<span class="gw-it"/g) || []).length;
+  assert.equal(cnt('level'), 3 + 1 + 3 + 1);
+  assert.equal(cnt('skill'), 3 + 1 + 3 + 1);
+  assert.equal(cnt('ark'), 3 + 3 + 3 + 1);
 });
