@@ -7,7 +7,7 @@
   //   console: { rec:{name, imgs:[…]}, main:['공격력%',…], sub:['치명 확률',…], mats:[…] }
   // }
   //  · 레벨·아크 탭의 '필요한 재료'는 **최대 레벨(min → max, 보통 Lv.1 → 80)까지 드는 재료**만 보여줘요 — 레벨을 고르는 버튼·입력·슬라이더는 없어요.
-  //  · 재료는 한 줄에 칸마다 [그림 · ×개수 · 작은 이름]으로 보여주고, 개수가 0 인 칸은 안 드는 재료라 숨겨요(묶음 사이는 가는 선). 모르는 칸 {} 은 임시 아이콘이에요.
+  //  · 재료는 한 줄에 칸마다 [그림 · ×개수 · 작은 이름]으로 보여주고, 개수가 0 인 칸은 안 드는 재료라 숨겨요(묶음마다 작은 타일, 한 줄에 들어가면 한 줄·모자라면 타일 단위로 자동 줄바꿈 — 가로 스크롤 없음). 모르는 칸 {} 은 임시 아이콘이에요.
   //  · calc: 'char'(레벨) · 'ark-s' · 'ark-a'(아크) 를 적으면(min 1 · max 80 일 때만) calculator.js 의 계산 모델로 수량을 만들고, 이름·아이콘·칸 배치는 mats 를 그대로 써요.
   //    계산 모델은 구간(현재→목표)도 계산할 수 있지만 화면은 min→max 하나만 써요. 추정값이 섞인 합계(S급 아크 등)에는 .gw-hint 안내가 붙어요.
   //  · cost[i] = (min+i)레벨 → (min+i+1)레벨에 드는 재료 목록 [ {id?,name,img,count,row?} ] — calc 가 없고 cost 가 있으면 min→max 구간을 합산해 보여줘요.
@@ -24,8 +24,8 @@
     var groups = rs.map(function (r) { return Array.isArray(r) ? r : (r && Array.isArray(r.items) ? r.items : []); }).map(function (its) {
       return its.filter(function (it) { return !(it && it.count != null && String(it.count).replace(/,/g, '') === '0'); }); // 개수가 0 인 칸은 안 드는 재료라 숨겨요
     }).filter(function (its) { return its.length; });
-    return '<div class="gw-card"><h4>필요한 재료' + (typeof basis === 'string' && basis.trim() ? '<em>' + esc(basis.trim()) + ' 기준</em>' : '') + '</h4><ul class="gw-rows">' + groups.map(function (its) { // 묶음(줄)은 한 줄 안에서 가는 선으로만 나눠요
-      return '<li class="gw-row">' + its.map(function (it) { it = it || {}; var nm = String(it.name || ''), has = it.count != null && it.count !== '';
+    return '<div class="gw-card"><h4>필요한 재료' + (typeof basis === 'string' && basis.trim() ? '<em>' + esc(basis.trim()) + ' 기준</em>' : '') + '</h4><ul class="gw-rows">' + groups.map(function (its) { // 묶음(경험치·드롭·돌파·코인)마다 작은 타일 — 한 줄에 다 들어가면 한 줄, 모자라면 타일 단위로 줄바꿈
+      return '<li class="gw-row" style="--n:' + its.length + '">' + its.map(function (it) { it = it || {}; var nm = String(it.name || ''), has = it.count != null && it.count !== '';
         return '<span class="gw-it" title="' + esc(nm) + '">' + gwIc(it.img) + (has ? '<b>×' + esc(gwN(it.count)) + '</b>' : '') + '<small>' + (nm ? esc(nm) : '—') + '</small></span>'; }).join('') + '</li>';
     }).join('') + '</ul></div>';
   }
@@ -69,11 +69,11 @@
     return all;
   }
   function gwCw(k, g) { return gwCost(g, gwFull(g), gwDef(k === 'ark' ? [3, 3, 3, 1] : [3, 1, 3, 1])); } // 최대 레벨까지의 '필요한 재료' 카드
-  var GW_ND = [['normal', '일반 공격'], ['bile', '바이레일 스킬'], ['ult', '울티메이트'], ['support', '서포트 스킬']]; // 이능력 강화 4종 — 스킬 탭과 같은 순서
+  var GW_ND = [['normal', '일반 공격', '평타'], ['bile', '바이레일 스킬', 'E'], ['ult', '울티메이트', 'Q'], ['support', '서포트 스킬', '서포트']]; // 이능력 강화 4종 — 스킬 탭과 같은 순서
   function gwObj(o) { return o && typeof o === 'object' ? o : {}; }
   function gwSkillNodes(c) { // 이능력 4종 칸을 그 캐릭터의 스킬 아이콘·이름으로(icons: c.skillIcons, 이름: c.skills)
     var ic = gwObj(c && c.skillIcons), sk = gwObj(c && c.skills);
-    return GW_ND.map(function (x) { var nm = gwObj(sk[x[0]]).name; return { name: nm ? x[1] + ' · ' + nm : x[1], img: ic[x[0]] || '', text: nm || x[1] }; }); // text = 아이콘 아래에 보일 글(스킬 이름, 이름이 없으면 일반 공격 같은 종류)
+    return GW_ND.map(function (x) { var nm = gwObj(sk[x[0]]).name; return { name: nm ? x[1] + ' · ' + nm : x[1], img: ic[x[0]] || '', text: nm || x[1], slot: x[2] }; }); // text = 아이콘 아래에 보일 글(스킬 이름, 이름이 없으면 일반 공격 같은 종류)
   }
   function gwPassives(c) { // 오른쪽 패시브 스킬 칸 — c.passives 의 이름과 c.skillIcons.ps0·ps1 아이콘
     var ic = gwObj(c && c.skillIcons), ps = Array.isArray(c && c.passives) ? c.passives : [];
@@ -88,8 +88,8 @@
     }
     if (k === 'skill') {
       var nd = Array.isArray(g.nodes) && g.nodes.length ? g.nodes : gwSkillNodes(c), pv = gwPassives(c);
-      return '<div class="gw-card"><h4>이능력 강화</h4><ul class="gw-nd">' + nd.map(function (x) { x = x || {}; return '<li title="' + esc(String(x.name || '')) + '">' + gwIc(x.img, ' lg') + '<small>' + esc(String(x.lv || x.text || x.name || '—')) + '</small></li>'; }).join('') +
-        (pv.length ? pv.map(function (x, i) { return '<li class="ps' + (i ? '' : ' lk') + '" title="' + esc(x.name) + '">' + gwIc(x.img, ' lg') + '<small>' + esc(x.name) + '</small></li>'; }).join('') // 패시브 스킬(캐릭터 자료가 있을 때)
+      return '<div class="gw-card"><h4>이능력 강화</h4><ul class="gw-nd">' + nd.map(function (x) { x = x || {}; return '<li title="' + esc(String(x.name || '')) + '">' + gwIc(x.img, ' lg') + (x.slot ? '<b class="gw-sl">' + esc(String(x.slot)) + '</b>' : '') + '<small>' + esc(String(x.lv || x.text || x.name || '—')) + '</small></li>'; }).join('') +
+        (pv.length ? pv.map(function (x, i) { return '<li class="ps' + (i ? '' : ' lk') + '" title="' + esc(x.name) + '">' + gwIc(x.img, ' lg') + '<b class="gw-sl">패시브</b><small>' + esc(x.name) + '</small></li>'; }).join('') // 패시브 스킬(캐릭터 자료가 있을 때)
           : '<li class="lk" aria-label="잠금"><span class="gw-ic lg ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.500" width="14" height="9.500" rx="2"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></svg></span><small>' + esc(String(g.locked || '돌파 레벨 ?')) + '</small></li>') + '</ul></div>' + gwRows(g.mats, gwDef([3, 1, 3, 1]), g.basis);
     }
     var rc = g.rec || {}; // 콘솔 탭은 추천 세트만 보여줘요(현재 세트 칸은 없앴어요 — 옛 데이터의 now 는 무시)

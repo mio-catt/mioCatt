@@ -24,7 +24,7 @@ test('이능력 탭: growth.skill.mats 의 아는 칸은 아이콘과 이름, �
     assert.ok(p.includes('<img class="gw-ic" src="' + ID(i) + '"'), n + ' 아이콘');
     assert.ok(p.includes('<small>' + n + '</small>'), n + ' 이름');
   }
-  assert.equal((p.match(/<li class="gw-row">/g) || []).length, 4, '줄 수는 mats 가 정한다');
+  assert.equal((p.match(/<li class="gw-row"/g) || []).length, 4, '줄 수는 mats 가 정한다');
   assert.equal((p.match(/class="gw-ic ph"/g) || []).length, 1 + 3 + 1, '모르는 칸(1·3·1)만 임시 아이콘(위쪽 이능력 노드 칸은 lg 라 따로 센다)');
   assert.equal((p.match(/<span class="gw-it"/g) || []).length, 3 + 1 + 3 + 1, '칸 수 3·1·3·1');
 });
@@ -194,6 +194,9 @@ test('이능력 강화 카드: 4칸은 캐릭터의 스킬 아이콘(원형 칸)
   assert.ok(top.includes('title="일반 공격 · 만점 수용술"') && top.includes('title="서포트 스킬 · 무적 회오리검"'));
   for (const n of ['만점 수용술', '무적 회오리검']) assert.ok(top.includes('<small>' + n + '</small>'), '아이콘 아래에는 "—/10" 대신 스킬 이름 ' + n);
   assert.ok(!top.includes('—/10'));
+  const slots = [...top.matchAll(/<b class="gw-sl">([^<]*)<\/b>/g)].map(m => m[1]);
+  assert.deepEqual(slots, ['평타', 'E', 'Q', '서포트', '패시브', '패시브'], '아이콘 아래 슬롯 이름: 평타·E·Q·서포트, 패시브 두 개');
+  assert.ok(top.includes('<b class="gw-sl">평타</b><small>만점 수용술</small>'), '슬롯 이름 바로 밑에 스킬 이름');
   assert.ok(top.includes('<li class="ps lk" title="변신! 슈퍼 민트!">') && top.includes('<small>퇴근! 빙고 시간!</small>'), '패시브 이름과 구분선(첫 패시브 앞)');
   assert.ok(!top.includes('돌파 레벨 ?') && !top.includes('aria-label="잠금"'), '패시브가 있으면 잠금 칸은 없다');
   const bare = panel(ctx.matsHtml({ id: 'p14', name: '민트', growth: { skill: SKILL } }), 'skill').split('<ul class="gw-nd">')[1].split('</ul>')[0];

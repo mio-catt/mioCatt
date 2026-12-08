@@ -1657,18 +1657,22 @@ input, select, textarea { font-size: max(16px, 1em); }
 .mats .gw-ic { flex: none; width: 44px; height: 44px; border-radius: 10px; background: #2a2b30; object-fit: contain; display: inline-grid; place-items: center; color: #8b93a6; }
 .mats .gw-ic.lg { width: 52px; height: 52px; border-radius: 12px; } .mats .gw-ic.ph svg { width: 55%; height: 55%; }
 .mats .gw-lv { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 1.25rem; font-variant-numeric: tabular-nums; } .mats .gw-lv span { color: #566072; } .mats .ph { opacity: .55; } .mats .gw-st li.ph { width: auto; height: auto; }
-/* 필요한 재료: 한 줄(넘치면 그 안에서만 가로 스크롤) — 칸마다 그림 · ×개수 · 작은 이름, 묶음(경험치 · 드롭 · 돌파 · 코인) 사이는 가는 선 */
-.mats .gw-rows { list-style: none; margin: 0; padding: 10px 6px; display: flex; flex-wrap: nowrap; overflow-x: auto; border-radius: 10px; background: #eceef2; border: 1px solid #d8dbe2; -webkit-overflow-scrolling: touch; }
-.mats .gw-row { display: flex; flex: 0 0 auto; gap: 4px; align-items: flex-start; padding: 0 8px; } .mats .gw-row + .gw-row { border-left: 1px solid #cdd1d9; }
+/* 필요한 재료: 가로 스크롤 없이 화면 너비에 맞춰 칸이 줄어들며 한 줄에 다 들어가면 무조건 한 줄, 정말 모자랄 때만 묶음(타일) 단위로 줄바꿈.
+   묶음(.gw-row, --n = 칸 수)은 flex-basis 0 + min-width:auto(= 안의 글·개수가 요구하는 최소 너비)라, 최소 너비 합이 넘칠 때만 줄을 바꿔요. 칸 그림은 칸 너비에 맞춰(최대 56px) 줄어요 */
+.mats .gw-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.mats .gw-row { display: flex; gap: 4px; align-items: flex-start; padding: 8px 6px; box-sizing: border-box; border-radius: 10px; background: #eceef2; border: 1px solid #d8dbe2; flex: var(--n, 1) 1 0; max-width: calc(var(--n, 1) * 88px + 14px); min-width: auto; }
+.mats .gw-it { display: flex; flex: 1 1 0; flex-direction: column; align-items: center; gap: 2px; min-width: auto; }
 /* 소재 그림(카드형 아이콘)은 임시 아이콘 칸의 어두운 바탕 없이 크게 — 투명 배경 그림이라 바탕이 있으면 작아 보여요 */
-.mats .gw-it img.gw-ic, :root[data-theme="dark"] .mats .gw-it img.gw-ic { width: 56px; height: 56px; border-radius: 0; background: none; }
-.mats .gw-it { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; width: 72px; }
-.mats .gw-it b { font-size: .84rem; font-weight: 800; color: #292d36; font-variant-numeric: tabular-nums; }
-.mats .gw-it small { font-size: .68rem; font-weight: 600; line-height: 1.25; color: #566072; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
+.mats .gw-it img.gw-ic, :root[data-theme="dark"] .mats .gw-it img.gw-ic { width: 100%; max-width: 56px; height: auto; aspect-ratio: 1; border-radius: 0; background: none; }
+.mats .gw-it .gw-ic.ph { width: 100%; max-width: 44px; height: auto; aspect-ratio: 1; }
+.mats .gw-it b { font-size: .84rem; font-weight: 800; color: #292d36; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mats .gw-it small { font-size: .68rem; font-weight: 600; line-height: 1.25; color: #566072; text-align: center; word-break: keep-all; overflow-wrap: break-word; }
 .mats .gw-pk { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .mats .gw-pk li { display: flex; align-items: center; gap: 10px; } .mats .gw-pk b { display: block; font-size: .92rem; color: #292d36; } .mats .gw-pk em { font-style: normal; font-size: .7rem; font-weight: 800; padding: 1px 8px; border-radius: 999px; background: #2a2b30; color: #f2c75c; }
 .mats .gw-nd { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-start; } .mats .gw-nd li { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; } .mats .gw-nd small { font-size: .74rem; font-weight: 700; color: #292d36; } .mats .gw-nd li.lk { margin-left: 8px; padding-left: 14px; border-left: 2px solid #cdd1d9; }
 /* 이능력 강화: 스킬 아이콘은 스킬 탭처럼 어두운 원 안에 74% 크기로, 오른쪽에는 패시브 스킬 */
 .mats .gw-nd .gw-ic { border-radius: 50%; } .mats .gw-nd img.gw-ic { padding: 7px; background: #2a2b30; } :root[data-theme="dark"] .mats .gw-nd img.gw-ic { background: #343b4d; }
+.mats .gw-nd .gw-sl { font-size: .72rem; font-weight: 800; line-height: 1; padding: 3px 9px; border-radius: 999px; background: #2a2b30; color: #fff; letter-spacing: .02em; }
+:root[data-theme="dark"] .mats .gw-nd .gw-sl { background: #343b4d; color: #e8ecf5; }
 .mats .gw-nd small { max-width: 76px; text-align: center; line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; }
 .mats .gw-set + .gw-set { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #cdd1d9; } .mats .gw-set p { margin: 0 0 8px; display: flex; gap: 12px; font-size: .88rem; } .mats .gw-set p span { color: #566072; } .mats .gw-set p b { color: #292d36; }
 .mats .gw-sic { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -1684,7 +1688,7 @@ input, select, textarea { font-size: max(16px, 1em); }
 @media (max-width: 700px) { .mats .gw-cs { grid-template-columns: minmax(0, 1fr); } }
 :root[data-theme="dark"] .mats .gw-card { background: #23252e; border-color: #353a48; } :root[data-theme="dark"] .mats .gw-card h4 { color: #c5cad6; } :root[data-theme="dark"] .mats .gw-card h4::before { background: #5fd4e0; } :root[data-theme="dark"] .mats .gw-card h4 em, :root[data-theme="dark"] .mats .gw-lv span, :root[data-theme="dark"] .mats .gw-set p span, :root[data-theme="dark"] .mats .gw-note { color: #aab2c4; }
 :root[data-theme="dark"] .mats .gw-lv, :root[data-theme="dark"] .mats .gw-it b, :root[data-theme="dark"] .mats .gw-pk b, :root[data-theme="dark"] .mats .gw-nd small, :root[data-theme="dark"] .mats .gw-set p b, :root[data-theme="dark"] .mats .gw-st li { color: #e8ecf5; }
-:root[data-theme="dark"] .mats .gw-rows, :root[data-theme="dark"] .mats .gw-st li { background: #1b1d25; border-color: #353a48; } :root[data-theme="dark"] .mats .gw-row + .gw-row { border-color: #353a48; } :root[data-theme="dark"] .mats .gw-it small { color: #aab2c4; } :root[data-theme="dark"] .mats .gw-ic { background: #11141b; } :root[data-theme="dark"] .mats .gw-st i { background: #5fd4e0; }
+:root[data-theme="dark"] .mats .gw-row, :root[data-theme="dark"] .mats .gw-st li { background: #1b1d25; border-color: #353a48; } :root[data-theme="dark"] .mats .gw-it small { color: #aab2c4; } :root[data-theme="dark"] .mats .gw-ic { background: #11141b; } :root[data-theme="dark"] .mats .gw-st i { background: #5fd4e0; }
 :root[data-theme="dark"] .mats .gw-nd li.lk, :root[data-theme="dark"] .mats .gw-set + .gw-set { border-color: #353a48; }
 .mats .mt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
 .mats .mt-g { padding: 10px 12px 12px; border-radius: 12px; background: #f4f5f8; border: 1px solid #cdd1d9; }
@@ -2810,7 +2814,7 @@ input, select, textarea { font-size: max(16px, 1em); }
   //   console: { rec:{name, imgs:[…]}, main:['공격력%',…], sub:['치명 확률',…], mats:[…] }
   // }
   //  · 레벨·아크 탭의 '필요한 재료'는 **최대 레벨(min → max, 보통 Lv.1 → 80)까지 드는 재료**만 보여줘요 — 레벨을 고르는 버튼·입력·슬라이더는 없어요.
-  //  · 재료는 한 줄에 칸마다 [그림 · ×개수 · 작은 이름]으로 보여주고, 개수가 0 인 칸은 안 드는 재료라 숨겨요(묶음 사이는 가는 선). 모르는 칸 {} 은 임시 아이콘이에요.
+  //  · 재료는 한 줄에 칸마다 [그림 · ×개수 · 작은 이름]으로 보여주고, 개수가 0 인 칸은 안 드는 재료라 숨겨요(묶음마다 작은 타일, 한 줄에 들어가면 한 줄·모자라면 타일 단위로 자동 줄바꿈 — 가로 스크롤 없음). 모르는 칸 {} 은 임시 아이콘이에요.
   //  · calc: 'char'(레벨) · 'ark-s' · 'ark-a'(아크) 를 적으면(min 1 · max 80 일 때만) calculator.js 의 계산 모델로 수량을 만들고, 이름·아이콘·칸 배치는 mats 를 그대로 써요.
   //    계산 모델은 구간(현재→목표)도 계산할 수 있지만 화면은 min→max 하나만 써요. 추정값이 섞인 합계(S급 아크 등)에는 .gw-hint 안내가 붙어요.
   //  · cost[i] = (min+i)레벨 → (min+i+1)레벨에 드는 재료 목록 [ {id?,name,img,count,row?} ] — calc 가 없고 cost 가 있으면 min→max 구간을 합산해 보여줘요.
@@ -2827,8 +2831,8 @@ input, select, textarea { font-size: max(16px, 1em); }
     var groups = rs.map(function (r) { return Array.isArray(r) ? r : (r && Array.isArray(r.items) ? r.items : []); }).map(function (its) {
       return its.filter(function (it) { return !(it && it.count != null && String(it.count).replace(/,/g, '') === '0'); }); // 개수가 0 인 칸은 안 드는 재료라 숨겨요
     }).filter(function (its) { return its.length; });
-    return '<div class="gw-card"><h4>필요한 재료' + (typeof basis === 'string' && basis.trim() ? '<em>' + esc(basis.trim()) + ' 기준</em>' : '') + '</h4><ul class="gw-rows">' + groups.map(function (its) { // 묶음(줄)은 한 줄 안에서 가는 선으로만 나눠요
-      return '<li class="gw-row">' + its.map(function (it) { it = it || {}; var nm = String(it.name || ''), has = it.count != null && it.count !== '';
+    return '<div class="gw-card"><h4>필요한 재료' + (typeof basis === 'string' && basis.trim() ? '<em>' + esc(basis.trim()) + ' 기준</em>' : '') + '</h4><ul class="gw-rows">' + groups.map(function (its) { // 묶음(경험치·드롭·돌파·코인)마다 작은 타일 — 한 줄에 다 들어가면 한 줄, 모자라면 타일 단위로 줄바꿈
+      return '<li class="gw-row" style="--n:' + its.length + '">' + its.map(function (it) { it = it || {}; var nm = String(it.name || ''), has = it.count != null && it.count !== '';
         return '<span class="gw-it" title="' + esc(nm) + '">' + gwIc(it.img) + (has ? '<b>×' + esc(gwN(it.count)) + '</b>' : '') + '<small>' + (nm ? esc(nm) : '—') + '</small></span>'; }).join('') + '</li>';
     }).join('') + '</ul></div>';
   }
@@ -2872,11 +2876,11 @@ input, select, textarea { font-size: max(16px, 1em); }
     return all;
   }
   function gwCw(k, g) { return gwCost(g, gwFull(g), gwDef(k === 'ark' ? [3, 3, 3, 1] : [3, 1, 3, 1])); } // 최대 레벨까지의 '필요한 재료' 카드
-  var GW_ND = [['normal', '일반 공격'], ['bile', '바이레일 스킬'], ['ult', '울티메이트'], ['support', '서포트 스킬']]; // 이능력 강화 4종 — 스킬 탭과 같은 순서
+  var GW_ND = [['normal', '일반 공격', '평타'], ['bile', '바이레일 스킬', 'E'], ['ult', '울티메이트', 'Q'], ['support', '서포트 스킬', '서포트']]; // 이능력 강화 4종 — 스킬 탭과 같은 순서
   function gwObj(o) { return o && typeof o === 'object' ? o : {}; }
   function gwSkillNodes(c) { // 이능력 4종 칸을 그 캐릭터의 스킬 아이콘·이름으로(icons: c.skillIcons, 이름: c.skills)
     var ic = gwObj(c && c.skillIcons), sk = gwObj(c && c.skills);
-    return GW_ND.map(function (x) { var nm = gwObj(sk[x[0]]).name; return { name: nm ? x[1] + ' · ' + nm : x[1], img: ic[x[0]] || '', text: nm || x[1] }; }); // text = 아이콘 아래에 보일 글(스킬 이름, 이름이 없으면 일반 공격 같은 종류)
+    return GW_ND.map(function (x) { var nm = gwObj(sk[x[0]]).name; return { name: nm ? x[1] + ' · ' + nm : x[1], img: ic[x[0]] || '', text: nm || x[1], slot: x[2] }; }); // text = 아이콘 아래에 보일 글(스킬 이름, 이름이 없으면 일반 공격 같은 종류)
   }
   function gwPassives(c) { // 오른쪽 패시브 스킬 칸 — c.passives 의 이름과 c.skillIcons.ps0·ps1 아이콘
     var ic = gwObj(c && c.skillIcons), ps = Array.isArray(c && c.passives) ? c.passives : [];
@@ -2891,8 +2895,8 @@ input, select, textarea { font-size: max(16px, 1em); }
     }
     if (k === 'skill') {
       var nd = Array.isArray(g.nodes) && g.nodes.length ? g.nodes : gwSkillNodes(c), pv = gwPassives(c);
-      return '<div class="gw-card"><h4>이능력 강화</h4><ul class="gw-nd">' + nd.map(function (x) { x = x || {}; return '<li title="' + esc(String(x.name || '')) + '">' + gwIc(x.img, ' lg') + '<small>' + esc(String(x.lv || x.text || x.name || '—')) + '</small></li>'; }).join('') +
-        (pv.length ? pv.map(function (x, i) { return '<li class="ps' + (i ? '' : ' lk') + '" title="' + esc(x.name) + '">' + gwIc(x.img, ' lg') + '<small>' + esc(x.name) + '</small></li>'; }).join('') // 패시브 스킬(캐릭터 자료가 있을 때)
+      return '<div class="gw-card"><h4>이능력 강화</h4><ul class="gw-nd">' + nd.map(function (x) { x = x || {}; return '<li title="' + esc(String(x.name || '')) + '">' + gwIc(x.img, ' lg') + (x.slot ? '<b class="gw-sl">' + esc(String(x.slot)) + '</b>' : '') + '<small>' + esc(String(x.lv || x.text || x.name || '—')) + '</small></li>'; }).join('') +
+        (pv.length ? pv.map(function (x, i) { return '<li class="ps' + (i ? '' : ' lk') + '" title="' + esc(x.name) + '">' + gwIc(x.img, ' lg') + '<b class="gw-sl">패시브</b><small>' + esc(x.name) + '</small></li>'; }).join('') // 패시브 스킬(캐릭터 자료가 있을 때)
           : '<li class="lk" aria-label="잠금"><span class="gw-ic lg ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.500" width="14" height="9.500" rx="2"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></svg></span><small>' + esc(String(g.locked || '돌파 레벨 ?')) + '</small></li>') + '</ul></div>' + gwRows(g.mats, gwDef([3, 1, 3, 1]), g.basis);
     }
     var rc = g.rec || {}; // 콘솔 탭은 추천 세트만 보여줘요(현재 세트 칸은 없앴어요 — 옛 데이터의 now 는 무시)

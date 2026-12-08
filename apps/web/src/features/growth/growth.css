@@ -17,18 +17,22 @@
 .mats .gw-ic { flex: none; width: 44px; height: 44px; border-radius: 10px; background: #2a2b30; object-fit: contain; display: inline-grid; place-items: center; color: #8b93a6; }
 .mats .gw-ic.lg { width: 52px; height: 52px; border-radius: 12px; } .mats .gw-ic.ph svg { width: 55%; height: 55%; }
 .mats .gw-lv { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 1.25rem; font-variant-numeric: tabular-nums; } .mats .gw-lv span { color: #566072; } .mats .ph { opacity: .55; } .mats .gw-st li.ph { width: auto; height: auto; }
-/* 필요한 재료: 한 줄(넘치면 그 안에서만 가로 스크롤) — 칸마다 그림 · ×개수 · 작은 이름, 묶음(경험치 · 드롭 · 돌파 · 코인) 사이는 가는 선 */
-.mats .gw-rows { list-style: none; margin: 0; padding: 10px 6px; display: flex; flex-wrap: nowrap; overflow-x: auto; border-radius: 10px; background: #eceef2; border: 1px solid #d8dbe2; -webkit-overflow-scrolling: touch; }
-.mats .gw-row { display: flex; flex: 0 0 auto; gap: 4px; align-items: flex-start; padding: 0 8px; } .mats .gw-row + .gw-row { border-left: 1px solid #cdd1d9; }
+/* 필요한 재료: 가로 스크롤 없이 화면 너비에 맞춰 칸이 줄어들며 한 줄에 다 들어가면 무조건 한 줄, 정말 모자랄 때만 묶음(타일) 단위로 줄바꿈.
+   묶음(.gw-row, --n = 칸 수)은 flex-basis 0 + min-width:auto(= 안의 글·개수가 요구하는 최소 너비)라, 최소 너비 합이 넘칠 때만 줄을 바꿔요. 칸 그림은 칸 너비에 맞춰(최대 56px) 줄어요 */
+.mats .gw-rows { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.mats .gw-row { display: flex; gap: 4px; align-items: flex-start; padding: 8px 6px; box-sizing: border-box; border-radius: 10px; background: #eceef2; border: 1px solid #d8dbe2; flex: var(--n, 1) 1 0; max-width: calc(var(--n, 1) * 88px + 14px); min-width: auto; }
+.mats .gw-it { display: flex; flex: 1 1 0; flex-direction: column; align-items: center; gap: 2px; min-width: auto; }
 /* 소재 그림(카드형 아이콘)은 임시 아이콘 칸의 어두운 바탕 없이 크게 — 투명 배경 그림이라 바탕이 있으면 작아 보여요 */
-.mats .gw-it img.gw-ic, :root[data-theme="dark"] .mats .gw-it img.gw-ic { width: 56px; height: 56px; border-radius: 0; background: none; }
-.mats .gw-it { display: inline-flex; flex-direction: column; align-items: center; gap: 2px; width: 72px; }
-.mats .gw-it b { font-size: .84rem; font-weight: 800; color: #292d36; font-variant-numeric: tabular-nums; }
-.mats .gw-it small { font-size: .68rem; font-weight: 600; line-height: 1.25; color: #566072; text-align: center; word-break: keep-all; overflow-wrap: anywhere; }
+.mats .gw-it img.gw-ic, :root[data-theme="dark"] .mats .gw-it img.gw-ic { width: 100%; max-width: 56px; height: auto; aspect-ratio: 1; border-radius: 0; background: none; }
+.mats .gw-it .gw-ic.ph { width: 100%; max-width: 44px; height: auto; aspect-ratio: 1; }
+.mats .gw-it b { font-size: .84rem; font-weight: 800; color: #292d36; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.mats .gw-it small { font-size: .68rem; font-weight: 600; line-height: 1.25; color: #566072; text-align: center; word-break: keep-all; overflow-wrap: break-word; }
 .mats .gw-pk { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .mats .gw-pk li { display: flex; align-items: center; gap: 10px; } .mats .gw-pk b { display: block; font-size: .92rem; color: #292d36; } .mats .gw-pk em { font-style: normal; font-size: .7rem; font-weight: 800; padding: 1px 8px; border-radius: 999px; background: #2a2b30; color: #f2c75c; }
 .mats .gw-nd { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-start; } .mats .gw-nd li { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; } .mats .gw-nd small { font-size: .74rem; font-weight: 700; color: #292d36; } .mats .gw-nd li.lk { margin-left: 8px; padding-left: 14px; border-left: 2px solid #cdd1d9; }
 /* 이능력 강화: 스킬 아이콘은 스킬 탭처럼 어두운 원 안에 74% 크기로, 오른쪽에는 패시브 스킬 */
 .mats .gw-nd .gw-ic { border-radius: 50%; } .mats .gw-nd img.gw-ic { padding: 7px; background: #2a2b30; } :root[data-theme="dark"] .mats .gw-nd img.gw-ic { background: #343b4d; }
+.mats .gw-nd .gw-sl { font-size: .72rem; font-weight: 800; line-height: 1; padding: 3px 9px; border-radius: 999px; background: #2a2b30; color: #fff; letter-spacing: .02em; }
+:root[data-theme="dark"] .mats .gw-nd .gw-sl { background: #343b4d; color: #e8ecf5; }
 .mats .gw-nd small { max-width: 76px; text-align: center; line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; }
 .mats .gw-set + .gw-set { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #cdd1d9; } .mats .gw-set p { margin: 0 0 8px; display: flex; gap: 12px; font-size: .88rem; } .mats .gw-set p span { color: #566072; } .mats .gw-set p b { color: #292d36; }
 .mats .gw-sic { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -44,7 +48,7 @@
 @media (max-width: 700px) { .mats .gw-cs { grid-template-columns: minmax(0, 1fr); } }
 :root[data-theme="dark"] .mats .gw-card { background: #23252e; border-color: #353a48; } :root[data-theme="dark"] .mats .gw-card h4 { color: #c5cad6; } :root[data-theme="dark"] .mats .gw-card h4::before { background: #5fd4e0; } :root[data-theme="dark"] .mats .gw-card h4 em, :root[data-theme="dark"] .mats .gw-lv span, :root[data-theme="dark"] .mats .gw-set p span, :root[data-theme="dark"] .mats .gw-note { color: #aab2c4; }
 :root[data-theme="dark"] .mats .gw-lv, :root[data-theme="dark"] .mats .gw-it b, :root[data-theme="dark"] .mats .gw-pk b, :root[data-theme="dark"] .mats .gw-nd small, :root[data-theme="dark"] .mats .gw-set p b, :root[data-theme="dark"] .mats .gw-st li { color: #e8ecf5; }
-:root[data-theme="dark"] .mats .gw-rows, :root[data-theme="dark"] .mats .gw-st li { background: #1b1d25; border-color: #353a48; } :root[data-theme="dark"] .mats .gw-row + .gw-row { border-color: #353a48; } :root[data-theme="dark"] .mats .gw-it small { color: #aab2c4; } :root[data-theme="dark"] .mats .gw-ic { background: #11141b; } :root[data-theme="dark"] .mats .gw-st i { background: #5fd4e0; }
+:root[data-theme="dark"] .mats .gw-row, :root[data-theme="dark"] .mats .gw-st li { background: #1b1d25; border-color: #353a48; } :root[data-theme="dark"] .mats .gw-it small { color: #aab2c4; } :root[data-theme="dark"] .mats .gw-ic { background: #11141b; } :root[data-theme="dark"] .mats .gw-st i { background: #5fd4e0; }
 :root[data-theme="dark"] .mats .gw-nd li.lk, :root[data-theme="dark"] .mats .gw-set + .gw-set { border-color: #353a48; }
 .mats .mt-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
 .mats .mt-g { padding: 10px 12px 12px; border-radius: 12px; background: #f4f5f8; border: 1px solid #cdd1d9; }
