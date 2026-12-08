@@ -149,6 +149,9 @@ class Growth(unittest.TestCase):
         self.assertEqual(go({'main': ['령속성 이능력 피해 증강', '치명 피해'], 'sub': ['치명 확률, 치명 피해', '피해 증가']})['err'], [])
         for bad in ({'main': []}, {'main': 'x'}, {'sub': ['']}, {'sub': [' ']}, {'main': [1]}, {'sub': None}):
             self.assertTrue(go(bad)['err'], bad)
+        # 콘솔 탭의 필요한 재료(mats)도 다른 탭과 같은 칸 형식 검사를 받는다
+        self.assertEqual(go({'main': ['a'], 'mats': [[{'name': '맨홀 보스', 'img': '/_blob/' + 'a' * 32}]]})['err'], [])
+        self.assertTrue(go({'mats': [[{'img': 'http://x/a.png'}]]})['err'])
 
 
 class GrowthGuide(unittest.TestCase):

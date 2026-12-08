@@ -2760,7 +2760,7 @@ input, select, textarea { font-size: max(16px, 1em); }
   //   level: { min:1, max:80, rec:80, cost:[ 1→2 레벨에 드는 재료[], 2→3 …], mats:[ [ {name,img,count}, … ], … ] },
   //   ark:   { min:1, max:80, rec:80, img:'', picks:[ {name,img,tag:'시스템 추천'} ], cost:[…], mats:[…] },
   //   skill: { nodes:[ {name,img,lv:'1/10'} ], locked:'돌파 레벨 4', mats:[…] },
-  //   console: { now:{name, imgs:[…]}, rec:{name, imgs:[…]}, main:['공격력%',…], sub:['치명 확률',…] }
+  //   console: { now:{name, imgs:[…]}, rec:{name, imgs:[…]}, main:['공격력%',…], sub:['치명 확률',…], mats:[…] }
   // }
   //  · cost[i] = (min+i)레벨 → (min+i+1)레벨에 드는 재료 목록 [ {id?,name,img,count,row?} ] (row 가 같으면 한 줄로 묶어 보여줘요)
 //    - 같은 재료는 id(없으면 name, img)로 합쳐요. count 는 0 이상의 정수여야 하고, 아니면 합계에서 빼고 화면에 알려요.
@@ -2822,7 +2822,8 @@ input, select, textarea { font-size: max(16px, 1em); }
     }
     var cn = g.now || {}, rc = g.rec || {};
     var set = function (h, o) { var im = Array.isArray(o.imgs) && o.imgs.length ? o.imgs : [0, 0, 0, 0, 0, 0, 0]; return '<div class="gw-set"><p><span>' + h + '</span><b>' + esc(String(o.name || '준비 중')) + '</b></p><div class="gw-sic">' + im.map(function (u) { return gwIc(u || ''); }).join('') + '</div></div>'; };
-    return '<div class="gw-two gw-cs"><div class="gw-card"><h4>콘솔 육성</h4>' + set('현재 세트', cn) + set('추천 세트', rc) + '</div><div class="gw-col">' + gwList('카트리지 메인 속성 스탯 추천', g.main, 4) + gwList('서브 속성 스탯 추천', g.sub, 6) + '</div></div>';
+    return '<div class="gw-two gw-cs"><div class="gw-card"><h4>콘솔 육성</h4>' + set('현재 세트', cn) + set('추천 세트', rc) + '</div><div class="gw-col">' + gwList('카트리지 메인 속성 스탯 추천', g.main, 4) + gwList('서브 속성 스탯 추천', g.sub, 6) + '</div></div>' +
+      (Array.isArray(g.mats) && g.mats.length ? gwRows(g.mats, gwDef([3])) : ''); // 콘솔 경험치 재료(맨홀 3종)는 자료가 있을 때만 '필요한 재료' 카드로 붙여요
   }
   function matsHtml(c) {
     var g = c.growth && typeof c.growth === 'object' ? c.growth : null;

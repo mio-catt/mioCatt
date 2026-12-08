@@ -82,3 +82,24 @@ test('레벨·아크 탭: 첫 줄에 3단계 아이콘과 이름, 나머지 칸�
   assert.equal((lv.match(/<img class="gw-ic"/g) || []).length, 3);
   assert.equal((ak.match(/<img class="gw-ic"/g) || []).length, 3);
 });
+
+test('콘솔 탭: growth.console.mats 가 있으면 스탯 추천 아래에 필요한 재료(맨홀 3종)를 그리고, 없으면 카드를 만들지 않는다', () => {
+  const C = (n, i) => ({ name: n, img: ID(i) });
+  const mats = [[C('맨홀 갱스터', 'g'), C('맨홀 마스터', 'm'), C('맨홀 보스', 'b')]];
+  const p = panel(ctx.matsHtml({ id: 'p14', name: '민트', growth: { console: { main: ['치명 피해'], sub: ['공격력 %'], mats } } }), 'console');
+  for (const n of ['맨홀 갱스터', '맨홀 마스터', '맨홀 보스']) assert.ok(p.includes('<small>' + n + '</small>'), n);
+  assert.equal((p.match(/<img class="gw-ic"/g) || []).length, 3);
+  assert.equal((p.match(/<h4>필요한 재료<\/h4>/g) || []).length, 1);
+  assert.doesNotMatch(panel(ctx.matsHtml({ id: 'p25', name: '우미츠키', growth: { skill: SKILL } }), 'console'), /필요한 재료/);
+});
+
+test('레벨·이능력 탭: 마지막 줄 1칸에 강적·보스 드롭 아이콘과 이름을 그린다', () => {
+  const g = {
+    level: { mats: [[{}, {}, {}], [{}], [{}, {}, {}], [{ name: '장전한 기사의 점화 플러그', img: ID('r') }]] },
+    skill: { mats: [[{}, {}, {}], [{}], [{}, {}, {}], [{ name: '착한 강아지 도장', img: ID('s') }]] },
+  };
+  const h = ctx.matsHtml({ id: 'p01', name: '감정사', growth: g });
+  assert.ok(panel(h, 'level').includes('<small>장전한 기사의 점화 플러그</small>'));
+  assert.ok(panel(h, 'skill').includes('<small>착한 강아지 도장</small>'));
+  assert.equal((panel(h, 'level').match(/<img class="gw-ic"/g) || []).length, 1);
+});
