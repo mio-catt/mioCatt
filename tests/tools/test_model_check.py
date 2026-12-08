@@ -136,7 +136,7 @@ class GrowthGuide(unittest.TestCase):
 
     def good(self):
         return {'source': dict(self.SRC), 'position': '메인딜', 'city': {'hl': '활공', 'lines': ['카페']}, 'cycle': '지속', 'skillOrder': '**평>E=Q** > 서포트',
-                'materials': ['a', 'b', 'c', 'd'], 'stats': {'title': '추천 스탯(공격/치확/치피/통피증), 주옵 치확 기준', 'cols': ['공격', '치확', '치피', '통피증'], 'rows': [{'label': '대충', 'cells': ['1', '2', '3', '4']}]},
+                'materials': ['머리 없는 라이더', '속삭임', '비둘기', '모픽스'], 'stats': {'title': '추천 스탯(공격/치확/치피/통피증), 주옵 치확 기준', 'cols': ['공격', '치확', '치피', '통피증'], 'rows': [{'label': '대충', 'cells': ['1', '2', '3', '4']}]},
                 'awaken': [{'label': '우선순위', 'text': '1 > 2'}], 'notes': ['메모']}
 
     def go(self, g, skills=True, **extra):
@@ -183,6 +183,17 @@ class GrowthGuide(unittest.TestCase):
         g = self.good(); g['stats']['rows'][0]['text'] = 'x'; self.assertIn('label 과 cells/text 중 하나', errs(self.go(g)))
         g = self.good(); g['materials'] = ['a', 'b']; self.assertIn('4개', errs(self.go(g)))
         g = self.good(); del g['stats']['cols']; g['stats']['rows'] = [{'label': 'x', 'text': '글'}]; self.assertEqual(self.go(g)['err'], [], '머리글 없는 글 행은 허용')
+
+    def test_materials_first_and_last_slots_use_the_official_enemy_names(self):
+        # 첫 칸(강적)과 끝 칸(보스)은 적 목록의 이름만 — 카드의 줄임말·소재 이름이 섞이면 막는다
+        self.assertEqual(self.go(self.good())['err'], [])
+        for short in ('라이더', '고래', '망상 저편의 한 페이지'):
+            g = self.good(); g['materials'][0] = short; self.assertIn('강적 이름', errs(self.go(g)), short)
+        for short in ('아라크네', 'T여사', '착한 강아지 도장'):
+            g = self.good(); g['materials'][3] = short; self.assertIn('보스 이름', errs(self.go(g)), short)
+        for short in ('부호', '모순된 속삭임'):  # 둘째 칸은 계열 이름(숫자 부호·속삭임…)이지 줄임말·단계별 소재 이름이 아니다
+            g = self.good(); g['materials'][1] = short; self.assertIn('일반 소재 계열', errs(self.go(g)), short)
+        g = self.good(); g['materials'] = ['심해 감옥', '망상', '하트', '우아한 부패자, 둥지 어미']; self.assertEqual(self.go(g)['err'], [])
 
     def test_weapons_and_console_are_not_kept_in_the_guide(self):
         # 추천 무기·콘솔 세팅은 아크·콘솔 탭과 겹쳐 가이드 칸에 두지 않는다 — 데이터에 남으면 그려지지 않으니 조용히 쌓이지 않게 막는다
