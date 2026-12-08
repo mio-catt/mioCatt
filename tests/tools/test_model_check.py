@@ -174,17 +174,16 @@ class Growth(unittest.TestCase):
             for bad in ({'min': 80, 'max': 1}, {'min': 5, 'max': 5}, {'min': 0, 'max': 80}, {'min': 1, 'max': '80'}, {'min': 1, 'max': True}, {'min': 1.5, 'max': 80}, {'min': 1}, {'min': 1, 'max': 80, 'rec': 99}, {'min': 1, 'max': 80, 'rec': 'x'}):
                 self.assertTrue(go(tab, bad), bad)
 
-    def test_default_target_and_calc_model(self):
+    def test_calc_model(self):
         def go(tab, t):
             out = {'err': [], 'warn': [], 'info': [], 'stat': {}}
             mc.check_growth({'a': {'name': 'A', 'growth': {tab: t}}}, out); return out['err']
-        base = {'min': 1, 'max': 80, 'def': 1}
+        base = {'min': 1, 'max': 80}
         self.assertEqual(go('level', dict(base, calc='char')), [])
         self.assertEqual(go('ark', dict(base, calc='ark-s')), [])
         self.assertEqual(go('ark', dict(base, calc='ark-a')), [])
         for tab, bad in (('level', 'ark-s'), ('ark', 'char'), ('level', 'x'), ('ark', 5)): self.assertTrue(go(tab, dict(base, calc=bad)), (tab, bad))
         self.assertTrue(go('level', {'min': 1, 'max': 60, 'calc': 'char'}), '계산 모델은 1~80 일 때만')
-        for bad in (0, 81, '1', True, 1.5): self.assertTrue(go('level', dict(base, **{'def': bad})), bad)
 
     def test_console_stat_lists(self):
         def go(c):

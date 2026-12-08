@@ -104,11 +104,12 @@ test('레벨·이능력 탭: 마지막 줄 1칸에 강적·보스 드롭 아이�
   assert.equal((panel(h, 'level').match(/<img class="gw-ic"/g) || []).length, 1);
 });
 
-test('필요한 재료: 칸에 count 가 있으면 ×개수(3자리마다 쉼표)로, 이름·그림 없는 칸({count})은 임시 아이콘과 개수만 그린다', () => {
+test('필요한 재료: 칸에 count 가 있으면 ×개수(3자리마다 쉼표) + 작은 이름으로, 개수 0 인 칸은 숨기고, 이름·그림 없는 칸({count})은 임시 아이콘과 개수만 그린다', () => {
   const g = { level: { mats: [[{ name: '특급 헌터 가이드', img: ID('g'), count: 325 }, { name: '베테랑 헌터 가이드', img: ID('h'), count: 0 }], [{ name: '알록달록 티켓 조각', img: ID('t'), count: 86 }], [{}], [{ count: 2150000 }]] } };
   const p = panel(ctx.matsHtml({ id: 'p09', name: '하토르', growth: g }), 'level');
-  for (const t of ['<small>×325</small>', '<small>×0</small>', '<small>×86</small>', '<small>×2,150,000</small>']) assert.ok(p.includes(t), t);
-  assert.ok(p.includes('title="특급 헌터 가이드"'), '개수를 보여줘도 이름은 title 로 남는다');
+  for (const t of ['<b>×325</b><small>특급 헌터 가이드</small>', '<b>×86</b><small>알록달록 티켓 조각</small>', '<b>×2,150,000</b><small>—</small>']) assert.ok(p.includes(t), t);
+  assert.ok(p.includes('title="특급 헌터 가이드"'), '이름은 title 로도 남는다');
+  assert.ok(!p.includes('×0') && !p.includes('베테랑 헌터 가이드'), '개수 0 인 칸(안 드는 재료)은 숨긴다');
   assert.ok(!p.includes('×2150000'), '쉼표 없는 큰 수는 쓰지 않는다');
   assert.equal((p.match(/class="gw-ic ph"/g) || []).length, 1 + 1, '이름·그림 없는 칸 {} · {count} 만 임시 아이콘');
 });
@@ -131,28 +132,35 @@ test('자료가 없는 탭의 필요한 재료 기본 칸은 게임 화면 모�
   assert.equal(cnt('ark'), 3 + 3 + 3 + 1);
 });
 
-// ── 레벨·아크 구간(min·max)이 있으면 현재/목표 레벨 입력·슬라이더·버튼이 켜지고, 없으면 'Lv.?' 와 함께 잠긴다 ──
+// ── 레벨·아크 탭은 최대 레벨(min → max)까지 드는 재료만, 한 줄로 보여준다(레벨 조절 컨트롤 없음) ──
 const RANGE = { level: { min: 1, max: 80, basis: 'Lv.1 → 80', mats: [[{ name: '특급 헌터 가이드', img: ID('g'), count: 325 }], [{}], [{}], [{ name: '비틀 코인', img: ID('c'), count: 2150000 }]] } };
 
-test('레벨 상승 카드: 구간(1~80)이 있으면 입력칸·슬라이더·버튼이 켜지고 목표는 기본 80(전체 구간)', () => {
-  ctx.matsUpdate(null); // 앞 시험에서 남은 화면 상태를 비운다
+test('레벨 탭: 버튼·입력칸·슬라이더 없이 최대 레벨까지의 재료만 한 줄(ul 하나)로 그린다', () => {
   const p = panel(ctx.matsHtml({ id: 'p01', name: 'a', growth: RANGE }), 'level');
-  assert.ok(p.includes('class="gw-cur"') && p.includes('class="gw-tgt"') && p.includes('class="gw-rg"'), '현재·목표 입력칸과 슬라이더');
-  assert.ok(/class="gw-tgt"[^>]*max="80"[^>]*value="80"/.test(p), '목표 기본값은 max');
-  assert.ok(/class="gw-cur"[^>]*min="1"[^>]*value="1"/.test(p));
-  assert.ok(p.includes('--a:0.0000;--b:1.0000'), '슬라이더 채움: 처음엔 전체 구간');
-  assert.ok(!/disabled/.test(p.split('class="gw-cw"')[0]), '컨트롤은 잠기지 않는다');
-  assert.equal((p.match(/data-gwb="/g) || []).length, 6, 'Min −10 −1 +1 +10 Max');
-  assert.ok(!p.includes('Lv.?'));
-  assert.ok(!p.includes('gw-hint'), '전체 구간이면 안내 없음');
+  for (const gone of ['gw-ctl', 'gw-cur', 'gw-tgt', 'gw-rg', 'data-gwb', '레벨 상승', 'Lv.?', 'gw-trk']) assert.ok(!p.includes(gone), gone + ' 는 없다');
+  assert.equal((p.match(/<ul class="gw-rows">/g) || []).length, 1, '재료 줄은 하나');
+  assert.ok(p.includes('<h4>필요한 재료<em>Lv.1 → 80 기준</em></h4>'));
+  assert.ok(p.includes('<b>×325</b><small>특급 헌터 가이드</small>') && p.includes('<b>×2,150,000</b><small>비틀 코인</small>'));
+  assert.ok(!p.includes('gw-hint'), '확인된 합계면 안내 없음');
 });
 
-test('레벨 상승 카드: 구간 정보가 없으면 컨트롤을 잠그고 "Lv.?" 는 전역 .ph(회색 막대)를 쓰지 않는다', () => {
-  ctx.matsUpdate(null);
-  const p = panel(ctx.matsHtml({ id: 'p01', name: 'a', growth: { level: { mats: [[{}]] } } }), 'level');
-  assert.ok(p.includes('<b class="gw-unk" aria-label="목표 레벨">Lv.?</b>'));
-  assert.ok(!/class="gw-unk[^"]*ph/.test(p) && !/gw-tg ph/.test(p), '.ph 와 섞이지 않는다');
-  assert.equal((p.match(/disabled/g) || []).length, 1 + 6 + 1, '현재 입력 + 버튼 6 + 슬라이더');
+test('아크 탭: 아크 추천 카드 + 최대 레벨까지의 재료 한 줄(레벨 조절·아크 강화 카드 없음)', () => {
+  const p = panel(ctx.matsHtml({ id: 'p01', name: 'a', growth: { ark: { min: 1, max: 80, picks: [{ name: '아크 하나', tag: '시스템 추천' }], basis: '아크 Lv.1 → 80', mats: [[{ name: '혼돈 염료', img: ID('d'), count: 365 }], [{}], [{}], [{ name: '비틀 코인', img: ID('c'), count: 1431000 }]] } } }), 'ark');
+  for (const gone of ['gw-ctl', 'data-gwb', '아크 강화', 'gw-ah']) assert.ok(!p.includes(gone), gone + ' 는 없다');
+  assert.ok(p.includes('<h4>아크 추천</h4>') && p.includes('아크 하나'));
+  assert.equal((p.match(/<ul class="gw-rows">/g) || []).length, 1);
+  assert.ok(p.includes('아크 Lv.1 → 80 기준') && p.includes('<b>×365</b><small>혼돈 염료</small>'));
+});
+
+test('이벤트: 육성 탭 전환만 남았고(레벨 조절 입력 처리 없음) 탭을 누르면 해당 패널만 보인다', () => {
+  const H = {}, hid = {}, btn = (k, on) => ({ getAttribute: () => k, classList: { toggle(c, v) { hid['b' + k] = v; } }, setAttribute() {} });
+  const panes = ['level', 'ark', 'skill', 'console'].map(k => ({ getAttribute: () => k, set hidden(v) { hid[k] = v; }, get hidden() { return hid[k]; } }));
+  const mats = { hidden: false, innerHTML: '', addEventListener(t, f) { H[t] = f; }, querySelector() { return null; }, querySelectorAll: s => (s === '[data-gwp]' ? panes : [btn('level'), btn('ark')]) };
+  const c2 = { esc, safeUrl, $: id => (id === 'mats' ? mats : stub), Array, String, Object, RegExp, Math, Number, parseInt, isFinite, isNaN, JSON };
+  vm.createContext(c2); for (const f of ['calculator.js', 'guide.js', 'materials-legacy.js', 'growth.js']) vm.runInContext(rd(f), c2);
+  assert.deepEqual(Object.keys(H), ['click'], 'click 하나만 듣는다(change·input 없음)');
+  H.click({ target: { closest: s => (s === '[data-gw]' ? { getAttribute: () => 'ark' } : null) } });
+  assert.equal(hid.ark, false); assert.equal(hid.level, true);
 });
 
 test('필요한 재료 카드: 구간별 표(cost)가 없으면 부분 구간을 골랐을 때 "전체 구간 기준" 안내를 붙이고, 전체 구간이면 붙이지 않는다', () => {
@@ -162,31 +170,6 @@ test('필요한 재료 카드: 구간별 표(cost)가 없으면 부분 구간을
   assert.ok(part.includes('×325') && part.endsWith('</p></div>'), '합계는 그대로, 안내는 카드 안에');
   assert.ok(!ctx.gwCost(g, { known: true, min: 1, max: 80, cur: 1, tgt: 80 }, def).includes('gw-hint'));
   assert.ok(!ctx.gwCost({ mats: g.mats }, { known: true, min: 1, max: 80, cur: 20, tgt: 60 }, def).includes('gw-hint'), 'basis 가 없으면 안내할 기준이 없다');
-});
-
-test('레벨 상승 카드: 버튼·입력·슬라이더가 상태를 바꾸고 입력칸·슬라이더·재료 카드를 제자리에서 갱신한다', () => {
-  const H = {}, el = () => ({ value: '', innerHTML: '', style: { v: {}, setProperty(k, x) { this.v[k] = x; } } });
-  const P = { '.gw-cur': el(), '.gw-tgt': el(), '.gw-rg': el(), '.gw-trk': el(), '.gw-cw': el() };
-  const pn = { querySelector: s => P[s] || null };
-  const mats = { hidden: false, innerHTML: '', addEventListener(t, f) { H[t] = f; }, querySelector: s => (s === '[data-gwp="level"]' ? pn : null), querySelectorAll() { return []; } };
-  const c2 = { esc, safeUrl, $: id => (id === 'mats' ? mats : stub), Array, String, Object, RegExp, Math, Number, parseInt, isFinite, isNaN, JSON };
-  vm.createContext(c2); for (const f of ['calculator.js', 'guide.js', 'materials-legacy.js', 'growth.js']) vm.runInContext(rd(f), c2);
-  c2.matsUpdate({ id: 'p01', name: 'a', growth: RANGE });
-  const attrs = (k, extra) => n => (n === 'data-gwk' ? k : extra && extra[n]);
-  const click = d => H.click({ target: { closest: s => (s === '[data-gwb]' ? { disabled: false, getAttribute: attrs('level', { 'data-gwb': d }) } : null) } });
-  const field = (cls, v) => ({ target: { classList: { contains: c => c === cls }, getAttribute: attrs('level'), value: v } });
-  click('-10');
-  assert.equal(P['.gw-tgt'].value, 70); assert.equal(P['.gw-rg'].value, 70);
-  assert.equal(P['.gw-trk'].style.v['--b'], '0.8734'); assert.equal(P['.gw-trk'].style.v['--a'], '0.0000');
-  assert.ok(P['.gw-cw'].innerHTML.includes('Lv.1 → 70') && P['.gw-cw'].innerHTML.includes('gw-hint'));
-  click('min'); assert.equal(P['.gw-tgt'].value, 1, 'Min = 현재 레벨까지');
-  click('max'); assert.equal(P['.gw-tgt'].value, 80); assert.ok(!P['.gw-cw'].innerHTML.includes('gw-hint'), '전체 구간으로 돌아오면 안내가 사라진다');
-  H.change(field('gw-cur', '50')); assert.equal(P['.gw-cur'].value, 50); assert.equal(P['.gw-tgt'].value, 80, '목표는 그대로');
-  H.input(field('gw-rg', '10')); assert.equal(P['.gw-tgt'].value, 50, '슬라이더로는 현재 레벨보다 낮게 못 내린다');
-  H.input(field('gw-rg', '65')); assert.equal(P['.gw-tgt'].value, 65);
-  H.change(field('gw-tgt', '999')); assert.equal(P['.gw-tgt'].value, 80, '범위를 넘는 입력은 max 로');
-  H.change(field('gw-cur', '90')); assert.equal(P['.gw-cur'].value, 80, '현재가 max 를 넘으면 max 로'); assert.equal(P['.gw-tgt'].value, 80);
-  H.change(field('gw-cur', 'abc')); assert.equal(P['.gw-cur'].value, 80, '숫자가 아니면 직전 값 유지');
 });
 
 test('콘솔 탭: 추천 세트만 보여주고 현재 세트 칸은 없다(옛 데이터에 now 가 있어도 무시)', () => {
@@ -263,46 +246,31 @@ test('아크 계산: 영상의 S급 Lv.70→80(혼돈 염료 149·통조림 12·
   assert.equal(ctx.gwCalc('없는 모델', 1, 80), null);
 });
 
-test('목표 레벨 기본값: def 가 있으면 그것, 없으면 rec, 둘 다 없으면 max', () => {
-  assert.equal(ctx.gwClamp({ min: 1, max: 80, rec: 60, def: 1 }, {}).tgt, 1);
-  assert.equal(ctx.gwClamp({ min: 1, max: 80, rec: 60 }, {}).tgt, 60);
-  assert.equal(ctx.gwClamp({ min: 1, max: 80 }, {}).tgt, 80);
-});
-
-test('레벨 탭(calc): 처음엔 Lv.1 → 1 이라 재료가 없고, 목표를 올리면 그 구간만큼 이름·아이콘 그대로 수량이 바뀐다', () => {
+test('레벨 탭(calc): 이름·아이콘은 mats 그대로, 수량은 최대 레벨(1→80) 계산값 — 안 드는 칸은 숨긴다 / 구간을 직접 주면 그 구간만 계산한다', () => {
   const cell = (n, i) => ({ name: n, img: ID(i) });
-  const level = { min: 1, max: 80, def: 1, calc: 'char', basis: 'Lv.1 → 80', mats: [[cell('라이징', 'a'), cell('베테랑', 'b'), cell('특급', 'c')], [cell('보스', 'd')], [cell('빛바랜', 'e'), cell('초점', 'f'), cell('어두운', 'g')], [cell('코인', 'h')]] };
-  const c = { id: 'p98', name: '시험', growth: { level } };
-  ctx.matsUpdate(null);
-  let p = panel(ctx.matsHtml(c), 'level');
-  assert.match(p, /목표 레벨을 현재보다 높게 정하면 필요한 재료가 나와요/);
-  assert.ok(p.includes('class="gw-tgt"') && /class="gw-tgt"[^>]*value="1"/.test(p), '목표 입력 기본값 1');
-  ctx.GW.st.level = { cur: 1, tgt: 40 };
-  p = panel(ctx.matsHtml(c), 'level');
-  assert.ok(p.includes('Lv.1 → 40 기준'), '제목 구간이 지금 고른 구간');
-  for (const [i, n, k] of [['c', '특급', 35], ['d', '보스', 2], ['e', '빛바랜', 17], ['h', '코인', 250000]]) {
+  const level = { min: 1, max: 80, calc: 'char', basis: 'Lv.1 → 80', mats: [[cell('라이징', 'a'), cell('베테랑', 'b'), cell('특급', 'c')], [cell('보스', 'd')], [cell('빛바랜', 'e'), cell('초점', 'f'), cell('어두운', 'g')], [cell('코인', 'h')]] };
+  let p = panel(ctx.matsHtml({ id: 'p98', name: '시험', growth: { level } }), 'level');
+  for (const [i, n, k] of [['c', '특급', 325], ['d', '보스', 86], ['e', '빛바랜', 17], ['f', '초점', 18], ['g', '어두운', 15], ['h', '코인', 2150000]]) {
     assert.ok(p.includes('<img class="gw-ic" src="' + ID(i) + '"'), n + ' 아이콘');
-    assert.ok(p.includes('<small>×' + k.toLocaleString('en-US') + '</small>'), n + ' ×' + k);
+    assert.ok(p.includes('<b>×' + k.toLocaleString('en-US') + '</b><small>' + n + '</small>'), n + ' ×' + k);
   }
-  assert.ok(!p.includes(ID('f')) && !p.includes(ID('g')), '이번 구간에 안 드는 2·3등급 돌파 재료는 숨긴다');
-  assert.match(p, /gw-hint/, '추정 안내');
-  ctx.GW.st.level = { cur: 1, tgt: 80 };
-  p = panel(ctx.matsHtml(c), 'level');
-  assert.ok(p.includes('<small>×325</small>') && p.includes('<small>×2,150,000</small>') && p.includes('<small>×86</small>'));
-  assert.doesNotMatch(p, /추정값이라/, '확인된 구간(1→80)이면 추정 문구는 없다(올림 안내만)');
-  ctx.matsUpdate(null);
+  assert.ok(!p.includes(ID('a')) && !p.includes(ID('b')), '라이징·베테랑(×0)은 숨긴다');
+  assert.ok(p.includes('Lv.1 → 80 기준') && !p.includes('gw-hint'));
+  // 엔진은 구간도 계산한다: Lv.1→40 은 돌파 2단계까지, 2·3등급 돌파 칸은 숨는다
+  const part = ctx.gwCost(level, { known: true, min: 1, max: 80, cur: 1, tgt: 40 }, ctx.gwDef([3, 1, 3, 1]));
+  assert.ok(part.includes('<b>×35</b><small>특급</small>') && part.includes('<b>×2</b><small>보스</small>') && part.includes('<b>×17</b><small>빛바랜</small>') && part.includes('Lv.1 → 40 기준'));
+  assert.ok(!part.includes(ID('f')) && !part.includes(ID('g')) && !part.includes('gw-hint'), '2·3등급 숨김, 확인된 단위(1→40)라 안내 없음');
+  assert.ok(ctx.gwCost(level, { known: true, min: 1, max: 80, cur: 1, tgt: 45 }, ctx.gwDef([3, 1, 3, 1])).includes('gw-hint'), '단위 사이(1→45)는 추정 안내');
 });
 
-test('아크 탭(calc): 제목의 아크 이름은 남기고 구간만 바뀐다 / min·max 가 1~80 이 아니면 계산을 쓰지 않는다', () => {
-  const ark = { min: 1, max: 80, def: 1, calc: 'ark-a', basis: '뒤틀린 도시의 부름 Lv.1 → 80', mats: [[{ name: '연한' }, { name: '무채색' }, { name: '혼돈' }], [{ name: '통조림1' }, {}, {}], [{ name: '계열1' }, {}, {}], [{ name: '코인' }]] };
-  ctx.matsUpdate(null);
-  ctx.GW.st.ark = { cur: 1, tgt: 25 };
-  const p = panel(ctx.matsHtml({ id: 'p98', name: '시험', growth: { ark } }), 'ark');
-  assert.ok(p.includes('뒤틀린 도시의 부름 Lv.1 → 25 기준'));
-  assert.equal((p.match(/<small>×3<\/small>/g) || []).length, 2, 'Lv.20 돌파 한 번 = A급 1등급 통조림 3개 + 계열 3개(2·3등급 칸은 숨김)');
-  assert.ok(!p.includes('class="gw-it" title="">'), '이름 없는 빈 칸은 그리지 않는다');
-  ctx.matsUpdate(null);
-  const odd = panel(ctx.matsHtml({ id: 'p98', name: '시험', growth: { ark: Object.assign({}, ark, { max: 60 }) } }), 'ark');
-  assert.ok(odd.includes('뒤틀린 도시의 부름 Lv.1 → 80 기준') || /전체 구간/.test(odd), '모델을 못 쓰면 예전 방식(mats 합계)');
-  ctx.matsUpdate(null);
+test('아크 탭(calc): S급은 계산값(추정) 안내가 붙고 A급은 확인된 값이라 안내가 없다 / 모델을 못 쓰면(min·max 가 1~80 아님) 예전 방식 mats', () => {
+  const mats = [[{ name: '연한' }, { name: '무채색' }, { name: '혼돈' }], [{ name: '통조림1' }, { name: '통조림2' }, { name: '통조림3' }], [{ name: '계열1' }, { name: '계열2' }, { name: '계열3' }], [{ name: '코인' }]];
+  const ark = calc => ({ min: 1, max: 80, calc, basis: '뒤틀린 도시의 부름 Lv.1 → 80', mats });
+  const a = panel(ctx.matsHtml({ id: 'p98', name: '시험', growth: { ark: ark('ark-a') } }), 'ark');
+  assert.ok(a.includes('<b>×365</b><small>혼돈</small>') && a.includes('<b>×11</b><small>통조림1</small>') && a.includes('<b>×15</b><small>통조림2</small>') && a.includes('<b>×1,431,000</b><small>코인</small>'));
+  assert.ok(a.includes('뒤틀린 도시의 부름 Lv.1 → 80 기준') && !a.includes('gw-hint') && !a.includes('>연한<'), 'A급 1→80 은 확인된 값, ×0 염료는 숨김');
+  const s = panel(ctx.matsHtml({ id: 'p98', name: '시험', growth: { ark: ark('ark-s') } }), 'ark');
+  assert.ok(s.includes('<b>×369</b><small>혼돈</small>') && s.includes('<b>×14</b><small>통조림1</small>') && s.includes('<b>×1,527,000</b><small>코인</small>') && s.includes('class="gw-hint"') && s.includes('추정값'));
+  const odd = panel(ctx.matsHtml({ id: 'p98', name: '시험', growth: { ark: Object.assign(ark('ark-a'), { max: 60, mats: [[{ name: '염료', count: 7 }]] }) } }), 'ark');
+  assert.ok(odd.includes('<b>×7</b><small>염료</small>') && odd.includes('Lv.1 → 80 기준') && !odd.includes('Lv.1 → 60'), '모델을 못 쓰면 mats 그대로');
 });

@@ -4,7 +4,7 @@
   function gwClamp(g, st) {
     var min = gwNum(g.min, 1), max = gwNum(g.max, NaN), known = isFinite(max);
     if (!known) return { known: false, min: min, max: null, cur: min, tgt: null };
-    var cur = Math.max(min, Math.min(max, gwNum(st.cur, min))), tgt = st.tgt == null ? Math.min(max, gwNum(g.def != null ? g.def : g.rec, max)) : gwNum(st.tgt, max); // 목표 기본값: def(예: 1) → rec → max 순
+    var cur = Math.max(min, Math.min(max, gwNum(st.cur, min))), tgt = st.tgt == null ? Math.min(max, gwNum(g.rec, max)) : gwNum(st.tgt, max);
     tgt = Math.max(cur, Math.min(max, tgt));
     return { known: true, min: min, max: max, cur: cur, tgt: tgt };
   }
@@ -35,7 +35,7 @@
   //  · 경험치 재료는 가장 높은 등급 하나(캐릭터 = 특급 헌터 가이드 20,000 EXP · 코인 5,000 / 아크 = 혼돈 염료 10,000 EXP · 코인 3,000)로 올림해 보여줘요.
   //    (게임 화면은 가진 재료부터 쓰고 모자라면 가장 높은 등급 하나로 바꿔 보여주는데, Lv.80 까지는 이 계산과 같은 ×325 · 코인 2,150,000 이에요.)
   //  · 돌파(Lv.20·30·40·50·60·70 에서 한 번씩)는 현재 ≤ 그 레벨 < 목표 일 때만 들어가요.
-  //  · 아크 경험치는 캐릭터 곡선에 비례(S급 ×0.5681 = 게임 화면 Lv.70→80 혼돈 염료 149개, A급 ×0.5614 = Lv.1→80 혼돈 염료 365개)한 추정값이에요.
+  //  · 아크 경험치는 캐릭터 곡선에 비례(S급 ×0.5681 = 게임 화면 Lv.70→80 혼돈 염료 149개, A급 ×0.5614 = Lv.1→80 혼돈 염료 365개)한 추정값이에요. Lv.1→80 전체는 A급만 화면으로 확인(v80)했고 S급은 계산값이에요.
   var GW_BR = [[1, 20, 100790, 1.21], [20, 30, 212450, 1.0575], [30, 40, 371340, 1.05], [40, 50, 604740, 1.05], [50, 60, 985040, 1.05], [60, 70, 1604650, 1.05], [70, 80, 2613830, 1.05]];
   var GW_CK = [1, 20, 30, 40, 50, 60, 70, 80], gwCumMemo = null;
   function gwCharCum() { // cum[L] = Lv.1 에서 Lv.L 까지 누적 경험치(인덱스 1~80)
@@ -53,11 +53,11 @@
     return coin.map(function (c, i) { var t = [0, 0, 0]; t[Math.floor(i / 2)] = n[i]; return { coin: c, rows: { 1: t, 2: t } }; });
   }
   var GW_MODELS = {
-    'char': { k: 1, unit: 20000, per: 5000, exact: true, asc: gwAsc([
+    'char': { k: 1, unit: 20000, per: 5000, exact: true, v80: true, asc: gwAsc([
       { coin: 25000, rows: { 1: [0], 2: [5, 0, 0] } }, { coin: 50000, rows: { 1: [2], 2: [12, 0, 0] } }, { coin: 75000, rows: { 1: [8], 2: [0, 6, 0] } },
       { coin: 100000, rows: { 1: [16], 2: [0, 12, 0] } }, { coin: 125000, rows: { 1: [24], 2: [0, 0, 6] } }, { coin: 150000, rows: { 1: [36], 2: [0, 0, 9] } }]) },
-    'ark-s': { k: 0.5681, unit: 10000, per: 3000, exact: false, asc: gwArcAsc([20000, 40000, 60000, 80000, 100000, 120000], [4, 10, 6, 12, 6, 12]) },
-    'ark-a': { k: 0.5614, unit: 10000, per: 3000, exact: false, asc: gwArcAsc([16000, 32000, 48000, 64000, 80000, 96000], [3, 8, 5, 10, 5, 10]) }
+    'ark-s': { k: 0.5681, unit: 10000, per: 3000, exact: false, v80: false, asc: gwArcAsc([20000, 40000, 60000, 80000, 100000, 120000], [4, 10, 6, 12, 6, 12]) },
+    'ark-a': { k: 0.5614, unit: 10000, per: 3000, exact: false, v80: true, asc: gwArcAsc([16000, 32000, 48000, 64000, 80000, 96000], [3, 8, 5, 10, 5, 10]) }
   };
   function gwModelOk(id, S) { return typeof id === 'string' && Object.prototype.hasOwnProperty.call(GW_MODELS, id) && !!S && S.known && S.min === 1 && S.max === 80; }
   // cur→tgt 구간에 필요한 재료 수량을 mats 칸 배치(줄×칸) 그대로 돌려줘요: { rows:[[…],[…],[…],[코인]], exp, est }
@@ -73,6 +73,6 @@
       [[1, r1], [2, r2]].forEach(function (p) { st.rows[p[0]].forEach(function (n, j) { p[1][j] = (p[1][j] || 0) + n; }); });
     });
     var fill = function (r, n) { for (var j = 0; j < n; j++) r[j] = r[j] || 0; return r; };
-    var est = !m.exact || GW_CK.indexOf(a) < 0 || GW_CK.indexOf(b) < 0;
+    var est = a === 1 && b === 80 ? !m.v80 : !m.exact || GW_CK.indexOf(a) < 0 || GW_CK.indexOf(b) < 0; // Lv.1→80 은 모델마다 화면으로 확인됐는지(v80), 그 밖은 확인된 단위끼리일 때만 정확
     return { rows: [[0, 0, top], fill(r1, id === 'char' ? 1 : 3), fill(r2, 3), [coin]], exp: exp, est: est && b > a };
   }

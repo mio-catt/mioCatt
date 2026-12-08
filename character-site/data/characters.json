@@ -923,7 +923,6 @@
         "basis": "Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "char"
       },
       "ark": {
@@ -990,7 +989,6 @@
         "basis": "세상을 뒤흔든 비 Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "ark-s"
       },
       "skill": {
@@ -2517,7 +2515,6 @@
         "basis": "Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "char"
       },
       "ark": {
@@ -2584,7 +2581,6 @@
         "basis": "준비, 준비 Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "ark-s"
       },
       "skill": {
@@ -3712,7 +3708,6 @@
         "basis": "Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "char"
       },
       "ark": {
@@ -3779,7 +3774,6 @@
         "basis": "착한 강아지의 여행 Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "ark-s"
       },
       "skill": {
@@ -4902,7 +4896,6 @@
         "basis": "Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "char"
       },
       "ark": {
@@ -4969,7 +4962,6 @@
         "basis": "암흑 청춘의 망상 Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "ark-s"
       },
       "skill": {
@@ -6613,7 +6605,6 @@
         "basis": "Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "char"
       },
       "ark": {
@@ -6680,7 +6671,6 @@
         "basis": "마지막 장미 Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "ark-s"
       },
       "skill": {
@@ -8047,7 +8037,6 @@
         "basis": "Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "char"
       },
       "ark": {
@@ -8114,7 +8103,6 @@
         "basis": "영원한 왈츠 Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "ark-s"
       },
       "skill": {
@@ -9392,7 +9380,6 @@
         "basis": "Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "char"
       },
       "ark": {
@@ -9459,7 +9446,6 @@
         "basis": "동백꽃 모임 Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "ark-s"
       },
       "skill": {
@@ -10623,7 +10609,6 @@
         "basis": "Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "char"
       },
       "ark": {
@@ -10690,7 +10675,6 @@
         "basis": "현실 도피처 Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "ark-s"
       },
       "skill": {
@@ -11913,7 +11897,6 @@
         "basis": "Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "char"
       },
       "ark": {
@@ -11980,7 +11963,6 @@
         "basis": "염혼의 질주 Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "ark-s"
       },
       "skill": {
@@ -13203,7 +13185,6 @@
         "basis": "Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "char"
       },
       "ark": {
@@ -13270,7 +13251,6 @@
         "basis": "생각하는 고양이 Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "ark-s"
       },
       "skill": {
@@ -14643,7 +14623,6 @@
         "basis": "Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "char"
       },
       "ark": {
@@ -14710,7 +14689,6 @@
         "basis": "시간 밖으로의 행진 Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "ark-s"
       },
       "skill": {
@@ -15727,7 +15705,6 @@
         "basis": "Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "char"
       },
       "ark": {
@@ -15794,7 +15771,6 @@
         "basis": "뒤틀린 도시의 부름 Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "ark-a"
       },
       "skill": {
@@ -16892,7 +16868,6 @@
         "basis": "Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "char"
       },
       "ark": {
@@ -16959,7 +16934,6 @@
         "basis": "망할 인연 Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "ark-a"
       },
       "skill": {
@@ -18213,7 +18187,6 @@
         "basis": "Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "char"
       },
       "ark": {
@@ -18280,7 +18253,6 @@
         "basis": "광속의 솜뭉치 Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "ark-s"
       },
       "skill": {
@@ -19378,7 +19350,6 @@
         "basis": "Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "char"
       },
       "ark": {
@@ -19445,7 +19416,6 @@
         "basis": "기민의 솜뭉치 Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "ark-s"
       },
       "skill": {
@@ -20542,7 +20512,6 @@
         "basis": "Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "char"
       },
       "ark": {
@@ -20609,7 +20578,6 @@
         "basis": "폭발 현장 Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "ark-s"
       },
       "skill": {
@@ -21876,7 +21844,6 @@
         "basis": "Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "char"
       },
       "skill": {
@@ -22022,7 +21989,6 @@
         "basis": "만인의 갈망 Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "ark-s"
       }
     }
@@ -23477,7 +23443,6 @@
         "basis": "Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "char"
       },
       "skill": {
@@ -23625,7 +23590,6 @@
         "basis": "홍염의 신기루 Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "ark-s"
       }
     }
@@ -25073,7 +25037,6 @@
         "basis": "Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "char"
       },
       "skill": {
@@ -25217,7 +25180,6 @@
         "basis": "금기의 문 Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "ark-s"
       }
     }
@@ -26727,7 +26689,6 @@
         "basis": "Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "char"
       },
       "skill": {
@@ -26873,7 +26834,6 @@
         "basis": "연결음이 흐르는 동안 Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "ark-s"
       }
     }
@@ -28179,7 +28139,6 @@
         "basis": "Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "char"
       },
       "skill": {
@@ -28326,7 +28285,6 @@
         "basis": "달의 대척점 Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "ark-s"
       }
     }
@@ -29816,7 +29774,6 @@
         "basis": "Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "char"
       },
       "skill": {
@@ -29962,7 +29919,6 @@
         "basis": "죄와 벌 Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "ark-s"
       }
     }
@@ -31451,7 +31407,6 @@
         "basis": "Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "char"
       },
       "skill": {
@@ -31597,7 +31552,6 @@
         "basis": "심장을 좀먹는 칼 Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "ark-s"
       }
     }
@@ -32951,7 +32905,6 @@
         "basis": "Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "char"
       },
       "skill": {
@@ -33098,7 +33051,6 @@
         "basis": "원행자의 목소리 Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "ark-s"
       }
     }
@@ -33947,7 +33899,6 @@
         "basis": "Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "char"
       },
       "ark": {
@@ -34014,7 +33965,6 @@
         "basis": "불굴의 솜뭉치 Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "ark-s"
       },
       "skill": {
@@ -35041,7 +34991,6 @@
         "basis": "Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "char"
       },
       "skill": {
@@ -35188,7 +35137,6 @@
         "basis": "점선 너머 Lv.1 → 80",
         "min": 1,
         "max": 80,
-        "def": 1,
         "calc": "ark-s"
       }
     }

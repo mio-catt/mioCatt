@@ -1,20 +1,18 @@
   // ── 육성(레벨·아크·이능력·콘솔) ── 사진은 나중에 채울 수 있게, 값이 없으면 임시 아이콘으로 표시해요.
   // (원작자 카드를 옮긴 '육성 가이드'는 별도 필드 growthGuide — guide.js. 이 파일은 그 위에 붙여 그리기만 해요)
   // 데이터(선택): growth = {
-  //   level: { min:1, max:80, rec:80, cost:[ 1→2 레벨에 드는 재료[], 2→3 …], mats:[ [ {name,img,count}, … ], … ] },
-  //   ark:   { min:1, max:80, rec:80, img:'', picks:[ {name,img,tag:'시스템 추천'} ], cost:[…], mats:[…] },
+  //   level: { min:1, max:80, calc:'char', cost:[ 1→2 레벨에 드는 재료[], 2→3 …], mats:[ [ {name,img,count}, … ], … ] },
+  //   ark:   { min:1, max:80, calc:'ark-s', picks:[ {name,img,tag:'시스템 추천'} ], cost:[…], mats:[…] },
   //   skill: { nodes:[ {name,img,lv:'1/10'} ], locked:'돌파 레벨 4', mats:[…] },  // nodes 를 안 적으면 그 캐릭터의 skillIcons(normal·bile·ult·support)·skills 이름으로 4칸을 원형으로 채우고, 오른쪽에는 passives 의 이름·skillIcons.ps0/ps1 아이콘을 보여줘요(passives 가 없으면 잠금 칸)
   //   console: { rec:{name, imgs:[…]}, main:['공격력%',…], sub:['치명 확률',…], mats:[…] }
   // }
-  //  · cost[i] = (min+i)레벨 → (min+i+1)레벨에 드는 재료 목록 [ {id?,name,img,count,row?} ] (row 가 같으면 한 줄로 묶어 보여줘요)
-//    - 같은 재료는 id(없으면 name, img)로 합쳐요. count 는 0 이상의 정수여야 하고, 아니면 합계에서 빼고 화면에 알려요.
-//    - cost[i] 가 [] 이면 '재료가 안 드는 구간', 배열이 아니면(없으면) '자료 없음'으로 보고 합계가 확정값이 아니라고 알려요.
-  //  · 보는 사람이 '현재 레벨'을 정하고 +1 / +10 / Max 로 목표 레벨을 올리면 그 구간의 cost 를 합산해 '필요한 재료'로 보여줘요.
-  //  · level·ark 의 min·max(예: 1·80)가 있어야 현재/목표 레벨 입력·슬라이더·버튼이 켜져요(없으면 'Lv.?' 와 함께 잠겨 있어요). 목표 기본값은 rec, 없으면 max.
-  //  · calc: 'char'(레벨) · 'ark-s' · 'ark-a'(아크) 를 적으면 calculator.js 의 계산 모델로 현재→목표 구간의 재료를 계산해 mats 칸(이름·아이콘·줄 배치)에 수량만 바꿔 보여줘요. 돌파 재료는 필요한 칸만 남기고,
-  //    min 1 · max 80 일 때만 켜져요. def 는 목표 레벨 기본값(예: 1 — 처음엔 재료 없음, 올리면 그 구간만큼 쌓여요).
-  //  · cost 없이 mats(전체 구간 합계)만 있으면 구간을 바꿔도 합계는 그대로고, 대신 '전체 구간 기준'이라는 안내(.gw-hint)가 붙어요.
-  //  · cost 가 없으면 mats(고정 목록) 또는 임시 아이콘을 보여줘요. (예전 materials 필드만 있으면 예전 방식)
+  //  · 레벨·아크 탭의 '필요한 재료'는 **최대 레벨(min → max, 보통 Lv.1 → 80)까지 드는 재료**만 보여줘요 — 레벨을 고르는 버튼·입력·슬라이더는 없어요.
+  //  · 재료는 한 줄에 칸마다 [그림 · ×개수 · 작은 이름]으로 보여주고, 개수가 0 인 칸은 안 드는 재료라 숨겨요(묶음 사이는 가는 선). 모르는 칸 {} 은 임시 아이콘이에요.
+  //  · calc: 'char'(레벨) · 'ark-s' · 'ark-a'(아크) 를 적으면(min 1 · max 80 일 때만) calculator.js 의 계산 모델로 수량을 만들고, 이름·아이콘·칸 배치는 mats 를 그대로 써요.
+  //    계산 모델은 구간(현재→목표)도 계산할 수 있지만 화면은 min→max 하나만 써요. 추정값이 섞인 합계(S급 아크 등)에는 .gw-hint 안내가 붙어요.
+  //  · cost[i] = (min+i)레벨 → (min+i+1)레벨에 드는 재료 목록 [ {id?,name,img,count,row?} ] — calc 가 없고 cost 가 있으면 min→max 구간을 합산해 보여줘요.
+  //    같은 재료는 id(없으면 name, img)로 합치고, count 는 0 이상의 정수여야 해요(아니면 합계에서 빼고 알려요). cost[i] 가 [] 이면 '재료가 안 드는 구간', 배열이 아니면 '자료 없음'(합계가 확정값이 아니라고 안내).
+  //  · calc·cost 가 없으면 mats(고정 목록) 또는 임시 아이콘을 보여줘요. (예전 materials 필드만 있으면 예전 방식)
   //  · mats 의 칸은 {name, img, count} — 아는 칸만 채우고 모르는 칸은 {} 로 두면 그 자리에 임시 아이콘이 나와요(줄 수·칸 수는 mats 가 정해요).
   //  · basis: '필요한 재료' 개수가 어느 구간 기준인지('Lv.1 → 80' 등). 있으면 제목 오른쪽에 '… 기준'으로 작게 보여줘요. count 는 3자리마다 쉼표를 찍어요.
   var GW_TABS = [['level', '레벨'], ['ark', '아크'], ['skill', '이능력'], ['console', '콘솔']], gwTab = 'level';
@@ -23,9 +21,12 @@
   function gwN(n) { return /^\d+$/.test(String(n)) ? String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ',') : String(n); } // 1927765 → 1,927,765
   function gwRows(rows, def, basis) { // basis: 이 개수가 어느 구간 기준인지(예: 'Lv.1 → 80') — 있으면 제목 오른쪽에 작게
     var rs = Array.isArray(rows) && rows.length ? rows : def;
-    return '<div class="gw-card"><h4>필요한 재료' + (typeof basis === 'string' && basis.trim() ? '<em>' + esc(basis.trim()) + ' 기준</em>' : '') + '</h4><ul class="gw-rows">' + rs.map(function (r) {
-      var its = Array.isArray(r) ? r : (r && Array.isArray(r.items) ? r.items : []);
-      return '<li class="gw-row">' + its.map(function (it) { it = it || {}; return '<span class="gw-it" title="' + esc(String(it.name || '')) + '">' + gwIc(it.img) + '<small>' + (it.count != null && it.count !== '' ? '×' + esc(gwN(it.count)) : (it.name ? esc(String(it.name)) : '—')) + '</small></span>'; }).join('') + '</li>';
+    var groups = rs.map(function (r) { return Array.isArray(r) ? r : (r && Array.isArray(r.items) ? r.items : []); }).map(function (its) {
+      return its.filter(function (it) { return !(it && it.count != null && String(it.count).replace(/,/g, '') === '0'); }); // 개수가 0 인 칸은 안 드는 재료라 숨겨요
+    }).filter(function (its) { return its.length; });
+    return '<div class="gw-card"><h4>필요한 재료' + (typeof basis === 'string' && basis.trim() ? '<em>' + esc(basis.trim()) + ' 기준</em>' : '') + '</h4><ul class="gw-rows">' + groups.map(function (its) { // 묶음(줄)은 한 줄 안에서 가는 선으로만 나눠요
+      return '<li class="gw-row">' + its.map(function (it) { it = it || {}; var nm = String(it.name || ''), has = it.count != null && it.count !== '';
+        return '<span class="gw-it" title="' + esc(nm) + '">' + gwIc(it.img) + (has ? '<b>×' + esc(gwN(it.count)) + '</b>' : '') + '<small>' + (nm ? esc(nm) : '—') + '</small></span>'; }).join('') + '</li>';
     }).join('') + '</ul></div>';
   }
   function gwDef(sizes) { return sizes.map(function (n) { var r = []; for (var i = 0; i < n; i++) r.push({}); return r; }); }
@@ -33,23 +34,8 @@
     var a = Array.isArray(arr) && arr.length ? arr : null, items = a || (function () { var r = []; for (var i = 0; i < n; i++) r.push(''); return r; })();
     return '<div class="gw-card"><h4>' + h + '</h4><ul class="gw-st">' + items.map(function (t) { return '<li' + (t ? '' : ' class="ph"') + '><i aria-hidden="true"></i>' + (t ? esc(String(t)) : '준비 중') + '</li>'; }).join('') + '</ul></div>';
   }
-  var GW = { id: null, c: null, st: {} };
-  function gwState(k, g) { // 화면 상태(GW.st)를 읽고 고친 값을 되돌려 저장하는 얇은 껍데기 — 계산은 calculator.js 의 gwClamp
-    var st = GW.st[k] || (GW.st[k] = {}), S = gwClamp(g, st);
-    if (S.known) { st.cur = S.cur; st.tgt = S.tgt; }
-    return S;
-  }
-  function gwFrac(S, lv) { return S.known && S.max > S.min ? ((lv - S.min) / (S.max - S.min)).toFixed(4) : '0'; } // 슬라이더 위 위치(0~1)
-  function gwCtl(k, S) { // 현재·목표 레벨 입력 + 슬라이더 + 버튼 — 범위(min·max)를 모르면 모두 잠가 둬요
-    var dis = S.known ? '' : ' disabled title="레벨 정보가 정리되면 쓸 수 있어요"', hi = S.known ? ' max="' + S.max + '"' : '';
-    var box = function (cls, label, val, aria) { return '<label class="gw-cl"><span>' + label + '</span>Lv.<input type="number" class="' + cls + '" data-gwk="' + k + '" inputmode="numeric" min="' + S.min + '"' + hi + ' value="' + val + '"' + dis + ' aria-label="' + aria + '"></label>'; };
-    var tg = S.known ? box('gw-tgt', '목표', S.tgt, '목표 레벨') : '<span class="gw-cl"><span>목표</span><b class="gw-unk" aria-label="목표 레벨">Lv.?</b></span>';
-    var trk = '<div class="gw-trk" style="--a:' + gwFrac(S, S.cur) + ';--b:' + gwFrac(S, S.tgt) + '"><span class="gw-fill" aria-hidden="true"></span>' +
-      '<input type="range" class="gw-rg" data-gwk="' + k + '" min="' + S.min + '" max="' + (S.known ? S.max : S.min + 1) + '" step="1" value="' + (S.known ? S.tgt : S.min) + '"' + dis + ' aria-label="목표 레벨 슬라이더"></div>';
-    var scale = '<div class="gw-scale" aria-hidden="true"><span>Lv.' + S.min + '</span><span>' + (S.known ? 'Lv.' + S.max : 'Lv.?') + '</span></div>';
-    return '<div class="gw-ctl"><div class="gw-lvs">' + box('gw-cur', '현재', S.cur, '현재 레벨') + '<span class="gw-arr" aria-hidden="true">→</span>' + tg + '</div>' + trk + scale +
-      '<div class="gw-btns" role="group" aria-label="목표 레벨 조절">' + [['min', 'Min', ' mn'], ['-10', '−10', ''], ['-1', '−1', ''], ['1', '+1', ''], ['10', '+10', ''], ['max', 'Max', ' mx']].map(function (x) { return '<button type="button" class="gw-b' + x[2] + '" data-gwb="' + x[0] + '" data-gwk="' + k + '"' + dis + '>' + x[1] + '</button>'; }).join('') + '</div></div>';
-  }
+  var GW = { id: null, c: null };
+  function gwFull(g) { return gwClamp(g, { cur: g.min, tgt: g.max }); } // 레벨·아크 탭은 최대 레벨까지(min → max) 드는 재료만 보여줘요 — 레벨을 고르는 버튼·입력·슬라이더는 없어요
   function gwBasis(b, S) { return typeof b === 'string' && /Lv\.\s*\d+\s*→\s*\d+\s*$/.test(b) ? b.replace(/Lv\.\s*\d+\s*→\s*\d+\s*$/, 'Lv.' + S.cur + ' → ' + S.tgt) : 'Lv.' + S.cur + ' → ' + S.tgt; } // '아크 이름 Lv.1 → 80' 의 구간만 지금 고른 구간으로
   function gwCalcCost(g, S, def) { // 계산 모델(g.calc)로 현재→목표 구간 재료 카드를 만들어요 — 이름·아이콘·줄 배치는 mats, 수량은 계산값
     var r = gwCalc(g.calc, S.cur, S.tgt), tpl = Array.isArray(g.mats) && g.mats.length ? g.mats : def;
@@ -64,9 +50,9 @@
       });
       if (out.length) rows.push(out);
     });
-    var ch = g.calc === 'char', conv = '경험치 재료는 ' + (ch ? '특급 헌터 가이드' : '혼돈 염료') + ' 하나로 올림해 보여줘요.';
-    var note = r.est ? (ch ? '10레벨 단위(Lv.20·30·…·80) 사이 경험치는 추정값이라 수량이 조금 다를 수 있어요. ' : '아크 경험치는 확인된 일부 구간을 바탕으로 한 추정값이라 수량이 조금 다를 수 있어요. ') + conv : conv;
-    return gwRows(rows, def, gwBasis(g.basis, S)).replace(/<\/ul><\/div>$/, '</ul><p class="gw-hint" role="status">' + esc(note) + '</p></div>');
+    var note = r.est ? (g.calc === 'char' ? '10레벨 단위(Lv.20·30·…·80) 사이 경험치는 추정값이라 수량이 조금 다를 수 있어요. 경험치 재료는 특급 헌터 가이드 하나로 올림해 보여줘요.' : '아크 염료·코인은 게임 화면으로 확인한 구간을 바탕으로 계산한 추정값이라 수량이 조금 다를 수 있어요.') : '';
+    var card = gwRows(rows, def, gwBasis(g.basis, S));
+    return note ? card.replace(/<\/ul><\/div>$/, '</ul><p class="gw-hint" role="status">' + esc(note) + '</p></div>') : card;
   }
   function gwCost(g, S, def) { // 구간 합계 재료 카드
     if (gwModelOk(g.calc, S)) return gwCalcCost(g, S, def);
@@ -82,7 +68,7 @@
       all = all.replace(/<\/ul><\/div>$/, '</ul><p class="gw-hint" role="status">선택한 구간(Lv.' + S.cur + ' → ' + S.tgt + ')별 수량은 아직 정리 중이에요. 위 수량은 전체 구간(Lv.' + S.min + ' → ' + S.max + ') 기준이에요.</p></div>');
     return all;
   }
-  function gwCw(k, g, S) { return '<div class="gw-cw">' + gwCost(g, S, gwDef(k === 'ark' ? [3, 3, 3, 1] : [3, 1, 3, 1])) + '</div>'; } // 바뀌는 재료 카드만 따로 갈아 끼울 수 있게 감싸요
+  function gwCw(k, g) { return gwCost(g, gwFull(g), gwDef(k === 'ark' ? [3, 3, 3, 1] : [3, 1, 3, 1])); } // 최대 레벨까지의 '필요한 재료' 카드
   var GW_ND = [['normal', '일반 공격'], ['bile', '바이레일 스킬'], ['ult', '울티메이트'], ['support', '서포트 스킬']]; // 이능력 강화 4종 — 스킬 탭과 같은 순서
   function gwObj(o) { return o && typeof o === 'object' ? o : {}; }
   function gwSkillNodes(c) { // 이능력 4종 칸을 그 캐릭터의 스킬 아이콘·이름으로(icons: c.skillIcons, 이름: c.skills)
@@ -95,14 +81,10 @@
   }
   function gwPanel(k, g, c) {
     g = g || {};
-    if (k === 'level') {
-      var SL = gwState(k, g);
-      return '<div class="gw-card"><h4>레벨 상승' + (g.rec ? '<em>권장 레벨 ' + esc(String(g.rec)) + '</em>' : '') + '</h4>' + gwCtl(k, SL) + '</div>' + gwCw(k, g, SL);
-    }
+    if (k === 'level') return gwCw(k, g);
     if (k === 'ark') {
-      var SA = gwState(k, g), pk = Array.isArray(g.picks) && g.picks.length ? g.picks : [{}, {}];
-      return '<div class="gw-two"><div class="gw-card"><h4>아크 강화' + (g.rec ? '<em>권장 레벨 ' + esc(String(g.rec)) + '</em>' : '') + '</h4><div class="gw-ah">' + gwIc(g.img, ' lg') + gwCtl(k, SA) + '</div></div>' +
-        '<div class="gw-card"><h4>아크 추천</h4><ul class="gw-pk">' + pk.map(function (x) { x = x || {}; return '<li>' + gwIc(x.img, ' lg') + '<span><b>' + esc(String(x.name || '준비 중')) + '</b>' + (x.tag ? '<em>' + esc(String(x.tag)) + '</em>' : '') + '</span></li>'; }).join('') + '</ul></div></div>' + gwCw(k, g, SA);
+      var pk = Array.isArray(g.picks) && g.picks.length ? g.picks : [{}, {}];
+      return '<div class="gw-card"><h4>아크 추천</h4><ul class="gw-pk">' + pk.map(function (x) { x = x || {}; return '<li>' + gwIc(x.img, ' lg') + '<span><b>' + esc(String(x.name || '준비 중')) + '</b>' + (x.tag ? '<em>' + esc(String(x.tag)) + '</em>' : '') + '</span></li>'; }).join('') + '</ul></div>' + gwCw(k, g);
     }
     if (k === 'skill') {
       var nd = Array.isArray(g.nodes) && g.nodes.length ? g.nodes : gwSkillNodes(c), pv = gwPassives(c);
@@ -125,41 +107,10 @@
     var pend = /class="gw-ic[^"]* ph"|<li class="ph"/.test(pans.replace(/<li class="lk"[\s\S]*?<\/li>/g, ''));
     return out + pans + (pend ? '<p class="gw-note">아직 정리 중인 항목은 임시 아이콘으로 표시돼요.</p>' : '') + '</div>';
   }
-  function matsUpdate(c) { var b = $('mats'); if (!b) return; if (!c || GW.id !== c.id) GW.st = {}; GW.id = c ? c.id : null; GW.c = c || null; b.hidden = !c; b.innerHTML = c ? matsHtml(c) : ''; }
-  function gwSync(k) { // 화면 상태(GW.st)를 입력칸·슬라이더·재료 카드에 반영 — 패널을 통째로 다시 그리지 않아 슬라이더를 끄는 중에도 포커스가 안 풀려요
-    var d = $('mats').querySelector('[data-gwp="' + k + '"]'), g = GW.c && GW.c.growth && GW.c.growth[k]; if (!d || !g) return;
-    var S = gwState(k, g), q = function (c) { return d.querySelector(c); }, cu = q('.gw-cur'), tg = q('.gw-tgt'), rg = q('.gw-rg'), tr = q('.gw-trk'), cw = q('.gw-cw');
-    if (cu) cu.value = S.cur; if (tg) tg.value = S.tgt; if (rg) rg.value = S.tgt;
-    if (tr) { tr.style.setProperty('--a', gwFrac(S, S.cur)); tr.style.setProperty('--b', gwFrac(S, S.tgt)); }
-    if (cw) cw.innerHTML = gwCost(g, S, gwDef(k === 'ark' ? [3, 3, 3, 1] : [3, 1, 3, 1]));
-  }
-  function gwGrowth(el) { var k = el.getAttribute('data-gwk'), g = GW.c && GW.c.growth && GW.c.growth[k]; return g ? { k: k, g: g } : null; }
-  $('mats').addEventListener('click', function (e) {
-    var bt = e.target.closest ? e.target.closest('[data-gwb]') : null;
-    if (bt) {
-      var o = gwGrowth(bt); if (!o || bt.disabled) return;
-      var S = gwState(o.k, o.g), st = GW.st[o.k], d = bt.getAttribute('data-gwb');
-      st.tgt = d === 'max' ? S.max : d === 'min' ? S.cur : S.tgt + parseInt(d, 10); // Min = 현재 레벨까지 내림
-      gwSync(o.k); return;
-    }
+  function matsUpdate(c) { var b = $('mats'); if (!b) return; GW.id = c ? c.id : null; GW.c = c || null; b.hidden = !c; b.innerHTML = c ? matsHtml(c) : ''; }
+  $('mats').addEventListener('click', function (e) { // 육성 탭 전환
     var t = e.target.closest ? e.target.closest('[data-gw]') : null; if (!t) return;
     gwTab = t.getAttribute('data-gw');
     Array.prototype.forEach.call($('mats').querySelectorAll('[data-gw]'), function (b) { var on = b.getAttribute('data-gw') === gwTab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
     Array.prototype.forEach.call($('mats').querySelectorAll('[data-gwp]'), function (d) { d.hidden = d.getAttribute('data-gwp') !== gwTab; });
-  });
-  $('mats').addEventListener('change', function (e) {
-    var t = e.target; if (!t.classList) return;
-    var cur = t.classList.contains('gw-cur'), tgt = t.classList.contains('gw-tgt'); if (!cur && !tgt) return;
-    var o = gwGrowth(t); if (!o) return;
-    var S = gwState(o.k, o.g), st = GW.st[o.k]; if (!S.known) return;
-    if (cur) { st.cur = Math.max(S.min, Math.min(S.max, gwNum(t.value, S.cur))); st.tgt = Math.max(st.cur, S.tgt); } // 목표는 그대로 두되, 현재보다 낮아지면 현재로 맞춤
-    else st.tgt = Math.max(S.cur, Math.min(S.max, gwNum(t.value, S.tgt)));
-    gwSync(o.k);
-  });
-  $('mats').addEventListener('input', function (e) { // 슬라이더 — 끄는 동안 바로 반영(현재보다 낮게는 못 내려요)
-    var t = e.target; if (!t.classList || !t.classList.contains('gw-rg')) return;
-    var o = gwGrowth(t); if (!o) return;
-    var S = gwState(o.k, o.g); if (!S.known) return;
-    GW.st[o.k].tgt = Math.max(S.cur, Math.min(S.max, gwNum(t.value, S.tgt)));
-    gwSync(o.k);
   });

@@ -212,8 +212,6 @@ def _check_level_range(cid, tab, t, out):
     isint = lambda v: isinstance(v, int) and not isinstance(v, bool)
     if not (isint(lo) and isint(hi) and 1 <= lo < hi): out['err'].append('%s: growth.%s.min·max 는 1 ≤ min < max 인 정수여야 해요(min=%r, max=%r)' % (cid, tab, lo, hi)); return
     if rec is not None and not (isint(rec) and lo <= rec <= hi): out['err'].append('%s: growth.%s.rec 는 min~max 사이 정수여야 해요(%r)' % (cid, tab, rec))
-    df = t.get('def')
-    if df is not None and not (isint(df) and lo <= df <= hi): out['err'].append('%s: growth.%s.def(목표 레벨 기본값)는 min~max 사이 정수여야 해요(%r)' % (cid, tab, df))
     calc = t.get('calc')
     if calc is not None:  # 계산 모델 이름 — 표는 apps/web/src/features/growth/calculator.js 의 GW_MODELS
         ok = {'level': ('char',), 'ark': ('ark-s', 'ark-a')}[tab]
