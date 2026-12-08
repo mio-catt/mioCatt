@@ -185,7 +185,7 @@
 | 플라스마 | 불굴의 솜뭉치 | 펀치 캔디 | 헌터 길드 기념판 |
 | 플라스마 | 준비, 준비 | 사령 병부 | Icy Veins 'Ready-Ready' = Commander Tiger Talisman |
 | 플라스마 | 원행자의 목소리 | 골든 레코드 | |
-| 플라스마 | 은하의 찰나 | 수면 별자리 | 'Stellar Veil' = Aqua Astra |
+| 플라스마 | 은하의 찰나 | 수면 별자리 | 'Stellar Veil' = Aqua Astra · **우미츠키 전용**(12-08 21:30 운영자 확인 → `own: true` · `tier: S급`) |
 | 플라스마 | 염혼의 질주 | 머리 없는 라이더 | |
 | 플라스마 | 고래의 노래 | 깊은 비탄 | 'Song of the Whale' |
 | 플라스마 | 발도 | 피로 물든 요도 | 'Drawn Blade' |
