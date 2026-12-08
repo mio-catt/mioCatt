@@ -54,7 +54,7 @@
     store.forEach(function (x) { if (consoleExplicit(x) === ty.t && !mem.some(function (m) { return m.o && m.o.id === x.id; })) { var nmIx = -1; mem.forEach(function (m, i) { if (!m.o && m.n === x.name) nmIx = i; }); if (nmIx >= 0) mem[nmIx].o = x; else mem.push({ n: x.name || x.id, o: x }); } }); // ID 로 유형을 지정한 캐릭터도 같은 유형 목록에 링크됨
     var chips = mem.map(function (m) {
       var me = m.o ? m.o.id === c.id : m.n === c.name;
-      return m.o && !me ? '<a class="cg-chip" href="#character-' + esc(m.o.id) + '">' + esc(m.n) + '</a>' : '<span class="cg-chip' + (me ? ' me' : '') + '">' + esc(m.n) + '</span>';
+      return m.o && !me ? '<a class="cg-chip" href="' + esc(charHash(m.o)) + '">' + esc(m.n) + '</a>' : '<span class="cg-chip' + (me ? ' me' : '') + '">' + esc(m.n) + '</span>';
     }).join('');
     return '<div class="cg-wrap cg7" style="--pc:' + pc + '"><div class="cg-one"><svg class="cg-svg" viewBox="0 0 144 144" role="img" aria-label="배치 유형 ' + ty.t + ' 콘솔 칸"><title>배치 유형 ' + ty.t + '</title>' + cells + '</svg><div class="cg-cap"><b>배치 유형 ' + ty.t + (ty.guess ? ' <small>(포지션 기준 추정)</small>' : '') + '</b><span>콘솔 드라이브 장착 가능 칸</span><div class="cg-chips">' + chips + '</div></div></div></div>';
   }

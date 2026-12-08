@@ -5,9 +5,10 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const src = readFileSync(new URL('../../apps/web/src/features/characters/gear.js', import.meta.url), 'utf8');
+const hashSrc = readFileSync(new URL('../../apps/web/src/shared/char-hash.js', import.meta.url), 'utf8');   // 캐릭터 링크 주소(#character-<한국어 이름>)
 function load(store) {
   const ctx = { store, EMV: {}, esc: s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => '&#' + ch.charCodeAt(0) + ';'), safeUrl: u => u || '', arkIcon: () => '', arkTypeIcon: () => '', $: () => ({ hidden: false, innerHTML: '' }), Array, Object, Math, JSON, String, parseInt };
-  vm.createContext(ctx); vm.runInContext(src, ctx); return ctx;
+  vm.createContext(ctx); vm.runInContext(hashSrc, ctx); vm.runInContext(src, ctx); return ctx;
 }
 const C = [{ id: 'p01', name: '감정사', positions: ['서브 딜러'] }, { id: 'p02', name: '사키리', positions: ['메인 딜러'] }, { id: 'p03', name: '하토르', positions: ['버프형'] }];
 
@@ -25,8 +26,8 @@ test('CAT-08: 명단에 이름이 있으면 그 유형, 없으면 포지션으�
 test('CAT-08: 같은 유형 링크에 ID 로 지정한 캐릭터가 포함되고, 본인은 링크가 아니다', () => {
   const pinned = { ...C[0], consoleType: 3 }, g = load([pinned, C[1], C[2]]);
   const html = g.consoleGrid({ ...C[2], name: '하토르' });   // 하토르(유형 3)가 보는 화면
-  assert.match(html, /href="#character-p01"/, 'p01 이 유형 3 목록에 링크됨');
-  assert.doesNotMatch(g.consoleGrid(pinned), /href="#character-p01"/, '본인은 링크가 아님');
+  assert.match(html, /href="#감정사"/, 'p01(감정사)이 유형 3 목록에 한국어 이름 주소(#감정사)로 링크됨');
+  assert.doesNotMatch(g.consoleGrid(pinned), /href="#감정사"/, '본인은 링크가 아님');
 });
 
 test('CAT-09: 세트만·팁만·특성만 있는 새 형식 콘솔 문서도 미공개로 처리하지 않는다', () => {

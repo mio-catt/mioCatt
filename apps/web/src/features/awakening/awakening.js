@@ -20,7 +20,7 @@
   var isStaticMode = false, AW_RES_ID = '72c31ba2a4f79655e085f8bdecbfbd5c';
   var AW_RES = '/_blob/' + AW_RES_ID;
   function awIco(k) { var u = safeUrl(awIcons[k]); return u ? '<img class="aw-img" src="' + esc(u) + '" alt="" loading="lazy" draggable="false">' : (AWI[k] || ''); }
-  function awCur() { var m = /^character-(.+)$/.exec(location.hash.slice(1)); return m ? m[1] : ''; }
+  function awCur() { return charIdFromHash(location.hash); }
   function awakenHtml(c) {
     var img = safeUrl(c.awakenImage);
     awEffects = Array.isArray(c.awakenEffects) ? c.awakenEffects : [];

@@ -40,7 +40,7 @@
   function isRerun(c) { curSync(); return !isNewChar(c) && !!c.name && !!PHASE[c.name]; }
   function cardHtml(c) {
     var nw = isNewChar(c), rr = !nw && isRerun(c);
-    return '<a class="mini' + (fresh[c.id] ? ' new' : '') + (nw ? ' is-new' : '') + (rr ? ' is-rerun' : '') + '" href="#character-' + esc(c.id) + '" aria-label="' +
+    return '<a class="mini' + (fresh[c.id] ? ' new' : '') + (nw ? ' is-new' : '') + (rr ? ' is-rerun' : '') + '" href="' + esc(charHash(c)) + '" aria-label="' +
       esc(c.name || '캐릭터') + (nw ? ' (신규 캐릭터)' : rr ? ' (복각 캐릭터)' : '') + ' 상세 보기">' + (nw ? '<span class="new-tag" aria-hidden="true">New!</span>' : rr ? '<span class="new-tag rerun-tag" aria-hidden="true">Comeback!</span>' : '') + artHtml(c, true) +
       '<div class="mini-head"><span class="avatar">' + iconSvg(c.element) + '</span><div class="mini-txt"><div class="nm">' + nameHtml(c) + '</div>' +
       (c.nameAlt ? '<div class="sub">' + esc(c.nameAlt) + '</div>' : '') + '</div></div></a>';

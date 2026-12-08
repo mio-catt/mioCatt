@@ -49,7 +49,7 @@ character-site/  최신 페이지 폴더(Pages 는 저장소 루트를 게시하
 cd character-site
 python3 -m http.server 8128      # 브라우저에서 http://localhost:8128/index.html
 ```
-`file://` 로 열면 `data/characters.json` 을 읽지 못하니 꼭 위처럼 간단한 서버로 여세요. 주소 뒤 `#character-p01`, `#party`, `#calendar` 같은 해시로 화면을 직접 열 수 있어요.
+`file://` 로 열면 `data/characters.json` 을 읽지 못하니 꼭 위처럼 간단한 서버로 여세요. 주소 뒤 `#잔홍`, `#party`, `#calendar` 같은 해시로 화면을 직접 열 수 있어요. 캐릭터 주소는 **한국어 이름 그대로**(공백은 `-`: `#아카네-린`)이고, 예전 주소(`#character-p23`)·번호(`#p23`)·영문 이름(`#Zankou`)도 그대로 열리며 열리면 주소창이 `#잔홍` 으로 바로잡혀요(`apps/web/src/shared/char-hash.js`). `#list`·`#calendar` 같은 화면 주소와 플랫폼이 쓰는 `#settings`·`#comment-…` 는 이름으로 보지 않아요.
 
 ## 데이터 수정
 - 캐릭터 정보: `character-site/data/characters.json` (캐릭터 ID → 정보). 육성(`growth`) 항목의 형식은 `apps/web/src/features/growth/growth.js` 안 `데이터(선택): growth = {` 주석에 있어요.

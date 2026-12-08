@@ -7,7 +7,7 @@
     if (NAV.undo) { var u = NAV.undo; NAV.undo = null; u(); }
   };
   // 지금 상세 화면에 그려 둔 캐릭터(데이터가 갱신돼도 같으면 모달·재생 위치·입력을 건드리지 않기 위한 표시)
-  var DET = { id: '', sig: '' };
+  var DET = { id: '', key: '', sig: '' };
   function detSig(c) { try { return JSON.stringify(c); } catch (e) { return String(Math.random()); } }
   var TITLES = { list: '캐릭터 목록', calendar: '캘린더', gallery: '갤러리', party: '파티 구성', naps: 'NAPS', play: '연주', pinkpus: '핑크퍼스' };
   // route: 주소가 바뀌었을 때(hashchange·직접 호출). dataOnly: 카탈로그가 갱신됐을 때 — 주소는 그대로라서 보던 모달·전환·펼친 분류를 닫지 않고,
@@ -16,7 +16,8 @@
     if (!dataOnly) { NAV.cancel(); closeGroups(); }
     var h = location.hash.slice(1);
     if (/^guitar(-|$)/.test(h)) { h = 'play' + h.slice(6); try { history.replaceState(history.state, '', '#' + h); } catch (e) {} }   // 예전 주소 #guitar 는 #play 로 이어 줘요
-    var m = /^character-([A-Za-z0-9-]+)$/.exec(h);
+    var lg = /^character-.+$/.test(h), ck = charKey(h), c = ck ? charFind(ck) : null;   // 주소는 #<한국어 이름>(예전 #character-… · 번호 주소도 열려요)
+    var m = (lg || c || (!loaded && ck)) ? [h, ck] : null;   // 데이터가 오기 전에는 이름 주소일 수 있다고 보고 기다리고, 온 뒤에도 못 찾으면 다른 알 수 없는 주소처럼 목록으로 둬요(예전 #character-… 형식만 '찾을 수 없어요' 안내)
     var home = (h === '' || h === 'home');
     $('home-view').hidden = !home; document.documentElement.classList.toggle('on-home', !!home); // 홈에서는 옆 스크롤바를 숨김(홈은 화면 한 장에 딱 맞아요)
     $('site-header').hidden = home;
@@ -38,25 +39,25 @@
     if (pty) ptRender();
     if (bdk) bdRender(bdk);
     $('detail-view').hidden = !m;
-    var c = m ? store.filter(function (x) { return x.id === m[1]; })[0] : null;
+    if (c && (lg || ck !== charSlug(c))) { try { history.replaceState(history.state, '', charHash(c)); } catch (e) {} }   // 번호·영문 주소로 들어와도 주소창은 한국어 표기로 바로잡아요(기록·뒤로 가기는 그대로)
     var keep = !!(dataOnly && m && c && DET.id === c.id && DET.sig === detSig(c));   // 보던 캐릭터가 그대로면 아무것도 다시 그리지 않음
     if (m && !keep) {
-      var gone = !c && loaded && DET.id === m[1];   // 보던 캐릭터가 카탈로그에서 사라진 경우: 이유와 돌아갈 길을 알려 줌
+      var gone = !c && loaded && (DET.id === ck || DET.key === ck);   // 보던 캐릭터가 카탈로그에서 사라진 경우: 이유와 돌아갈 길을 알려 줌
       $('infobox').hidden = !c;
       $('infobox').innerHTML = c ? detailHtml(c) : '';
       if (c) $('detail-msg').textContent = '';
       else $('detail-msg').innerHTML = loaded ? (gone ? '보고 있던 캐릭터가 목록에서 없어졌어요(삭제되었거나 이름이 바뀌었을 수 있어요). ' : '캐릭터를 찾을 수 없어요. ') + '<a href="#list">캐릭터 목록으로 돌아가기</a>' : '불러오는 중…';
-      DET.id = c ? c.id : (gone ? '' : DET.id); DET.sig = c ? detSig(c) : '';
+      DET.id = c ? c.id : (gone ? '' : DET.id); DET.key = c ? ck : (gone ? '' : DET.key); DET.sig = c ? detSig(c) : '';
     }
     if (!(dataOnly && (!m || keep))) { closeVideo(true); mediaUpdate(c); themeUpdate(c); }   // 데이터 갱신 때 상세가 아닌 화면(갤러리 등)의 모달은 닫지 않음
-    if (!m) { DET.id = ''; DET.sig = ''; }
+    if (!m) { DET.id = ''; DET.key = ''; DET.sig = ''; }
     try { document.title = (m ? (c && c.name ? c.name : '캐릭터') : home ? '' : (TITLES[pm ? 'party' : bdk || h] || TITLES.list)) + (m || !home ? ' · ' : '') + 'NTE World'; } catch (e) {}
     if (!noScroll && !dataOnly && (m || home || cal || gal || pty || nps || bdk || h === 'list')) window.scrollTo(0, 0);
   }
   // 캐릭터 상세 주소로 바로 들어와도 뒤로가기를 누르면 캐릭터 목록으로 가도록, 기록에 목록을 한 칸 끼워 둡니다.
   try {
     var hh = location.hash.slice(1);
-    if (/^character-[A-Za-z0-9-]+$/.test(hh) && !(history.state && history.state.bk)) {
+    if (charKey(hh) && !(history.state && history.state.bk)) {
       history.replaceState({ bk: 1 }, '', '#list');
       history.pushState({ bk: 1 }, '', '#' + hh);
     }

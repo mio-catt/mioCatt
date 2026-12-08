@@ -120,7 +120,7 @@
     sel.hidden = list.length < 2; document.body.classList.toggle('pl-multi', list.length > 1);
     selectTrack(first, false);   // 상세에 들어왔다고 저절로 재생하지 않아요 — 재생 버튼을 눌러야 시작
   }
-  function curChar() { var m = /^#character-([A-Za-z0-9-]+)$/.exec(location.hash); return m ? m[1] : ''; }
+  function curChar() { return charIdFromHash(location.hash); }
   function likeSet(v) { var id = curChar(); if (!id) return; var now = load_('bgmLike|' + id) === v ? '' : v; store_('bgmLike|' + id, now); $('pl-like').setAttribute('aria-pressed', now === 'up' ? 'true' : 'false'); $('pl-dislike').setAttribute('aria-pressed', now === 'down' ? 'true' : 'false'); }
   $('pl-like').addEventListener('click', function () { likeSet('up'); });
   $('pl-dislike').addEventListener('click', function () { likeSet('down'); });
