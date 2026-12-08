@@ -1,7 +1,7 @@
   // ── 코멘트 (인연 아래) ──
   // 닉네임은 보는 사람의 계정 번호에서 자동으로 만든 '감정사#0000000'. 코멘트는 아티팩트 DB(comments/<내 번호>)에 저장되고
   // 본문은 AES-GCM 으로 암호화되어 들어갑니다(DB 에는 암호문만 보임). 키는 페이지 코드에 있어 '저장 데이터 보호용'이며 비밀 대화용은 아니에요.
-  var CM = { db: null, uid: null, can: null, admin: false, ready: false, failed: false, slow: false, started: false, docs: {}, plain: {}, q: Promise.resolve(), last: 0, shown: 20, tok: 0, noWrite: false, key: null, editing: null, sort: 'new', open: {}, replyTo: null, rdraft: null };
+  var CM = { name: '', db: null, uid: null, can: null, admin: false, ready: false, failed: false, slow: false, started: false, docs: {}, plain: {}, q: Promise.resolve(), last: 0, shown: 20, tok: 0, noWrite: false, key: null, editing: null, sort: 'new', open: {}, replyTo: null, rdraft: null };
   var CM_MAX = 500, CM_CAP = 200;
   // GitHub 저장소 연결(GitHub Pages 등 아티팩트 밖에서 로그인 없이 쓰는 코멘트): 코멘트 전용 저장소 'owner/repo' 와 그 저장소 하나에만 권한을 준 토큰.
   var CM_API = 'https://nte-comments.sinjehin.workers.dev';

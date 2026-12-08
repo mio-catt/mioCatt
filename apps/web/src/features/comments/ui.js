@@ -1,5 +1,6 @@
+  function cmName() { return CM.name ? String(CM.name) : '이 캐릭터'; } // 코멘트 안내문에 넣는 이름 — 지금 보는 캐릭터의 이름(없으면 '이 캐릭터')
   function cmFrame() {
-    return '<h3>코멘트<small id="cm-n"></small><button type="button" class="cm-refresh" id="cm-refresh" aria-label="코멘트 새로고침"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg><span>새로고침</span></button></h3><div class="media-body"><p class="cm-note">이 캐릭터의 <b>평가·소감·후기</b>를 남겨 보세요. 닉네임은 ' + (CM.be === 'gh' || isStaticMode || !window.claude ? '이 브라우저마다' : '계정마다') + ' 자동으로 정해지는 <b>감정사#0000000</b> 형식이고, 글 내용은 암호화되어 서버에 저장되지만, 암호 키가 이 페이지 코드에 들어 있어 <b>비밀 대화용은 아니에요</b>(누구나 읽을 수 있다고 생각하고 써 주세요). 삭제해도 저장소의 이전 기록에는 한동안 남을 수 있어요.' + (CM.be === 'gh' || isStaticMode || !window.claude ? ' 내가 쓴 글은 이 브라우저에서만 수정·삭제할 수 있어요(브라우저 데이터를 지우면 못 고쳐요).' : '') + '</p>' +
+    return '<h3>코멘트<small id="cm-n"></small><button type="button" class="cm-refresh" id="cm-refresh" aria-label="코멘트 새로고침"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.4-5.7"/><path d="M20 4v5h-5"/></svg><span>새로고침</span></button></h3><div class="media-body"><p class="cm-note">' + esc(cmName()) + '의 <b>평가·소감·후기</b>를 남겨 보세요. 닉네임은 ' + (CM.be === 'gh' || isStaticMode || !window.claude ? '이 브라우저마다' : '계정마다') + ' 자동으로 정해지는 <b>감정사#0000000</b> 형식이고, 글 내용은 암호화되어 서버에 저장되지만, 암호 키가 이 페이지 코드에 들어 있어 <b>비밀 대화용은 아니에요</b>(누구나 읽을 수 있다고 생각하고 써 주세요). 삭제해도 저장소의 이전 기록에는 한동안 남을 수 있어요.' + (CM.be === 'gh' || isStaticMode || !window.claude ? ' 내가 쓴 글은 이 브라우저에서만 수정·삭제할 수 있어요(브라우저 데이터를 지우면 못 고쳐요).' : '') + '</p>' +
       '<div id="cm-comp"></div><div class="cm-sort" id="cm-sort" role="group" aria-label="정렬"><button type="button" class="cm-sb" data-s="new">최신순</button><button type="button" class="cm-sb" data-s="old">오래된순</button>' + (CM.be === 'gh' ? '<button type="button" class="cm-sb" data-s="up">좋아요순</button><button type="button" class="cm-sb" data-s="down">싫어요순</button>' : '') + '</div><ul class="cm-list" id="cm-list"></ul><button type="button" class="cm-more" id="cm-more" hidden>더 보기</button></div>';
   }
   function cmMode() {
@@ -15,7 +16,7 @@
     box.setAttribute('data-mode', mode);
     if (mode === 'rw') {
       box.className = 'cm-comp';
-      box.innerHTML = (CM.keyVol ? '<p class="cm-msg cm-warn" role="note">이 브라우저는 작성 키를 저장하지 못해요. 지금 남긴 코멘트는 페이지를 닫거나 새로고침하면 <b>내 글로 수정·삭제할 수 없어요</b>. 브라우저의 사이트 데이터 저장을 허용해 주세요.</p>' : '') + '<textarea class="cm-ta" id="cm-ta" maxlength="' + CM_MAX + '" rows="3" placeholder="이 캐릭터에 대한 평가나 소감, 후기를 적어 주세요." aria-label="코멘트 내용"></textarea>' +
+      box.innerHTML = (CM.keyVol ? '<p class="cm-msg cm-warn" role="note">이 브라우저는 작성 키를 저장하지 못해요. 지금 남긴 코멘트는 페이지를 닫거나 새로고침하면 <b>내 글로 수정·삭제할 수 없어요</b>. 브라우저의 사이트 데이터 저장을 허용해 주세요.</p>' : '') + '<textarea class="cm-ta" id="cm-ta" maxlength="' + CM_MAX + '" rows="3" placeholder="' + esc(cmName()) + '에 대한 평가나 소감, 후기를 적어 주세요." aria-label="코멘트 내용"></textarea>' +
         '<div class="cm-bar"><span class="cm-me">내 닉네임 <b id="cm-nick">' + esc(cmNick(CM.uid)) + '</b></span><span class="cm-cnt" id="cm-cnt">0 / ' + CM_MAX + '</span><button type="button" class="cm-go" id="cm-go" disabled>남기기</button></div><p class="cm-msg" id="cm-msg" role="status"></p>';
     } else {
       box.className = 'cm-comp';
@@ -86,6 +87,7 @@
   function cmUpdate(c) {
     var b = $('cmtbox'); if (!b) return; b.hidden = !c;
     if (!c) { b.innerHTML = ''; b.removeAttribute('data-cid'); CM.cur = ''; return; }
+    CM.name = String(c.name || '').trim();
     cmStart();
     if (b.getAttribute('data-cid') !== c.id) {
       b.setAttribute('data-cid', c.id); CM.cur = c.id; CM.shown = 20; CM.editing = null; CM.draft = null; CM.replyTo = null; CM.rdraft = null; b.innerHTML = cmFrame();
@@ -115,7 +117,7 @@
     if (code === 'cap_full') { if (m) { m.className = 'cm-msg'; m.textContent = '내가 남긴 코멘트가 가득 찼어요(최대 ' + CM_CAP + '개). 이전 코멘트를 지운 뒤 다시 남겨 주세요.'; } return; }
     if (code === 'gone') { if (m) { m.className = 'cm-msg'; m.textContent = '이미 삭제된 코멘트예요.'; } return; }
     if (code === 'http') {
-      var msg = { too_fast: '잠시 뒤에 다시 남겨 주세요.', not_yours: '내가 쓴 코멘트만 고치거나 지울 수 있어요.', gone: '이미 삭제된 코멘트예요.', full: '이 캐릭터의 코멘트가 가득 찼어요.', self_vote: '내 코멘트에는 투표할 수 없어요.', bad_item: '내용을 저장할 수 없어요. 다시 시도해 주세요.' }[e.err];
+      var msg = { too_fast: '잠시 뒤에 다시 남겨 주세요.', not_yours: '내가 쓴 코멘트만 고치거나 지울 수 있어요.', gone: '이미 삭제된 코멘트예요.', full: cmName() + '의 코멘트가 가득 찼어요.', self_vote: '내 코멘트에는 투표할 수 없어요.', bad_item: '내용을 저장할 수 없어요. 다시 시도해 주세요.' }[e.err];
       if (m) { m.className = 'cm-msg'; m.textContent = msg || (e.status === 429 ? '요청이 너무 많아요. 잠시 뒤 다시 시도해 주세요.' : '코멘트 서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.'); }
       return;
     }
