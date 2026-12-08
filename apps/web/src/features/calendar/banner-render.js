@@ -7,7 +7,12 @@
     man.forEach(function (b) {
       if (!b || !b.title) return; if (b.end && bnD(b.end) < t) return; if (b.start && bnD(b.start) > t + 30) return;
       var when = b.at ? (bnD(b.at) > t ? '<b>D-' + (bnD(b.at) - t) + '</b>' : '<b>오늘</b>') : (b.start && b.end ? bnWhen(b.start, b.end, t) : '');
-      out.push({ k: b.hero ? -1 : 3, tag: b.tag || '소식', title: b.title, sub: b.sub || '', when: when, href: b.href || rtHash('calendar'), cta: b.cta || '', hero: !!b.hero && bnImg(b.img) !== '', img: b.hero ? bnImg(b.img) : '' });
+      // 방송 배너: 당일(today) 강조 → 방송 중(live) On Air → 종료(ended) 다시보기. 링크는 그대로(유튜브는 방송이 끝나면 같은 주소가 다시보기), b.replay 가 있으면 그쪽으로
+      var air = b.hero ? bnAir(b) : null, ph = air ? air.ph : 'pre', tag = b.tag || '소식', cta = b.cta || '', href = b.href || rtHash('calendar');
+      if (ph === 'today') { when = '<b>오늘 ' + b.time + '</b>'; tag = '오늘 방송 · ' + tag; }
+      else if (ph === 'live') { when = '<b>ON AIR</b>'; tag = 'ON AIR · ' + tag; cta = b.ctaLive || '지금 시청하기'; }
+      else if (ph === 'ended') { when = '<b>다시보기</b>'; tag = '다시보기 · ' + tag; cta = b.ctaReplay || '다시보기'; if (b.replay) href = b.replay; }
+      out.push({ k: b.hero ? -1 : 3, tag: tag, title: b.title, sub: b.sub || '', when: when, href: href, cta: cta, hero: !!b.hero && bnImg(b.img) !== '', img: b.hero ? bnImg(b.img) : '', ph: ph, st: air ? air.st : 0, time: b.time || '' });
     });
     var ver = Object.keys(CALD).sort();
     ver.forEach(function (v) {
@@ -97,27 +102,56 @@
     bnHolds[k] = v; bnHold = bnHolds.hover || bnHolds.focus || bnHolds.touch || bnUserPause; bnMark();
   }
   function bnKey(v) { v = String(v || ''); var h = v.length | 0, i; for (i = 0; i < v.length; i += 211) h = (h * 31 + v.charCodeAt(i)) | 0; return h; }
+  // 방송 당일·방송 중에는 방송 배너(맨 앞 칸)에 두 배로 머물러요(진행 막대도 두 배 길이)
+  var bnDwell = false;
+  function bnSpot() { var bx = $('banner'); return !!bx && bx.classList.contains('bn-spot'); }
   function bnMark() {
     document.querySelectorAll('#banner .bn-dot').forEach(function (d, j) { d.classList.toggle('on', j === bnIdx); d.setAttribute('aria-current', j === bnIdx ? 'true' : 'false'); });
-    var bx = $('banner'); bx.classList.remove('run'); void bx.offsetWidth; if (!bnHold && !document.hidden && !bnUserPause) bx.classList.add('run');
+    var bx = $('banner'); bx.style.setProperty('--bn-ms', (bnIdx === 0 && bnSpot() ? BN_MS * 2 : BN_MS) + 'ms');
+    bx.classList.remove('run'); void bx.offsetWidth; if (!bnHold && !document.hidden && !bnUserPause) bx.classList.add('run');
   }
   function bnPlay() {
-    clearInterval(bnTimer);
+    clearInterval(bnTimer); bnDwell = false;
     if (bnReduced()) return;
-    bnTimer = setInterval(function () { if (!bnHold && !document.hidden && !$('list-view').hidden) bnStep(1); }, BN_MS);
+    bnTimer = setInterval(function () {
+      if (bnHold || document.hidden || $('list-view').hidden) return;
+      if (bnIdx === 0 && bnSpot() && (bnDwell = !bnDwell)) return;
+      bnDwell = false; bnStep(1);
+    }, BN_MS);
+  }
+  // 방송 상태가 바뀌는 시각(시작·종료)에 맞춰 배너를 다시 그려요(1분 점검보다 빨리). 시작까지 남은 시간 글자는 칸을 다시 그리지 않고 글자만 바꿔요
+  var bnAirT = 0;
+  function bnAirSched() {
+    clearTimeout(bnAirT);
+    var man = Array.isArray(window.NTE_BANNERS) ? window.NTE_BANNERS : [], now = Date.now(), nx = 0;
+    man.forEach(function (b) { if (!b || !b.hero) return; var x = bnAirNext(b, now); if (x > now && (!nx || x < nx)) nx = x; });
+    if (nx) bnAirT = setTimeout(function () { try { bnRender(); } catch (e) {} }, Math.min(nx - now + 800, 2000000000));
+  }
+  function bnAirTick() {
+    var now = Date.now();
+    document.querySelectorAll('#banner .bn-cd').forEach(function (e) { var s = bnCount((+e.getAttribute('data-st') || 0) - now); if (e.textContent !== s) e.textContent = s; });
+  }
+  // 방송 배너 오른쪽 위 칩: 방송 중 ON AIR(깜빡이는 램프) · 당일 시각 + 남은 시간 · 종료 다시보기 · 그 외 D-n
+  function bnChip(x) {
+    if (x.ph === 'live') return '<span class="bn-dd bn-onair" aria-hidden="true"><i class="bn-lamp"></i>ON AIR</span>';
+    if (x.ph === 'ended') return '<span class="bn-dd bn-vod" aria-hidden="true">다시보기</span>';
+    if (x.ph === 'today') return '<span class="bn-dd bn-today" aria-hidden="true">오늘 ' + esc(x.time) + '</span><span class="bn-cd" data-st="' + (+x.st || 0) + '" aria-hidden="true">' + esc(bnCount((+x.st || 0) - Date.now())) + '</span>';
+    return '<span class="bn-dd" aria-hidden="true">' + esc(String(x.when).replace(/<[^>]+>/g, '')) + '</span>';
   }
   function bnRender() {
     var bx = $('banner'); if (!bx) return;
-    var items = bnItems(), sig = bnToday() + '|' + store.length + '|' + items.map(function (x) { return [x.title, x.when, x.tag, x.sub, x.href, x.cta, bnKey(x.img), bnKey(x.evBg), bnKey(x.bg && x.bg.src), bnKey(x.art && (x.art.listImage || x.art.image)), bnKey(x.arkIcon)].join('\u0001'); }).join('~');
+    var items = bnItems(), sig = bnToday() + '|' + store.length + '|' + items.map(function (x) { return [x.title, x.when, x.tag, x.sub, x.href, x.cta, x.ph, bnKey(x.img), bnKey(x.evBg), bnKey(x.bg && x.bg.src), bnKey(x.art && (x.art.listImage || x.art.image)), bnKey(x.arkIcon)].join('\u0001'); }).join('~');
     if (sig === bnSig) return; bnSig = sig; bnStop();
-    if (!items.length) { bx.hidden = true; clearInterval(bnTimer); return; }
+    if (!items.length) { bx.hidden = true; bx.classList.remove('bn-spot', 'bn-live'); clearInterval(bnTimer); return; }
+    var air = items.filter(function (x) { return x.hero; })[0], ph = air ? air.ph : 'pre';
+    bx.classList.toggle('bn-spot', ph === 'today' || ph === 'live'); bx.classList.toggle('bn-live', ph === 'live');   // 당일: 금빛 테두리 · 방송 중: 붉은 테두리
     bx.hidden = false; bx.style.setProperty('--bn-ms', BN_MS + 'ms');
     bx.setAttribute('role', 'region'); bx.setAttribute('aria-roledescription', '캐러셀'); bx.setAttribute('aria-label', '소식 배너'); bx.classList.toggle('paused', bnUserPause);
     var multi = items.length > 1;
     bx.innerHTML = '<div class="bn-track" tabindex="0" aria-live="off">' + items.map(function (x, i) {
       var art = x.bg ? '<img class="bn-char bn-art2" decoding="async" src="' + esc(x.bg.src) + '" alt="" style="object-position:' + esc(x.bg.pos) + '">' : x.art ? (function () { var src = x.art.listImage || x.art.image; return /^(\/_blob\/|assets\/|data:image\/)/.test(src || '') ? '<img class="bn-char" decoding="async" src="' + esc(src) + '" alt="">' : ''; })() : '';
       var evImg = x.evBg ? '<img class="bn-char bn-evbg" decoding="async" src="' + esc(x.evBg) + '" alt="" style="' + (BN_EVP[x.title] ? '--fx:' + BN_EVP[x.title].fx + ';--w:' + BN_EVP[x.title].w + (BN_EVP[x.title].xm ? ';--xtm:' + BN_EVP[x.title].xm : '') + ';object-position:50% ' + Math.round(BN_EVP[x.title].fy * 100) + '%' : '') + '">' : '', ext = /^https:\/\//.test(x.href), arkImg = x.arkIcon ? '<span class="bn-arkw" aria-hidden="true"><img class="bn-ark" src="' + esc(x.arkIcon) + '" alt="" decoding="async"></span>' : '';
-      return '<a class="bn-slide bn-t' + (x.hot ? 'h' : (x.k < 0 ? 3 : x.k)) + (x.hot ? ' bn-hot' : '') + (x.hero ? ' bn-hero' : '') + (x.bg ? ' bn-bgart' : '') + (x.arkIcon ? ' bn-arkb ' + esc(x.theme || '') : '') + (x.evBg ? ' bn-evb' : '') + '" href="' + esc(x.href) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '><span class="bn-txt"><span class="bn-tag">' + (x.hot ? '<i class="bn-bolt" aria-hidden="true">!</i>' : '') + esc(x.tag) + '</span><h3 class="bn-title">' + esc(x.title) + '</h3><p class="bn-sub">' + bnSubHtml(x) + '</p></span>' + art + evImg + arkImg + (x.hero ? '<span class="bn-dd" aria-hidden="true">' + x.when.replace(/<[^>]+>/g, '') + '</span>' : '') + (x.cta ? '<span class="bn-cta"><svg class="bn-yt" viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><rect width="28" height="20" rx="6"></rect><path d="M11.3 5.6v8.8L19 10z"></path></svg><span>' + esc(x.cta) + '</span></span>' : '') + (x.hero ? '<img class="bn-bg" src="' + esc(x.img) + '" alt="" decoding="async">' : '') + '</a>';
+      return '<a class="bn-slide bn-t' + (x.hot ? 'h' : (x.k < 0 ? 3 : x.k)) + (x.hot ? ' bn-hot' : '') + (x.hero ? ' bn-hero' + (x.ph && x.ph !== 'pre' ? ' bn-ph-' + x.ph : '') : '') + (x.bg ? ' bn-bgart' : '') + (x.arkIcon ? ' bn-arkb ' + esc(x.theme || '') : '') + (x.evBg ? ' bn-evb' : '') + '" href="' + esc(x.href) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '><span class="bn-txt"><span class="bn-tag">' + (x.hot ? '<i class="bn-bolt" aria-hidden="true">!</i>' : '') + esc(x.tag) + '</span><h3 class="bn-title">' + esc(x.title) + '</h3><p class="bn-sub">' + bnSubHtml(x) + '</p></span>' + art + evImg + arkImg + (x.hero ? bnChip(x) : '') + (x.cta ? '<span class="bn-cta"><svg class="bn-yt" viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><rect width="28" height="20" rx="6"></rect><path d="M11.3 5.6v8.8L19 10z"></path></svg><span>' + esc(x.cta) + '</span></span>' : '') + (x.hero ? '<img class="bn-bg" src="' + esc(x.img) + '" alt="" decoding="async">' : '') + '</a>';
     }).join('') + '</div>' + (multi ? '<button type="button" class="bn-arrow l" aria-label="이전 배너">‹</button><button type="button" class="bn-arrow r" aria-label="다음 배너">›</button><div class="bn-ctl">' + items.map(function (x, i) { return '<button type="button" class="bn-dot" aria-label="' + (i + 1) + '번 배너: ' + esc(x.title) + '"></button>'; }).join('') + '</div><button type="button" class="bn-pause" aria-pressed="' + (bnUserPause ? 'true' : 'false') + '" aria-label="' + (bnUserPause ? '배너 자동 넘김 다시 시작' : '배너 자동 넘김 일시 정지') + '"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path class="bn-ic-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="bn-ic-play" d="M8 5l11 7-11 7z"/></svg></button><div class="bn-prog"><i></i></div>' : '');
     var trk = bx.querySelector('.bn-track');
     if (multi && trk) {
@@ -126,6 +160,7 @@
       trk.insertBefore(cl, kids[0]); trk.appendChild(cf);
     }
     bnIdx = 0; bnGo(0, false); if (multi) bnPlay(); else clearInterval(bnTimer);
+    bnAirSched();
   }
   (function () {
     var bx = $('banner'); if (!bx) return;
@@ -162,6 +197,7 @@
     document.addEventListener('visibilitychange', bnMark);
   })();
   window.__bn = bnRender;
+  setInterval(bnAirTick, 15000);
   try { bnRender(); } catch (e) {}
   (function () {
     var day = bnToday();

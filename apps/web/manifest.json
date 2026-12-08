@@ -95,6 +95,7 @@
   "src/features/characters/repository.js",
   "src/app/router-data.js",
   "src/features/calendar/banner-today.js",
+  "src/features/calendar/banner-air.js",
   "src/shared/assets/banner-hero.js",
   "../../content/events/banners.js",
   "src/features/calendar/banner-sub.js",

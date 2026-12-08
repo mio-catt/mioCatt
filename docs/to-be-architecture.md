@@ -25,7 +25,7 @@
 | 파티 작성·목록 | `ptSubmit`, `ptList` | `parties/board.js` | 아직 | 양식 읽기·암호화·전송·렌더가 섞여 있어요 |
 | 구형 형식 암복호 | `cmSeal`, `cmOpen` | `comments/core.js` | 부분 | 입력→출력이지만 같은 파일 안에서 화면·저장소 코드와 섞여 있고 시험이 없어요(`§6` 정책 결정 후 `legacy-format` 으로 옮기는 게 맞아요) |
 | 댓글 어댑터 / API | `cmStart`, `ghCall`, `cmList` | `comments/core.js`, `comments/relay-backend.js`(`ghCall`: 구형 어댑터), `comments/ui.js`(`cmList`) | 부분 | 백엔드 호출(`relay-backend`)과 화면(`ui`)은 파일이 나뉘어 있어요. 새 API(커서)로 갈아탈 때 어댑터만 바꾸도록 `parties → comments` 접점을 공개 함수로 정리하는 것이 선행돼요 |
-| 캘린더·소식 | `calRender`, `bnItems` | `calendar/calendar.js`, `calendar/banner-render.js`, `calendar/banner-motion.js` | 부분 | 소식 배너의 칸 이동 계산(`bnPhys`·`bnIdxOf`·`bnAim`: 끝↔처음 연타 시 되감기 방지)은 `banner-motion.js` 로 떼어 DOM 없이 시험해요(`tests/web/banner-motion.test.mjs`). 날짜 판정(`calToday`, 서버 시차)·렌더는 같은 파일에 있어요 |
+| 캘린더·소식 | `calRender`, `bnItems` | `calendar/calendar.js`, `calendar/banner-render.js`, `calendar/banner-motion.js`, `calendar/banner-air.js` | 부분 | 소식 배너의 칸 이동 계산(`bnPhys`·`bnIdxOf`·`bnAim`: 끝↔처음 연타 시 되감기 방지)은 `banner-motion.js` 로 떼어 DOM 없이 시험해요(`tests/web/banner-motion.test.mjs`). 방송 배너의 상태 판정(`bnAir`: 당일·방송 중 On Air·종료 다시보기, `bnCount`, `bnAirNext`)은 `banner-air.js` 로 떼어 시각을 바꿔 가며 시험해요(`tests/web/banner-air.test.mjs`). 날짜 판정(`calToday`, 서버 시차)·렌더는 같은 파일에 있어요 |
 | 갤러리·미디어 | `galRender`, `openVideo`, `themeUpdate` | `media/gallery.js`, `media/video-modal.js`, `media/player.js` | 아직 | 화면·재생기 |
 
 **계산 파일이 지켜야 할 규칙(자동 확인)**: `document`·`window`·`localStorage`·`fetch`·화면 상태 변수(`GW`, `PT`, `CM`)·공용 화면 함수(`esc`, `safeUrl`)를 쓰지 않는다. `tests/web/calculators.test.mjs` 가 세 계산 파일(육성·스킬·파티 매칭)의 내용을 검사하고, 네 파일(위 셋 + `repository.js`) 모두 **`document` 가 없는 `vm` 컨텍스트**에서 실행해 시험해요(매칭에는 `localStorage` 만, repository 에는 `window` 객체만 줘요). DOM 에 몰래 기대면 시험이 실패해요.

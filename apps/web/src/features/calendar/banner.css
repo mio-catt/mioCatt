@@ -42,3 +42,36 @@
 .bn-pause path { fill: currentColor; }
 .bn-pause:focus-visible, .bn-arrow:focus-visible, .bn-dot:focus-visible, .bn-slide:focus-visible, .bn-track:focus-visible { outline: 2px solid #5cfffe; outline-offset: 2px; }
 .bn.paused .bn-prog { opacity: .35; }
+
+/* ===== 방송(공방) 배너: 당일 강조 → 방송 중 On Air → 종료 후 다시보기 (배너 항목 at·time·dur, banner-air.js) ===== */
+/* 당일: 배너 테두리를 금빛으로, 방송 중에는 붉게 숨 쉬듯 반짝여요. 그림자 대신 겹친 테두리의 투명도만 바꿔서 가벼워요 */
+.bn.bn-spot { border-color: #e9c27c; box-shadow: 0 0 0 1px rgba(233,194,124,.5), 0 6px 26px rgba(233,194,124,.3); }
+.bn.bn-spot::after { content: ""; position: absolute; inset: 0; z-index: 5; border-radius: inherit; pointer-events: none; box-shadow: inset 0 0 0 2px #e9c27c, inset 0 0 26px rgba(233,194,124,.5); animation: bnSpot 2.4s ease-in-out infinite; }
+.bn.bn-live { border-color: #ff4d4f; box-shadow: 0 0 0 1px rgba(255,77,79,.6), 0 6px 28px rgba(255,60,70,.4); }
+.bn.bn-live::after { box-shadow: inset 0 0 0 2px #ff4d4f, inset 0 0 28px rgba(255,60,70,.55); animation-duration: 1.5s; }
+@keyframes bnSpot { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+/* 방송 배너 위로 빛이 지나가요(당일·방송 중) */
+.bn-hero.bn-ph-today::after, .bn-hero.bn-ph-live::after { display: block; content: ""; position: absolute; inset: 0; width: auto; clip-path: none; z-index: 0; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgba(255,240,205,.24) 50%, transparent 62%); transform: translateX(-100%); animation: bnSweep 4.2s ease-in-out infinite; }
+.bn-hero.bn-ph-live::after { background: linear-gradient(105deg, transparent 38%, rgba(255,190,185,.26) 50%, transparent 62%); animation-duration: 3s; }
+@keyframes bnSweep { 0%, 55% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+/* 오른쪽 위 칩 */
+.bn-slide .bn-dd.bn-today { background: linear-gradient(180deg, #ffeab0, #e9c27c); font-size: 1.02rem; letter-spacing: .01em; animation: bnRingG 1.8s ease-out infinite; }
+.bn-slide .bn-dd.bn-onair { display: inline-flex; align-items: center; gap: 8px; background: #e5202e; border-color: #ffc2bb; color: #fff; font-size: 1.02rem; letter-spacing: .1em; animation: bnRingR 1.4s ease-out infinite; }
+.bn-lamp { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px 2px rgba(255,255,255,.8); animation: bnLamp 1s ease-in-out infinite; }
+.bn-slide .bn-dd.bn-vod { display: inline-flex; align-items: center; gap: 7px; background: rgba(14,20,40,.82); border-color: rgba(233,194,124,.75); color: #ffe3b0; }
+.bn-vod::before { content: ""; width: 0; height: 0; border-left: 8px solid #e9c27c; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+.bn-cd { position: absolute; top: 46px; right: 12px; z-index: 1; padding: 2px 11px; border-radius: 999px; background: rgba(22,6,18,.7); border: 1px solid rgba(233,194,124,.65); color: #ffe9b8; font-size: .78rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; box-shadow: 0 2px 8px rgba(20,4,14,.4); }
+@media (min-width: 768px) { .bn-cd { top: 58px; right: 64px; font-size: .86rem; padding: 3px 14px; } }
+/* 시청 버튼 */
+.bn-slide.bn-ph-today .bn-cta { background: #e9c27c; border-color: #fff0cc; color: #3a1620; animation: bnRingG 1.8s ease-out infinite; }
+.bn-slide.bn-ph-today .bn-yt rect { fill: #3a1620; } .bn-slide.bn-ph-today .bn-yt path { fill: #e9c27c; }
+.bn-slide.bn-ph-live .bn-cta { background: #e5202e; border-color: #ffc2bb; color: #fff; font-size: .95rem; animation: bnRingR 1.4s ease-out infinite; }
+.bn-slide.bn-ph-live .bn-yt rect { fill: #fff; } .bn-slide.bn-ph-live .bn-yt path { fill: #e5202e; }
+.bn-slide.bn-ph-live:hover .bn-cta, .bn-slide.bn-ph-live:focus-visible .bn-cta { background: #ff3b49; color: #fff; }
+.bn-slide.bn-ph-live:hover .bn-yt rect, .bn-slide.bn-ph-live:focus-visible .bn-yt rect { fill: #fff; } .bn-slide.bn-ph-live:hover .bn-yt path, .bn-slide.bn-ph-live:focus-visible .bn-yt path { fill: #e5202e; }
+.bn-slide.bn-ph-today:hover .bn-cta, .bn-slide.bn-ph-today:focus-visible .bn-cta { background: #ffe29a; color: #3a1620; }
+.bn-slide.bn-ph-today:hover .bn-yt rect, .bn-slide.bn-ph-today:focus-visible .bn-yt rect { fill: #3a1620; } .bn-slide.bn-ph-today:hover .bn-yt path, .bn-slide.bn-ph-today:focus-visible .bn-yt path { fill: #ffe29a; }
+@keyframes bnRingG { 0% { box-shadow: 0 0 0 0 rgba(233,194,124,.75); } 70%, 100% { box-shadow: 0 0 0 11px rgba(233,194,124,0); } }
+@keyframes bnRingR { 0% { box-shadow: 0 0 0 0 rgba(255,60,70,.8); } 70%, 100% { box-shadow: 0 0 0 11px rgba(255,60,70,0); } }
+@keyframes bnLamp { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
+@media (prefers-reduced-motion: reduce) { .bn.bn-spot::after, .bn-hero.bn-ph-today::after, .bn-hero.bn-ph-live::after, .bn-slide .bn-dd.bn-today, .bn-slide .bn-dd.bn-onair, .bn-lamp, .bn-slide.bn-ph-today .bn-cta, .bn-slide.bn-ph-live .bn-cta { animation: none; } .bn.bn-spot::after { opacity: .8; } .bn-hero.bn-ph-today::after, .bn-hero.bn-ph-live::after { display: none; } }
