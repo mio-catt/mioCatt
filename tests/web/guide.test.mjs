@@ -13,7 +13,7 @@ vm.createContext(ctx); vm.runInContext(src, ctx);
 const SRC = { author: 'silly1034', authorUrl: 'https://arca.live/u/@silly1034', site: '아카라이브 이환 채널', title: '한 눈에 보는 모든 캐릭터 육성', ver: '1.5', date: '2026-12-01' };
 const G = () => ({
   source: { ...SRC }, position: '상속 메인딜', city: { hl: '음악 연주', lines: ['카페 효율'] }, cycle: '레모라 무한 지속', skillOrder: '**평>E=Q** > 서포트, **패시브2**',
-  materials: ['머리 없는 라이더', '망상', '하트', '모픽스'],
+  materials: ['머리 없는 라이더', '망상', '텔레파시', '모픽스'],
   stats: { title: '추천 스탯(공격/치확/치피/통피증), 주옵 상피증 기준', cols: ['공격', '치확', '치피', '통피증'], rows: [{ label: '명전 평균 스탯', cells: ['2150+', '45+', '145+', '15+'] }, { label: '명전 종결 스탯', cells: ['2400+', '50+', '155+', '25+'] }] },
   awaken: [{ label: '우선순위', text: '**2** > 4 > 6' }, { label: '6공명', text: '줄\n바꿈' }], notes: ['메모 하나', '**강조** 메모'],
 });
@@ -37,7 +37,7 @@ test('본문: 칸 이름은 표 머리글로, 제목에는 주옵 기준만, **�
   assert.match(h, /<b class="gd-hl">평&gt;E=Q<\/b> &gt; 서포트, <b class="gd-hl">패시브2<\/b>/);
   assert.match(h, /<dt>도시 일상<\/dt><dd><b class="gd-hl">음악 연주<\/b><br>카페 효율<\/dd>/);
   assert.match(h, /줄<br>바꿈/);
-  for (const m of ['머리 없는 라이더', '망상', '하트', '모픽스']) assert.ok(h.includes('</i>' + m + '</li>'), m);
+  for (const m of ['머리 없는 라이더', '망상', '텔레파시', '모픽스']) assert.ok(h.includes('</i>' + m + '</li>'), m);
 });
 
 test('추천 무기·콘솔 세팅은 아크·콘솔 탭과 겹쳐서 그리지 않고(데이터에 남아 있어도), 어디서 볼 수 있는지 안내한다', () => {

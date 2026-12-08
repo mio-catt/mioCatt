@@ -9,7 +9,7 @@ catalog_check.py 가 '형식'이라면 이쪽은 '관계와 일관성'입니다.
   육성     growth.<탭>.cost[i] 가 [] 이면 '재료가 안 드는 구간', 배열이 아니면 '자료 없음' — 서로 다른 상태로 세요.
            재료 count 는 0 이상 정수, 재료 id(없으면 name) 필요. (지금 카탈로그에는 growth 자료가 아직 없어요)
   육성가이드 growthGuide(원작자 카드를 글로 옮긴 칸): status 는 pending/unreleased 만(그땐 다른 내용 없음). 그 밖에는 출처의 원작자·사이트가 반드시 있어야 하고(링크·제목·버전·날짜는 원본에 있을 때만),
-           포지션·스킬 육성·소재 4개(첫 칸 강적·끝 칸 보스는 나무위키 적 목록의 이름)·추천 스탯(있으면)(칸 수 = 머리글 수, 제목 괄호 = 머리글)·각성·참고사항 형식과 **강조** 짝이 맞아야 해요. 미출시 캐릭터는 unreleased 여야 해요.
+           포지션·스킬 육성·소재 4개(강적·계열·계략 무대 스테이지·보스 모두 나무위키 목록의 이름)·추천 스탯(있으면)(칸 수 = 머리글 수, 제목 괄호 = 머리글)·각성·참고사항 형식과 **강조** 짝이 맞아야 해요. 미출시 캐릭터는 unreleased 여야 해요.
   스킬     설명의 {n} 자리표시마다 vals[n-1] 가 있어야 하고, 계수(coef) 행은 최대 레벨+공명 보너스(1) 만큼의 값을 가져야 해요(모자라면 마지막 값이 반복돼
            틀린 수치가 조용히 나와요). 도시 스킬의 레벨별 효과는 최대 레벨 이하, 중간이 비면 경고.
   콘솔     새 형식(sets·rows·tips·trait)의 추천 배치 행은 1~9칸 같은 너비의 [.g0-9] 문자열, sets 의 시너지(syn)는 label+shapes. 콘솔 유형(consoleType)은 1~4.
@@ -27,11 +27,12 @@ ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')
 DEFAULT = os.path.join(ROOT, 'character-site', 'data', 'characters.json')
 RETIRED = os.path.join(ROOT, 'contracts', 'retired-characters.json')
 BASE_YEAR = 2026  # 1.0 버전 시작(4/29)의 해. 연도 전환 검사용 기준
-# 육성 소재 4칸의 순서는 [강적 · 일반 적 소재 계열 · 이능력 강화 소재(후디니의 계략 무대) · 보스]. 첫·둘째·마지막 칸은 나무위키 '이환/적'·'이환/육성 재료' 표기 그대로만 받아요
-# (원작 카드의 줄임말 '라이더·고래·아라크네·T여사·부호' 나 소재 이름이 섞이지 않게). 셋째 칸은 스테이지와 계열 이름이 모두 확인된 것만 이름이 정해져 있어 따로 막지 않아요. 새 적이 나오면 여기와 docs/data-model.md 를 같이 고쳐요.
+# 육성 소재 4칸의 순서는 [강적 · 일반 적 소재 계열 · 이능력 강화 소재를 주는 후디니의 계략 무대 스테이지 · 보스]. 네 칸 모두 나무위키 '이환/적'·'이환/육성 재료' 표기 그대로만 받아요
+# (원작 카드의 줄임말 '라이더·고래·아라크네·T여사·부호·장미·하트·컵·모자' 나 소재 이름이 섞이지 않게). 새 적·스테이지가 나오면 여기와 docs/data-model.md 를 같이 고쳐요.
 STRONG_ENEMIES = ('머리 없는 라이더', '둥지새', '왕나비', '심해 감옥', '비트 마왕', '세레니티', '검은 책')
 BOSS_ENEMIES = ('멈추지 않는 아라크네', '모픽스', '수금원', '우아한 부패자, 둥지 어미')
 MATERIAL_FAMILIES = ('속삭임', '실루엣', '숫자 부호', '망상')  # 둘째 칸: 일반 적이 주는 계열 이름(모순된·모호한·잃어버린 속삭임처럼 3단계 소재의 묶음 이름)
+MATERIAL_STAGES = ('비둘기 조심', '포커 티 파티', '서프라이즈 파티', '텔레파시', '탈옥의 예술')  # 셋째 칸: 후디니의 계략 무대 — 이능력 강화 소재(「올리브 가지」·「백장미」·「검은 모자」·「두근대는 밤」·「제2의 자아」 계열)를 주는 스테이지
 
 
 # ── 미디어 ──
@@ -234,6 +235,7 @@ def check_growth_guide(data, out):
         else:
             if mats[0] not in STRONG_ENEMIES: w('materials 첫 칸은 강적 이름이어야 해요(%r) — %s' % (mats[0], ' · '.join(STRONG_ENEMIES)))
             if mats[1] not in MATERIAL_FAMILIES: w('materials 둘째 칸은 일반 소재 계열 이름이어야 해요(%r) — %s' % (mats[1], ' · '.join(MATERIAL_FAMILIES)))
+            if mats[2] not in MATERIAL_STAGES: w('materials 셋째 칸은 후디니의 계략 무대 스테이지 이름이어야 해요(%r) — %s' % (mats[2], ' · '.join(MATERIAL_STAGES)))
             if mats[3] not in BOSS_ENEMIES: w('materials 마지막 칸은 보스 이름이어야 해요(%r) — %s' % (mats[3], ' · '.join(BOSS_ENEMIES)))
         for k in ('weapons', 'console'):  # 추천 무기·콘솔 세팅은 아래 아크·콘솔 탭과 겹쳐 가이드 칸에 두지 않아요(그려지지도 않으니 조용히 남지 않게 막아요)
             if k in g: w('%s 는 가이드 칸에 두지 않아요 — 추천 무기·콘솔 세팅은 아크·콘솔 탭(arkInfo·consoleInfo)에 있어요' % k)
