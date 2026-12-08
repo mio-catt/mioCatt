@@ -1,7 +1,8 @@
 {
  "output": "character-site/index.html",
  "singleOutput": "dist/artifact.html",
- "splitAssets": { "dir": "character-site/assets/inline", "urlPrefix": "assets/inline/", "minBytes": 3000 },
+ "splitAssets": {
+    "names": "apps/web/inline-names.json", "dir": "character-site/assets/inline", "urlPrefix": "assets/inline/", "minBytes": 3000 },
  "parts": [
   "src/app/head.html",
   "src/shared/styles/base.css",
@@ -44,6 +45,7 @@
   "src/app/overlays.html",
   "src/app/player.html",
   "src/app/prologue.js",
+    "src/shared/asset-names.js",
   "src/features/characters/filters.js",
   "src/features/characters/elements.js",
   "src/shared/assets/element-icons.js",

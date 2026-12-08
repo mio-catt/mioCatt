@@ -24,7 +24,8 @@ for (const p of manifest.parts) {
 }
 const single = parts.join('');
 const sp = manifest.splitAssets || null;
-const pages = sp ? splitAssets(single, { minBytes: sp.minBytes, urlPrefix: sp.urlPrefix }) : { html: single, files: new Map(), moved: 0 };
+const names = sp && sp.names ? JSON.parse(readFileSync(join(root, sp.names), 'utf8')) : null;
+const pages = sp ? splitAssets(single, { minBytes: sp.minBytes, urlPrefix: sp.urlPrefix, names }) : { html: single, files: new Map(), moved: 0 };
 const out = join(root, manifest.output), assetsDir = sp ? join(root, sp.dir) : null;
 const have = () => (assetsDir && existsSync(assetsDir) ? readdirSync(assetsDir) : []);
 

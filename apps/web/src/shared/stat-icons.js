@@ -1,5 +1,5 @@
 // 능력치 이름 → 아이콘(게임 화면의 흰색 그림). 육성 탭 콘솔 '스탯 추천' 줄에서 이름 앞 검은 동그라미 라벨 안에 넣어요.
-// 그림 파일: 정적 사이트는 assets/<id>.webp, 아티팩트는 /_blob/<id> (데이터가 아니라 코드 쪽 그림이라 두 주소를 여기서 골라요).
+// 그림 파일: 정적 사이트는 assets/NTE_img_StatIcon_<이름>.webp(shared/asset-names.js 의 이름표), 아티팩트는 /_blob/<id> (데이터가 아니라 코드 쪽 그림이라 두 주소를 assetUrl 이 골라요).
 // 아이콘이 없는 이름은 빈 문자열을 돌려줘서 호출한 쪽이 기존 모양(마름모)을 그대로 써요.
 var STAT_IC = {
   '공격력': '6a6721b7cacf0e008b36f7504f9e8dba',
@@ -25,6 +25,5 @@ function statIcId(label) {   // '공격력%' · 'HP%' 처럼 끝의 %는 떼고 
 }
 function statIcHtml(label) {
   var id = statIcId(label); if (!id) return '';
-  var st = typeof isStaticMode !== 'undefined' && isStaticMode;
-  return '<img class="st-ic" src="' + (st ? 'assets/' + id + '.webp' : '/_blob/' + id) + '" alt="" width="20" height="20" decoding="async">';
+  return '<img class="st-ic" src="' + (typeof assetUrl === 'function' ? assetUrl(id) : '/_blob/' + id) + '" alt="" width="20" height="20" decoding="async">';
 }

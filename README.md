@@ -2,7 +2,7 @@
 
 ## 어디가 '진짜' 페이지인가요?
 - **공개 주소: https://mio-catt.github.io/mioCatt/character-site/** (Pages 가 저장소 루트를 게시해서 `/character-site/` 까지 붙여야 최신 페이지가 열려요. 저장소 이름의 대소문자도 맞춰야 해요. 루트 `/mioCatt/` 로 들어와도 `index.html` 안내 페이지가 자동으로 `/character-site/` 로 보내 줘요. `#character-p01` 같은 뒤쪽 주소 조각과 `?쿼리`는 그대로 넘겨요)
-- **대표 페이지: `character-site/index.html`** (최신 페이지이고, **`apps/web` 의 조각을 `node tools/deploy/build.mjs` 로 조립한 생성물**이라 직접 고치지 않아요). 큰 이미지 75개는 `character-site/assets/inline/` 의 파일로 분리돼 있어서 페이지 자체는 약 0.7MB 예요. 데이터는 `character-site/data/characters.json` 을 읽어요.
+- **대표 페이지: `character-site/index.html`** (최신 페이지이고, **`apps/web` 의 조각을 `node tools/deploy/build.mjs` 로 조립한 생성물**이라 직접 고치지 않아요). 큰 이미지 75개는 `character-site/assets/inline/` 의 파일로 분리돼 있어서 페이지 자체는 약 0.7MB 예요. **이미지 파일 이름은 모두 `NTE_img_(사용처)_(이름).확장자`**(예: `NTE_img_Skill_라크리모사-일반-새콤달콤한-제재.webp`) 이고, 데이터가 쓰는 에셋 id → 파일 이름 대응은 `apps/web/src/shared/asset-names.js` 에 있어요(규칙·사용처 표: `docs/data-model.md` '이미지 파일 이름'). 데이터는 `character-site/data/characters.json` 을 읽어요.
 - **Claude 아티팩트용 한 파일은 `dist/artifact.html`** 이에요(빌드가 함께 만들고 저장소에는 올리지 않아요). 아티팩트는 외부 이미지를 불러올 수 없어서 이미지가 전부 안에 들어 있는 한 파일이 필요해요.
 - 저장소 루트의 `index.html` 은 **자동 이동 안내 페이지**예요(예전 "캐릭터 정보" 화면과 그 `data.js`·`icons.js`·`style.css` 는 정리했어요. 필요하면 git 기록에서 볼 수 있어요). `character-site/site/` 는 **예전 버전(레거시)** 이라 더 이상 갱신하지 않아요. 일부 이미지 경로가 맞지 않을 수 있습니다.
 - 화면 이름은 **NTE World** 예요. 캐릭터 소개에서 시작해 파티 구성·유틸리티(연주, 핑크퍼스) 같은 공유 게시판까지 넓어졌어요. (댓글 암호 키 문자열과 저장소 키 이름은 기존 글을 읽으려고 예전 이름 그대로 두었어요)

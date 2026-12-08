@@ -46,7 +46,15 @@
 :root[data-theme="dark"] .mats .gw-nd .gw-sl { background: #343b4d; color: #e8ecf5; }
 .mats .gw-nd small { max-width: 76px; text-align: center; line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; }
 .mats .gw-set + .gw-set { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #cdd1d9; } .mats .gw-set p { margin: 0 0 8px; display: flex; gap: 12px; font-size: .88rem; } .mats .gw-set p span { color: #566072; } .mats .gw-set p b { color: #292d36; }
-.mats .gw-sic { display: flex; flex-wrap: wrap; gap: 8px; }
+/* 콘솔 추천 세트 배치: 맨 앞 코인은 2×2 칸을 차지하는 큰 정사각형, 오른쪽은 조각(정사각형 칸) 5칸씩 2줄(조각 7개면 5 + 2). 칸은 모두 정사각형이고 좁은 화면에서는 같이 줄어들어요.
+     ┌─┐  □□□□□
+     │ │
+     └─┘  □□□□□   */
+.mats .gw-sic { display: grid; grid-template-columns: repeat(7, minmax(0, 44px)); gap: 8px; }
+.mats .gw-sic > .gw-ic { width: 100%; height: auto; aspect-ratio: 1; }
+.mats .gw-sic > .gw-ic:first-child { grid-area: 1 / 1 / span 2 / span 2; height: 100%; aspect-ratio: auto; }
+/* 콘솔 추천 세트 칸(코인 1 + 모양 부품 7): 그림은 배경 없는 투명 그림이라, 칸(라벨)은 여기서 그려요 — 위는 회색빛, 아래로 갈수록 올리브 금색인 둥근 네모 + 얇은 검은 테두리 */
+.mats .gw-sic img.gw-ic, :root[data-theme="dark"] .mats .gw-sic img.gw-ic { box-sizing: border-box; border: 1px solid #0c0c0c; border-radius: 15%; background: linear-gradient(180deg, #373735 0%, #937324 100%); box-shadow: inset 0 0 0 1px rgba(255, 236, 190, .14); }
 .mats .gw-st { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; } .mats .gw-st li { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 8px; background: #eceef2; border: 1px solid #d8dbe2; font-size: .88rem; color: #292d36; } .mats .gw-st i { flex: none; width: 10px; height: 10px; border-radius: 3px; background: #2a2b30; transform: rotate(45deg); }
 .mats .gw-note { margin: 12px 0 0; font-size: .82rem; color: #566072; }
 

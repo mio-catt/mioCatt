@@ -656,7 +656,7 @@ button.sk-cl:focus-visible { outline: 2px solid #1f8fb0; outline-offset: 2px; }
 .fx-set { padding: 10px 12px; border-radius: 14px; background: #e3e6ec; border: 1px solid #cfd3dc; min-width: 0; }
 .fx-hd { display: flex; align-items: center; gap: 10px; }
 .fx-hd b { font-size: .98rem; word-break: keep-all; }
-.fx-coin { flex: none; width: 40px; height: 40px; border-radius: 50%; }
+.fx-coin { flex: none; width: 56px; height: 56px; margin: -8px; object-fit: contain; } /* 코인 그림은 가장자리 여백이 있는 투명 그림(256px 안에 코인이 약 71%) — 눈에 보이는 코인이 40px 이 되게 키우고 여백은 음수 마진으로 되돌려요 */
 .fx-set .syn-h { margin-top: 10px; }
 :root[data-theme="dark"] .fx-ln dt { background: #3a4156; color: #e8ecf5; }
 :root[data-theme="dark"] .fx-ln dd { color: #d6dbe7; }
@@ -1731,7 +1731,15 @@ input, select, textarea { font-size: max(16px, 1em); }
 :root[data-theme="dark"] .mats .gw-nd .gw-sl { background: #343b4d; color: #e8ecf5; }
 .mats .gw-nd small { max-width: 76px; text-align: center; line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; }
 .mats .gw-set + .gw-set { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #cdd1d9; } .mats .gw-set p { margin: 0 0 8px; display: flex; gap: 12px; font-size: .88rem; } .mats .gw-set p span { color: #566072; } .mats .gw-set p b { color: #292d36; }
-.mats .gw-sic { display: flex; flex-wrap: wrap; gap: 8px; }
+/* 콘솔 추천 세트 배치: 맨 앞 코인은 2×2 칸을 차지하는 큰 정사각형, 오른쪽은 조각(정사각형 칸) 5칸씩 2줄(조각 7개면 5 + 2). 칸은 모두 정사각형이고 좁은 화면에서는 같이 줄어들어요.
+     ┌─┐  □□□□□
+     │ │
+     └─┘  □□□□□   */
+.mats .gw-sic { display: grid; grid-template-columns: repeat(7, minmax(0, 44px)); gap: 8px; }
+.mats .gw-sic > .gw-ic { width: 100%; height: auto; aspect-ratio: 1; }
+.mats .gw-sic > .gw-ic:first-child { grid-area: 1 / 1 / span 2 / span 2; height: 100%; aspect-ratio: auto; }
+/* 콘솔 추천 세트 칸(코인 1 + 모양 부품 7): 그림은 배경 없는 투명 그림이라, 칸(라벨)은 여기서 그려요 — 위는 회색빛, 아래로 갈수록 올리브 금색인 둥근 네모 + 얇은 검은 테두리 */
+.mats .gw-sic img.gw-ic, :root[data-theme="dark"] .mats .gw-sic img.gw-ic { box-sizing: border-box; border: 1px solid #0c0c0c; border-radius: 15%; background: linear-gradient(180deg, #373735 0%, #937324 100%); box-shadow: inset 0 0 0 1px rgba(255, 236, 190, .14); }
 .mats .gw-st { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; } .mats .gw-st li { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 8px; background: #eceef2; border: 1px solid #d8dbe2; font-size: .88rem; color: #292d36; } .mats .gw-st i { flex: none; width: 10px; height: 10px; border-radius: 3px; background: #2a2b30; transform: rotate(45deg); }
 .mats .gw-note { margin: 12px 0 0; font-size: .82rem; color: #566072; }
 
@@ -2081,6 +2089,742 @@ body > #site-main { flex: 1 0 auto; }
 
 <script>
 (function () {
+  // ── 이미지 파일 이름표 ─────────────────────────────────────────────────────────────────────
+  // 정적 사이트(GitHub Pages)의 이미지는 character-site/assets/NTE_img_(사용처)_(이름).확장자 로 저장돼요(docs/data-model.md "이미지 파일 이름").
+  //   · 데이터·코드는 에셋 id(32자리 · 아티팩트 DB 의 /_blob/<id>)를 그대로 쓰고, 정적 사이트에서만 이 표로 실제 파일 이름을 찾아요.
+  //   · 아티팩트는 서버가 정한 id 로만 이미지를 불러오니 이 표를 쓰지 않아요(isStaticMode 가 false).
+  //   · 새 그림을 넣으면 id → 파일 이름을 여기에 한 줄 더하고 파일 이름을 그대로 바꿔 두세요(tests/tools/asset-names.test.mjs 가 빠짐·오탈자를 잡아요).
+  var ASSET_FILE = {
+    // Awaken
+    "19af9ea1a9eaf4c48ce2768770106283": "NTE_img_Awaken_Exe-1-print-안녕-나의-세계.webp",
+    "2f166db81d985dd649bb2d1370179d2d": "NTE_img_Awaken_Exe-2-define-X-Y.webp",
+    "210189360cf1c696214ca6f5de2ff6b6": "NTE_img_Awaken_Exe-3-for-영원히-함께-놀자.webp",
+    "6bf822db8d8e4621046dc52afc0fd5c5": "NTE_img_Awaken_Exe-4-kill-프로세스-종료.webp",
+    "191ae15751b9742015e229ff84c1baab": "NTE_img_Awaken_Exe-5-null-널-포인터.webp",
+    "8bd53821aa37f0da78f75184d1d70c0a": "NTE_img_Awaken_Exe-6-log-스켈레톤-코드.webp",
+    "8ce34a0d4d4c8b7ae6467e45236d29c8": "NTE_img_Awaken_감정사-1-시선-관통.webp",
+    "dfaa9f77636f5524928c2d35afb4842c": "NTE_img_Awaken_감정사-2-천직-발견.webp",
+    "360bebb5836aa17e6142289247ecbf27": "NTE_img_Awaken_감정사-3-기이한-이야기.webp",
+    "cdedfe3d5ab2cafea7401fcc78308ef9": "NTE_img_Awaken_감정사-4-미해결-코드.webp",
+    "e7818b81ed9d3e382c5e41845d64eaa7": "NTE_img_Awaken_감정사-5-운명-암시.webp",
+    "257823c845b3f5ac67c1fea498ab7e14": "NTE_img_Awaken_감정사-6-거짓-해방.webp",
+    "72c31ba2a4f79655e085f8bdecbfbd5c": "NTE_img_Awaken_공명-효과.webp",
+    "9ccf958f57d64148dc8c83c9bf5eb90f": "NTE_img_Awaken_구원-1-통찰과-침묵.webp",
+    "1573d2a158ef1e56da773080e1fe61ca": "NTE_img_Awaken_구원-2-비수가-되어-돌아온-과거.webp",
+    "b7a976ab6d44290a2f58bee4f7377c22": "NTE_img_Awaken_구원-3-승세-굳히기.webp",
+    "ccc430081187d0da6fc7e81b44cf7830": "NTE_img_Awaken_구원-4-한-방-한-방이-치명타.webp",
+    "a26997da00acd9f2967e90e7629ec9e4": "NTE_img_Awaken_구원-5-진실을-아는-자의-여유.webp",
+    "68aa6fa7ec27f00a9de3ef73c53b8dbb": "NTE_img_Awaken_구원-6-모든-비밀은-내-손안에.webp",
+    "cd08b63194758b1ca69c9dddef734377": "NTE_img_Awaken_나나리-1-패밀리-결성.webp",
+    "bba70f07b8879bdfbf82edaeb195c37b": "NTE_img_Awaken_나나리-2-두-번째-멤버.webp",
+    "2dee6049936c64be36fcd41ca5c521c5": "NTE_img_Awaken_나나리-3-보스라고-해줄래.webp",
+    "7acbbcdd755a4dfb5543b247daa347c3": "NTE_img_Awaken_나나리-4-사고뭉치라니.webp",
+    "aac350de939f6ba2724edbbc01932944": "NTE_img_Awaken_나나리-5-내-입김이-닿지-않는-곳은-없어.webp",
+    "c3ad2d181aa15cd33d636efc5cb708d1": "NTE_img_Awaken_나나리-6-우린-한-식구잖아.webp",
+    "876f61128f77937ef3cafbbc6f5c669f": "NTE_img_Awaken_다포딜-1-눈.webp",
+    "d59f31ad1572eacf83f515b9df36468d": "NTE_img_Awaken_다포딜-2-기계-행진.webp",
+    "7567ec22cb01f6131d719933874965e7": "NTE_img_Awaken_다포딜-3-창조된-자들.webp",
+    "4138bf424a18d83e9d51c283c7840703": "NTE_img_Awaken_다포딜-4-은닉-속에서.webp",
+    "69e096eab530782617722358f7c22894": "NTE_img_Awaken_다포딜-5-완벽한-진실.webp",
+    "93cd9e9708e92ab84a6ae8f11051a047": "NTE_img_Awaken_다포딜-6-고고한-꽃.webp",
+    "cfcfff3c04aa4ac37486183d8a580366": "NTE_img_Awaken_라크리모사-1-칼퇴의-자비.webp",
+    "d483a7bc72c37f64c475280ba03f6f71": "NTE_img_Awaken_라크리모사-2-요란한-알람.webp",
+    "57cc796d41dc9085178065cf9ed085c4": "NTE_img_Awaken_라크리모사-3-녹아내리는-아이스크림.webp",
+    "d95961e889a7912eeb541f81719f00c1": "NTE_img_Awaken_라크리모사-4-위대한-토마토-대왕.webp",
+    "329a501bf86958c1904f310f3dbcbab6": "NTE_img_Awaken_라크리모사-5-심판받는-강화-유리.webp",
+    "68a44511eab1ea5e1eed9f881b8fd330": "NTE_img_Awaken_라크리모사-6-모닝-출근송.webp",
+    "741f2de1bd464ed620a11b97c6ce2429": "NTE_img_Awaken_레이븐-1-배신자.webp",
+    "0ac7048fde3c75b48fa1ed7c4d4a672c": "NTE_img_Awaken_레이븐-2-유랑기.webp",
+    "689c0c8ca1fa962cbb0b93855f4207aa": "NTE_img_Awaken_레이븐-3-실명.webp",
+    "92454a6b0c3724aabb0ef75b47604abe": "NTE_img_Awaken_레이븐-4-썩은-뼈다귀.webp",
+    "7fc39e3af29b2ce76da0884c9cd2baf2": "NTE_img_Awaken_레이븐-5-세월을-건넌-자.webp",
+    "57c098267e94f6030443719b2798c599": "NTE_img_Awaken_레이븐-6-생과-사.webp",
+    "c1c4042d243dd5650cde369c55f56a28": "NTE_img_Awaken_링코-1-만물의-채널-수신-중.webp",
+    "20a273294758ca529feec1790419e737": "NTE_img_Awaken_링코-2-유령이-얼마나-귀여운데.webp",
+    "82b85a6c76a8bb7f81fcb44c98e0b46f": "NTE_img_Awaken_링코-3-고립된-섬들을-이어줘.webp",
+    "d61574d4e5a8d56953bcadd1d76030b0": "NTE_img_Awaken_링코-4-별들도-소곤소곤-속삭여.webp",
+    "619dc74fd25c93e82a90be2c38c56fae": "NTE_img_Awaken_링코-5-전-대역을-향해-사랑을-외쳐.webp",
+    "a8a3fcb07534ee0869d517e8219bdaa8": "NTE_img_Awaken_링코-6-온-세상의-메아리를-받아라.webp",
+    "b01372456c9e466f1be2fd176fd9aad5": "NTE_img_Awaken_민트-1-특파-작전.webp",
+    "44a868b37277de86ac9d593c90ffd66c": "NTE_img_Awaken_민트-2-보충-시험.webp",
+    "b11d0a53df926a5fa6125de1d41cd481": "NTE_img_Awaken_민트-3-개근상-장학금.webp",
+    "c89770ed413a7ac0d3cbb6e11b111f36": "NTE_img_Awaken_민트-4-점심-쉬는-시간.webp",
+    "1df6cc4a878aca412291375bbd69783e": "NTE_img_Awaken_민트-5-첫-번째-직감.webp",
+    "384a41e2be340fc84943411831479a84": "NTE_img_Awaken_민트-6-엘리트-대원.webp",
+    "6823c96cd9dc881857abcf5ebd4d8580": "NTE_img_Awaken_백장-1-오-대장.webp",
+    "e8be4a370e2d82cf198ce80f276f53aa": "NTE_img_Awaken_백장-2-강령의-깃발.webp",
+    "296f78873a802b7fccb497b3249580b2": "NTE_img_Awaken_백장-3-저주의-발언.webp",
+    "949f7e8741fd4ebb865d51df4a83cac5": "NTE_img_Awaken_백장-4-어쩌면-축복.webp",
+    "4d58e8468fdcb104009ba6c92d023e48": "NTE_img_Awaken_백장-5-달빛에게.webp",
+    "a43d2226a762eee1b6bc5293c8ba05bf": "NTE_img_Awaken_백장-6-백색수렴.webp",
+    "d2cebdedfb5bc117e8fbbee5a03101af": "NTE_img_Awaken_사키리-1-확산형-뭉게뭉게.webp",
+    "0dc1ef2e5d1d9dc768045cf0d63f563f": "NTE_img_Awaken_사키리-2-분리형-나풀나풀.webp",
+    "fef2180d7adf1c7c4ab49aa73a76dfe3": "NTE_img_Awaken_사키리-3-부착형-야금야금.webp",
+    "700287cd20baee22a166d2d84efa0a68": "NTE_img_Awaken_사키리-4-축복형-으쌰으쌰.webp",
+    "d0938190f8ab16c5ae3bed95f7ca593e": "NTE_img_Awaken_사키리-5-마비형-우당탕탕.webp",
+    "6135d9e7c2c8ce2686a77928dfb01681": "NTE_img_Awaken_사키리-6-용해형-우걱우걱.webp",
+    "0bbaf09a4f24e0c0aa1d6f22810d6f9f": "NTE_img_Awaken_스키아-1-변절자-처리-규정.webp",
+    "5e8006b2c4f34e55578d6ff6f57f6366": "NTE_img_Awaken_스키아-2-체계적인-계획표.webp",
+    "5c9247385a0776e795d12f608bc1ceb5": "NTE_img_Awaken_스키아-3-이상-처리-초안.webp",
+    "83753ccd2592945efab28cb21d34e63e": "NTE_img_Awaken_스키아-4-일상-규범-지정.webp",
+    "af92c944d3d90d24548739622c7f2fa3": "NTE_img_Awaken_스키아-5-사회-적응-중책.webp",
+    "3b3392093d69906769bb2a505fce9658": "NTE_img_Awaken_스키아-6-무의미한-겉모습.webp",
+    "dbb15749c97d6f1957965f327022f9cb": "NTE_img_Awaken_신쿠-1-폭우가-쏟아지는-골목.webp",
+    "489ac009d2bc0f5efa775c2b20037e8c": "NTE_img_Awaken_신쿠-2-새벽의-훈련장.webp",
+    "941f0651d00098deed589d3dc3245dd3": "NTE_img_Awaken_신쿠-3-노을빛-바닷가.webp",
+    "9752e6284e4b57998d9deaeca01c3812": "NTE_img_Awaken_신쿠-4-눈이-흩날리는-언덕길.webp",
+    "c48ffa781511bf6e249c1216cedd71f5": "NTE_img_Awaken_신쿠-5-떠들썩한-거실.webp",
+    "c49ba455790a20190a4c3efb2a6ab07c": "NTE_img_Awaken_신쿠-6-적룡의-보물고.webp",
+    "1197ce188ff53b0504561ef1883d5ad1": "NTE_img_Awaken_아카네-린-1-교실-뒤의-기타-악보.webp",
+    "37b4a6c26e0027176c409a228ee2a7c0": "NTE_img_Awaken_아카네-린-2-기타숍의-카포.webp",
+    "64554883d82b5f3cea391479212fd8d0": "NTE_img_Awaken_아카네-린-3-나무-밑의-타임캡슐.webp",
+    "98034a7fbb2ff794a505e8f19154a16b": "NTE_img_Awaken_아카네-린-4-헤드폰-노이즈.webp",
+    "802e096008faa1b6fa2b41e87ae00598": "NTE_img_Awaken_아카네-린-5-밴드의-메트로놈.webp",
+    "571d2713aced96c6829d6bbcf1f5fc68": "NTE_img_Awaken_아카네-린-6-무대-앞의-초신성.webp",
+    "2d8b191324055a14bc016a552519ccb4": "NTE_img_Awaken_아카네-린-공명-1.webp",
+    "6d51b148c9de83c714d1b114a721a4dc": "NTE_img_Awaken_아카네-린-공명-2.webp",
+    "e083b615301ac8fb18248d805f742f37": "NTE_img_Awaken_에드가-1-이상을-사랑하는-관찰자.webp",
+    "f4cd171797e1da9270cd672deca19e6a": "NTE_img_Awaken_에드가-2-아직은-이상-헌터-실습생.webp",
+    "ecd51693b15b6ce7c658817df1d6d706": "NTE_img_Awaken_에드가-3-에이본-탐정단원.webp",
+    "f72e568ad63ca5eadf92c453ce11eea9": "NTE_img_Awaken_에드가-4-숙련된-계획-설계자.webp",
+    "7b23b5d68efd312235b95e07dacf9702": "NTE_img_Awaken_에드가-5-골동품-가게-불빛의-파수꾼.webp",
+    "56fd5f02d3cd5847d57392aeb38c96d8": "NTE_img_Awaken_에드가-6-호기심-행성에서-온-손님.webp",
+    "7f15c4276703a82a2f2da685c29a2f92": "NTE_img_Awaken_엘림-1-고립된-섬을-바라보며.webp",
+    "5e0f2a9c97579d395fae200d97c01f8b": "NTE_img_Awaken_엘림-2-이어진-노드들.webp",
+    "d5f9df368811a3d9737dcacf31244327": "NTE_img_Awaken_엘림-3-게이트웨이-타임아웃.webp",
+    "2d9f15a8e7ff0fae3c1ea8ea476b3139": "NTE_img_Awaken_엘림-4-소원-리디렉션.webp",
+    "fb36a72304df45f3d675404f6a5eea30": "NTE_img_Awaken_엘림-5-오늘도-변경-없음.webp",
+    "02439850c7936c1231af23c7c21a4517": "NTE_img_Awaken_엘림-6-해당-주소는-영구적으로-이동되었습니다.webp",
+    "7b0bda0f7010a72dd988ade79ce72047": "NTE_img_Awaken_엘림-공명-2.webp",
+    "ca6fda80ae0510b63819a09b4dac8b64": "NTE_img_Awaken_우미츠키-1-미래서곡.webp",
+    "87adb268bb9ad6b7dbaf814041042b5d": "NTE_img_Awaken_우미츠키-2-특별한-선율.webp",
+    "fab169584ed1b85992c3e0b69cd3d1aa": "NTE_img_Awaken_우미츠키-3-삼중주의-쉼표.webp",
+    "ab42d5f293a91250c801501e5ee90cdd": "NTE_img_Awaken_우미츠키-4-여백의-미.webp",
+    "f3a640584759abae7b867435481aad66": "NTE_img_Awaken_우미츠키-5-평범한-선율.webp",
+    "d0da71b55290c03d1621f96c89ee9bb1": "NTE_img_Awaken_우미츠키-6-과거의-푸가.webp",
+    "6616b981657e886753c5ba435e95b272": "NTE_img_Awaken_일로이-1-반복-죄수의-딜레마.webp",
+    "a2c54b227645f13d3449b4fc3e711024": "NTE_img_Awaken_일로이-2-전략-눈에는-눈-이에는-이.webp",
+    "988fc24f9fa13dfe4e9fc67264cc9e7c": "NTE_img_Awaken_일로이-3-전략-특성-선량함.webp",
+    "79bdfe375ef42998495fa5dfb908ae3b": "NTE_img_Awaken_일로이-4-전략-특성-보복성.webp",
+    "58648f8a4f84a7cc97109fd8a5161489": "NTE_img_Awaken_일로이-5-전략-특성-명료함.webp",
+    "72138e707ffd4ea12df290c5d05f59ca": "NTE_img_Awaken_일로이-6-전략-특성-관대함.webp",
+    "ba0c8cc17e782256c00c2bdc1c34243c": "NTE_img_Awaken_잔홍-1-동공-속-심연.webp",
+    "82db575cc9401f014835a708ee682ee8": "NTE_img_Awaken_잔홍-2-심연의-입맞춤.webp",
+    "31a425366b35e834351d4ed8d4fb3557": "NTE_img_Awaken_잔홍-3-입맞춤-너머의-악몽.webp",
+    "b416d0479b18937ef6fe38509035f61f": "NTE_img_Awaken_잔홍-4-악몽의-꽃.webp",
+    "78dc0458a3c67915ae0b21993502f241": "NTE_img_Awaken_잔홍-5-꽃과-피.webp",
+    "d1d4989b00afc50863cfc055c980e421": "NTE_img_Awaken_잔홍-6-핏발-서린-안광.webp",
+    "4ab52282c1428efc5b2911cfc0b4d4a9": "NTE_img_Awaken_치즈-1-해님아-해님아-대답해-줘.webp",
+    "929c758dbade60bed143c1d859f296d4": "NTE_img_Awaken_치즈-2-소리-없는-불꽃놀이.webp",
+    "5c6adefd1d4943c4a2cb750f61d4f173": "NTE_img_Awaken_치즈-3-영영-비가-오지-않는다면.webp",
+    "07a19487211a08f399f2c4985dbd53a4": "NTE_img_Awaken_치즈-4-주먹밥과-붕대와-폰즈에게.webp",
+    "2598619b7ad25315c76ffd425f3aed9f": "NTE_img_Awaken_치즈-5-일기장의-빈-페이지.webp",
+    "ad50539f1988e0ce477a11add4b9e3d9": "NTE_img_Awaken_치즈-6-33일.webp",
+    "09715d00118326d04ec35c796112597e": "NTE_img_Awaken_카오스-1-진실의-눈.webp",
+    "c980dffa4e13f349e6502643d398c83a": "NTE_img_Awaken_카오스-2-죄명-악행.webp",
+    "2de760461bbb10df62a3be84bbdeee0e": "NTE_img_Awaken_카오스-3-폭죽.webp",
+    "b2da76a513e8cc99dee71c47937ccf4f": "NTE_img_Awaken_카오스-4-굽이치는-파도.webp",
+    "57f3f2f9d47215f8091929349d6dccea": "NTE_img_Awaken_카오스-5-공허-응시.webp",
+    "39a2beb39ce3015acff99e25c0cb5194": "NTE_img_Awaken_카오스-6-거짓-원점.webp",
+    "21b22f7e3089bd36dbf3fd1354b7f74f": "NTE_img_Awaken_파디아-1-감출-수-없는-신성.webp",
+    "c0bb3c6143b9f745db018e68573de1a9": "NTE_img_Awaken_파디아-2-부인할-수-없는-본능.webp",
+    "eeb19dabea54c8077b74cf35347af1c3": "NTE_img_Awaken_파디아-3-축복을-저주하는-자.webp",
+    "c24dad770c81fa015fb4eec52d769760": "NTE_img_Awaken_파디아-4-금기를-넘어선-자.webp",
+    "d1f2976aa960d5194aff7b41246ebe41": "NTE_img_Awaken_파디아-5-죽음을-거스른-자.webp",
+    "9b938248c2359d34b4f82a1de013b48a": "NTE_img_Awaken_파디아-6-사랑과-죽음의-사도.webp",
+    "a2d0d96fd13d73de33c94898146cedd8": "NTE_img_Awaken_하니엘-1-신입이다-천재-전학생의-등장.webp",
+    "acabb96b5fc8ebea34aace4ee211f8a1": "NTE_img_Awaken_하니엘-2-전설의-시작-창가-옆-맨-뒷좌석은-나의-고향.webp",
+    "926c91503ea966be5b3be80d8cdffd2e": "NTE_img_Awaken_하니엘-3-모여라-주인공-일행의-결성.webp",
+    "2ef2e46c317673dffe89755e0ed70adc": "NTE_img_Awaken_하니엘-4-바다다-78화의-클리셰-물놀이.webp",
+    "95e608151fd2bee1d9c6b2d3822e8c1c": "NTE_img_Awaken_하니엘-5-위기-산산조각-난-신뢰.webp",
+    "ef111dc8c0892018a16c6730c061c800": "NTE_img_Awaken_하니엘-6-결전-마침내-밝아오는-새벽.webp",
+    "35e31099b724e16e68be28967f135f51": "NTE_img_Awaken_하토르-1-엘리트-배송원.webp",
+    "65f0eb99c83cb086a6e32c215f31206c": "NTE_img_Awaken_하토르-2-가시-지배.webp",
+    "fc44356fff91473894869493b2c02e4b": "NTE_img_Awaken_하토르-3-외로운-날개.webp",
+    "bb96de010427f1c3fc5a93c5d3b325aa": "NTE_img_Awaken_하토르-4-엔진의-울림.webp",
+    "903cc253cca2593dac4450757b5dc342": "NTE_img_Awaken_하토르-5-레귤러-샌드위치.webp",
+    "087bdc10617158596430036575327302": "NTE_img_Awaken_하토르-6-일상생활-공략-중.webp",
+    "135679ce805ad95fe7a3ad808afe444e": "NTE_img_Awaken_호토리-1-활기찬-성장.webp",
+    "eda4fcca6cc99e3a84a27d0014515c60": "NTE_img_Awaken_호토리-2-아득한-기억.webp",
+    "2d22663ef38033178075843ca7c265f1": "NTE_img_Awaken_호토리-3-순간의-시선.webp",
+    "a0e4713c3cdbe42bf5c3854c1c15ef21": "NTE_img_Awaken_호토리-4-흩어진-컬렉션.webp",
+    "a4188c229ed71aa878d66bc5e30ed6d9": "NTE_img_Awaken_호토리-5-진상-파악.webp",
+    "c7d8245b695ffbe690156746af48d26f": "NTE_img_Awaken_호토리-6-눈-위에-흐르는-시간.webp",
+    // Character
+    "78eea0f183670820fc4b03b44f47e6a0": "NTE_img_Character_Exe.webp",
+    "8cea8259d5566d8a7a2f58a37813ed4b": "NTE_img_Character_감정사-목록.webp",
+    "d5554e8e334b25fbc80eb89a2ab1b969": "NTE_img_Character_감정사-상세.webp",
+    "80b74b3af3bb647d715dcc85bdfeac91": "NTE_img_Character_구원.webp",
+    "86a4f8c22ef6c4f13da00615badae937": "NTE_img_Character_나나리.webp",
+    "829a9685ed7c83d96d4f740f21af7670": "NTE_img_Character_다포딜.webp",
+    "19cbc922995a76f61f73995fe5e0ca14": "NTE_img_Character_라크리모사.webp",
+    "8535053a60bdf0f027c376337aafce9d": "NTE_img_Character_레이븐.webp",
+    "3ad88a812e07e59aaaa7f54a421f1595": "NTE_img_Character_링코.webp",
+    "a9056395b8587a849a3c94812bef4ef7": "NTE_img_Character_민트.webp",
+    "4c3a90a95d3ef42e5fab0c7818767a95": "NTE_img_Character_백장.webp",
+    "6bdda25f6de1ec657ad36a5f902055c9": "NTE_img_Character_사키리.webp",
+    "5048d8b7f2fe29cde4c03b493c524966": "NTE_img_Character_스키아.webp",
+    "630d57c813398975e7b6c7a8e62ec657": "NTE_img_Character_신쿠.webp",
+    "d09d5d2a16de52152bb0f759fd35603a": "NTE_img_Character_아들러.webp",
+    "7215898d6631c1e665d01c1c984dff76": "NTE_img_Character_아카네-린.webp",
+    "9b83541e35d28190523fcde3256b05cd": "NTE_img_Character_에드가.webp",
+    "e3e4581f074fc8c56b4052c7b6200327": "NTE_img_Character_엘림.webp",
+    "60d037e4deb9842ecba08ddb3aceef89": "NTE_img_Character_우미츠키.webp",
+    "99d4431ad58c9b3e1e8947ee95b1e8c0": "NTE_img_Character_일로이.webp",
+    "7bbc790911923dc41d742986a266b60d": "NTE_img_Character_잔홍.webp",
+    "5f8e327bf732a9139d5c32b575507f2c": "NTE_img_Character_치즈.webp",
+    "521036a07c4d0ee74242d65cf54b4244": "NTE_img_Character_카오스.webp",
+    "c3217256649feadecb84bb6e9bc30583": "NTE_img_Character_파디아.webp",
+    "a0451d5c016de5bf82be004baea48140": "NTE_img_Character_하니엘.webp",
+    "88125d6d73bb1b876c81b5b68c42b0e5": "NTE_img_Character_하토르.webp",
+    "2b99d37f7521b4de7cb775d62b2c70c1": "NTE_img_Character_호토리.webp",
+    // ConsoleCoin
+    "25e0216f2368ba0c30a9eee74931c263": "NTE_img_ConsoleCoin_고요한-산장.webp",
+    "86ab07f4bdf4f98149d7191498137bc6": "NTE_img_ConsoleCoin_그림자-신조.webp",
+    "f8376237324556f0830c449465d12c7e": "NTE_img_ConsoleCoin_디아볼로스.webp",
+    "09b48dbb56e2dc281a99c9fb1983f8f9": "NTE_img_ConsoleCoin_숲속-반딧불의-마음.webp",
+    "749767e5629240c4aee9c4f6229e46bf": "NTE_img_ConsoleCoin_스트리트-복서.webp",
+    "c831784fdad8a28040a830aba8547171": "NTE_img_ConsoleCoin_악마의-피-저주.webp",
+    "a0413581b0b04979284ba16c8363c4ae": "NTE_img_ConsoleCoin_왕국-수호자.webp",
+    "5798253f5216b9ea7d751ad1a07054d4": "NTE_img_ConsoleCoin_음속-블루-고슴도치.webp",
+    "6c820d5811901ab32673673c6041ad19": "NTE_img_ConsoleCoin_잃어버린-빛.webp",
+    "1837672365401d70afaf4e8849615097": "NTE_img_ConsoleCoin_작은-대모험.webp",
+    "7f9087f7b85543a161c09de9cced6f3e": "NTE_img_ConsoleCoin_진홍-쌍둥이-나비.webp",
+    "0163d2e6e214b8fb9f078830ff6d3b61": "NTE_img_ConsoleCoin_티아의-심야-선술집.webp",
+    // ConsolePiece
+    "a305cf352002377ffd17c6fc3fb066b3": "NTE_img_ConsolePiece_2칸-가로.webp",
+    "243f94ef2c60e0189cddf1bbcc6e5c91": "NTE_img_ConsolePiece_2칸-세로.webp",
+    "3ec9c1b2bc18c6a425aa445c1494a77d": "NTE_img_ConsolePiece_3칸-가로.webp",
+    "41b569b22cf802cf931e83ebb7b136fb": "NTE_img_ConsolePiece_3칸-세로.webp",
+    "206b25da42dc7aafbeef29039bbdff04": "NTE_img_ConsolePiece_3칸-우상모서리.webp",
+    "efdb1d50c2928bea1ef6e05c14383a5a": "NTE_img_ConsolePiece_3칸-우하모서리.webp",
+    "b103645724b0de5bcabac3721001d3af": "NTE_img_ConsolePiece_3칸-좌상모서리.webp",
+    "48a2dfc782b373b2d450db6bee701ec3": "NTE_img_ConsolePiece_3칸-좌하모서리.webp",
+    "7d470b446821aacb9f24ea547ff3ccbd": "NTE_img_ConsolePiece_4칸-S자가로.webp",
+    "a27b9854d8469d78d436e11dcc54b505": "NTE_img_ConsolePiece_4칸-S자세로.webp",
+    "631ba111588affa68abfab514d7e7a6b": "NTE_img_ConsolePiece_4칸-가로.webp",
+    "5f4677a0c4d6981c82acb90246b12a45": "NTE_img_ConsolePiece_4칸-세로.webp",
+    // Material
+    "e8ba49dc92247cd68ebe5aaf1222a561": "NTE_img_Material_간절한-망상.webp",
+    "6dd1d5935c30f0b3e817c29c40593cfe": "NTE_img_Material_검은-모자.webp",
+    "10c91874e3112e8532f28f6b22150d23": "NTE_img_Material_고백의-꽃씨.webp",
+    "058fba27b3a6c19d1b8d2c6aba2543e4": "NTE_img_Material_금-사과씨.webp",
+    "c484311fcc4a8fed828c992dc74a70a0": "NTE_img_Material_기억의-영속성.webp",
+    "4d96c1d741c61c3cf350402ceeeb619c": "NTE_img_Material_나선형-선율-소절.webp",
+    "6000d6000bc5b7d95b358973510965cc": "NTE_img_Material_나선형-선율-조각.webp",
+    "6125c834356d2af0b31c6e63491a3277": "NTE_img_Material_나선형-선율-합주.webp",
+    "e39dce4fc5d4a4f3eeab6bc75186c50f": "NTE_img_Material_두근대는-밤.webp",
+    "02f97233c00fd38150ccb73eb9e12717": "NTE_img_Material_둥지-수호-조각.webp",
+    "4ed48b828ade291384ebf05a187dbe01": "NTE_img_Material_뒤틀린-숫자-부호.webp",
+    "a67afeac09dc5fd1290785aded6020d2": "NTE_img_Material_떠도는-속삭임.webp",
+    "4e27f7290a666a230505dac8fec13503": "NTE_img_Material_라이징-헌터-가이드.webp",
+    "9faebe36572d728ce801291649cc28ef": "NTE_img_Material_리퀴드-드림-샘플-키트.webp",
+    "2b0e1ea5807f9e0c4d165b5d0c65e210": "NTE_img_Material_리퀴드-드림-여행-키트.webp",
+    "1a7804a04d5cb5eb6ba6a01b630332ad": "NTE_img_Material_리퀴드-드림-캔.webp",
+    "a93669335b44860a8a9804e64686c9b6": "NTE_img_Material_마스터-드라마-코어.webp",
+    "d04567de42746c138bf3ec6ae86ff06c": "NTE_img_Material_망상-저편의-한-페이지.webp",
+    "9d48c676129638de90f6f4befaa7ac9d": "NTE_img_Material_맨홀-갱스터.webp",
+    "142ab1be6fb4ab928f9d142e85ce0912": "NTE_img_Material_맨홀-마스터.webp",
+    "75a460764518dcaac683c16ed0c08216": "NTE_img_Material_맨홀-보스.webp",
+    "ab6af712887d336ae3908f0504f15e75": "NTE_img_Material_모순된-속삭임.webp",
+    "6eb3bd49942d0f28d03036ef4be95f01": "NTE_img_Material_모호한-속삭임.webp",
+    "cbed47dce8227acec2e252f95f329e46": "NTE_img_Material_무미-냉디저트.webp",
+    "3dd314964c171633a77c877ae8c294ef": "NTE_img_Material_무채색-염료.webp",
+    "da1f3a2b8ab286842becc19ede83a5ce": "NTE_img_Material_물결의-망설임.webp",
+    "8462748c16fdcc2689eca7cdd92c6331": "NTE_img_Material_미해독-숫자-부호.webp",
+    "6cde7547d1f103d172bfccee5034a892": "NTE_img_Material_믿음의-공명.webp",
+    "2df5936fdc7f96705ae1fd9297b88606": "NTE_img_Material_바다의-눈물.webp",
+    "e7b32f65a92e0a7a66deb46ea7236c99": "NTE_img_Material_백장미.webp",
+    "6608e7c0f8bdb681121d8d9009b3eaa9": "NTE_img_Material_베테랑-헌터-가이드.webp",
+    "284157afd1453f52be22ff1f3c32dbf1": "NTE_img_Material_비둘기의-날갯짓.webp",
+    "5d1e3483c663b84c72dd11a20f6b09fa": "NTE_img_Material_비틀-코인.webp",
+    "9b05cfe79237fe813fa1aed9194bd106": "NTE_img_Material_빛바랜-실루엣.webp",
+    "136218ba6f35fddb172b92333391b5d3": "NTE_img_Material_사유의-동기화.webp",
+    "7256af48ed177d42fa3c646cc6108f81": "NTE_img_Material_속-빈-꽃씨.webp",
+    "52e83e59fc5a6152d08737d9e1ed1d0f": "NTE_img_Material_스페셜-냉디저트.webp",
+    "fd743dc3bb55b0410b85194c8676bdb2": "NTE_img_Material_신병의-두려움.webp",
+    "5751b0e5d4ed8697c87092ae56cadf4f": "NTE_img_Material_알록달록-티켓-조각.webp",
+    "5cdc2725d3c38a0a0b182846251248a7": "NTE_img_Material_어두운-실루엣.webp",
+    "e9753c255afac5c6b00bc85405ad85b4": "NTE_img_Material_어린-새의-희망.webp",
+    "d3ec0dbe3d214304f800abfc4522ab4e": "NTE_img_Material_연한-염료.webp",
+    "e28dd3d3586d0e4465b6fef4bfb6c99a": "NTE_img_Material_오리지널-냉디저트.webp",
+    "14febb70d59fe2ea215dea206376f31b": "NTE_img_Material_올리브-가지.webp",
+    "0bf3a7fc1995750dfb5aa97ebde72f10": "NTE_img_Material_워터문-피크.webp",
+    "65feb81f7813d80140298634ea74a295": "NTE_img_Material_은-사과씨.webp",
+    "8dc2e156833882b26ea7fecb2bf775f6": "NTE_img_Material_익숙한-권태.webp",
+    "67e1a4192a6a8dd4e86298ce6202fdd9": "NTE_img_Material_잃어버린-속삭임.webp",
+    "e650f135a56cfbe57bf4cf196116ec16": "NTE_img_Material_입문자-드라마-코어.webp",
+    "12ee51efda1a3fa9f44e5072d0717a6d": "NTE_img_Material_장교의-신중함.webp",
+    "fab831d2be888df6c0a1f8c96c959aff": "NTE_img_Material_장전한-기사의-점화-플러그.webp",
+    "924b24e05e391d8989418f7146e25252": "NTE_img_Material_제2의-자아.webp",
+    "a49940aed18bdba5626442aa821c115a": "NTE_img_Material_착한-강아지-도장.webp",
+    "59b70bc56b88468c02b3d4887d5f11c7": "NTE_img_Material_철-사과씨.webp",
+    "838e857a48fd697e6ffec28ac21c3cf4": "NTE_img_Material_첫-번째-기대.webp",
+    "4e9d9691ba2e840d07ab6c16178a147e": "NTE_img_Material_초월적-망상.webp",
+    "aa884cf9fc49d7444ba53838071101c8": "NTE_img_Material_초점-잃은-실루엣.webp",
+    "6ae7e4155825e97e284c93239c690a62": "NTE_img_Material_콜렉터-드라마-코어.webp",
+    "e510bdfb41e52d4bfdc86f6091c7b1ea": "NTE_img_Material_특급-헌터-가이드.webp",
+    "f08d37fd064bb5c1e3708f3dd6343921": "NTE_img_Material_허황된-망상.webp",
+    "4b19001bf429507942b943d8ca76c9b1": "NTE_img_Material_혼돈-염료.webp",
+    "fa84cbb1b3f94ebb4ecb3596ec05683c": "NTE_img_Material_휘날리는-드레스-자락.webp",
+    "436ca12322af574283b21bf0839b5ec8": "NTE_img_Material_흐릿한-숫자-부호.webp",
+    // Skill
+    "f3a2edbed27e1fbab4af888dbcf411ea": "NTE_img_Skill_Exe-도시-효율-극대화.webp",
+    "e6dbd5d3238482970851cf3b83ba4b84": "NTE_img_Skill_Exe-도시2-에너지-계측.webp",
+    "d9cdda661f88e6dc272716ca98a86bdc": "NTE_img_Skill_Exe-바이레일-데이터-브리치.webp",
+    "44bd6e66d20ebbbf2885966c89883450": "NTE_img_Skill_Exe-울티메이트-토폴로지-에러.webp",
+    "fec54912739953604aad1c51c6968315": "NTE_img_Skill_Exe-일반-물리-계층-침투.webp",
+    "7216e7b7c42839365f65056f52cc5ad8": "NTE_img_Skill_Exe-지원-원격-제어.webp",
+    "ba4838c5fdac464fb43a8db198744fab": "NTE_img_Skill_Exe-특성-양자화-알고리즘.webp",
+    "b11859f2b5ea8c46a626764512b289e3": "NTE_img_Skill_Exe-패시브1-보너스-점수.webp",
+    "cd023002bd07dde69c72f15d1e986a3c": "NTE_img_Skill_Exe-패시브2-임시-오버클럭.webp",
+    "eab83b59d39ec60f35d4d1b03119524e": "NTE_img_Skill_감정사-도시-미담의-주인공.webp",
+    "220d0b46a6f8a63b986c266e6bf72e6c": "NTE_img_Skill_감정사-바이레일-틈새-감정.webp",
+    "0849c842682207b4cd7ce5ba4c6444bb": "NTE_img_Skill_감정사-울티메이트-완벽-제거.webp",
+    "fed8a5a714276c4fa17b3f33906dcea8": "NTE_img_Skill_감정사-일반-흔적-감정.webp",
+    "374bde82f146e681ba308e2d6b7eefd8": "NTE_img_Skill_감정사-지원-파열.webp",
+    "a87ebc31816ee581e001264a209097bb": "NTE_img_Skill_감정사-패시브1-감정사.webp",
+    "80acf9713dd7c5d6d61209164d6919fb": "NTE_img_Skill_감정사-패시브2-이상-감지력.webp",
+    "98f021c7562908227f618e8197f0c90d": "NTE_img_Skill_구원-도시-모터스-VIP.webp",
+    "4712faade6f04ff6c4a2e321a1a7831a": "NTE_img_Skill_구원-바이레일-정보-사냥꾼.webp",
+    "49d3b30c9f00ddd69acf837590909154": "NTE_img_Skill_구원-울티메이트-최종-결산.webp",
+    "03fc1a9287f7be035ffb20b9e2cc3468": "NTE_img_Skill_구원-일반-비밀이-생겨날-때.webp",
+    "546cfeb855f95669e08c8634d9e7b1b6": "NTE_img_Skill_구원-지원-시크릿-포착.webp",
+    "1cc8d64469515815e6127048652d9ba6": "NTE_img_Skill_구원-패시브1-굴러온-기회.webp",
+    "6d983170718af40ee46bfb40c3247260": "NTE_img_Skill_구원-패시브2-풍문조차-나의-힘.webp",
+    "82018def5264079f79d541104214d843": "NTE_img_Skill_나나리-도시-패밀리-비즈니스.webp",
+    "458502e0730ab1b0b9cf19a9a773d77d": "NTE_img_Skill_나나리-바이레일-콜린스-어흥술.webp",
+    "b2291d645b373499f28f0e8e36bb5493": "NTE_img_Skill_나나리-울티메이트-콜린스-궁극술.webp",
+    "cf62d4616d7c93f29258ac7fd628fae9": "NTE_img_Skill_나나리-일반-콜린스-가문-비전-기술.webp",
+    "4ff7f622350ebb4158733343f1c784ce": "NTE_img_Skill_나나리-지원-정의-강림.webp",
+    "f36129d8b458c93d4c3ad653886e8b85": "NTE_img_Skill_나나리-패시브1-열정-한-그릇-추가요.webp",
+    "7fb6407403d4a215c3931ebf7979c05e": "NTE_img_Skill_나나리-패시브2-절대-공정한-결투.webp",
+    "a42c7ef6f49f88333afc57470667cd03": "NTE_img_Skill_다포딜-도시-환대의-기술.webp",
+    "e687b24c9369b7b54c0447a6794a5f57": "NTE_img_Skill_다포딜-바이레일-공명.webp",
+    "57fd07b05a3425c49475a36f02f67239": "NTE_img_Skill_다포딜-울티메이트-피날레-장식.webp",
+    "b0a3a154d52d54a3ff365ef54f659ae6": "NTE_img_Skill_다포딜-일반-잔잔한-수면.webp",
+    "8586d4f6658ea3a996c25a4d43b81373": "NTE_img_Skill_다포딜-지원-극한-교차.webp",
+    "d851e0ddcc96ec1d0f69478046dfe0ed": "NTE_img_Skill_다포딜-패시브1-발검.webp",
+    "729461f7e36334715dbeae994852d2b5": "NTE_img_Skill_다포딜-패시브2-매미-허물.webp",
+    "f51bcf940bdf9f9e4a077726dac4286e": "NTE_img_Skill_라크리모사-도시-토마토-셰프.webp",
+    "4605064b4696709a565e55d0eb9cc60d": "NTE_img_Skill_라크리모사-바이레일-히스테릭-모닝.webp",
+    "d5c6f5bf2a2fdaaa42c1a1004d4b3a12": "NTE_img_Skill_라크리모사-울티메이트-평일-최후의-심판.webp",
+    "d101aa1e81d4ed572734e044f9dfa716": "NTE_img_Skill_라크리모사-일반-새콤달콤한-제재.webp",
+    "7bcc2dc62b2ee862d8720302c5496b20": "NTE_img_Skill_라크리모사-지원-긴급-각성.webp",
+    "5466f0a40f7cfbcfbc8a0fd62947eadc": "NTE_img_Skill_라크리모사-특성-꿈결의-비행.webp",
+    "c76425b3be7a7474530745ad65637c7c": "NTE_img_Skill_라크리모사-패시브1-토마토-향연.webp",
+    "9d5e506af9c0c3d321422a7448a2ee66": "NTE_img_Skill_라크리모사-패시브2-알람-없이-기상.webp",
+    "1e5d1244a99be599e4c702b250c19755": "NTE_img_Skill_레이븐-도시-기도의-노래.webp",
+    "2314bc0c58e850b8dccaad38d2ea2762": "NTE_img_Skill_레이븐-도시2-숨바꼭질-고수.webp",
+    "419dac58959c86050d477913dad06cfe": "NTE_img_Skill_레이븐-바이레일-장송의-깃털.webp",
+    "4b04d667b6d3a36d2b63c795d7998a0f": "NTE_img_Skill_레이븐-울티메이트-모든-영혼에-안식을.webp",
+    "d6d3df46d2945b158fb0e543411ddcb4": "NTE_img_Skill_레이븐-일반-스쳐가는-그림자.webp",
+    "138e55ed904cce771b0000dcf6a36911": "NTE_img_Skill_레이븐-지원-단죄는-나의-몫.webp",
+    "f64fcfe5ea2130576ff8c3d0f0df6aec": "NTE_img_Skill_레이븐-특성-순회의-날개.webp",
+    "66f5a1b2488ce00d90b9a9f3e9d84971": "NTE_img_Skill_레이븐-패시브1-지빠귀의-노래.webp",
+    "8d4c54efd21d25c469ac30908ff03a3a": "NTE_img_Skill_레이븐-패시브2-기나긴-길.webp",
+    "2e6ccffac502d0f1f02189c9c4f90553": "NTE_img_Skill_링코-도시-주방의-마법.webp",
+    "4e543a277ed63e45628af9ce55780e41": "NTE_img_Skill_링코-도시2-공유욕.webp",
+    "3f6aa2779c176d181673798b4f8d9640": "NTE_img_Skill_링코-바이레일-전대역-공진.webp",
+    "abad7d44bb5ee398689273e9e5471517": "NTE_img_Skill_링코-울티메이트-과부하-공명.webp",
+    "3352debb6996853eaaa814a9377fc6b9": "NTE_img_Skill_링코-일반-악령-CQC.webp",
+    "d4a5f0e5aa9608c8db67a1df4251b2ca": "NTE_img_Skill_링코-지원-악령-레프트-잽.webp",
+    "385644c8ffbda631a4a3529b1143fb89": "NTE_img_Skill_링코-특성-링코-I형-로켓.webp",
+    "06a261103ccbfcd196fe4bff7da542aa": "NTE_img_Skill_링코-패시브1-약점-간파.webp",
+    "71f594d0cd13b34da6dec4625917efb7": "NTE_img_Skill_링코-패시브2-주파수-정밀-조율.webp",
+    "79314429aea095aefbebb80a3bb8c8f7": "NTE_img_Skill_민트-도시-민트-토네이도.webp",
+    "e08576c99f9fda3f553916e5595bd7e4": "NTE_img_Skill_민트-바이레일-오의-슈퍼-바람-할퀴기.webp",
+    "38b2295c26898232d17413e0cbe1cfa7": "NTE_img_Skill_민트-울티메이트-오의-벽력-질풍참.webp",
+    "d87b890cf2963f3616ac4c89ecef30c6": "NTE_img_Skill_민트-일반-만점-수용술.webp",
+    "5d76b0dc728eeb0941b21d880d8c321d": "NTE_img_Skill_민트-지원-오의-무적-회오리검.webp",
+    "a8369dfc552f00bb133a0b13cb58ad12": "NTE_img_Skill_민트-패시브1-변신-슈퍼-민트.webp",
+    "756a3e139fc9506ac5e833570dbb3326": "NTE_img_Skill_민트-패시브2-퇴근-빙고-시간.webp",
+    "8017aaf733c1010ba27b548462e3d04a": "NTE_img_Skill_백장-도시-승승장구.webp",
+    "75fc3f2b56301cbcc8837daaec74598e": "NTE_img_Skill_백장-바이레일-아낌없는-가르침.webp",
+    "cb7f3925cfa3d1ec3044cfa18270d55d": "NTE_img_Skill_백장-울티메이트-가을-심판.webp",
+    "34b4aba4d07ecef86df52c3855b43d1e": "NTE_img_Skill_백장-일반-언행일치.webp",
+    "ffbddbac17ec55bd41cbd3ad131e24a5": "NTE_img_Skill_백장-지원-농땡이-끝.webp",
+    "8ba2f65ba19ec5362fd70674e3e6109a": "NTE_img_Skill_백장-패시브1-적당한-악취미.webp",
+    "6f76ecec465384db957d75b992088111": "NTE_img_Skill_백장-패시브2-적절한-타이밍.webp",
+    "f840deeb61aa5f216b60748c8a384687": "NTE_img_Skill_사키리-도시-근면의-대가.webp",
+    "9db71e72283808b9f297e308616f8cba": "NTE_img_Skill_사키리-바이레일-집어삼키기.webp",
+    "b98db64d6524c2364f532d90eb516ae2": "NTE_img_Skill_사키리-울티메이트-폭식의-연회.webp",
+    "934a543893308da37e3d3cce19f21be0": "NTE_img_Skill_사키리-일반-키로마루-박치기.webp",
+    "0af65b641ae61f5f12e315bbe3b1c4ce": "NTE_img_Skill_사키리-지원-뭉개기.webp",
+    "cc7051dc545d8028cb901fd64bbe81a0": "NTE_img_Skill_사키리-패시브1-먹어도-돼.webp",
+    "b75f80f97c41b8f1671c4dc9b49ebd18": "NTE_img_Skill_사키리-패시브2-유령-장난.webp",
+    "6d2f00ea38855bc37e75e398b99bc8d3": "NTE_img_Skill_스키아-도시-중간-관리자.webp",
+    "f765b41ed660734c648e79a1c72e05b7": "NTE_img_Skill_스키아-바이레일-잠영-추격.webp",
+    "48246bd8f30a1416bd54ffe54c47315d": "NTE_img_Skill_스키아-울티메이트-울부짖는-개떼.webp",
+    "d67455f8a94318ffaffa169223817410": "NTE_img_Skill_스키아-일반-구속-격투술.webp",
+    "d3236175e9b2f84c7755dee06b0244c1": "NTE_img_Skill_스키아-지원-수배령.webp",
+    "62977f0938384b5a78150cf4a9e95635": "NTE_img_Skill_스키아-패시브1-현장-진압.webp",
+    "826f1e390892289fef1219a1b0a11170": "NTE_img_Skill_스키아-패시브2-검거-완료.webp",
+    "21c2309b310aa2c70a7117ea959029e1": "NTE_img_Skill_신쿠-도시-가끔씩-월급루팡.webp",
+    "9350302e2f40eb5ec62bad27c768e969": "NTE_img_Skill_신쿠-도시2-불타는-승부욕.webp",
+    "6d87cfae238d26b451477cdd68adf6f2": "NTE_img_Skill_신쿠-바이레일-고속-돌파.webp",
+    "13f65a145e566839323e177006a133ca": "NTE_img_Skill_신쿠-울티메이트-울티메이트-들끓는-적염.webp",
+    "36899dd3021a67e68a4a34c54c04275a": "NTE_img_Skill_신쿠-일반-일반-공격-특수-격투술.webp",
+    "9959e746cd37806ec98ddb641257c461": "NTE_img_Skill_신쿠-지원-돌파-전술.webp",
+    "e0ca257c0fbe5cc7342098b54b1d1817": "NTE_img_Skill_신쿠-특성-위압적-응시.webp",
+    "14172910861d0d6ec2982570b1243636": "NTE_img_Skill_신쿠-패시브1-고독.webp",
+    "3c985783cc16dc6e37b033f644dfc9de": "NTE_img_Skill_신쿠-패시브2-역린.webp",
+    "9bf0cdf5bf06d58a0002ef03e3732890": "NTE_img_Skill_아들러-도시-커피-마스터.webp",
+    "9cdc6abcf9e762194193ffeef1139570": "NTE_img_Skill_아들러-바이레일-처단의-가호.webp",
+    "73cd67cf0ec30f9d084457bd223c4d48": "NTE_img_Skill_아들러-울티메이트-만물-정화.webp",
+    "9ebb7f07d27fbb0a4eee4b7a394ead31": "NTE_img_Skill_아들러-일반-악업-초월.webp",
+    "e46eaf40645215fb0e88610fe390d9f5": "NTE_img_Skill_아들러-지원-맑은-거울.webp",
+    "cf0889dd5ce8a813778fb30fcb62c64f": "NTE_img_Skill_아들러-패시브1-절제.webp",
+    "357c52ccfdce63de8e18328d30cc2f6c": "NTE_img_Skill_아들러-패시브2-정심.webp",
+    "4d5ab6c9677e52762572e34f73f1eb56": "NTE_img_Skill_아카네-린-도시-바텐더-스페셜.webp",
+    "04f28466515d49245eb3a9ea1203eedc": "NTE_img_Skill_아카네-린-도시2-슈퍼스타.webp",
+    "6c61bb836fec4f77f3864d9813e57adc": "NTE_img_Skill_아카네-린-바이레일-그루브-사운드.webp",
+    "0e31a5449ccc199680fbf14a90b25be5": "NTE_img_Skill_아카네-린-울티메이트-클라이맥스-임팩트.webp",
+    "f836c4986ccf6828f375467bfbdaa670": "NTE_img_Skill_아카네-린-일반-현의-칼날.webp",
+    "7042b5745fc0b08e4e1eac97c4f0578c": "NTE_img_Skill_아카네-린-지원-변주-코드.webp",
+    "5a8f9d9f9e5d65887edc327d5d9ee7ec": "NTE_img_Skill_아카네-린-특성-즉흥-연주.webp",
+    "571f0052c8df19265bdc38ec64ec99ac": "NTE_img_Skill_아카네-린-패시브1-절대음감.webp",
+    "8b3d27775b60db63e799b862cd4175ef": "NTE_img_Skill_아카네-린-패시브2-별빛의-격정.webp",
+    "215a52eea340e054e0c202209f18d507": "NTE_img_Skill_에드가-도시-지식의-발현.webp",
+    "a3395685839b4de156243c56e95fb3a8": "NTE_img_Skill_에드가-바이레일-광류.webp",
+    "3628274ff6b19486ddebe4a2613f9212": "NTE_img_Skill_에드가-울티메이트-피네간의-경야.webp",
+    "7e30fb166842d0f2b67ba3f14efff9d3": "NTE_img_Skill_에드가-일반-실전체술.webp",
+    "3c214cbae48855c929cb0688113a8e0d": "NTE_img_Skill_에드가-지원-지식의-무게.webp",
+    "192f15351eed936ca66917d7884e7b85": "NTE_img_Skill_에드가-패시브1-온화한-날카로움.webp",
+    "92108f10e6e71f89c1f6bc4260fbc754": "NTE_img_Skill_에드가-패시브2-변함없는-따스함.webp",
+    "a611f05d566dba962352f87467cd244e": "NTE_img_Skill_엘림-도시-소셜-네트워크.webp",
+    "902e736f732e9afee34981580b7fa074": "NTE_img_Skill_엘림-도시2-인맥-관리.webp",
+    "b866eaf7272a189f7d2dafa1dac48497": "NTE_img_Skill_엘림-바이레일-일렉트릭-드림즈.webp",
+    "14342108f350f2535102782c6c9d0b5e": "NTE_img_Skill_엘림-울티메이트-어제와-같은-풍경.webp",
+    "ffcfdbf21fa79e052fa0e45adc03fbd6": "NTE_img_Skill_엘림-울티메이트2.webp",
+    "696b056d2736da5535bf9e19607095da": "NTE_img_Skill_엘림-일반-일시적-오류.webp",
+    "14c887715f2f194e78ea8cf9ab831320": "NTE_img_Skill_엘림-지원-난-여기-있어.webp",
+    "4785d3c2ca7b42bc4d4dee8a9ca4c1da": "NTE_img_Skill_엘림-특성-뭐-해-뭐-해.webp",
+    "85894dc2aacac8f20769c0d4d65d40bb": "NTE_img_Skill_엘림-패시브1-릴레이-노드.webp",
+    "ab31a28138fff334fa140741bae1bda8": "NTE_img_Skill_엘림-패시브2-유비무환.webp",
+    "012bdd391fb7bc84a8b0794b71685eaa": "NTE_img_Skill_우미츠키-도시-직무-적합.webp",
+    "81e85369777a398a2b41f7cdbc0ab903": "NTE_img_Skill_우미츠키-바이레일-아리아의-카덴차.webp",
+    "5150c5115099f1e8ddcaef81b22a3aa3": "NTE_img_Skill_우미츠키-울티메이트-카논-합창.webp",
+    "ecb8d23f53b0607e1fe67a11e63a9796": "NTE_img_Skill_우미츠키-일반-아카펠라.webp",
+    "367a0d7687253fa54661b2d976f0047b": "NTE_img_Skill_우미츠키-지원-불협화음.webp",
+    "07181292f7f719d1c940a6a1f832b725": "NTE_img_Skill_우미츠키-특성-드넓은-세상.webp",
+    "1b8a77d0412743a7f527eaa89f2d5cd5": "NTE_img_Skill_우미츠키-패시브1-하모닉스.webp",
+    "b2350c8c4a98fe62f2949ce92be0a204": "NTE_img_Skill_우미츠키-패시브2-크레셴도.webp",
+    "fe6b9b8baf68aed625b60d05bea897f3": "NTE_img_Skill_일로이-도시-어서-오세요.webp",
+    "92e9d13f61877529897842d52f711fb0": "NTE_img_Skill_일로이-도시2-짧고-재미난-이야기.webp",
+    "0faf20687b11e2753850e2ee4ccb5e7c": "NTE_img_Skill_일로이-바이레일-미래-자기-연속성-가설.webp",
+    "e66b307eed59c5655447e7f6b12c47a1": "NTE_img_Skill_일로이-울티메이트-38억-년의-신기루.webp",
+    "1d3a4cb133ed20ecd405960e57074b28": "NTE_img_Skill_일로이-일반-분업-협동.webp",
+    "0755f3f4b21ebcb379e34626de465e96": "NTE_img_Skill_일로이-지원-펑.webp",
+    "9ddf0a957ca19cd064c16c8dc49d19b8": "NTE_img_Skill_일로이-특성-9-500만-년-전의-갈림길.webp",
+    "ad876ff892905b43603363c35a847e50": "NTE_img_Skill_일로이-패시브1-거울상.webp",
+    "0c04c19bf7eed043433c909a8e00184c": "NTE_img_Skill_일로이-패시브2-교감신경계.webp",
+    "0b12b6f012a5f444e2ab45f834397493": "NTE_img_Skill_잔홍-도시-승리를-향한-집착.webp",
+    "48047053a677607e4bccf131228963c3": "NTE_img_Skill_잔홍-도시2-전력을-다해.webp",
+    "bedab05830ebadfc9b6e2e165b5896ed": "NTE_img_Skill_잔홍-바이레일-진홍빛-잔영.webp",
+    "c04e16231451699d0967ea4d978b47b5": "NTE_img_Skill_잔홍-울티메이트-타버린-종말의-춤.webp",
+    "41e23d8d3c568899e3f0d37c460fa2bd": "NTE_img_Skill_잔홍-일반-들불.webp",
+    "e48ac97aa212878cee08b1182a30d3ce": "NTE_img_Skill_잔홍-지원-불멸의-화염.webp",
+    "b0e70d04377da314ad4d3216efa5d13e": "NTE_img_Skill_잔홍-특성-사라지는-그림자.webp",
+    "b7bcad4c71236a510f73e995b8ae6993": "NTE_img_Skill_잔홍-패시브1-스러지는-석양.webp",
+    "8973a7bca7c53194596e6aa8d3f05888": "NTE_img_Skill_잔홍-패시브2-검붉은-환영.webp",
+    "bf250f2543c3e2837ba4357dd5075df5": "NTE_img_Skill_치즈-도시-홀-매니저.webp",
+    "9e8239a2dc5184ede755602f362c7f8a": "NTE_img_Skill_치즈-도시2-야행성-동물.webp",
+    "31996ddde99f7c8fc4f0ede91de86332": "NTE_img_Skill_치즈-바이레일-핑크퍼스-우선-원칙.webp",
+    "633a85c905104ffca12f7fd0cc2adda5": "NTE_img_Skill_치즈-울티메이트-제로섬-게임.webp",
+    "45c3007d8b4fa3cdd918f5fc9c592b8e": "NTE_img_Skill_치즈-일반-실향-검술.webp",
+    "fecadf17f8b98f229a02ad4c49a1dd08": "NTE_img_Skill_치즈-지원-임시-입장.webp",
+    "a877a64d4a0f9dd3248de244989b0652": "NTE_img_Skill_치즈-패시브1-날아가는-새-증후군.webp",
+    "2d2aba2a736f74a7045b6b2ae8513688": "NTE_img_Skill_치즈-패시브2-수집벽.webp",
+    "59c465e43747cf71d4239fce611d783c": "NTE_img_Skill_카오스-도시-낚시-마스터.webp",
+    "77118094b0a1b90128f54e6c29649fde": "NTE_img_Skill_카오스-도시2-기억-닻.webp",
+    "4e7deb4e7a6c88a9b4057ff2e7c2b489": "NTE_img_Skill_카오스-바이레일-혐의점-포착.webp",
+    "1d3c45156377d0e997f616dbc28d0b35": "NTE_img_Skill_카오스-울티메이트-죄업-청산.webp",
+    "ad272c1e76f56b651a9506c4d6bb0095": "NTE_img_Skill_카오스-일반-추적.webp",
+    "cafcfa0f1e5b3abd6ca739deabd5f2c0": "NTE_img_Skill_카오스-지원-강습.webp",
+    "0c3dbe0a8be7490ebfa6090db2b84fb1": "NTE_img_Skill_카오스-특성-먼지-속-그림자.webp",
+    "d9cfb9f958b9ce21eeb5885fe1119bdc": "NTE_img_Skill_카오스-패시브1-늦지-않은-정의.webp",
+    "5f892c6a13885f469dd362b37344e2b0": "NTE_img_Skill_카오스-패시브2-집중-마크.webp",
+    "1292792742a500ece17ad7d845593116": "NTE_img_Skill_파디아-도시-베스트-드라이버.webp",
+    "2904b90b3492d278b7045c45eb00d666": "NTE_img_Skill_파디아-바이레일-존재-증명의-체험.webp",
+    "0d39b6916ea361065e1957d962dfaa72": "NTE_img_Skill_파디아-울티메이트-고통을-넘어선-환희.webp",
+    "d0b4d59e9c0f751d3e392b322b443e44": "NTE_img_Skill_파디아-일반-무언의-부정.webp",
+    "d242be927e45014b64a306b20bf087c0": "NTE_img_Skill_파디아-지원-이단자의-조롱.webp",
+    "03ee2f71cc4bbb46950f75135679adae": "NTE_img_Skill_파디아-특성-불나방-같은-광기.webp",
+    "44f6f2437cc5478ef92a0566502dac9f": "NTE_img_Skill_파디아-패시브1-죄책감의-용광로.webp",
+    "39f39e2baf30e46566b1a90a7a1ca334": "NTE_img_Skill_파디아-패시브2-거부와-약탈.webp",
+    "3f8f4781886e08b62e09ab84576dea95": "NTE_img_Skill_하니엘-도시-알바-마스터.webp",
+    "2414af9f29ee6744cac16852733c7993": "NTE_img_Skill_하니엘-바이레일-조용한-달밤-숲의-수호자.webp",
+    "cfc3afd4f78ef73bcc577ec7bca2daae": "NTE_img_Skill_하니엘-울티메이트-하니엘이라는-이름의-선율.webp",
+    "3317655ee79ae0cb73351a5fca66892b": "NTE_img_Skill_하니엘-일반-카이로세크-비술.webp",
+    "58718206fa4fd8622b83cd2b4d54c007": "NTE_img_Skill_하니엘-지원-쿠키-영상.webp",
+    "fe3167f8c264a7ddd3a5858139da8ef9": "NTE_img_Skill_하니엘-패시브1-우정이란.webp",
+    "0bc4d290d16f7a45a3edc2377dbbb116": "NTE_img_Skill_하니엘-패시브2-인연이란.webp",
+    "8585945f6504f60e446fdb49869c4830": "NTE_img_Skill_하토르-도시-엘리트-배송원.webp",
+    "9344fac3f25740ec57cc602519200e2e": "NTE_img_Skill_하토르-바이레일-공중-지령.webp",
+    "14825e642c14d94dcfd3b98adee884af": "NTE_img_Skill_하토르-울티메이트-라이더-익스프레스.webp",
+    "67e0bc788b30cc3940c106d1c1ec1cc6": "NTE_img_Skill_하토르-일반-초스피드-배송.webp",
+    "65a2edd90239e3e51199aade4ccd1715": "NTE_img_Skill_하토르-지원-조준-낙하.webp",
+    "6ae118636b280af27f00cc9200961378": "NTE_img_Skill_하토르-특성-호평-일색.webp",
+    "2675da019698cb56845b5f5b4a1a96ad": "NTE_img_Skill_하토르-패시브1-딜레이-경고.webp",
+    "3ac690a809f2d61a10c35557569cffb6": "NTE_img_Skill_하토르-패시브2-효율-부스트.webp",
+    "dc6da1430c96a62c3208ea25b4cb470d": "NTE_img_Skill_호토리-도시-보물-사냥.webp",
+    "f8ffa678597d5ae0081316cc964eb609": "NTE_img_Skill_호토리-바이레일-현실-리플레이.webp",
+    "f29ed7d043bd86a170aa9893edff8dc1": "NTE_img_Skill_호토리-울티메이트-밀려드는-세상.webp",
+    "b940308736cb0d8a11195aefbc32a28f": "NTE_img_Skill_호토리-일반-유동하는-달빛.webp",
+    "756f2990a29e92c156e4ff333c9d0190": "NTE_img_Skill_호토리-지원-점주의-권위.webp",
+    "0184b0aadeb32c0677ea7c79a1743266": "NTE_img_Skill_호토리-특성-빙설의-의식.webp",
+    "5c051142e90200c16ccea7e86d833b96": "NTE_img_Skill_호토리-패시브1-유령난초-문장.webp",
+    "0b2fc9b3ab0c73724a5b887433fafd72": "NTE_img_Skill_호토리-패시브2-세상의-모든-진귀한-것.webp",
+    // Skin
+    "479eedea223a5258243bff3a0486d2de": "NTE_img_Skin_Exe-X.webp",
+    "e8ab982c18e3a0cb4e7a3548a600971d": "NTE_img_Skin_Exe-빛속의-영원.webp",
+    "e458cdf49fbe11d0792a6202f0e9a05e": "NTE_img_Skin_Exe-실행-파일.webp",
+    "d3081aa921f345c1a9e51d354748cd8e": "NTE_img_Skin_Exe-푸른-눈.webp",
+    "97f2b327c53e0b36bac0d93049fc5534": "NTE_img_Skin_감정사-검사의-자태-남성-제로.webp",
+    "a167691ccb1638e27fa869944fb71e24": "NTE_img_Skin_감정사-검사의-자태.webp",
+    "ac4b7ee1335c6ca22a732ad8c2eefd59": "NTE_img_Skin_감정사-그래피티-타임-남성-제로.webp",
+    "578b084e99fc5f845a450baf83dd8622": "NTE_img_Skin_감정사-그래피티-타임.webp",
+    "c02475ae6caa1e6328dfe44463eafdbf": "NTE_img_Skin_감정사-봉인된-칼날-남성-제로.webp",
+    "2ed453338b88068bb5d3e58cc70e7952": "NTE_img_Skin_감정사-봉인된-칼날.webp",
+    "fbdd4fc560318546180288167d8c68fb": "NTE_img_Skin_감정사-비일상적인-복장-남성-제로.webp",
+    "0d670271c18fb91f9a2880e975172e1b": "NTE_img_Skin_감정사-비일상적인-복장.webp",
+    "df2aeac359b518ac4a3dc2d7cf2324b5": "NTE_img_Skin_감정사-수훈의-날-남성-제로.webp",
+    "73c34afaa31326fc144fc71564db6eac": "NTE_img_Skin_감정사-수훈의-날.webp",
+    "5b91ff6ad89bcc5cbe535dc3dfcf2334": "NTE_img_Skin_감정사-아카데미-단상-남성-제로.webp",
+    "140ec5cb1e691ba3afc3ec5fd220880d": "NTE_img_Skin_감정사-아카데미-단상.webp",
+    "f12f6cc8d79d9cc040fcef22a436a50c": "NTE_img_Skin_감정사-유유자적한-일상-남성-제로.webp",
+    "9a52e2db6c6eeed11776e95b7dc314f0": "NTE_img_Skin_감정사-유유자적한-일상.webp",
+    "41246f73cadd6e9e352661b7da3c4e68": "NTE_img_Skin_감정사-이야기의-시작-남성-제로.webp",
+    "b798a0b25cb0188887b6ba73c2f05c7d": "NTE_img_Skin_감정사-이야기의-시작.webp",
+    "763a42a1f47bd1f4e81c9a159a4fa44c": "NTE_img_Skin_감정사-한여름의-푸른빛-남성-제로.webp",
+    "92e1e7c6b90e1da07cb11d45df0684ab": "NTE_img_Skin_감정사-한여름의-푸른빛.webp",
+    "7e8142f0961995ad67f752c1060662d4": "NTE_img_Skin_감정사-헌터는-휴가-중-남성-제로.webp",
+    "39a9634ad09625a973e63e7e2f79596b": "NTE_img_Skin_감정사-헌터는-휴가-중.webp",
+    "ae12ebf3bfdffdf011a3c06b15024489": "NTE_img_Skin_감정사-환상의-콤비-남성-제로.webp",
+    "17b1dd83f3faa4e559f5365225cfef74": "NTE_img_Skin_감정사-환상의-콤비.webp",
+    "d1a59b51affd1a57ebe598a5136d7a5f": "NTE_img_Skin_구원-꾀꼬리의-노래.webp",
+    "492c2ea8737085251bfdd652e63070bd": "NTE_img_Skin_구원-마인드-컨트롤.webp",
+    "99cfff6e6d6ccba0774211b0d376ce26": "NTE_img_Skin_나나리-가문의-이미지.webp",
+    "6b9b71981596b2398e39c0b4d8374d82": "NTE_img_Skin_나나리-반전-동화.webp",
+    "4bcf4791ba98eb24fea8e9b294dd5a70": "NTE_img_Skin_나나리-아카데미-스타.webp",
+    "3f731f23df9cdfd666b3d951780bfea3": "NTE_img_Skin_나나리-폭신폭신-날개-호랑이.webp",
+    "098b0f8f98717193f9fa294b0838137c": "NTE_img_Skin_나나리-햇살의-파도타기.webp",
+    "384db608c9eb886cad63c71d5766d468": "NTE_img_Skin_나나리-화려한-발차기.webp",
+    "4c362ebf88b697fa5330a6d90e6f8552": "NTE_img_Skin_다포딜-거울-앞에서.webp",
+    "2addb329e12df57d354410b44314ffdc": "NTE_img_Skin_다포딜-도시의-불빛.webp",
+    "a0d7dd9bc36fee22873c0eff7b6d94b6": "NTE_img_Skin_라크리모사-금빛-교향시.webp",
+    "8d86d8fbd0862bc84825f1e44d1c91b8": "NTE_img_Skin_라크리모사-노래하는-꾀꼬리.webp",
+    "f7c80daf00d84b2832d2a43df0d04795": "NTE_img_Skin_라크리모사-초승달-자장가.webp",
+    "ec226d8a41c1e597c2e4ae675acb36be": "NTE_img_Skin_라크리모사-추억의-멜로디.webp",
+    "468f505d2c8e2656a84abeb2ca5d8c5a": "NTE_img_Skin_라크리모사-토마토-이야기.webp",
+    "79ecf849bab0c47fd068c49fa46e4734": "NTE_img_Skin_라크리모사-흑백-소나타.webp",
+    "b959bd7f023a5e1f4e948f14426b0a7f": "NTE_img_Skin_레이븐-검은-마녀.webp",
+    "c617985ddfcd3e4e946e2ec2d07cf11f": "NTE_img_Skin_레이븐-별지기.webp",
+    "4f6dde50e71b08e53f1c60e77b6bb9c1": "NTE_img_Skin_레이븐-시들지-않는-깃털.webp",
+    "c199cae64fe30e50d12dcf40102a77f9": "NTE_img_Skin_레이븐-적과-흑.webp",
+    "85f2b69b8e45541b0054c3c70c8f083e": "NTE_img_Skin_링코-늦은-봄날.webp",
+    "d1fd389c0b80b991be3741da88376efa": "NTE_img_Skin_링코-대기-모드.webp",
+    "4a58e6a25f5c0703ae0ee9e2c4c43ca8": "NTE_img_Skin_링코-수신-불가.webp",
+    "6a199c0807bd49a5f48b7fd56f34391d": "NTE_img_Skin_링코-우주-여행.webp",
+    "705578c9077866d5504b9465e19a45b1": "NTE_img_Skin_민트-마리에게.webp",
+    "d7db32e27ffd93e30f2c154c0c534d23": "NTE_img_Skin_민트-무적의-야만인.webp",
+    "d6d495e5253533cd7282348a33bc8c73": "NTE_img_Skin_민트-빛나는-루키.webp",
+    "40dafc80ec60f871ef76f230755870bc": "NTE_img_Skin_민트-씨솔트-별사탕.webp",
+    "6c227ffbbe06a6b427eec0fd6053fda6": "NTE_img_Skin_민트-여유로운-휴일.webp",
+    "1df0d9da680710a1c89cc17049fb6684": "NTE_img_Skin_민트-오로라색-불꽃.webp",
+    "94ed3e9b1dca48f8096a77f89050ae80": "NTE_img_Skin_민트-포레스트-헌터.webp",
+    "596d32f0a08bf83935b34c83bdc46ff3": "NTE_img_Skin_백장-당직-근무.webp",
+    "fd7bb26410d834af09d36bd9c4e5bafe": "NTE_img_Skin_백장-월급-루팡.webp",
+    "0670610ec0723814d128c4b15d715a08": "NTE_img_Skin_사키리-곰돌이-쿠키.webp",
+    "4a95f9878161e23443f77b9941106ad4": "NTE_img_Skin_사키리-곰돌이와-식탐귀신.webp",
+    "0910c78f136a72dcbf27967ab4ccd47a": "NTE_img_Skin_사키리-펌킨-매직.webp",
+    "c2caa465b845eb253faf22a10d98b435": "NTE_img_Skin_스키아-근무시간.webp",
+    "c0bf2875f4d1e42cdfed83dbfb6b75c8": "NTE_img_Skin_신쿠-던브레이커.webp",
+    "587aaa0d8dafd1d1d9b581c7ecf9d430": "NTE_img_Skin_신쿠-드래곤-헌터.webp",
+    "7c70e461c0cd49ea1a05c49ce59e2be6": "NTE_img_Skin_신쿠-미궁의-주인.webp",
+    "e7a87f8b61d739d69a0dea7a3ac1268f": "NTE_img_Skin_신쿠-테라시-여고생.webp",
+    "3fa608f560c55b8b15c3b61bd63aeda1": "NTE_img_Skin_신쿠-한여름의-적룡.webp",
+    "dfe7e507445c435bb41f5b946a3fa06e": "NTE_img_Skin_신쿠-흔한-행인.webp",
+    "71fed65b4c07b3d70c78a412241f0c15": "NTE_img_Skin_아들러-오온개공.webp",
+    "536841a2a96a2d2664bc5b7dd315d071": "NTE_img_Skin_아카네-린-노을빛-벨벳.webp",
+    "41867706305159397b4bee071e3b41a5": "NTE_img_Skin_아카네-린-리듬-비트.webp",
+    "4d652e8426a95ba360a5221a4a480310": "NTE_img_Skin_아카네-린-바텐더-스페셜.webp",
+    "437bed801e12f93b8630fc4c717734dc": "NTE_img_Skin_아카네-린-슈퍼스타.webp",
+    "aad9a224e82f7441252e024071e31978": "NTE_img_Skin_아카네-린-에너지-절약.webp",
+    "4d41612452f15ddda72251dc25b75b74": "NTE_img_Skin_아카네-린-풀-메탈-로커.webp",
+    "b122ab6f3fd24fba7147954372b7a0fc": "NTE_img_Skin_에드가-전지적-시점.webp",
+    "9c17c6e37ac3f35b6974a60f9a5b2dae": "NTE_img_Skin_엘림-Y2K-미스터리.webp",
+    "62122fd4ae742aee0c72d86479a20a9d": "NTE_img_Skin_엘림-꽃밭의-추억.webp",
+    "510bfff7616b5a0559edd498b1b1c4da": "NTE_img_Skin_엘림-보좌관의-정의.webp",
+    "662770f8fdfae0d2eac9ab10d60f6c10": "NTE_img_Skin_엘림-산들바람-요정.webp",
+    "37ca9ede693235abbd4d6c4912e32aa9": "NTE_img_Skin_우미츠키-푸른-바다의-메아리.webp",
+    "b1ddabec0ad1a3577bacce5e387812ce": "NTE_img_Skin_일로이-꿈을-엮는-자.webp",
+    "1af118269cb9ddb5421dacb00bbaff87": "NTE_img_Skin_일로이-별과-달의-속삭임.webp",
+    "8d49f2d88c671ba58dabaf149e6e892f": "NTE_img_Skin_일로이-아기-양-떼.webp",
+    "f74b2ff9918e8f50734d431d53f9a518": "NTE_img_Skin_일로이-아크메이지.webp",
+    "ce5ba7ea272f186224abf9bab6c1189d": "NTE_img_Skin_일로이-영창의-선율.webp",
+    "2173363b43be545f31cd148898998b33": "NTE_img_Skin_일로이-한여름의-꿈.webp",
+    "590fc4b8a4ae526243d1cb17e3ca7767": "NTE_img_Skin_잔홍-가을의-여유.webp",
+    "ca7c7b8d4014c1b3533838d5f10a4889": "NTE_img_Skin_잔홍-달빛-아래의-휴식.webp",
+    "ab2a530cab4eb38b4f2a29cecac35047": "NTE_img_Skin_잔홍-보랏빛-불꽃.webp",
+    "2f5031c60e40cbadc68f037b8730ce21": "NTE_img_Skin_잔홍-붉은-접시꽃.webp",
+    "79d8e9183791eb7312a20bb3fc93d712": "NTE_img_Skin_잔홍-어둠으로-물든-꿈.webp",
+    "1ca8a4c5e65595ff60dd53597a087ced": "NTE_img_Skin_잔홍-찰나.webp",
+    "13f51a84a4e7df80f76a1467c1d39d3b": "NTE_img_Skin_치즈-몽글몽글한-봄날.webp",
+    "7b29ddbb7c463b0d23bd6b875043a016": "NTE_img_Skin_치즈-워킹-버블.webp",
+    "5051c5b572d71e0a5dd866e13b34e778": "NTE_img_Skin_치즈-청죽의-숨결.webp",
+    "a3b7c0cc11d777528d2e2ce22804c9f4": "NTE_img_Skin_카오스-길을-이끄는-파도.webp",
+    "a0fe9fdc5e64d49f29fab8680ff97ac0": "NTE_img_Skin_카오스-추적자.webp",
+    "a45d7b72468ecc8e3ad862055d44d8f9": "NTE_img_Skin_카오스-피트니스-타임.webp",
+    "035869e221407d3e218106087860859c": "NTE_img_Skin_카오스-화창한-하루.webp",
+    "d47ef5d5bfd12efb28cb86b6aa3fbdf2": "NTE_img_Skin_파디아-숨겨진-밤-이야기.webp",
+    "555553f10df38097030416868da44370": "NTE_img_Skin_파디아-흐르는-욕망.webp",
+    "2f6b5a7fe9fab1b671d9093d941bf3b9": "NTE_img_Skin_하니엘-에이전트-대기조.webp",
+    "2aecb2e365ddf021b119ee924a5e960b": "NTE_img_Skin_하니엘-청춘의-각주.webp",
+    "611b2130f1d16facd493218ce4a72c24": "NTE_img_Skin_하토르-하프톤-가시덤불.webp",
+    "20fdc92b4b1107ad8753485c90340dea": "NTE_img_Skin_호토리-고급-난초.webp",
+    "8db0b9dc5bd83f4152b06a55bc9eb01c": "NTE_img_Skin_호토리-밝은-달-아래.webp",
+    "2be3e830e000dae8f62a5aa47cc94cc5": "NTE_img_Skin_호토리-한적한-정원.webp",
+    // SkinThumb
+    "fa1810e6fcf2f4614bcc1b3a84182f1b": "NTE_img_SkinThumb_Exe-X.webp",
+    "b68bde0fb9d6ae99b1598917026c9d2e": "NTE_img_SkinThumb_Exe-빛속의-영원.webp",
+    "3fe52331d7ad3c9faf5f839f1f3f3c4c": "NTE_img_SkinThumb_Exe-실행-파일.webp",
+    "c314d5c941cf53c307520a4d4fd5a95c": "NTE_img_SkinThumb_Exe-푸른-눈.webp",
+    "022c0f9ef857f1885cfa7244765993ad": "NTE_img_SkinThumb_감정사-검사의-자태-남성-제로.webp",
+    "8a171658c5d8cf07092eb1867ad6329f": "NTE_img_SkinThumb_감정사-검사의-자태.webp",
+    "4f9cc47b43c5b6bbf0da99ec473afcf4": "NTE_img_SkinThumb_감정사-그래피티-타임-남성-제로.webp",
+    "a0accdfc804a5aa47b80d502bf7fa7f3": "NTE_img_SkinThumb_감정사-그래피티-타임.webp",
+    "d9f82ab35edb0e0fe4734c57eb0e682c": "NTE_img_SkinThumb_감정사-봉인된-칼날-남성-제로.webp",
+    "bcf4b8fb51205f7d02ec16d77306acd1": "NTE_img_SkinThumb_감정사-봉인된-칼날.webp",
+    "0768a55e52b8475122732907b430daa5": "NTE_img_SkinThumb_감정사-비일상적인-복장-남성-제로.webp",
+    "4520611f9bcdef84bf147498808ae01e": "NTE_img_SkinThumb_감정사-비일상적인-복장.webp",
+    "e56c0b2d50dadd3f3f683b19d36f6919": "NTE_img_SkinThumb_감정사-수훈의-날-남성-제로.webp",
+    "5710e0cb7ba571e83153730aa148d393": "NTE_img_SkinThumb_감정사-수훈의-날.webp",
+    "f1af12ac822914b783f17cb889c54ed7": "NTE_img_SkinThumb_감정사-아카데미-단상-남성-제로.webp",
+    "dabf3e9c91a59b131058c618595b985f": "NTE_img_SkinThumb_감정사-아카데미-단상.webp",
+    "5933cf150be69bb1f7aa96d3e78ed065": "NTE_img_SkinThumb_감정사-유유자적한-일상-남성-제로.webp",
+    "38c25649ba607146ded4c233ada35973": "NTE_img_SkinThumb_감정사-유유자적한-일상.webp",
+    "ef745b0d4d64c64f514d46a6f7a458a1": "NTE_img_SkinThumb_감정사-이야기의-시작-남성-제로.webp",
+    "12282476978407cbf3165a43bebb6fe7": "NTE_img_SkinThumb_감정사-이야기의-시작.webp",
+    "16370a482958491209da4e6b1ef9f3b9": "NTE_img_SkinThumb_감정사-한여름의-푸른빛-남성-제로.webp",
+    "c6c2db733566828c8a38b578ef84db4e": "NTE_img_SkinThumb_감정사-한여름의-푸른빛.webp",
+    "fc098116010bc4a2e1dec4493e8833c8": "NTE_img_SkinThumb_감정사-헌터는-휴가-중-남성-제로.webp",
+    "da80b9bfc6e0a8075ac88e527a665b82": "NTE_img_SkinThumb_감정사-헌터는-휴가-중.webp",
+    "192992ab0ebbcd6cbe52a77483426f2d": "NTE_img_SkinThumb_감정사-환상의-콤비-남성-제로.webp",
+    "344f833e88a1056e46b285449525430b": "NTE_img_SkinThumb_감정사-환상의-콤비.webp",
+    "5e05324c95709690f6d815d31b4a1f5a": "NTE_img_SkinThumb_구원-꾀꼬리의-노래.webp",
+    "2ba28db2d1a9ec866034e79824abf6f1": "NTE_img_SkinThumb_구원-마인드-컨트롤.webp",
+    "5dff31dd93a05db4243ad6e76e6a7bc2": "NTE_img_SkinThumb_나나리-가문의-이미지.webp",
+    "cd97713077292bca3918456f2f04b8b4": "NTE_img_SkinThumb_나나리-반전-동화.webp",
+    "ee3eedeaea51dc3f3514dfb9a09f1b92": "NTE_img_SkinThumb_나나리-아카데미-스타.webp",
+    "5f9edb231b3dc583b525e854dfea6ce2": "NTE_img_SkinThumb_나나리-폭신폭신-날개-호랑이.webp",
+    "bb1e441981dc800a1370f739e58845ad": "NTE_img_SkinThumb_나나리-햇살의-파도타기.webp",
+    "a454f6447e9b033794167957749b33f1": "NTE_img_SkinThumb_나나리-화려한-발차기.webp",
+    "2bbc98fd5a3584147ca534d3ea6d04a3": "NTE_img_SkinThumb_다포딜-거울-앞에서.webp",
+    "ebb9abc4d6632ef5b5f0374d6bb35439": "NTE_img_SkinThumb_다포딜-도시의-불빛.webp",
+    "dff0fa03597120f27324035eb4f6e9d8": "NTE_img_SkinThumb_라크리모사-금빛-교향시.webp",
+    "ecf5fac509e18e214fa80115cab6986a": "NTE_img_SkinThumb_라크리모사-노래하는-꾀꼬리.webp",
+    "e6d73184be170d1eb03945a19e53de56": "NTE_img_SkinThumb_라크리모사-초승달-자장가.webp",
+    "9898e7f34e16f1916984080ce0c7a7c9": "NTE_img_SkinThumb_라크리모사-추억의-멜로디.webp",
+    "3f62fcb750449327198e8f6b9f0177f7": "NTE_img_SkinThumb_라크리모사-토마토-이야기.webp",
+    "96ad79eb112eac39d44cea1635e2ef57": "NTE_img_SkinThumb_라크리모사-흑백-소나타.webp",
+    "1bc9708e44685a21a194271bd2466d34": "NTE_img_SkinThumb_레이븐-검은-마녀.webp",
+    "2583d5da66939bc23c177bc9b4bc0abd": "NTE_img_SkinThumb_레이븐-별지기.webp",
+    "ecac3f34fecbeeeaa4c542c0ecc20c3e": "NTE_img_SkinThumb_레이븐-시들지-않는-깃털.webp",
+    "782d2caaa021fc03017c77e1640eb621": "NTE_img_SkinThumb_레이븐-적과-흑.webp",
+    "95581378d8c0395f08935b71209a0775": "NTE_img_SkinThumb_링코-늦은-봄날.webp",
+    "b345e5d7dc4301581afc4e61a7e8a77f": "NTE_img_SkinThumb_링코-대기-모드.webp",
+    "9efbacd65c6c1c50cde34cb9e3eb2558": "NTE_img_SkinThumb_링코-수신-불가.webp",
+    "aeb5dc7270f0f1e191bd00208d2806be": "NTE_img_SkinThumb_링코-우주-여행.webp",
+    "01abce8aa5119716ea725087e2aff16b": "NTE_img_SkinThumb_민트-마리에게.webp",
+    "d4df195766bc5ca341e91c846c6ee9bd": "NTE_img_SkinThumb_민트-무적의-야만인.webp",
+    "9e6c12cefecbde9a2b236c468aea77b6": "NTE_img_SkinThumb_민트-빛나는-루키.webp",
+    "860c0c6d68e28def339162e69a8e7a52": "NTE_img_SkinThumb_민트-씨솔트-별사탕.webp",
+    "7f063e85fdffc442a3bda69b28d0f3e2": "NTE_img_SkinThumb_민트-여유로운-휴일.webp",
+    "793c780de4fee6937d00724c3e4c0d38": "NTE_img_SkinThumb_민트-오로라색-불꽃.webp",
+    "1c46018621b689455c2f30471be9b01e": "NTE_img_SkinThumb_민트-포레스트-헌터.webp",
+    "873991ba38ac7ef1f6adabaecf64d4f6": "NTE_img_SkinThumb_백장-당직-근무.webp",
+    "1714538fda0dbaba15133fba2053ab9e": "NTE_img_SkinThumb_백장-월급-루팡.webp",
+    "dcfacbdd913b650afeed2e9767eff9e3": "NTE_img_SkinThumb_사키리-곰돌이-쿠키.webp",
+    "43b832335d98d3615e06d25c59061ac2": "NTE_img_SkinThumb_사키리-곰돌이와-식탐귀신.webp",
+    "072ed838b86b72637f1ab729e9607bb8": "NTE_img_SkinThumb_사키리-펌킨-매직.webp",
+    "bb2375cac84640252db8faa44012482f": "NTE_img_SkinThumb_스키아-근무시간.webp",
+    "2fc2141a3b5ed9480ee78717a0f32d3b": "NTE_img_SkinThumb_신쿠-던브레이커.webp",
+    "c93a2100cb683dd0ac04202985914999": "NTE_img_SkinThumb_신쿠-드래곤-헌터.webp",
+    "989842eb7a6bd6ea1b0203813ac43690": "NTE_img_SkinThumb_신쿠-미궁의-주인.webp",
+    "d46b8951aad0df1fe8798d4922845a1e": "NTE_img_SkinThumb_신쿠-테라시-여고생.webp",
+    "8330f3b067f392b48665b56e65175b62": "NTE_img_SkinThumb_신쿠-한여름의-적룡.webp",
+    "116cb2a2cb73382cfa8882aef54c4122": "NTE_img_SkinThumb_신쿠-흔한-행인.webp",
+    "dc0a64354b5f56cb9e8b7368501d439a": "NTE_img_SkinThumb_아들러-오온개공.webp",
+    "cc99ae429c3d1bd077535cf570fc95b2": "NTE_img_SkinThumb_아카네-린-노을빛-벨벳.webp",
+    "a083264692017e22020abee2c152269c": "NTE_img_SkinThumb_아카네-린-리듬-비트.webp",
+    "2497e8ec2326d642a72ad59377307dc4": "NTE_img_SkinThumb_아카네-린-바텐더-스페셜.webp",
+    "156f38dd880352d32b2656347b7b4855": "NTE_img_SkinThumb_아카네-린-슈퍼스타.webp",
+    "012159894f2c5c991234afea311cefe4": "NTE_img_SkinThumb_아카네-린-에너지-절약.webp",
+    "b8969c2255f76f481701f58b9bf0d3aa": "NTE_img_SkinThumb_아카네-린-풀-메탈-로커.webp",
+    "0cc37b2aad58db627d6c87fd8fbcee3b": "NTE_img_SkinThumb_에드가-전지적-시점.webp",
+    "ef401b94047efa7d7aabb3406dabb0b6": "NTE_img_SkinThumb_엘림-Y2K-미스터리.webp",
+    "f88f9f0c68ff094699f92004172945f7": "NTE_img_SkinThumb_엘림-꽃밭의-추억.webp",
+    "fc5f51e5f71a7af19291d769ad30b7b0": "NTE_img_SkinThumb_엘림-보좌관의-정의.webp",
+    "52d65deaa377f5ba88ffc429cb126f9c": "NTE_img_SkinThumb_엘림-산들바람-요정.webp",
+    "c86cef7ce59390fbbb06877e9c318785": "NTE_img_SkinThumb_우미츠키-푸른-바다의-메아리.webp",
+    "20ffb810350f4386b45e7331aaaa7bc6": "NTE_img_SkinThumb_일로이-꿈을-엮는-자.webp",
+    "550a14fd775d66d59542d18a6535a12c": "NTE_img_SkinThumb_일로이-별과-달의-속삭임.webp",
+    "bad7f80d31efbb7c3530757f0527495a": "NTE_img_SkinThumb_일로이-아기-양-떼.webp",
+    "d143ad16f9d1432703d6720f07834d48": "NTE_img_SkinThumb_일로이-아크메이지.webp",
+    "bb0ecbdb0d765ec49d545086637a8955": "NTE_img_SkinThumb_일로이-영창의-선율.webp",
+    "a9a9aec1aace02ad5e31055ee0cfefb9": "NTE_img_SkinThumb_일로이-한여름의-꿈.webp",
+    "062055c52ce5db8c2a258780eb88cb1f": "NTE_img_SkinThumb_잔홍-가을의-여유.webp",
+    "8cb0fea47171dfa9dc6d86b473b7fb5e": "NTE_img_SkinThumb_잔홍-달빛-아래의-휴식.webp",
+    "e48d15ef26284878c60da3d767ba835b": "NTE_img_SkinThumb_잔홍-보랏빛-불꽃.webp",
+    "8e1ad68a406130e7f1bd1c7f66998949": "NTE_img_SkinThumb_잔홍-붉은-접시꽃.webp",
+    "f4588405d34428ae43c944d53f54b1eb": "NTE_img_SkinThumb_잔홍-어둠으로-물든-꿈.webp",
+    "9e411cba9accf377800e9b2b9d4c4781": "NTE_img_SkinThumb_잔홍-찰나.webp",
+    "1d33686d2f52f19f066d10cddd7c0432": "NTE_img_SkinThumb_치즈-몽글몽글한-봄날.webp",
+    "a01b2967b2d8d6ad7760c3b88cf6eb2e": "NTE_img_SkinThumb_치즈-워킹-버블.webp",
+    "4e6f26925297d0823e7880c353570563": "NTE_img_SkinThumb_치즈-청죽의-숨결.webp",
+    "20e06503695da9fd98332fa087d91844": "NTE_img_SkinThumb_카오스-길을-이끄는-파도.webp",
+    "c54056e5d3772dc6b5346e5287486366": "NTE_img_SkinThumb_카오스-추적자.webp",
+    "38feba5902fe8e963bbc2204cef1cbfe": "NTE_img_SkinThumb_카오스-피트니스-타임.webp",
+    "073df40469ee8160b6a6ec779cfa5a75": "NTE_img_SkinThumb_카오스-화창한-하루.webp",
+    "917dd3fa64fd2a245e88a2a502f7be15": "NTE_img_SkinThumb_파디아-숨겨진-밤-이야기.webp",
+    "78d81255783e6828ac73ceed67cb482a": "NTE_img_SkinThumb_파디아-흐르는-욕망.webp",
+    "fb70c1b9eef16c978efa6d1435a13b10": "NTE_img_SkinThumb_하니엘-에이전트-대기조.webp",
+    "fa210e176268f4e023b1f09d7991c7ef": "NTE_img_SkinThumb_하니엘-청춘의-각주.webp",
+    "1539d8cd816330defec6ba9f9e5b0690": "NTE_img_SkinThumb_하토르-하프톤-가시덤불.webp",
+    "01152bf50daab0eaf6701e307b6f9b12": "NTE_img_SkinThumb_호토리-고급-난초.webp",
+    "1324b2b854dd59b0d1d05723fedaef9e": "NTE_img_SkinThumb_호토리-밝은-달-아래.webp",
+    "07be3246672e6f690b6fb18a7e54a7bf": "NTE_img_SkinThumb_호토리-한적한-정원.webp",
+    // StatIcon
+    "a78cbd740aaaf1dd5533d2bd061d2e14": "NTE_img_StatIcon_HP.webp",
+    "6a6721b7cacf0e008b36f7504f9e8dba": "NTE_img_StatIcon_공격력.webp",
+    "63a15c50d8c144a227831382667a3a71": "NTE_img_StatIcon_령속성-이능력-피해-증강.webp",
+    "9a21f1365faabca1365a8ffd5e8630af": "NTE_img_StatIcon_방어력.webp",
+    "93010a2b262172253326beb9b298ab4d": "NTE_img_StatIcon_붕괴-강도.webp",
+    "44eaabf66ba6d8504101db9457bb2889": "NTE_img_StatIcon_빛속성-이능력-피해-증강.webp",
+    "ffb81c3a26cd88ce7b410a158d8688e1": "NTE_img_StatIcon_상속성-이능력-피해-증강.webp",
+    "8d1269dc708fd8112af5c61b56ef568b": "NTE_img_StatIcon_암속성-이능력-피해-증강.webp",
+    "92ec76b6b1e8e77d8d6186300d854466": "NTE_img_StatIcon_에너지-충전-효율.webp",
+    "1a516305a0206b0be05edf358567950a": "NTE_img_StatIcon_주속성-이능력-피해-증강.webp",
+    "d2f8721595b41429729b8a4e0396fc54": "NTE_img_StatIcon_치료-보너스.webp",
+    "81c2bd38e880830650d2dbb0f284bf1c": "NTE_img_StatIcon_치명-피해.webp",
+    "97bb26bea1421bb19d1f39b757a56edc": "NTE_img_StatIcon_치명-확률.webp",
+    "532cf56866b6b81b36f1ea7f85b2188b": "NTE_img_StatIcon_통용-피해-증강.webp",
+    "a2ed9b0784408ee50d305c4c586a8b84": "NTE_img_StatIcon_혼속성-이능력-피해-증강.webp",
+    // Unused
+    "ffb0b90b698ce8747609066c1c063436": "NTE_img_Unused_빈-흰색-자리표시.webp"
+  };
+  function assetPath(id) { return 'assets/' + (Object.prototype.hasOwnProperty.call(ASSET_FILE, id) ? ASSET_FILE[id] : id + '.webp'); }   // 정적 사이트 파일 주소
+  var ASSET_ID = null;
+  function assetId(u) { // 이미지 주소(/_blob/<id> · assets/<파일 이름>) → 에셋 id. 이름표에 없는 주소(https 등)는 ''
+    var s = String(u || ''), m = /^\/_blob\/([0-9a-f]{32})$/.exec(s) || /^assets\/([0-9a-f]{32})\.webp$/.exec(s);
+    if (m) return m[1];
+    if (!ASSET_ID) { ASSET_ID = {}; for (var k in ASSET_FILE) if (Object.prototype.hasOwnProperty.call(ASSET_FILE, k)) ASSET_ID[ASSET_FILE[k]] = k; }
+    var f = s.replace(/^(?:.*\/)?assets\//, ''); try { f = decodeURIComponent(f); } catch (e) { /* 깨진 % 는 그대로 */ }
+    return Object.prototype.hasOwnProperty.call(ASSET_ID, f) ? ASSET_ID[f] : '';
+  }
+  function assetUrl(id) { return typeof isStaticMode !== 'undefined' && isStaticMode ? assetPath(id) : '/_blob/' + id; }                      // 모드에 맞는 그림 주소(코드 쪽 그림용)
   function flat(list) { return list.map(function (n) { return { n: n }; }); }
   // 분류 4개(속성, 아크, 포지션, 소속). field는 캐릭터 데이터의 항목 이름이고,
   // tree는 항목 {n: 이름, c: [하위 항목]} 목록입니다. other가 있으면 목록에 없는 값은 그 항목('기타')으로 분류합니다.
@@ -2401,7 +3145,7 @@ body > #site-main { flex: 1 0 auto; }
   };
   function ytId(u) { var m = /(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:[^#]*&)?v=|embed\/|shorts\/|live\/))([A-Za-z0-9_-]{11})/.exec(u || ''); return m ? m[1] : ''; }
   // 이환 공식 계정 프로필 이미지(예: '/_blob/…'): 비어 있으면 표시하지 않습니다.
-  var OFFICIAL_AVATAR = 'assets/inline/bc29360a9488f99e971c.png';
+  var OFFICIAL_AVATAR = 'assets/inline/NTE_img_Avatar_공식-계정.png';
   function mediaHtml(c) {
     var list = Array.isArray(c.videos) ? c.videos.slice() : [];
     // 전체: 롱폼 먼저, 숏츠 나중(이전 배치). 각 그룹 안에서는 업로드 최신순(date가 있을 때)
@@ -2427,18 +3171,18 @@ body > #site-main { flex: 1 0 auto; }
       '<div class="media-list fixh" id="media-list">' + (items || empty + empty + empty) + '</div>' +
       '<button type="button" class="m-arrow next" data-dir="1" aria-label="다음 영상">&#8250;</button></div></div>';
   }
-  var PIC = {"fonz": "assets/inline/5ffa21134192911867fc.png", "bond": "data:image/png;base64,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", "btn": "assets/inline/63f77382df022f5f5056.png", "hwan": "assets/inline/ad37b91f4ebdece4696e.png"};
+  var PIC = {"fonz": "assets/inline/NTE_img_SkinPrice_폰즈.png", "bond": "data:image/png;base64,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", "btn": "assets/inline/NTE_img_SkinPrice_단추.png", "hwan": "assets/inline/NTE_img_SkinPrice_이환.png"};
   function skCur(acq, pr) {
     acq = String(acq || ''); pr = String(pr || '');
     if (acq.indexOf('단추 상점') >= 0) return 'btn';
     if (acq.indexOf('쇼핑몰') >= 0) return /\d,\d{3},\d{3}/.test(pr) ? 'fonz' : (/^\d/.test(pr) ? 'hwan' : '');
     return '';
   }
-  var ARKI = {"폭발 현장": "assets/inline/3fa61c3279d69071485f.webp", "동백꽃 모임": "assets/inline/fad4be8fd723b1a0e7ee.webp", "생각하는 고양이": "assets/inline/a11dd4f0e98949f29f16.webp", "휴일": "assets/inline/73efe7ed760c09454cb4.webp", "영원한 왈츠": "assets/inline/8eefcba8d552674b4ee1.webp", "용맹의 솜뭉치": "assets/inline/903d22a61640f03587de.webp", "광폭의 솜뭉치": "assets/inline/320114fb05fcbbfe1295.webp", "기민의 솜뭉치": "assets/inline/0ab4a6fda7e8293b4dc5.webp", "광속의 솜뭉치": "assets/inline/01faed13878abdec2e16.webp", "불굴의 솜뭉치": "assets/inline/8ccc55ee296c5f12ba6c.webp", "착한 강아지의 여행": "assets/inline/d6f1cfd9b66b5376f56b.webp", "헤테로의 안녕": "assets/inline/7485464ba414b7886fe5.webp", "시간 밖으로의 행진": "assets/inline/a9a68944f2ad098942e9.webp", "백만불짜리 미소": "assets/inline/e3e25d98ce58bde3c0cd.webp", "염혼의 질주": "assets/inline/903e68e3161e33fa691f.webp", "준비, 준비": "assets/inline/6d21d7d01752c72d68f8.webp", "현실 도피처": "assets/inline/f30bb93673bad5c00ccb.webp", "마지막 장미": "assets/inline/a3982f1bccae8a4790a9.webp", "세상을 뒤흔든 비": "assets/inline/56f56631fac6016b75fc.webp", "암흑 청춘의 망상": "assets/inline/4af203302f7dc0f8e6c9.webp", "때는 온다": "assets/inline/805a1482150792da8fc4.webp", "입에 쓴 약이 몸에 좋다": "assets/inline/202430b23026148f8a6c.webp", "뒤틀린 도시의 부름": "assets/inline/2ee5ccbec0de1cd21ef2.webp", "정화 개시": "assets/inline/48a1d113b548a64b0d69.webp", "화려한 조명 속 광란의 파티": "assets/inline/a2add586e483149225da.webp", "망할 인연": "assets/inline/0dc2d25d145abcc8bd70.webp", "발도": "assets/inline/afb9a0b2250fbbd95b53.webp", "물망산": "assets/inline/6a4f899e45bfaebdb972.webp", "말하기 어려운 마음": "assets/inline/b607ad685e782a5353b4.webp", "오라오라!": "assets/inline/dea96c2e70ab14c34371.webp", "빛나는 나날": "assets/inline/3f4b6157cfbacf4b273e.webp", "머리 조심": "assets/inline/fda85f06c9ba0b7511f4.webp", "만인의 갈망": "assets/inline/52c4c88c555760066adc.webp", "홍염의 신기루": "assets/inline/e281c8b2ca74ce6c383c.webp", "금기의 문": "assets/inline/c57655bf4aee75a011f7.webp", "심장을 좀먹는 칼": "assets/inline/70e08fa5028ba2ff4250.webp", "원행자의 목소리": "assets/inline/e4d813cc02e809c9103b.webp", "죄와 벌": "assets/inline/bfd0dad4432eff484ede.webp", "달의 대척점": "assets/inline/a810fd9680d5f89ca884.webp", "연결음이 흐르는 동안": "assets/inline/23e56f6a702bce2a2d0e.webp", "점선 너머": "assets/inline/716764d1bbdd94bc0610.webp", "위험한 게임": "assets/inline/dd4df746a2c4389f175a.webp", "광란의 전자음악": "assets/inline/9c6e8328881830fff2a3.webp", "미소 천사": "assets/inline/e4d813cc02e809c9103b.webp", "영감 배틀로얄": "assets/inline/334b38da8789638c6731.webp", "은하의 찰나": "assets/inline/43581d6e75fec4425153.webp", "가면 뒤의 눈물": "assets/inline/0d70c8fa9b6080d082cc.webp", "성공을 향한 첫 걸음": "assets/inline/81cff25caab94226d572.webp", "시간 도둑": "assets/inline/c1c1a2547f93bf7297f2.webp", "봄을 심는 바보": "assets/inline/7243c8dde0741149319d.webp", "고래의 노래": "assets/inline/bf6a4fc12e807a7d4331.webp", "잊힌 자": "assets/inline/c8944552d70696bbbc91.webp", "우리.": "assets/inline/123eee57820cea3bfc96.webp"};
-  var ARKTY = {"고체":"assets/inline/2135233da08a39f78a2c.png","액체":"assets/inline/65d8c06b275fd04283b7.png","기체":"assets/inline/787d87c486cec416722e.png","결합":"assets/inline/96ec2c628cb6b275cc9e.png","플라스마":"assets/inline/aa745fd0ffbc2f45cc89.png"};
+  var ARKI = {"폭발 현장": "assets/inline/NTE_img_Ark_폭발-현장.webp", "동백꽃 모임": "assets/inline/NTE_img_Ark_동백꽃-모임.webp", "생각하는 고양이": "assets/inline/NTE_img_Ark_생각하는-고양이.webp", "휴일": "assets/inline/NTE_img_Ark_휴일.webp", "영원한 왈츠": "assets/inline/NTE_img_Ark_영원한-왈츠.webp", "용맹의 솜뭉치": "assets/inline/NTE_img_Ark_용맹의-솜뭉치.webp", "광폭의 솜뭉치": "assets/inline/NTE_img_Ark_광폭의-솜뭉치.webp", "기민의 솜뭉치": "assets/inline/NTE_img_Ark_기민의-솜뭉치.webp", "광속의 솜뭉치": "assets/inline/NTE_img_Ark_광속의-솜뭉치.webp", "불굴의 솜뭉치": "assets/inline/NTE_img_Ark_불굴의-솜뭉치.webp", "착한 강아지의 여행": "assets/inline/NTE_img_Ark_착한-강아지의-여행.webp", "헤테로의 안녕": "assets/inline/NTE_img_Ark_헤테로의-안녕.webp", "시간 밖으로의 행진": "assets/inline/NTE_img_Ark_시간-밖으로의-행진.webp", "백만불짜리 미소": "assets/inline/NTE_img_Ark_백만불짜리-미소.webp", "염혼의 질주": "assets/inline/NTE_img_Ark_염혼의-질주.webp", "준비, 준비": "assets/inline/NTE_img_Ark_준비-준비.webp", "현실 도피처": "assets/inline/NTE_img_Ark_현실-도피처.webp", "마지막 장미": "assets/inline/NTE_img_Ark_마지막-장미.webp", "세상을 뒤흔든 비": "assets/inline/NTE_img_Ark_세상을-뒤흔든-비.webp", "암흑 청춘의 망상": "assets/inline/NTE_img_Ark_암흑-청춘의-망상.webp", "때는 온다": "assets/inline/NTE_img_Ark_때는-온다.webp", "입에 쓴 약이 몸에 좋다": "assets/inline/NTE_img_Ark_입에-쓴-약이-몸에-좋다.webp", "뒤틀린 도시의 부름": "assets/inline/NTE_img_Ark_뒤틀린-도시의-부름.webp", "정화 개시": "assets/inline/NTE_img_Ark_정화-개시.webp", "화려한 조명 속 광란의 파티": "assets/inline/NTE_img_Ark_화려한-조명-속-광란의-파티.webp", "망할 인연": "assets/inline/NTE_img_Ark_망할-인연.webp", "발도": "assets/inline/NTE_img_Ark_발도.webp", "물망산": "assets/inline/NTE_img_Ark_물망산.webp", "말하기 어려운 마음": "assets/inline/NTE_img_Ark_말하기-어려운-마음.webp", "오라오라!": "assets/inline/NTE_img_Ark_오라오라.webp", "빛나는 나날": "assets/inline/NTE_img_Ark_빛나는-나날.webp", "머리 조심": "assets/inline/NTE_img_Ark_머리-조심.webp", "만인의 갈망": "assets/inline/NTE_img_Ark_만인의-갈망.webp", "홍염의 신기루": "assets/inline/NTE_img_Ark_홍염의-신기루.webp", "금기의 문": "assets/inline/NTE_img_Ark_금기의-문.webp", "심장을 좀먹는 칼": "assets/inline/NTE_img_Ark_심장을-좀먹는-칼.webp", "원행자의 목소리": "assets/inline/NTE_img_Ark_원행자의-목소리-미소-천사.webp", "죄와 벌": "assets/inline/NTE_img_Ark_죄와-벌.webp", "달의 대척점": "assets/inline/NTE_img_Ark_달의-대척점.webp", "연결음이 흐르는 동안": "assets/inline/NTE_img_Ark_연결음이-흐르는-동안.webp", "점선 너머": "assets/inline/NTE_img_Ark_점선-너머.webp", "위험한 게임": "assets/inline/NTE_img_Ark_위험한-게임.webp", "광란의 전자음악": "assets/inline/NTE_img_Ark_광란의-전자음악.webp", "미소 천사": "assets/inline/NTE_img_Ark_원행자의-목소리-미소-천사.webp", "영감 배틀로얄": "assets/inline/NTE_img_Ark_영감-배틀로얄.webp", "은하의 찰나": "assets/inline/NTE_img_Ark_은하의-찰나.webp", "가면 뒤의 눈물": "assets/inline/NTE_img_Ark_가면-뒤의-눈물.webp", "성공을 향한 첫 걸음": "assets/inline/NTE_img_Ark_성공을-향한-첫-걸음.webp", "시간 도둑": "assets/inline/NTE_img_Ark_시간-도둑.webp", "봄을 심는 바보": "assets/inline/NTE_img_Ark_봄을-심는-바보.webp", "고래의 노래": "assets/inline/NTE_img_Ark_고래의-노래.webp", "잊힌 자": "assets/inline/NTE_img_Ark_잊힌-자.webp", "우리.": "assets/inline/NTE_img_Ark_우리.webp"};
+  var ARKTY = {"고체":"assets/inline/NTE_img_ArkType_고체.png","액체":"assets/inline/NTE_img_ArkType_액체.png","기체":"assets/inline/NTE_img_ArkType_기체.png","결합":"assets/inline/NTE_img_ArkType_결합.png","플라스마":"assets/inline/NTE_img_ArkType_플라스마.png"};
   var ARKT = {"폭발 현장": "고체", "동백꽃 모임": "결합", "생각하는 고양이": "기체", "휴일": "고체", "영원한 왈츠": "결합", "용맹의 솜뭉치": "고체", "광폭의 솜뭉치": "결합", "기민의 솜뭉치": "기체", "광속의 솜뭉치": "액체", "불굴의 솜뭉치": "플라스마", "착한 강아지의 여행": "기체", "헤테로의 안녕": "고체", "시간 밖으로의 행진": "고체", "백만불짜리 미소": "고체", "염혼의 질주": "플라스마", "준비, 준비": "플라스마", "현실 도피처": "고체", "마지막 장미": "액체", "세상을 뒤흔든 비": "고체", "암흑 청춘의 망상": "액체", "때는 온다": "결합", "입에 쓴 약이 몸에 좋다": "결합", "뒤틀린 도시의 부름": "액체", "정화 개시": "액체", "화려한 조명 속 광란의 파티": "기체", "망할 인연": "결합", "발도": "플라스마", "물망산": "결합", "말하기 어려운 마음": "기체", "오라오라!": "플라스마", "빛나는 나날": "액체", "머리 조심": "기체", "만인의 갈망": "결합", "홍염의 신기루": "결합", "금기의 문": "액체", "심장을 좀먹는 칼": "기체", "원행자의 목소리": "플라스마", "죄와 벌": "기체", "달의 대척점": "액체", "연결음이 흐르는 동안": "고체", "점선 너머": "플라스마", "위험한 게임": "결합", "광란의 전자음악": "액체", "미소 천사": "플라스마", "영감 배틀로얄": "액체", "은하의 찰나": "플라스마", "가면 뒤의 눈물": "기체", "성공을 향한 첫 걸음": "고체", "시간 도둑": "고체", "봄을 심는 바보": "결합", "고래의 노래": "플라스마", "잊힌 자": "고체", "우리.": "플라스마"};
 // 능력치 이름 → 아이콘(게임 화면의 흰색 그림). 육성 탭 콘솔 '스탯 추천' 줄에서 이름 앞 검은 동그라미 라벨 안에 넣어요.
-// 그림 파일: 정적 사이트는 assets/<id>.webp, 아티팩트는 /_blob/<id> (데이터가 아니라 코드 쪽 그림이라 두 주소를 여기서 골라요).
+// 그림 파일: 정적 사이트는 assets/NTE_img_StatIcon_<이름>.webp(shared/asset-names.js 의 이름표), 아티팩트는 /_blob/<id> (데이터가 아니라 코드 쪽 그림이라 두 주소를 assetUrl 이 골라요).
 // 아이콘이 없는 이름은 빈 문자열을 돌려줘서 호출한 쪽이 기존 모양(마름모)을 그대로 써요.
 var STAT_IC = {
   '공격력': '6a6721b7cacf0e008b36f7504f9e8dba',
@@ -2464,13 +3208,12 @@ function statIcId(label) {   // '공격력%' · 'HP%' 처럼 끝의 %는 떼고 
 }
 function statIcHtml(label) {
   var id = statIcId(label); if (!id) return '';
-  var st = typeof isStaticMode !== 'undefined' && isStaticMode;
-  return '<img class="st-ic" src="' + (st ? 'assets/' + id + '.webp' : '/_blob/' + id) + '" alt="" width="20" height="20" decoding="async">';
+  return '<img class="st-ic" src="' + (typeof assetUrl === 'function' ? assetUrl(id) : '/_blob/' + id) + '" alt="" width="20" height="20" decoding="async">';
 }
   function arkKey(nm) { return String(nm || '').replace(/[「」]/g, '').trim(); }
   function arkTypeIcon(nm) { var t = ARKT[arkKey(nm)]; return t && ARKTY[t] ? '<img class="ark-ty" src="' + ARKTY[t] + '" alt="' + t + '" title="' + t + '">' : ''; }
   function arkIcon(nm) { var u = ARKI[String(nm || '').replace(/[「」]/g, '').trim()]; return u ? '<div class="ark-box"><img class="ark-ic" src="' + u + '" alt="" loading="lazy"></div>' : ''; }
-  var DICE_URI = 'assets/inline/acba909971cba236cbc2.png';
+  var DICE_URI = 'assets/inline/NTE_img_Dice_주사위.png';
   function skIc(k) { return PIC[k] ? '<img class="pr-ic" src="' + PIC[k] + '" alt="">' : ''; }
   function skPrice(acq, pr) {
     var k = skCur(acq, pr), s = esc(pr);
@@ -2493,7 +3236,7 @@ function statIcHtml(label) {
       var acq = bond ? '' : String(v.acquire || ''), pr = bond ? '' : String(v.price || ''), ds = String(v.desc || '');
       var dflt = !bond && acq === '기본'; if (dflt) pr = '';
       var prs = Array.isArray(v.prices) ? v.prices.filter(function (p) { return p && p.text; }) : [];
-      var cap = dflt ? '<span class="sk-pr">기본</span>' : prs.length ? '<span class="sk-pr"><img class="pr-ic dice-ic" src="assets/inline/acba909971cba236cbc2.png" alt="">블라인드 천장 보상</span>' : bond ? '<span class="sk-bond">인연 Lv. 10 달성시 지급' + skIc('bond') + '</span>' : ((acq ? '<span>' + esc(acq) + '</span>' : '') + (pr ? '<span class="sk-pr">' + skPrice(acq, pr) + '</span>' : ''));
+      var cap = dflt ? '<span class="sk-pr">기본</span>' : prs.length ? '<span class="sk-pr"><img class="pr-ic dice-ic" src="assets/inline/NTE_img_Dice_주사위.png" alt="">블라인드 천장 보상</span>' : bond ? '<span class="sk-bond">인연 Lv. 10 달성시 지급' + skIc('bond') + '</span>' : ((acq ? '<span>' + esc(acq) + '</span>' : '') + (pr ? '<span class="sk-pr">' + skPrice(acq, pr) + '</span>' : ''));
       return '<div class="mv sk" data-sg="' + (male ? 'm' : 'f') + '"' + (anyM && !male ? ' hidden' : '') + '><p class="vt">' + t + '</p><button type="button" class="vframe skf" data-skin="' + esc(img) + '" data-th="' + esc(skinThumb(img)) + '"' + (bond ? ' data-bond="1"' : '') + ' data-acq="' + esc(acq) + '" data-price="' + esc(pr) + (prs.length ? '" data-prices="' + esc(JSON.stringify(prs)) : '') + '" data-desc="' + esc(ds) + '" aria-label="' + t + ' 크게 보기"><img src="' + esc(skinThumb(img)) + '" alt="' + t + '" loading="lazy" decoding="async" referrerpolicy="no-referrer"></button>' + (cap ? '<div class="sk-cap">' + cap + '</div>' : '') + '</div>';
     }).join('');
     var empty = '<div class="mv sk"><div class="vframe skf empty"></div></div>';
@@ -4695,32 +5438,32 @@ function statIcHtml(label) {
   }
   // 콘솔 세트(카트리지) 정보 12종 — 게임 화면 기준(2026-12-08). coin = 코인 그림(에셋 id) · fx2/fx4 = 2세트/4세트 효과 글 · syn = 조합 시너지(필수 드라이브 모양, 1 = 블록, . = 빈칸)
   var CART_FX = {
-    '그림자 신조': { coin: '87552087c5527a98daf6faa7a86ee6ad', fx2: '공격력+10%', fx4: '착용자가 「바이레일 스킬」 시전 시 공격력이 25% 증가한다. (20초간 지속)',
+    '그림자 신조': { coin: '86ab07f4bdf4f98149d7191498137bc6', fx2: '공격력+10%', fx4: '착용자가 「바이레일 스킬」 시전 시 공격력이 25% 증가한다. (20초간 지속)',
       syn: { label: 'Ⅱ형(2칸)×2 · Ⅳ형(4칸)×2', shapes: [['11'], ['1', '1'], ['1111'], ['.1', '11', '1.']] } },
-    '디아볼로스': { coin: 'a5925d9b96e4e9d361b5d4b3308aba8f', fx2: '암속성 이능력 피해+10%', fx4: '적의 암속성 이능력 저항을 12% 무시한다. 착용자가 「노바」 또는 「스코치」 반응 발동 참여 시 암속성 저항 무시 비율이 24%로 변경된다. (20초간 지속)',
+    '디아볼로스': { coin: 'f8376237324556f0830c449465d12c7e', fx2: '암속성 이능력 피해+10%', fx4: '적의 암속성 이능력 저항을 12% 무시한다. 착용자가 「노바」 또는 「스코치」 반응 발동 참여 시 암속성 저항 무시 비율이 24%로 변경된다. (20초간 지속)',
       syn: { label: 'Ⅱ형(2칸) · Ⅲ형(3칸)×2 · Ⅳ형(4칸)', shapes: [['1', '1'], ['11', '1.'], ['.1', '11'], ['1111']] } },
-    '잃어버린 빛': { coin: '6d8c19ec7612345178ed41995cba1db4', fx2: '빛속성 이능력 피해+10%', fx4: '착용자가 「울티메이트」 시전 후 주는 피해가 공격 대상 방어력의 25%를 무시한다. (20초간 지속, 해당 효과 중첩 불가)',
+    '잃어버린 빛': { coin: '6c820d5811901ab32673673c6041ad19', fx2: '빛속성 이능력 피해+10%', fx4: '착용자가 「울티메이트」 시전 후 주는 피해가 공격 대상 방어력의 25%를 무시한다. (20초간 지속, 해당 효과 중첩 불가)',
       syn: { label: 'Ⅱ형(2칸) · Ⅲ형(3칸)×2 · Ⅳ형(4칸)', shapes: [['11'], ['1.', '11'], ['11', '.1'], ['1', '1', '1', '1']] } },
-    '음속 블루 고슴도치': { coin: '3a02159c3f38d3f08f5de24c2cf5c9f3', fx2: '에너지 충전 효율+12%', fx4: '착용자가 「울티메이트」 시전 시, 전체 파티원의 공격력이 15% 증가한다. (20초간 지속, 해당 효과 중첩 불가)',
+    '음속 블루 고슴도치': { coin: '5798253f5216b9ea7d751ad1a07054d4', fx2: '에너지 충전 효율+12%', fx4: '착용자가 「울티메이트」 시전 시, 전체 파티원의 공격력이 15% 증가한다. (20초간 지속, 해당 효과 중첩 불가)',
       syn: { label: 'Ⅲ형 드라이브 ×4 (3칸)', shapes: [['1.', '11'], ['11', '1.'], ['11', '.1'], ['.1', '11']] } },
-    '티아의 심야 선술집': { coin: '41fd38127539250245dbfd20c46620f5', fx2: 'HP+10%', fx4: '착용자의 치료 효율+20%',
+    '티아의 심야 선술집': { coin: '0163d2e6e214b8fb9f078830ff6d3b61', fx2: 'HP+10%', fx4: '착용자의 치료 효율+20%',
       syn: { label: 'Ⅲ형 드라이브 ×4 (3칸)', shapes: [['111'], ['1', '1', '1'], ['1.', '11'], ['11', '1.']] } },
-    '진홍: 쌍둥이 나비': { coin: '3532115f0af53aa1e73644102c0796fc', fx2: '주속성 이능력 피해+10%', fx4: '근처의 적이 주속성 피해를 받을 때마다 착용자의 공격력이 6% 증가한다(최대 6중첩, 1중첩당 10초간 지속, 중복 발동 시 지속 시간 갱신). 필드 밖에서도 해당 효과가 유지된다.',
+    '진홍: 쌍둥이 나비': { coin: '7f9087f7b85543a161c09de9cced6f3e', fx2: '주속성 이능력 피해+10%', fx4: '근처의 적이 주속성 피해를 받을 때마다 착용자의 공격력이 6% 증가한다(최대 6중첩, 1중첩당 10초간 지속, 중복 발동 시 지속 시간 갱신). 필드 밖에서도 해당 효과가 유지된다.',
       syn: { label: 'Ⅱ형(2칸) · Ⅲ형(3칸)×2 · Ⅳ형(4칸)', shapes: [['1', '1'], ['111'], ['.1', '11'], ['.11', '11.']] } },
-    '스트리트 복서': { coin: '5d7014849fbf919939782fc0ffc2a06d', fx2: '상속성 이능력 피해+10%', fx4: '치명 확률+14%. 아군 파티원이 「레모라」 또는 「스테인」을 발동 후, 치명 확률이 추가로 14% 상승한다. (20초간 지속)',
+    '스트리트 복서': { coin: '749767e5629240c4aee9c4f6229e46bf', fx2: '상속성 이능력 피해+10%', fx4: '치명 확률+14%. 아군 파티원이 「레모라」 또는 「스테인」을 발동 후, 치명 확률이 추가로 14% 상승한다. (20초간 지속)',
       syn: { label: 'Ⅱ형(2칸) · Ⅲ형(3칸)×2 · Ⅳ형(4칸)', shapes: [['11'], ['111'], ['11', '.1'], ['.11', '11.']] } },
-    '작은 대모험': { coin: '1712de28005907bd837d2d105b59e065', fx2: 'HP+10%', fx4: '착용자의 HP가 감소할 때마다 HP 상한이 4% 상승한다. (최대 10중첩, 1중첩당 10초간 지속, 「울티메이트」 시전 시 바로 10중첩 획득)',
+    '작은 대모험': { coin: '1837672365401d70afaf4e8849615097', fx2: 'HP+10%', fx4: '착용자의 HP가 감소할 때마다 HP 상한이 4% 상승한다. (최대 10중첩, 1중첩당 10초간 지속, 「울티메이트」 시전 시 바로 10중첩 획득)',
       syn: { label: 'Ⅱ형(2칸)×2 · Ⅳ형(4칸)×2', shapes: [['11'], ['1', '1'], ['1111'], ['.11', '11.']] } },
-    '숲속 반딧불의 마음': { coin: 'c18e8c88c0c03b00153dc7c6184193ab', fx2: '령속성 이능력 피해+10%', fx4: '파티원이 근처의 적에게 령속성 이능력 피해를 줄 때마다 착용자의 치명 피해가 8% 증가한다(최대 7중첩, 1중첩당 10초간 지속, 중복 발동 시 지속 시간 갱신). 필드 밖에서도 해당 효과가 유지된다.',
+    '숲속 반딧불의 마음': { coin: '09b48dbb56e2dc281a99c9fb1983f8f9', fx2: '령속성 이능력 피해+10%', fx4: '파티원이 근처의 적에게 령속성 이능력 피해를 줄 때마다 착용자의 치명 피해가 8% 증가한다(최대 7중첩, 1중첩당 10초간 지속, 중복 발동 시 지속 시간 갱신). 필드 밖에서도 해당 효과가 유지된다.',
       syn: { label: 'Ⅱ형(2칸) · Ⅲ형(3칸)×2 · Ⅳ형(4칸)', shapes: [['11'], ['1', '1', '1'], ['1.', '11'], ['.1', '11', '1.']] } },
-    '악마의 피: 저주': { coin: '4b39899d472d357c0e6a23c8d69cc123', fx2: '혼속성 이능력 피해+10%', fx4: '주는 피해가 18% 증가한다. 「노바」 또는 「스테인」의 영향을 받은 유닛 공격 시 피해 증가 효과가 36%로 변경된다.',
+    '악마의 피: 저주': { coin: 'c831784fdad8a28040a830aba8547171', fx2: '혼속성 이능력 피해+10%', fx4: '주는 피해가 18% 증가한다. 「노바」 또는 「스테인」의 영향을 받은 유닛 공격 시 피해 증가 효과가 36%로 변경된다.',
       syn: { label: 'Ⅱ형(2칸) · Ⅲ형(3칸)×2 · Ⅳ형(4칸)', shapes: [['1', '1'], ['1', '1', '1'], ['11', '1.'], ['.1', '11', '1.']] } },
-    '고요한 산장': { coin: 'a389919d7c36920243475d5cad85a07e', fx2: '정신 피해+10%', fx4: '착용자가 일반 공격 시 주는 정신 피해가 12% 증가한다(최대 3중첩, 1중첩당 6초간 지속).',
+    '고요한 산장': { coin: '25e0216f2368ba0c30a9eee74931c263', fx2: '정신 피해+10%', fx4: '착용자가 일반 공격 시 주는 정신 피해가 12% 증가한다(최대 3중첩, 1중첩당 6초간 지속).',
       syn: { label: 'Ⅱ형(2칸)×2 · Ⅳ형(4칸)×2', shapes: [['11'], ['1', '1'], ['1', '1', '1', '1'], ['.1', '11', '1.']] } },
-    '왕국 수호자': { coin: 'ff53ddab508c9daf5de5d790fae5c4d5', fx2: '방어력+15%', fx4: '착용자의 방어막 효과+20%',
+    '왕국 수호자': { coin: 'a0413581b0b04979284ba16c8363c4ae', fx2: '방어력+15%', fx4: '착용자의 방어막 효과+20%',
       syn: { label: 'Ⅲ형 드라이브 ×4 (3칸)', shapes: [['111'], ['1', '1', '1'], ['11', '.1'], ['.1', '11']] } }
   };
-  function fxCoin(id) { var st = typeof isStaticMode !== 'undefined' && isStaticMode; return st ? 'assets/' + id + '.webp' : '/_blob/' + id; } // 정적 사이트는 assets/<id>.webp, 아티팩트는 /_blob/<id>
+  function fxCoin(id) { return typeof assetUrl === 'function' ? assetUrl(id) : '/_blob/' + id; } // 정적 사이트는 이름표의 파일 주소, 아티팩트는 /_blob/<id>
   function fxLines(f) { return '<dl class="fx-ln"><div><dt>2세트</dt><dd>' + esc(f.fx2) + '</dd></div><div><dt>4세트</dt><dd>' + esc(f.fx4) + '</dd></div></dl>'; }
   function setFxHtml(cart) { var f = CART_FX[cart]; return f ? fxLines(f) : ''; } // 캐릭터 카트리지 칸 아래: 2세트·4세트 효과
   function allSetsHtml(skip) { // 이 캐릭터 칸에 이미 나온 세트는 빼고 나머지 세트의 효과·시너지를 접어서 보여줘요(같은 내용을 두 번 쓰지 않음)
@@ -5377,8 +6120,8 @@ function statIcHtml(label) {
   // 스킨 작은 이미지(360px): 원본(2160px, 최대 1.5MB) 대신 목록 타일에 사용해 렉을 줄입니다
   var SKIN_TH = {"035869e221407d3e218106087860859c":"073df40469ee8160b6a6ec779cfa5a75","0670610ec0723814d128c4b15d715a08":"dcfacbdd913b650afeed2e9767eff9e3","0910c78f136a72dcbf27967ab4ccd47a":"072ed838b86b72637f1ab729e9607bb8","098b0f8f98717193f9fa294b0838137c":"bb1e441981dc800a1370f739e58845ad","0d670271c18fb91f9a2880e975172e1b":"4520611f9bcdef84bf147498808ae01e","13f51a84a4e7df80f76a1467c1d39d3b":"1d33686d2f52f19f066d10cddd7c0432","140ec5cb1e691ba3afc3ec5fd220880d":"dabf3e9c91a59b131058c618595b985f","17b1dd83f3faa4e559f5365225cfef74":"344f833e88a1056e46b285449525430b","1af118269cb9ddb5421dacb00bbaff87":"550a14fd775d66d59542d18a6535a12c","1ca8a4c5e65595ff60dd53597a087ced":"9e411cba9accf377800e9b2b9d4c4781","1df0d9da680710a1c89cc17049fb6684":"793c780de4fee6937d00724c3e4c0d38","20fdc92b4b1107ad8753485c90340dea":"01152bf50daab0eaf6701e307b6f9b12","2173363b43be545f31cd148898998b33":"a9a9aec1aace02ad5e31055ee0cfefb9","2addb329e12df57d354410b44314ffdc":"ebb9abc4d6632ef5b5f0374d6bb35439","2aecb2e365ddf021b119ee924a5e960b":"fa210e176268f4e023b1f09d7991c7ef","2be3e830e000dae8f62a5aa47cc94cc5":"07be3246672e6f690b6fb18a7e54a7bf","2ed453338b88068bb5d3e58cc70e7952":"bcf4b8fb51205f7d02ec16d77306acd1","2f5031c60e40cbadc68f037b8730ce21":"8e1ad68a406130e7f1bd1c7f66998949","2f6b5a7fe9fab1b671d9093d941bf3b9":"fb70c1b9eef16c978efa6d1435a13b10","37ca9ede693235abbd4d6c4912e32aa9":"c86cef7ce59390fbbb06877e9c318785","384db608c9eb886cad63c71d5766d468":"a454f6447e9b033794167957749b33f1","39a9634ad09625a973e63e7e2f79596b":"da80b9bfc6e0a8075ac88e527a665b82","3f731f23df9cdfd666b3d951780bfea3":"5f9edb231b3dc583b525e854dfea6ce2","3fa608f560c55b8b15c3b61bd63aeda1":"8330f3b067f392b48665b56e65175b62","40dafc80ec60f871ef76f230755870bc":"860c0c6d68e28def339162e69a8e7a52","41246f73cadd6e9e352661b7da3c4e68":"ef745b0d4d64c64f514d46a6f7a458a1","41867706305159397b4bee071e3b41a5":"a083264692017e22020abee2c152269c","437bed801e12f93b8630fc4c717734dc":"156f38dd880352d32b2656347b7b4855","468f505d2c8e2656a84abeb2ca5d8c5a":"3f62fcb750449327198e8f6b9f0177f7","479eedea223a5258243bff3a0486d2de":"fa1810e6fcf2f4614bcc1b3a84182f1b","492c2ea8737085251bfdd652e63070bd":"2ba28db2d1a9ec866034e79824abf6f1","4a58e6a25f5c0703ae0ee9e2c4c43ca8":"9efbacd65c6c1c50cde34cb9e3eb2558","4a95f9878161e23443f77b9941106ad4":"43b832335d98d3615e06d25c59061ac2","4bcf4791ba98eb24fea8e9b294dd5a70":"ee3eedeaea51dc3f3514dfb9a09f1b92","4c362ebf88b697fa5330a6d90e6f8552":"2bbc98fd5a3584147ca534d3ea6d04a3","4d41612452f15ddda72251dc25b75b74":"b8969c2255f76f481701f58b9bf0d3aa","4d652e8426a95ba360a5221a4a480310":"2497e8ec2326d642a72ad59377307dc4","4f6dde50e71b08e53f1c60e77b6bb9c1":"ecac3f34fecbeeeaa4c542c0ecc20c3e","5051c5b572d71e0a5dd866e13b34e778":"4e6f26925297d0823e7880c353570563","510bfff7616b5a0559edd498b1b1c4da":"fc5f51e5f71a7af19291d769ad30b7b0","536841a2a96a2d2664bc5b7dd315d071":"cc99ae429c3d1bd077535cf570fc95b2","555553f10df38097030416868da44370":"78d81255783e6828ac73ceed67cb482a","578b084e99fc5f845a450baf83dd8622":"a0accdfc804a5aa47b80d502bf7fa7f3","587aaa0d8dafd1d1d9b581c7ecf9d430":"c93a2100cb683dd0ac04202985914999","590fc4b8a4ae526243d1cb17e3ca7767":"062055c52ce5db8c2a258780eb88cb1f","596d32f0a08bf83935b34c83bdc46ff3":"873991ba38ac7ef1f6adabaecf64d4f6","5b91ff6ad89bcc5cbe535dc3dfcf2334":"f1af12ac822914b783f17cb889c54ed7","611b2130f1d16facd493218ce4a72c24":"1539d8cd816330defec6ba9f9e5b0690","62122fd4ae742aee0c72d86479a20a9d":"f88f9f0c68ff094699f92004172945f7","662770f8fdfae0d2eac9ab10d60f6c10":"52d65deaa377f5ba88ffc429cb126f9c","6a199c0807bd49a5f48b7fd56f34391d":"aeb5dc7270f0f1e191bd00208d2806be","6b9b71981596b2398e39c0b4d8374d82":"cd97713077292bca3918456f2f04b8b4","6c227ffbbe06a6b427eec0fd6053fda6":"7f063e85fdffc442a3bda69b28d0f3e2","705578c9077866d5504b9465e19a45b1":"01abce8aa5119716ea725087e2aff16b","71fed65b4c07b3d70c78a412241f0c15":"dc0a64354b5f56cb9e8b7368501d439a","73c34afaa31326fc144fc71564db6eac":"5710e0cb7ba571e83153730aa148d393","763a42a1f47bd1f4e81c9a159a4fa44c":"16370a482958491209da4e6b1ef9f3b9","79d8e9183791eb7312a20bb3fc93d712":"f4588405d34428ae43c944d53f54b1eb","79ecf849bab0c47fd068c49fa46e4734":"96ad79eb112eac39d44cea1635e2ef57","7b29ddbb7c463b0d23bd6b875043a016":"a01b2967b2d8d6ad7760c3b88cf6eb2e","7c70e461c0cd49ea1a05c49ce59e2be6":"989842eb7a6bd6ea1b0203813ac43690","7e8142f0961995ad67f752c1060662d4":"fc098116010bc4a2e1dec4493e8833c8","85f2b69b8e45541b0054c3c70c8f083e":"95581378d8c0395f08935b71209a0775","8d49f2d88c671ba58dabaf149e6e892f":"bad7f80d31efbb7c3530757f0527495a","8d86d8fbd0862bc84825f1e44d1c91b8":"ecf5fac509e18e214fa80115cab6986a","8db0b9dc5bd83f4152b06a55bc9eb01c":"1324b2b854dd59b0d1d05723fedaef9e","92e1e7c6b90e1da07cb11d45df0684ab":"c6c2db733566828c8a38b578ef84db4e","94ed3e9b1dca48f8096a77f89050ae80":"1c46018621b689455c2f30471be9b01e","97f2b327c53e0b36bac0d93049fc5534":"022c0f9ef857f1885cfa7244765993ad","99cfff6e6d6ccba0774211b0d376ce26":"5dff31dd93a05db4243ad6e76e6a7bc2","9a52e2db6c6eeed11776e95b7dc314f0":"38c25649ba607146ded4c233ada35973","9c17c6e37ac3f35b6974a60f9a5b2dae":"ef401b94047efa7d7aabb3406dabb0b6","a0d7dd9bc36fee22873c0eff7b6d94b6":"dff0fa03597120f27324035eb4f6e9d8","a0fe9fdc5e64d49f29fab8680ff97ac0":"c54056e5d3772dc6b5346e5287486366","a167691ccb1638e27fa869944fb71e24":"8a171658c5d8cf07092eb1867ad6329f","a3b7c0cc11d777528d2e2ce22804c9f4":"20e06503695da9fd98332fa087d91844","a45d7b72468ecc8e3ad862055d44d8f9":"38feba5902fe8e963bbc2204cef1cbfe","aad9a224e82f7441252e024071e31978":"012159894f2c5c991234afea311cefe4","ab2a530cab4eb38b4f2a29cecac35047":"e48d15ef26284878c60da3d767ba835b","ac4b7ee1335c6ca22a732ad8c2eefd59":"4f9cc47b43c5b6bbf0da99ec473afcf4","ae12ebf3bfdffdf011a3c06b15024489":"192992ab0ebbcd6cbe52a77483426f2d","b122ab6f3fd24fba7147954372b7a0fc":"0cc37b2aad58db627d6c87fd8fbcee3b","b1ddabec0ad1a3577bacce5e387812ce":"20ffb810350f4386b45e7331aaaa7bc6","b798a0b25cb0188887b6ba73c2f05c7d":"12282476978407cbf3165a43bebb6fe7","b959bd7f023a5e1f4e948f14426b0a7f":"1bc9708e44685a21a194271bd2466d34","c02475ae6caa1e6328dfe44463eafdbf":"d9f82ab35edb0e0fe4734c57eb0e682c","c0bf2875f4d1e42cdfed83dbfb6b75c8":"2fc2141a3b5ed9480ee78717a0f32d3b","c199cae64fe30e50d12dcf40102a77f9":"782d2caaa021fc03017c77e1640eb621","c2caa465b845eb253faf22a10d98b435":"bb2375cac84640252db8faa44012482f","c617985ddfcd3e4e946e2ec2d07cf11f":"2583d5da66939bc23c177bc9b4bc0abd","ca7c7b8d4014c1b3533838d5f10a4889":"8cb0fea47171dfa9dc6d86b473b7fb5e","ce5ba7ea272f186224abf9bab6c1189d":"bb0ecbdb0d765ec49d545086637a8955","d1a59b51affd1a57ebe598a5136d7a5f":"5e05324c95709690f6d815d31b4a1f5a","d1fd389c0b80b991be3741da88376efa":"b345e5d7dc4301581afc4e61a7e8a77f","d3081aa921f345c1a9e51d354748cd8e":"c314d5c941cf53c307520a4d4fd5a95c","d47ef5d5bfd12efb28cb86b6aa3fbdf2":"917dd3fa64fd2a245e88a2a502f7be15","d6d495e5253533cd7282348a33bc8c73":"9e6c12cefecbde9a2b236c468aea77b6","d7db32e27ffd93e30f2c154c0c534d23":"d4df195766bc5ca341e91c846c6ee9bd","df2aeac359b518ac4a3dc2d7cf2324b5":"e56c0b2d50dadd3f3f683b19d36f6919","dfe7e507445c435bb41f5b946a3fa06e":"116cb2a2cb73382cfa8882aef54c4122","e458cdf49fbe11d0792a6202f0e9a05e":"3fe52331d7ad3c9faf5f839f1f3f3c4c","e7a87f8b61d739d69a0dea7a3ac1268f":"d46b8951aad0df1fe8798d4922845a1e","e8ab982c18e3a0cb4e7a3548a600971d":"b68bde0fb9d6ae99b1598917026c9d2e","ec226d8a41c1e597c2e4ae675acb36be":"9898e7f34e16f1916984080ce0c7a7c9","f12f6cc8d79d9cc040fcef22a436a50c":"5933cf150be69bb1f7aa96d3e78ed065","f74b2ff9918e8f50734d431d53f9a518":"d143ad16f9d1432703d6720f07834d48","f7c80daf00d84b2832d2a43df0d04795":"e6d73184be170d1eb03945a19e53de56","fbdd4fc560318546180288167d8c68fb":"0768a55e52b8475122732907b430daa5","fd7bb26410d834af09d36bd9c4e5bafe":"1714538fda0dbaba15133fba2053ab9e"};
   function skinThumb(u) {
-    var m = /([0-9a-f]{32})/.exec(u || ''), t = m && SKIN_TH[m[1]];
-    return t ? (/^assets\//.test(u) ? 'assets/' + t + '.webp' : '/_blob/' + t) : u;
+    var id = typeof assetId === 'function' ? assetId(u) : ((/([0-9a-f]{32})/.exec(u || '') || [])[1] || ''), t = id && SKIN_TH[id];
+    return t ? (/^assets\//.test(u) ? (typeof assetPath === 'function' ? assetPath(t) : 'assets/' + t + '.webp') : '/_blob/' + t) : u;
   }
   function galSkins() {
     var out = [];
@@ -5567,8 +6310,8 @@ function statIcHtml(label) {
   }
   function catDocs(obj) { return Object.keys(obj).map(function (id) { return { id: id, data: function () { return obj[id]; } }; }); }
   function catRawOf(docs) { var o = {}; docs.forEach(function (d) { o[d.id] = d.data(); }); return o; }
-  function catFromText(txt) { // 정적 JSON 글자 → 읽기 결과. 에셋 주소(/_blob/<id>)는 값이 정확히 그 형식일 때만 바꿈(일반 문장 속 같은 글자는 건드리지 않음)
-    var obj = JSON.parse(txt, function (k, v) { return typeof v === 'string' ? v.replace(/^\/_blob\/([0-9a-f]{32})$/, 'assets/$1.webp') : v; });
+  function catFromText(txt) { // 정적 JSON 글자 → 읽기 결과. 에셋 주소(/_blob/<id>)는 값이 정확히 그 형식일 때만 이름표(shared/asset-names.js)의 파일 주소로 바꿈(일반 문장 속 같은 글자는 건드리지 않음)
+    var obj = JSON.parse(txt, function (k, v) { return typeof v === 'string' ? v.replace(/^\/_blob\/([0-9a-f]{32})$/, function (m, id) { return typeof assetPath === 'function' ? assetPath(id) : 'assets/' + id + '.webp'; }) : v; });
     if (!catValid(obj)) throw new Error('카탈로그 형식 오류');
     return { docs: catDocs(obj), raw: function () { return JSON.parse(txt); } }; // 리비전은 치환 전 원본으로 계산해요
   }
@@ -5723,7 +6466,7 @@ function statIcHtml(label) {
   // 아티팩트 밖(GitHub Pages 등)에서는 data/characters.json 을 읽어 같은 화면을 보여 줍니다.
   var staticTry = 0;
   function loadStatic() {
-    isStaticMode = true; AW_RES = 'assets/' + AW_RES_ID + '.webp';
+    isStaticMode = true; AW_RES = typeof assetPath === 'function' ? assetPath(AW_RES_ID) : 'assets/' + AW_RES_ID + '.webp';
     cmOnStatic(); // 게시판이 아직 아티팩트 DB 를 기다리거나 실패한 상태면 중계 서버 연결로 다시 고름
     fetch('data/characters.json', { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status); // 404·500 을 빈 카탈로그로 착각하지 않음
@@ -5751,7 +6494,7 @@ function statIcHtml(label) {
     return f(st) + ' ~ ' + f(en) + ' · <b>D-' + (b - t) + ' 종료</b>';
   }
   // 1.6 버전 프리뷰 특별 방송 배너(공식 대문 일러스트 사용). 방송 당일까지 맨 앞에 표시
-  var BN_HERO16 = 'assets/inline/fa9edb6bd23ecfda272a.webp';
+  var BN_HERO16 = 'assets/inline/NTE_img_BannerHero_1-6-프리뷰-특별방송.webp';
   if (!Array.isArray(window.NTE_BANNERS)) window.NTE_BANNERS = [{ hero: true, img: BN_HERO16, tag: '1.6 버전 프리뷰 특별 방송', title: '인형의 아름다운 소원', sub: '방송 시간 12.9(수) 20:30 (KST)', at: '12/09', start: '12/01', end: '12/09', href: 'https://youtu.be/NVOMzgo9Bl4', cta: '시청하기' }];
   // 부제 한 줄: 일정 텍스트는 일반 글씨, D-day만 모든 배너 공통 칩 형태(종료 임박·당일은 붉은색)로 분리
   function bnSubHtml(x) {
@@ -5763,7 +6506,7 @@ function statIcHtml(label) {
     return meta + (dd ? '<span class="bn-d' + (days <= 5 ? ' soon' : '') + '">' + esc(dd) + '</span>' : '');
   }
   // 이벤트 배너 배경(공식 홈페이지 이벤트 소개 이미지): 이벤트 이름 → 이미지
-  var BN_EVT = {"골드러시 대작전": "assets/inline/e58c1332c3e293233e05.webp", "시즌 선물": "assets/inline/46ac2a6cb87cb01c4415.webp", "어획 대작전": "assets/inline/007560e4aadda7c5256e.webp", "시련의 연회": "assets/inline/563f1e1a70a5f92b926d.webp", "탄탄대로": "assets/inline/11fcac625c61e6bfc90d.webp", "시티 오너": "assets/inline/fff020de61ca50b94d1f.webp", "시티 익스프레스": "assets/inline/8a780f016422adec9251.webp","폰즈 러시": "assets/inline/ca1375329f765f906d41.webp"};
+  var BN_EVT = {"골드러시 대작전": "assets/inline/NTE_img_BannerEvent_골드러시-대작전.webp", "시즌 선물": "assets/inline/NTE_img_BannerEvent_시즌-선물.webp", "어획 대작전": "assets/inline/NTE_img_BannerEvent_어획-대작전.webp", "시련의 연회": "assets/inline/NTE_img_BannerEvent_시련의-연회.webp", "탄탄대로": "assets/inline/NTE_img_BannerEvent_탄탄대로.webp", "시티 오너": "assets/inline/NTE_img_BannerEvent_시티-오너.webp", "시티 익스프레스": "assets/inline/NTE_img_BannerEvent_시티-익스프레스.webp","폰즈 러시": "assets/inline/NTE_img_BannerEvent_폰즈-러시.webp"};
   // 이벤트 배경 초점: fx/fy = 이미지 안 주인공 위치(0~1), w = 배너 폭 대비 이미지 폭(모바일 기준 배율)
   var BN_EVP = {
     '골드러시 대작전': { fx: .45, fy: .5, w: 1.0, xm: .76 },
@@ -5775,12 +6518,12 @@ function statIcHtml(label) {
     '시티 오너': { fx: .5, fy: .5, w: .8, xm: .8 },
     '폰즈 러시': { fx: .62, fy: .36, w: 1.0, xm: .76 }
   };
-  function bnImg(u) { return typeof u === 'string' && /^(data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+|assets\/inline\/[0-9a-f]{20}\.(webp|png|jpg)|https:\/\/[^\s"'<>]+)$/.test(u) ? u : ''; }
+  function bnImg(u) { return typeof u === 'string' && /^(data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+|assets\/inline\/NTE_img_[A-Za-z]+_[0-9A-Za-z\uAC00-\uD7A3\u3131-\u318E-]+\.(webp|png|jpg)|https:\/\/[^\s"'<>]+)$/.test(u) ? u : ''; }
   // 픽업 배너 배경(공식 일러스트에서 캐릭터 부분만 잘라 사용): 이름 → { src, pos(세로 초점) }
-  var BN_ARK = {"점선 너머": "assets/inline/2d1b680c4e8a97dfb734.webp", "만인의 갈망": "assets/inline/b0f2130fb726e88000e3.webp"};
+  var BN_ARK = {"점선 너머": "assets/inline/NTE_img_BannerArk_점선-너머.webp", "만인의 갈망": "assets/inline/NTE_img_BannerArk_만인의-갈망.webp"};
   var BN_BG = {
-    'Exe': { src: 'assets/inline/fb964e67816ff2c6fb69.webp', pos: '50% 22%', arc: '암호키 특간', theme: 'bn-th-exe' },
-    '카오스': { src: 'assets/inline/5490ca001bb7726b60c6.webp', pos: '50% 17%', arc: '사냥꾼 특간', theme: 'bn-th-chaos' }
+    'Exe': { src: 'assets/inline/NTE_img_BannerBg_Exe.webp', pos: '50% 22%', arc: '암호키 특간', theme: 'bn-th-exe' },
+    '카오스': { src: 'assets/inline/NTE_img_BannerBg_카오스.webp', pos: '50% 17%', arc: '사냥꾼 특간', theme: 'bn-th-chaos' }
   };
   // 소식 배너의 칸 이동 계산(DOM 없음: 입력 → 출력만).
   // 트랙은 [끝 복제][1..n][처음 복제] 라서 화면 위치(q)는 0=끝 복제, 1..n=진짜 칸, n+1=처음 복제예요.

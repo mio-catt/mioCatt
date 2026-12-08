@@ -11,7 +11,7 @@ character-site/data/catalog/
 - **목록 항목** = `id` + 이름(`name`, `nameAlt`, `nameJp`, `nameCn`) · 이미지 참조(`image`, `listImage`, `imageFile`, 카드 자르기 `cardX/cardY/cardZoom`) · 필터 값(`element`, `ark`, `ability`, `positions`, `affiliation`) · 출시 버전(`version`) · 표시 순서(`order`). 필드 목록은 코드의 `LIST_FIELDS` 하나뿐이에요. 값이 없는 필드는 빠져요.
 - **상세** = 스킬·프로필·음성·아크·콘솔·인연·육성·미디어를 포함한 캐릭터 문서 전체(목록 필드 포함).
 - **리비전** = 정본 전체의 내용 해시 16자리(SHA-256, 키 순서와 무관). **목록과 모든 상세 파일에 같은 값**이 적혀요. 캐릭터 하나만 바뀌어도 리비전이 바뀌므로 파일 전부가 새로 만들어져요(한 번에 한 리비전만 존재한다는 뜻).
-- 이미지 값은 정본과 같게 `/_blob/<32자리 16진수>` 형태로 남아 있고, 정적 사이트에서는 읽는 쪽이 `assets/<id>.webp` 로 바꿔 써요(지금 화면의 `loadStatic` 과 같은 규칙).
+- 이미지 값은 정본과 같게 `/_blob/<32자리 16진수>` 형태로 남아 있고, 정적 사이트에서는 읽는 쪽이 이름표(`apps/web/src/shared/asset-names.js` 의 `ASSET_FILE`)로 `assets/NTE_img_(사용처)_(이름).webp` 로 바꿔 써요(지금 화면의 `loadStatic` 과 같은 규칙, 이름표에 없는 id 만 옛 `assets/<id>.webp`).
 
 ## 읽는 규칙
 1. `index.json` 을 먼저 읽는다(`revision` 기억).

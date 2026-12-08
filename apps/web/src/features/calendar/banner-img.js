@@ -1,1 +1,1 @@
-  function bnImg(u) { return typeof u === 'string' && /^(data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+|assets\/inline\/[0-9a-f]{20}\.(webp|png|jpg)|https:\/\/[^\s"'<>]+)$/.test(u) ? u : ''; }
+  function bnImg(u) { return typeof u === 'string' && /^(data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+|assets\/inline\/NTE_img_[A-Za-z]+_[0-9A-Za-z\uAC00-\uD7A3\u3131-\u318E-]+\.(webp|png|jpg)|https:\/\/[^\s"'<>]+)$/.test(u) ? u : ''; }

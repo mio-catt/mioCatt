@@ -1,6 +1,6 @@
   function skinThumb(u) {
-    var m = /([0-9a-f]{32})/.exec(u || ''), t = m && SKIN_TH[m[1]];
-    return t ? (/^assets\//.test(u) ? 'assets/' + t + '.webp' : '/_blob/' + t) : u;
+    var id = typeof assetId === 'function' ? assetId(u) : ((/([0-9a-f]{32})/.exec(u || '') || [])[1] || ''), t = id && SKIN_TH[id];
+    return t ? (/^assets\//.test(u) ? (typeof assetPath === 'function' ? assetPath(t) : 'assets/' + t + '.webp') : '/_blob/' + t) : u;
   }
   function galSkins() {
     var out = [];

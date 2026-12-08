@@ -7,9 +7,10 @@ import vm from 'node:vm';
 import { revisionOf } from '../../tools/deploy/build_catalog.mjs';
 
 const src = readFileSync(new URL('../../apps/web/src/features/characters/repository.js', import.meta.url), 'utf8');
+const names = readFileSync(new URL('../../apps/web/src/shared/asset-names.js', import.meta.url), 'utf8');   // id → 파일 이름표(정적 사이트의 이미지 주소)
 const real = readFileSync(new URL('../../character-site/data/characters.json', import.meta.url), 'utf8');
 function load() {
-  const ctx = { window: {}, Object, Array, JSON, Math, Error }; vm.runInNewContext(src + '\nthis.api={CAT:CAT,catRows:catRows,catIndex:catIndex,catValid:catValid,catDocs:catDocs,catRawOf:catRawOf,catFromText:catFromText,catSha256:catSha256,catRevision:catRevision,catRevisionNow:catRevisionNow}', ctx);
+  const ctx = { window: {}, Object, Array, JSON, Math, Error }; vm.runInNewContext(names + '\n' + src + '\nthis.api={ASSET_FILE:ASSET_FILE,CAT:CAT,catRows:catRows,catIndex:catIndex,catValid:catValid,catDocs:catDocs,catRawOf:catRawOf,catFromText:catFromText,catSha256:catSha256,catRevision:catRevision,catRevisionNow:catRevisionNow}', ctx);
   return { ...ctx.api, window: ctx.window };
 }
 const R = load(), plain = x => JSON.parse(JSON.stringify(x));
@@ -33,8 +34,8 @@ test('정적 JSON 과 아티팩트 DB 는 같은 모델을 돌려준다(같은 �
   const a = R.catRows(fromStatic.docs), b = R.catRows(fromDb.docs);
   assert.deepEqual(a.map(c => c.id), b.map(c => c.id));                                // order → id 순으로 같은 정렬
   assert.equal(a.length, 28); assert.ok(a.every((c, i) => i === 0 || (a[i - 1].order || 0) <= (c.order || 0)));
-  // 에셋 주소는 정적에서만 /_blob/<id> → assets/<id>.webp 로 바뀌고(아티팩트는 실행 환경이 /_blob 을 해석), 그것 말고는 모든 필드가 같다
-  const asStatic = x => JSON.parse(JSON.stringify(x).replace(/"\/_blob\/([0-9a-f]{32})"/g, '"assets/$1.webp"'));
+  // 에셋 주소는 정적에서만 /_blob/<id> → assets/NTE_img_….webp(이름표) 로 바뀌고(아티팩트는 실행 환경이 /_blob 을 해석), 그것 말고는 모든 필드가 같다
+  const asStatic = x => JSON.parse(JSON.stringify(x).replace(/"\/_blob\/([0-9a-f]{32})"/g, (m, id) => { assert.ok(R.ASSET_FILE[id], '이름표에 없는 에셋 id: ' + id); return '"assets/' + R.ASSET_FILE[id] + '"'; }));
   assert.deepEqual(plain(a), plain(asStatic(b)));
   const ia = R.catIndex(a); assert.equal(ia.p11, a.find(c => c.id === 'p11')); assert.equal(ia.p11.name, '호토리');   // 인덱스는 store 안의 같은 객체
   assert.equal(R.catRevision(fromStatic.raw()), R.catRevision(R.catRawOf(fromDb.docs)));       // 치환 전 원본으로 계산해서 두 읽기 방식의 리비전이 같다
@@ -46,9 +47,11 @@ test('정적 JSON 검증: 빈 파일·배열·잘못된 항목은 빈 카탈로�
   assert.doesNotThrow(() => R.catFromText('{"a":{}}'));
 });
 
-test('에셋 주소 치환은 값이 정확히 /_blob/<32자리> 일 때만', () => {
+test('에셋 주소 치환은 값이 정확히 /_blob/<32자리> 일 때만(이름표에 있으면 NTE_img_ 파일 이름, 없으면 옛 <id>.webp)', () => {
   const k = 'a'.repeat(32), c = R.catRows(R.catFromText(JSON.stringify({ x: { img: '/_blob/' + k, text: '설명 /_blob/' + k + ' 끝', short: '/_blob/abc', list: ['/_blob/' + k] } })).docs)[0];
   assert.equal(c.img, 'assets/' + k + '.webp'); assert.equal(c.text, '설명 /_blob/' + k + ' 끝'); assert.equal(c.short, '/_blob/abc'); assert.equal(c.list[0], 'assets/' + k + '.webp');
+  const id = Object.keys(R.ASSET_FILE)[0], d = R.catRows(R.catFromText(JSON.stringify({ x: { img: '/_blob/' + id } })).docs)[0];
+  assert.equal(d.img, 'assets/' + R.ASSET_FILE[id]); assert.match(d.img, /^assets\/NTE_img_[A-Za-z]+_.+\.webp$/);
 });
 
 test('로딩 상태·리비전: 준비되기 전에는 빈 값, 준비되면 한 번만 계산해 기억한다', () => {

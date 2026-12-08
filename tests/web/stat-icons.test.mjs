@@ -11,7 +11,7 @@ const stub = { addEventListener() {}, querySelector() { return null; }, querySel
 function load(extra) {
   const ctx = { esc, safeUrl, $: () => stub, Array, String, Object, RegExp, Math, Number, parseInt, isFinite, isNaN, JSON, ...extra };
   vm.createContext(ctx);
-  for (const f of ['shared/stat-icons.js', 'features/growth/calculator.js', 'features/growth/guide.js', 'features/growth/materials-legacy.js', 'features/growth/growth.js']) vm.runInContext(rd(f), ctx);
+  for (const f of ['shared/asset-names.js', 'shared/stat-icons.js', 'features/growth/calculator.js', 'features/growth/guide.js', 'features/growth/materials-legacy.js', 'features/growth/growth.js']) vm.runInContext(rd(f), ctx);
   return ctx;
 }
 const EL = { am: '8d1269dc708fd8112af5c61b56ef568b', ryeong: '63a15c50d8c144a227831382667a3a71', hon: 'a2ed9b0784408ee50d305c4c586a8b84', ju: '1a516305a0206b0be05edf358567950a', sang: 'ffb81c3a26cd88ce7b410a158d8688e1', bit: '44eaabf66ba6d8504101db9457bb2889' };
@@ -25,12 +25,16 @@ test('이름 → 아이콘: 능력치 7종 + 통용 피해 증강 · 치료 보�
   for (const k of ['속성 이능력 피해 증강', '치명 확률, 치명 피해', '공격력 증가', '', null, 'constructor']) assert.equal(g.statIcId(k), '', String(k));
 });
 
-test('그림 파일(능력치 7 + 통용·치료 2 + 속성 6)이 character-site/assets 에 있다', () => {
-  for (const id of [...Object.values(IDS), ...Object.values(EL)]) assert.ok(existsSync(new URL('../../character-site/assets/' + id + '.webp', import.meta.url)), id);
+test('그림 파일(능력치 7 + 통용·치료 2 + 속성 6)이 character-site/assets 에 NTE_img_StatIcon_<이름>.webp 로 있다', () => {
+  const g = load();
+  for (const id of [...Object.values(IDS), ...Object.values(EL)]) {
+    const f = g.ASSET_FILE[id]; assert.match(f, /^NTE_img_StatIcon_.+\.webp$/, id);
+    assert.ok(existsSync(new URL('../../character-site/assets/' + f, import.meta.url)), f);
+  }
 });
 
-test('그림 주소: 정적 사이트는 assets/<id>.webp, 아티팩트는 /_blob/<id>', () => {
-  assert.match(load({ isStaticMode: true }).statIcHtml('치명 피해'), new RegExp('src="assets/' + IDS.critdmg + '\\.webp"'));
+test('그림 주소: 정적 사이트는 assets/NTE_img_StatIcon_<이름>.webp, 아티팩트는 /_blob/<id>', () => {
+  assert.match(load({ isStaticMode: true }).statIcHtml('치명 피해'), /src="assets\/NTE_img_StatIcon_치명-피해\.webp"/);
   assert.match(load({ isStaticMode: false }).statIcHtml('치명 피해'), new RegExp('src="/_blob/' + IDS.critdmg + '"'));
   assert.match(load().statIcHtml('치명 피해'), new RegExp('src="/_blob/' + IDS.critdmg + '"'), 'isStaticMode 가 없으면 아티팩트 쪽');
   assert.equal(load().statIcHtml('알 수 없는 이름'), '');

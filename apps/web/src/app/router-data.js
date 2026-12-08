@@ -121,7 +121,7 @@
   // 아티팩트 밖(GitHub Pages 등)에서는 data/characters.json 을 읽어 같은 화면을 보여 줍니다.
   var staticTry = 0;
   function loadStatic() {
-    isStaticMode = true; AW_RES = 'assets/' + AW_RES_ID + '.webp';
+    isStaticMode = true; AW_RES = typeof assetPath === 'function' ? assetPath(AW_RES_ID) : 'assets/' + AW_RES_ID + '.webp';
     cmOnStatic(); // 게시판이 아직 아티팩트 DB 를 기다리거나 실패한 상태면 중계 서버 연결로 다시 고름
     fetch('data/characters.json', { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status); // 404·500 을 빈 카탈로그로 착각하지 않음

@@ -15,7 +15,7 @@ character-site/      GitHub Pages 게시 폴더: index.html(생성물, 가벼운
 기능 폴더: `characters`(목록·상세·스킨·파일·인연·아크/콘솔·속성·시너지), `awakening`, `skills`, `growth`, `comments`, `parties`, `calendar`(일정·소식 배너), `media`(영상·테마곡·갤러리).
 
 ## 조립 방식과 안전장치
-- `node tools/deploy/build.mjs` 는 `manifest.json` 순서대로 조각을 **가공 없이 이어 붙여** 두 가지를 만들어요(WEB-01). ① **GitHub Pages 용** `character-site/index.html` — 3,000바이트 이상의 base64 이미지를 `character-site/assets/inline/<내용해시>.webp` 같은 파일로 빼서 약 0.7MB 예요(같은 이미지는 한 파일로 합쳐요, `tools/deploy/split_assets.mjs`). ② **아티팩트용** `dist/artifact.html` — 이미지가 모두 안에 들어 있는 한 파일(아티팩트는 외부 이미지를 못 불러와요. 저장소에는 올리지 않아요).
+- `node tools/deploy/build.mjs` 는 `manifest.json` 순서대로 조각을 **가공 없이 이어 붙여** 두 가지를 만들어요(WEB-01). ① **GitHub Pages 용** `character-site/index.html` — 3,000바이트 이상의 base64 이미지를 `character-site/assets/inline/NTE_img_(사용처)_(이름).webp` 같은 파일(이름은 `apps/web/inline-names.json` 의 내용 해시 → 이름표, 없으면 `NTE_img_Inline_<해시>`)로 빼서 약 0.7MB 예요(같은 이미지는 한 파일로 합쳐요, `tools/deploy/split_assets.mjs`). ② **아티팩트용** `dist/artifact.html` — 이미지가 모두 안에 들어 있는 한 파일(아티팩트는 외부 이미지를 못 불러와요. 저장소에는 올리지 않아요).
 - 처음 나눌 때 조립 결과가 기존 파일과 **글자 단위로 같은 것**을 확인했어요(88개 조각, 3,619,908자). 그래서 화면 동작은 그대로예요.
 - CI(`validate.yml`)가 `build.mjs --check` 로 "Pages 용 페이지와 분리된 이미지 파일이 조각과 같은지"를 매번 봐요. 조각만 고치고 빌드를 잊으면 실패해요.
 - 조각 순서는 의미가 있어요. 함수 선언은 어디 있어도 되지만 `var` 초기화는 위에서 아래로 실행돼서, 순서를 바꾸면 동작이 달라질 수 있어요.

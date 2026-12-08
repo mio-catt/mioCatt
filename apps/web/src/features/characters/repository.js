@@ -14,8 +14,8 @@
   }
   function catDocs(obj) { return Object.keys(obj).map(function (id) { return { id: id, data: function () { return obj[id]; } }; }); }
   function catRawOf(docs) { var o = {}; docs.forEach(function (d) { o[d.id] = d.data(); }); return o; }
-  function catFromText(txt) { // 정적 JSON 글자 → 읽기 결과. 에셋 주소(/_blob/<id>)는 값이 정확히 그 형식일 때만 바꿈(일반 문장 속 같은 글자는 건드리지 않음)
-    var obj = JSON.parse(txt, function (k, v) { return typeof v === 'string' ? v.replace(/^\/_blob\/([0-9a-f]{32})$/, 'assets/$1.webp') : v; });
+  function catFromText(txt) { // 정적 JSON 글자 → 읽기 결과. 에셋 주소(/_blob/<id>)는 값이 정확히 그 형식일 때만 이름표(shared/asset-names.js)의 파일 주소로 바꿈(일반 문장 속 같은 글자는 건드리지 않음)
+    var obj = JSON.parse(txt, function (k, v) { return typeof v === 'string' ? v.replace(/^\/_blob\/([0-9a-f]{32})$/, function (m, id) { return typeof assetPath === 'function' ? assetPath(id) : 'assets/' + id + '.webp'; }) : v; });
     if (!catValid(obj)) throw new Error('카탈로그 형식 오류');
     return { docs: catDocs(obj), raw: function () { return JSON.parse(txt); } }; // 리비전은 치환 전 원본으로 계산해요
   }

@@ -95,7 +95,7 @@
 .fx-set { padding: 10px 12px; border-radius: 14px; background: #e3e6ec; border: 1px solid #cfd3dc; min-width: 0; }
 .fx-hd { display: flex; align-items: center; gap: 10px; }
 .fx-hd b { font-size: .98rem; word-break: keep-all; }
-.fx-coin { flex: none; width: 40px; height: 40px; border-radius: 50%; }
+.fx-coin { flex: none; width: 56px; height: 56px; margin: -8px; object-fit: contain; } /* 코인 그림은 가장자리 여백이 있는 투명 그림(256px 안에 코인이 약 71%) — 눈에 보이는 코인이 40px 이 되게 키우고 여백은 음수 마진으로 되돌려요 */
 .fx-set .syn-h { margin-top: 10px; }
 :root[data-theme="dark"] .fx-ln dt { background: #3a4156; color: #e8ecf5; }
 :root[data-theme="dark"] .fx-ln dd { color: #d6dbe7; }

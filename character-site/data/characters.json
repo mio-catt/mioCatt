@@ -793,13 +793,13 @@
       ]
     },
     "skillIcons": {
-      "normal": "assets/fed8a5a714276c4fa17b3f33906dcea8.webp",
-      "bile": "assets/220d0b46a6f8a63b986c266e6bf72e6c.webp",
-      "ult": "assets/0849c842682207b4cd7ce5ba4c6444bb.webp",
-      "support": "assets/374bde82f146e681ba308e2d6b7eefd8.webp",
-      "ps0": "assets/a87ebc31816ee581e001264a209097bb.webp",
-      "ps1": "assets/80acf9713dd7c5d6d61209164d6919fb.webp",
-      "city": "assets/eab83b59d39ec60f35d4d1b03119524e.webp"
+      "normal": "/_blob/fed8a5a714276c4fa17b3f33906dcea8",
+      "bile": "/_blob/220d0b46a6f8a63b986c266e6bf72e6c",
+      "ult": "/_blob/0849c842682207b4cd7ce5ba4c6444bb",
+      "support": "/_blob/374bde82f146e681ba308e2d6b7eefd8",
+      "ps0": "/_blob/a87ebc31816ee581e001264a209097bb",
+      "ps1": "/_blob/80acf9713dd7c5d6d61209164d6919fb",
+      "city": "/_blob/eab83b59d39ec60f35d4d1b03119524e"
     },
     "illusts": [
       {
@@ -1111,14 +1111,14 @@
         "rec": {
           "name": "「잃어버린 빛」 X4",
           "imgs": [
-            "/_blob/85dbee1a37a440de064df15e0b1f2eeb",
-            "/_blob/b663d01b4f76feb0420f4c68ca02b276",
-            "/_blob/49009ef3822ad44ff9de43af0408a76f",
-            "/_blob/cfef97d29fdd74c44b17119a0f1d4182",
-            "/_blob/db5a996c72eece47b11ae748c27deb8a",
-            "/_blob/db5a996c72eece47b11ae748c27deb8a",
-            "/_blob/b61e7c84f79fcae724a6d4864c0625bb",
-            "/_blob/ebeeca915b4c84b9823162bb589d2ebe"
+            "/_blob/6c820d5811901ab32673673c6041ad19",
+            "/_blob/48a2dfc782b373b2d450db6bee701ec3",
+            "/_blob/206b25da42dc7aafbeef29039bbdff04",
+            "/_blob/5f4677a0c4d6981c82acb90246b12a45",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3",
+            "/_blob/41b569b22cf802cf931e83ebb7b136fb",
+            "/_blob/3ec9c1b2bc18c6a425aa445c1494a77d"
           ]
         }
       }
@@ -1305,7 +1305,7 @@
       ]
     },
     "image": "/_blob/86a4f8c22ef6c4f13da00615badae937",
-    "imageFile": "nanally_image.webp",
+    "imageFile": "NTE_img_CharacterArt_나나리.webp",
     "name": "나나리",
     "nameAlt": "Nanally",
     "nameCn": "娜娜莉",
@@ -2391,13 +2391,13 @@
       ]
     },
     "skillIcons": {
-      "normal": "assets/cf62d4616d7c93f29258ac7fd628fae9.webp",
-      "bile": "assets/458502e0730ab1b0b9cf19a9a773d77d.webp",
-      "ult": "assets/b2291d645b373499f28f0e8e36bb5493.webp",
-      "support": "assets/4ff7f622350ebb4158733343f1c784ce.webp",
-      "ps0": "assets/f36129d8b458c93d4c3ad653886e8b85.webp",
-      "ps1": "assets/7fb6407403d4a215c3931ebf7979c05e.webp",
-      "city": "assets/82018def5264079f79d541104214d843.webp"
+      "normal": "/_blob/cf62d4616d7c93f29258ac7fd628fae9",
+      "bile": "/_blob/458502e0730ab1b0b9cf19a9a773d77d",
+      "ult": "/_blob/b2291d645b373499f28f0e8e36bb5493",
+      "support": "/_blob/4ff7f622350ebb4158733343f1c784ce",
+      "ps0": "/_blob/f36129d8b458c93d4c3ad653886e8b85",
+      "ps1": "/_blob/7fb6407403d4a215c3931ebf7979c05e",
+      "city": "/_blob/82018def5264079f79d541104214d843"
     },
     "illusts": [
       {
@@ -2743,14 +2743,14 @@
         "rec": {
           "name": "「숲속 반딧불의 마음」 X4",
           "imgs": [
-            "/_blob/f794812afdf6e0fed5a01c53788a7dc7",
-            "/_blob/c7e3d434cad3851e38c67289a626f991",
-            "/_blob/c7e3d434cad3851e38c67289a626f991",
-            "/_blob/db5a996c72eece47b11ae748c27deb8a",
-            "/_blob/b61e7c84f79fcae724a6d4864c0625bb",
-            "/_blob/c7e3d434cad3851e38c67289a626f991",
-            "/_blob/b663d01b4f76feb0420f4c68ca02b276",
-            "/_blob/53b5e1924473990b636777a6b7142439"
+            "/_blob/09b48dbb56e2dc281a99c9fb1983f8f9",
+            "/_blob/243f94ef2c60e0189cddf1bbcc6e5c91",
+            "/_blob/243f94ef2c60e0189cddf1bbcc6e5c91",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3",
+            "/_blob/41b569b22cf802cf931e83ebb7b136fb",
+            "/_blob/243f94ef2c60e0189cddf1bbcc6e5c91",
+            "/_blob/48a2dfc782b373b2d450db6bee701ec3",
+            "/_blob/a27b9854d8469d78d436e11dcc54b505"
           ]
         }
       }
@@ -2887,7 +2887,7 @@
       ]
     },
     "image": "/_blob/6bdda25f6de1ec657ad36a5f902055c9",
-    "imageFile": "sakiri_image.webp",
+    "imageFile": "NTE_img_CharacterArt_사키리.webp",
     "name": "사키리",
     "nameAlt": "Sakiri",
     "nameCn": "早霧",
@@ -3635,13 +3635,13 @@
       ]
     },
     "skillIcons": {
-      "normal": "assets/934a543893308da37e3d3cce19f21be0.webp",
-      "bile": "assets/9db71e72283808b9f297e308616f8cba.webp",
-      "ult": "assets/b98db64d6524c2364f532d90eb516ae2.webp",
-      "support": "assets/0af65b641ae61f5f12e315bbe3b1c4ce.webp",
-      "ps0": "assets/cc7051dc545d8028cb901fd64bbe81a0.webp",
-      "ps1": "assets/b75f80f97c41b8f1671c4dc9b49ebd18.webp",
-      "city": "assets/f840deeb61aa5f216b60748c8a384687.webp"
+      "normal": "/_blob/934a543893308da37e3d3cce19f21be0",
+      "bile": "/_blob/9db71e72283808b9f297e308616f8cba",
+      "ult": "/_blob/b98db64d6524c2364f532d90eb516ae2",
+      "support": "/_blob/0af65b641ae61f5f12e315bbe3b1c4ce",
+      "ps0": "/_blob/cc7051dc545d8028cb901fd64bbe81a0",
+      "ps1": "/_blob/b75f80f97c41b8f1671c4dc9b49ebd18",
+      "city": "/_blob/f840deeb61aa5f216b60748c8a384687"
     },
     "illusts": [
       {
@@ -3963,14 +3963,14 @@
         "rec": {
           "name": "「음속 블루 고슴도치」 X4",
           "imgs": [
-            "/_blob/9e037c814464e5776b34315b9887cfed",
-            "/_blob/49009ef3822ad44ff9de43af0408a76f",
-            "/_blob/c3b6b57e0156230d2b0d04f50ea4f600",
-            "/_blob/b663d01b4f76feb0420f4c68ca02b276",
-            "/_blob/c7e3d434cad3851e38c67289a626f991",
-            "/_blob/9f543821b95c31f8d7fbc6b4f700e3d5",
-            "/_blob/ebeeca915b4c84b9823162bb589d2ebe",
-            "/_blob/ebeeca915b4c84b9823162bb589d2ebe"
+            "/_blob/5798253f5216b9ea7d751ad1a07054d4",
+            "/_blob/206b25da42dc7aafbeef29039bbdff04",
+            "/_blob/b103645724b0de5bcabac3721001d3af",
+            "/_blob/48a2dfc782b373b2d450db6bee701ec3",
+            "/_blob/243f94ef2c60e0189cddf1bbcc6e5c91",
+            "/_blob/efdb1d50c2928bea1ef6e05c14383a5a",
+            "/_blob/3ec9c1b2bc18c6a425aa445c1494a77d",
+            "/_blob/3ec9c1b2bc18c6a425aa445c1494a77d"
           ]
         }
       }
@@ -4099,7 +4099,7 @@
       ]
     },
     "image": "/_blob/829a9685ed7c83d96d4f740f21af7670",
-    "imageFile": "daffodill_image.webp",
+    "imageFile": "NTE_img_CharacterArt_다포딜.webp",
     "name": "다포딜",
     "nameAlt": "Daffodill",
     "nameCn": "達芬蒂爾",
@@ -5185,14 +5185,14 @@
         "rec": {
           "name": "「디아볼로스」 X4",
           "imgs": [
-            "/_blob/c967d6eecfad8ea4230714fea5cde0b7",
-            "/_blob/c7e3d434cad3851e38c67289a626f991",
-            "/_blob/c3b6b57e0156230d2b0d04f50ea4f600",
-            "/_blob/9f543821b95c31f8d7fbc6b4f700e3d5",
-            "/_blob/49009ef3822ad44ff9de43af0408a76f",
-            "/_blob/49009ef3822ad44ff9de43af0408a76f",
-            "/_blob/db5a996c72eece47b11ae748c27deb8a",
-            "/_blob/df0b2fbba75a84116dd68fc5493f1d18"
+            "/_blob/f8376237324556f0830c449465d12c7e",
+            "/_blob/243f94ef2c60e0189cddf1bbcc6e5c91",
+            "/_blob/b103645724b0de5bcabac3721001d3af",
+            "/_blob/efdb1d50c2928bea1ef6e05c14383a5a",
+            "/_blob/206b25da42dc7aafbeef29039bbdff04",
+            "/_blob/206b25da42dc7aafbeef29039bbdff04",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3",
+            "/_blob/631ba111588affa68abfab514d7e7a6b"
           ]
         }
       }
@@ -5371,7 +5371,7 @@
       ]
     },
     "image": "/_blob/19cbc922995a76f61f73995fe5e0ca14",
-    "imageFile": "lacrimosa_image.webp",
+    "imageFile": "NTE_img_CharacterArt_라크리모사.webp",
     "name": "라크리모사",
     "nameAlt": "Lacrimosa",
     "nameCn": "安魂曲",
@@ -6537,14 +6537,14 @@
     "zoomX": 57,
     "zoomY": 30,
     "skillIcons": {
-      "normal": "assets/d101aa1e81d4ed572734e044f9dfa716.webp",
-      "bile": "assets/4605064b4696709a565e55d0eb9cc60d.webp",
-      "ult": "assets/d5c6f5bf2a2fdaaa42c1a1004d4b3a12.webp",
-      "support": "assets/7bcc2dc62b2ee862d8720302c5496b20.webp",
-      "ps0": "assets/c76425b3be7a7474530745ad65637c7c.webp",
-      "ps1": "assets/9d5e506af9c0c3d321422a7448a2ee66.webp",
-      "trait": "assets/5466f0a40f7cfbcfbc8a0fd62947eadc.webp",
-      "city": "assets/f51bcf940bdf9f9e4a077726dac4286e.webp"
+      "normal": "/_blob/d101aa1e81d4ed572734e044f9dfa716",
+      "bile": "/_blob/4605064b4696709a565e55d0eb9cc60d",
+      "ult": "/_blob/d5c6f5bf2a2fdaaa42c1a1004d4b3a12",
+      "support": "/_blob/7bcc2dc62b2ee862d8720302c5496b20",
+      "ps0": "/_blob/c76425b3be7a7474530745ad65637c7c",
+      "ps1": "/_blob/9d5e506af9c0c3d321422a7448a2ee66",
+      "trait": "/_blob/5466f0a40f7cfbcfbc8a0fd62947eadc",
+      "city": "/_blob/f51bcf940bdf9f9e4a077726dac4286e"
     },
     "illusts": [
       {
@@ -6930,14 +6930,14 @@
         "rec": {
           "name": "「디아볼로스」 X4",
           "imgs": [
-            "/_blob/c967d6eecfad8ea4230714fea5cde0b7",
-            "/_blob/db5a996c72eece47b11ae748c27deb8a",
-            "/_blob/ebeeca915b4c84b9823162bb589d2ebe",
-            "/_blob/c7e3d434cad3851e38c67289a626f991",
-            "/_blob/c3b6b57e0156230d2b0d04f50ea4f600",
-            "/_blob/9f543821b95c31f8d7fbc6b4f700e3d5",
-            "/_blob/b61e7c84f79fcae724a6d4864c0625bb",
-            "/_blob/df0b2fbba75a84116dd68fc5493f1d18"
+            "/_blob/f8376237324556f0830c449465d12c7e",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3",
+            "/_blob/3ec9c1b2bc18c6a425aa445c1494a77d",
+            "/_blob/243f94ef2c60e0189cddf1bbcc6e5c91",
+            "/_blob/b103645724b0de5bcabac3721001d3af",
+            "/_blob/efdb1d50c2928bea1ef6e05c14383a5a",
+            "/_blob/41b569b22cf802cf931e83ebb7b136fb",
+            "/_blob/631ba111588affa68abfab514d7e7a6b"
           ]
         }
       }
@@ -7089,7 +7089,7 @@
       ]
     },
     "image": "/_blob/c3217256649feadecb84bb6e9bc30583",
-    "imageFile": "fadia_image.webp",
+    "imageFile": "NTE_img_CharacterArt_파디아.webp",
     "name": "파디아",
     "nameAlt": "Fadia",
     "nameCn": "法帝娅",
@@ -8385,14 +8385,14 @@
         "rec": {
           "name": "「작은 대모험」 X4",
           "imgs": [
-            "/_blob/40ce762f9b6cd6b704c1045e497aa5aa",
-            "/_blob/df0b2fbba75a84116dd68fc5493f1d18",
-            "/_blob/db5a996c72eece47b11ae748c27deb8a",
-            "/_blob/db5a996c72eece47b11ae748c27deb8a",
-            "/_blob/db5a996c72eece47b11ae748c27deb8a",
-            "/_blob/aa01b2c41dc67253fcc7b0e04ce7e150",
-            "/_blob/c7e3d434cad3851e38c67289a626f991",
-            "/_blob/c7e3d434cad3851e38c67289a626f991"
+            "/_blob/1837672365401d70afaf4e8849615097",
+            "/_blob/631ba111588affa68abfab514d7e7a6b",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3",
+            "/_blob/7d470b446821aacb9f24ea547ff3ccbd",
+            "/_blob/243f94ef2c60e0189cddf1bbcc6e5c91",
+            "/_blob/243f94ef2c60e0189cddf1bbcc6e5c91"
           ]
         }
       }
@@ -8524,7 +8524,7 @@
       ]
     },
     "image": "/_blob/4c3a90a95d3ef42e5fab0c7818767a95",
-    "imageFile": "baicang_image.webp",
+    "imageFile": "NTE_img_CharacterArt_백장.webp",
     "name": "백장",
     "nameAlt": "Baicang",
     "nameCn": "白藏",
@@ -9761,14 +9761,14 @@
         "rec": {
           "name": "「진홍: 쌍둥이 나비」 X4",
           "imgs": [
-            "/_blob/06b7260ae688b469fecdfe3369079751",
-            "/_blob/9f543821b95c31f8d7fbc6b4f700e3d5",
-            "/_blob/ebeeca915b4c84b9823162bb589d2ebe",
-            "/_blob/aa01b2c41dc67253fcc7b0e04ce7e150",
-            "/_blob/c7e3d434cad3851e38c67289a626f991",
-            "/_blob/b61e7c84f79fcae724a6d4864c0625bb",
-            "/_blob/9f543821b95c31f8d7fbc6b4f700e3d5",
-            "/_blob/db5a996c72eece47b11ae748c27deb8a"
+            "/_blob/7f9087f7b85543a161c09de9cced6f3e",
+            "/_blob/efdb1d50c2928bea1ef6e05c14383a5a",
+            "/_blob/3ec9c1b2bc18c6a425aa445c1494a77d",
+            "/_blob/7d470b446821aacb9f24ea547ff3ccbd",
+            "/_blob/243f94ef2c60e0189cddf1bbcc6e5c91",
+            "/_blob/41b569b22cf802cf931e83ebb7b136fb",
+            "/_blob/efdb1d50c2928bea1ef6e05c14383a5a",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3"
           ]
         }
       }
@@ -9919,7 +9919,7 @@
       ]
     },
     "image": "/_blob/80b74b3af3bb647d715dcc85bdfeac91",
-    "imageFile": "jiuyuan_image.webp",
+    "imageFile": "NTE_img_CharacterArt_구원.webp",
     "name": "구원",
     "nameAlt": "Jiuyuan",
     "nameCn": "九原",
@@ -10699,13 +10699,13 @@
       ]
     },
     "skillIcons": {
-      "normal": "assets/03fc1a9287f7be035ffb20b9e2cc3468.webp",
-      "bile": "assets/4712faade6f04ff6c4a2e321a1a7831a.webp",
-      "ult": "assets/49d3b30c9f00ddd69acf837590909154.webp",
-      "support": "assets/546cfeb855f95669e08c8634d9e7b1b6.webp",
-      "ps0": "assets/1cc8d64469515815e6127048652d9ba6.webp",
-      "ps1": "assets/6d983170718af40ee46bfb40c3247260.webp",
-      "city": "assets/98f021c7562908227f618e8197f0c90d.webp"
+      "normal": "/_blob/03fc1a9287f7be035ffb20b9e2cc3468",
+      "bile": "/_blob/4712faade6f04ff6c4a2e321a1a7831a",
+      "ult": "/_blob/49d3b30c9f00ddd69acf837590909154",
+      "support": "/_blob/546cfeb855f95669e08c8634d9e7b1b6",
+      "ps0": "/_blob/1cc8d64469515815e6127048652d9ba6",
+      "ps1": "/_blob/6d983170718af40ee46bfb40c3247260",
+      "city": "/_blob/98f021c7562908227f618e8197f0c90d"
     },
     "illusts": [
       {
@@ -11020,14 +11020,14 @@
         "rec": {
           "name": "「숲속 반딧불의 마음」 X4",
           "imgs": [
-            "/_blob/f794812afdf6e0fed5a01c53788a7dc7",
-            "/_blob/c7e3d434cad3851e38c67289a626f991",
-            "/_blob/c7e3d434cad3851e38c67289a626f991",
-            "/_blob/db5a996c72eece47b11ae748c27deb8a",
-            "/_blob/b61e7c84f79fcae724a6d4864c0625bb",
-            "/_blob/c7e3d434cad3851e38c67289a626f991",
-            "/_blob/b663d01b4f76feb0420f4c68ca02b276",
-            "/_blob/53b5e1924473990b636777a6b7142439"
+            "/_blob/09b48dbb56e2dc281a99c9fb1983f8f9",
+            "/_blob/243f94ef2c60e0189cddf1bbcc6e5c91",
+            "/_blob/243f94ef2c60e0189cddf1bbcc6e5c91",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3",
+            "/_blob/41b569b22cf802cf931e83ebb7b136fb",
+            "/_blob/243f94ef2c60e0189cddf1bbcc6e5c91",
+            "/_blob/48a2dfc782b373b2d450db6bee701ec3",
+            "/_blob/a27b9854d8469d78d436e11dcc54b505"
           ]
         }
       }
@@ -11153,7 +11153,7 @@
       ]
     },
     "image": "/_blob/88125d6d73bb1b876c81b5b68c42b0e5",
-    "imageFile": "hathor_image.webp",
+    "imageFile": "NTE_img_CharacterArt_하토르.webp",
     "name": "하토르",
     "nameAlt": "Hathor",
     "nameCn": "哈索尔",
@@ -12006,14 +12006,14 @@
       ]
     },
     "skillIcons": {
-      "normal": "assets/67e0bc788b30cc3940c106d1c1ec1cc6.webp",
-      "bile": "assets/9344fac3f25740ec57cc602519200e2e.webp",
-      "ult": "assets/14825e642c14d94dcfd3b98adee884af.webp",
-      "support": "assets/65a2edd90239e3e51199aade4ccd1715.webp",
-      "ps0": "assets/2675da019698cb56845b5f5b4a1a96ad.webp",
-      "ps1": "assets/3ac690a809f2d61a10c35557569cffb6.webp",
-      "trait": "assets/6ae118636b280af27f00cc9200961378.webp",
-      "city": "assets/8585945f6504f60e446fdb49869c4830.webp"
+      "normal": "/_blob/67e0bc788b30cc3940c106d1c1ec1cc6",
+      "bile": "/_blob/9344fac3f25740ec57cc602519200e2e",
+      "ult": "/_blob/14825e642c14d94dcfd3b98adee884af",
+      "support": "/_blob/65a2edd90239e3e51199aade4ccd1715",
+      "ps0": "/_blob/2675da019698cb56845b5f5b4a1a96ad",
+      "ps1": "/_blob/3ac690a809f2d61a10c35557569cffb6",
+      "trait": "/_blob/6ae118636b280af27f00cc9200961378",
+      "city": "/_blob/8585945f6504f60e446fdb49869c4830"
     },
     "illusts": [
       {
@@ -12338,14 +12338,14 @@
         "rec": {
           "name": "「스트리트 복서」 X4",
           "imgs": [
-            "/_blob/a0533468af3a1fc9e6458909f2244ef0",
-            "/_blob/ebeeca915b4c84b9823162bb589d2ebe",
-            "/_blob/9f543821b95c31f8d7fbc6b4f700e3d5",
-            "/_blob/db5a996c72eece47b11ae748c27deb8a",
-            "/_blob/49009ef3822ad44ff9de43af0408a76f",
-            "/_blob/49009ef3822ad44ff9de43af0408a76f",
-            "/_blob/aa01b2c41dc67253fcc7b0e04ce7e150",
-            "/_blob/db5a996c72eece47b11ae748c27deb8a"
+            "/_blob/749767e5629240c4aee9c4f6229e46bf",
+            "/_blob/3ec9c1b2bc18c6a425aa445c1494a77d",
+            "/_blob/efdb1d50c2928bea1ef6e05c14383a5a",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3",
+            "/_blob/206b25da42dc7aafbeef29039bbdff04",
+            "/_blob/206b25da42dc7aafbeef29039bbdff04",
+            "/_blob/7d470b446821aacb9f24ea547ff3ccbd",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3"
           ]
         }
       }
@@ -12492,7 +12492,7 @@
       ]
     },
     "image": "/_blob/5f8e327bf732a9139d5c32b575507f2c",
-    "imageFile": "chiz_image.webp",
+    "imageFile": "NTE_img_CharacterArt_치즈.webp",
     "name": "치즈",
     "nameAlt": "Chiz",
     "nameCn": "小吱",
@@ -13649,14 +13649,14 @@
         "rec": {
           "name": "「잃어버린 빛」 X4",
           "imgs": [
-            "/_blob/85dbee1a37a440de064df15e0b1f2eeb",
-            "/_blob/9f543821b95c31f8d7fbc6b4f700e3d5",
-            "/_blob/db5a996c72eece47b11ae748c27deb8a",
-            "/_blob/c3b6b57e0156230d2b0d04f50ea4f600",
-            "/_blob/cfef97d29fdd74c44b17119a0f1d4182",
-            "/_blob/49009ef3822ad44ff9de43af0408a76f",
-            "/_blob/b663d01b4f76feb0420f4c68ca02b276",
-            "/_blob/db5a996c72eece47b11ae748c27deb8a"
+            "/_blob/6c820d5811901ab32673673c6041ad19",
+            "/_blob/efdb1d50c2928bea1ef6e05c14383a5a",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3",
+            "/_blob/b103645724b0de5bcabac3721001d3af",
+            "/_blob/5f4677a0c4d6981c82acb90246b12a45",
+            "/_blob/206b25da42dc7aafbeef29039bbdff04",
+            "/_blob/48a2dfc782b373b2d450db6bee701ec3",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3"
           ]
         }
       }
@@ -13848,7 +13848,7 @@
       ]
     },
     "image": "/_blob/2b99d37f7521b4de7cb775d62b2c70c1",
-    "imageFile": "hotori_image.webp",
+    "imageFile": "NTE_img_CharacterArt_호토리.webp",
     "name": "호토리",
     "nameAlt": "Hotori",
     "nameCn": "浔",
@@ -14788,14 +14788,14 @@
       ]
     },
     "skillIcons": {
-      "normal": "assets/b940308736cb0d8a11195aefbc32a28f.webp",
-      "bile": "assets/f8ffa678597d5ae0081316cc964eb609.webp",
-      "ult": "assets/f29ed7d043bd86a170aa9893edff8dc1.webp",
-      "support": "assets/756f2990a29e92c156e4ff333c9d0190.webp",
-      "ps0": "assets/5c051142e90200c16ccea7e86d833b96.webp",
-      "ps1": "assets/0b2fc9b3ab0c73724a5b887433fafd72.webp",
-      "trait": "assets/0184b0aadeb32c0677ea7c79a1743266.webp",
-      "city": "assets/dc6da1430c96a62c3208ea25b4cb470d.webp"
+      "normal": "/_blob/b940308736cb0d8a11195aefbc32a28f",
+      "bile": "/_blob/f8ffa678597d5ae0081316cc964eb609",
+      "ult": "/_blob/f29ed7d043bd86a170aa9893edff8dc1",
+      "support": "/_blob/756f2990a29e92c156e4ff333c9d0190",
+      "ps0": "/_blob/5c051142e90200c16ccea7e86d833b96",
+      "ps1": "/_blob/0b2fc9b3ab0c73724a5b887433fafd72",
+      "trait": "/_blob/0184b0aadeb32c0677ea7c79a1743266",
+      "city": "/_blob/dc6da1430c96a62c3208ea25b4cb470d"
     },
     "illusts": [
       {
@@ -15131,14 +15131,14 @@
         "rec": {
           "name": "「잃어버린 빛」 X4",
           "imgs": [
-            "/_blob/85dbee1a37a440de064df15e0b1f2eeb",
-            "/_blob/b663d01b4f76feb0420f4c68ca02b276",
-            "/_blob/db5a996c72eece47b11ae748c27deb8a",
-            "/_blob/b61e7c84f79fcae724a6d4864c0625bb",
-            "/_blob/c7e3d434cad3851e38c67289a626f991",
-            "/_blob/49009ef3822ad44ff9de43af0408a76f",
-            "/_blob/cfef97d29fdd74c44b17119a0f1d4182",
-            "/_blob/b663d01b4f76feb0420f4c68ca02b276"
+            "/_blob/6c820d5811901ab32673673c6041ad19",
+            "/_blob/48a2dfc782b373b2d450db6bee701ec3",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3",
+            "/_blob/41b569b22cf802cf931e83ebb7b136fb",
+            "/_blob/243f94ef2c60e0189cddf1bbcc6e5c91",
+            "/_blob/206b25da42dc7aafbeef29039bbdff04",
+            "/_blob/5f4677a0c4d6981c82acb90246b12a45",
+            "/_blob/48a2dfc782b373b2d450db6bee701ec3"
           ]
         }
       }
@@ -15257,7 +15257,7 @@
       ]
     },
     "image": "/_blob/9b83541e35d28190523fcde3256b05cd",
-    "imageFile": "edgar_image.webp",
+    "imageFile": "NTE_img_CharacterArt_에드가.webp",
     "name": "에드가",
     "nameAlt": "Edgar",
     "nameCn": "埃德嘉",
@@ -16233,14 +16233,14 @@
         "rec": {
           "name": "「티아의 심야 선술집」 X4",
           "imgs": [
-            "/_blob/e61d4bd123d8e5663d8800649b2d5827",
-            "/_blob/ebeeca915b4c84b9823162bb589d2ebe",
-            "/_blob/c3b6b57e0156230d2b0d04f50ea4f600",
-            "/_blob/49009ef3822ad44ff9de43af0408a76f",
-            "/_blob/c7e3d434cad3851e38c67289a626f991",
-            "/_blob/b61e7c84f79fcae724a6d4864c0625bb",
-            "/_blob/b663d01b4f76feb0420f4c68ca02b276",
-            "/_blob/b663d01b4f76feb0420f4c68ca02b276"
+            "/_blob/0163d2e6e214b8fb9f078830ff6d3b61",
+            "/_blob/3ec9c1b2bc18c6a425aa445c1494a77d",
+            "/_blob/b103645724b0de5bcabac3721001d3af",
+            "/_blob/206b25da42dc7aafbeef29039bbdff04",
+            "/_blob/243f94ef2c60e0189cddf1bbcc6e5c91",
+            "/_blob/41b569b22cf802cf931e83ebb7b136fb",
+            "/_blob/48a2dfc782b373b2d450db6bee701ec3",
+            "/_blob/48a2dfc782b373b2d450db6bee701ec3"
           ]
         }
       }
@@ -16367,7 +16367,7 @@
       ]
     },
     "image": "/_blob/d09d5d2a16de52152bb0f759fd35603a",
-    "imageFile": "adler_image.webp",
+    "imageFile": "NTE_img_CharacterArt_아들러.webp",
     "name": "아들러",
     "nameAlt": "Adler",
     "nameCn": "阿德勒",
@@ -17421,14 +17421,14 @@
         "rec": {
           "name": "「왕국 수호자」 X4",
           "imgs": [
-            "/_blob/fd3ff2aeb55d0658983cfc6b6ac0d8e8",
-            "/_blob/9f543821b95c31f8d7fbc6b4f700e3d5",
-            "/_blob/b61e7c84f79fcae724a6d4864c0625bb",
-            "/_blob/b61e7c84f79fcae724a6d4864c0625bb",
-            "/_blob/b61e7c84f79fcae724a6d4864c0625bb",
-            "/_blob/49009ef3822ad44ff9de43af0408a76f",
-            "/_blob/db5a996c72eece47b11ae748c27deb8a",
-            "/_blob/ebeeca915b4c84b9823162bb589d2ebe"
+            "/_blob/a0413581b0b04979284ba16c8363c4ae",
+            "/_blob/efdb1d50c2928bea1ef6e05c14383a5a",
+            "/_blob/41b569b22cf802cf931e83ebb7b136fb",
+            "/_blob/41b569b22cf802cf931e83ebb7b136fb",
+            "/_blob/41b569b22cf802cf931e83ebb7b136fb",
+            "/_blob/206b25da42dc7aafbeef29039bbdff04",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3",
+            "/_blob/3ec9c1b2bc18c6a425aa445c1494a77d"
           ]
         }
       }
@@ -17592,7 +17592,7 @@
       ]
     },
     "image": "/_blob/a9056395b8587a849a3c94812bef4ef7",
-    "imageFile": "mint_image.webp",
+    "imageFile": "NTE_img_CharacterArt_민트.webp",
     "name": "민트",
     "nameAlt": "Mint",
     "nameCn": "薄荷",
@@ -18442,13 +18442,13 @@
       ]
     },
     "skillIcons": {
-      "normal": "assets/d87b890cf2963f3616ac4c89ecef30c6.webp",
-      "bile": "assets/e08576c99f9fda3f553916e5595bd7e4.webp",
-      "ult": "assets/38b2295c26898232d17413e0cbe1cfa7.webp",
-      "support": "assets/5d76b0dc728eeb0941b21d880d8c321d.webp",
-      "ps0": "assets/a8369dfc552f00bb133a0b13cb58ad12.webp",
-      "ps1": "assets/756a3e139fc9506ac5e833570dbb3326.webp",
-      "city": "assets/79314429aea095aefbebb80a3bb8c8f7.webp"
+      "normal": "/_blob/d87b890cf2963f3616ac4c89ecef30c6",
+      "bile": "/_blob/e08576c99f9fda3f553916e5595bd7e4",
+      "ult": "/_blob/38b2295c26898232d17413e0cbe1cfa7",
+      "support": "/_blob/5d76b0dc728eeb0941b21d880d8c321d",
+      "ps0": "/_blob/a8369dfc552f00bb133a0b13cb58ad12",
+      "ps1": "/_blob/756a3e139fc9506ac5e833570dbb3326",
+      "city": "/_blob/79314429aea095aefbebb80a3bb8c8f7"
     },
     "illusts": [
       {
@@ -18769,14 +18769,14 @@
         "rec": {
           "name": "「숲속 반딧불의 마음」 X4",
           "imgs": [
-            "/_blob/f794812afdf6e0fed5a01c53788a7dc7",
-            "/_blob/db5a996c72eece47b11ae748c27deb8a",
-            "/_blob/c3b6b57e0156230d2b0d04f50ea4f600",
-            "/_blob/c3b6b57e0156230d2b0d04f50ea4f600",
-            "/_blob/53b5e1924473990b636777a6b7142439",
-            "/_blob/b61e7c84f79fcae724a6d4864c0625bb",
-            "/_blob/b663d01b4f76feb0420f4c68ca02b276",
-            "/_blob/db5a996c72eece47b11ae748c27deb8a"
+            "/_blob/09b48dbb56e2dc281a99c9fb1983f8f9",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3",
+            "/_blob/b103645724b0de5bcabac3721001d3af",
+            "/_blob/b103645724b0de5bcabac3721001d3af",
+            "/_blob/a27b9854d8469d78d436e11dcc54b505",
+            "/_blob/41b569b22cf802cf931e83ebb7b136fb",
+            "/_blob/48a2dfc782b373b2d450db6bee701ec3",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3"
           ]
         }
       }
@@ -18905,7 +18905,7 @@
       ]
     },
     "image": "/_blob/5048d8b7f2fe29cde4c03b493c524966",
-    "imageFile": "skia_image.webp",
+    "imageFile": "NTE_img_CharacterArt_스키아.webp",
     "name": "스키아",
     "nameAlt": "Skia",
     "nameCn": "翳",
@@ -19960,14 +19960,14 @@
         "rec": {
           "name": "「스트리트 복서」 X4",
           "imgs": [
-            "/_blob/a0533468af3a1fc9e6458909f2244ef0",
-            "/_blob/aa01b2c41dc67253fcc7b0e04ce7e150",
-            "/_blob/49009ef3822ad44ff9de43af0408a76f",
-            "/_blob/db5a996c72eece47b11ae748c27deb8a",
-            "/_blob/ebeeca915b4c84b9823162bb589d2ebe",
-            "/_blob/c7e3d434cad3851e38c67289a626f991",
-            "/_blob/c3b6b57e0156230d2b0d04f50ea4f600",
-            "/_blob/ebeeca915b4c84b9823162bb589d2ebe"
+            "/_blob/749767e5629240c4aee9c4f6229e46bf",
+            "/_blob/7d470b446821aacb9f24ea547ff3ccbd",
+            "/_blob/206b25da42dc7aafbeef29039bbdff04",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3",
+            "/_blob/3ec9c1b2bc18c6a425aa445c1494a77d",
+            "/_blob/243f94ef2c60e0189cddf1bbcc6e5c91",
+            "/_blob/b103645724b0de5bcabac3721001d3af",
+            "/_blob/3ec9c1b2bc18c6a425aa445c1494a77d"
           ]
         }
       }
@@ -20083,7 +20083,7 @@
       ]
     },
     "image": "/_blob/a0451d5c016de5bf82be004baea48140",
-    "imageFile": "haniel_image.webp",
+    "imageFile": "NTE_img_CharacterArt_하니엘.webp",
     "name": "하니엘",
     "nameAlt": "Haniel",
     "nameCn": "哈尼娅",
@@ -20836,13 +20836,13 @@
       ]
     },
     "skillIcons": {
-      "normal": "assets/3317655ee79ae0cb73351a5fca66892b.webp",
-      "bile": "assets/2414af9f29ee6744cac16852733c7993.webp",
-      "ult": "assets/cfc3afd4f78ef73bcc577ec7bca2daae.webp",
-      "support": "assets/58718206fa4fd8622b83cd2b4d54c007.webp",
-      "ps0": "assets/fe3167f8c264a7ddd3a5858139da8ef9.webp",
-      "ps1": "assets/0bc4d290d16f7a45a3edc2377dbbb116.webp",
-      "city": "assets/3f8f4781886e08b62e09ab84576dea95.webp"
+      "normal": "/_blob/3317655ee79ae0cb73351a5fca66892b",
+      "bile": "/_blob/2414af9f29ee6744cac16852733c7993",
+      "ult": "/_blob/cfc3afd4f78ef73bcc577ec7bca2daae",
+      "support": "/_blob/58718206fa4fd8622b83cd2b4d54c007",
+      "ps0": "/_blob/fe3167f8c264a7ddd3a5858139da8ef9",
+      "ps1": "/_blob/0bc4d290d16f7a45a3edc2377dbbb116",
+      "city": "/_blob/3f8f4781886e08b62e09ab84576dea95"
     },
     "illusts": [
       {
@@ -21142,14 +21142,14 @@
         "rec": {
           "name": "「음속 블루 고슴도치」 X4",
           "imgs": [
-            "/_blob/9e037c814464e5776b34315b9887cfed",
-            "/_blob/49009ef3822ad44ff9de43af0408a76f",
-            "/_blob/c3b6b57e0156230d2b0d04f50ea4f600",
-            "/_blob/b663d01b4f76feb0420f4c68ca02b276",
-            "/_blob/c7e3d434cad3851e38c67289a626f991",
-            "/_blob/9f543821b95c31f8d7fbc6b4f700e3d5",
-            "/_blob/ebeeca915b4c84b9823162bb589d2ebe",
-            "/_blob/ebeeca915b4c84b9823162bb589d2ebe"
+            "/_blob/5798253f5216b9ea7d751ad1a07054d4",
+            "/_blob/206b25da42dc7aafbeef29039bbdff04",
+            "/_blob/b103645724b0de5bcabac3721001d3af",
+            "/_blob/48a2dfc782b373b2d450db6bee701ec3",
+            "/_blob/243f94ef2c60e0189cddf1bbcc6e5c91",
+            "/_blob/efdb1d50c2928bea1ef6e05c14383a5a",
+            "/_blob/3ec9c1b2bc18c6a425aa445c1494a77d",
+            "/_blob/3ec9c1b2bc18c6a425aa445c1494a77d"
           ]
         }
       }
@@ -21318,7 +21318,7 @@
       ]
     },
     "image": "/_blob/521036a07c4d0ee74242d65cf54b4244",
-    "imageFile": "chaos_image.webp",
+    "imageFile": "NTE_img_CharacterArt_카오스.webp",
     "name": "카오스",
     "nameAlt": "Chaos",
     "nameCn": "卡厄斯",
@@ -22445,14 +22445,14 @@
         "rec": {
           "name": "「스트리트 복서」 X4",
           "imgs": [
-            "/_blob/a0533468af3a1fc9e6458909f2244ef0",
-            "/_blob/aa01b2c41dc67253fcc7b0e04ce7e150",
-            "/_blob/49009ef3822ad44ff9de43af0408a76f",
-            "/_blob/db5a996c72eece47b11ae748c27deb8a",
-            "/_blob/ebeeca915b4c84b9823162bb589d2ebe",
-            "/_blob/c7e3d434cad3851e38c67289a626f991",
-            "/_blob/c3b6b57e0156230d2b0d04f50ea4f600",
-            "/_blob/ebeeca915b4c84b9823162bb589d2ebe"
+            "/_blob/749767e5629240c4aee9c4f6229e46bf",
+            "/_blob/7d470b446821aacb9f24ea547ff3ccbd",
+            "/_blob/206b25da42dc7aafbeef29039bbdff04",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3",
+            "/_blob/3ec9c1b2bc18c6a425aa445c1494a77d",
+            "/_blob/243f94ef2c60e0189cddf1bbcc6e5c91",
+            "/_blob/b103645724b0de5bcabac3721001d3af",
+            "/_blob/3ec9c1b2bc18c6a425aa445c1494a77d"
           ]
         }
       },
@@ -22697,7 +22697,7 @@
       ]
     },
     "image": "/_blob/630d57c813398975e7b6c7a8e62ec657",
-    "imageFile": "shinku_image.webp",
+    "imageFile": "NTE_img_CharacterArt_신쿠.webp",
     "name": "신쿠",
     "nameAlt": "Shinku",
     "nameCn": "真紅",
@@ -24078,14 +24078,14 @@
         "rec": {
           "name": "「잃어버린 빛」 X4",
           "imgs": [
-            "/_blob/85dbee1a37a440de064df15e0b1f2eeb",
-            "/_blob/49009ef3822ad44ff9de43af0408a76f",
-            "/_blob/cfef97d29fdd74c44b17119a0f1d4182",
-            "/_blob/b663d01b4f76feb0420f4c68ca02b276",
-            "/_blob/b61e7c84f79fcae724a6d4864c0625bb",
-            "/_blob/b61e7c84f79fcae724a6d4864c0625bb",
-            "/_blob/db5a996c72eece47b11ae748c27deb8a",
-            "/_blob/db5a996c72eece47b11ae748c27deb8a"
+            "/_blob/6c820d5811901ab32673673c6041ad19",
+            "/_blob/206b25da42dc7aafbeef29039bbdff04",
+            "/_blob/5f4677a0c4d6981c82acb90246b12a45",
+            "/_blob/48a2dfc782b373b2d450db6bee701ec3",
+            "/_blob/41b569b22cf802cf931e83ebb7b136fb",
+            "/_blob/41b569b22cf802cf931e83ebb7b136fb",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3"
           ]
         }
       },
@@ -24364,7 +24364,7 @@
       ]
     },
     "image": "/_blob/99d4431ad58c9b3e1e8947ee95b1e8c0",
-    "imageFile": "iroi_image.webp",
+    "imageFile": "NTE_img_CharacterArt_일로이.webp",
     "name": "일로이",
     "nameAlt": "Iroi",
     "nameCn": "伊洛伊",
@@ -25698,14 +25698,14 @@
         "rec": {
           "name": "「음속 블루 고슴도치」 X4",
           "imgs": [
-            "/_blob/9e037c814464e5776b34315b9887cfed",
-            "/_blob/49009ef3822ad44ff9de43af0408a76f",
-            "/_blob/c3b6b57e0156230d2b0d04f50ea4f600",
-            "/_blob/b663d01b4f76feb0420f4c68ca02b276",
-            "/_blob/c7e3d434cad3851e38c67289a626f991",
-            "/_blob/9f543821b95c31f8d7fbc6b4f700e3d5",
-            "/_blob/ebeeca915b4c84b9823162bb589d2ebe",
-            "/_blob/ebeeca915b4c84b9823162bb589d2ebe"
+            "/_blob/5798253f5216b9ea7d751ad1a07054d4",
+            "/_blob/206b25da42dc7aafbeef29039bbdff04",
+            "/_blob/b103645724b0de5bcabac3721001d3af",
+            "/_blob/48a2dfc782b373b2d450db6bee701ec3",
+            "/_blob/243f94ef2c60e0189cddf1bbcc6e5c91",
+            "/_blob/efdb1d50c2928bea1ef6e05c14383a5a",
+            "/_blob/3ec9c1b2bc18c6a425aa445c1494a77d",
+            "/_blob/3ec9c1b2bc18c6a425aa445c1494a77d"
           ]
         }
       },
@@ -25958,7 +25958,7 @@
       ]
     },
     "image": "/_blob/e3e4581f074fc8c56b4052c7b6200327",
-    "imageFile": "elyms_image.webp",
+    "imageFile": "NTE_img_CharacterArt_엘림.webp",
     "name": "엘림",
     "nameAlt": "Elyms",
     "nameCn": "曳爾沐",
@@ -27392,14 +27392,14 @@
         "rec": {
           "name": "「잃어버린 빛」 X4",
           "imgs": [
-            "/_blob/85dbee1a37a440de064df15e0b1f2eeb",
-            "/_blob/b663d01b4f76feb0420f4c68ca02b276",
-            "/_blob/49009ef3822ad44ff9de43af0408a76f",
-            "/_blob/cfef97d29fdd74c44b17119a0f1d4182",
-            "/_blob/db5a996c72eece47b11ae748c27deb8a",
-            "/_blob/db5a996c72eece47b11ae748c27deb8a",
-            "/_blob/b61e7c84f79fcae724a6d4864c0625bb",
-            "/_blob/ebeeca915b4c84b9823162bb589d2ebe"
+            "/_blob/6c820d5811901ab32673673c6041ad19",
+            "/_blob/48a2dfc782b373b2d450db6bee701ec3",
+            "/_blob/206b25da42dc7aafbeef29039bbdff04",
+            "/_blob/5f4677a0c4d6981c82acb90246b12a45",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3",
+            "/_blob/41b569b22cf802cf931e83ebb7b136fb",
+            "/_blob/3ec9c1b2bc18c6a425aa445c1494a77d"
           ]
         }
       },
@@ -27639,7 +27639,7 @@
       ]
     },
     "image": "/_blob/7215898d6631c1e665d01c1c984dff76",
-    "imageFile": "akane_image.webp",
+    "imageFile": "NTE_img_CharacterArt_아카네-린.webp",
     "name": "아카네 린",
     "nameAlt": "Akane Rin",
     "nameCn": "明音凛",
@@ -28876,14 +28876,14 @@
         "rec": {
           "name": "「스트리트 복서」 X4",
           "imgs": [
-            "/_blob/a0533468af3a1fc9e6458909f2244ef0",
-            "/_blob/ebeeca915b4c84b9823162bb589d2ebe",
-            "/_blob/49009ef3822ad44ff9de43af0408a76f",
-            "/_blob/db5a996c72eece47b11ae748c27deb8a",
-            "/_blob/aa01b2c41dc67253fcc7b0e04ce7e150",
-            "/_blob/b61e7c84f79fcae724a6d4864c0625bb",
-            "/_blob/49009ef3822ad44ff9de43af0408a76f",
-            "/_blob/db5a996c72eece47b11ae748c27deb8a"
+            "/_blob/749767e5629240c4aee9c4f6229e46bf",
+            "/_blob/3ec9c1b2bc18c6a425aa445c1494a77d",
+            "/_blob/206b25da42dc7aafbeef29039bbdff04",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3",
+            "/_blob/7d470b446821aacb9f24ea547ff3ccbd",
+            "/_blob/41b569b22cf802cf931e83ebb7b136fb",
+            "/_blob/206b25da42dc7aafbeef29039bbdff04",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3"
           ]
         }
       },
@@ -29128,7 +29128,7 @@
       ]
     },
     "image": "/_blob/8535053a60bdf0f027c376337aafce9d",
-    "imageFile": "blackbird_image.webp",
+    "imageFile": "NTE_img_CharacterArt_레이븐.webp",
     "name": "레이븐",
     "nameAlt": "Blackbird",
     "nameCn": "黑羽",
@@ -30550,14 +30550,14 @@
         "rec": {
           "name": "「악마의 피: 저주」 X4",
           "imgs": [
-            "/_blob/2dd251514b10e7736ba8baaa0a6ad33e",
-            "/_blob/ebeeca915b4c84b9823162bb589d2ebe",
-            "/_blob/9f543821b95c31f8d7fbc6b4f700e3d5",
-            "/_blob/c3b6b57e0156230d2b0d04f50ea4f600",
-            "/_blob/c7e3d434cad3851e38c67289a626f991",
-            "/_blob/b61e7c84f79fcae724a6d4864c0625bb",
-            "/_blob/53b5e1924473990b636777a6b7142439",
-            "/_blob/db5a996c72eece47b11ae748c27deb8a"
+            "/_blob/c831784fdad8a28040a830aba8547171",
+            "/_blob/3ec9c1b2bc18c6a425aa445c1494a77d",
+            "/_blob/efdb1d50c2928bea1ef6e05c14383a5a",
+            "/_blob/b103645724b0de5bcabac3721001d3af",
+            "/_blob/243f94ef2c60e0189cddf1bbcc6e5c91",
+            "/_blob/41b569b22cf802cf931e83ebb7b136fb",
+            "/_blob/a27b9854d8469d78d436e11dcc54b505",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3"
           ]
         }
       },
@@ -30753,7 +30753,7 @@
       ]
     },
     "image": "/_blob/7bbc790911923dc41d742986a266b60d",
-    "imageFile": "zankou_image.webp",
+    "imageFile": "NTE_img_CharacterArt_잔홍.webp",
     "name": "잔홍",
     "nameAlt": "Zankou",
     "nameCn": "残虹",
@@ -32211,14 +32211,14 @@
         "rec": {
           "name": "「진홍: 쌍둥이 나비」 X4",
           "imgs": [
-            "/_blob/06b7260ae688b469fecdfe3369079751",
-            "/_blob/9f543821b95c31f8d7fbc6b4f700e3d5",
-            "/_blob/ebeeca915b4c84b9823162bb589d2ebe",
-            "/_blob/aa01b2c41dc67253fcc7b0e04ce7e150",
-            "/_blob/c7e3d434cad3851e38c67289a626f991",
-            "/_blob/b61e7c84f79fcae724a6d4864c0625bb",
-            "/_blob/9f543821b95c31f8d7fbc6b4f700e3d5",
-            "/_blob/db5a996c72eece47b11ae748c27deb8a"
+            "/_blob/7f9087f7b85543a161c09de9cced6f3e",
+            "/_blob/efdb1d50c2928bea1ef6e05c14383a5a",
+            "/_blob/3ec9c1b2bc18c6a425aa445c1494a77d",
+            "/_blob/7d470b446821aacb9f24ea547ff3ccbd",
+            "/_blob/243f94ef2c60e0189cddf1bbcc6e5c91",
+            "/_blob/41b569b22cf802cf931e83ebb7b136fb",
+            "/_blob/efdb1d50c2928bea1ef6e05c14383a5a",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3"
           ]
         }
       },
@@ -32463,7 +32463,7 @@
       ]
     },
     "image": "/_blob/3ad88a812e07e59aaaa7f54a421f1595",
-    "imageFile": "linko_image.webp",
+    "imageFile": "NTE_img_CharacterArt_링코.webp",
     "name": "링코",
     "nameAlt": "Linko",
     "nameCn": "灵可",
@@ -33743,14 +33743,14 @@
         "rec": {
           "name": "「숲속 반딧불의 마음」 X4",
           "imgs": [
-            "/_blob/f794812afdf6e0fed5a01c53788a7dc7",
-            "/_blob/db5a996c72eece47b11ae748c27deb8a",
-            "/_blob/c3b6b57e0156230d2b0d04f50ea4f600",
-            "/_blob/c3b6b57e0156230d2b0d04f50ea4f600",
-            "/_blob/53b5e1924473990b636777a6b7142439",
-            "/_blob/b61e7c84f79fcae724a6d4864c0625bb",
-            "/_blob/b663d01b4f76feb0420f4c68ca02b276",
-            "/_blob/db5a996c72eece47b11ae748c27deb8a"
+            "/_blob/09b48dbb56e2dc281a99c9fb1983f8f9",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3",
+            "/_blob/b103645724b0de5bcabac3721001d3af",
+            "/_blob/b103645724b0de5bcabac3721001d3af",
+            "/_blob/a27b9854d8469d78d436e11dcc54b505",
+            "/_blob/41b569b22cf802cf931e83ebb7b136fb",
+            "/_blob/48a2dfc782b373b2d450db6bee701ec3",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3"
           ]
         }
       },
@@ -33869,7 +33869,7 @@
     "element": "혼",
     "hangout": {},
     "image": "/_blob/60d037e4deb9842ecba08ddb3aceef89",
-    "imageFile": "umitsuki_image.webp",
+    "imageFile": "NTE_img_CharacterArt_우미츠키.webp",
     "name": "우미츠키",
     "nameAlt": "Aurelia",
     "nameCn": "海月",
@@ -34811,14 +34811,14 @@
         "rec": {
           "name": "「악마의 피: 저주」 X4",
           "imgs": [
-            "/_blob/2dd251514b10e7736ba8baaa0a6ad33e",
-            "/_blob/ebeeca915b4c84b9823162bb589d2ebe",
-            "/_blob/9f543821b95c31f8d7fbc6b4f700e3d5",
-            "/_blob/c3b6b57e0156230d2b0d04f50ea4f600",
-            "/_blob/c7e3d434cad3851e38c67289a626f991",
-            "/_blob/b61e7c84f79fcae724a6d4864c0625bb",
-            "/_blob/53b5e1924473990b636777a6b7142439",
-            "/_blob/db5a996c72eece47b11ae748c27deb8a"
+            "/_blob/c831784fdad8a28040a830aba8547171",
+            "/_blob/3ec9c1b2bc18c6a425aa445c1494a77d",
+            "/_blob/efdb1d50c2928bea1ef6e05c14383a5a",
+            "/_blob/b103645724b0de5bcabac3721001d3af",
+            "/_blob/243f94ef2c60e0189cddf1bbcc6e5c91",
+            "/_blob/41b569b22cf802cf931e83ebb7b136fb",
+            "/_blob/a27b9854d8469d78d436e11dcc54b505",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3"
           ]
         },
         "main": [
@@ -35024,7 +35024,7 @@
     },
     "element": "암",
     "image": "/_blob/78eea0f183670820fc4b03b44f47e6a0",
-    "imageFile": "exe_image.webp",
+    "imageFile": "NTE_img_CharacterArt_Exe.webp",
     "name": "Exe",
     "nameAlt": "Exe",
     "nameCn": "Exe",
@@ -35626,23 +35626,23 @@
       ]
     },
     "skillIcons": {
-      "normal": "assets/fec54912739953604aad1c51c6968315.webp",
-      "bile": "assets/d9cdda661f88e6dc272716ca98a86bdc.webp",
-      "ult": "assets/44bd6e66d20ebbbf2885966c89883450.webp",
-      "support": "assets/7216e7b7c42839365f65056f52cc5ad8.webp",
-      "ps0": "assets/b11859f2b5ea8c46a626764512b289e3.webp",
-      "ps1": "assets/cd023002bd07dde69c72f15d1e986a3c.webp",
-      "trait": "assets/ba4838c5fdac464fb43a8db198744fab.webp",
-      "city": "assets/f3a2edbed27e1fbab4af888dbcf411ea.webp",
-      "city2": "assets/e6dbd5d3238482970851cf3b83ba4b84.webp"
+      "normal": "/_blob/fec54912739953604aad1c51c6968315",
+      "bile": "/_blob/d9cdda661f88e6dc272716ca98a86bdc",
+      "ult": "/_blob/44bd6e66d20ebbbf2885966c89883450",
+      "support": "/_blob/7216e7b7c42839365f65056f52cc5ad8",
+      "ps0": "/_blob/b11859f2b5ea8c46a626764512b289e3",
+      "ps1": "/_blob/cd023002bd07dde69c72f15d1e986a3c",
+      "trait": "/_blob/ba4838c5fdac464fb43a8db198744fab",
+      "city": "/_blob/f3a2edbed27e1fbab4af888dbcf411ea",
+      "city2": "/_blob/e6dbd5d3238482970851cf3b83ba4b84"
     },
     "awakenIcons": [
-      "assets/19af9ea1a9eaf4c48ce2768770106283.webp",
-      "assets/2f166db81d985dd649bb2d1370179d2d.webp",
-      "assets/210189360cf1c696214ca6f5de2ff6b6.webp",
-      "assets/6bf822db8d8e4621046dc52afc0fd5c5.webp",
-      "assets/191ae15751b9742015e229ff84c1baab.webp",
-      "assets/8bd53821aa37f0da78f75184d1d70c0a.webp"
+      "/_blob/19af9ea1a9eaf4c48ce2768770106283",
+      "/_blob/2f166db81d985dd649bb2d1370179d2d",
+      "/_blob/210189360cf1c696214ca6f5de2ff6b6",
+      "/_blob/6bf822db8d8e4621046dc52afc0fd5c5",
+      "/_blob/191ae15751b9742015e229ff84c1baab",
+      "/_blob/8bd53821aa37f0da78f75184d1d70c0a"
     ],
     "illusts": [
       {
@@ -35921,14 +35921,14 @@
         "rec": {
           "name": "「디아볼로스」 X4",
           "imgs": [
-            "/_blob/c967d6eecfad8ea4230714fea5cde0b7",
-            "/_blob/c3b6b57e0156230d2b0d04f50ea4f600",
-            "/_blob/9f543821b95c31f8d7fbc6b4f700e3d5",
-            "/_blob/ebeeca915b4c84b9823162bb589d2ebe",
-            "/_blob/ebeeca915b4c84b9823162bb589d2ebe",
-            "/_blob/df0b2fbba75a84116dd68fc5493f1d18",
-            "/_blob/db5a996c72eece47b11ae748c27deb8a",
-            "/_blob/c7e3d434cad3851e38c67289a626f991"
+            "/_blob/f8376237324556f0830c449465d12c7e",
+            "/_blob/b103645724b0de5bcabac3721001d3af",
+            "/_blob/efdb1d50c2928bea1ef6e05c14383a5a",
+            "/_blob/3ec9c1b2bc18c6a425aa445c1494a77d",
+            "/_blob/3ec9c1b2bc18c6a425aa445c1494a77d",
+            "/_blob/631ba111588affa68abfab514d7e7a6b",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3",
+            "/_blob/243f94ef2c60e0189cddf1bbcc6e5c91"
           ]
         }
       },
