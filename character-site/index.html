@@ -641,28 +641,18 @@ button.sk-cl:focus-visible { outline: 2px solid #1f8fb0; outline-offset: 2px; }
 .gr-fx .sk-row p { margin: 0; font-size: .9rem; line-height: 1.55; white-space: pre-line; }
 .ib-sub { line-height: 2.1; } .ib-sub ruby rt { font-size: .55em; letter-spacing: .02em; color: inherit; opacity: .8; font-weight: 500; }
 
-/* 콘솔 세트 효과(2세트·4세트) + 다른 세트 접이식 목록 */
+/* 콘솔 세트 효과(2세트·4세트) */
 .fx-ln { margin: 10px 0 0; display: grid; gap: 8px; }
 .fx-ln > div { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 10px; align-items: start; }
 .fx-ln dt { margin: 0; padding: 2px 9px; border-radius: 999px; background: #2a2b30; color: #fff; font-size: .72rem; font-weight: 800; letter-spacing: .04em; white-space: nowrap; line-height: 1.5; }
 .fx-ln dd { margin: 0; font-size: .88rem; line-height: 1.6; color: #2b2f38; word-break: keep-all; overflow-wrap: anywhere; }
-.fx-all { margin: 12px 0 0; border-radius: 14px; border: 1px solid #cfd3dc; background: #f4f5f8; }
-.fx-all > summary { cursor: pointer; padding: 11px 14px; font-size: .9rem; font-weight: 800; list-style: none; display: flex; align-items: center; gap: 8px; border-radius: 14px; }
-.fx-all > summary::-webkit-details-marker { display: none; }
-.fx-all > summary::after { content: ""; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .15s; }
-.fx-all[open] > summary::after { transform: rotate(-135deg); }
-.fx-all > summary small { font-size: .74rem; font-weight: 700; opacity: .7; }
-.fx-grid { display: grid; gap: 12px; padding: 0 12px 12px; }
-.fx-set { padding: 10px 12px; border-radius: 14px; background: #e3e6ec; border: 1px solid #cfd3dc; min-width: 0; }
-.fx-hd { display: flex; align-items: center; gap: 10px; }
-.fx-hd b { font-size: .98rem; word-break: keep-all; }
-.fx-coin { flex: none; width: 56px; height: 56px; margin: -8px; object-fit: contain; } /* 코인 그림은 가장자리 여백이 있는 투명 그림(256px 안에 코인이 약 71%) — 눈에 보이는 코인이 40px 이 되게 키우고 여백은 음수 마진으로 되돌려요 */
-.fx-set .syn-h { margin-top: 10px; }
 /* 조합 시너지 한 줄: 코인과 블록 모양 모두 같은 크기의 동그란 칸(금색 테두리·어두운 바닥) 안에 */
 .syn-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
 .syn-row .syn-shapes { flex: 1 1 auto; min-width: 0; align-items: center; gap: 10px; }
 .syn-ring { position: relative; flex: none; box-sizing: border-box; width: var(--ring, 46px); height: var(--ring, 46px); display: grid; place-items: center; overflow: hidden; border-radius: 50%; border: 2px solid #e0991f; background: #2b2218; box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .35), 0 1px 3px rgba(40, 24, 8, .25); }
 .syn-ring .pg { display: block; max-width: none; }
+/* 블록 아이콘(128px 투명 그림, 한 칸 19px) — 칸 하나가 8px 쯤 되게 키우고 가운데에 둬요(바깥 투명 여백은 동그란 칸이 잘라 내요) */
+.syn-sh { position: absolute; left: 50%; top: 50%; display: block; width: 130%; height: 130%; max-width: none; transform: translate(-50%, -50%); }
 @media (max-width: 440px) { .syn-row { --ring: 40px; gap: 8px; } .syn-row .syn-shapes { gap: 8px; } }   /* 좁은 화면에서도 코인 + 블록 4개가 한 줄에 들어가게 */
 /* 흰색 문양 그림(512px 알파)을 금색(#f6c453)으로 칠해요 — 색 필터로 흰색→금색 */
 .syn-emb { position: absolute; left: 3px; top: 3px; width: calc(100% - 6px); height: calc(100% - 6px); max-width: none; object-fit: contain; filter: brightness(0) saturate(100%) invert(86%) sepia(65%) saturate(759%) hue-rotate(-44deg) brightness(101%) contrast(93%); }
@@ -671,8 +661,6 @@ button.sk-cl:focus-visible { outline: 2px solid #1f8fb0; outline-offset: 2px; }
 .syn-plus { flex: none; font-size: 1.35rem; font-weight: 900; line-height: 1; color: #e0991f; }
 :root[data-theme="dark"] .fx-ln dt { background: #3a4156; color: #e8ecf5; }
 :root[data-theme="dark"] .fx-ln dd { color: #d6dbe7; }
-:root[data-theme="dark"] .fx-all { background: #1b2030; border-color: #343c4e; }
-:root[data-theme="dark"] .fx-set { background: #222836; border-color: #343c4e; }
 /* 속성 도표 */
 .em-map { position: relative; width: 100%; max-width: 340px; aspect-ratio: 1 / 1.02; margin: 10px auto; border-radius: 18px; background: #2a2b30 repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 14px, transparent 14px 28px); }
 .em-ic { z-index: 2; position: absolute; width: 18%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: #2b2d33; border: 3px solid #6b7080; display: grid; place-items: center; filter: grayscale(1) brightness(.62); }
@@ -2361,6 +2349,21 @@ body > #site-main { flex: 1 0 auto; }
     "a27b9854d8469d78d436e11dcc54b505": "NTE_img_ConsolePiece_4칸-S자세로.webp",
     "631ba111588affa68abfab514d7e7a6b": "NTE_img_ConsolePiece_4칸-가로.webp",
     "5f4677a0c4d6981c82acb90246b12a45": "NTE_img_ConsolePiece_4칸-세로.webp",
+    // ConsoleShard
+    "0d462f3cdeaa8e3d846f7656307d9cf5": "NTE_img_ConsoleShard_Double1.webp",
+    "13f37e1c43232d993f87ec1b0822bd5e": "NTE_img_ConsoleShard_Double2.webp",
+    "b096ed3618e072d2dcdbbbd2db49c12d": "NTE_img_ConsoleShard_Quadriple1.webp",
+    "0e8464bd1fecdc07e42c4ee0ef82351b": "NTE_img_ConsoleShard_Quadriple2.webp",
+    "5082c7b8930814beef1c37e69c09528b": "NTE_img_ConsoleShard_Quadriple3.webp",
+    "8a105e21b0ab4c44af7143e42da1ccb1": "NTE_img_ConsoleShard_Quadriple4.webp",
+    "d8513ff1c44ee638fc4de127d945c0c7": "NTE_img_ConsoleShard_Quadriple5.webp",
+    "15ef21435f15115d3824a340216cb875": "NTE_img_ConsoleShard_Quadriple6.webp",
+    "879df7b2b1c3653d55b0859bc9c3c8c1": "NTE_img_ConsoleShard_Triple1.webp",
+    "82c1e8e6842d16b48c88c83d811e046a": "NTE_img_ConsoleShard_Triple2.webp",
+    "33100f003302a8624f31924a2aaf0b49": "NTE_img_ConsoleShard_Triple3.webp",
+    "62773d940e8bcfd598645535798ba8d5": "NTE_img_ConsoleShard_Triple4.webp",
+    "a60c5c3a1dc821c164479bc5f2688c06": "NTE_img_ConsoleShard_Triple5.webp",
+    "ed593c66f44a1b9f8ef0751c9d643b0f": "NTE_img_ConsoleShard_Triple6.webp",
     // Material
     "e8ba49dc92247cd68ebe5aaf1222a561": "NTE_img_Material_간절한-망상.webp",
     "6dd1d5935c30f0b3e817c29c40593cfe": "NTE_img_Material_검은-모자.webp",
@@ -5523,23 +5526,16 @@ function statIcHtml(label) {
   function fxCoin(id) { return typeof assetUrl === 'function' ? assetUrl(id) : '/_blob/' + id; } // 정적 사이트는 이름표의 파일 주소, 아티팩트는 /_blob/<id>
   function fxLines(f) { return '<dl class="fx-ln"><div><dt>2세트</dt><dd>' + esc(f.fx2) + '</dd></div><div><dt>4세트</dt><dd>' + esc(f.fx4) + '</dd></div></dl>'; }
   function setFxHtml(cart) { var f = CART_FX[cart]; return f ? fxLines(f) : ''; } // 캐릭터 카트리지 칸 아래: 2세트·4세트 효과
-  function allSetsHtml(skip) { // 이 캐릭터 칸에 이미 나온 세트는 빼고 나머지 세트의 효과·시너지를 접어서 보여줘요(같은 내용을 두 번 쓰지 않음)
-    var names = Object.keys(CART_FX).filter(function (n) { return skip.indexOf(n) < 0; });
-    if (!names.length) return '';
-    return '<details class="fx-all"><summary>' + (skip.length ? '다른 콘솔 세트 효과' : '콘솔 세트 효과') + ' <small>' + names.length + '종</small></summary><div class="fx-grid">' + names.map(function (n) {
-      var f = CART_FX[n];
-      return '<div class="fx-set"><div class="fx-hd"><img class="fx-coin" src="' + esc(fxCoin(f.coin)) + '" alt="" loading="lazy" decoding="async"><b>「' + esc(n) + '」</b></div>' + fxLines(f) + synHtml(n) + '</div>';
-    }).join('') + '</div></details>';
-  }
   // 배치 그리드: g = 그 외 블록, . = 장착 불가 칸, 숫자 = 같은 숫자끼리 한 드라이브(시너지 필수 블록)
   function pieceGrid(rows, sz, cls) {
-    var ring = cls === 'ring', R = rows.length, C = rows[0].length, sw = cls === 'sm' || ring ? 1.2 : 2, h = sw / 2, fill = '', line = '', inner = '';
+    var ring = cls === 'ring', R = rows.length, C = rows[0].length, sw = ring ? 0 : cls === 'sm' ? 1.2 : 2, h = sw / 2, fill = '', line = '', inner = '';
     var at = function (rr, qq) { return rr >= 0 && rr < R && qq >= 0 && qq < C ? rows[rr].charAt(qq) : '.'; };
     for (var r = 0; r < R; r++) for (var q = 0; q < C; q++) {
       var ch = rows[r].charAt(q), x = q * sz, y = r * sz;
       if (ch === '.') { if (cls !== 'sm' && !ring) fill += '<rect x="' + (x + 1.5) + '" y="' + (y + 1.5) + '" width="' + (sz - 3) + '" height="' + (sz - 3) + '" fill="#ece6ec"/>'; continue; }
-      var num = /\d/.test(ch), st = ring ? '#f6c453' : num ? '#8a5415' : '#6f6a74';   // ring: 게임 화면처럼 납작한 금색 블록(바깥 테두리 없음) + 칸 사이 어두운 선
-      fill += '<rect x="' + x + '" y="' + y + '" width="' + (sz + .6) + '" height="' + (sz + .6) + '" fill="' + (ring ? '#f6c453' : num ? '#e9a32f' : '#928e96') + '"/>';
+      var num = /\d/.test(ch), st = num ? '#8a5415' : '#6f6a74';
+      if (ring) { fill += '<rect x="' + x + '" y="' + y + '" width="' + (sz + (at(r, q + 1) !== '.' ? .6 : 0)) + '" height="' + (sz + (at(r + 1, q) !== '.' ? .6 : 0)) + '" fill="#f6c453"/>'; continue; }   // ring: 칸 구분선·바깥 테두리 없이 매끈한 금색 한 덩어리(이웃 칸과는 살짝 겹쳐서 이음새 없음)
+      fill += '<rect x="' + x + '" y="' + y + '" width="' + (sz + .6) + '" height="' + (sz + .6) + '" fill="' + (num ? '#e9a32f' : '#928e96') + '"/>';
       var ln = function (ax, ay, bx, by) { line += '<path d="M' + ax + ' ' + ay + 'L' + bx + ' ' + by + '" stroke="' + st + '"/>'; };
       var same = function (rr, qq) { return num ? at(rr, qq) === ch : false; };
       if (num && same(r, q + 1)) inner += '<path d="M' + (x + sz) + ' ' + y + 'L' + (x + sz) + ' ' + (y + sz) + '"/>';
@@ -5549,17 +5545,34 @@ function statIcHtml(label) {
       if (!same(r, q - 1)) ln(x, y, x, y + sz);
       if (!same(r, q + 1)) ln(x + sz, y, x + sz, y + sz);
     }
-    return '<svg class="pg ' + (cls || '') + '" width="' + (C * sz + sw) + '" height="' + (R * sz + sw) + '" viewBox="' + (-h) + ' ' + (-h) + ' ' + (C * sz + sw) + ' ' + (R * sz + sw) + '" role="img" aria-hidden="true">' + fill + '<g fill="none" stroke="' + (ring ? '#2b2218' : '#b87a1e') + '" stroke-width="' + (ring ? 1 : cls === 'sm' ? .7 : 1) + '" shape-rendering="crispEdges">' + inner + '</g><g fill="none" stroke-width="' + sw + '" stroke-linecap="square" shape-rendering="crispEdges">' + line + '</g></svg>';
+    return '<svg class="pg ' + (cls || '') + '" width="' + (C * sz + sw) + '" height="' + (R * sz + sw) + '" viewBox="' + (-h) + ' ' + (-h) + ' ' + (C * sz + sw) + ' ' + (R * sz + sw) + '" role="img" aria-hidden="true">' + fill + (ring ? '' : '<g fill="none" stroke="#b87a1e" stroke-width="' + (cls === 'sm' ? .7 : 1) + '" shape-rendering="crispEdges">' + inner + '</g><g fill="none" stroke-width="' + sw + '" stroke-linecap="square" shape-rendering="crispEdges">' + line + '</g>') + '</svg>';
   }
+  // 조합 시너지 블록 아이콘(게임 그림): 모양('1' 칸·'.' 빈칸을 행마다 '/'로 이은 글자) → 에셋 id. 목록에 없는 모양은 직접 그린 금색 블록으로 대신해요
+  var SHARD = {
+    '11': '0d462f3cdeaa8e3d846f7656307d9cf5',
+    '1/1': '13f37e1c43232d993f87ec1b0822bd5e',
+    '11./.11': 'b096ed3618e072d2dcdbbbd2db49c12d',
+    '.11/11.': '0e8464bd1fecdc07e42c4ee0ef82351b',
+    '.1/11/1.': '5082c7b8930814beef1c37e69c09528b',
+    '1./11/.1': '8a105e21b0ab4c44af7143e42da1ccb1',
+    '1111': 'd8513ff1c44ee638fc4de127d945c0c7',
+    '1/1/1/1': '15ef21435f15115d3824a340216cb875',
+    '111': '879df7b2b1c3653d55b0859bc9c3c8c1',
+    '1/1/1': '82c1e8e6842d16b48c88c83d811e046a',
+    '1./11': '33100f003302a8624f31924a2aaf0b49',
+    '11/1.': '62773d940e8bcfd598645535798ba8d5',
+    '11/.1': 'a60c5c3a1dc821c164479bc5f2688c06',
+    '.1/11': 'ed593c66f44a1b9f8ef0751c9d643b0f'
+  };
+  function shardHtml(sh) { var id = SHARD[sh.join('/')]; return id ? '<img class="syn-sh" src="' + esc(fxCoin(id)) + '" alt="" loading="lazy" decoding="async">' : pieceGrid(sh, 8, 'ring'); }
   function synHtml(cart, syn) {
     syn = syn || (CART_FX[cart] && CART_FX[cart].syn);
     if (!syn || !syn.label || !Array.isArray(syn.shapes) || !syn.shapes.every(function (sh) { return Array.isArray(sh) && sh.length && sh.every(function (rw) { return typeof rw === 'string' && rw.length; }); })) return '<div class="syn-h"><b>조합 시너지</b><span>아직 공개되지 않았어요</span></div>';
-    // 게임 화면처럼 「코인(동그란 테두리) + 필요한 드라이브 모양들」 한 줄. 동그란 테두리는 코인에만 두고 블록 모양에는 두지 않아요
     // 게임 화면처럼 한 줄: 「코인」+「필요한 드라이브 모양들」 모두 같은 크기의 동그란 칸(금색 테두리·어두운 바닥) 안에 넣어요.
     // 코인 칸에는 흰색 세트 문양(emb)을 금색으로 칠해서, 문양 그림이 없으면 코인 그림을 넣어요
     var f = CART_FX[cart], inner = f && f.emb ? '<img class="syn-emb" src="' + esc(fxCoin(f.emb)) + '" alt="" loading="lazy" decoding="async">' : f && f.coin ? '<img class="syn-cn" src="' + esc(fxCoin(f.coin)) + '" alt="" loading="lazy" decoding="async">' : '';
     var coin = inner ? '<span class="syn-ring" aria-hidden="true">' + inner + '</span><b class="syn-plus" aria-hidden="true">+</b>' : '';
-    return '<div class="syn-h"><b>조합 시너지</b><span>' + esc(syn.label) + '</span></div><div class="syn-row">' + coin + '<div class="syn-shapes">' + syn.shapes.map(function (sh) { return '<span class="syn-ring" aria-hidden="true">' + pieceGrid(sh, 8, 'ring') + '</span>'; }).join('') + '</div></div>';
+    return '<div class="syn-h"><b>조합 시너지</b><span>' + esc(syn.label) + '</span></div><div class="syn-row">' + coin + '<div class="syn-shapes">' + syn.shapes.map(function (sh) { return '<span class="syn-ring" aria-hidden="true">' + shardHtml(sh) + '</span>'; }).join('') + '</div></div>';
   }
   function layOk(l) { // 추천 배치 한 줄: 1~9칸의 같은 너비 문자열 행(. 장착 불가 · g 그 외 블록 · 숫자 시너지 블록)만 인정
     var r = l && l.rows; if (!Array.isArray(r) || !r.length || r.length > 9 || typeof r[0] !== 'string') return false;
@@ -5627,7 +5640,6 @@ function statIcHtml(label) {
       if (others.length) out += '<ul class="gr-stats gr-rows" style="--pc:' + pcv + '">' + others.map(function (x) { return '<li><span>' + esc(LB[x.label] || x.label || '') + '</span><b>' + esc(x.value) + '</b></li>'; }).join('') + '</ul>';
       var tips = (d.tips || []).filter(Boolean);
       if (tips.length) out += '<div class="gr-fx gr-tips"><h5>운용 메모</h5>' + tips.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div>';
-      out += allSetsHtml(sets.map(function (st) { return st.cartridge; }));
       if (d.source) out += '<p class="gr-note">' + esc(d.source) + '</p>';
     }
     return out + '</div>';

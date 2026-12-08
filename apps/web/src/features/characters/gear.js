@@ -88,23 +88,16 @@
   function fxCoin(id) { return typeof assetUrl === 'function' ? assetUrl(id) : '/_blob/' + id; } // 정적 사이트는 이름표의 파일 주소, 아티팩트는 /_blob/<id>
   function fxLines(f) { return '<dl class="fx-ln"><div><dt>2세트</dt><dd>' + esc(f.fx2) + '</dd></div><div><dt>4세트</dt><dd>' + esc(f.fx4) + '</dd></div></dl>'; }
   function setFxHtml(cart) { var f = CART_FX[cart]; return f ? fxLines(f) : ''; } // 캐릭터 카트리지 칸 아래: 2세트·4세트 효과
-  function allSetsHtml(skip) { // 이 캐릭터 칸에 이미 나온 세트는 빼고 나머지 세트의 효과·시너지를 접어서 보여줘요(같은 내용을 두 번 쓰지 않음)
-    var names = Object.keys(CART_FX).filter(function (n) { return skip.indexOf(n) < 0; });
-    if (!names.length) return '';
-    return '<details class="fx-all"><summary>' + (skip.length ? '다른 콘솔 세트 효과' : '콘솔 세트 효과') + ' <small>' + names.length + '종</small></summary><div class="fx-grid">' + names.map(function (n) {
-      var f = CART_FX[n];
-      return '<div class="fx-set"><div class="fx-hd"><img class="fx-coin" src="' + esc(fxCoin(f.coin)) + '" alt="" loading="lazy" decoding="async"><b>「' + esc(n) + '」</b></div>' + fxLines(f) + synHtml(n) + '</div>';
-    }).join('') + '</div></details>';
-  }
   // 배치 그리드: g = 그 외 블록, . = 장착 불가 칸, 숫자 = 같은 숫자끼리 한 드라이브(시너지 필수 블록)
   function pieceGrid(rows, sz, cls) {
-    var ring = cls === 'ring', R = rows.length, C = rows[0].length, sw = cls === 'sm' || ring ? 1.2 : 2, h = sw / 2, fill = '', line = '', inner = '';
+    var ring = cls === 'ring', R = rows.length, C = rows[0].length, sw = ring ? 0 : cls === 'sm' ? 1.2 : 2, h = sw / 2, fill = '', line = '', inner = '';
     var at = function (rr, qq) { return rr >= 0 && rr < R && qq >= 0 && qq < C ? rows[rr].charAt(qq) : '.'; };
     for (var r = 0; r < R; r++) for (var q = 0; q < C; q++) {
       var ch = rows[r].charAt(q), x = q * sz, y = r * sz;
       if (ch === '.') { if (cls !== 'sm' && !ring) fill += '<rect x="' + (x + 1.5) + '" y="' + (y + 1.5) + '" width="' + (sz - 3) + '" height="' + (sz - 3) + '" fill="#ece6ec"/>'; continue; }
-      var num = /\d/.test(ch), st = ring ? '#f6c453' : num ? '#8a5415' : '#6f6a74';   // ring: 게임 화면처럼 납작한 금색 블록(바깥 테두리 없음) + 칸 사이 어두운 선
-      fill += '<rect x="' + x + '" y="' + y + '" width="' + (sz + .6) + '" height="' + (sz + .6) + '" fill="' + (ring ? '#f6c453' : num ? '#e9a32f' : '#928e96') + '"/>';
+      var num = /\d/.test(ch), st = num ? '#8a5415' : '#6f6a74';
+      if (ring) { fill += '<rect x="' + x + '" y="' + y + '" width="' + (sz + (at(r, q + 1) !== '.' ? .6 : 0)) + '" height="' + (sz + (at(r + 1, q) !== '.' ? .6 : 0)) + '" fill="#f6c453"/>'; continue; }   // ring: 칸 구분선·바깥 테두리 없이 매끈한 금색 한 덩어리(이웃 칸과는 살짝 겹쳐서 이음새 없음)
+      fill += '<rect x="' + x + '" y="' + y + '" width="' + (sz + .6) + '" height="' + (sz + .6) + '" fill="' + (num ? '#e9a32f' : '#928e96') + '"/>';
       var ln = function (ax, ay, bx, by) { line += '<path d="M' + ax + ' ' + ay + 'L' + bx + ' ' + by + '" stroke="' + st + '"/>'; };
       var same = function (rr, qq) { return num ? at(rr, qq) === ch : false; };
       if (num && same(r, q + 1)) inner += '<path d="M' + (x + sz) + ' ' + y + 'L' + (x + sz) + ' ' + (y + sz) + '"/>';
@@ -114,17 +107,34 @@
       if (!same(r, q - 1)) ln(x, y, x, y + sz);
       if (!same(r, q + 1)) ln(x + sz, y, x + sz, y + sz);
     }
-    return '<svg class="pg ' + (cls || '') + '" width="' + (C * sz + sw) + '" height="' + (R * sz + sw) + '" viewBox="' + (-h) + ' ' + (-h) + ' ' + (C * sz + sw) + ' ' + (R * sz + sw) + '" role="img" aria-hidden="true">' + fill + '<g fill="none" stroke="' + (ring ? '#2b2218' : '#b87a1e') + '" stroke-width="' + (ring ? 1 : cls === 'sm' ? .7 : 1) + '" shape-rendering="crispEdges">' + inner + '</g><g fill="none" stroke-width="' + sw + '" stroke-linecap="square" shape-rendering="crispEdges">' + line + '</g></svg>';
+    return '<svg class="pg ' + (cls || '') + '" width="' + (C * sz + sw) + '" height="' + (R * sz + sw) + '" viewBox="' + (-h) + ' ' + (-h) + ' ' + (C * sz + sw) + ' ' + (R * sz + sw) + '" role="img" aria-hidden="true">' + fill + (ring ? '' : '<g fill="none" stroke="#b87a1e" stroke-width="' + (cls === 'sm' ? .7 : 1) + '" shape-rendering="crispEdges">' + inner + '</g><g fill="none" stroke-width="' + sw + '" stroke-linecap="square" shape-rendering="crispEdges">' + line + '</g>') + '</svg>';
   }
+  // 조합 시너지 블록 아이콘(게임 그림): 모양('1' 칸·'.' 빈칸을 행마다 '/'로 이은 글자) → 에셋 id. 목록에 없는 모양은 직접 그린 금색 블록으로 대신해요
+  var SHARD = {
+    '11': '0d462f3cdeaa8e3d846f7656307d9cf5',
+    '1/1': '13f37e1c43232d993f87ec1b0822bd5e',
+    '11./.11': 'b096ed3618e072d2dcdbbbd2db49c12d',
+    '.11/11.': '0e8464bd1fecdc07e42c4ee0ef82351b',
+    '.1/11/1.': '5082c7b8930814beef1c37e69c09528b',
+    '1./11/.1': '8a105e21b0ab4c44af7143e42da1ccb1',
+    '1111': 'd8513ff1c44ee638fc4de127d945c0c7',
+    '1/1/1/1': '15ef21435f15115d3824a340216cb875',
+    '111': '879df7b2b1c3653d55b0859bc9c3c8c1',
+    '1/1/1': '82c1e8e6842d16b48c88c83d811e046a',
+    '1./11': '33100f003302a8624f31924a2aaf0b49',
+    '11/1.': '62773d940e8bcfd598645535798ba8d5',
+    '11/.1': 'a60c5c3a1dc821c164479bc5f2688c06',
+    '.1/11': 'ed593c66f44a1b9f8ef0751c9d643b0f'
+  };
+  function shardHtml(sh) { var id = SHARD[sh.join('/')]; return id ? '<img class="syn-sh" src="' + esc(fxCoin(id)) + '" alt="" loading="lazy" decoding="async">' : pieceGrid(sh, 8, 'ring'); }
   function synHtml(cart, syn) {
     syn = syn || (CART_FX[cart] && CART_FX[cart].syn);
     if (!syn || !syn.label || !Array.isArray(syn.shapes) || !syn.shapes.every(function (sh) { return Array.isArray(sh) && sh.length && sh.every(function (rw) { return typeof rw === 'string' && rw.length; }); })) return '<div class="syn-h"><b>조합 시너지</b><span>아직 공개되지 않았어요</span></div>';
-    // 게임 화면처럼 「코인(동그란 테두리) + 필요한 드라이브 모양들」 한 줄. 동그란 테두리는 코인에만 두고 블록 모양에는 두지 않아요
     // 게임 화면처럼 한 줄: 「코인」+「필요한 드라이브 모양들」 모두 같은 크기의 동그란 칸(금색 테두리·어두운 바닥) 안에 넣어요.
     // 코인 칸에는 흰색 세트 문양(emb)을 금색으로 칠해서, 문양 그림이 없으면 코인 그림을 넣어요
     var f = CART_FX[cart], inner = f && f.emb ? '<img class="syn-emb" src="' + esc(fxCoin(f.emb)) + '" alt="" loading="lazy" decoding="async">' : f && f.coin ? '<img class="syn-cn" src="' + esc(fxCoin(f.coin)) + '" alt="" loading="lazy" decoding="async">' : '';
     var coin = inner ? '<span class="syn-ring" aria-hidden="true">' + inner + '</span><b class="syn-plus" aria-hidden="true">+</b>' : '';
-    return '<div class="syn-h"><b>조합 시너지</b><span>' + esc(syn.label) + '</span></div><div class="syn-row">' + coin + '<div class="syn-shapes">' + syn.shapes.map(function (sh) { return '<span class="syn-ring" aria-hidden="true">' + pieceGrid(sh, 8, 'ring') + '</span>'; }).join('') + '</div></div>';
+    return '<div class="syn-h"><b>조합 시너지</b><span>' + esc(syn.label) + '</span></div><div class="syn-row">' + coin + '<div class="syn-shapes">' + syn.shapes.map(function (sh) { return '<span class="syn-ring" aria-hidden="true">' + shardHtml(sh) + '</span>'; }).join('') + '</div></div>';
   }
   function layOk(l) { // 추천 배치 한 줄: 1~9칸의 같은 너비 문자열 행(. 장착 불가 · g 그 외 블록 · 숫자 시너지 블록)만 인정
     var r = l && l.rows; if (!Array.isArray(r) || !r.length || r.length > 9 || typeof r[0] !== 'string') return false;
@@ -192,7 +202,6 @@
       if (others.length) out += '<ul class="gr-stats gr-rows" style="--pc:' + pcv + '">' + others.map(function (x) { return '<li><span>' + esc(LB[x.label] || x.label || '') + '</span><b>' + esc(x.value) + '</b></li>'; }).join('') + '</ul>';
       var tips = (d.tips || []).filter(Boolean);
       if (tips.length) out += '<div class="gr-fx gr-tips"><h5>운용 메모</h5>' + tips.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div>';
-      out += allSetsHtml(sets.map(function (st) { return st.cartridge; }));
       if (d.source) out += '<p class="gr-note">' + esc(d.source) + '</p>';
     }
     return out + '</div>';

@@ -112,9 +112,39 @@ test('콘솔 세트 12종: 2·4세트 효과와 조합 시너지가 모두 들�
   const html = g.gearHtml('console', '콘솔', { ...C[1], consoleInfo: { rows: [{ label: '카트리지', value: '음속 블루 고슴도치 / 디아볼로스' }] } });
   assert.match(html, /<dt>2세트<\/dt><dd>에너지 충전 효율\+12%<\/dd>/, '이 캐릭터 카트리지 칸에 효과가 붙음');
   assert.match(html, /암속성 이능력 피해\+10%/);
-  assert.match(html, /다른 콘솔 세트 효과 <small>10종/, '이미 나온 2종을 뺀 나머지 10종만 접이식 목록에');
-  assert.equal((html.match(/「음속 블루 고슴도치」/g) || []).length, 0, '이 캐릭터 세트는 접이식 목록에 다시 나오지 않음');
+  assert.doesNotMatch(html, /fx-all|다른 콘솔 세트|콘솔 세트 효과/, '다른 세트 목록은 없음 — 이 캐릭터의 콘솔 세트만 보여줌');
+  assert.equal((html.match(/<dt>2세트<\/dt>/g) || []).length, 2, '이 캐릭터의 두 세트만 2세트·4세트 효과가 나옴');
   assert.equal((html.match(/에너지 충전 효율\+12%/g) || []).length, 1, '같은 효과 글이 한 번만');
-  assert.match(g.gearHtml('console', '콘솔', { ...C[1], consoleInfo: { tips: ['메모'] } }), /콘솔 세트 효과 <small>12종/, '카트리지 자료가 없으면 12종을 모두 보여줌');
-  assert.doesNotMatch(g.gearHtml('console', '콘솔', { ...C[1], consoleInfo: { sets: [{ cartridge: '없는 세트' }] } }).split('<details')[0], /fx-ln/, '모르는 카트리지는 자기 칸에 효과 칸 없음(접이식 목록과는 별개)');
+  assert.equal((html.match(/class="syn-row"/g) || []).length, 2, '조합 시너지도 이 캐릭터의 두 세트 것만');
+  assert.doesNotMatch(g.gearHtml('console', '콘솔', { ...C[1], consoleInfo: { tips: ['메모'] } }), /fx-ln|fx-all|syn-row/, '카트리지 자료가 없는 캐릭터에는 세트 효과를 따로 늘어놓지 않음');
+  assert.doesNotMatch(g.gearHtml('console', '콘솔', { ...C[1], consoleInfo: { sets: [{ cartridge: '없는 세트' }] } }), /fx-ln/, '모르는 카트리지는 자기 칸에 효과 칸 없음');
+});
+
+test('조합 시너지: 코인 칸 1개 + 블록 칸 4개가 모두 같은 동그란 칸(.syn-ring)이고, 블록은 구분선·바깥 테두리 없는 금색 한 덩어리', () => {
+  const g = load(C), svg = g.pieceGrid(['1.', '11'], 8, 'ring');
+  assert.doesNotMatch(svg, /<path|stroke/, '칸 구분선·테두리 선이 없음');
+  assert.equal((svg.match(/<rect/g) || []).length, 3, '3칸 모양 = 사각형 3개');
+  assert.match(svg, /width="16" height="16"/, '여백 없이 칸 수 × 8px');
+  assert.doesNotMatch(svg, /#ece6ec|#2b2218/, '빈 칸 표시·어두운 선 없음');
+  const syn = g.synHtml('음속 블루 고슴도치');
+  assert.equal((syn.match(/class="syn-ring"/g) || []).length, 5, '코인 칸 1 + 블록 칸 4');
+  assert.doesNotMatch(syn, /<path|stroke=/);
+  assert.equal((syn.match(/class="syn-sh"/g) || []).length, 4, '블록 칸 4개는 아이콘 그림');
+  assert.match(syn, /class="syn-emb"/, '코인 칸에는 세트 문양');
+  assert.match(g.pieceGrid(['1.', '11'], 11, 'sm'), /<path/, '다른 곳에서 쓰는 sm 모양은 그대로 구분선이 있음');
+});
+
+test('조합 시너지 블록 칸은 게임 블록 아이콘(ConsoleShard 14종)을 쓰고, 12세트의 모든 모양이 아이콘에 연결돼 있다', () => {
+  const g = load(C), fx = JSON.parse(JSON.stringify(g.CART_FX)), shard = JSON.parse(JSON.stringify(g.SHARD));
+  assert.equal(Object.keys(shard).length, 14, '2칸 2종 · 3칸 6종 · 4칸 6종');
+  assert.equal(new Set(Object.values(shard)).size, 14, '모양마다 다른 그림');
+  for (const [name, f] of Object.entries(fx)) {
+    const syn = g.synHtml(name);
+    assert.equal((syn.match(/class="syn-sh"/g) || []).length, 4, name + ': 블록 4개가 모두 아이콘');
+    assert.doesNotMatch(syn, /<svg/, name + ': 직접 그린 블록이 섞이지 않음');
+    for (const sh of f.syn.shapes) assert.ok(shard[sh.join('/')], name + ': 아이콘 없는 모양 ' + sh.join('/'));
+  }
+  const odd = g.synHtml('음속 블루 고슴도치', { label: '시험', shapes: [['111', '1..']] });
+  assert.match(odd, /<svg class="pg ring"/, '아이콘에 없는 모양은 금색 블록으로 대신해요');
+  assert.equal((odd.match(/class="syn-sh"/g) || []).length, 0);
 });
