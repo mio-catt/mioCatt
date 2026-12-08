@@ -8,8 +8,8 @@ catalog_check.py 가 '형식'이라면 이쪽은 '관계와 일관성'입니다.
            버전 사이 공백·겹침, 일정이 버전 기간 밖으로 나감, 서버별 기간이 버전 기간을 덮는지, 서버를 적지 않은 일정의 시각 기준(CALTZ=GMT+9) 명시 여부, 서버마다 tz(중국 GMT+8, 그 외 GMT+9) 명시 여부.
   육성     growth.<탭>.cost[i] 가 [] 이면 '재료가 안 드는 구간', 배열이 아니면 '자료 없음' — 서로 다른 상태로 세요.
            재료 count 는 0 이상 정수, 재료 id(없으면 name) 필요. (지금 카탈로그에는 growth 자료가 아직 없어요)
-  육성가이드 growthGuide(원작자 카드를 글로 옮긴 칸): status 는 pending/unreleased 만(그땐 다른 내용 없음). 그 밖에는 출처(원작자·https 링크·글 제목·적용 버전·날짜)가 반드시 있어야 하고,
-           포지션·사이클·스킬 육성·소재 4개·추천 무기·콘솔 세팅·추천 스탯(칸 수 = 머리글 수, 제목 괄호 = 머리글)·각성·참고사항 형식과 **강조** 짝이 맞아야 해요. 미출시 캐릭터는 unreleased 여야 해요.
+  육성가이드 growthGuide(원작자 카드를 글로 옮긴 칸): status 는 pending/unreleased 만(그땐 다른 내용 없음). 그 밖에는 출처의 원작자·사이트가 반드시 있어야 하고(링크·제목·버전·날짜는 원본에 있을 때만),
+           포지션·스킬 육성·소재 4개·추천 스탯(있으면)(칸 수 = 머리글 수, 제목 괄호 = 머리글)·각성·참고사항 형식과 **강조** 짝이 맞아야 해요. 미출시 캐릭터는 unreleased 여야 해요.
   스킬     설명의 {n} 자리표시마다 vals[n-1] 가 있어야 하고, 계수(coef) 행은 최대 레벨+공명 보너스(1) 만큼의 값을 가져야 해요(모자라면 마지막 값이 반복돼
            틀린 수치가 조용히 나와요). 도시 스킬의 레벨별 효과는 최대 레벨 이하, 중간이 비면 경고.
   콘솔     새 형식(sets·rows·tips·trait)의 추천 배치 행은 1~9칸 같은 너비의 [.g0-9] 문자열, sets 의 시너지(syn)는 label+shapes. 콘솔 유형(consoleType)은 1~4.
@@ -226,10 +226,8 @@ def check_growth_guide(data, out):
         mats = g.get('materials')
         if not isinstance(mats, list) or not all(_txt(x) for x in mats): w('materials 는 글자 목록이어야 해요')
         elif len(mats) != 4: w('materials 는 4개여야 해요(지금 %d개)' % len(mats))
-        wp = g.get('weapons')
-        if not isinstance(wp, list) or not wp or not all(_txt(x) for x in wp): w('weapons(추천 무기)는 글자 목록이어야 해요')
-        cn = g.get('console')
-        if not isinstance(cn, list) or not cn or not all(isinstance(x, dict) and _txt(x.get('label')) and (_txt(x.get('set')) or _txt(x.get('text'))) and all(k not in x or _txt(x[k]) for k in ('set', 'text')) for x in cn): w('console(콘솔 세팅)은 {label, set 또는 text(둘 다 가능)} 목록이어야 해요')
+        for k in ('weapons', 'console'):  # 추천 무기·콘솔 세팅은 아래 아크·콘솔 탭과 겹쳐 가이드 칸에 두지 않아요(그려지지도 않으니 조용히 남지 않게 막아요)
+            if k in g: w('%s 는 가이드 칸에 두지 않아요 — 추천 무기·콘솔 세팅은 아크·콘솔 탭(arkInfo·consoleInfo)에 있어요' % k)
         stats = g.get('stats')
         if stats is None: pass  # 추천 스탯 표는 없는 카드도 있어요
         elif not isinstance(stats, dict) or not _txt(stats.get('title')) or not isinstance(stats.get('rows'), list) or not stats['rows']: w('stats 에 title 과 rows 가 있어야 해요')
@@ -249,7 +247,7 @@ def check_growth_guide(data, out):
         if notes is not None and (not isinstance(notes, list) or not all(_txt(x) for x in notes)): w('notes 는 글자 목록이어야 해요')
         img = g.get('img')
         if img is not None and not (isinstance(img, str) and re.match(r'^(https://|/_blob/|assets/)', img)): w('img 는 https:// · assets/ · /_blob/ 로 시작해야 해요')
-        texts = [g.get(k) for k in TEXT_KEYS + OPT_TEXT_KEYS] + (wp if isinstance(wp, list) else []) + [x.get(k) for x in (cn if isinstance(cn, list) else []) if isinstance(x, dict) for k in ('set', 'text')] + [x.get('text') for x in aw if isinstance(x, dict)] + (notes if isinstance(notes, list) else []) + [r.get('text') for r in (stats or {}).get('rows', []) if isinstance(r, dict) and isinstance(stats, dict)]
+        texts = [g.get(k) for k in TEXT_KEYS + OPT_TEXT_KEYS] + [x.get('text') for x in aw if isinstance(x, dict)] + (notes if isinstance(notes, list) else []) + [r.get('text') for r in (stats or {}).get('rows', []) if isinstance(r, dict) and isinstance(stats, dict)]
         for t in texts:
             if isinstance(t, str) and t.count('**') % 2: w('강조(**) 표시의 짝이 안 맞아요: %r' % t)
     for cid, c in data.items():  # 출시 여부는 스킬 자료 유무로 가늠해요(출시 전 캐릭터는 스킬이 비어 있어요)

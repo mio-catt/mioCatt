@@ -80,7 +80,6 @@
 .mats .gd-tb thead th, .mats .gd-tb thead td { padding: 0 10px; background: none; border: 0; font-size: .74rem; font-weight: 700; color: #566072; }
 .mats .gd-tb tbody th { text-align: left; white-space: nowrap; font-size: .8rem; font-weight: 700; color: #566072; border-left-width: 1px; border-radius: 8px 0 0 8px; }
 .mats .gd-tb tbody td:last-child { border-right-width: 1px; border-radius: 0 8px 8px 0; } .mats .gd-tb tbody td.t { text-align: left; line-height: 1.55; }
-.mats .gd-cn tbody th { width: 1%; } .mats .gd-cn tbody td.s { text-align: left; font-weight: 700; white-space: nowrap; border-right-width: 0; border-radius: 0; } .mats .gd-cn tbody td.t { border-radius: 0 8px 8px 0; } .mats .gd-cn tbody td.s[colspan] { border-right-width: 1px; border-radius: 0 8px 8px 0; }
 .mats .gd-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .mats .gd-nt li { align-items: flex-start; line-height: 1.55; } .mats .gd-nt li i { margin-top: .5em; } .mats .gd-nt li span { min-width: 0; overflow-wrap: anywhere; }
 .mats .gd-fine { margin: 0; line-height: 1.6; }
@@ -95,4 +94,4 @@
 :root[data-theme="dark"] .mats .gd-hl { color: #ff9a8f; }
 :root[data-theme="dark"] .mats .gd-wait { background: none; } :root[data-theme="dark"] .mats .gd-wait h4 em { border-color: #5a6275; }
 :root[data-theme="dark"] .mats .gd-img summary { background: #1b1d25; border-color: #3f4658; color: #e8ecf5; } :root[data-theme="dark"] .mats .gd-img[open] summary { border-color: #5fd4e0; } :root[data-theme="dark"] .mats .gd-img img { border-color: #353a48; }
-@media (max-width: 480px) { .mats .gd-kv > div { grid-template-columns: minmax(0, 1fr); } .mats .gd-tb th, .mats .gd-tb td { padding: 6px 6px; } .mats .gd-tb tbody th, .mats .gd-cn tbody td.s { white-space: normal; } .mats .gd-tb { font-size: .84rem; } .mats .gd-tb thead th, .mats .gd-tb thead td { padding: 0 4px; } }
+@media (max-width: 480px) { .mats .gd-kv > div { grid-template-columns: minmax(0, 1fr); } .mats .gd-tb th, .mats .gd-tb td { padding: 6px 6px; } .mats .gd-tb tbody th { white-space: normal; } .mats .gd-tb { font-size: .84rem; } .mats .gd-tb thead th, .mats .gd-tb thead td { padding: 0 4px; } }

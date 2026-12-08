@@ -13,8 +13,7 @@ vm.createContext(ctx); vm.runInContext(src, ctx);
 const SRC = { author: 'silly1034', authorUrl: 'https://arca.live/u/@silly1034', site: '아카라이브 이환 채널', title: '한 눈에 보는 모든 캐릭터 육성', ver: '1.5', date: '2026-12-01' };
 const G = () => ({
   source: { ...SRC }, position: '상속 메인딜', city: { hl: '음악 연주', lines: ['카페 효율'] }, cycle: '레모라 무한 지속', skillOrder: '**평>E=Q** > 서포트, **패시브2**',
-  materials: ['라이더', '망상', '하트', '모픽스'], weapons: ['**달의 대척점(전무)**', '솜뭉치(패스)'],
-  console: [{ label: '카트리지', set: '스트리트 복서', text: '상속성 피해 증가 / 치피' }, { label: '드라이브 모듈', set: 'Ⅲ형 공격력 +10%', text: '치확치피 > 피증공퍼\n둘째 줄' }],
+  materials: ['라이더', '망상', '하트', '모픽스'],
   stats: { title: '추천 스탯(공격/치확/치피/통피증), 주옵 상피증 기준', cols: ['공격', '치확', '치피', '통피증'], rows: [{ label: '명전 평균 스탯', cells: ['2150+', '45+', '145+', '15+'] }, { label: '명전 종결 스탯', cells: ['2400+', '50+', '155+', '25+'] }] },
   awaken: [{ label: '우선순위', text: '**2** > 4 > 6' }, { label: '6공명', text: '줄\n바꿈' }], notes: ['메모 하나', '**강조** 메모'],
 });
@@ -41,16 +40,15 @@ test('본문: 칸 이름은 표 머리글로, 제목에는 주옵 기준만, **�
   for (const m of ['라이더', '망상', '하트', '모픽스']) assert.ok(h.includes('</i>' + m + '</li>'), m);
 });
 
-test('추천 무기(위가 우선)와 콘솔 세팅(카트리지·드라이브 모듈의 세트 이름 + 추천 옵션)을 그린다', () => {
-  const h = html(G());
-  assert.match(h, /<h4>추천 무기<\/h4><ul class="gw-st"><li><i aria-hidden="true"><\/i><span><b class="gd-hl">달의 대척점\(전무\)<\/b><\/span><\/li><li><i aria-hidden="true"><\/i><span>솜뭉치\(패스\)<\/span>/);
-  assert.match(h, /<h4>콘솔 세팅<\/h4>.*<th scope="row">카트리지<\/th><td class="s">스트리트 복서<\/td><td class="t">상속성 피해 증가 \/ 치피<\/td>/);
-  assert.match(h, /<th scope="row">드라이브 모듈<\/th><td class="s">Ⅲ형 공격력 \+10%<\/td><td class="t">치확치피 &gt; 피증공퍼<br>둘째 줄<\/td>/);
-  assert.ok(h.indexOf('추천 무기') < h.indexOf('콘솔 세팅') && h.indexOf('콘솔 세팅') < h.indexOf('추천 스탯'), '소재 → 무기 → 콘솔 → 스탯 순서');
+test('추천 무기·콘솔 세팅은 아크·콘솔 탭과 겹쳐서 그리지 않고(데이터에 남아 있어도), 어디서 볼 수 있는지 안내한다', () => {
+  const g = G(); g.weapons = ['**달의 대척점(전무)**']; g.console = [{ label: '카트리지', set: '스트리트 복서', text: '치피' }];
+  const h = html(g);
+  assert.doesNotMatch(h, /<h4>추천 무기<\/h4>|<h4>콘솔 세팅<\/h4>|달의 대척점|스트리트 복서/);
   assert.match(h, /<th scope="row">명전 평균 스탯<\/th>/);
-  assert.match(h, /파티 추천은 추천 조합 칸에서/); assert.doesNotMatch(h, /추천 무기·콘솔 세팅·파티 추천은/);
-  const g = G(); delete g.weapons; delete g.console; const h2 = html(g); assert.doesNotMatch(h2, /추천 무기|콘솔 세팅/, '없으면 칸을 만들지 않음');
+  assert.match(h, /파티 추천은 추천 조합 칸에서, 추천 무기와 콘솔 세팅은 아래 아크·콘솔 탭에서 볼 수 있어/);
+  assert.ok(h.indexOf('육성 소재') < h.indexOf('추천 스탯') && h.indexOf('추천 스탯') < h.indexOf('각성'), '소재 → 스탯 → 각성 순서');
 });
+
 
 test('머리글이 없는 표(글 행·cells 만 있는 행)도 칸 수를 맞춰 그린다', () => {
   const g = G(); g.stats = { title: '추천 스탯(사이클 강도/치확 치피 피증 공퍼), 주옵 사강 기준', rows: [{ label: '사이클 강도', text: '사강 300' }, { label: '명전 종결 스탯', cells: ['2300+', '55+'] }] };
@@ -101,15 +99,5 @@ test('도시 일상·사이클 패시브·추천 스탯이 없는 카드도 빈 
   const g = G(); delete g.city; delete g.cycle; delete g.stats;
   const h = html(g);
   assert.doesNotMatch(h, /도시 일상|사이클 패시브|추천 스탯|<dt><\/dt>|<dd><\/dd>/);
-  assert.match(h, /<dt>포지션<\/dt>/); assert.match(h, /<dt>스킬 육성<\/dt>/); assert.match(h, /<h4>콘솔 세팅<\/h4>/);
-});
-
-test('콘솔 세팅: 세트 이름만 / 옵션만 있는 줄은 두 칸을 합치고, 둘 다 없는 줄은 만들지 않는다', () => {
-  const g = G(); g.console = [{ label: '카트리지', set: '숲속 반딧불의 마음' }, { label: '추천 콘솔 속성', text: '치명 피해 % / 공격력 %' }, { label: '드라이브 모듈', set: 'Ⅲ형 치명 확률 +8%' }, { label: '빈 줄' }];
-  const h = html(g);
-  assert.match(h, /<th scope="row">카트리지<\/th><td class="s" colspan="2">숲속 반딧불의 마음<\/td><\/tr>/);
-  assert.match(h, /<th scope="row">추천 콘솔 속성<\/th><td class="t" colspan="2">치명 피해 % \/ 공격력 %<\/td><\/tr>/);
-  assert.match(h, /<th scope="row">드라이브 모듈<\/th><td class="s" colspan="2">Ⅲ형 치명 확률 \+8%<\/td>/);
-  assert.doesNotMatch(h, /빈 줄/);
-  assert.match(html(G()), /<td class="s">스트리트 복서<\/td><td class="t">상속성 피해 증가/, '둘 다 있으면 colspan 없이 두 칸');
+  assert.match(h, /<dt>포지션<\/dt>/); assert.match(h, /<dt>스킬 육성<\/dt>/);
 });

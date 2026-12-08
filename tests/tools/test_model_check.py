@@ -136,7 +136,7 @@ class GrowthGuide(unittest.TestCase):
 
     def good(self):
         return {'source': dict(self.SRC), 'position': '메인딜', 'city': {'hl': '활공', 'lines': ['카페']}, 'cycle': '지속', 'skillOrder': '**평>E=Q** > 서포트',
-                'materials': ['a', 'b', 'c', 'd'], 'weapons': ['**전무**', '솜뭉치(패스)'], 'console': [{'label': '카트리지', 'set': '스트리트 복서', 'text': '치피'}, {'label': '드라이브 모듈', 'set': 'Ⅲ형 공격력 +10%', 'text': '치확치피'}], 'stats': {'title': '추천 스탯(공격/치확/치피/통피증), 주옵 치확 기준', 'cols': ['공격', '치확', '치피', '통피증'], 'rows': [{'label': '대충', 'cells': ['1', '2', '3', '4']}]},
+                'materials': ['a', 'b', 'c', 'd'], 'stats': {'title': '추천 스탯(공격/치확/치피/통피증), 주옵 치확 기준', 'cols': ['공격', '치확', '치피', '통피증'], 'rows': [{'label': '대충', 'cells': ['1', '2', '3', '4']}]},
                 'awaken': [{'label': '우선순위', 'text': '1 > 2'}], 'notes': ['메모']}
 
     def go(self, g, skills=True, **extra):
@@ -184,15 +184,11 @@ class GrowthGuide(unittest.TestCase):
         g = self.good(); g['materials'] = ['a', 'b']; self.assertIn('4개', errs(self.go(g)))
         g = self.good(); del g['stats']['cols']; g['stats']['rows'] = [{'label': 'x', 'text': '글'}]; self.assertEqual(self.go(g)['err'], [], '머리글 없는 글 행은 허용')
 
-    def test_weapons_and_console_are_required_and_shaped(self):
-        g = self.good(); del g['weapons']; self.assertIn('weapons', errs(self.go(g)))
-        g = self.good(); g['weapons'] = ['전무', '']; self.assertIn('weapons', errs(self.go(g)))
-        g = self.good(); del g['console']; self.assertIn('console', errs(self.go(g)))
-        g = self.good(); g['console'][1]['set'] = ''; self.assertIn('console', errs(self.go(g)), '빈 글자는 항목째 빼야 해요')
-        g = self.good(); g['console'][1].update(set='', text=''); self.assertIn('console', errs(self.go(g)))
-        g = self.good(); del g['console'][1]['set']; self.assertEqual(self.go(g)['err'], [], '옵션만 있는 줄은 허용')
-        g = self.good(); del g['console'][0]['text']; self.assertEqual(self.go(g)['err'], [], '세트 이름만 있는 줄은 허용')
-        g = self.good(); g['console'][0]['text'] = '**치피'; self.assertIn('짝이', errs(self.go(g)))
+    def test_weapons_and_console_are_not_kept_in_the_guide(self):
+        # 추천 무기·콘솔 세팅은 아크·콘솔 탭과 겹쳐 가이드 칸에 두지 않는다 — 데이터에 남으면 그려지지 않으니 조용히 쌓이지 않게 막는다
+        self.assertEqual(self.go(self.good())['err'], [])
+        g = self.good(); g['weapons'] = ['**전무**']; self.assertIn('weapons', errs(self.go(g)))
+        g = self.good(); g['console'] = [{'label': '카트리지', 'set': 'x'}]; self.assertIn('console', errs(self.go(g)))
 
     def test_unbalanced_emphasis_and_bad_image_are_errors(self):
         g = self.good(); g['skillOrder'] = '**평>E=Q > 서포트'; self.assertIn('짝이', errs(self.go(g)))
