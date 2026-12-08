@@ -914,11 +914,15 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 2150000
             }
           ]
         ],
-        "basis": "Lv.1 → 80"
+        "basis": "Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "ark": {
         "mats": [
@@ -943,37 +947,47 @@
             {
               "name": "나선형 선율 조각",
               "img": "/_blob/6000d6000bc5b7d95b358973510965cc",
-              "count": 11
+              "count": 14
             },
             {
               "name": "나선형 선율 소절",
               "img": "/_blob/4d96c1d741c61c3cf350402ceeeb619c",
-              "count": 15
+              "count": 18
             },
             {
               "name": "나선형 선율 합주",
               "img": "/_blob/6125c834356d2af0b31c6e63491a3277",
-              "count": 15
+              "count": 18
             }
           ],
           [
             {
-              "count": 11
+              "name": "잃어버린 속삭임",
+              "img": "/_blob/67e1a4192a6a8dd4e86298ce6202fdd9",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "모호한 속삭임",
+              "img": "/_blob/6eb3bd49942d0f28d03036ef4be95f01",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "모순된 속삭임",
+              "img": "/_blob/ab6af712887d336ae3908f0504f15e75",
+              "count": 18
             }
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.1 → 80"
+        "basis": "세상을 뒤흔든 비 Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "skill": {
         "mats": [
@@ -1019,6 +1033,8 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1748000
             }
           ]
@@ -2488,11 +2504,15 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 2150000
             }
           ]
         ],
-        "basis": "Lv.1 → 80"
+        "basis": "Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "ark": {
         "mats": [
@@ -2517,37 +2537,47 @@
             {
               "name": "나선형 선율 조각",
               "img": "/_blob/6000d6000bc5b7d95b358973510965cc",
-              "count": 11
+              "count": 14
             },
             {
               "name": "나선형 선율 소절",
               "img": "/_blob/4d96c1d741c61c3cf350402ceeeb619c",
-              "count": 15
+              "count": 18
             },
             {
               "name": "나선형 선율 합주",
               "img": "/_blob/6125c834356d2af0b31c6e63491a3277",
-              "count": 15
+              "count": 18
             }
           ],
           [
             {
-              "count": 11
+              "name": "잃어버린 속삭임",
+              "img": "/_blob/67e1a4192a6a8dd4e86298ce6202fdd9",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "모호한 속삭임",
+              "img": "/_blob/6eb3bd49942d0f28d03036ef4be95f01",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "모순된 속삭임",
+              "img": "/_blob/ab6af712887d336ae3908f0504f15e75",
+              "count": 18
             }
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.1 → 80"
+        "basis": "준비, 준비 Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "skill": {
         "mats": [
@@ -2593,6 +2623,8 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1748000
             }
           ]
@@ -3663,11 +3695,15 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 2150000
             }
           ]
         ],
-        "basis": "Lv.1 → 80"
+        "basis": "Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "ark": {
         "mats": [
@@ -3692,37 +3728,47 @@
             {
               "name": "무미 냉디저트",
               "img": "/_blob/cbed47dce8227acec2e252f95f329e46",
-              "count": 11
+              "count": 14
             },
             {
               "name": "오리지널 냉디저트",
               "img": "/_blob/e28dd3d3586d0e4465b6fef4bfb6c99a",
-              "count": 15
+              "count": 18
             },
             {
               "name": "스페셜 냉디저트",
               "img": "/_blob/52e83e59fc5a6152d08737d9e1ed1d0f",
-              "count": 15
+              "count": 18
             }
           ],
           [
             {
-              "count": 11
+              "name": "흐릿한 숫자 부호",
+              "img": "/_blob/436ca12322af574283b21bf0839b5ec8",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "미해독 숫자 부호",
+              "img": "/_blob/8462748c16fdcc2689eca7cdd92c6331",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "뒤틀린 숫자 부호",
+              "img": "/_blob/4ed48b828ade291384ebf05a187dbe01",
+              "count": 18
             }
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.1 → 80"
+        "basis": "착한 강아지의 여행 Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "skill": {
         "mats": [
@@ -3768,6 +3814,8 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1748000
             }
           ]
@@ -4833,11 +4881,15 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 2150000
             }
           ]
         ],
-        "basis": "Lv.1 → 80"
+        "basis": "Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "ark": {
         "mats": [
@@ -4862,37 +4914,47 @@
             {
               "name": "리퀴드 드림 샘플 키트",
               "img": "/_blob/9faebe36572d728ce801291649cc28ef",
-              "count": 11
+              "count": 14
             },
             {
               "name": "리퀴드 드림 여행 키트",
               "img": "/_blob/2b0e1ea5807f9e0c4d165b5d0c65e210",
-              "count": 15
+              "count": 18
             },
             {
               "name": "리퀴드 드림 캔",
               "img": "/_blob/1a7804a04d5cb5eb6ba6a01b630332ad",
-              "count": 15
+              "count": 18
             }
           ],
           [
             {
-              "count": 11
+              "name": "허황된 망상",
+              "img": "/_blob/f08d37fd064bb5c1e3708f3dd6343921",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "간절한 망상",
+              "img": "/_blob/e8ba49dc92247cd68ebe5aaf1222a561",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "초월적 망상",
+              "img": "/_blob/4e9d9691ba2e840d07ab6c16178a147e",
+              "count": 18
             }
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.1 → 80"
+        "basis": "암흑 청춘의 망상 Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "skill": {
         "mats": [
@@ -4938,6 +5000,8 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1748000
             }
           ]
@@ -6524,11 +6588,15 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 2150000
             }
           ]
         ],
-        "basis": "Lv.1 → 80"
+        "basis": "Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "ark": {
         "mats": [
@@ -6553,37 +6621,47 @@
             {
               "name": "철 사과씨",
               "img": "/_blob/59b70bc56b88468c02b3d4887d5f11c7",
-              "count": 11
+              "count": 14
             },
             {
               "name": "은 사과씨",
               "img": "/_blob/65feb81f7813d80140298634ea74a295",
-              "count": 15
+              "count": 18
             },
             {
               "name": "금 사과씨",
               "img": "/_blob/058fba27b3a6c19d1b8d2c6aba2543e4",
-              "count": 15
+              "count": 18
             }
           ],
           [
             {
-              "count": 11
+              "name": "잃어버린 속삭임",
+              "img": "/_blob/67e1a4192a6a8dd4e86298ce6202fdd9",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "모호한 속삭임",
+              "img": "/_blob/6eb3bd49942d0f28d03036ef4be95f01",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "모순된 속삭임",
+              "img": "/_blob/ab6af712887d336ae3908f0504f15e75",
+              "count": 18
             }
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.1 → 80"
+        "basis": "마지막 장미 Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "skill": {
         "mats": [
@@ -6629,6 +6707,8 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1748000
             }
           ]
@@ -7938,11 +8018,15 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 2150000
             }
           ]
         ],
-        "basis": "Lv.1 → 80"
+        "basis": "Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "ark": {
         "mats": [
@@ -7967,37 +8051,47 @@
             {
               "name": "무미 냉디저트",
               "img": "/_blob/cbed47dce8227acec2e252f95f329e46",
-              "count": 11
+              "count": 14
             },
             {
               "name": "오리지널 냉디저트",
               "img": "/_blob/e28dd3d3586d0e4465b6fef4bfb6c99a",
-              "count": 15
+              "count": 18
             },
             {
               "name": "스페셜 냉디저트",
               "img": "/_blob/52e83e59fc5a6152d08737d9e1ed1d0f",
-              "count": 15
+              "count": 18
             }
           ],
           [
             {
-              "count": 11
+              "name": "빛바랜 실루엣",
+              "img": "/_blob/9b05cfe79237fe813fa1aed9194bd106",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "초점 잃은 실루엣",
+              "img": "/_blob/aa884cf9fc49d7444ba53838071101c8",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "어두운 실루엣",
+              "img": "/_blob/5cdc2725d3c38a0a0b182846251248a7",
+              "count": 18
             }
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.1 → 80"
+        "basis": "영원한 왈츠 Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "skill": {
         "mats": [
@@ -8043,6 +8137,8 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1748000
             }
           ]
@@ -9263,11 +9359,15 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 2150000
             }
           ]
         ],
-        "basis": "Lv.1 → 80"
+        "basis": "Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "ark": {
         "mats": [
@@ -9292,37 +9392,47 @@
             {
               "name": "입문자 드라마 코어",
               "img": "/_blob/e650f135a56cfbe57bf4cf196116ec16",
-              "count": 11
+              "count": 14
             },
             {
               "name": "마스터 드라마 코어",
               "img": "/_blob/a93669335b44860a8a9804e64686c9b6",
-              "count": 15
+              "count": 18
             },
             {
               "name": "콜렉터 드라마 코어",
               "img": "/_blob/6ae7e4155825e97e284c93239c690a62",
-              "count": 15
+              "count": 18
             }
           ],
           [
             {
-              "count": 11
+              "name": "흐릿한 숫자 부호",
+              "img": "/_blob/436ca12322af574283b21bf0839b5ec8",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "미해독 숫자 부호",
+              "img": "/_blob/8462748c16fdcc2689eca7cdd92c6331",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "뒤틀린 숫자 부호",
+              "img": "/_blob/4ed48b828ade291384ebf05a187dbe01",
+              "count": 18
             }
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.1 → 80"
+        "basis": "동백꽃 모임 Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "skill": {
         "mats": [
@@ -9368,6 +9478,8 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1748000
             }
           ]
@@ -10474,11 +10586,15 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 2150000
             }
           ]
         ],
-        "basis": "Lv.1 → 80"
+        "basis": "Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "ark": {
         "mats": [
@@ -10503,37 +10619,47 @@
             {
               "name": "입문자 드라마 코어",
               "img": "/_blob/e650f135a56cfbe57bf4cf196116ec16",
-              "count": 11
+              "count": 14
             },
             {
               "name": "마스터 드라마 코어",
               "img": "/_blob/a93669335b44860a8a9804e64686c9b6",
-              "count": 15
+              "count": 18
             },
             {
               "name": "콜렉터 드라마 코어",
               "img": "/_blob/6ae7e4155825e97e284c93239c690a62",
-              "count": 15
+              "count": 18
             }
           ],
           [
             {
-              "count": 11
+              "name": "흐릿한 숫자 부호",
+              "img": "/_blob/436ca12322af574283b21bf0839b5ec8",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "미해독 숫자 부호",
+              "img": "/_blob/8462748c16fdcc2689eca7cdd92c6331",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "뒤틀린 숫자 부호",
+              "img": "/_blob/4ed48b828ade291384ebf05a187dbe01",
+              "count": 18
             }
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.1 → 80"
+        "basis": "현실 도피처 Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "skill": {
         "mats": [
@@ -10579,6 +10705,8 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1748000
             }
           ]
@@ -11744,11 +11872,15 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 2150000
             }
           ]
         ],
-        "basis": "Lv.1 → 80"
+        "basis": "Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "ark": {
         "mats": [
@@ -11773,37 +11905,47 @@
             {
               "name": "리퀴드 드림 샘플 키트",
               "img": "/_blob/9faebe36572d728ce801291649cc28ef",
-              "count": 11
+              "count": 14
             },
             {
               "name": "리퀴드 드림 여행 키트",
               "img": "/_blob/2b0e1ea5807f9e0c4d165b5d0c65e210",
-              "count": 15
+              "count": 18
             },
             {
               "name": "리퀴드 드림 캔",
               "img": "/_blob/1a7804a04d5cb5eb6ba6a01b630332ad",
-              "count": 15
+              "count": 18
             }
           ],
           [
             {
-              "count": 11
+              "name": "허황된 망상",
+              "img": "/_blob/f08d37fd064bb5c1e3708f3dd6343921",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "간절한 망상",
+              "img": "/_blob/e8ba49dc92247cd68ebe5aaf1222a561",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "초월적 망상",
+              "img": "/_blob/4e9d9691ba2e840d07ab6c16178a147e",
+              "count": 18
             }
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.1 → 80"
+        "basis": "염혼의 질주 Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "skill": {
         "mats": [
@@ -11849,6 +11991,8 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1748000
             }
           ]
@@ -13014,11 +13158,15 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 2150000
             }
           ]
         ],
-        "basis": "Lv.1 → 80"
+        "basis": "Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "ark": {
         "mats": [
@@ -13043,37 +13191,47 @@
             {
               "name": "리퀴드 드림 샘플 키트",
               "img": "/_blob/9faebe36572d728ce801291649cc28ef",
-              "count": 11
+              "count": 14
             },
             {
               "name": "리퀴드 드림 여행 키트",
               "img": "/_blob/2b0e1ea5807f9e0c4d165b5d0c65e210",
-              "count": 15
+              "count": 18
             },
             {
               "name": "리퀴드 드림 캔",
               "img": "/_blob/1a7804a04d5cb5eb6ba6a01b630332ad",
-              "count": 15
+              "count": 18
             }
           ],
           [
             {
-              "count": 11
+              "name": "잃어버린 속삭임",
+              "img": "/_blob/67e1a4192a6a8dd4e86298ce6202fdd9",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "모호한 속삭임",
+              "img": "/_blob/6eb3bd49942d0f28d03036ef4be95f01",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "모순된 속삭임",
+              "img": "/_blob/ab6af712887d336ae3908f0504f15e75",
+              "count": 18
             }
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.1 → 80"
+        "basis": "생각하는 고양이 Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "skill": {
         "mats": [
@@ -13119,6 +13277,8 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1748000
             }
           ]
@@ -14434,11 +14594,15 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 2150000
             }
           ]
         ],
-        "basis": "Lv.1 → 80"
+        "basis": "Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "ark": {
         "mats": [
@@ -14463,37 +14627,47 @@
             {
               "name": "입문자 드라마 코어",
               "img": "/_blob/e650f135a56cfbe57bf4cf196116ec16",
-              "count": 11
+              "count": 14
             },
             {
               "name": "마스터 드라마 코어",
               "img": "/_blob/a93669335b44860a8a9804e64686c9b6",
-              "count": 15
+              "count": 18
             },
             {
               "name": "콜렉터 드라마 코어",
               "img": "/_blob/6ae7e4155825e97e284c93239c690a62",
-              "count": 15
+              "count": 18
             }
           ],
           [
             {
-              "count": 11
+              "name": "잃어버린 속삭임",
+              "img": "/_blob/67e1a4192a6a8dd4e86298ce6202fdd9",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "모호한 속삭임",
+              "img": "/_blob/6eb3bd49942d0f28d03036ef4be95f01",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "모순된 속삭임",
+              "img": "/_blob/ab6af712887d336ae3908f0504f15e75",
+              "count": 18
             }
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.1 → 80"
+        "basis": "시간 밖으로의 행진 Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "skill": {
         "mats": [
@@ -14539,6 +14713,8 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1748000
             }
           ]
@@ -15498,11 +15674,15 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 2150000
             }
           ]
         ],
-        "basis": "Lv.1 → 80"
+        "basis": "Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "ark": {
         "mats": [
@@ -15542,22 +15722,32 @@
           ],
           [
             {
+              "name": "흐릿한 숫자 부호",
+              "img": "/_blob/436ca12322af574283b21bf0839b5ec8",
               "count": 11
             },
             {
+              "name": "미해독 숫자 부호",
+              "img": "/_blob/8462748c16fdcc2689eca7cdd92c6331",
               "count": 15
             },
             {
+              "name": "뒤틀린 숫자 부호",
+              "img": "/_blob/4ed48b828ade291384ebf05a187dbe01",
               "count": 15
             }
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.1 → 80"
+        "basis": "뒤틀린 도시의 부름 Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "skill": {
         "mats": [
@@ -15603,6 +15793,8 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1748000
             }
           ]
@@ -16643,11 +16835,15 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 2150000
             }
           ]
         ],
-        "basis": "Lv.1 → 80"
+        "basis": "Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "ark": {
         "mats": [
@@ -16687,22 +16883,32 @@
           ],
           [
             {
+              "name": "흐릿한 숫자 부호",
+              "img": "/_blob/436ca12322af574283b21bf0839b5ec8",
               "count": 11
             },
             {
+              "name": "미해독 숫자 부호",
+              "img": "/_blob/8462748c16fdcc2689eca7cdd92c6331",
               "count": 15
             },
             {
+              "name": "뒤틀린 숫자 부호",
+              "img": "/_blob/4ed48b828ade291384ebf05a187dbe01",
               "count": 15
             }
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.1 → 80"
+        "basis": "망할 인연 Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "skill": {
         "mats": [
@@ -16748,6 +16954,8 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1748000
             }
           ]
@@ -17944,11 +18152,15 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 2150000
             }
           ]
         ],
-        "basis": "Lv.1 → 80"
+        "basis": "Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "ark": {
         "mats": [
@@ -17973,37 +18185,47 @@
             {
               "name": "리퀴드 드림 샘플 키트",
               "img": "/_blob/9faebe36572d728ce801291649cc28ef",
-              "count": 11
+              "count": 14
             },
             {
               "name": "리퀴드 드림 여행 키트",
               "img": "/_blob/2b0e1ea5807f9e0c4d165b5d0c65e210",
-              "count": 15
+              "count": 18
             },
             {
               "name": "리퀴드 드림 캔",
               "img": "/_blob/1a7804a04d5cb5eb6ba6a01b630332ad",
-              "count": 15
+              "count": 18
             }
           ],
           [
             {
-              "count": 11
+              "name": "허황된 망상",
+              "img": "/_blob/f08d37fd064bb5c1e3708f3dd6343921",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "간절한 망상",
+              "img": "/_blob/e8ba49dc92247cd68ebe5aaf1222a561",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "초월적 망상",
+              "img": "/_blob/4e9d9691ba2e840d07ab6c16178a147e",
+              "count": 18
             }
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.1 → 80"
+        "basis": "광속의 솜뭉치 Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "skill": {
         "mats": [
@@ -18049,6 +18271,8 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1748000
             }
           ]
@@ -19089,11 +19313,15 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 2150000
             }
           ]
         ],
-        "basis": "Lv.1 → 80"
+        "basis": "Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "ark": {
         "mats": [
@@ -19118,37 +19346,47 @@
             {
               "name": "나선형 선율 조각",
               "img": "/_blob/6000d6000bc5b7d95b358973510965cc",
-              "count": 11
+              "count": 14
             },
             {
               "name": "나선형 선율 소절",
               "img": "/_blob/4d96c1d741c61c3cf350402ceeeb619c",
-              "count": 15
+              "count": 18
             },
             {
               "name": "나선형 선율 합주",
               "img": "/_blob/6125c834356d2af0b31c6e63491a3277",
-              "count": 15
+              "count": 18
             }
           ],
           [
             {
-              "count": 11
+              "name": "허황된 망상",
+              "img": "/_blob/f08d37fd064bb5c1e3708f3dd6343921",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "간절한 망상",
+              "img": "/_blob/e8ba49dc92247cd68ebe5aaf1222a561",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "초월적 망상",
+              "img": "/_blob/4e9d9691ba2e840d07ab6c16178a147e",
+              "count": 18
             }
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.1 → 80"
+        "basis": "기민의 솜뭉치 Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "skill": {
         "mats": [
@@ -19194,6 +19432,8 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1748000
             }
           ]
@@ -20233,11 +20473,15 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 2150000
             }
           ]
         ],
-        "basis": "Lv.1 → 80"
+        "basis": "Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "ark": {
         "mats": [
@@ -20262,37 +20506,47 @@
             {
               "name": "나선형 선율 조각",
               "img": "/_blob/6000d6000bc5b7d95b358973510965cc",
-              "count": 11
+              "count": 14
             },
             {
               "name": "나선형 선율 소절",
               "img": "/_blob/4d96c1d741c61c3cf350402ceeeb619c",
-              "count": 15
+              "count": 18
             },
             {
               "name": "나선형 선율 합주",
               "img": "/_blob/6125c834356d2af0b31c6e63491a3277",
-              "count": 15
+              "count": 18
             }
           ],
           [
             {
-              "count": 11
+              "name": "흐릿한 숫자 부호",
+              "img": "/_blob/436ca12322af574283b21bf0839b5ec8",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "미해독 숫자 부호",
+              "img": "/_blob/8462748c16fdcc2689eca7cdd92c6331",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "뒤틀린 숫자 부호",
+              "img": "/_blob/4ed48b828ade291384ebf05a187dbe01",
+              "count": 18
             }
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.1 → 80"
+        "basis": "폭발 현장 Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "skill": {
         "mats": [
@@ -20338,6 +20592,8 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1748000
             }
           ]
@@ -21547,11 +21803,15 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 2150000
             }
           ]
         ],
-        "basis": "Lv.1 → 80"
+        "basis": "Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "skill": {
         "mats": [
@@ -21597,6 +21857,8 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1748000
             }
           ]
@@ -21651,33 +21913,49 @@
           ],
           [
             {
-              "count": 11
+              "name": "무미 냉디저트",
+              "img": "/_blob/cbed47dce8227acec2e252f95f329e46",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "오리지널 냉디저트",
+              "img": "/_blob/e28dd3d3586d0e4465b6fef4bfb6c99a",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "스페셜 냉디저트",
+              "img": "/_blob/52e83e59fc5a6152d08737d9e1ed1d0f",
+              "count": 18
             }
           ],
           [
             {
-              "count": 11
+              "name": "허황된 망상",
+              "img": "/_blob/f08d37fd064bb5c1e3708f3dd6343921",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "간절한 망상",
+              "img": "/_blob/e8ba49dc92247cd68ebe5aaf1222a561",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "초월적 망상",
+              "img": "/_blob/4e9d9691ba2e840d07ab6c16178a147e",
+              "count": 18
             }
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.1 → 80"
+        "basis": "만인의 갈망 Lv.1 → 80",
+        "min": 1,
+        "max": 80
       }
     }
   },
@@ -23122,11 +23400,15 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 2150000
             }
           ]
         ],
-        "basis": "Lv.1 → 80"
+        "basis": "Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "skill": {
         "mats": [
@@ -23172,6 +23454,8 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1748000
             }
           ]
@@ -23228,33 +23512,49 @@
           ],
           [
             {
-              "count": 11
+              "name": "입문자 드라마 코어",
+              "img": "/_blob/e650f135a56cfbe57bf4cf196116ec16",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "마스터 드라마 코어",
+              "img": "/_blob/a93669335b44860a8a9804e64686c9b6",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "콜렉터 드라마 코어",
+              "img": "/_blob/6ae7e4155825e97e284c93239c690a62",
+              "count": 18
             }
           ],
           [
             {
-              "count": 11
+              "name": "잃어버린 속삭임",
+              "img": "/_blob/67e1a4192a6a8dd4e86298ce6202fdd9",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "모호한 속삭임",
+              "img": "/_blob/6eb3bd49942d0f28d03036ef4be95f01",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "모순된 속삭임",
+              "img": "/_blob/ab6af712887d336ae3908f0504f15e75",
+              "count": 18
             }
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.1 → 80"
+        "basis": "홍염의 신기루 Lv.1 → 80",
+        "min": 1,
+        "max": 80
       }
     }
   },
@@ -24692,11 +24992,15 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 2150000
             }
           ]
         ],
-        "basis": "Lv.1 → 80"
+        "basis": "Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "skill": {
         "mats": [
@@ -24742,6 +25046,8 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1748000
             }
           ]
@@ -24794,33 +25100,49 @@
           ],
           [
             {
-              "count": 11
+              "name": "철 사과씨",
+              "img": "/_blob/59b70bc56b88468c02b3d4887d5f11c7",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "은 사과씨",
+              "img": "/_blob/65feb81f7813d80140298634ea74a295",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "금 사과씨",
+              "img": "/_blob/058fba27b3a6c19d1b8d2c6aba2543e4",
+              "count": 18
             }
           ],
           [
             {
-              "count": 11
+              "name": "빛바랜 실루엣",
+              "img": "/_blob/9b05cfe79237fe813fa1aed9194bd106",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "초점 잃은 실루엣",
+              "img": "/_blob/aa884cf9fc49d7444ba53838071101c8",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "어두운 실루엣",
+              "img": "/_blob/5cdc2725d3c38a0a0b182846251248a7",
+              "count": 18
             }
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.1 → 80"
+        "basis": "금기의 문 Lv.1 → 80",
+        "min": 1,
+        "max": 80
       }
     }
   },
@@ -26320,11 +26642,15 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 2150000
             }
           ]
         ],
-        "basis": "Lv.1 → 80"
+        "basis": "Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "skill": {
         "mats": [
@@ -26370,6 +26696,8 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1748000
             }
           ]
@@ -26424,33 +26752,49 @@
           ],
           [
             {
-              "count": 11
+              "name": "나선형 선율 조각",
+              "img": "/_blob/6000d6000bc5b7d95b358973510965cc",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "나선형 선율 소절",
+              "img": "/_blob/4d96c1d741c61c3cf350402ceeeb619c",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "나선형 선율 합주",
+              "img": "/_blob/6125c834356d2af0b31c6e63491a3277",
+              "count": 18
             }
           ],
           [
             {
-              "count": 11
+              "name": "빛바랜 실루엣",
+              "img": "/_blob/9b05cfe79237fe813fa1aed9194bd106",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "초점 잃은 실루엣",
+              "img": "/_blob/aa884cf9fc49d7444ba53838071101c8",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "어두운 실루엣",
+              "img": "/_blob/5cdc2725d3c38a0a0b182846251248a7",
+              "count": 18
             }
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.1 → 80"
+        "basis": "연결음이 흐르는 동안 Lv.1 → 80",
+        "min": 1,
+        "max": 80
       }
     }
   },
@@ -27637,7 +27981,7 @@
         "ver": "1.5",
         "date": "2026-12-01"
       },
-      "position": "상속 메인딜, 뚜따이형",
+      "position": "상속 메인딜",
       "city": {
         "hl": "음악 연주",
         "lines": [
@@ -27746,11 +28090,15 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 2150000
             }
           ]
         ],
-        "basis": "Lv.1 → 80"
+        "basis": "Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "skill": {
         "mats": [
@@ -27796,6 +28144,8 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1748000
             }
           ]
@@ -27851,33 +28201,49 @@
           ],
           [
             {
-              "count": 11
+              "name": "입문자 드라마 코어",
+              "img": "/_blob/e650f135a56cfbe57bf4cf196116ec16",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "마스터 드라마 코어",
+              "img": "/_blob/a93669335b44860a8a9804e64686c9b6",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "콜렉터 드라마 코어",
+              "img": "/_blob/6ae7e4155825e97e284c93239c690a62",
+              "count": 18
             }
           ],
           [
             {
-              "count": 11
+              "name": "허황된 망상",
+              "img": "/_blob/f08d37fd064bb5c1e3708f3dd6343921",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "간절한 망상",
+              "img": "/_blob/e8ba49dc92247cd68ebe5aaf1222a561",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "초월적 망상",
+              "img": "/_blob/4e9d9691ba2e840d07ab6c16178a147e",
+              "count": 18
             }
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.1 → 80"
+        "basis": "달의 대척점 Lv.1 → 80",
+        "min": 1,
+        "max": 80
       }
     }
   },
@@ -29357,11 +29723,15 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 2150000
             }
           ]
         ],
-        "basis": "Lv.1 → 80"
+        "basis": "Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "skill": {
         "mats": [
@@ -29407,6 +29777,8 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1748000
             }
           ]
@@ -29461,33 +29833,49 @@
           ],
           [
             {
-              "count": 11
+              "name": "무미 냉디저트",
+              "img": "/_blob/cbed47dce8227acec2e252f95f329e46",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "오리지널 냉디저트",
+              "img": "/_blob/e28dd3d3586d0e4465b6fef4bfb6c99a",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "스페셜 냉디저트",
+              "img": "/_blob/52e83e59fc5a6152d08737d9e1ed1d0f",
+              "count": 18
             }
           ],
           [
             {
-              "count": 11
+              "name": "흐릿한 숫자 부호",
+              "img": "/_blob/436ca12322af574283b21bf0839b5ec8",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "미해독 숫자 부호",
+              "img": "/_blob/8462748c16fdcc2689eca7cdd92c6331",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "뒤틀린 숫자 부호",
+              "img": "/_blob/4ed48b828ade291384ebf05a187dbe01",
+              "count": 18
             }
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.1 → 80"
+        "basis": "죄와 벌 Lv.1 → 80",
+        "min": 1,
+        "max": 80
       }
     }
   },
@@ -30966,11 +31354,15 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 2150000
             }
           ]
         ],
-        "basis": "Lv.1 → 80"
+        "basis": "Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "skill": {
         "mats": [
@@ -31016,6 +31408,8 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1748000
             }
           ]
@@ -31070,33 +31464,49 @@
           ],
           [
             {
-              "count": 11
+              "name": "나선형 선율 조각",
+              "img": "/_blob/6000d6000bc5b7d95b358973510965cc",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "나선형 선율 소절",
+              "img": "/_blob/4d96c1d741c61c3cf350402ceeeb619c",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "나선형 선율 합주",
+              "img": "/_blob/6125c834356d2af0b31c6e63491a3277",
+              "count": 18
             }
           ],
           [
             {
-              "count": 11
+              "name": "흐릿한 숫자 부호",
+              "img": "/_blob/436ca12322af574283b21bf0839b5ec8",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "미해독 숫자 부호",
+              "img": "/_blob/8462748c16fdcc2689eca7cdd92c6331",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "뒤틀린 숫자 부호",
+              "img": "/_blob/4ed48b828ade291384ebf05a187dbe01",
+              "count": 18
             }
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.1 → 80"
+        "basis": "심장을 좀먹는 칼 Lv.1 → 80",
+        "min": 1,
+        "max": 80
       }
     }
   },
@@ -32440,11 +32850,15 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 2150000
             }
           ]
         ],
-        "basis": "Lv.1 → 80"
+        "basis": "Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "skill": {
         "mats": [
@@ -32490,6 +32904,8 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1748000
             }
           ]
@@ -32545,33 +32961,49 @@
           ],
           [
             {
-              "count": 11
+              "name": "리퀴드 드림 샘플 키트",
+              "img": "/_blob/9faebe36572d728ce801291649cc28ef",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "리퀴드 드림 여행 키트",
+              "img": "/_blob/2b0e1ea5807f9e0c4d165b5d0c65e210",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "리퀴드 드림 캔",
+              "img": "/_blob/1a7804a04d5cb5eb6ba6a01b630332ad",
+              "count": 18
             }
           ],
           [
             {
-              "count": 11
+              "name": "잃어버린 속삭임",
+              "img": "/_blob/67e1a4192a6a8dd4e86298ce6202fdd9",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "모호한 속삭임",
+              "img": "/_blob/6eb3bd49942d0f28d03036ef4be95f01",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "모순된 속삭임",
+              "img": "/_blob/ab6af712887d336ae3908f0504f15e75",
+              "count": 18
             }
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.1 → 80"
+        "basis": "원행자의 목소리 Lv.1 → 80",
+        "min": 1,
+        "max": 80
       }
     }
   },
@@ -33410,11 +33842,15 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 2150000
             }
           ]
         ],
-        "basis": "Lv.1 → 80"
+        "basis": "Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "ark": {
         "mats": [
@@ -33439,37 +33875,47 @@
             {
               "name": "철 사과씨",
               "img": "/_blob/59b70bc56b88468c02b3d4887d5f11c7",
-              "count": 11
+              "count": 14
             },
             {
               "name": "은 사과씨",
               "img": "/_blob/65feb81f7813d80140298634ea74a295",
-              "count": 15
+              "count": 18
             },
             {
               "name": "금 사과씨",
               "img": "/_blob/058fba27b3a6c19d1b8d2c6aba2543e4",
-              "count": 15
+              "count": 18
             }
           ],
           [
             {
-              "count": 11
+              "name": "흐릿한 숫자 부호",
+              "img": "/_blob/436ca12322af574283b21bf0839b5ec8",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "미해독 숫자 부호",
+              "img": "/_blob/8462748c16fdcc2689eca7cdd92c6331",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "뒤틀린 숫자 부호",
+              "img": "/_blob/4ed48b828ade291384ebf05a187dbe01",
+              "count": 18
             }
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.1 → 80"
+        "basis": "불굴의 솜뭉치 Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "skill": {
         "mats": [
@@ -33516,6 +33962,8 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1778000
             }
           ]
@@ -34484,11 +34932,15 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 2150000
             }
           ]
         ],
-        "basis": "Lv.1 → 80"
+        "basis": "Lv.1 → 80",
+        "min": 1,
+        "max": 80
       },
       "skill": {
         "mats": [
@@ -34534,6 +34986,8 @@
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1748000
             }
           ]
@@ -34589,33 +35043,49 @@
           ],
           [
             {
-              "count": 11
+              "name": "리퀴드 드림 샘플 키트",
+              "img": "/_blob/9faebe36572d728ce801291649cc28ef",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "리퀴드 드림 여행 키트",
+              "img": "/_blob/2b0e1ea5807f9e0c4d165b5d0c65e210",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "리퀴드 드림 캔",
+              "img": "/_blob/1a7804a04d5cb5eb6ba6a01b630332ad",
+              "count": 18
             }
           ],
           [
             {
-              "count": 11
+              "name": "흐릿한 숫자 부호",
+              "img": "/_blob/436ca12322af574283b21bf0839b5ec8",
+              "count": 14
             },
             {
-              "count": 15
+              "name": "미해독 숫자 부호",
+              "img": "/_blob/8462748c16fdcc2689eca7cdd92c6331",
+              "count": 18
             },
             {
-              "count": 15
+              "name": "뒤틀린 숫자 부호",
+              "img": "/_blob/4ed48b828ade291384ebf05a187dbe01",
+              "count": 18
             }
           ],
           [
             {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
               "count": 1431000
             }
           ]
         ],
-        "basis": "아크 Lv.1 → 80"
+        "basis": "점선 너머 Lv.1 → 80",
+        "min": 1,
+        "max": 80
       }
     }
   }

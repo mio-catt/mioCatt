@@ -163,6 +163,17 @@ class Growth(unittest.TestCase):
         self.assertEqual(go('Lv.1 → 80'), [])
         for bad in ('', '  ', None, 5, ['x']): self.assertTrue(go(bad), bad)
 
+    def test_level_range_must_be_ordered_ints(self):
+        def go(tab, t):
+            out = {'err': [], 'warn': [], 'info': [], 'stat': {}}
+            mc.check_growth({'a': {'name': 'A', 'growth': {tab: t}}}, out); return out['err']
+        for tab in ('level', 'ark'):
+            self.assertEqual(go(tab, {'min': 1, 'max': 80, 'mats': [[{}]]}), [])
+            self.assertEqual(go(tab, {'max': 80}), [], 'min 은 생략하면 1')
+            self.assertEqual(go(tab, {'min': 1, 'max': 80, 'rec': 60}), [])
+            for bad in ({'min': 80, 'max': 1}, {'min': 5, 'max': 5}, {'min': 0, 'max': 80}, {'min': 1, 'max': '80'}, {'min': 1, 'max': True}, {'min': 1.5, 'max': 80}, {'min': 1}, {'min': 1, 'max': 80, 'rec': 99}, {'min': 1, 'max': 80, 'rec': 'x'}):
+                self.assertTrue(go(tab, bad), bad)
+
     def test_console_stat_lists(self):
         def go(c):
             out = {'err': [], 'warn': [], 'info': [], 'stat': {}}

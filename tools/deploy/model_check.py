@@ -206,6 +206,14 @@ def _check_console_stats(cid, t, out):
         if not isinstance(v, list) or not v or not all(_txt(x) for x in v): out['err'].append('%s: growth.console.%s 는 빈 글이 없는 문자열 목록이어야 해요(%r)' % (cid, k, v))
 
 
+def _check_level_range(cid, tab, t, out):
+    """레벨·아크 탭의 구간(min·max) — 현재/목표 레벨 조절이 이 범위로 움직여요. 둘 다 정수(불리언 제외)이고 min < max, rec 가 있으면 그 사이."""
+    lo, hi, rec = t.get('min', 1), t.get('max'), t.get('rec')
+    isint = lambda v: isinstance(v, int) and not isinstance(v, bool)
+    if not (isint(lo) and isint(hi) and 1 <= lo < hi): out['err'].append('%s: growth.%s.min·max 는 1 ≤ min < max 인 정수여야 해요(min=%r, max=%r)' % (cid, tab, lo, hi)); return
+    if rec is not None and not (isint(rec) and lo <= rec <= hi): out['err'].append('%s: growth.%s.rec 는 min~max 사이 정수여야 해요(%r)' % (cid, tab, rec))
+
+
 def check_growth(data, out):
     st = {'chars': 0, 'zero': 0, 'missing': 0, 'filled': 0}
     for cid, c in data.items():
@@ -217,6 +225,7 @@ def check_growth(data, out):
             if isinstance(t, dict) and 'mats' in t: _check_mats(cid, tab, t['mats'], out)
             if isinstance(t, dict) and 'basis' in t and not _txt(t['basis']): out['err'].append('%s: growth.%s.basis 는 비어 있지 않은 글이어야 해요(%r)' % (cid, tab, t['basis']))
             if tab in ('level', 'skill') and isinstance(t, dict): _check_family_row(cid, tab, t.get('mats'), c, out)
+            if tab in ('level', 'ark') and isinstance(t, dict) and ('min' in t or 'max' in t): _check_level_range(cid, tab, t, out)
             if tab == 'console' and isinstance(t, dict): _check_console_stats(cid, t, out)
             if not isinstance(t, dict) or 'cost' not in t: continue
             cost = t['cost']
