@@ -119,7 +119,9 @@
   function synHtml(cart, syn) {
     syn = syn || (CART_FX[cart] && CART_FX[cart].syn);
     if (!syn || !syn.label || !Array.isArray(syn.shapes) || !syn.shapes.every(function (sh) { return Array.isArray(sh) && sh.length && sh.every(function (rw) { return typeof rw === 'string' && rw.length; }); })) return '<div class="syn-h"><b>조합 시너지</b><span>아직 공개되지 않았어요</span></div>';
-    return '<div class="syn-h"><b>조합 시너지</b><span>' + esc(syn.label) + '</span></div><div class="syn-shapes">' + syn.shapes.map(function (sh) { return pieceGrid(sh.map(function (rw) { return rw.replace(/1/g, '1'); }), 11, 'sm'); }).join('') + '</div>';
+    // 게임 화면처럼 「코인(동그란 테두리) + 필요한 드라이브 모양들」 한 줄. 동그란 테두리는 코인에만 두고 블록 모양에는 두지 않아요
+    var f = CART_FX[cart], coin = f && f.coin ? '<span class="syn-coin" aria-hidden="true"><img src="' + esc(fxCoin(f.coin)) + '" alt="" loading="lazy" decoding="async"></span><b class="syn-plus" aria-hidden="true">+</b>' : '';
+    return '<div class="syn-h"><b>조합 시너지</b><span>' + esc(syn.label) + '</span></div><div class="syn-row">' + coin + '<div class="syn-shapes">' + syn.shapes.map(function (sh) { return pieceGrid(sh.map(function (rw) { return rw.replace(/1/g, '1'); }), 11, 'sm'); }).join('') + '</div></div>';
   }
   function layOk(l) { // 추천 배치 한 줄: 1~9칸의 같은 너비 문자열 행(. 장착 불가 · g 그 외 블록 · 숫자 시너지 블록)만 인정
     var r = l && l.rows; if (!Array.isArray(r) || !r.length || r.length > 9 || typeof r[0] !== 'string') return false;

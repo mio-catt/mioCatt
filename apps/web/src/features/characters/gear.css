@@ -97,6 +97,13 @@
 .fx-hd b { font-size: .98rem; word-break: keep-all; }
 .fx-coin { flex: none; width: 56px; height: 56px; margin: -8px; object-fit: contain; } /* 코인 그림은 가장자리 여백이 있는 투명 그림(256px 안에 코인이 약 71%) — 눈에 보이는 코인이 40px 이 되게 키우고 여백은 음수 마진으로 되돌려요 */
 .fx-set .syn-h { margin-top: 10px; }
+/* 조합 시너지 한 줄: 동그란 테두리 안의 코인 + 필요한 드라이브 모양(테두리 없음) */
+.syn-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.syn-row .syn-shapes { flex: 1 1 auto; min-width: 0; align-items: center; gap: 12px; }
+.syn-coin { position: relative; flex: none; box-sizing: border-box; width: 46px; height: 46px; overflow: hidden; border-radius: 50%; border: 2px solid #e0991f; background: #2b2218; box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .35), 0 1px 3px rgba(40, 24, 8, .25); }
+/* 코인 그림은 가장자리 여백이 커서(256px 안에 코인 약 71%, 중심이 왼쪽 위로 6·2px 치우침) 128% 로 키우고 그만큼 되돌려 테두리 한가운데 놓아요 */
+.syn-coin img { position: absolute; left: 50%; top: 50%; display: block; width: 128%; height: 128%; max-width: none; object-fit: contain; transform: translate(-47.7%, -49.2%); }
+.syn-plus { flex: none; font-size: 1.35rem; font-weight: 900; line-height: 1; color: #e0991f; }
 :root[data-theme="dark"] .fx-ln dt { background: #3a4156; color: #e8ecf5; }
 :root[data-theme="dark"] .fx-ln dd { color: #d6dbe7; }
 :root[data-theme="dark"] .fx-all { background: #1b2030; border-color: #343c4e; }
