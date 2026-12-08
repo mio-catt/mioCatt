@@ -80,3 +80,19 @@ test('아크 효과 글: 효과 이름 머리글·수치 강조·보조 괄호·
   assert.equal(g.arkRich('이름 괄호가 없는 설명'), '<p class="ak-l">이름 괄호가 없는 설명</p>');
   assert.equal(g.arkRich('「이름만」'), '<p class="ak-hd"><span class="ak-k">효과</span><b>이름만</b></p>', '이름만 있으면 머리글만');
 });
+
+test('아크 능력치 줄(arkStats) — 이름은 옅게·값은 굵게, 없으면 아무것도 안 그려요', () => {
+  const g = load({});
+  assert.equal(g.arkStats(undefined), '');
+  assert.equal(g.arkStats([]), '');
+  assert.equal(g.arkStats(['', '  ']), '');
+  const html = g.arkStats(['공격력 512', '공격력 27.50%', '붕괴 강도 120', 'HP 25.00%']);
+  assert.match(html, /^<p class="ak-st"><span class="ak-k">능력치<\/span>/);
+  assert.match(html, /<em>공격력<\/em> <b>512<\/b>/);
+  assert.match(html, /<em>공격력<\/em> <b>27\.50%<\/b>/);
+  assert.match(html, /<em>붕괴 강도<\/em> <b>120<\/b>/, '이름에 띄어쓰기가 있어도 끝의 숫자만 값');
+  assert.equal((html.match(/class="ak-sv"/g) || []).length, 4);
+  assert.match(g.arkStats(['<img src=x>']), /&#60;img src=x&#62;/, '숫자가 없는 글도 이스케이프');
+  const card = g.gearNew('ark', '아크', { items: [{ name: '광폭의 솜뭉치', stats: ['공격력 512'] }] }, { id: 'p17' });
+  assert.match(card, /class="ak-st"/, '글이 없어도 능력치만 있으면 칸을 그려요');
+});

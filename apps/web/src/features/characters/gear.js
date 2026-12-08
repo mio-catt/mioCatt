@@ -113,13 +113,22 @@
     }).join('');
     return head + body;
   }
+  // 아크 기본 능력치 줄(`stats: ["공격력 512", "공격력 27.50%"]`) — "이름 값" 꼴 문자열을 이름은 옅게·값은 굵게 칩으로 보여요
+  function arkStats(st) {
+    var arr = (Array.isArray(st) ? st : []).map(function (t) { return String(t == null ? '' : t).trim(); }).filter(Boolean);
+    if (!arr.length) return '';
+    return '<p class="ak-st"><span class="ak-k">능력치</span>' + arr.map(function (t) {
+      var m = /^(.*\S)\s+(\d[\d,]*(?:\.\d+)?%?)$/.exec(t);
+      return '<span class="ak-sv">' + (m ? '<em>' + esc(m[1]) + '</em> <b>' + esc(m[2]) + '</b>' : '<b>' + esc(t) + '</b>') + '</span>';
+    }).join('') + '</p>';
+  }
   function gearNew(kind, title, d, c) {
     var out = '<h3>' + title + '</h3><div class="media-body gr-body">';
     if (kind === 'ark') {
       out += '<div class="gr-list">' + (Array.isArray(d.items) ? d.items : []).filter(function (x) { return x && typeof x === 'object'; }).map(function (x) {
         var tr = x.tier ? String(x.tier) : '';
         return '<div class="gr-card' + (x.own ? ' own' : ' common') + '"><div class="ark-row">' + arkIcon(x.name) + '<div class="ark-main"><div class="gr-ch">' + (tr ? '<span class="gr-tier t-' + esc(tr.charAt(0)) + '">' + esc(tr) + '</span>' : '') + arkTypeIcon(x.name) + '<b>' + esc(x.name || '') + '</b>' + (x.rank ? '<span class="gr-rank" title="아카라이브 추천 순위">추천 ' + x.rank + '순위</span>' : '') + '</div>' +
-          ((x.text || x.flavor) ? '<div class="ark-tx">' + arkRich(x.text) + (x.flavor ? '<p class="ark-flv">' + esc(x.flavor) + '</p>' : '') + '</div>' : '') + '</div><span class="ark-tags">' + (x.own ? '<span class="gr-own" title="이 캐릭터 전용 아크">★ 전용</span>' : (x.pct ? '<span class="gr-pct" title="전용 아크 대비 효율">' + esc(x.pct) + '</span>' : '') + '<span class="gr-com">공용·대체</span>') + '</span></div></div>';
+          ((x.text || x.flavor || (Array.isArray(x.stats) && x.stats.length)) ? '<div class="ark-tx">' + arkStats(x.stats) + arkRich(x.text) + (x.flavor ? '<p class="ark-flv">' + esc(x.flavor) + '</p>' : '') + '</div>' : '') + '</div><span class="ark-tags">' + (x.own ? '<span class="gr-own" title="이 캐릭터 전용 아크">★ 전용</span>' : (x.pct ? '<span class="gr-pct" title="전용 아크 대비 효율">' + esc(x.pct) + '</span>' : '') + '<span class="gr-com">공용·대체</span>') + '</span></div></div>';
       }).join('') + '</div>' + ((Array.isArray(d.items) ? d.items : []).some(function (x) { return x && x.pct; }) ? '<p class="gr-note">전용 아크 = 100% 기준 · 수치가 확인된 대체 아크만 효율순으로 표기</p>' : '');
     } else {
       out += consoleGrid(c);

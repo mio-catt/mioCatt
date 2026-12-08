@@ -25,6 +25,8 @@
 .gr-card .ark-tx .ak-hd{margin:0 0 7px;display:flex;align-items:center;gap:8px;line-height:1.3}
 .gr-card .ark-tx .ak-hd b{font-size:1.02rem;font-weight:800;letter-spacing:-.02em;color:var(--ak-hi)}
 .gr-card .ark-tx .ak-k{font-size:.68rem;font-weight:700;letter-spacing:0;padding:2px 8px;border-radius:999px;background:var(--ak-chip);color:var(--ak-mu)}
+.gr-card .ark-tx .ak-st{margin:0 0 9px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;line-height:1.4;font-size:.86rem}
+.gr-card .ark-tx .ak-sv{white-space:nowrap}.gr-card .ark-tx .ak-sv em{font-style:normal;color:var(--ak-mu)}.gr-card .ark-tx .ak-sv b{font-weight:800;color:var(--ak-hi);font-variant-numeric:tabular-nums}
 .gr-card .ark-tx .ak-v{font-weight:800;color:var(--ak-hi);font-variant-numeric:tabular-nums}
 .gr-card .ark-tx .ak-t{font-weight:600;color:var(--ak-hi)}
 .gr-card .ark-tx .ak-mx{font-size:.78em;letter-spacing:0;color:var(--ak-mu)}
