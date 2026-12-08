@@ -2828,8 +2828,11 @@ input, select, textarea { font-size: max(16px, 1em); }
     var g = c.growth && typeof c.growth === 'object' ? c.growth : null;
     if (!g && Array.isArray(c.materials) && c.materials.some(function (x) { return x && Array.isArray(x.items) && x.items.length; })) return matsLegacy(c);
     var out = '<h3>육성 재료</h3><div class="media-body">' + gdHtml(c) + '<div class="sk-tabs gw-tabs" role="tablist" aria-label="육성 항목">' + GW_TABS.map(function (t) { return '<button type="button" role="tab" class="' + (t[0] === gwTab ? 'on' : '') + '" data-gw="' + t[0] + '" aria-selected="' + (t[0] === gwTab) + '">' + t[1] + '</button>'; }).join('') + '</div>';
-    GW_TABS.forEach(function (t) { out += '<div class="gw-pn" data-gwp="' + t[0] + '" role="tabpanel"' + (t[0] === gwTab ? '' : ' hidden') + '>' + gwPanel(t[0], g && g[t[0]]) + '</div>'; });
-    return out + (g && g.level && g.ark && g.skill && g.console ? '' : '<p class="gw-note">아직 정리 중인 항목은 임시 아이콘으로 표시돼요.</p>') + '</div>'; // 네 탭 자료가 모두 있어야 안내를 감춰요(일부 탭만 채워진 growth 도 흔해요)
+    var pans = '';
+    GW_TABS.forEach(function (t) { pans += '<div class="gw-pn" data-gwp="' + t[0] + '" role="tabpanel"' + (t[0] === gwTab ? '' : ' hidden') + '>' + gwPanel(t[0], g && g[t[0]]) + '</div>'; });
+    // 안내는 실제로 임시 칸(임시 아이콘·'준비 중' 글줄)이 하나라도 그려졌을 때만 — 탭마다 일부만 채워진 growth 도 흔해서 '자료가 있나'로는 가를 수 없어요(잠금 칸 아이콘은 일부러 그린 것이라 뺀다)
+    var pend = /class="gw-ic[^"]* ph"|<li class="ph"/.test(pans.replace(/<li class="lk"[\s\S]*?<\/li>/g, ''));
+    return out + pans + (pend ? '<p class="gw-note">아직 정리 중인 항목은 임시 아이콘으로 표시돼요.</p>' : '') + '</div>';
   }
   function matsUpdate(c) { var b = $('mats'); if (!b) return; if (!c || GW.id !== c.id) GW.st = {}; GW.id = c ? c.id : null; GW.c = c || null; b.hidden = !c; b.innerHTML = c ? matsHtml(c) : ''; }
   function gwRedraw(k) { var d = $('mats').querySelector('[data-gwp="' + k + '"]'), g = GW.c && GW.c.growth; if (d && g) d.innerHTML = gwPanel(k, g[k]); }

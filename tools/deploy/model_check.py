@@ -180,6 +180,14 @@ def _check_mats(cid, tab, mats, out):
             if n is not None and (isinstance(n, bool) or not isinstance(n, int) or n < 0): out['err'].append('%s.count 가 0 이상 정수가 아니에요 %r' % (at, n))
 
 
+def _check_console_stats(cid, t, out):
+    """growth.console.main / .sub — 콘솔 탭의 '메인·서브 속성 스탯 추천' 글줄. 빈 글줄 없이 문자열 목록이어야 해요."""
+    for k in ('main', 'sub'):
+        if k not in t: continue
+        v = t[k]
+        if not isinstance(v, list) or not v or not all(_txt(x) for x in v): out['err'].append('%s: growth.console.%s 는 빈 글이 없는 문자열 목록이어야 해요(%r)' % (cid, k, v))
+
+
 def check_growth(data, out):
     st = {'chars': 0, 'zero': 0, 'missing': 0, 'filled': 0}
     for cid, c in data.items():
@@ -189,6 +197,7 @@ def check_growth(data, out):
         st['chars'] += 1
         for tab, t in g.items():
             if isinstance(t, dict) and 'mats' in t: _check_mats(cid, tab, t['mats'], out)
+            if tab == 'console' and isinstance(t, dict): _check_console_stats(cid, t, out)
             if not isinstance(t, dict) or 'cost' not in t: continue
             cost = t['cost']
             if not isinstance(cost, list): out['err'].append('%s: growth.%s.cost 가 배열이 아니에요' % (cid, tab)); continue

@@ -35,10 +35,30 @@ test('growth 가 일부 탭만 채워져도 다른 탭은 예전처럼 임시 �
   assert.match(h, /아직 정리 중인 항목은 임시 아이콘으로 표시돼요/);
 });
 
-test('네 탭 자료가 모두 있으면 임시 아이콘 안내를 감춘다', () => {
-  const t = { min: 1, max: 2, cost: [[{ id: 'x', name: '재료', count: 1 }]] };
-  const h = ctx.matsHtml({ id: 'p10', name: '치즈', growth: { level: t, ark: t, skill: SKILL, console: {} } });
-  assert.doesNotMatch(h, /아직 정리 중인 항목은 임시 아이콘/);
+test('임시 칸이 하나도 안 그려질 만큼 모든 칸이 채워졌을 때만 임시 아이콘 안내를 감춘다', () => {
+  const im = ID('z'), cell = { name: '재료', img: im }, t = { min: 1, max: 2, cost: [[{ id: 'x', name: '재료', img: im, count: 1 }]] };
+  const full = {
+    level: t,
+    ark: Object.assign({ img: im, picks: [{ name: '아크', img: im }] }, t),
+    skill: { nodes: [1, 2, 3, 4].map(() => ({ name: 'n', img: im, lv: '1/10' })), locked: '돌파 레벨 4', mats: [[cell]] },
+    console: { now: { name: '세트', imgs: [im] }, rec: { name: '세트', imgs: [im] }, main: ['치명 피해'], sub: ['공격력 %'] },
+  };
+  assert.doesNotMatch(ctx.matsHtml({ id: 'p10', name: '치즈', growth: full }), /아직 정리 중인 항목은 임시 아이콘/);
+  // 잠금 칸 아이콘은 일부러 그린 것 — 안내를 띄우는 근거가 아니다(위 fixture 에도 들어 있다)
+  assert.match(ctx.matsHtml({ id: 'p10', name: '치즈', growth: full }), /class="gw-ic lg ph"/);
+  // 네 탭에 자료가 있어도 일부 칸이 비어 있으면 안내는 남는다
+  const part = { level: { mats: [[{}]] }, ark: { mats: [[{}]] }, skill: SKILL, console: { main: ['치명 피해'], sub: ['공격력 %'] } };
+  assert.match(ctx.matsHtml({ id: 'p10', name: '치즈', growth: part }), /아직 정리 중인 항목은 임시 아이콘/);
+});
+
+test('콘솔 탭: 메인·서브 속성 스탯 추천은 growth.console.main / .sub 글줄 그대로 그린다(없으면 준비 중 칸)', () => {
+  const h = ctx.matsHtml({ id: 'p14', name: '민트', growth: { console: { main: ['령속성 이능력 피해 증강', '치명 피해'], sub: ['치명 확률, 치명 피해', '피해 증가', '공격력 %'] } } });
+  const p = panel(h, 'console');
+  assert.ok(p.includes('<li><i aria-hidden="true"></i>령속성 이능력 피해 증강</li>') && p.includes('<li><i aria-hidden="true"></i>치명 피해</li>'));
+  for (const n of ['치명 확률, 치명 피해', '피해 증가', '공격력 %']) assert.ok(p.includes('<li><i aria-hidden="true"></i>' + n + '</li>'), n);
+  assert.equal((p.match(/<li class="ph">/g) || []).length, 0, '자료가 있는 두 칸에는 준비 중이 없다');
+  const e = panel(ctx.matsHtml({ id: 'p25', name: '우미츠키', growth: { skill: SKILL } }), 'console');
+  assert.equal((e.match(/<li class="ph">/g) || []).length, 4 + 6, '자료가 없으면 메인 4칸·서브 6칸이 준비 중');
 });
 
 test('이미지 주소가 안전하지 않으면(http://) 그리지 않고 임시 아이콘으로 둔다', () => {

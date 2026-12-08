@@ -142,6 +142,14 @@ class Growth(unittest.TestCase):
         for bad in ([], 'x', [[]], [{}], [['x']], [[{'name': ' '}]], [[{'img': 'http://x/a.png'}]], [[{'img': '/_blob/zz'}]], [[{'count': -1}]], [[{'count': True}]]):
             self.assertTrue(self.mats(bad)['err'], bad)
 
+    def test_console_stat_lists(self):
+        def go(c):
+            out = {'err': [], 'warn': [], 'info': [], 'stat': {}}
+            mc.check_growth({'a': {'name': 'A', 'growth': {'console': c}}}, out); return out
+        self.assertEqual(go({'main': ['령속성 이능력 피해 증강', '치명 피해'], 'sub': ['치명 확률, 치명 피해', '피해 증가']})['err'], [])
+        for bad in ({'main': []}, {'main': 'x'}, {'sub': ['']}, {'sub': [' ']}, {'main': [1]}, {'sub': None}):
+            self.assertTrue(go(bad)['err'], bad)
+
 
 class GrowthGuide(unittest.TestCase):
     """CAT-02: 원작자 카드를 옮긴 육성 가이드 — 출처·적용 버전이 없거나 표가 어긋난 칸은 오류"""
