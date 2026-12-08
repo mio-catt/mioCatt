@@ -31,7 +31,8 @@
 .mats .gw-it .gw-ic.ph { width: 100%; max-width: 44px; height: auto; aspect-ratio: 1; }
 .mats .gw-it b { font-size: .84rem; font-weight: 800; color: #292d36; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .mats .gw-it small { font-size: .68rem; font-weight: 600; line-height: 1.25; color: #566072; text-align: center; word-break: keep-all; overflow-wrap: break-word; }
-.mats .gw-pk { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .mats .gw-pk li { display: flex; align-items: center; gap: 10px; } .mats .gw-pk b { display: block; font-size: .92rem; color: #292d36; } .mats .gw-pk em { font-style: normal; font-size: .7rem; font-weight: 800; padding: 1px 8px; border-radius: 999px; background: #2a2b30; color: #f2c75c; }
+.mats .gw-pk { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .mats .gw-pk li { display: flex; align-items: center; gap: 10px; } .mats .gw-pk img.gw-ic.ark, :root[data-theme="dark"] .mats .gw-pk img.gw-ic.ark { width: 64px; height: 64px; border-radius: 0; background: none; } /* 아크 그림은 투명 배경 카드형이라 칸 바탕 없이 크게 */
+.mats .gw-pk b { display: block; font-size: .92rem; color: #292d36; } .mats .gw-pk em { font-style: normal; font-size: .7rem; font-weight: 800; padding: 1px 8px; border-radius: 999px; background: #2a2b30; color: #f2c75c; }
 .mats .gw-nd { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-start; } .mats .gw-nd li { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; } .mats .gw-nd small { font-size: .74rem; font-weight: 700; color: #292d36; } .mats .gw-nd li.lk { margin-left: 8px; padding-left: 14px; border-left: 2px solid #cdd1d9; }
 /* 이능력 강화: 스킬 아이콘은 스킬 탭처럼 어두운 원 안에 74% 크기로, 오른쪽에는 패시브 스킬 */
 .mats .gw-nd .gw-ic { border-radius: 50%; } .mats .gw-nd img.gw-ic { padding: 7px; background: #2a2b30; } :root[data-theme="dark"] .mats .gw-nd img.gw-ic { background: #343b4d; }

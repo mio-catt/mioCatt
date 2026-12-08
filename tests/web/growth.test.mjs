@@ -268,6 +268,33 @@ test('레벨 탭(calc): 이름·아이콘은 mats 그대로, 수량은 최대 �
   assert.ok(ctx.gwCost(level, { known: true, min: 1, max: 80, cur: 1, tgt: 45 }, ctx.gwDef([3, 1, 3, 1])).includes('gw-hint'), '단위 사이(1→45)는 추정 안내');
 });
 
+test('아크 추천: arkInfo 의 전용 아크·대체 아크를 번들 아크 그림(ARKI)과 함께 보여준다 — 전용이 없으면 추천 1·2순위, 자료가 없으면 임시 아이콘', () => {
+  ctx.ARKI = { '광속의 솜뭉치': 'data:image/webp;base64,AAAA', '정화 개시': 'data:image/webp;base64,BBBB', '마지막 장미': 'data:image/webp;base64,CCCC' };
+  const ark = { min: 1, max: 80, mats: [[{}]] };
+  const pk = (info, g) => panel(ctx.matsHtml({ id: 'p98', name: '시험', arkInfo: info, growth: { ark: g || ark } }), 'ark').split('<ul class="gw-pk">')[1].split('</ul>')[0];
+  // 전용(own)이 있으면 [전용 아크 · 대체 아크(전용 다음 첫 아크, 효율이 있으면 같이)]
+  let h = pk({ items: [{ name: '마지막 장미', own: true }, { name: '광속의 솜뭉치', pct: '82.2%' }, { name: '정화 개시' }] });
+  assert.ok(h.includes('<b>마지막 장미</b><em>전용 아크</em>') && h.includes('<b>광속의 솜뭉치</b><em>대체 아크 · 전용 대비 82.2%</em>'));
+  assert.ok(h.includes('src="data:image/webp;base64,CCCC"') && h.includes('src="data:image/webp;base64,AAAA"') && !h.includes('BBBB'), '아크 이름으로 찾은 그림');
+  assert.equal((h.match(/<li>/g) || []).length, 2, '두 칸');
+  // 전용이 없으면 추천 1·2순위
+  h = pk({ items: [{ name: '광속의 솜뭉치', rank: 1 }, { name: '정화 개시', rank: 2 }] });
+  assert.ok(h.includes('<b>광속의 솜뭉치</b><em>추천 1순위</em>') && h.includes('<b>정화 개시</b><em>추천 2순위</em>') && !h.includes('전용 아크'));
+  // 아크가 하나뿐이면 둘째 칸은 임시 아이콘, 자료가 없으면 두 칸 모두 임시 아이콘 + '준비 중'
+  h = pk({ items: [{ name: '정화 개시', own: true }] });
+  assert.ok(h.includes('<b>정화 개시</b><em>전용 아크</em>') && h.includes('<b>준비 중</b>') && (h.match(/class="gw-ic ph lg"/g) || []).length === 1, '그림이 없는 아크는 임시 아이콘');
+  h = pk(undefined);
+  assert.equal((h.match(/<b>준비 중<\/b>/g) || []).length, 2);
+  assert.equal((h.match(/class="gw-ic ph lg"/g) || []).length, 2);
+  // 이름이 ARKI 에 없으면 임시 아이콘, 모양이 이상한 arkInfo 는 무시
+  assert.ok(pk({ items: [{ name: '없는 아크', own: true }] }).includes('class="gw-ic ph lg"'));
+  assert.equal((pk({ items: 'x' }).match(/<b>준비 중<\/b>/g) || []).length, 2);
+  // growth.ark.picks 를 직접 적으면 그 값이 우선(img 가 있으면 그 그림)
+  h = pk({ items: [{ name: '마지막 장미', own: true }] }, { ...ark, picks: [{ name: '직접', img: ID('z'), tag: '내 추천' }] });
+  assert.ok(h.includes('<b>직접</b><em>내 추천</em>') && h.includes(ID('z')) && !h.includes('마지막 장미'));
+  delete ctx.ARKI;
+});
+
 test('필요한 재료 색 구분: 레벨·아크 탭은 레벨업(경험치)·돌파(드롭·돌파)·코인 타일 색 + 색 설명, 이능력·콘솔 탭은 색 구분이 없다', () => {
   const cell = (n, i) => ({ name: n, img: ID(i) });
   const grid = [[cell('라이징', 'a'), cell('베테랑', 'b'), cell('특급', 'c')], [cell('보스', 'd')], [cell('빛바랜', 'e'), cell('초점', 'f'), cell('어두운', 'g')], [cell('코인', 'h')]];

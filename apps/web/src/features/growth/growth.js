@@ -2,7 +2,7 @@
   // (원작자 카드를 옮긴 '육성 가이드'는 별도 필드 growthGuide — guide.js. 이 파일은 그 위에 붙여 그리기만 해요)
   // 데이터(선택): growth = {
   //   level: { min:1, max:80, calc:'char', cost:[ 1→2 레벨에 드는 재료[], 2→3 …], mats:[ [ {name,img,count}, … ], … ] },
-  //   ark:   { min:1, max:80, calc:'ark-s', picks:[ {name,img,tag:'시스템 추천'} ], cost:[…], mats:[…] },
+  //   ark:   { min:1, max:80, calc:'ark-s', picks:[ {name,img,tag} ], cost:[…], mats:[…] },  // picks 를 안 적으면 아크 추천 2칸은 그 캐릭터의 arkInfo 에서 — 전용 아크(own)·대체 아크, 전용이 없으면 추천 1·2순위 — 이름으로 찾은 아크 그림(ARKI)과 함께 보여줘요
   //   skill: { nodes:[ {name,img,lv:'1/10'} ], locked:'돌파 레벨 4', mats:[…] },  // 아이콘 아래 글은 lv(있으면) → 스킬 이름. nodes 를 안 적으면 그 캐릭터의 skillIcons(normal·bile·ult·support)·skills 이름으로 4칸을 원형으로 채우고, 오른쪽에는 passives 의 이름·skillIcons.ps0/ps1 아이콘을 보여줘요(passives 가 없으면 잠금 칸)
   //   console: { rec:{name, imgs:[…]}, main:['공격력%',…], sub:['치명 확률',…], mats:[…] }
   // }
@@ -87,12 +87,22 @@
     var ic = gwObj(c && c.skillIcons), ps = Array.isArray(c && c.passives) ? c.passives : [];
     return ps.map(function (p, i) { return p && typeof p === 'object' ? { name: String(p.name || '패시브'), img: ic['ps' + i] || '' } : null; }).filter(Boolean);
   }
+  function gwArkPicks(c) { // 아크 추천 2칸 — 그 캐릭터의 arkInfo.items(추천 순위순)에서: 전용 아크(own)가 있으면 [전용 아크 · 대체 아크(전용 다음 첫 아크)], 없으면 [추천 1순위 · 추천 2순위]. 자료가 없는 칸은 {} (임시 아이콘 · '준비 중')
+    var it = c && c.arkInfo && Array.isArray(c.arkInfo.items) ? c.arkInfo.items.filter(function (x) { return x && typeof x === 'object' && x.name; }) : [];
+    var own = it.filter(function (x) { return x.own; })[0], rest = it.filter(function (x) { return x !== own; });
+    var two = own ? [[own, '전용 아크'], [rest[0], '대체 아크']] : [[rest[0], '추천 1순위'], [rest[1], '추천 2순위']];
+    return two.map(function (a) { var x = a[0]; return x ? { name: String(x.name), tag: a[1] + (a[1] === '대체 아크' && x.pct ? ' · 전용 대비 ' + x.pct : '') } : {}; });
+  }
+  function gwArkIc(x) { // 아크 그림: 칸에 img 가 있으면 그것, 없으면 아크 이름으로 찾은 번들 아이콘(ARKI), 그것도 없으면 임시 아이콘
+    var u = x.img ? safeUrl(x.img) : '', k = String(x.name || '').replace(/[「」]/g, '').trim(), b = !u && typeof ARKI !== 'undefined' && ARKI && Object.prototype.hasOwnProperty.call(ARKI, k) ? ARKI[k] : '';
+    return b ? '<img class="gw-ic lg ark" src="' + esc(b) + '" alt="" loading="lazy" decoding="async">' : gwIc(x.img, ' lg');
+  }
   function gwPanel(k, g, c) {
     g = g || {};
     if (k === 'level') return gwCw(k, g);
     if (k === 'ark') {
-      var pk = Array.isArray(g.picks) && g.picks.length ? g.picks : [{}, {}];
-      return '<div class="gw-card"><h4>아크 추천</h4><ul class="gw-pk">' + pk.map(function (x) { x = x || {}; return '<li>' + gwIc(x.img, ' lg') + '<span><b>' + esc(String(x.name || '준비 중')) + '</b>' + (x.tag ? '<em>' + esc(String(x.tag)) + '</em>' : '') + '</span></li>'; }).join('') + '</ul></div>' + gwCw(k, g);
+      var pk = Array.isArray(g.picks) && g.picks.length ? g.picks : gwArkPicks(c);
+      return '<div class="gw-card"><h4>아크 추천</h4><ul class="gw-pk">' + pk.map(function (x) { x = x || {}; return '<li>' + gwArkIc(x) + '<span><b>' + esc(String(x.name || '준비 중')) + '</b>' + (x.tag ? '<em>' + esc(String(x.tag)) + '</em>' : '') + '</span></li>'; }).join('') + '</ul></div>' + gwCw(k, g);
     }
     if (k === 'skill') {
       var nd = Array.isArray(g.nodes) && g.nodes.length ? g.nodes : gwSkillNodes(c), pv = gwPassives(c);
