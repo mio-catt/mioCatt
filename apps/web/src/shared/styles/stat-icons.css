@@ -1,0 +1,8 @@
+/* 육성 탭 콘솔 '스탯 추천' 줄 앞 라벨(shared/stat-icons.js): 검은 동그라미 안에 흰색 능력치 아이콘.
+   아이콘이 없는 이름(속성 이능력 피해 증강 · 통용 피해 증강 등)은 같은 크기 동그라미 안에 작은 마름모를 넣어 줄 모양과 글자 위치를 맞춰요. */
+.mats .gw-st .st-b, .mats .gw-st i { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #2a2b30; transform: none; }
+.mats .gw-st .st-ic { display: block; width: 17px; height: 17px; object-fit: contain; }
+.mats .gw-st i::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: #fff; transform: rotate(45deg); }
+:root[data-theme="dark"] .mats .gw-st .st-b, :root[data-theme="dark"] .mats .gw-st i { background: #0c0f16; box-shadow: inset 0 0 0 1.5px #5fd4e0; }
+:root[data-theme="dark"] .mats .gw-st i::before { background: #5fd4e0; }
+@media (max-width: 700px) { .mats .gw-st .st-b, .mats .gw-st i { width: 22px; height: 22px; } .mats .gw-st .st-ic { width: 15px; height: 15px; } }

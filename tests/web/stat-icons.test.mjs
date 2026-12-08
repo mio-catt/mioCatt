@@ -1,0 +1,56 @@
+// 능력치 아이콘(shared/stat-icons.js) + 육성 탭 콘솔 '스탯 추천' 줄의 검은 동그라미 라벨 — 화면 없이 해당 코드만 실행해요.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync, existsSync } from 'node:fs';
+import vm from 'node:vm';
+
+const rd = p => readFileSync(new URL('../../apps/web/src/' + p, import.meta.url), 'utf8');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const safeUrl = u => (typeof u === 'string' && /^(https:\/\/|\/_blob\/|assets\/)/.test(u) ? u : '');
+const stub = { addEventListener() {}, querySelector() { return null; }, querySelectorAll() { return []; } };
+function load(extra) {
+  const ctx = { esc, safeUrl, $: () => stub, Array, String, Object, RegExp, Math, Number, parseInt, isFinite, isNaN, JSON, ...extra };
+  vm.createContext(ctx);
+  for (const f of ['shared/stat-icons.js', 'features/growth/calculator.js', 'features/growth/guide.js', 'features/growth/materials-legacy.js', 'features/growth/growth.js']) vm.runInContext(rd(f), ctx);
+  return ctx;
+}
+const IDS = { atk: '6a6721b7cacf0e008b36f7504f9e8dba', crit: '97bb26bea1421bb19d1f39b757a56edc', critdmg: '81c2bd38e880830650d2dbb0f284bf1c', hp: 'a78cbd740aaaf1dd5533d2bd061d2e14', def: '9a21f1365faabca1365a8ffd5e8630af', brk: '93010a2b262172253326beb9b298ab4d', energy: '92ec76b6b1e8e77d8d6186300d854466' };
+
+test('이름 → 아이콘: 7종(공격력·치명 확률·치명 피해·HP·방어력·붕괴 강도·에너지 충전 효율), 끝의 % 와 띄어쓰기는 무시', () => {
+  const g = load();
+  const want = { '공격력': IDS.atk, '공격력%': IDS.atk, '공격력 %': IDS.atk, '치명 확률': IDS.crit, '치명 피해': IDS.critdmg, 'HP': IDS.hp, 'HP%': IDS.hp, '방어력': IDS.def, '방어력%': IDS.def, '붕괴 강도': IDS.brk, '에너지 충전 효율': IDS.energy };
+  for (const [k, v] of Object.entries(want)) assert.equal(g.statIcId(k), v, k);
+  for (const k of ['상속성 이능력 피해 증강', '통용 피해 증강', '치료 보너스', '치명 확률, 치명 피해', '', null, 'constructor']) assert.equal(g.statIcId(k), '', String(k));
+});
+
+test('그림 파일 7개가 character-site/assets 에 있다', () => {
+  for (const id of Object.values(IDS)) assert.ok(existsSync(new URL('../../character-site/assets/' + id + '.webp', import.meta.url)), id);
+});
+
+test('그림 주소: 정적 사이트는 assets/<id>.webp, 아티팩트는 /_blob/<id>', () => {
+  assert.match(load({ isStaticMode: true }).statIcHtml('치명 피해'), new RegExp('src="assets/' + IDS.critdmg + '\\.webp"'));
+  assert.match(load({ isStaticMode: false }).statIcHtml('치명 피해'), new RegExp('src="/_blob/' + IDS.critdmg + '"'));
+  assert.match(load().statIcHtml('치명 피해'), new RegExp('src="/_blob/' + IDS.critdmg + '"'), 'isStaticMode 가 없으면 아티팩트 쪽');
+  assert.equal(load().statIcHtml('통용 피해 증강'), '');
+});
+
+test('육성 탭 콘솔 스탯 추천: 아이콘이 있는 줄은 검은 동그라미 라벨(.st-b) 안에 아이콘, 없는 줄·준비 중 칸은 마름모 라벨(<i>)', () => {
+  const g = load();
+  const h = g.matsHtml({ id: 'p14', name: '민트', growth: { console: { main: ['령속성 이능력 피해 증강', '치명 피해'], sub: ['치명 확률', '공격력%', '통용 피해 증강'] } } });
+  const p = h.split('data-gwp="console"')[1];
+  const badge = id => '<span class="st-b" aria-hidden="true"><img class="st-ic" src="/_blob/' + id + '" alt="" width="20" height="20" decoding="async"></span>';
+  assert.ok(p.includes('<li>' + badge(IDS.critdmg) + '치명 피해</li>'));
+  assert.ok(p.includes('<li>' + badge(IDS.crit) + '치명 확률</li>'));
+  assert.ok(p.includes('<li>' + badge(IDS.atk) + '공격력%</li>'));
+  assert.ok(p.includes('<li><i aria-hidden="true"></i>령속성 이능력 피해 증강</li>'));
+  assert.ok(p.includes('<li><i aria-hidden="true"></i>통용 피해 증강</li>'));
+  const e = g.matsHtml({ id: 'p25', name: '우미츠키', growth: { skill: { mats: [[{}]] } } }).split('data-gwp="console"')[1];
+  assert.equal((e.match(/<li class="ph"><i aria-hidden="true"><\/i>준비 중<\/li>/g) || []).length, 4 + 6, '자료가 없으면 준비 중 칸은 아이콘 없이 마름모 라벨');
+});
+
+test('조각·빌드 목록: 스크립트는 growth.js 보다 앞, CSS 가 있다', () => {
+  const m = JSON.parse(rd('../manifest.json')).parts;
+  assert.ok(m.includes('src/shared/stat-icons.js') && m.includes('src/shared/styles/stat-icons.css'));
+  assert.ok(m.indexOf('src/shared/stat-icons.js') < m.indexOf('src/features/growth/growth.js'));
+  assert.ok(m.indexOf('src/shared/styles/stat-icons.css') > m.indexOf('src/features/growth/growth.css'), '육성 탭 CSS 뒤에 와야 덮어써요');
+});

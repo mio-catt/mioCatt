@@ -1843,6 +1843,14 @@ input, select, textarea { font-size: max(16px, 1em); }
 
 :root[data-theme="dark"] .cg-cap b small, :root[data-theme="dark"] .cg-cap small { color: #bcc3d3; }
 :root[data-theme="dark"] .gal-chip.zero i { color: #a9b8d6; }
+/* 육성 탭 콘솔 '스탯 추천' 줄 앞 라벨(shared/stat-icons.js): 검은 동그라미 안에 흰색 능력치 아이콘.
+   아이콘이 없는 이름(속성 이능력 피해 증강 · 통용 피해 증강 등)은 같은 크기 동그라미 안에 작은 마름모를 넣어 줄 모양과 글자 위치를 맞춰요. */
+.mats .gw-st .st-b, .mats .gw-st i { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #2a2b30; transform: none; }
+.mats .gw-st .st-ic { display: block; width: 17px; height: 17px; object-fit: contain; }
+.mats .gw-st i::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: #fff; transform: rotate(45deg); }
+:root[data-theme="dark"] .mats .gw-st .st-b, :root[data-theme="dark"] .mats .gw-st i { background: #0c0f16; box-shadow: inset 0 0 0 1.5px #5fd4e0; }
+:root[data-theme="dark"] .mats .gw-st i::before { background: #5fd4e0; }
+@media (max-width: 700px) { .mats .gw-st .st-b, .mats .gw-st i { width: 22px; height: 22px; } .mats .gw-st .st-ic { width: 15px; height: 15px; } }
 /* 하단 제작자 표시(푸터). 홈 화면(#home)에서는 router-data.js 가 숨기고, 홈 하단에는 한 줄 크레딧(.home-credit)만 보여요 */
 /* 내용이 짧은 화면(NAPS 등)에서도 푸터가 화면 맨 아래에 붙도록 body 를 세로 flex 로 둬요 */
 body { display: flex; flex-direction: column; min-height: 100vh;
@@ -2429,6 +2437,27 @@ body > #site-main { flex: 1 0 auto; }
   var ARKI = {"폭발 현장": "assets/inline/3fa61c3279d69071485f.webp", "동백꽃 모임": "assets/inline/fad4be8fd723b1a0e7ee.webp", "생각하는 고양이": "assets/inline/a11dd4f0e98949f29f16.webp", "휴일": "assets/inline/73efe7ed760c09454cb4.webp", "영원한 왈츠": "assets/inline/8eefcba8d552674b4ee1.webp", "용맹의 솜뭉치": "assets/inline/903d22a61640f03587de.webp", "광폭의 솜뭉치": "assets/inline/320114fb05fcbbfe1295.webp", "기민의 솜뭉치": "assets/inline/0ab4a6fda7e8293b4dc5.webp", "광속의 솜뭉치": "assets/inline/01faed13878abdec2e16.webp", "불굴의 솜뭉치": "assets/inline/8ccc55ee296c5f12ba6c.webp", "착한 강아지의 여행": "assets/inline/d6f1cfd9b66b5376f56b.webp", "헤테로의 안녕": "assets/inline/7485464ba414b7886fe5.webp", "시간 밖으로의 행진": "assets/inline/a9a68944f2ad098942e9.webp", "백만불짜리 미소": "assets/inline/e3e25d98ce58bde3c0cd.webp", "염혼의 질주": "assets/inline/903e68e3161e33fa691f.webp", "준비, 준비": "assets/inline/6d21d7d01752c72d68f8.webp", "현실 도피처": "assets/inline/f30bb93673bad5c00ccb.webp", "마지막 장미": "assets/inline/a3982f1bccae8a4790a9.webp", "세상을 뒤흔든 비": "assets/inline/56f56631fac6016b75fc.webp", "암흑 청춘의 망상": "assets/inline/4af203302f7dc0f8e6c9.webp", "때는 온다": "assets/inline/805a1482150792da8fc4.webp", "입에 쓴 약이 몸에 좋다": "assets/inline/202430b23026148f8a6c.webp", "뒤틀린 도시의 부름": "assets/inline/2ee5ccbec0de1cd21ef2.webp", "정화 개시": "assets/inline/48a1d113b548a64b0d69.webp", "화려한 조명 속 광란의 파티": "assets/inline/a2add586e483149225da.webp", "망할 인연": "assets/inline/0dc2d25d145abcc8bd70.webp", "발도": "assets/inline/afb9a0b2250fbbd95b53.webp", "물망산": "assets/inline/6a4f899e45bfaebdb972.webp", "말하기 어려운 마음": "assets/inline/b607ad685e782a5353b4.webp", "오라오라!": "assets/inline/dea96c2e70ab14c34371.webp", "빛나는 나날": "assets/inline/3f4b6157cfbacf4b273e.webp", "머리 조심": "assets/inline/fda85f06c9ba0b7511f4.webp", "만인의 갈망": "assets/inline/52c4c88c555760066adc.webp", "홍염의 신기루": "assets/inline/e281c8b2ca74ce6c383c.webp", "금기의 문": "assets/inline/c57655bf4aee75a011f7.webp", "심장을 좀먹는 칼": "assets/inline/70e08fa5028ba2ff4250.webp", "원행자의 목소리": "assets/inline/e4d813cc02e809c9103b.webp", "죄와 벌": "assets/inline/bfd0dad4432eff484ede.webp", "달의 대척점": "assets/inline/a810fd9680d5f89ca884.webp", "연결음이 흐르는 동안": "assets/inline/23e56f6a702bce2a2d0e.webp", "점선 너머": "assets/inline/716764d1bbdd94bc0610.webp", "위험한 게임": "assets/inline/dd4df746a2c4389f175a.webp", "광란의 전자음악": "assets/inline/9c6e8328881830fff2a3.webp", "미소 천사": "assets/inline/e4d813cc02e809c9103b.webp", "영감 배틀로얄": "assets/inline/334b38da8789638c6731.webp", "은하의 찰나": "assets/inline/43581d6e75fec4425153.webp", "가면 뒤의 눈물": "assets/inline/0d70c8fa9b6080d082cc.webp", "성공을 향한 첫 걸음": "assets/inline/81cff25caab94226d572.webp", "시간 도둑": "assets/inline/c1c1a2547f93bf7297f2.webp", "봄을 심는 바보": "assets/inline/7243c8dde0741149319d.webp", "고래의 노래": "assets/inline/bf6a4fc12e807a7d4331.webp", "잊힌 자": "assets/inline/c8944552d70696bbbc91.webp", "우리.": "assets/inline/123eee57820cea3bfc96.webp"};
   var ARKTY = {"고체":"assets/inline/2135233da08a39f78a2c.png","액체":"assets/inline/65d8c06b275fd04283b7.png","기체":"assets/inline/787d87c486cec416722e.png","결합":"assets/inline/96ec2c628cb6b275cc9e.png","플라스마":"assets/inline/aa745fd0ffbc2f45cc89.png"};
   var ARKT = {"폭발 현장": "고체", "동백꽃 모임": "결합", "생각하는 고양이": "기체", "휴일": "고체", "영원한 왈츠": "결합", "용맹의 솜뭉치": "고체", "광폭의 솜뭉치": "결합", "기민의 솜뭉치": "기체", "광속의 솜뭉치": "액체", "불굴의 솜뭉치": "플라스마", "착한 강아지의 여행": "기체", "헤테로의 안녕": "고체", "시간 밖으로의 행진": "고체", "백만불짜리 미소": "고체", "염혼의 질주": "플라스마", "준비, 준비": "플라스마", "현실 도피처": "고체", "마지막 장미": "액체", "세상을 뒤흔든 비": "고체", "암흑 청춘의 망상": "액체", "때는 온다": "결합", "입에 쓴 약이 몸에 좋다": "결합", "뒤틀린 도시의 부름": "액체", "정화 개시": "액체", "화려한 조명 속 광란의 파티": "기체", "망할 인연": "결합", "발도": "플라스마", "물망산": "결합", "말하기 어려운 마음": "기체", "오라오라!": "플라스마", "빛나는 나날": "액체", "머리 조심": "기체", "만인의 갈망": "결합", "홍염의 신기루": "결합", "금기의 문": "액체", "심장을 좀먹는 칼": "기체", "원행자의 목소리": "플라스마", "죄와 벌": "기체", "달의 대척점": "액체", "연결음이 흐르는 동안": "고체", "점선 너머": "플라스마", "위험한 게임": "결합", "광란의 전자음악": "액체", "미소 천사": "플라스마", "영감 배틀로얄": "액체", "은하의 찰나": "플라스마", "가면 뒤의 눈물": "기체", "성공을 향한 첫 걸음": "고체", "시간 도둑": "고체", "봄을 심는 바보": "결합", "고래의 노래": "플라스마", "잊힌 자": "고체", "우리.": "플라스마"};
+// 능력치 이름 → 아이콘(게임 화면의 흰색 그림). 아크 카드의 '능력치' 줄 · 육성 탭 콘솔 '스탯 추천' 줄에서 이름 앞에 붙여요.
+// 그림 파일: 정적 사이트는 assets/<id>.webp, 아티팩트는 /_blob/<id> (데이터가 아니라 코드 쪽 그림이라 두 주소를 여기서 골라요).
+// 아이콘이 없는 이름(속성 이능력 피해 증강 · 통용 피해 증강 · 치료 보너스 등)은 빈 문자열을 돌려줘서 호출한 쪽이 기존 모양을 그대로 써요.
+var STAT_IC = {
+  '공격력': '6a6721b7cacf0e008b36f7504f9e8dba',
+  '치명 확률': '97bb26bea1421bb19d1f39b757a56edc',
+  '치명 피해': '81c2bd38e880830650d2dbb0f284bf1c',
+  'HP': 'a78cbd740aaaf1dd5533d2bd061d2e14',
+  '방어력': '9a21f1365faabca1365a8ffd5e8630af',
+  '붕괴 강도': '93010a2b262172253326beb9b298ab4d',
+  '에너지 충전 효율': '92ec76b6b1e8e77d8d6186300d854466'
+};
+function statIcId(label) {   // '공격력%' · 'HP%' 처럼 끝의 %는 떼고 찾아요
+  var k = String(label == null ? '' : label).replace(/\s+/g, ' ').replace(/\s*%$/, '').trim();
+  return Object.prototype.hasOwnProperty.call(STAT_IC, k) ? STAT_IC[k] : '';
+}
+function statIcHtml(label) {
+  var id = statIcId(label); if (!id) return '';
+  var st = typeof isStaticMode !== 'undefined' && isStaticMode;
+  return '<img class="st-ic" src="' + (st ? 'assets/' + id + '.webp' : '/_blob/' + id) + '" alt="" width="20" height="20" decoding="async">';
+}
   function arkKey(nm) { return String(nm || '').replace(/[「」]/g, '').trim(); }
   function arkTypeIcon(nm) { var t = ARKT[arkKey(nm)]; return t && ARKTY[t] ? '<img class="ark-ty" src="' + ARKTY[t] + '" alt="' + t + '" title="' + t + '">' : ''; }
   function arkIcon(nm) { var u = ARKI[String(nm || '').replace(/[「」]/g, '').trim()]; return u ? '<div class="ark-box"><img class="ark-ic" src="' + u + '" alt="" loading="lazy"></div>' : ''; }
@@ -3008,9 +3037,10 @@ body > #site-main { flex: 1 0 auto; }
     }).join('') + '</ul></div>';
   }
   function gwDef(sizes, kinds) { var d = sizes.map(function (n) { var r = []; for (var i = 0; i < n; i++) r.push({}); return r; }); if (kinds) d.kinds = true; return d; } // kinds: 묶음마다 레벨업/돌파/코인 색을 입혀요(레벨·아크 탭)
+  // 스탯 추천 줄 앞 라벨: 아이콘이 있는 줄은 검은 동그라미 안에 아이콘, 없는 줄은 같은 크기 동그라미 안에 작은 마름모(shared/stat-icons.js · stat-icons.css)
   function gwList(h, arr, n) {
     var a = Array.isArray(arr) && arr.length ? arr : null, items = a || (function () { var r = []; for (var i = 0; i < n; i++) r.push(''); return r; })();
-    return '<div class="gw-card"><h4>' + h + '</h4><ul class="gw-st">' + items.map(function (t) { return '<li' + (t ? '' : ' class="ph"') + '><i aria-hidden="true"></i>' + (t ? esc(String(t)) : '준비 중') + '</li>'; }).join('') + '</ul></div>';
+    return '<div class="gw-card"><h4>' + h + '</h4><ul class="gw-st">' + items.map(function (t) { var ic = t && typeof statIcHtml === 'function' ? statIcHtml(t) : ''; return '<li' + (t ? '' : ' class="ph"') + '>' + (ic ? '<span class="st-b" aria-hidden="true">' + ic + '</span>' : '<i aria-hidden="true"></i>') + (t ? esc(String(t)) : '준비 중') + '</li>'; }).join('') + '</ul></div>';
   }
   var GW = { id: null, c: null };
   function gwFull(g) { return gwClamp(g, { cur: g.min, tgt: g.max }); } // 레벨·아크 탭은 최대 레벨까지(min → max) 드는 재료만 보여줘요 — 레벨을 고르는 버튼·입력·슬라이더는 없어요

@@ -38,9 +38,10 @@
     }).join('') + '</ul></div>';
   }
   function gwDef(sizes, kinds) { var d = sizes.map(function (n) { var r = []; for (var i = 0; i < n; i++) r.push({}); return r; }); if (kinds) d.kinds = true; return d; } // kinds: 묶음마다 레벨업/돌파/코인 색을 입혀요(레벨·아크 탭)
+  // 스탯 추천 줄 앞 라벨: 아이콘이 있는 줄은 검은 동그라미 안에 아이콘, 없는 줄은 같은 크기 동그라미 안에 작은 마름모(shared/stat-icons.js · stat-icons.css)
   function gwList(h, arr, n) {
     var a = Array.isArray(arr) && arr.length ? arr : null, items = a || (function () { var r = []; for (var i = 0; i < n; i++) r.push(''); return r; })();
-    return '<div class="gw-card"><h4>' + h + '</h4><ul class="gw-st">' + items.map(function (t) { return '<li' + (t ? '' : ' class="ph"') + '><i aria-hidden="true"></i>' + (t ? esc(String(t)) : '준비 중') + '</li>'; }).join('') + '</ul></div>';
+    return '<div class="gw-card"><h4>' + h + '</h4><ul class="gw-st">' + items.map(function (t) { var ic = t && typeof statIcHtml === 'function' ? statIcHtml(t) : ''; return '<li' + (t ? '' : ' class="ph"') + '>' + (ic ? '<span class="st-b" aria-hidden="true">' + ic + '</span>' : '<i aria-hidden="true"></i>') + (t ? esc(String(t)) : '준비 중') + '</li>'; }).join('') + '</ul></div>';
   }
   var GW = { id: null, c: null };
   function gwFull(g) { return gwClamp(g, { cur: g.min, tgt: g.max }); } // 레벨·아크 탭은 최대 레벨까지(min → max) 드는 재료만 보여줘요 — 레벨을 고르는 버튼·입력·슬라이더는 없어요
