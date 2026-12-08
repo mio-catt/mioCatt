@@ -99,13 +99,27 @@
       return '<figure class="lay">' + pieceGrid(l.rows, 26, '') + '<figcaption>' + esc(l.name || '배치') + '</figcaption></figure>';
     }).join('') + '</div>';
   }
+  // 아크 효과 글(「효과 이름」 설명\n…)을 읽기 좋은 조각으로: 효과 이름 머리글 · 줄마다 문단 · 믹싱 1티어 수치 강조 · 괄호(믹싱 증가량/지속 조건)는 작고 연하게 · 변형 아크 줄 · 「키워드」 강조
+  function arkRich(text) {
+    var lines = String(text == null ? '' : text).split('\n').map(function (l) { return l.trim(); }).filter(Boolean), head = '';
+    var body = lines.map(function (ln, i) {
+      var h = esc(ln), m, vt = '';
+      if (i === 0 && (m = /^「([^」]+)」\s*/.exec(h))) { head = '<p class="ak-hd"><span class="ak-k">효과</span><b>' + m[1] + '</b></p>'; h = h.slice(m[0].length); if (!h) return ''; }
+      if ((m = /^(변형 아크·「[^」]+」)\s*[:：]\s*/.exec(h))) { vt = '<b class="ak-vt">' + m[1] + '</b> '; h = h.slice(m[0].length); }
+      h = h.replace(/\((?!믹싱 1티어마다)([^()]+)\)/g, '<span class="ak-cd">($1)</span>')
+        .replace(/(\d[\d,]*(?:\.\d+)?%?)\s*\((믹싱 1티어마다[^)]*)\)/g, '<b class="ak-v">$1</b> <span class="ak-mx">($2)</span>')
+        .replace(/「([^」]+)」/g, '<span class="ak-t">「$1」</span>');
+      return '<p class="ak-l' + (vt ? ' ak-var' : '') + '">' + vt + h + '</p>';
+    }).join('');
+    return head + body;
+  }
   function gearNew(kind, title, d, c) {
     var out = '<h3>' + title + '</h3><div class="media-body gr-body">';
     if (kind === 'ark') {
       out += '<div class="gr-list">' + (Array.isArray(d.items) ? d.items : []).filter(function (x) { return x && typeof x === 'object'; }).map(function (x) {
         var tr = x.tier ? String(x.tier) : '';
         return '<div class="gr-card' + (x.own ? ' own' : ' common') + '"><div class="ark-row">' + arkIcon(x.name) + '<div class="ark-main"><div class="gr-ch">' + (tr ? '<span class="gr-tier t-' + esc(tr.charAt(0)) + '">' + esc(tr) + '</span>' : '') + arkTypeIcon(x.name) + '<b>' + esc(x.name || '') + '</b>' + (x.rank ? '<span class="gr-rank" title="아카라이브 추천 순위">추천 ' + x.rank + '순위</span>' : '') + '</div>' +
-          ((x.text || x.flavor) ? '<div class="ark-tx">' + (x.text ? '<p>' + esc(x.text) + '</p>' : '') + (x.flavor ? '<p class="ark-flv">' + esc(x.flavor) + '</p>' : '') + '</div>' : '') + '</div><span class="ark-tags">' + (x.own ? '<span class="gr-own" title="이 캐릭터 전용 아크">★ 전용</span>' : (x.pct ? '<span class="gr-pct" title="전용 아크 대비 효율">' + esc(x.pct) + '</span>' : '') + '<span class="gr-com">공용·대체</span>') + '</span></div></div>';
+          ((x.text || x.flavor) ? '<div class="ark-tx">' + arkRich(x.text) + (x.flavor ? '<p class="ark-flv">' + esc(x.flavor) + '</p>' : '') + '</div>' : '') + '</div><span class="ark-tags">' + (x.own ? '<span class="gr-own" title="이 캐릭터 전용 아크">★ 전용</span>' : (x.pct ? '<span class="gr-pct" title="전용 아크 대비 효율">' + esc(x.pct) + '</span>' : '') + '<span class="gr-com">공용·대체</span>') + '</span></div></div>';
       }).join('') + '</div>' + ((Array.isArray(d.items) ? d.items : []).some(function (x) { return x && x.pct; }) ? '<p class="gr-note">전용 아크 = 100% 기준 · 수치가 확인된 대체 아크만 효율순으로 표기</p>' : '');
     } else {
       out += consoleGrid(c);

@@ -63,3 +63,19 @@ test('CAT-08: 정본 데이터의 감정사(p01, 옛 이름 제로)는 배치 �
   assert.doesNotMatch(g.consoleGrid(store.find(c => c.id === 'p01')), /포지션 기준/, '추정 표기가 없어야 해요');
   assert.doesNotMatch(g.consoleGrid(store.find(c => c.id === 'p01')), />제로</, '옛 이름 칩이 따로 생기지 않아야 해요');
 });
+
+test('아크 효과 글: 효과 이름 머리글·수치 강조·보조 괄호·변형 아크 줄을 나누고 글자는 이스케이프한다', () => {
+  const g = load(C);
+  const html = g.arkRich('「마몬」 착용자가 「울티메이트」 시전 시 피해가 2.50% (믹싱 1티어마다 +0.50% 증가, 믹싱 5티어 기준 4.50%) 상승한다. (최대 10중첩)\n변형 아크·「검은 책」: 사용 <b>가능</b>');
+  assert.match(html, /^<p class="ak-hd"><span class="ak-k">효과<\/span><b>마몬<\/b><\/p>/, '첫 줄의 「효과 이름」은 머리글로');
+  assert.match(html, /<b class="ak-v">2\.50%<\/b> <span class="ak-mx">\(믹싱 1티어마다 \+0\.50% 증가, 믹싱 5티어 기준 4\.50%\)<\/span>/, '1티어 수치는 굵게, 믹싱 괄호는 보조 글로');
+  assert.match(html, /<span class="ak-cd">\(최대 10중첩\)<\/span>/, '지속·중첩 조건 괄호는 보조 글로');
+  assert.match(html, /<span class="ak-t">「울티메이트」<\/span>/, '「키워드」 강조');
+  assert.match(html, /<p class="ak-l ak-var"><b class="ak-vt">변형 아크·「검은 책」<\/b> /, '변형 아크: 줄은 라벨 + 들여쓴 문단');
+  assert.doesNotMatch(html, /<b>가능<\/b>/, '데이터 글의 태그는 이스케이프');
+  assert.equal((html.match(/<p class="ak-l/g) || []).length, 2, '줄마다 문단 하나');
+  assert.equal(g.arkRich(''), '');
+  assert.equal(g.arkRich(null), '');
+  assert.equal(g.arkRich('이름 괄호가 없는 설명'), '<p class="ak-l">이름 괄호가 없는 설명</p>');
+  assert.equal(g.arkRich('「이름만」'), '<p class="ak-hd"><span class="ak-k">효과</span><b>이름만</b></p>', '이름만 있으면 머리글만');
+});
