@@ -218,3 +218,91 @@ test('이능력 강화 카드: 4칸은 캐릭터의 스킬 아이콘(원형 칸)
   const own = panel(ctx.matsHtml({ id: 'p14', name: '민트', growth: { skill: { ...SKILL, nodes: [{ name: '직접', img: ID('9'), lv: '3/10' }] } }, skillIcons: c.skillIcons, passives: c.passives }), 'skill');
   assert.ok(own.includes('title="직접"') && own.includes('<small>3/10</small>'), 'growth.skill.nodes 가 있으면 그 값이 우선');
 });
+
+// ── 레벨·아크 구간 계산(calculator.js 의 gwCalc) — 게임 육성 화면 영상에서 읽은 값과 맞춰 봐요 ──
+const calc = (id, a, b) => JSON.parse(JSON.stringify(ctx.gwCalc(id, a, b)));
+
+test('레벨 계산: 영상의 목표 Lv.20~80 돌파 재료·Lv.80 합계(특급 가이드 325·코인 2,150,000)와 같다', () => {
+  // [목표, 돌파 재료 1등급·2등급·3등급, 보스 드랍] — 게임 화면에서 읽은 값
+  for (const [t, t1, t2, t3, boss] of [[30, 5, 0, 0, 0], [40, 17, 0, 0, 2], [50, 17, 6, 0, 10], [60, 17, 18, 0, 26], [70, 17, 18, 6, 50], [80, 17, 18, 15, 86]]) {
+    const r = calc('char', 1, t).rows;
+    assert.deepEqual([r[2], r[1]], [[t1, t2, t3], [boss]], 'Lv.1→' + t);
+  }
+  assert.deepEqual(calc('char', 1, 20).rows.slice(1, 3), [[0], [0, 0, 0]], 'Lv.20 까지는 돌파가 없다(20 에서 올라설 때 처음 든다)');
+  const all = calc('char', 1, 80);
+  assert.deepEqual(all.rows, [[0, 0, 325], [86], [17, 18, 15], [2150000]]);
+  assert.equal(all.est, false, '1·20·30·…·80 끼리는 합계가 확인된 값');
+});
+
+test('레벨 계산: 누적 경험치는 구간 합계에 정확히 맞고, 게임 화면의 베테랑 가이드(5,000 EXP) 개수와 맞는다', () => {
+  const exp = t => calc('char', 1, t).exp;
+  assert.deepEqual([20, 30, 40, 50, 60, 70, 80].map(exp), [100790, 313240, 684580, 1289320, 2274360, 3879010, 6492840]);
+  // 게임 화면: 목표 10·20·30·40 은 베테랑 3·21·63·137개, 50·60·70 은 베테랑 243개 + 특급 4·53·134개
+  assert.deepEqual([10, 20, 30, 40].map(t => Math.ceil(exp(t) / 5000)), [3, 21, 63, 137]);
+  assert.deepEqual([50, 60, 70].map(t => Math.ceil((exp(t) - 243 * 5000) / 20000)), [4, 53, 134]);
+  // 레벨이 오를수록 같거나 늘어난다(역전 없음)
+  for (let L = 1; L < 80; L++) assert.ok(exp(L + 1) >= exp(L), 'Lv.' + L + '→' + (L + 1));
+});
+
+test('레벨 계산: 돌파는 현재 ≤ 20·30·… < 목표 일 때만 들어간다', () => {
+  assert.deepEqual(calc('char', 21, 30).rows[2], [0, 0, 0]);
+  assert.deepEqual(calc('char', 20, 21).rows[2], [5, 0, 0]);
+  assert.deepEqual(calc('char', 30, 40).rows.slice(1, 3), [[2], [12, 0, 0]]);
+  assert.equal(calc('char', 20, 21).rows[3][0], 25000 + 5000, '돌파 코인 + 경험치 재료 1개 코인');
+  assert.deepEqual(calc('char', 33, 33).rows, [[0, 0, 0], [0], [0, 0, 0], [0]]);
+  assert.equal(calc('char', 21, 25).est, true, '확인된 단위(20·30·…) 사이는 추정');
+});
+
+test('아크 계산: 영상의 S급 Lv.70→80(혼돈 염료 149·통조림 12·계열 12·코인 567,000)과 A급 Lv.1→80(365·11/15/15·1,431,000)과 같다', () => {
+  assert.deepEqual(calc('ark-s', 70, 80).rows, [[0, 0, 149], [0, 0, 12], [0, 0, 12], [567000]]);
+  assert.deepEqual(calc('ark-a', 1, 80).rows, [[0, 0, 365], [11, 15, 15], [11, 15, 15], [1431000]]);
+  const s = calc('ark-s', 1, 80);
+  assert.deepEqual([s.rows[1], s.rows[2]], [[14, 18, 18], [14, 18, 18]], 'S급 돌파 합계 14·18·18');
+  assert.equal(s.rows[3][0], s.rows[0][2] * 3000 + 420000, '코인 = 염료×3,000 + S급 돌파 코인 420,000');
+  assert.equal(s.est, true, '아크 경험치는 추정');
+  assert.equal(ctx.gwCalc('없는 모델', 1, 80), null);
+});
+
+test('목표 레벨 기본값: def 가 있으면 그것, 없으면 rec, 둘 다 없으면 max', () => {
+  assert.equal(ctx.gwClamp({ min: 1, max: 80, rec: 60, def: 1 }, {}).tgt, 1);
+  assert.equal(ctx.gwClamp({ min: 1, max: 80, rec: 60 }, {}).tgt, 60);
+  assert.equal(ctx.gwClamp({ min: 1, max: 80 }, {}).tgt, 80);
+});
+
+test('레벨 탭(calc): 처음엔 Lv.1 → 1 이라 재료가 없고, 목표를 올리면 그 구간만큼 이름·아이콘 그대로 수량이 바뀐다', () => {
+  const cell = (n, i) => ({ name: n, img: ID(i) });
+  const level = { min: 1, max: 80, def: 1, calc: 'char', basis: 'Lv.1 → 80', mats: [[cell('라이징', 'a'), cell('베테랑', 'b'), cell('특급', 'c')], [cell('보스', 'd')], [cell('빛바랜', 'e'), cell('초점', 'f'), cell('어두운', 'g')], [cell('코인', 'h')]] };
+  const c = { id: 'p98', name: '시험', growth: { level } };
+  ctx.matsUpdate(null);
+  let p = panel(ctx.matsHtml(c), 'level');
+  assert.match(p, /목표 레벨을 현재보다 높게 정하면 필요한 재료가 나와요/);
+  assert.ok(p.includes('class="gw-tgt"') && /class="gw-tgt"[^>]*value="1"/.test(p), '목표 입력 기본값 1');
+  ctx.GW.st.level = { cur: 1, tgt: 40 };
+  p = panel(ctx.matsHtml(c), 'level');
+  assert.ok(p.includes('Lv.1 → 40 기준'), '제목 구간이 지금 고른 구간');
+  for (const [i, n, k] of [['c', '특급', 35], ['d', '보스', 2], ['e', '빛바랜', 17], ['h', '코인', 250000]]) {
+    assert.ok(p.includes('<img class="gw-ic" src="' + ID(i) + '"'), n + ' 아이콘');
+    assert.ok(p.includes('<small>×' + k.toLocaleString('en-US') + '</small>'), n + ' ×' + k);
+  }
+  assert.ok(!p.includes(ID('f')) && !p.includes(ID('g')), '이번 구간에 안 드는 2·3등급 돌파 재료는 숨긴다');
+  assert.match(p, /gw-hint/, '추정 안내');
+  ctx.GW.st.level = { cur: 1, tgt: 80 };
+  p = panel(ctx.matsHtml(c), 'level');
+  assert.ok(p.includes('<small>×325</small>') && p.includes('<small>×2,150,000</small>') && p.includes('<small>×86</small>'));
+  assert.doesNotMatch(p, /추정값이라/, '확인된 구간(1→80)이면 추정 문구는 없다(올림 안내만)');
+  ctx.matsUpdate(null);
+});
+
+test('아크 탭(calc): 제목의 아크 이름은 남기고 구간만 바뀐다 / min·max 가 1~80 이 아니면 계산을 쓰지 않는다', () => {
+  const ark = { min: 1, max: 80, def: 1, calc: 'ark-a', basis: '뒤틀린 도시의 부름 Lv.1 → 80', mats: [[{ name: '연한' }, { name: '무채색' }, { name: '혼돈' }], [{ name: '통조림1' }, {}, {}], [{ name: '계열1' }, {}, {}], [{ name: '코인' }]] };
+  ctx.matsUpdate(null);
+  ctx.GW.st.ark = { cur: 1, tgt: 25 };
+  const p = panel(ctx.matsHtml({ id: 'p98', name: '시험', growth: { ark } }), 'ark');
+  assert.ok(p.includes('뒤틀린 도시의 부름 Lv.1 → 25 기준'));
+  assert.equal((p.match(/<small>×3<\/small>/g) || []).length, 2, 'Lv.20 돌파 한 번 = A급 1등급 통조림 3개 + 계열 3개(2·3등급 칸은 숨김)');
+  assert.ok(!p.includes('class="gw-it" title="">'), '이름 없는 빈 칸은 그리지 않는다');
+  ctx.matsUpdate(null);
+  const odd = panel(ctx.matsHtml({ id: 'p98', name: '시험', growth: { ark: Object.assign({}, ark, { max: 60 }) } }), 'ark');
+  assert.ok(odd.includes('뒤틀린 도시의 부름 Lv.1 → 80 기준') || /전체 구간/.test(odd), '모델을 못 쓰면 예전 방식(mats 합계)');
+  ctx.matsUpdate(null);
+});

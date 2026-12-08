@@ -922,7 +922,9 @@
         ],
         "basis": "Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "char"
       },
       "ark": {
         "mats": [
@@ -940,7 +942,7 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 365
+              "count": 369
             }
           ],
           [
@@ -981,13 +983,15 @@
             {
               "name": "비틀 코인",
               "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
-              "count": 1431000
+              "count": 1527000
             }
           ]
         ],
         "basis": "세상을 뒤흔든 비 Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "ark-s"
       },
       "skill": {
         "mats": [
@@ -2512,7 +2516,9 @@
         ],
         "basis": "Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "char"
       },
       "ark": {
         "mats": [
@@ -2530,7 +2536,7 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 365
+              "count": 369
             }
           ],
           [
@@ -2571,13 +2577,15 @@
             {
               "name": "비틀 코인",
               "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
-              "count": 1431000
+              "count": 1527000
             }
           ]
         ],
         "basis": "준비, 준비 Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "ark-s"
       },
       "skill": {
         "mats": [
@@ -3703,7 +3711,9 @@
         ],
         "basis": "Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "char"
       },
       "ark": {
         "mats": [
@@ -3721,7 +3731,7 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 365
+              "count": 369
             }
           ],
           [
@@ -3762,13 +3772,15 @@
             {
               "name": "비틀 코인",
               "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
-              "count": 1431000
+              "count": 1527000
             }
           ]
         ],
         "basis": "착한 강아지의 여행 Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "ark-s"
       },
       "skill": {
         "mats": [
@@ -4889,7 +4901,9 @@
         ],
         "basis": "Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "char"
       },
       "ark": {
         "mats": [
@@ -4907,7 +4921,7 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 365
+              "count": 369
             }
           ],
           [
@@ -4948,13 +4962,15 @@
             {
               "name": "비틀 코인",
               "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
-              "count": 1431000
+              "count": 1527000
             }
           ]
         ],
         "basis": "암흑 청춘의 망상 Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "ark-s"
       },
       "skill": {
         "mats": [
@@ -6596,7 +6612,9 @@
         ],
         "basis": "Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "char"
       },
       "ark": {
         "mats": [
@@ -6614,7 +6632,7 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 365
+              "count": 369
             }
           ],
           [
@@ -6655,13 +6673,15 @@
             {
               "name": "비틀 코인",
               "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
-              "count": 1431000
+              "count": 1527000
             }
           ]
         ],
         "basis": "마지막 장미 Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "ark-s"
       },
       "skill": {
         "mats": [
@@ -8026,7 +8046,9 @@
         ],
         "basis": "Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "char"
       },
       "ark": {
         "mats": [
@@ -8044,7 +8066,7 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 365
+              "count": 369
             }
           ],
           [
@@ -8085,13 +8107,15 @@
             {
               "name": "비틀 코인",
               "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
-              "count": 1431000
+              "count": 1527000
             }
           ]
         ],
         "basis": "영원한 왈츠 Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "ark-s"
       },
       "skill": {
         "mats": [
@@ -9367,7 +9391,9 @@
         ],
         "basis": "Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "char"
       },
       "ark": {
         "mats": [
@@ -9385,7 +9411,7 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 365
+              "count": 369
             }
           ],
           [
@@ -9426,13 +9452,15 @@
             {
               "name": "비틀 코인",
               "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
-              "count": 1431000
+              "count": 1527000
             }
           ]
         ],
         "basis": "동백꽃 모임 Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "ark-s"
       },
       "skill": {
         "mats": [
@@ -10594,7 +10622,9 @@
         ],
         "basis": "Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "char"
       },
       "ark": {
         "mats": [
@@ -10612,7 +10642,7 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 365
+              "count": 369
             }
           ],
           [
@@ -10653,13 +10683,15 @@
             {
               "name": "비틀 코인",
               "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
-              "count": 1431000
+              "count": 1527000
             }
           ]
         ],
         "basis": "현실 도피처 Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "ark-s"
       },
       "skill": {
         "mats": [
@@ -11880,7 +11912,9 @@
         ],
         "basis": "Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "char"
       },
       "ark": {
         "mats": [
@@ -11898,7 +11932,7 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 365
+              "count": 369
             }
           ],
           [
@@ -11939,13 +11973,15 @@
             {
               "name": "비틀 코인",
               "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
-              "count": 1431000
+              "count": 1527000
             }
           ]
         ],
         "basis": "염혼의 질주 Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "ark-s"
       },
       "skill": {
         "mats": [
@@ -13166,7 +13202,9 @@
         ],
         "basis": "Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "char"
       },
       "ark": {
         "mats": [
@@ -13184,7 +13222,7 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 365
+              "count": 369
             }
           ],
           [
@@ -13225,13 +13263,15 @@
             {
               "name": "비틀 코인",
               "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
-              "count": 1431000
+              "count": 1527000
             }
           ]
         ],
         "basis": "생각하는 고양이 Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "ark-s"
       },
       "skill": {
         "mats": [
@@ -14602,7 +14642,9 @@
         ],
         "basis": "Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "char"
       },
       "ark": {
         "mats": [
@@ -14620,7 +14662,7 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 365
+              "count": 369
             }
           ],
           [
@@ -14661,13 +14703,15 @@
             {
               "name": "비틀 코인",
               "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
-              "count": 1431000
+              "count": 1527000
             }
           ]
         ],
         "basis": "시간 밖으로의 행진 Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "ark-s"
       },
       "skill": {
         "mats": [
@@ -15682,7 +15726,9 @@
         ],
         "basis": "Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "char"
       },
       "ark": {
         "mats": [
@@ -15747,7 +15793,9 @@
         ],
         "basis": "뒤틀린 도시의 부름 Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "ark-a"
       },
       "skill": {
         "mats": [
@@ -16843,7 +16891,9 @@
         ],
         "basis": "Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "char"
       },
       "ark": {
         "mats": [
@@ -16908,7 +16958,9 @@
         ],
         "basis": "망할 인연 Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "ark-a"
       },
       "skill": {
         "mats": [
@@ -18160,7 +18212,9 @@
         ],
         "basis": "Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "char"
       },
       "ark": {
         "mats": [
@@ -18178,7 +18232,7 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 365
+              "count": 369
             }
           ],
           [
@@ -18219,13 +18273,15 @@
             {
               "name": "비틀 코인",
               "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
-              "count": 1431000
+              "count": 1527000
             }
           ]
         ],
         "basis": "광속의 솜뭉치 Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "ark-s"
       },
       "skill": {
         "mats": [
@@ -19321,7 +19377,9 @@
         ],
         "basis": "Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "char"
       },
       "ark": {
         "mats": [
@@ -19339,7 +19397,7 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 365
+              "count": 369
             }
           ],
           [
@@ -19380,13 +19438,15 @@
             {
               "name": "비틀 코인",
               "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
-              "count": 1431000
+              "count": 1527000
             }
           ]
         ],
         "basis": "기민의 솜뭉치 Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "ark-s"
       },
       "skill": {
         "mats": [
@@ -20481,7 +20541,9 @@
         ],
         "basis": "Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "char"
       },
       "ark": {
         "mats": [
@@ -20499,7 +20561,7 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 365
+              "count": 369
             }
           ],
           [
@@ -20540,13 +20602,15 @@
             {
               "name": "비틀 코인",
               "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
-              "count": 1431000
+              "count": 1527000
             }
           ]
         ],
         "basis": "폭발 현장 Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "ark-s"
       },
       "skill": {
         "mats": [
@@ -21811,7 +21875,9 @@
         ],
         "basis": "Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "char"
       },
       "skill": {
         "mats": [
@@ -21908,7 +21974,7 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 365
+              "count": 369
             }
           ],
           [
@@ -21949,13 +22015,15 @@
             {
               "name": "비틀 코인",
               "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
-              "count": 1431000
+              "count": 1527000
             }
           ]
         ],
         "basis": "만인의 갈망 Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "ark-s"
       }
     }
   },
@@ -23408,7 +23476,9 @@
         ],
         "basis": "Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "char"
       },
       "skill": {
         "mats": [
@@ -23507,7 +23577,7 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 365
+              "count": 369
             }
           ],
           [
@@ -23548,13 +23618,15 @@
             {
               "name": "비틀 코인",
               "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
-              "count": 1431000
+              "count": 1527000
             }
           ]
         ],
         "basis": "홍염의 신기루 Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "ark-s"
       }
     }
   },
@@ -25000,7 +25072,9 @@
         ],
         "basis": "Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "char"
       },
       "skill": {
         "mats": [
@@ -25095,7 +25169,7 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 365
+              "count": 369
             }
           ],
           [
@@ -25136,13 +25210,15 @@
             {
               "name": "비틀 코인",
               "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
-              "count": 1431000
+              "count": 1527000
             }
           ]
         ],
         "basis": "금기의 문 Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "ark-s"
       }
     }
   },
@@ -26650,7 +26726,9 @@
         ],
         "basis": "Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "char"
       },
       "skill": {
         "mats": [
@@ -26747,7 +26825,7 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 365
+              "count": 369
             }
           ],
           [
@@ -26788,13 +26866,15 @@
             {
               "name": "비틀 코인",
               "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
-              "count": 1431000
+              "count": 1527000
             }
           ]
         ],
         "basis": "연결음이 흐르는 동안 Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "ark-s"
       }
     }
   },
@@ -28098,7 +28178,9 @@
         ],
         "basis": "Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "char"
       },
       "skill": {
         "mats": [
@@ -28196,7 +28278,7 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 365
+              "count": 369
             }
           ],
           [
@@ -28237,13 +28319,15 @@
             {
               "name": "비틀 코인",
               "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
-              "count": 1431000
+              "count": 1527000
             }
           ]
         ],
         "basis": "달의 대척점 Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "ark-s"
       }
     }
   },
@@ -29731,7 +29815,9 @@
         ],
         "basis": "Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "char"
       },
       "skill": {
         "mats": [
@@ -29828,7 +29914,7 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 365
+              "count": 369
             }
           ],
           [
@@ -29869,13 +29955,15 @@
             {
               "name": "비틀 코인",
               "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
-              "count": 1431000
+              "count": 1527000
             }
           ]
         ],
         "basis": "죄와 벌 Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "ark-s"
       }
     }
   },
@@ -31362,7 +31450,9 @@
         ],
         "basis": "Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "char"
       },
       "skill": {
         "mats": [
@@ -31459,7 +31549,7 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 365
+              "count": 369
             }
           ],
           [
@@ -31500,13 +31590,15 @@
             {
               "name": "비틀 코인",
               "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
-              "count": 1431000
+              "count": 1527000
             }
           ]
         ],
         "basis": "심장을 좀먹는 칼 Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "ark-s"
       }
     }
   },
@@ -32858,7 +32950,9 @@
         ],
         "basis": "Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "char"
       },
       "skill": {
         "mats": [
@@ -32956,7 +33050,7 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 365
+              "count": 369
             }
           ],
           [
@@ -32997,13 +33091,15 @@
             {
               "name": "비틀 코인",
               "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
-              "count": 1431000
+              "count": 1527000
             }
           ]
         ],
         "basis": "원행자의 목소리 Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "ark-s"
       }
     }
   },
@@ -33850,7 +33946,9 @@
         ],
         "basis": "Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "char"
       },
       "ark": {
         "mats": [
@@ -33868,7 +33966,7 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 365
+              "count": 369
             }
           ],
           [
@@ -33909,13 +34007,15 @@
             {
               "name": "비틀 코인",
               "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
-              "count": 1431000
+              "count": 1527000
             }
           ]
         ],
         "basis": "불굴의 솜뭉치 Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "ark-s"
       },
       "skill": {
         "mats": [
@@ -34940,7 +35040,9 @@
         ],
         "basis": "Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "char"
       },
       "skill": {
         "mats": [
@@ -35038,7 +35140,7 @@
             {
               "name": "혼돈 염료",
               "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
-              "count": 365
+              "count": 369
             }
           ],
           [
@@ -35079,13 +35181,15 @@
             {
               "name": "비틀 코인",
               "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
-              "count": 1431000
+              "count": 1527000
             }
           ]
         ],
         "basis": "점선 너머 Lv.1 → 80",
         "min": 1,
-        "max": 80
+        "max": 80,
+        "def": 1,
+        "calc": "ark-s"
       }
     }
   }

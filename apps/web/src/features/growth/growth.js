@@ -11,6 +11,8 @@
 //    - cost[i] 가 [] 이면 '재료가 안 드는 구간', 배열이 아니면(없으면) '자료 없음'으로 보고 합계가 확정값이 아니라고 알려요.
   //  · 보는 사람이 '현재 레벨'을 정하고 +1 / +10 / Max 로 목표 레벨을 올리면 그 구간의 cost 를 합산해 '필요한 재료'로 보여줘요.
   //  · level·ark 의 min·max(예: 1·80)가 있어야 현재/목표 레벨 입력·슬라이더·버튼이 켜져요(없으면 'Lv.?' 와 함께 잠겨 있어요). 목표 기본값은 rec, 없으면 max.
+  //  · calc: 'char'(레벨) · 'ark-s' · 'ark-a'(아크) 를 적으면 calculator.js 의 계산 모델로 현재→목표 구간의 재료를 계산해 mats 칸(이름·아이콘·줄 배치)에 수량만 바꿔 보여줘요. 돌파 재료는 필요한 칸만 남기고,
+  //    min 1 · max 80 일 때만 켜져요. def 는 목표 레벨 기본값(예: 1 — 처음엔 재료 없음, 올리면 그 구간만큼 쌓여요).
   //  · cost 없이 mats(전체 구간 합계)만 있으면 구간을 바꿔도 합계는 그대로고, 대신 '전체 구간 기준'이라는 안내(.gw-hint)가 붙어요.
   //  · cost 가 없으면 mats(고정 목록) 또는 임시 아이콘을 보여줘요. (예전 materials 필드만 있으면 예전 방식)
   //  · mats 의 칸은 {name, img, count} — 아는 칸만 채우고 모르는 칸은 {} 로 두면 그 자리에 임시 아이콘이 나와요(줄 수·칸 수는 mats 가 정해요).
@@ -48,7 +50,26 @@
     return '<div class="gw-ctl"><div class="gw-lvs">' + box('gw-cur', '현재', S.cur, '현재 레벨') + '<span class="gw-arr" aria-hidden="true">→</span>' + tg + '</div>' + trk + scale +
       '<div class="gw-btns" role="group" aria-label="목표 레벨 조절">' + [['min', 'Min', ' mn'], ['-10', '−10', ''], ['-1', '−1', ''], ['1', '+1', ''], ['10', '+10', ''], ['max', 'Max', ' mx']].map(function (x) { return '<button type="button" class="gw-b' + x[2] + '" data-gwb="' + x[0] + '" data-gwk="' + k + '"' + dis + '>' + x[1] + '</button>'; }).join('') + '</div></div>';
   }
+  function gwBasis(b, S) { return typeof b === 'string' && /Lv\.\s*\d+\s*→\s*\d+\s*$/.test(b) ? b.replace(/Lv\.\s*\d+\s*→\s*\d+\s*$/, 'Lv.' + S.cur + ' → ' + S.tgt) : 'Lv.' + S.cur + ' → ' + S.tgt; } // '아크 이름 Lv.1 → 80' 의 구간만 지금 고른 구간으로
+  function gwCalcCost(g, S, def) { // 계산 모델(g.calc)로 현재→목표 구간 재료 카드를 만들어요 — 이름·아이콘·줄 배치는 mats, 수량은 계산값
+    var r = gwCalc(g.calc, S.cur, S.tgt), tpl = Array.isArray(g.mats) && g.mats.length ? g.mats : def;
+    if (S.tgt <= S.cur) return '<div class="gw-card"><h4>필요한 재료</h4><p class="gw-none">목표 레벨을 현재보다 높게 정하면 필요한 재료가 나와요.</p></div>';
+    var rows = [];
+    tpl.forEach(function (row, ri) {
+      var its = Array.isArray(row) ? row : (row && Array.isArray(row.items) ? row.items : []), out = [];
+      its.forEach(function (it, ci) {
+        var n = r.rows[ri] ? r.rows[ri][ci] : undefined; if (n == null) return;
+        if ((ri === 1 || ri === 2) && !n) return; // 돌파 재료는 이번 구간에서 드는 것만
+        out.push({ name: (it || {}).name, img: (it || {}).img, count: n });
+      });
+      if (out.length) rows.push(out);
+    });
+    var ch = g.calc === 'char', conv = '경험치 재료는 ' + (ch ? '특급 헌터 가이드' : '혼돈 염료') + ' 하나로 올림해 보여줘요.';
+    var note = r.est ? (ch ? '10레벨 단위(Lv.20·30·…·80) 사이 경험치는 추정값이라 수량이 조금 다를 수 있어요. ' : '아크 경험치는 확인된 일부 구간을 바탕으로 한 추정값이라 수량이 조금 다를 수 있어요. ') + conv : conv;
+    return gwRows(rows, def, gwBasis(g.basis, S)).replace(/<\/ul><\/div>$/, '</ul><p class="gw-hint" role="status">' + esc(note) + '</p></div>');
+  }
   function gwCost(g, S, def) { // 구간 합계 재료 카드
+    if (gwModelOk(g.calc, S)) return gwCalcCost(g, S, def);
     if (S.known && Array.isArray(g.cost) && g.cost.length) {
       var sm = gwSum(g.cost, S), bad = sm.missing.length || sm.invalid;
       var warn = bad ? '<p class="gw-warn" role="status">⚠ 자료가 아직 다 채워지지 않아 아래 합계는 <b>확정값이 아니에요</b>.' + (sm.missing.length ? ' 빠진 구간: ' + esc(gwRuns(sm.missing)) + '.' : '') + (sm.invalid ? ' 수량이 올바르지 않은 항목 ' + sm.invalid + '개는 합계에서 뺐어요.' : '') + '</p>' : '';
