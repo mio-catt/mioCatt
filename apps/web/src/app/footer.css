@@ -1,0 +1,46 @@
+/* 하단 제작자 표시(푸터). 홈 화면(#home)에서는 router-data.js 가 숨기고, 홈 하단에는 한 줄 크레딧(.home-credit)만 보여요 */
+/* 내용이 짧은 화면(NAPS 등)에서도 푸터가 화면 맨 아래에 붙도록 body 를 세로 flex 로 둬요 */
+body { display: flex; flex-direction: column; min-height: 100vh;
+  min-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
+body > header.site, body > #site-main { width: 100%; flex: none; }
+body > #site-main { flex: 1 0 auto; }
+
+.site-foot { flex: none; position: relative; margin-top: 8px; color: var(--muted); font-size: .84rem; line-height: 1.7;
+  border-top: 1px solid var(--line); background: linear-gradient(180deg, rgba(15, 22, 38, 0), rgba(15, 22, 38, .78)); }
+.site-foot::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--accent) 24%, var(--accent2) 76%, transparent); opacity: .5; }
+.sf-in { max-width: 1100px; margin: 0 auto; padding: 28px 24px 32px; display: flex; flex-direction: column; gap: 10px; }
+.site-foot p { margin: 0; }
+.sf-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sf-brand { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; }
+.sf-brand b { color: var(--ink); font-size: 1rem; letter-spacing: .1em; }
+.sf-brand span { font-size: .8rem; }
+.sf-up { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px 5px 10px; font: inherit; font-size: .78rem; color: var(--muted);
+  background: none; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; transition: color .15s, border-color .15s; }
+.sf-up:hover { color: var(--accent); border-color: var(--accent); }
+.sf-made { display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px; margin-top: 2px; color: var(--ink); font-size: .95rem; }
+.sf-heart { flex: none; color: var(--accent2); filter: drop-shadow(0 0 6px rgba(255, 61, 154, .55)); animation: sf-beat 1.9s ease-in-out infinite; }
+@keyframes sf-beat { 0%, 62%, 100% { transform: scale(1); } 10% { transform: scale(1.22); } 22% { transform: scale(1); } 32% { transform: scale(1.14); } }
+.sf-me { color: var(--accent); font-weight: 700; text-decoration: none; letter-spacing: .02em; }
+.sf-me:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sf-note { font-size: .78rem; word-break: keep-all; }
+.sf-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+/* 링크 사이 세로선: 줄이 바뀌어도 줄 맨 앞에는 선이 보이지 않도록 overflow 로 잘라요 */
+.sf-links { display: flex; flex-wrap: wrap; overflow: hidden; margin-left: -12px; }
+.sf-links a { padding: 1px 12px; margin-left: -1px; color: var(--muted); text-decoration: none; border-left: 1px solid var(--line); white-space: nowrap; transition: color .15s; }
+.sf-links a:hover { color: var(--accent); }
+.sf-links a:focus-visible, .sf-up:focus-visible, .sf-me:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
+.sf-me:focus-visible { outline-offset: 2px; }
+.sf-copy { font-size: .78rem; }
+
+/* 홈 화면 하단 한 줄 크레딧 */
+.home > .home-credit { position: absolute; left: 0; right: 0; bottom: 18px; margin: 0; padding: 0 16px; text-align: center; font-size: .8rem; letter-spacing: .04em; color: rgba(233, 241, 255, .62); text-shadow: 0 1px 10px rgba(0, 0, 0, .7); }
+.home-credit .sf-heart { vertical-align: -2px; margin: 0 2px; }
+.home-credit b { font-weight: 700; color: rgba(233, 241, 255, .85); }
+
+@media (prefers-reduced-motion: reduce) { .sf-heart { animation: none; } }
+@media (max-width: 700px) {
+  .sf-in { padding: 22px 16px 26px; }
+  .sf-note br { display: none; }
+  .sf-bar { flex-direction: column; align-items: flex-start; }
+}

@@ -44,6 +44,13 @@ character-site/  최신 페이지 폴더(Pages 는 저장소 루트를 게시하
 - 영상 주인이 퍼가기를 막았거나(재생 오류) 15초 안에 재생이 확인되지 않으면 조용히 포기하고 기존 배경을 써요.
 - 유튜브 프레임을 막는 환경(예: Claude 아티팩트 미리보기)에서는 영상이 나오지 않아요. GitHub Pages 에서는 나와요. 다른 영상으로 바꾸려면 `home-video.js` 의 `HV.id` 만 고치세요.
 
+## 하단 제작자 표시(푸터)
+모든 화면(홈 제외) 맨 아래에 제작자 표시 영역이 있어요: `NTE World · 이환 비공식 팬 사이트` / `Made with ♥ by mioCatt`(GitHub 프로필로 연결) / 비공식 사이트·저작권 안내 / 바로가기 줄(홈·캐릭터 목록·버전 캘린더 일정·갤러리·파티 구성·GitHub) / `사이트 제작 © 2026 mioCatt` / 맨 위로 버튼.
+- 조각: `apps/web/src/app/footer.html`(내용) · `footer.css`(모양) · `footer.js`(맨 위로 버튼). 이름·링크·연도는 `footer.html` 에서 바로 고치면 돼요(홈 화면 하단의 한 줄 크레딧은 `home.html` 의 `.home-credit`).
+- 홈(`#home`)은 화면 한 장에 딱 맞아서 푸터 대신 하단에 `Made with ♥ by mioCatt` 한 줄만 보여요. 라우터(`router-data.js`)가 홈에서 푸터를 숨겨요.
+- 내용이 짧은 화면(NAPS 등)에서도 푸터가 맨 아래에 붙도록 `body` 를 세로 flex 로 뒀어요(`footer.css` 맨 위).
+- 바로가기 줄은 `<nav>` 태그를 쓰지 않아요 — 상단 메뉴(모바일 서랍)용 `nav` 규칙이 따라붙어 화면 밖으로 밀려나요. 테스트: `tests/web/footer.test.mjs`.
+
 ## 로컬에서 보기
 ```bash
 cd character-site

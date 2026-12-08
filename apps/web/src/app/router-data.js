@@ -23,6 +23,7 @@
     $('home-view').hidden = !home; document.documentElement.classList.toggle('on-home', !!home); // 홈에서는 옆 스크롤바를 숨김(홈은 화면 한 장에 딱 맞아요)
     $('site-header').hidden = home;
     $('site-main').hidden = home;
+    $('site-footer').hidden = home;   // 하단 제작자 표시: 홈에서는 홈 화면 안의 한 줄 크레딧으로 대신해요
     var cal = (h === 'calendar');
     var pm = /^party-([A-Za-z0-9_-]{1,40})$/.exec(h), gal = (h === 'gallery'), pty = (h === 'party') || !!pm;   // #파티-구성-<글 번호>(예전 #party-<글 번호>): 파티 게시판에서 그 글로 바로 이동(새 탭·새로고침·뒤로 가기에서도 같은 글)
     PT.focus = pm ? pm[1] : ''; if (!pm) PT.fdone = '';

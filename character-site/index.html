@@ -1843,6 +1843,52 @@ input, select, textarea { font-size: max(16px, 1em); }
 
 :root[data-theme="dark"] .cg-cap b small, :root[data-theme="dark"] .cg-cap small { color: #bcc3d3; }
 :root[data-theme="dark"] .gal-chip.zero i { color: #a9b8d6; }
+/* 하단 제작자 표시(푸터). 홈 화면(#home)에서는 router-data.js 가 숨기고, 홈 하단에는 한 줄 크레딧(.home-credit)만 보여요 */
+/* 내용이 짧은 화면(NAPS 등)에서도 푸터가 화면 맨 아래에 붙도록 body 를 세로 flex 로 둬요 */
+body { display: flex; flex-direction: column; min-height: 100vh;
+  min-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)); }
+body > header.site, body > #site-main { width: 100%; flex: none; }
+body > #site-main { flex: 1 0 auto; }
+
+.site-foot { flex: none; position: relative; margin-top: 8px; color: var(--muted); font-size: .84rem; line-height: 1.7;
+  border-top: 1px solid var(--line); background: linear-gradient(180deg, rgba(15, 22, 38, 0), rgba(15, 22, 38, .78)); }
+.site-foot::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--accent) 24%, var(--accent2) 76%, transparent); opacity: .5; }
+.sf-in { max-width: 1100px; margin: 0 auto; padding: 28px 24px 32px; display: flex; flex-direction: column; gap: 10px; }
+.site-foot p { margin: 0; }
+.sf-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.sf-brand { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; }
+.sf-brand b { color: var(--ink); font-size: 1rem; letter-spacing: .1em; }
+.sf-brand span { font-size: .8rem; }
+.sf-up { flex: none; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px 5px 10px; font: inherit; font-size: .78rem; color: var(--muted);
+  background: none; border: 1px solid var(--line); border-radius: 999px; cursor: pointer; transition: color .15s, border-color .15s; }
+.sf-up:hover { color: var(--accent); border-color: var(--accent); }
+.sf-made { display: flex; align-items: center; flex-wrap: wrap; gap: 0 6px; margin-top: 2px; color: var(--ink); font-size: .95rem; }
+.sf-heart { flex: none; color: var(--accent2); filter: drop-shadow(0 0 6px rgba(255, 61, 154, .55)); animation: sf-beat 1.9s ease-in-out infinite; }
+@keyframes sf-beat { 0%, 62%, 100% { transform: scale(1); } 10% { transform: scale(1.22); } 22% { transform: scale(1); } 32% { transform: scale(1.14); } }
+.sf-me { color: var(--accent); font-weight: 700; text-decoration: none; letter-spacing: .02em; }
+.sf-me:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sf-note { font-size: .78rem; word-break: keep-all; }
+.sf-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 20px; margin-top: 8px; padding-top: 14px; border-top: 1px solid var(--line); }
+/* 링크 사이 세로선: 줄이 바뀌어도 줄 맨 앞에는 선이 보이지 않도록 overflow 로 잘라요 */
+.sf-links { display: flex; flex-wrap: wrap; overflow: hidden; margin-left: -12px; }
+.sf-links a { padding: 1px 12px; margin-left: -1px; color: var(--muted); text-decoration: none; border-left: 1px solid var(--line); white-space: nowrap; transition: color .15s; }
+.sf-links a:hover { color: var(--accent); }
+.sf-links a:focus-visible, .sf-up:focus-visible, .sf-me:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 4px; }
+.sf-me:focus-visible { outline-offset: 2px; }
+.sf-copy { font-size: .78rem; }
+
+/* 홈 화면 하단 한 줄 크레딧 */
+.home > .home-credit { position: absolute; left: 0; right: 0; bottom: 18px; margin: 0; padding: 0 16px; text-align: center; font-size: .8rem; letter-spacing: .04em; color: rgba(233, 241, 255, .62); text-shadow: 0 1px 10px rgba(0, 0, 0, .7); }
+.home-credit .sf-heart { vertical-align: -2px; margin: 0 2px; }
+.home-credit b { font-weight: 700; color: rgba(233, 241, 255, .85); }
+
+@media (prefers-reduced-motion: reduce) { .sf-heart { animation: none; } }
+@media (max-width: 700px) {
+  .sf-in { padding: 22px 16px 26px; }
+  .sf-note br { display: none; }
+  .sf-bar { flex-direction: column; align-items: flex-start; }
+}
 </style>
 </head>
 <body>
@@ -1851,6 +1897,7 @@ input, select, textarea { font-size: max(16px, 1em); }
   <div class="home-bg" aria-hidden="true"></div>
   <p class="home-name">NTE World</p>
   <a class="enter" href="#캐릭터-목록">방문하기</a>
+  <p class="home-credit">Made with <svg class="sf-heart" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" role="img" aria-label="사랑"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> by <b>mioCatt</b></p>
 </section>
 
 <header class="site" id="site-header">
@@ -1965,6 +2012,22 @@ input, select, textarea { font-size: max(16px, 1em); }
   </section>
 </main>
 
+<footer class="site-foot" id="site-footer" aria-label="사이트 정보">
+  <div class="sf-in">
+    <div class="sf-top">
+      <p class="sf-brand"><b>NTE World</b><span>이환 비공식 팬 사이트</span></p>
+      <button type="button" class="sf-up" id="sf-up"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>맨 위로</button>
+    </div>
+    <p class="sf-made">Made with <svg class="sf-heart" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" role="img" aria-label="사랑"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> by <a class="sf-me" href="https://github.com/mio-catt" target="_blank" rel="noopener noreferrer">mioCatt</a></p>
+    <p class="sf-note">NTE World 는 팬이 만든 비공식 사이트예요. 게임 속 이미지·이름·세계관의 저작권은 각 권리자에게 있어요. <br>게임 업데이트에 따라 정보가 달라질 수 있어요.</p>
+    <div class="sf-bar">
+      <div class="sf-links" role="navigation" aria-label="바로가기">
+        <a href="#home">홈</a><a href="#캐릭터-목록">캐릭터 목록</a><a href="#버전-캘린더-일정">버전 캘린더 일정</a><a href="#갤러리">갤러리</a><a href="#파티-구성">파티 구성</a><a href="https://github.com/mio-catt/mioCatt" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+      <p class="sf-copy">사이트 제작 © 2026 mioCatt</p>
+    </div>
+  </div>
+</footer>
 <div class="vmodal" id="vmodal" role="dialog" aria-modal="true" aria-label="영상 보기" hidden>
   <div class="vm-wrap" id="vm-wrap">
     <div class="vm-bar"><span id="vm-title"></span><button type="button" id="vm-close" aria-label="닫기"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>
@@ -5523,6 +5586,7 @@ input, select, textarea { font-size: max(16px, 1em); }
     $('home-view').hidden = !home; document.documentElement.classList.toggle('on-home', !!home); // 홈에서는 옆 스크롤바를 숨김(홈은 화면 한 장에 딱 맞아요)
     $('site-header').hidden = home;
     $('site-main').hidden = home;
+    $('site-footer').hidden = home;   // 하단 제작자 표시: 홈에서는 홈 화면 안의 한 줄 크레딧으로 대신해요
     var cal = (h === 'calendar');
     var pm = /^party-([A-Za-z0-9_-]{1,40})$/.exec(h), gal = (h === 'gallery'), pty = (h === 'party') || !!pm;   // #파티-구성-<글 번호>(예전 #party-<글 번호>): 파티 게시판에서 그 글로 바로 이동(새 탭·새로고침·뒤로 가기에서도 같은 글)
     PT.focus = pm ? pm[1] : ''; if (!pm) PT.fdone = '';
@@ -5918,7 +5982,7 @@ input, select, textarea { font-size: max(16px, 1em); }
   var b = document.body, nav = document.getElementById('site-nav');
   // 드롭다운 메뉴(.has-menu)는 여러 개예요(유틸리티·사이트맵). 한 번에 하나만 열리고, 각각 같은 접근성 규칙을 따릅니다.
   var mq = window.matchMedia('(max-width: 800px)'), menus = [].slice.call(nav.querySelectorAll('.has-menu')), burger = document.getElementById('nav-open'), closeBtn = document.getElementById('nav-close');
-  var behind = [document.getElementById('site-main'), document.getElementById('home-view')];
+  var behind = [document.getElementById('site-main'), document.getElementById('site-footer'), document.getElementById('home-view')];
   function btnOf(hm) { return hm.querySelector('.menu-btn'); }
   function setSub(hm, on) { hm.classList.toggle('open', on); btnOf(hm).setAttribute('aria-expanded', on ? 'true' : 'false'); if (on) hm.classList.remove('esc'); }
   function closeOthers(keep) { menus.forEach(function (m) { if (m !== keep && m.classList.contains('open')) setSub(m, false); }); }
@@ -5951,6 +6015,15 @@ input, select, textarea { font-size: max(16px, 1em); }
     menus.forEach(function (hm) {
       if (hm.classList.contains('open') || hm.matches(':hover')) { var had = hm.contains(document.activeElement); setSub(hm, false); hm.classList.add('esc'); if (had) btnOf(hm).focus(); }
     });
+  });
+})();
+// 푸터의 '맨 위로' 버튼: 움직임 줄이기 설정이면 바로, 아니면 부드럽게 맨 위로 올라가요.
+(function () {
+  var up = document.getElementById('sf-up'); if (!up) return;
+  up.addEventListener('click', function () {
+    var calm = false;
+    try { calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+    try { window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
   });
 })();
   // ── 홈 배경 영상 (YouTube, 소리 없음) ──

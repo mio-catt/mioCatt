@@ -2,7 +2,7 @@
   var b = document.body, nav = document.getElementById('site-nav');
   // 드롭다운 메뉴(.has-menu)는 여러 개예요(유틸리티·사이트맵). 한 번에 하나만 열리고, 각각 같은 접근성 규칙을 따릅니다.
   var mq = window.matchMedia('(max-width: 800px)'), menus = [].slice.call(nav.querySelectorAll('.has-menu')), burger = document.getElementById('nav-open'), closeBtn = document.getElementById('nav-close');
-  var behind = [document.getElementById('site-main'), document.getElementById('home-view')];
+  var behind = [document.getElementById('site-main'), document.getElementById('site-footer'), document.getElementById('home-view')];
   function btnOf(hm) { return hm.querySelector('.menu-btn'); }
   function setSub(hm, on) { hm.classList.toggle('open', on); btnOf(hm).setAttribute('aria-expanded', on ? 'true' : 'false'); if (on) hm.classList.remove('esc'); }
   function closeOthers(keep) { menus.forEach(function (m) { if (m !== keep && m.classList.contains('open')) setSub(m, false); }); }
