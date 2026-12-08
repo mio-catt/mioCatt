@@ -1,4 +1,4 @@
-// 목록 카드 · 파티 아바타용 '작은 그림'(tools/deploy/make_card_thumbs.py) — 짝 표 · 파일 · 데이터가 서로 맞고, 화면 코드가 값이 다르면 원본으로 돌아가는지 확인해요(이슈 #2 WEB-14).
+// 목록 카드 · 파티 아바타 · 상세 일러스트용 '작은 그림'(tools/deploy/make_card_thumbs.py) — 짝 표 · 파일 · 데이터가 서로 맞고, 화면 코드가 값이 다르면 원본으로 돌아가는지 확인해요(이슈 #2 WEB-14).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
@@ -16,7 +16,7 @@ function load(isStatic) {
   vm.createContext(ctx); vm.runInContext(names, ctx); vm.runInContext(table, ctx); vm.runInContext(list, ctx); return ctx;
 }
 const T = load(true), A = load(false);
-const CARD = JSON.parse(JSON.stringify(T.CARD_TH)), FACE = JSON.parse(JSON.stringify(T.FACE_TH)), ASSET = JSON.parse(JSON.stringify(T.ASSET_FILE));
+const CARD = JSON.parse(JSON.stringify(T.CARD_TH)), FACE = JSON.parse(JSON.stringify(T.FACE_TH)), DETAIL = JSON.parse(JSON.stringify(T.DETAIL_TH)), ASSET = JSON.parse(JSON.stringify(T.ASSET_FILE));
 const blob = u => (/^\/_blob\/([0-9a-f]{32})$/.exec(u || '') || [])[1];
 const shown = Object.values(DATA).filter(c => blob(c.listImage || c.image));   // 목록 카드·파티 아바타가 쓰는 그림이 있는 캐릭터
 
@@ -32,7 +32,12 @@ test('짝 표: 그림이 있는 캐릭터마다 카드·얼굴 작은 그림이 
   }
   assert.equal(Object.keys(CARD).length, new Set(shown.map(c => blob(c.listImage || c.image))).size, '원본 그림이 바뀐 낡은 짝이 남아 있지 않아요');
   assert.equal(Object.keys(CARD).length, Object.keys(FACE).length);
-  const used = [...Object.values(CARD).map(v => v[0]), ...Object.values(FACE)];
+  // 상세 일러스트: 원본이 1400px 보다 넓은 것만(감정사의 -상세 1000px 처럼 이미 작은 건 그대로)
+  const wide = f => { const b = readFileSync(new URL('../../character-site/assets/' + f, import.meta.url)); return 1 + b.readUIntLE(24, 3) > 1400; };
+  const detailIds = new Set(Object.values(DATA).map(c => blob(c.detailimagefh || c.image)).filter(id => id && ASSET[id] && wide(ASSET[id])));
+  assert.deepEqual(Object.keys(DETAIL).sort(), [...detailIds].sort(), '상세 짝이 원본 그림 목록과 같아야 해요(원본이 바뀌었거나 빠졌어요)');
+  for (const [id, d] of Object.entries(DETAIL)) assert.match(ASSET[d] || '', /^NTE_img_CharacterDetail_/, id);
+  const used = [...Object.values(CARD).map(v => v[0]), ...Object.values(FACE), ...Object.values(DETAIL)];
   assert.equal(new Set(used).size, used.length, '같은 작은 그림 id 가 둘 이상');
 });
 
@@ -49,6 +54,8 @@ test('작은 그림 파일 크기: 카드 600×800 · 얼굴 144×144 WebP, 원�
   for (const c of shown) {
     const id = blob(c.listImage || c.image), card = dim(ASSET[CARD[id][0]]), face = dim(ASSET[FACE[id]]), orig = readFileSync(new URL('../../character-site/assets/' + ASSET[id], import.meta.url)).length;
     assert.deepEqual(card.slice(0, 2), [600, 800], c.name); assert.deepEqual(face.slice(0, 2), [144, 144], c.name);
+    const did = blob(c.detailimagefh || c.image);
+    if (DETAIL[did]) { const dd = dim(ASSET[DETAIL[did]]), dorig = readFileSync(new URL('../../character-site/assets/' + ASSET[did], import.meta.url)).length; assert.equal(dd[0], 1152, c.name); assert.ok(dd[2] < 330 * 1024 && dd[2] < dorig * 0.8, `${c.name}: 상세 그림이 원본의 80% 이하여야 해요`); }
     assert.ok(card[2] < 150 * 1024 && face[2] < 20 * 1024, `${c.name}: 작은 그림이 너무 커요`);
     assert.ok(card[2] < orig, `${c.name}: 원본보다 작아야 해요`);
   }
@@ -65,6 +72,20 @@ test('화면 코드: 카드는 값이 같을 때만 작은 그림(.art.th)을 �
   assert.doesNotMatch(T.artHtml(orig, false), /art th/, '상세 화면은 원본 그림');
   assert.doesNotMatch(T.artHtml({ ...c, listImage: '/_blob/' + 'e'.repeat(32), image: '/_blob/' + 'e'.repeat(32) }, true), /art th/, '짝에 없는 그림은 원본');
   assert.equal(T.artHtml({ name: 'x' }, true), '<div class="art"></div>', '그림이 없으면 빈 칸(오류 없음)');
+});
+
+test('화면 코드: 상세는 줄인 그림(DETAIL_TH)을 쓰고, 확대(zoom)가 1 보다 크거나 모르는 그림이면 원본으로 간다', () => {
+  const c = Object.values(DATA).find(x => DETAIL[blob(x.detailimagefh || x.image)] && !(parseFloat(x.zoom) > 1)), id = blob(c.detailimagefh || c.image);
+  const orig = { ...c, detailimagefh: undefined, image: T.assetPath(id) };
+  let h = T.artHtml(orig, false);
+  assert.ok(h.includes('src="assets/' + ASSET[DETAIL[id]] + '"'), '정적: 줄인 그림'); assert.doesNotMatch(h, /art th/, '상세는 .th(확대 끔) 클래스를 쓰지 않아요 — 줄이기만 했어요');
+  assert.ok(A.artHtml({ ...c, detailimagefh: undefined }, false).includes('src="/_blob/' + DETAIL[id] + '"'), '아티팩트: /_blob/<id>');
+  assert.ok(!T.artHtml({ ...orig, zoom: 1.2 }, false).includes(ASSET[DETAIL[id]]), 'zoom > 1 은 원본');
+  assert.ok(T.artHtml({ ...orig, zoom: 1 }, false).includes(ASSET[DETAIL[id]]), 'zoom 1 은 줄인 그림');
+  assert.ok(!T.artHtml({ ...c, detailimagefh: undefined, image: '/_blob/' + 'e'.repeat(32) }, false).includes('CharacterDetail'), '짝에 없는 그림은 원본');
+  const z = Object.values(DATA).find(x => parseFloat(x.zoom) > 1);   // 지금 데이터에서 zoom 이 있는 캐릭터(라크리모사)
+  if (z) assert.ok(!T.artHtml({ ...z, image: T.assetPath(blob(z.detailimagefh || z.image)), detailimagefh: undefined }, false).includes('CharacterDetail'), z.name + ': zoom 이 있으면 원본');
+  assert.equal(T.artHtml(c, true).includes('CharacterDetail'), false, '목록 카드는 상세 그림을 쓰지 않아요');
 });
 
 test('화면 코드: 파티 아바타용 얼굴 그림은 원본 id 로 찾고, 모르면 빈 값', () => {

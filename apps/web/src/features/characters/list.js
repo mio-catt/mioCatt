@@ -19,11 +19,16 @@
     var id = typeof assetId === 'function' ? assetId(src) : '';
     return id && typeof FACE_TH !== 'undefined' && Object.prototype.hasOwnProperty.call(FACE_TH, id) ? assetUrl(FACE_TH[id]) : '';
   }
+  //   상세: 자르지 않고 가로 1152px 로 줄인 그림(DETAIL_TH). 상세 확대(zoom)가 1 보다 크면 해상도가 모자라니 원본을 써요
+  function detailThumb(c, src) {
+    var id = typeof assetId === 'function' ? assetId(src) : '';
+    return id && thumbNum(c.zoom, 1) <= 1 && typeof DETAIL_TH !== 'undefined' && Object.prototype.hasOwnProperty.call(DETAIL_TH, id) ? assetUrl(DETAIL_TH[id]) : '';
+  }
   function artHtml(c, card) {
     // 일반 캐릭터는 image(파일명 *_image), 제로처럼 목록/상세가 다른 경우는 listImage(*_listImage) / detailimagefh(*_detailimagefh)를 사용
     var src = card ? (c.listImage || c.image) : (c.detailimagefh || c.image);
-    var ok = typeof src === 'string' && /^(\/_blob\/|assets\/|data:image\/)/.test(src), th = ok && card ? cardThumb(c, src) : '';
-    return '<div class="art' + (th ? ' th' : '') + '"' + artStyle(c) + '>' + (ok ? '<img loading="lazy" decoding="async" src="' + esc(th || src) + '" alt="' + esc(c.name) + '">' : '') + '</div>';
+    var ok = typeof src === 'string' && /^(\/_blob\/|assets\/|data:image\/)/.test(src), th = ok && card ? cardThumb(c, src) : '', dt = ok && !card ? detailThumb(c, src) : '';
+    return '<div class="art' + (th ? ' th' : '') + '"' + artStyle(c) + '>' + (ok ? '<img loading="lazy" decoding="async" src="' + esc(th || dt || src) + '" alt="' + esc(c.name) + '">' : '') + '</div>';
   }
   function nameHtml(c) { return c.name ? esc(c.name) : '<span class="ph"></span>'; }
   // 현재 진행 중인 버전(캘린더에서 시작일이 지난 가장 최근 버전)에 출시된 캐릭터에 New! 태그

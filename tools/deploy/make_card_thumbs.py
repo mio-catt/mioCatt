@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""캐릭터 목록 카드 · 파티 아바타용 '작은 그림' 만들기 (이슈 #2 의 WEB-14 · ASSET-01 — 첫 화면 전송량 줄이기).
+"""캐릭터 목록 카드 · 파티 아바타 · 상세 일러스트용 '작은 그림' 만들기 (이슈 #2 의 WEB-14 · ASSET-01 — 첫 화면 전송량 줄이기).
 
 배경: 목록 카드가 쓰는 일러스트는 2160×2560 원본(파일당 0.2~1.5MB)인데 화면에서는 가로 200~300px 로 보여요.
   카드는 그림을 `scale(cardZoom)` 으로 키워서 '상반신 한 칸'만 보여 주고(list-cards.css), 파티 아바타는 `scale(2.4)` 로 얼굴만 보여 줘요(parties.css).
@@ -8,14 +8,16 @@
 만드는 것(character-site/assets/):
   NTE_img_CharacterThumb_<이름>.webp   카드용 3:4 (600×800) — 데이터의 cardZoom/cardX/cardY(없으면 2.2 · 56% · 9%)로 자른 부분
   NTE_img_CharacterFace_<이름>.webp    파티 아바타용 정사각 (144×144) — scale(2.4) · origin 50% 13% 로 보이는 부분
+  NTE_img_CharacterDetail_<이름>.webp  상세 화면 일러스트용 (가로 1152px, 자르지 않고 줄이기만) — 상세는 최대 510×638px 로 보여 줘요(원본이 1400px 보다 넓을 때만)
 
 쓰는 법 (Pillow 필요 — 이 도구에서만 써요):
   python3 tools/deploy/make_card_thumbs.py make              작은 그림 파일 만들기(바뀐 게 없으면 같은 결과)
   python3 tools/deploy/make_card_thumbs.py apply ids.json    아티팩트에 올린 뒤 받은 id({"파일이름.webp": "<32자리 id>", …})로
                                                              이름표(shared/asset-names.js)와 짝 표(shared/assets/card-thumbs.js)를 새로 써요
+                                                             (이름표에 이미 있는 파일은 id 를 다시 안 줘도 돼요 — 새로 만든 것만)
   python3 tools/deploy/make_card_thumbs.py list              만들 파일 이름과 값을 보여 줘요(아무것도 쓰지 않음)
 
-안전장치: 짝 표(CARD_TH · FACE_TH)는 '원본 그림 id → [작은 그림 id, 만들 때의 cardZoom · cardX · cardY]' 예요. 화면은 지금 데이터의 값이
+안전장치: 짝 표(CARD_TH · FACE_TH · DETAIL_TH)는 '원본 그림 id → [작은 그림 id, 만들 때의 cardZoom · cardX · cardY]' 예요. 화면은 지금 데이터의 값이
   만들 때와 같을 때만 작은 그림을 쓰고, 다르면(값을 고쳤거나 원본을 바꿨으면) 원래 그림으로 보여 줘요 → 낡은 작은 그림이 잘못 보이지 않아요.
   (tests/web/card-thumbs.test.mjs 가 표 · 파일 · 데이터가 맞는지 검사해요.)
 """
@@ -36,6 +38,7 @@ CARD_W, CARD_H = 600, 800
 FACE = 144
 FACE_S, FACE_OX, FACE_OY = 2.4, 50.0, 13.0   # parties.css .pt-av img: scale(2.4), transform-origin 50% 13%
 QUALITY = 80
+DETAIL_W, DETAIL_Q, DETAIL_MIN = 1152, 82, 1400   # 상세 일러스트: 가로 1152px · 품질 82 · 원본이 1400px 보다 넓을 때만
 
 
 def asset_files():
@@ -106,6 +109,16 @@ def plan():
             seen.add(('card', fid)); out.append((fid, 'card', 'NTE_img_CharacterThumb_%s.webp' % stem, (z, x, y), files[fid]))
         if ('face', fid) not in seen:
             seen.add(('face', fid)); out.append((fid, 'face', 'NTE_img_CharacterFace_%s.webp' % stem, None, files[fid]))
+    # 상세 화면 일러스트(detailimagefh 가 있으면 그것, 없으면 image) — 카드 그림과 다른 파일일 수 있어요
+    for c in sorted(data.values(), key=lambda c: (c.get('order') or 0, c.get('id') or '')):
+        fid = blob_id(c.get('detailimagefh') or c.get('image'))
+        if not fid or fid not in files or not files[fid].startswith('NTE_img_Character_') or ('detail', fid) in seen:
+            continue
+        with Image.open(SITE / 'assets' / files[fid]) as im:
+            if im.size[0] <= DETAIL_MIN:
+                continue
+        seen.add(('detail', fid))
+        out.append((fid, 'detail', 'NTE_img_CharacterDetail_%s.webp' % re.sub(r'^NTE_img_Character_', '', files[fid]).rsplit('.', 1)[0], None, files[fid]))
     return out
 
 
@@ -114,11 +127,14 @@ def cmd_make():
     for fid, kind, name, val, srcname in plan():
         im = Image.open(SITE / 'assets' / srcname).convert('RGBA')
         w, h = im.size
+        q = QUALITY
         if kind == 'card':
             thumb = crop(im, card_window(w, h, val[0], val[1], val[2]), (CARD_W, CARD_H))
-        else:
+        elif kind == 'face':
             thumb = crop(im, face_window(w, h), (FACE, FACE))
-        thumb.save(SITE / 'assets' / name, 'WEBP', quality=QUALITY, method=6)
+        else:
+            thumb = im.resize((DETAIL_W, round(h * DETAIL_W / w)), Image.LANCZOS); q = DETAIL_Q
+        thumb.save(SITE / 'assets' / name, 'WEBP', quality=q, method=6)
         n += 1
         print('%-8s %-52s %6d KB  (원본 %d KB)' % (kind, name, (SITE / 'assets' / name).stat().st_size // 1024, (SITE / 'assets' / srcname).stat().st_size // 1024))
     print('만들었어요: %d개' % n)
@@ -134,39 +150,45 @@ def fmt(v):
 
 
 def cmd_apply(ids_path):
-    ids = json.loads(Path(ids_path).read_text(encoding='utf-8'))
+    txt = NAMES_JS.read_text(encoding='utf-8')
+    have = {n: i for i, n in re.findall(r'"([0-9a-f]{32})": "(NTE_img_Character(?:Thumb|Face|Detail)_[^"]+)"', txt)}   # 이미 이름표에 있는 것
+    ids = dict(have)
+    ids.update(json.loads(Path(ids_path).read_text(encoding='utf-8')))
     p = plan()
     missing = [name for _, _, name, _, _ in p if name not in ids]
     if missing:
         sys.exit('id 가 빠진 파일: ' + ', '.join(missing))
-    # 이름표(asset-names.js): 사용처 묶음을 Character 묶음 바로 뒤에 새로 써요
-    txt = NAMES_JS.read_text(encoding='utf-8')
-    for use in ('CharacterFace', 'CharacterThumb'):
+    # 이름표(asset-names.js): 사용처 묶음을 ConsoleCoin 묶음 바로 앞에 새로 써요
+    for use in ('CharacterDetail', 'CharacterFace', 'CharacterThumb'):
         txt = re.sub(r'    // %s\n(?:    "[0-9a-f]{32}": "[^"]+",\n)+' % use, '', txt)
-    groups = {'CharacterFace': [], 'CharacterThumb': []}
+    groups = {'CharacterDetail': [], 'CharacterFace': [], 'CharacterThumb': []}
     for _, kind, name, _, _ in p:
-        groups['CharacterThumb' if kind == 'card' else 'CharacterFace'].append((name, ids[name]))
+        groups[{'card': 'CharacterThumb', 'face': 'CharacterFace', 'detail': 'CharacterDetail'}[kind]].append((name, ids[name]))
     add = ''
-    for use in ('CharacterFace', 'CharacterThumb'):
+    for use in ('CharacterDetail', 'CharacterFace', 'CharacterThumb'):
         add += '    // %s\n' % use + ''.join('    "%s": "%s",\n' % (i, n) for n, i in sorted(groups[use]))
     anchor = '    // ConsoleCoin\n'
     assert txt.count(anchor) == 1, '이름표에서 ConsoleCoin 묶음을 못 찾았어요'
     txt = txt.replace(anchor, add + anchor)
     NAMES_JS.write_text(txt, encoding='utf-8')
     # 짝 표
-    card, face = {}, {}
+    card, face, detail = {}, {}, {}
     for fid, kind, name, val, _ in p:
         if kind == 'card':
             card[fid] = [ids[name], val[0], val[1], val[2]]
-        else:
+        elif kind == 'face':
             face[fid] = ids[name]
+        else:
+            detail[fid] = ids[name]
     js = ('  // 카드 · 파티 아바타용 작은 그림 짝 표 — tools/deploy/make_card_thumbs.py 가 써요(손으로 고치지 마세요).\n'
           '  //   CARD_TH[원본 그림 id] = [작은 그림 id, 만들 때의 cardZoom, cardX, cardY]  → 지금 데이터의 값이 같을 때만 써요(characters/list.js)\n'
           '  //   FACE_TH[원본 그림 id] = 얼굴 그림 id(144px, 고정 확대라 값 조건이 없어요)\n'
+          '  //   DETAIL_TH[원본 그림 id] = 상세 일러스트 줄인 그림 id(가로 1152px — 상세 확대 zoom 이 1 보다 크면 쓰지 않아요, characters/list.js)\n'
           '  var CARD_TH = ' + json.dumps(card, ensure_ascii=False, separators=(',', ':')) + ';\n'
-          '  var FACE_TH = ' + json.dumps(face, ensure_ascii=False, separators=(',', ':')) + ';\n')
+          '  var FACE_TH = ' + json.dumps(face, ensure_ascii=False, separators=(',', ':')) + ';\n'
+          '  var DETAIL_TH = ' + json.dumps(detail, ensure_ascii=False, separators=(',', ':')) + ';\n')
     TABLE_JS.write_text(js, encoding='utf-8')
-    print('이름표 %d줄 · 짝 표 카드 %d · 얼굴 %d 를 썼어요' % (len(p), len(card), len(face)))
+    print('이름표 %d줄 · 짝 표 카드 %d · 얼굴 %d · 상세 %d 를 썼어요' % (len(p), len(card), len(face), len(detail)))
 
 
 if __name__ == '__main__':
