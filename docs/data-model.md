@@ -174,7 +174,7 @@
 | 기체 | 기민의 솜뭉치 | 도둑 캔디 | 헌터 길드 기념판 |
 | 기체 | 심장을 좀먹는 칼 | 요도·박명 | genshin-builds 'Ravenous Blade' = Cursed Blade - Soulbound |
 | 기체 | 죄와 벌 | 쌍생조 | 'Crime and Punishment' = Twinflight |
-| 기체 | 착한 강아지의 여행 | 쓸쓸한 장미 | 'Good Boy's Grand Adventure' = Morphix. **붙여 준 글의 효과 이름이 마지막 장미와 같은 「쓸쓸한 장미」라서 확인이 필요해요** |
+| 기체 | 착한 강아지의 여행 | 쓸쓸한 장미 | 'Good Boy's Grand Adventure' = Morphix. 12-08 22:43 운영자가 카드 전체(공격력 474 · 공격력 45.00% · 「쓸쓸한 장미」 · 소개글)를 다시 붙여 줘서 **효과 이름과 능력치 474 가 확인됐어요**(마지막 장미와 같은 「쓸쓸한 장미」가 맞아요). 숫자는 모두 같았고 '파티원의' → '파티 전체'로만 고쳤어요 |
 | 기체 | 생각하는 고양이 | 마몬 | Icy Veins 'Contemplative Cat' = Mammon |
 | 기체 | 가면 뒤의 눈물 | 둥지새 | 'Tears Beneath the Mask' = Nestbound Bird — **어느 캐릭터의 `arkInfo` 에도 없어요** |
 | 기체 | 머리 조심 | 페이스카이트 | 기체 아크 중 남은 하나(소거) |
