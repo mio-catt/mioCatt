@@ -36,7 +36,7 @@ test('이름·번호·영문 이름·인코딩된 한글·예전 #character-… 
 
 test('다른 화면 주소와 플랫폼 주소는 캐릭터 이름으로 보지 않는다', () => {
   const g = load();
-  for (const h of ['', '#', '#home', '#list', '#calendar', '#gallery', '#party', '#party-12', '#naps', '#play', '#play-3', '#pinkpus', '#guitar', '#settings', '#sidebar', '#customize', '#upgrade', '#downloads', '#comment-abc', '#Comment-abc'])
+  for (const h of ['', '#', '#home', '#list', '#calendar', '#gallery', '#party', '#party-12', '#naps', '#play', '#play-3', '#pinkpus', '#guitar', '#캐릭터-목록', '#버전-캘린더-일정', '#갤러리', '#파티-구성', '#파티-구성-12', '#NAPS', '#연주', '#연주-3', '#핑크퍼스', '#' + encodeURIComponent('버전-캘린더-일정'), '#settings', '#sidebar', '#customize', '#upgrade', '#downloads', '#comment-abc', '#Comment-abc'])
     assert.equal(g.charKey(h), '', JSON.stringify(h));
   assert.equal(g.charKey('#잔홍'), '잔홍');
   assert.equal(g.charKey('#character-%ED%9A%A8'), '효', '인코딩은 풀어요');

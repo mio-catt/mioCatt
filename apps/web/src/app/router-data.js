@@ -14,8 +14,9 @@
   // 상세는 보던 캐릭터가 실제로 바뀌었을 때만 다시 그려요
   function route(noScroll, dataOnly) {
     if (!dataOnly) { NAV.cancel(); closeGroups(); }
-    var h = location.hash.slice(1);
-    if (/^guitar(-|$)/.test(h)) { h = 'play' + h.slice(6); try { history.replaceState(history.state, '', '#' + h); } catch (e) {} }   // 예전 주소 #guitar 는 #play 로 이어 줘요
+    var h = rtInner(location.hash);   // 화면 주소는 한국어(#연주-3 → play-3)·예전 영문 모두 안쪽 이름으로, 한글이 인코딩된 주소도 풀어서
+    if (/^guitar(-|$)/.test(h)) h = 'play' + h.slice(6);   // 예전 주소 #guitar 는 #연주 로 이어 줘요
+    var ro = rtOuter(h); if (ro && rtDecode(location.hash) !== rtDecode(ro)) { try { history.replaceState(history.state, '', ro); } catch (e) {} }   // 예전 영문 주소로 들어와도 주소창은 한국어로 바로잡아요
     var lg = /^character-.+$/.test(h), ck = charKey(h), c = ck ? charFind(ck) : null;   // 주소는 #<한국어 이름>(예전 #character-… · 번호 주소도 열려요)
     var m = (lg || c || (!loaded && ck)) ? [h, ck] : null;   // 데이터가 오기 전에는 이름 주소일 수 있다고 보고 기다리고, 온 뒤에도 못 찾으면 다른 알 수 없는 주소처럼 목록으로 둬요(예전 #character-… 형식만 '찾을 수 없어요' 안내)
     var home = (h === '' || h === 'home');
@@ -23,10 +24,10 @@
     $('site-header').hidden = home;
     $('site-main').hidden = home;
     var cal = (h === 'calendar');
-    var pm = /^party-([A-Za-z0-9_-]{1,40})$/.exec(h), gal = (h === 'gallery'), pty = (h === 'party') || !!pm;   // #party-<글 번호>: 파티 게시판에서 그 글로 바로 이동(새 탭·새로고침·뒤로 가기에서도 같은 글)
+    var pm = /^party-([A-Za-z0-9_-]{1,40})$/.exec(h), gal = (h === 'gallery'), pty = (h === 'party') || !!pm;   // #파티-구성-<글 번호>(예전 #party-<글 번호>): 파티 게시판에서 그 글로 바로 이동(새 탭·새로고침·뒤로 가기에서도 같은 글)
     PT.focus = pm ? pm[1] : ''; if (!pm) PT.fdone = '';
     var nps = (h === 'naps');   // NAPS: 게임 속 지도 메뉴(지금은 준비 중 화면)
-    var bdm = /^(play|pinkpus)(?:-([A-Za-z0-9_-]{1,40}))?$/.exec(h), bdk = bdm ? bdm[1] : '';   // 유틸리티 게시판: #play · #pinkpus (끝에 -<글 번호>를 붙이면 그 글로 바로 이동)
+    var bdm = /^(play|pinkpus)(?:-([A-Za-z0-9_-]{1,40}))?$/.exec(h), bdk = bdm ? bdm[1] : '';   // 유틸리티 게시판: #연주 · #핑크퍼스 (예전 #play · #pinkpus, 끝에 -<글 번호>를 붙이면 그 글로 바로 이동)
     bdFocus(bdk, bdm && bdm[2] || '');
     $('list-view').hidden = !!m || cal || gal || pty || nps || !!bdk;
     $('party-view').hidden = !pty; $('naps-view').hidden = !nps;
@@ -46,7 +47,7 @@
       $('infobox').hidden = !c;
       $('infobox').innerHTML = c ? detailHtml(c) : '';
       if (c) $('detail-msg').textContent = '';
-      else $('detail-msg').innerHTML = loaded ? (gone ? '보고 있던 캐릭터가 목록에서 없어졌어요(삭제되었거나 이름이 바뀌었을 수 있어요). ' : '캐릭터를 찾을 수 없어요. ') + '<a href="#list">캐릭터 목록으로 돌아가기</a>' : '불러오는 중…';
+      else $('detail-msg').innerHTML = loaded ? (gone ? '보고 있던 캐릭터가 목록에서 없어졌어요(삭제되었거나 이름이 바뀌었을 수 있어요). ' : '캐릭터를 찾을 수 없어요. ') + '<a href="#캐릭터-목록">캐릭터 목록으로 돌아가기</a>' : '불러오는 중…';
       DET.id = c ? c.id : (gone ? '' : DET.id); DET.key = c ? ck : (gone ? '' : DET.key); DET.sig = c ? detSig(c) : '';
     }
     if (!(dataOnly && (!m || keep))) { closeVideo(true); mediaUpdate(c); themeUpdate(c); }   // 데이터 갱신 때 상세가 아닌 화면(갤러리 등)의 모달은 닫지 않음
@@ -58,7 +59,7 @@
   try {
     var hh = location.hash.slice(1);
     if (charKey(hh) && !(history.state && history.state.bk)) {
-      history.replaceState({ bk: 1 }, '', '#list');
+      history.replaceState({ bk: 1 }, '', rtHash('list'));
       history.pushState({ bk: 1 }, '', '#' + hh);
     }
   } catch (e) {}
@@ -77,7 +78,7 @@
         NAV.t = 0; NAV.els = []; NAV.undo = null;
         hv.classList.remove('leaving');
         var g = $('grid'); g.classList.add('stag'); window.__stag = 1;
-        location.hash = '#list';
+        location.hash = rtHash('list');
         applyStag();
       }, 600);
     });

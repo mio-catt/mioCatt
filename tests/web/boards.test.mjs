@@ -7,7 +7,7 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const read = f => readFileSync(new URL('../../apps/web/src/features/' + f, import.meta.url), 'utf8');
-const SRC = ['media/helpers.js', 'boards/board-kit.js', 'boards/play.js', 'boards/pinkpus.js'].map(read).join('\n');
+const SRC = ['media/helpers.js', '../shared/route-names.js', 'boards/board-kit.js', 'boards/play.js', 'boards/pinkpus.js'].map(read).join('\n');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => '&#' + ch.charCodeAt(0) + ';');
 const plain = x => JSON.parse(JSON.stringify(x));
 function el() { const e = { value: '', textContent: '', innerHTML: '', className: '', hidden: false, disabled: false, children: [], classList: { toggle() {}, add() {}, remove() {}, contains: () => false }, addEventListener() {}, querySelector: () => null, querySelectorAll: () => [], contains: () => false, setAttribute() {}, getAttribute: () => null, focus() {}, scrollIntoView() {} }; return e; }
@@ -205,12 +205,12 @@ test('용량: 글자·악보를 가득 채워도 UTF-8 2900바이트 안에 들�
   assert.ok(c.bdSize(B, small) < 2900, '짧은 악보는 여유 있게 들어감: ' + c.bdSize(B, small));
 });
 
-test('글 목록 HTML: 내 글에만 수정·삭제, 추천 10번 이상 비추천이면 가려진 상태, 링크는 #게시판-글번호', () => {
+test('글 목록 HTML: 내 글에만 수정·삭제, 추천 10번 이상 비추천이면 가려진 상태, 링크는 #게시판이름-글번호(#연주-글번호)', () => {
   const c = load(), B = c.PLAY, p = { ti: 't', ds: '', sg: '', tn: '', ky: '', bp: 0, cd: '', ia: 'g', md: 'k', st: plain(c.plSeq('gk', 'E4 G#4')).steps, y: [] };
   const mk = (u, extra = {}) => ({ r: { u, it: { i: 'abc123', k: 'play', t: 1, ...extra } }, p });
   const mine = c.bdPostHtml(B, mk('me'), 0, [], {}), other = c.bdPostHtml(B, mk('you'), 0, [], {});
   assert.match(mine, /data-act="edit"/); assert.match(mine, /data-act="del"/); assert.doesNotMatch(other, /data-act="edit"|data-act="del"/);
-  assert.match(other, /href="#play-abc123"/);
+  assert.match(other, /href="#연주-abc123"/, '글 링크는 한국어 화면 주소');
   assert.match(other, /data-act="vote"[^>]*aria-disabled="true"|data-act="vote"/); assert.match(mine, /data-why="mine"[^>]*aria-disabled="true"/, '내 글에는 투표 불가');
   const jailed = c.bdPostHtml(B, mk('you', { dn: new Array(10).fill('x') }), 0, [], {}); assert.match(jailed, /pt-jailed/); assert.doesNotMatch(jailed, /pf-cs/, '가려진 글은 본문을 그리지 않음');
 });

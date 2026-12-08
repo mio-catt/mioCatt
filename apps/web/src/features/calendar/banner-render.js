@@ -7,23 +7,23 @@
     man.forEach(function (b) {
       if (!b || !b.title) return; if (b.end && bnD(b.end) < t) return; if (b.start && bnD(b.start) > t + 30) return;
       var when = b.at ? (bnD(b.at) > t ? '<b>D-' + (bnD(b.at) - t) + '</b>' : '<b>오늘</b>') : (b.start && b.end ? bnWhen(b.start, b.end, t) : '');
-      out.push({ k: b.hero ? -1 : 3, tag: b.tag || '소식', title: b.title, sub: b.sub || '', when: when, href: b.href || '#calendar', cta: b.cta || '', hero: !!b.hero && bnImg(b.img) !== '', img: b.hero ? bnImg(b.img) : '' });
+      out.push({ k: b.hero ? -1 : 3, tag: b.tag || '소식', title: b.title, sub: b.sub || '', when: when, href: b.href || rtHash('calendar'), cta: b.cta || '', hero: !!b.hero && bnImg(b.img) !== '', img: b.hero ? bnImg(b.img) : '' });
     });
     var ver = Object.keys(CALD).sort();
     ver.forEach(function (v) {
       CALD[v].ev.forEach(function (x) {
         var st = x[2], en = x[3]; if (bnD(en) < t || bnD(st) > t + 21) return;
-        if (x[0] === 'c') { var ch = bnFind(x[1]); out.push({ k: 0, tag: ch && isRerun(ch) ? '복각 캐릭터' : '신규 캐릭터', title: x[1].replace(/\s*\(.*$/, ''), sub: (ch ? ch.name : x[1].replace(/\s*\(.*$/, '')) + ' 픽업 · ' + v + ' 버전', when: bnWhen(st, en, t), href: ch ? '#character-' + ch.id : '#calendar', art: ch, bg: ch && BN_BG[ch.name] ? BN_BG[ch.name] : null });
+        if (x[0] === 'c') { var ch = bnFind(x[1]); out.push({ k: 0, tag: ch && isRerun(ch) ? '복각 캐릭터' : '신규 캐릭터', title: x[1].replace(/\s*\(.*$/, ''), sub: (ch ? ch.name : x[1].replace(/\s*\(.*$/, '')) + ' 픽업 · ' + v + ' 버전', when: bnWhen(st, en, t), href: ch ? charHash(ch) : rtHash('calendar'), art: ch, bg: ch && BN_BG[ch.name] ? BN_BG[ch.name] : null });
           // 전용 아크 특간 배너(별도): 캐릭터 전용 아크 아이콘을 크게
           if (ch && BN_BG[ch.name] && BN_BG[ch.name].arc) {
             var own = ((ch.arkInfo && ch.arkInfo.items) || []).filter(function (a) { return a.own; })[0], ico = own ? (BN_ARK[own.name] || ARKI[own.name]) : '';
-            if (ico) out.push({ k: 0, tag: '전용 아크', title: BN_BG[ch.name].arc, sub: ch.name + ' 전용 아크 「' + own.name + '」 · ' + v + ' 버전', when: bnWhen(st, en, t), href: '#character-' + ch.id, arkIcon: ico, theme: BN_BG[ch.name].theme || '' });
+            if (ico) out.push({ k: 0, tag: '전용 아크', title: BN_BG[ch.name].arc, sub: ch.name + ' 전용 아크 「' + own.name + '」 · ' + v + ' 버전', when: bnWhen(st, en, t), href: charHash(ch), arkIcon: ico, theme: BN_BG[ch.name].theme || '' });
           } }
-        else if (x[0] === 'e' && bnD(st) <= t) { var left = bnD(en) - t, hot = left <= 5; out.push({ k: hot ? 0.5 : 2, hot: hot, left: left, evBg: BN_EVT[x[1]] || '', tag: hot ? '이벤트 종료 임박' : '진행 중 이벤트', title: x[1], sub: v + ' 버전 이벤트', when: bnWhen(st, en, t), href: '#calendar' }); }
+        else if (x[0] === 'e' && bnD(st) <= t) { var left = bnD(en) - t, hot = left <= 5; out.push({ k: hot ? 0.5 : 2, hot: hot, left: left, evBg: BN_EVT[x[1]] || '', tag: hot ? '이벤트 종료 임박' : '진행 중 이벤트', title: x[1], sub: v + ' 버전 이벤트', when: bnWhen(st, en, t), href: rtHash('calendar') }); }
       });
     });
     var last = ver[ver.length - 1], D = CALD[last], end = D && D.servers && D.servers.length ? D.servers[D.servers.length - 1].end : (D ? D.period[1] : '');
-    if (end && bnD(end) >= t) { var nv = (parseFloat(last) + 0.1).toFixed(1); out.push({ k: 1, tag: '업데이트 일정', title: nv + ' 버전 업데이트 예정', sub: last + ' 버전 종료일 기준 · 일정은 공지에 따라 달라질 수 있어요', when: '<b>' + end.replace('/', '.') + '</b>' + (bnD(end) > t ? ' · <b>D-' + (bnD(end) - t) + '</b>' : ' · <b>오늘</b>'), href: '#calendar' }); }
+    if (end && bnD(end) >= t) { var nv = (parseFloat(last) + 0.1).toFixed(1); out.push({ k: 1, tag: '업데이트 일정', title: nv + ' 버전 업데이트 예정', sub: last + ' 버전 종료일 기준 · 일정은 공지에 따라 달라질 수 있어요', when: '<b>' + end.replace('/', '.') + '</b>' + (bnD(end) > t ? ' · <b>D-' + (bnD(end) - t) + '</b>' : ' · <b>오늘</b>'), href: rtHash('calendar') }); }
     out.sort(function (a, b) { return a.k - b.k || (a.hot ? a.left - b.left : 0); });
     return out.slice(0, 14);
   }

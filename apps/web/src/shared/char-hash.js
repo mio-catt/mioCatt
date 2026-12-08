@@ -1,7 +1,7 @@
   // 캐릭터 상세 주소: #<한국어 이름> (예: #잔홍 · 이름에 공백이 있으면 -로 이어요: #아카네-린).
   // 예전 주소(#character-p23 · #character-잔홍)와 번호(#p23)·영문 이름(#Zankou)도 그대로 열리고, 열리면 주소창은 #잔홍 으로 바로잡혀요.
-  // 다른 화면 주소(#list · #calendar · #party-12 …)와 플랫폼이 쓰는 주소(#settings · #comment-… 등)는 캐릭터 이름으로 보지 않아요.
-  var CH_NOT = /^(?:home|list|calendar|gallery|party|naps|play|pinkpus|guitar|settings|sidebar|customize|upgrade|downloads)(?:-.*)?$|^comment-/i;
+  // 다른 화면 주소(#캐릭터-목록 · #갤러리 · #파티-구성-12 · 예전 #list · #calendar …)와 플랫폼이 쓰는 주소(#settings · #comment-… 등)는 캐릭터 이름으로 보지 않아요.
+  var CH_NOT = /^(?:home|list|calendar|gallery|party|naps|play|pinkpus|guitar|settings|sidebar|customize|upgrade|downloads|캐릭터-목록|버전-캘린더-일정|갤러리|파티-구성|연주|핑크퍼스)(?:-.*)?$|^comment-/i;
   function charSlug(c) { return String(c && c.name != null ? c.name : '').normalize('NFC').trim().replace(/[\s_]+/g, '-').replace(/[#?\/\\%]/g, ''); }
   function charHash(c) { return '#' + (charSlug(c) || String(c && c.id || '')); }
   // 주소(#…)에서 캐릭터 키(이름·번호)를 꺼내요. 한글은 주소에서 %EC… 로 인코딩돼 있을 수 있어서 풀어 줘요. 캐릭터 주소가 아니면 ''.

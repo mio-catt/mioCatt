@@ -44,6 +44,7 @@
   "src/features/characters/filters.js",
   "src/features/characters/elements.js",
   "src/shared/assets/element-icons.js",
+  "src/shared/route-names.js",
   "src/shared/char-hash.js",
   "src/features/characters/list.js",
   "src/features/media/helpers.js",

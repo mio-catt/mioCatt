@@ -105,7 +105,7 @@
     $('reset-row').innerHTML = any ? '<button type="button" class="chip reset" data-reset="1">분류 초기화</button>' : '';
     document.body.classList.toggle('dim', open.some(Boolean));
     if (window.__bn) window.__bn();
-    if (location.hash === '#gallery' && typeof galRender === 'function') { galSig = ''; galRender(); }
+    if (rtInner(location.hash) === 'gallery' && typeof galRender === 'function') { galSig = ''; galRender(); }
   }
 
   // 렌더로 버튼이 새로 만들어져도 키보드 초점이 사라지지 않게, 누른 버튼과 같은 것을 찾아 초점을 돌려줘요
