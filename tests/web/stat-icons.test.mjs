@@ -14,36 +14,40 @@ function load(extra) {
   for (const f of ['shared/stat-icons.js', 'features/growth/calculator.js', 'features/growth/guide.js', 'features/growth/materials-legacy.js', 'features/growth/growth.js']) vm.runInContext(rd(f), ctx);
   return ctx;
 }
-const IDS = { atk: '6a6721b7cacf0e008b36f7504f9e8dba', crit: '97bb26bea1421bb19d1f39b757a56edc', critdmg: '81c2bd38e880830650d2dbb0f284bf1c', hp: 'a78cbd740aaaf1dd5533d2bd061d2e14', def: '9a21f1365faabca1365a8ffd5e8630af', brk: '93010a2b262172253326beb9b298ab4d', energy: '92ec76b6b1e8e77d8d6186300d854466' };
+const EL = { am: '8d1269dc708fd8112af5c61b56ef568b', ryeong: '63a15c50d8c144a227831382667a3a71', hon: 'a2ed9b0784408ee50d305c4c586a8b84', ju: '1a516305a0206b0be05edf358567950a', sang: 'ffb81c3a26cd88ce7b410a158d8688e1', bit: '44eaabf66ba6d8504101db9457bb2889' };
+const IDS = { gen: '532cf56866b6b81b36f1ea7f85b2188b', heal: 'd2f8721595b41429729b8a4e0396fc54', atk: '6a6721b7cacf0e008b36f7504f9e8dba', crit: '97bb26bea1421bb19d1f39b757a56edc', critdmg: '81c2bd38e880830650d2dbb0f284bf1c', hp: 'a78cbd740aaaf1dd5533d2bd061d2e14', def: '9a21f1365faabca1365a8ffd5e8630af', brk: '93010a2b262172253326beb9b298ab4d', energy: '92ec76b6b1e8e77d8d6186300d854466' };
 
-test('이름 → 아이콘: 7종(공격력·치명 확률·치명 피해·HP·방어력·붕괴 강도·에너지 충전 효율), 끝의 % 와 띄어쓰기는 무시', () => {
+test('이름 → 아이콘: 능력치 7종 + 통용 피해 증강 · 치료 보너스 · 속성 이능력 피해 증강 6종, 끝의 % 와 띄어쓰기는 무시', () => {
   const g = load();
-  const want = { '공격력': IDS.atk, '공격력%': IDS.atk, '공격력 %': IDS.atk, '치명 확률': IDS.crit, '치명 피해': IDS.critdmg, 'HP': IDS.hp, 'HP%': IDS.hp, '방어력': IDS.def, '방어력%': IDS.def, '붕괴 강도': IDS.brk, '에너지 충전 효율': IDS.energy };
+  const want = { '공격력': IDS.atk, '공격력%': IDS.atk, '공격력 %': IDS.atk, '치명 확률': IDS.crit, '치명 피해': IDS.critdmg, 'HP': IDS.hp, 'HP%': IDS.hp, '방어력': IDS.def, '방어력%': IDS.def, '붕괴 강도': IDS.brk, '에너지 충전 효율': IDS.energy, '통용 피해 증강': IDS.gen, '치료 보너스': IDS.heal,
+    '암속성 이능력 피해 증강': EL.am, '령속성 이능력 피해 증강': EL.ryeong, '혼속성 이능력 피해 증강': EL.hon, '주속성 이능력 피해 증강': EL.ju, '상속성 이능력 피해 증강': EL.sang, '빛속성 이능력 피해 증강': EL.bit };
   for (const [k, v] of Object.entries(want)) assert.equal(g.statIcId(k), v, k);
-  for (const k of ['상속성 이능력 피해 증강', '통용 피해 증강', '치료 보너스', '치명 확률, 치명 피해', '', null, 'constructor']) assert.equal(g.statIcId(k), '', String(k));
+  for (const k of ['속성 이능력 피해 증강', '치명 확률, 치명 피해', '공격력 증가', '', null, 'constructor']) assert.equal(g.statIcId(k), '', String(k));
 });
 
-test('그림 파일 7개가 character-site/assets 에 있다', () => {
-  for (const id of Object.values(IDS)) assert.ok(existsSync(new URL('../../character-site/assets/' + id + '.webp', import.meta.url)), id);
+test('그림 파일(능력치 7 + 통용·치료 2 + 속성 6)이 character-site/assets 에 있다', () => {
+  for (const id of [...Object.values(IDS), ...Object.values(EL)]) assert.ok(existsSync(new URL('../../character-site/assets/' + id + '.webp', import.meta.url)), id);
 });
 
 test('그림 주소: 정적 사이트는 assets/<id>.webp, 아티팩트는 /_blob/<id>', () => {
   assert.match(load({ isStaticMode: true }).statIcHtml('치명 피해'), new RegExp('src="assets/' + IDS.critdmg + '\\.webp"'));
   assert.match(load({ isStaticMode: false }).statIcHtml('치명 피해'), new RegExp('src="/_blob/' + IDS.critdmg + '"'));
   assert.match(load().statIcHtml('치명 피해'), new RegExp('src="/_blob/' + IDS.critdmg + '"'), 'isStaticMode 가 없으면 아티팩트 쪽');
-  assert.equal(load().statIcHtml('통용 피해 증강'), '');
+  assert.equal(load().statIcHtml('알 수 없는 이름'), '');
 });
 
-test('육성 탭 콘솔 스탯 추천: 아이콘이 있는 줄은 검은 동그라미 라벨(.st-b) 안에 아이콘, 없는 줄·준비 중 칸은 마름모 라벨(<i>)', () => {
+test('육성 탭 콘솔 스탯 추천: 아이콘이 있는 줄은 검은 동그라미 라벨(.st-b) 안에 아이콘, 모르는 이름·준비 중 칸은 마름모 라벨(<i>)', () => {
   const g = load();
-  const h = g.matsHtml({ id: 'p14', name: '민트', growth: { console: { main: ['령속성 이능력 피해 증강', '치명 피해'], sub: ['치명 확률', '공격력%', '통용 피해 증강'] } } });
+  const h = g.matsHtml({ id: 'p14', name: '민트', growth: { console: { main: ['령속성 이능력 피해 증강', '치명 피해'], sub: ['치명 확률', '공격력%', '통용 피해 증강', '치료 보너스', '이름 모를 스탯'] } } });
   const p = h.split('data-gwp="console"')[1];
   const badge = id => '<span class="st-b" aria-hidden="true"><img class="st-ic" src="/_blob/' + id + '" alt="" width="20" height="20" decoding="async"></span>';
   assert.ok(p.includes('<li>' + badge(IDS.critdmg) + '치명 피해</li>'));
   assert.ok(p.includes('<li>' + badge(IDS.crit) + '치명 확률</li>'));
   assert.ok(p.includes('<li>' + badge(IDS.atk) + '공격력%</li>'));
-  assert.ok(p.includes('<li><i aria-hidden="true"></i>령속성 이능력 피해 증강</li>'));
-  assert.ok(p.includes('<li><i aria-hidden="true"></i>통용 피해 증강</li>'));
+  assert.ok(p.includes('<li>' + badge(EL.ryeong) + '령속성 이능력 피해 증강</li>'));
+  assert.ok(p.includes('<li>' + badge(IDS.gen) + '통용 피해 증강</li>'));
+  assert.ok(p.includes('<li>' + badge(IDS.heal) + '치료 보너스</li>'));
+  assert.ok(p.includes('<li><i aria-hidden="true"></i>이름 모를 스탯</li>'), '아이콘을 모르는 이름은 마름모 라벨');
   const e = g.matsHtml({ id: 'p25', name: '우미츠키', growth: { skill: { mats: [[{}]] } } }).split('data-gwp="console"')[1];
   assert.equal((e.match(/<li class="ph"><i aria-hidden="true"><\/i>준비 중<\/li>/g) || []).length, 4 + 6, '자료가 없으면 준비 중 칸은 아이콘 없이 마름모 라벨');
 });
