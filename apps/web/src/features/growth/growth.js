@@ -102,6 +102,7 @@
     if (k === 'level') return gwCw(k, g);
     if (k === 'ark') {
       var pk = Array.isArray(g.picks) && g.picks.length ? g.picks : gwArkPicks(c);
+      var pkReal = pk.filter(function (x) { return x && x.name; }); if (pkReal.length) pk = pkReal; // 추천 아크가 하나라도 있으면 빈 칸('준비 중')은 숨김 — 하나도 없을 때만 임시 칸 2개를 그대로 둠
       return '<div class="gw-card"><h4>아크 추천</h4><ul class="gw-pk">' + pk.map(function (x) { x = x || {}; return '<li>' + gwArkIc(x) + '<span><b>' + esc(String(x.name || '준비 중')) + '</b>' + (x.tag ? '<em' + (x.k === 'own' || x.k === 'alt' ? ' class="' + x.k + '"' : '') + '>' + esc(String(x.tag)) + '</em>' : '') + '</span></li>'; }).join('') + '</ul></div>' + gwCw(k, g);
     }
     if (k === 'skill') {

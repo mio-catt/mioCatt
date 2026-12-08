@@ -280,9 +280,13 @@ test('아크 추천: arkInfo 의 전용 아크·대체 아크를 번들 아크 �
   // 전용이 없으면 추천 1·2순위
   h = pk({ items: [{ name: '광속의 솜뭉치', rank: 1 }, { name: '정화 개시', rank: 2 }] });
   assert.ok(h.includes('<b>광속의 솜뭉치</b><em>추천 1순위</em>') && h.includes('<b>정화 개시</b><em>추천 2순위</em>') && !h.includes('전용 아크'));
-  // 아크가 하나뿐이면 둘째 칸은 임시 아이콘, 자료가 없으면 두 칸 모두 임시 아이콘 + '준비 중'
+  // 아크가 하나뿐이면 빈 둘째 칸('준비 중')은 숨기고, 하나도 없을 때만 두 칸 모두 임시 아이콘 + '준비 중'
   h = pk({ items: [{ name: '정화 개시', own: true }] });
-  assert.ok(h.includes('<b>정화 개시</b><em class="own">전용 아크</em>') && h.includes('<b>준비 중</b>') && (h.match(/class="gw-ic ph lg"/g) || []).length === 1, '그림이 없는 아크는 임시 아이콘');
+  assert.ok(h.includes('<b>정화 개시</b><em class="own">전용 아크</em>') && !h.includes('준비 중') && (h.match(/<li>/g) || []).length === 1 && !h.includes('class="gw-ic ph lg"'), '아크가 하나면 한 칸만 — 빈 둘째 칸(준비 중 · 임시 아이콘)은 숨김');
+  h = pk({ items: [{ name: '광속의 솜뭉치', rank: 1 }] });
+  assert.ok(h.includes('<b>광속의 솜뭉치</b><em>추천 1순위</em>') && !h.includes('준비 중') && (h.match(/<li>/g) || []).length === 1, '전용 없이 추천 1순위만 있어도 둘째 칸 숨김');
+  h = pk({ items: [{ name: '광속의 솜뭉치', rank: 1 }, { name: '정화 개시', rank: 2 }] });
+  assert.equal((h.match(/<li>/g) || []).length, 2, '둘 다 있으면 두 칸 그대로');
   h = pk(undefined);
   assert.equal((h.match(/<b>준비 중<\/b>/g) || []).length, 2);
   assert.equal((h.match(/class="gw-ic ph lg"/g) || []).length, 2);
