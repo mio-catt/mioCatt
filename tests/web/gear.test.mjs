@@ -77,7 +77,8 @@ test('아크 효과 글: 효과 이름 머리글·수치 강조·보조 괄호·
   assert.equal((html.match(/<p class="ak-l/g) || []).length, 2, '줄마다 문단 하나');
   assert.equal(g.arkRich(''), '');
   assert.equal(g.arkRich(null), '');
-  assert.equal(g.arkRich('이름 괄호가 없는 설명'), '<p class="ak-l">이름 괄호가 없는 설명</p>');
+  assert.equal(g.arkRich('이름 괄호가 없는 설명'), '<div class="ak-bd"><p class="ak-l">이름 괄호가 없는 설명</p></div>', '설명 문단은 안쪽 칸(ak-bd) 하나로 묶여요');
+  assert.match(g.arkRich('「이름」 첫 문단\n둘째 문단'), /^<p class="ak-hd">.*<\/p><div class="ak-bd"><p class="ak-l">첫 문단<\/p><p class="ak-l">둘째 문단<\/p><\/div>$/, '머리글은 칸 밖, 문단들은 칸 안');
   assert.equal(g.arkRich('「이름만」'), '<p class="ak-hd"><span class="ak-k">효과</span><b>이름만</b></p>', '이름만 있으면 머리글만');
 });
 

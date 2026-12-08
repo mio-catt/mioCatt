@@ -111,7 +111,7 @@
         .replace(/「([^」]+)」/g, '<span class="ak-t">「$1」</span>');
       return '<p class="ak-l' + (vt ? ' ak-var' : '') + '">' + vt + h + '</p>';
     }).join('');
-    return head + body;
+    return head + (body ? '<div class="ak-bd">' + body + '</div>' : '');   // 머리글(효과 이름) 밑 설명 문단은 옅은 안쪽 칸 하나로 묶어요
   }
   // 아크 기본 능력치 줄(`stats: ["공격력 512", "공격력 27.50%"]`) — "이름 값" 꼴 문자열을 이름은 옅게·값은 굵게 칩으로 보여요
   function arkStats(st) {
