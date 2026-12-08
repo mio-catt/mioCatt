@@ -164,6 +164,22 @@ def check_event_links(data, cal, out):
     out['stat']['pickupLinks'] = {'total': total, 'linked': linked}
 
 
+def _check_mats(cid, tab, mats, out):
+    """growth.<탭>.mats — 줄 목록[[{name,img,count}…]…]. 모르는 칸은 {} (임시 아이콘). 이미지는 https·assets/·/_blob/<id> 만, 수량은 0 이상 정수."""
+    where = '%s: growth.%s.mats' % (cid, tab)
+    if not isinstance(mats, list) or not mats: out['err'].append(where + ' 는 줄의 목록이어야 해요'); return
+    for i, row in enumerate(mats):
+        if not isinstance(row, list) or not row: out['err'].append('%s[%d] 는 칸의 목록이어야 해요' % (where, i)); continue
+        for j, it in enumerate(row):
+            at = '%s[%d][%d]' % (where, i, j)
+            if not isinstance(it, dict): out['err'].append(at + ' 는 객체여야 해요(모르는 칸은 {})'); continue
+            if 'name' in it and not _txt(it['name']): out['err'].append(at + '.name 이 비었어요')
+            img = it.get('img')
+            if img is not None and not (isinstance(img, str) and re.match(r'^(https://|assets/|/_blob/[0-9a-f]{32}$)', img)): out['err'].append('%s.img 는 https:// · assets/ · /_blob/<id> 만 쓸 수 있어요(%r)' % (at, img))
+            n = it.get('count')
+            if n is not None and (isinstance(n, bool) or not isinstance(n, int) or n < 0): out['err'].append('%s.count 가 0 이상 정수가 아니에요 %r' % (at, n))
+
+
 def check_growth(data, out):
     st = {'chars': 0, 'zero': 0, 'missing': 0, 'filled': 0}
     for cid, c in data.items():
@@ -172,6 +188,7 @@ def check_growth(data, out):
         if not isinstance(g, dict): out['err'].append('%s: growth 가 객체가 아니에요' % cid); continue
         st['chars'] += 1
         for tab, t in g.items():
+            if isinstance(t, dict) and 'mats' in t: _check_mats(cid, tab, t['mats'], out)
             if not isinstance(t, dict) or 'cost' not in t: continue
             cost = t['cost']
             if not isinstance(cost, list): out['err'].append('%s: growth.%s.cost 가 배열이 아니에요' % (cid, tab)); continue

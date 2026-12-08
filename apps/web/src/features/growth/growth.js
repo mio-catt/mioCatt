@@ -11,6 +11,7 @@
 //    - cost[i] 가 [] 이면 '재료가 안 드는 구간', 배열이 아니면(없으면) '자료 없음'으로 보고 합계가 확정값이 아니라고 알려요.
   //  · 보는 사람이 '현재 레벨'을 정하고 +1 / +10 / Max 로 목표 레벨을 올리면 그 구간의 cost 를 합산해 '필요한 재료'로 보여줘요.
   //  · cost 가 없으면 mats(고정 목록) 또는 임시 아이콘을 보여줘요. (예전 materials 필드만 있으면 예전 방식)
+  //  · mats 의 칸은 {name, img, count} — 아는 칸만 채우고 모르는 칸은 {} 로 두면 그 자리에 임시 아이콘이 나와요(줄 수·칸 수는 mats 가 정해요).
   var GW_TABS = [['level', '레벨'], ['ark', '아크'], ['skill', '이능력'], ['console', '콘솔']], gwTab = 'level';
   var GW_PH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500l7.500 8.500-7.500 8.500L4.500 12z"/></svg>';
   function gwIc(img, cls) { var u = img ? safeUrl(img) : ''; return u ? '<img class="gw-ic' + (cls || '') + '" src="' + esc(u) + '" alt="" loading="lazy" decoding="async">' : '<span class="gw-ic ph' + (cls || '') + '" aria-hidden="true">' + GW_PH + '</span>'; }
@@ -72,7 +73,7 @@
     if (!g && Array.isArray(c.materials) && c.materials.some(function (x) { return x && Array.isArray(x.items) && x.items.length; })) return matsLegacy(c);
     var out = '<h3>육성 재료</h3><div class="media-body">' + gdHtml(c) + '<div class="sk-tabs gw-tabs" role="tablist" aria-label="육성 항목">' + GW_TABS.map(function (t) { return '<button type="button" role="tab" class="' + (t[0] === gwTab ? 'on' : '') + '" data-gw="' + t[0] + '" aria-selected="' + (t[0] === gwTab) + '">' + t[1] + '</button>'; }).join('') + '</div>';
     GW_TABS.forEach(function (t) { out += '<div class="gw-pn" data-gwp="' + t[0] + '" role="tabpanel"' + (t[0] === gwTab ? '' : ' hidden') + '>' + gwPanel(t[0], g && g[t[0]]) + '</div>'; });
-    return out + (g ? '' : '<p class="gw-note">아직 정리 중인 항목은 임시 아이콘으로 표시돼요.</p>') + '</div>';
+    return out + (g && g.level && g.ark && g.skill && g.console ? '' : '<p class="gw-note">아직 정리 중인 항목은 임시 아이콘으로 표시돼요.</p>') + '</div>'; // 네 탭 자료가 모두 있어야 안내를 감춰요(일부 탭만 채워진 growth 도 흔해요)
   }
   function matsUpdate(c) { var b = $('mats'); if (!b) return; if (!c || GW.id !== c.id) GW.st = {}; GW.id = c ? c.id : null; GW.c = c || null; b.hidden = !c; b.innerHTML = c ? matsHtml(c) : ''; }
   function gwRedraw(k) { var d = $('mats').querySelector('[data-gwp="' + k + '"]'), g = GW.c && GW.c.growth; if (d && g) d.innerHTML = gwPanel(k, g[k]); }

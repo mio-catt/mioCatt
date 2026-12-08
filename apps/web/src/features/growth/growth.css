@@ -19,6 +19,8 @@
 .mats .gw-lv { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; font-size: 1.25rem; font-variant-numeric: tabular-nums; } .mats .gw-lv span { color: #566072; } .mats .ph { opacity: .55; }
 .mats .gw-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .mats .gw-row { display: flex; flex-wrap: wrap; gap: 8px 22px; padding: 8px 10px; border-radius: 10px; background: #eceef2; border: 1px solid #d8dbe2; min-height: 66px; align-items: center; }
+/* 소재 그림(카드형 아이콘)은 임시 아이콘 칸의 어두운 바탕 없이 크게 — 투명 배경 그림이라 바탕이 있으면 작아 보여요 */
+.mats .gw-it img.gw-ic, :root[data-theme="dark"] .mats .gw-it img.gw-ic { width: 56px; height: 56px; border-radius: 0; background: none; }
 .mats .gw-it { display: inline-flex; flex-direction: column; align-items: center; gap: 3px; min-width: 52px; } .mats .gw-it small { font-size: .78rem; font-weight: 700; color: #292d36; font-variant-numeric: tabular-nums; max-width: 84px; text-align: center; overflow-wrap: anywhere; }
 .mats .gw-pk { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .mats .gw-pk li { display: flex; align-items: center; gap: 10px; } .mats .gw-pk b { display: block; font-size: .92rem; color: #292d36; } .mats .gw-pk em { font-style: normal; font-size: .7rem; font-weight: 800; padding: 1px 8px; border-radius: 999px; background: #2a2b30; color: #f2c75c; }
 .mats .gw-nd { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-start; } .mats .gw-nd li { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; } .mats .gw-nd small { font-size: .74rem; font-weight: 700; color: #292d36; } .mats .gw-nd li.lk { margin-left: 8px; padding-left: 14px; border-left: 2px solid #cdd1d9; }

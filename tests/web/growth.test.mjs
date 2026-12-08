@@ -1,0 +1,47 @@
+// 육성 재료(growth/growth.js) 표시 시험 — 화면 없이 해당 코드만 실행해요.
+// 이능력 탭의 '필요한 재료'는 growth.skill.mats 의 줄·칸 그대로(아는 칸은 아이콘+이름, 모르는 칸 {} 은 임시 아이콘)로 그려야 해요.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+
+const rd = f => readFileSync(new URL('../../apps/web/src/features/growth/' + f, import.meta.url), 'utf8');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
+const safeUrl = u => (typeof u === 'string' && /^(https:\/\/|\/_blob\/|assets\/)/.test(u) ? u : '');
+const stub = { addEventListener() {}, querySelector() { return null; }, querySelectorAll() { return []; } };
+const ctx = { esc, safeUrl, $: () => stub, Array, String, Object, RegExp, Math, Number, parseInt, isFinite, isNaN, JSON };
+vm.createContext(ctx);
+for (const f of ['calculator.js', 'guide.js', 'materials-legacy.js', 'growth.js']) vm.runInContext(rd(f), ctx);
+
+const ID = n => '/_blob/' + String(n).repeat(32);
+const SKILL = { mats: [[{ name: '어린 새의 희망', img: ID('a') }, { name: '비둘기의 날갯짓', img: ID('b') }, { name: '「올리브 가지」', img: ID('c') }], [{}], [{}, {}, {}], [{}]] };
+const panel = (html, k) => html.split('data-gwp="' + k + '"')[1].split('role="tabpanel"')[1].split('<div class="gw-pn"')[0];
+
+test('이능력 탭: growth.skill.mats 의 아는 칸은 아이콘과 이름, 모르는 칸은 임시 아이콘으로 줄·칸 수 그대로 그린다', () => {
+  const h = ctx.matsHtml({ id: 'p10', name: '치즈', growth: { skill: SKILL } });
+  const p = panel(h, 'skill');
+  for (const [i, n] of [['a', '어린 새의 희망'], ['b', '비둘기의 날갯짓'], ['c', '「올리브 가지」']]) {
+    assert.ok(p.includes('<img class="gw-ic" src="' + ID(i) + '"'), n + ' 아이콘');
+    assert.ok(p.includes('<small>' + n + '</small>'), n + ' 이름');
+  }
+  assert.equal((p.match(/<li class="gw-row">/g) || []).length, 4, '줄 수는 mats 가 정한다');
+  assert.equal((p.match(/class="gw-ic ph"/g) || []).length, 1 + 3 + 1, '모르는 칸(1·3·1)만 임시 아이콘(위쪽 이능력 노드 칸은 lg 라 따로 센다)');
+  assert.equal((p.match(/<span class="gw-it"/g) || []).length, 3 + 1 + 3 + 1, '칸 수 3·1·3·1');
+});
+
+test('growth 가 일부 탭만 채워져도 다른 탭은 예전처럼 임시 아이콘, 임시 아이콘 안내는 남는다', () => {
+  const h = ctx.matsHtml({ id: 'p10', name: '치즈', growth: { skill: SKILL } });
+  assert.equal((panel(h, 'level').match(/class="gw-ic ph"/g) || []).length, 3 + 1 + 3 + 1);
+  assert.match(h, /아직 정리 중인 항목은 임시 아이콘으로 표시돼요/);
+});
+
+test('네 탭 자료가 모두 있으면 임시 아이콘 안내를 감춘다', () => {
+  const t = { min: 1, max: 2, cost: [[{ id: 'x', name: '재료', count: 1 }]] };
+  const h = ctx.matsHtml({ id: 'p10', name: '치즈', growth: { level: t, ark: t, skill: SKILL, console: {} } });
+  assert.doesNotMatch(h, /아직 정리 중인 항목은 임시 아이콘/);
+});
+
+test('이미지 주소가 안전하지 않으면(http://) 그리지 않고 임시 아이콘으로 둔다', () => {
+  const h = ctx.matsHtml({ id: 'p10', name: '치즈', growth: { skill: { mats: [[{ name: 'x', img: 'http://evil/a.png' }]] } } });
+  assert.doesNotMatch(panel(h, 'skill'), /<img class="gw-ic" src="http/);
+});

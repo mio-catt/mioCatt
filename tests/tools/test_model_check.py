@@ -129,6 +129,19 @@ class Growth(unittest.TestCase):
         r = self.go([[{'id': 'm1', 'count': -1}], [{'id': 'm1', 'count': 1.5}], [{'count': 2}], [{'id': 'm', 'count': '3'}]])
         self.assertEqual(len([m for m in r['err']]), 4)
 
+    def mats(self, mats):
+        out = {'err': [], 'warn': [], 'info': [], 'stat': {}}
+        mc.check_growth({'a': {'name': 'A', 'growth': {'skill': {'mats': mats}}}}, out); return out
+
+    def test_fixed_material_rows_allow_unknown_slots(self):
+        # 아는 칸만 채우고 모르는 칸은 {} — 구간 합계(cost)가 없어도 줄·칸·이미지·수량 형식은 검사한다
+        ok = [[{'name': '어린 새의 희망', 'img': '/_blob/' + 'a' * 32}, {'name': 'x', 'img': 'assets/a.webp', 'count': 0}], [{}], [{}, {}, {}]]
+        self.assertEqual(self.mats(ok)['err'], [])
+
+    def test_bad_fixed_material_rows(self):
+        for bad in ([], 'x', [[]], [{}], [['x']], [[{'name': ' '}]], [[{'img': 'http://x/a.png'}]], [[{'img': '/_blob/zz'}]], [[{'count': -1}]], [[{'count': True}]]):
+            self.assertTrue(self.mats(bad)['err'], bad)
+
 
 class GrowthGuide(unittest.TestCase):
     """CAT-02: 원작자 카드를 옮긴 육성 가이드 — 출처·적용 버전이 없거나 표가 어긋난 칸은 오류"""
