@@ -192,12 +192,14 @@ test('이능력 강화 카드: 4칸은 캐릭터의 스킬 아이콘(원형 칸)
   const ids = [...top.matchAll(/<img class="gw-ic lg" src="\/_blob\/(.)\1{31}"/g)].map(m => m[1]);
   assert.deepEqual(ids, ['1', '2', '3', '4', '5', '6'], '일반 공격·바이레일·울티·서포트, 이어서 패시브 두 개');
   assert.ok(top.includes('title="일반 공격 · 만점 수용술"') && top.includes('title="서포트 스킬 · 무적 회오리검"'));
+  for (const n of ['만점 수용술', '무적 회오리검']) assert.ok(top.includes('<small>' + n + '</small>'), '아이콘 아래에는 "—/10" 대신 스킬 이름 ' + n);
+  assert.ok(!top.includes('—/10'));
   assert.ok(top.includes('<li class="ps lk" title="변신! 슈퍼 민트!">') && top.includes('<small>퇴근! 빙고 시간!</small>'), '패시브 이름과 구분선(첫 패시브 앞)');
   assert.ok(!top.includes('돌파 레벨 ?') && !top.includes('aria-label="잠금"'), '패시브가 있으면 잠금 칸은 없다');
   const bare = panel(ctx.matsHtml({ id: 'p14', name: '민트', growth: { skill: SKILL } }), 'skill').split('<ul class="gw-nd">')[1].split('</ul>')[0];
   assert.equal((bare.match(/class="gw-ic ph lg"/g) || []).length, 4, '자료가 없으면 4칸은 임시 아이콘');
   assert.equal((bare.match(/class="gw-ic lg ph"/g) || []).length, 1, '오른쪽은 잠금 칸');
-  assert.ok(bare.includes('돌파 레벨 ?'));
+  assert.ok(bare.includes('돌파 레벨 ?') && bare.includes('<small>일반 공격</small>') && !bare.includes('—/10'), '스킬 이름 자료가 없으면 종류(일반 공격…)를 보여준다');
   const own = panel(ctx.matsHtml({ id: 'p14', name: '민트', growth: { skill: { ...SKILL, nodes: [{ name: '직접', img: ID('9'), lv: '3/10' }] } }, skillIcons: c.skillIcons, passives: c.passives }), 'skill');
   assert.ok(own.includes('title="직접"') && own.includes('<small>3/10</small>'), 'growth.skill.nodes 가 있으면 그 값이 우선');
 });

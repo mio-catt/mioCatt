@@ -29,7 +29,7 @@
 .mats .gw-nd { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-start; } .mats .gw-nd li { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; } .mats .gw-nd small { font-size: .74rem; font-weight: 700; color: #292d36; } .mats .gw-nd li.lk { margin-left: 8px; padding-left: 14px; border-left: 2px solid #cdd1d9; }
 /* 이능력 강화: 스킬 아이콘은 스킬 탭처럼 어두운 원 안에 74% 크기로, 오른쪽에는 패시브 스킬 */
 .mats .gw-nd .gw-ic { border-radius: 50%; } .mats .gw-nd img.gw-ic { padding: 7px; background: #2a2b30; } :root[data-theme="dark"] .mats .gw-nd img.gw-ic { background: #343b4d; }
-.mats .gw-nd li.ps small { max-width: 76px; text-align: center; line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; }
+.mats .gw-nd small { max-width: 76px; text-align: center; line-height: 1.25; word-break: keep-all; overflow-wrap: anywhere; }
 .mats .gw-set + .gw-set { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #cdd1d9; } .mats .gw-set p { margin: 0 0 8px; display: flex; gap: 12px; font-size: .88rem; } .mats .gw-set p span { color: #566072; } .mats .gw-set p b { color: #292d36; }
 .mats .gw-sic { display: flex; flex-wrap: wrap; gap: 8px; }
 .mats .gw-st { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; } .mats .gw-st li { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 8px; background: #eceef2; border: 1px solid #d8dbe2; font-size: .88rem; color: #292d36; } .mats .gw-st i { flex: none; width: 10px; height: 10px; border-radius: 3px; background: #2a2b30; transform: rotate(45deg); }

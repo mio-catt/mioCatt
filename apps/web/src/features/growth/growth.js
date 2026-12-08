@@ -3,7 +3,7 @@
   // 데이터(선택): growth = {
   //   level: { min:1, max:80, calc:'char', cost:[ 1→2 레벨에 드는 재료[], 2→3 …], mats:[ [ {name,img,count}, … ], … ] },
   //   ark:   { min:1, max:80, calc:'ark-s', picks:[ {name,img,tag:'시스템 추천'} ], cost:[…], mats:[…] },
-  //   skill: { nodes:[ {name,img,lv:'1/10'} ], locked:'돌파 레벨 4', mats:[…] },  // nodes 를 안 적으면 그 캐릭터의 skillIcons(normal·bile·ult·support)·skills 이름으로 4칸을 원형으로 채우고, 오른쪽에는 passives 의 이름·skillIcons.ps0/ps1 아이콘을 보여줘요(passives 가 없으면 잠금 칸)
+  //   skill: { nodes:[ {name,img,lv:'1/10'} ], locked:'돌파 레벨 4', mats:[…] },  // 아이콘 아래 글은 lv(있으면) → 스킬 이름. nodes 를 안 적으면 그 캐릭터의 skillIcons(normal·bile·ult·support)·skills 이름으로 4칸을 원형으로 채우고, 오른쪽에는 passives 의 이름·skillIcons.ps0/ps1 아이콘을 보여줘요(passives 가 없으면 잠금 칸)
   //   console: { rec:{name, imgs:[…]}, main:['공격력%',…], sub:['치명 확률',…], mats:[…] }
   // }
   //  · 레벨·아크 탭의 '필요한 재료'는 **최대 레벨(min → max, 보통 Lv.1 → 80)까지 드는 재료**만 보여줘요 — 레벨을 고르는 버튼·입력·슬라이더는 없어요.
@@ -73,7 +73,7 @@
   function gwObj(o) { return o && typeof o === 'object' ? o : {}; }
   function gwSkillNodes(c) { // 이능력 4종 칸을 그 캐릭터의 스킬 아이콘·이름으로(icons: c.skillIcons, 이름: c.skills)
     var ic = gwObj(c && c.skillIcons), sk = gwObj(c && c.skills);
-    return GW_ND.map(function (x) { var nm = gwObj(sk[x[0]]).name; return { name: nm ? x[1] + ' · ' + nm : x[1], img: ic[x[0]] || '' }; });
+    return GW_ND.map(function (x) { var nm = gwObj(sk[x[0]]).name; return { name: nm ? x[1] + ' · ' + nm : x[1], img: ic[x[0]] || '', text: nm || x[1] }; }); // text = 아이콘 아래에 보일 글(스킬 이름, 이름이 없으면 일반 공격 같은 종류)
   }
   function gwPassives(c) { // 오른쪽 패시브 스킬 칸 — c.passives 의 이름과 c.skillIcons.ps0·ps1 아이콘
     var ic = gwObj(c && c.skillIcons), ps = Array.isArray(c && c.passives) ? c.passives : [];
@@ -88,7 +88,7 @@
     }
     if (k === 'skill') {
       var nd = Array.isArray(g.nodes) && g.nodes.length ? g.nodes : gwSkillNodes(c), pv = gwPassives(c);
-      return '<div class="gw-card"><h4>이능력 강화</h4><ul class="gw-nd">' + nd.map(function (x) { x = x || {}; return '<li title="' + esc(String(x.name || '')) + '">' + gwIc(x.img, ' lg') + '<small>' + esc(String(x.lv || '—/10')) + '</small></li>'; }).join('') +
+      return '<div class="gw-card"><h4>이능력 강화</h4><ul class="gw-nd">' + nd.map(function (x) { x = x || {}; return '<li title="' + esc(String(x.name || '')) + '">' + gwIc(x.img, ' lg') + '<small>' + esc(String(x.lv || x.text || x.name || '—')) + '</small></li>'; }).join('') +
         (pv.length ? pv.map(function (x, i) { return '<li class="ps' + (i ? '' : ' lk') + '" title="' + esc(x.name) + '">' + gwIc(x.img, ' lg') + '<small>' + esc(x.name) + '</small></li>'; }).join('') // 패시브 스킬(캐릭터 자료가 있을 때)
           : '<li class="lk" aria-label="잠금"><span class="gw-ic lg ph" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.500" width="14" height="9.500" rx="2"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/></svg></span><small>' + esc(String(g.locked || '돌파 레벨 ?')) + '</small></li>') + '</ul></div>' + gwRows(g.mats, gwDef([3, 1, 3, 1]), g.basis);
     }
