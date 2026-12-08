@@ -1672,7 +1672,12 @@ input, select, textarea { font-size: max(16px, 1em); }
 .mats .gw-it b { font-size: .84rem; font-weight: 800; color: #292d36; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .mats .gw-it small { font-size: .68rem; font-weight: 600; line-height: 1.25; color: #566072; text-align: center; word-break: keep-all; overflow-wrap: break-word; }
 .mats .gw-pk { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; } .mats .gw-pk li { display: flex; align-items: center; gap: 10px; } .mats .gw-pk img.gw-ic.ark, :root[data-theme="dark"] .mats .gw-pk img.gw-ic.ark { width: 64px; height: 64px; border-radius: 0; background: none; } /* 아크 그림은 투명 배경 카드형이라 칸 바탕 없이 크게 */
-.mats .gw-pk b { display: block; font-size: .92rem; color: #292d36; } .mats .gw-pk em { font-style: normal; font-size: .7rem; font-weight: 800; padding: 1px 8px; border-radius: 999px; background: #2a2b30; color: #f2c75c; }
+.mats .gw-pk b { display: block; font-size: .92rem; color: #292d36; } .mats .gw-pk em { display: inline-block; font-style: normal; font-size: .7rem; font-weight: 800; line-height: 1.4; padding: 1px 9px; border-radius: 999px; border: 1px solid transparent; background: #2a2b30; color: #f2c75c; }
+/* 아크 라벨 — 전용 아크는 캐릭터 페이지 '★ 전용'과 같은 주황, 대체 아크는 푸른빛 도는 회색 */
+.mats .gw-pk em.own { background: #fff1e0; color: #b45f0c; border-color: #e8892b; } .mats .gw-pk em.own::before { content: "★ "; }
+.mats .gw-pk em.alt { background: #e2e7f0; color: #55648a; border-color: #c4cde0; }
+:root[data-theme="dark"] .mats .gw-pk em.own { background: rgba(232, 137, 43, .18); color: #ffb35c; border-color: #e8892b; }
+:root[data-theme="dark"] .mats .gw-pk em.alt { background: #232a3b; color: #8fa2c9; border-color: #38435d; }
 .mats .gw-nd { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: flex-start; } .mats .gw-nd li { display: inline-flex; flex-direction: column; align-items: center; gap: 4px; } .mats .gw-nd small { font-size: .74rem; font-weight: 700; color: #292d36; } .mats .gw-nd li.lk { margin-left: 8px; padding-left: 14px; border-left: 2px solid #cdd1d9; }
 /* 이능력 강화: 스킬 아이콘은 스킬 탭처럼 어두운 원 안에 74% 크기로, 오른쪽에는 패시브 스킬 */
 .mats .gw-nd .gw-ic { border-radius: 50%; } .mats .gw-nd img.gw-ic { padding: 7px; background: #2a2b30; } :root[data-theme="dark"] .mats .gw-nd img.gw-ic { background: #343b4d; }
@@ -2904,8 +2909,8 @@ input, select, textarea { font-size: max(16px, 1em); }
   function gwArkPicks(c) { // 아크 추천 2칸 — 그 캐릭터의 arkInfo.items(추천 순위순)에서: 전용 아크(own)가 있으면 [전용 아크 · 대체 아크(전용 다음 첫 아크)], 없으면 [추천 1순위 · 추천 2순위]. 자료가 없는 칸은 {} (임시 아이콘 · '준비 중')
     var it = c && c.arkInfo && Array.isArray(c.arkInfo.items) ? c.arkInfo.items.filter(function (x) { return x && typeof x === 'object' && x.name; }) : [];
     var own = it.filter(function (x) { return x.own; })[0], rest = it.filter(function (x) { return x !== own; });
-    var two = own ? [[own, '전용 아크'], [rest[0], '대체 아크']] : [[rest[0], '추천 1순위'], [rest[1], '추천 2순위']];
-    return two.map(function (a) { var x = a[0]; return x ? { name: String(x.name), tag: a[1] + (a[1] === '대체 아크' && x.pct ? ' · 전용 대비 ' + x.pct : '') } : {}; });
+    var two = own ? [[own, '전용 아크', 'own'], [rest[0], '대체 아크', 'alt']] : [[rest[0], '추천 1순위'], [rest[1], '추천 2순위']];
+    return two.map(function (a) { var x = a[0]; return x ? { name: String(x.name), tag: a[1] + (a[2] === 'alt' && x.pct ? ' · 전용 대비 ' + x.pct : ''), k: a[2] || '' } : {}; }); // k: 라벨 색(own 주황 · alt 푸른 회색 · 없으면 기본)
   }
   function gwArkIc(x) { // 아크 그림: 칸에 img 가 있으면 그것, 없으면 아크 이름으로 찾은 번들 아이콘(ARKI), 그것도 없으면 임시 아이콘
     var u = x.img ? safeUrl(x.img) : '', k = String(x.name || '').replace(/[「」]/g, '').trim(), b = !u && typeof ARKI !== 'undefined' && ARKI && Object.prototype.hasOwnProperty.call(ARKI, k) ? ARKI[k] : '';
@@ -2916,7 +2921,7 @@ input, select, textarea { font-size: max(16px, 1em); }
     if (k === 'level') return gwCw(k, g);
     if (k === 'ark') {
       var pk = Array.isArray(g.picks) && g.picks.length ? g.picks : gwArkPicks(c);
-      return '<div class="gw-card"><h4>아크 추천</h4><ul class="gw-pk">' + pk.map(function (x) { x = x || {}; return '<li>' + gwArkIc(x) + '<span><b>' + esc(String(x.name || '준비 중')) + '</b>' + (x.tag ? '<em>' + esc(String(x.tag)) + '</em>' : '') + '</span></li>'; }).join('') + '</ul></div>' + gwCw(k, g);
+      return '<div class="gw-card"><h4>아크 추천</h4><ul class="gw-pk">' + pk.map(function (x) { x = x || {}; return '<li>' + gwArkIc(x) + '<span><b>' + esc(String(x.name || '준비 중')) + '</b>' + (x.tag ? '<em' + (x.k === 'own' || x.k === 'alt' ? ' class="' + x.k + '"' : '') + '>' + esc(String(x.tag)) + '</em>' : '') + '</span></li>'; }).join('') + '</ul></div>' + gwCw(k, g);
     }
     if (k === 'skill') {
       var nd = Array.isArray(g.nodes) && g.nodes.length ? g.nodes : gwSkillNodes(c), pv = gwPassives(c);

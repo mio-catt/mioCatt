@@ -274,7 +274,7 @@ test('아크 추천: arkInfo 의 전용 아크·대체 아크를 번들 아크 �
   const pk = (info, g) => panel(ctx.matsHtml({ id: 'p98', name: '시험', arkInfo: info, growth: { ark: g || ark } }), 'ark').split('<ul class="gw-pk">')[1].split('</ul>')[0];
   // 전용(own)이 있으면 [전용 아크 · 대체 아크(전용 다음 첫 아크, 효율이 있으면 같이)]
   let h = pk({ items: [{ name: '마지막 장미', own: true }, { name: '광속의 솜뭉치', pct: '82.2%' }, { name: '정화 개시' }] });
-  assert.ok(h.includes('<b>마지막 장미</b><em>전용 아크</em>') && h.includes('<b>광속의 솜뭉치</b><em>대체 아크 · 전용 대비 82.2%</em>'));
+  assert.ok(h.includes('<b>마지막 장미</b><em class="own">전용 아크</em>') && h.includes('<b>광속의 솜뭉치</b><em class="alt">대체 아크 · 전용 대비 82.2%</em>'));
   assert.ok(h.includes('src="data:image/webp;base64,CCCC"') && h.includes('src="data:image/webp;base64,AAAA"') && !h.includes('BBBB'), '아크 이름으로 찾은 그림');
   assert.equal((h.match(/<li>/g) || []).length, 2, '두 칸');
   // 전용이 없으면 추천 1·2순위
@@ -282,7 +282,7 @@ test('아크 추천: arkInfo 의 전용 아크·대체 아크를 번들 아크 �
   assert.ok(h.includes('<b>광속의 솜뭉치</b><em>추천 1순위</em>') && h.includes('<b>정화 개시</b><em>추천 2순위</em>') && !h.includes('전용 아크'));
   // 아크가 하나뿐이면 둘째 칸은 임시 아이콘, 자료가 없으면 두 칸 모두 임시 아이콘 + '준비 중'
   h = pk({ items: [{ name: '정화 개시', own: true }] });
-  assert.ok(h.includes('<b>정화 개시</b><em>전용 아크</em>') && h.includes('<b>준비 중</b>') && (h.match(/class="gw-ic ph lg"/g) || []).length === 1, '그림이 없는 아크는 임시 아이콘');
+  assert.ok(h.includes('<b>정화 개시</b><em class="own">전용 아크</em>') && h.includes('<b>준비 중</b>') && (h.match(/class="gw-ic ph lg"/g) || []).length === 1, '그림이 없는 아크는 임시 아이콘');
   h = pk(undefined);
   assert.equal((h.match(/<b>준비 중<\/b>/g) || []).length, 2);
   assert.equal((h.match(/class="gw-ic ph lg"/g) || []).length, 2);

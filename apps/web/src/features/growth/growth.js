@@ -90,8 +90,8 @@
   function gwArkPicks(c) { // 아크 추천 2칸 — 그 캐릭터의 arkInfo.items(추천 순위순)에서: 전용 아크(own)가 있으면 [전용 아크 · 대체 아크(전용 다음 첫 아크)], 없으면 [추천 1순위 · 추천 2순위]. 자료가 없는 칸은 {} (임시 아이콘 · '준비 중')
     var it = c && c.arkInfo && Array.isArray(c.arkInfo.items) ? c.arkInfo.items.filter(function (x) { return x && typeof x === 'object' && x.name; }) : [];
     var own = it.filter(function (x) { return x.own; })[0], rest = it.filter(function (x) { return x !== own; });
-    var two = own ? [[own, '전용 아크'], [rest[0], '대체 아크']] : [[rest[0], '추천 1순위'], [rest[1], '추천 2순위']];
-    return two.map(function (a) { var x = a[0]; return x ? { name: String(x.name), tag: a[1] + (a[1] === '대체 아크' && x.pct ? ' · 전용 대비 ' + x.pct : '') } : {}; });
+    var two = own ? [[own, '전용 아크', 'own'], [rest[0], '대체 아크', 'alt']] : [[rest[0], '추천 1순위'], [rest[1], '추천 2순위']];
+    return two.map(function (a) { var x = a[0]; return x ? { name: String(x.name), tag: a[1] + (a[2] === 'alt' && x.pct ? ' · 전용 대비 ' + x.pct : ''), k: a[2] || '' } : {}; }); // k: 라벨 색(own 주황 · alt 푸른 회색 · 없으면 기본)
   }
   function gwArkIc(x) { // 아크 그림: 칸에 img 가 있으면 그것, 없으면 아크 이름으로 찾은 번들 아이콘(ARKI), 그것도 없으면 임시 아이콘
     var u = x.img ? safeUrl(x.img) : '', k = String(x.name || '').replace(/[「」]/g, '').trim(), b = !u && typeof ARKI !== 'undefined' && ARKI && Object.prototype.hasOwnProperty.call(ARKI, k) ? ARKI[k] : '';
@@ -102,7 +102,7 @@
     if (k === 'level') return gwCw(k, g);
     if (k === 'ark') {
       var pk = Array.isArray(g.picks) && g.picks.length ? g.picks : gwArkPicks(c);
-      return '<div class="gw-card"><h4>아크 추천</h4><ul class="gw-pk">' + pk.map(function (x) { x = x || {}; return '<li>' + gwArkIc(x) + '<span><b>' + esc(String(x.name || '준비 중')) + '</b>' + (x.tag ? '<em>' + esc(String(x.tag)) + '</em>' : '') + '</span></li>'; }).join('') + '</ul></div>' + gwCw(k, g);
+      return '<div class="gw-card"><h4>아크 추천</h4><ul class="gw-pk">' + pk.map(function (x) { x = x || {}; return '<li>' + gwArkIc(x) + '<span><b>' + esc(String(x.name || '준비 중')) + '</b>' + (x.tag ? '<em' + (x.k === 'own' || x.k === 'alt' ? ' class="' + x.k + '"' : '') + '>' + esc(String(x.tag)) + '</em>' : '') + '</span></li>'; }).join('') + '</ul></div>' + gwCw(k, g);
     }
     if (k === 'skill') {
       var nd = Array.isArray(g.nodes) && g.nodes.length ? g.nodes : gwSkillNodes(c), pv = gwPassives(c);
