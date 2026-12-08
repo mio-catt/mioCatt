@@ -9,7 +9,7 @@ import { INLINE_NAME } from '../../tools/deploy/split_assets.mjs';
 const site = new URL('../../character-site/', import.meta.url);
 const rd = p => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
 const NAME = /^NTE_img_([A-Za-z]+)_([0-9A-Za-z가-힣ㄱ-ㆎ-]+)\.(webp|png|jpg|gif)$/;
-const USAGES = new Set(['Character', 'CharacterArt', 'Awaken', 'Skin', 'SkinThumb', 'SkinPrice', 'Skill', 'Material', 'ConsolePiece', 'ConsoleCoin',
+const USAGES = new Set(['Character', 'CharacterArt', 'Awaken', 'Skin', 'SkinThumb', 'SkinPrice', 'Skill', 'Material', 'ConsolePiece', 'ConsoleCoin', 'ConsoleEmblem',
   'StatIcon', 'Ark', 'ArkType', 'BannerArk', 'BannerBg', 'BannerEvent', 'BannerHero', 'Dice', 'Avatar', 'Unused']);
 const files = dir => readdirSync(new URL(dir, site)).filter(n => statSync(new URL(dir + n, site)).isFile());
 const assetFiles = files('assets/'), inlineFiles = files('assets/inline/'), artFiles = files('art/');
@@ -95,6 +95,9 @@ test('코드 쪽 그림(스탯 아이콘 · 콘솔 코인 · 스킨 썸네일 ·
   for (const id of stat) assert.match(ASSET[id] || '', /^NTE_img_StatIcon_/, id);
   const coin = [...rd('apps/web/src/features/characters/gear.js').matchAll(/coin:\s*'([0-9a-f]{32})'/g)].map(m => m[1]); assert.ok(coin.length >= 12);
   for (const id of coin) assert.match(ASSET[id] || '', /^NTE_img_ConsoleCoin_/, id);
+  const emb = [...rd('apps/web/src/features/characters/gear.js').matchAll(/emb:\s*'([0-9a-f]{32})'/g)].map(m => m[1]); assert.equal(emb.length, coin.length, '세트마다 문양(emb)이 하나씩');
+  for (const id of emb) assert.match(ASSET[id] || '', /^NTE_img_ConsoleEmblem_/, id);
+  assert.equal(new Set(emb).size, emb.length);
   const th = JSON.parse(/var SKIN_TH = (\{.*?\});/s.exec(rd('apps/web/src/shared/assets/skin-thumbs.js'))[1]);
   assert.ok(Object.keys(th).length > 100);
   for (const [sk, t] of Object.entries(th)) { assert.match(ASSET[sk] || '', /^NTE_img_Skin_/, sk); assert.match(ASSET[t] || '', /^NTE_img_SkinThumb_/, t); }

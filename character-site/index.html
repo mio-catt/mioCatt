@@ -658,12 +658,16 @@ button.sk-cl:focus-visible { outline: 2px solid #1f8fb0; outline-offset: 2px; }
 .fx-hd b { font-size: .98rem; word-break: keep-all; }
 .fx-coin { flex: none; width: 56px; height: 56px; margin: -8px; object-fit: contain; } /* 코인 그림은 가장자리 여백이 있는 투명 그림(256px 안에 코인이 약 71%) — 눈에 보이는 코인이 40px 이 되게 키우고 여백은 음수 마진으로 되돌려요 */
 .fx-set .syn-h { margin-top: 10px; }
-/* 조합 시너지 한 줄: 동그란 테두리 안의 코인 + 필요한 드라이브 모양(테두리 없음) */
+/* 조합 시너지 한 줄: 코인과 블록 모양 모두 같은 크기의 동그란 칸(금색 테두리·어두운 바닥) 안에 */
 .syn-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-.syn-row .syn-shapes { flex: 1 1 auto; min-width: 0; align-items: center; gap: 12px; }
-.syn-coin { position: relative; flex: none; box-sizing: border-box; width: 46px; height: 46px; overflow: hidden; border-radius: 50%; border: 2px solid #e0991f; background: #2b2218; box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .35), 0 1px 3px rgba(40, 24, 8, .25); }
-/* 코인 그림은 가장자리 여백이 커서(256px 안에 코인 약 71%, 중심이 왼쪽 위로 6·2px 치우침) 128% 로 키우고 그만큼 되돌려 테두리 한가운데 놓아요 */
-.syn-coin img { position: absolute; left: 50%; top: 50%; display: block; width: 128%; height: 128%; max-width: none; object-fit: contain; transform: translate(-47.7%, -49.2%); }
+.syn-row .syn-shapes { flex: 1 1 auto; min-width: 0; align-items: center; gap: 10px; }
+.syn-ring { position: relative; flex: none; box-sizing: border-box; width: var(--ring, 46px); height: var(--ring, 46px); display: grid; place-items: center; overflow: hidden; border-radius: 50%; border: 2px solid #e0991f; background: #2b2218; box-shadow: inset 0 0 0 2px rgba(0, 0, 0, .35), 0 1px 3px rgba(40, 24, 8, .25); }
+.syn-ring .pg { display: block; max-width: none; }
+@media (max-width: 440px) { .syn-row { --ring: 40px; gap: 8px; } .syn-row .syn-shapes { gap: 8px; } }   /* 좁은 화면에서도 코인 + 블록 4개가 한 줄에 들어가게 */
+/* 흰색 문양 그림(512px 알파)을 금색(#f6c453)으로 칠해요 — 색 필터로 흰색→금색 */
+.syn-emb { position: absolute; left: 3px; top: 3px; width: calc(100% - 6px); height: calc(100% - 6px); max-width: none; object-fit: contain; filter: brightness(0) saturate(100%) invert(86%) sepia(65%) saturate(759%) hue-rotate(-44deg) brightness(101%) contrast(93%); }
+/* 문양 그림이 없는 세트: 코인 그림(가장자리 여백이 커서 키우고, 그림 중심이 왼쪽 위로 6·2px 치우친 만큼 되돌려요) */
+.syn-cn { position: absolute; left: 50%; top: 50%; display: block; width: 128%; height: 128%; max-width: none; object-fit: contain; transform: translate(-47.7%, -49.2%); }
 .syn-plus { flex: none; font-size: 1.35rem; font-weight: 900; line-height: 1; color: #e0991f; }
 :root[data-theme="dark"] .fx-ln dt { background: #3a4156; color: #e8ecf5; }
 :root[data-theme="dark"] .fx-ln dd { color: #d6dbe7; }
@@ -2331,6 +2335,19 @@ body > #site-main { flex: 1 0 auto; }
     "1837672365401d70afaf4e8849615097": "NTE_img_ConsoleCoin_작은-대모험.webp",
     "7f9087f7b85543a161c09de9cced6f3e": "NTE_img_ConsoleCoin_진홍-쌍둥이-나비.webp",
     "0163d2e6e214b8fb9f078830ff6d3b61": "NTE_img_ConsoleCoin_티아의-심야-선술집.webp",
+    // ConsoleEmblem
+    "76da7f6deca64a27d9717634ce8d8c8a": "NTE_img_ConsoleEmblem_고요한-산장.webp",
+    "d949890015bcbf7d2d2c1fdb70d57bc2": "NTE_img_ConsoleEmblem_그림자-신조.webp",
+    "f34f3d203d5d2293426c00a4895105c5": "NTE_img_ConsoleEmblem_디아볼로스.webp",
+    "0139d7aea95d780852395d156cb66024": "NTE_img_ConsoleEmblem_숲속-반딧불의-마음.webp",
+    "5d790f3036d9f361ec6f5bfff37e1343": "NTE_img_ConsoleEmblem_스트리트-복서.webp",
+    "91557a3221614a7038856fbf476dbf99": "NTE_img_ConsoleEmblem_악마의-피-저주.webp",
+    "3a2ba7c232777812df115390def11bb2": "NTE_img_ConsoleEmblem_왕국-수호자.webp",
+    "d874928294fd8b64626d45839c8a55ad": "NTE_img_ConsoleEmblem_음속-블루-고슴도치.webp",
+    "3216021b9cf1e8ef1f197cdea18cc26d": "NTE_img_ConsoleEmblem_잃어버린-빛.webp",
+    "0c56b09f1ba29058881c60a381e3d4e8": "NTE_img_ConsoleEmblem_작은-대모험.webp",
+    "e53b1c004dd59362625ba42914695bd2": "NTE_img_ConsoleEmblem_진홍-쌍둥이-나비.webp",
+    "0676cb2e31f0ed8c9a865a69d4986def": "NTE_img_ConsoleEmblem_티아의-심야-선술집.webp",
     // ConsolePiece
     "a305cf352002377ffd17c6fc3fb066b3": "NTE_img_ConsolePiece_2칸-가로.webp",
     "243f94ef2c60e0189cddf1bbcc6e5c91": "NTE_img_ConsolePiece_2칸-세로.webp",
@@ -5476,31 +5493,31 @@ function statIcHtml(label) {
     }).join('');
     return '<div class="cg-wrap cg7" style="--pc:' + pc + '"><div class="cg-one"><svg class="cg-svg" viewBox="0 0 144 144" role="img" aria-label="배치 유형 ' + ty.t + ' 콘솔 칸"><title>배치 유형 ' + ty.t + '</title>' + cells + '</svg><div class="cg-cap"><b>배치 유형 ' + ty.t + (ty.guess ? ' <small>(포지션 기준 추정)</small>' : '') + '</b><span>콘솔 드라이브 장착 가능 칸</span><div class="cg-chips">' + chips + '</div></div></div></div>';
   }
-  // 콘솔 세트(카트리지) 정보 12종 — 게임 화면 기준(2026-12-08). coin = 코인 그림(에셋 id) · fx2/fx4 = 2세트/4세트 효과 글 · syn = 조합 시너지(필수 드라이브 모양, 1 = 블록, . = 빈칸)
+  // 콘솔 세트(카트리지) 정보 12종 — 게임 화면 기준(2026-12-08). coin = 코인 그림(에셋 id) · emb = 조합 시너지 줄의 동그란 테두리 안에 들어가는 흰색 세트 문양(에셋 id) · fx2/fx4 = 2세트/4세트 효과 글 · syn = 조합 시너지(필수 드라이브 모양, 1 = 블록, . = 빈칸)
   var CART_FX = {
-    '그림자 신조': { coin: '86ab07f4bdf4f98149d7191498137bc6', fx2: '공격력+10%', fx4: '착용자가 「바이레일 스킬」 시전 시 공격력이 25% 증가한다. (20초간 지속)',
+    '그림자 신조': { coin: '86ab07f4bdf4f98149d7191498137bc6', emb: 'd949890015bcbf7d2d2c1fdb70d57bc2', fx2: '공격력+10%', fx4: '착용자가 「바이레일 스킬」 시전 시 공격력이 25% 증가한다. (20초간 지속)',
       syn: { label: 'Ⅱ형(2칸)×2 · Ⅳ형(4칸)×2', shapes: [['11'], ['1', '1'], ['1111'], ['.1', '11', '1.']] } },
-    '디아볼로스': { coin: 'f8376237324556f0830c449465d12c7e', fx2: '암속성 이능력 피해+10%', fx4: '적의 암속성 이능력 저항을 12% 무시한다. 착용자가 「노바」 또는 「스코치」 반응 발동 참여 시 암속성 저항 무시 비율이 24%로 변경된다. (20초간 지속)',
+    '디아볼로스': { coin: 'f8376237324556f0830c449465d12c7e', emb: 'f34f3d203d5d2293426c00a4895105c5', fx2: '암속성 이능력 피해+10%', fx4: '적의 암속성 이능력 저항을 12% 무시한다. 착용자가 「노바」 또는 「스코치」 반응 발동 참여 시 암속성 저항 무시 비율이 24%로 변경된다. (20초간 지속)',
       syn: { label: 'Ⅱ형(2칸) · Ⅲ형(3칸)×2 · Ⅳ형(4칸)', shapes: [['1', '1'], ['11', '1.'], ['.1', '11'], ['1111']] } },
-    '잃어버린 빛': { coin: '6c820d5811901ab32673673c6041ad19', fx2: '빛속성 이능력 피해+10%', fx4: '착용자가 「울티메이트」 시전 후 주는 피해가 공격 대상 방어력의 25%를 무시한다. (20초간 지속, 해당 효과 중첩 불가)',
+    '잃어버린 빛': { coin: '6c820d5811901ab32673673c6041ad19', emb: '3216021b9cf1e8ef1f197cdea18cc26d', fx2: '빛속성 이능력 피해+10%', fx4: '착용자가 「울티메이트」 시전 후 주는 피해가 공격 대상 방어력의 25%를 무시한다. (20초간 지속, 해당 효과 중첩 불가)',
       syn: { label: 'Ⅱ형(2칸) · Ⅲ형(3칸)×2 · Ⅳ형(4칸)', shapes: [['11'], ['1.', '11'], ['11', '.1'], ['1', '1', '1', '1']] } },
-    '음속 블루 고슴도치': { coin: '5798253f5216b9ea7d751ad1a07054d4', fx2: '에너지 충전 효율+12%', fx4: '착용자가 「울티메이트」 시전 시, 전체 파티원의 공격력이 15% 증가한다. (20초간 지속, 해당 효과 중첩 불가)',
+    '음속 블루 고슴도치': { coin: '5798253f5216b9ea7d751ad1a07054d4', emb: 'd874928294fd8b64626d45839c8a55ad', fx2: '에너지 충전 효율+12%', fx4: '착용자가 「울티메이트」 시전 시, 전체 파티원의 공격력이 15% 증가한다. (20초간 지속, 해당 효과 중첩 불가)',
       syn: { label: 'Ⅲ형 드라이브 ×4 (3칸)', shapes: [['1.', '11'], ['11', '1.'], ['11', '.1'], ['.1', '11']] } },
-    '티아의 심야 선술집': { coin: '0163d2e6e214b8fb9f078830ff6d3b61', fx2: 'HP+10%', fx4: '착용자의 치료 효율+20%',
+    '티아의 심야 선술집': { coin: '0163d2e6e214b8fb9f078830ff6d3b61', emb: '0676cb2e31f0ed8c9a865a69d4986def', fx2: 'HP+10%', fx4: '착용자의 치료 효율+20%',
       syn: { label: 'Ⅲ형 드라이브 ×4 (3칸)', shapes: [['111'], ['1', '1', '1'], ['1.', '11'], ['11', '1.']] } },
-    '진홍: 쌍둥이 나비': { coin: '7f9087f7b85543a161c09de9cced6f3e', fx2: '주속성 이능력 피해+10%', fx4: '근처의 적이 주속성 피해를 받을 때마다 착용자의 공격력이 6% 증가한다(최대 6중첩, 1중첩당 10초간 지속, 중복 발동 시 지속 시간 갱신). 필드 밖에서도 해당 효과가 유지된다.',
+    '진홍: 쌍둥이 나비': { coin: '7f9087f7b85543a161c09de9cced6f3e', emb: 'e53b1c004dd59362625ba42914695bd2', fx2: '주속성 이능력 피해+10%', fx4: '근처의 적이 주속성 피해를 받을 때마다 착용자의 공격력이 6% 증가한다(최대 6중첩, 1중첩당 10초간 지속, 중복 발동 시 지속 시간 갱신). 필드 밖에서도 해당 효과가 유지된다.',
       syn: { label: 'Ⅱ형(2칸) · Ⅲ형(3칸)×2 · Ⅳ형(4칸)', shapes: [['1', '1'], ['111'], ['.1', '11'], ['.11', '11.']] } },
-    '스트리트 복서': { coin: '749767e5629240c4aee9c4f6229e46bf', fx2: '상속성 이능력 피해+10%', fx4: '치명 확률+14%. 아군 파티원이 「레모라」 또는 「스테인」을 발동 후, 치명 확률이 추가로 14% 상승한다. (20초간 지속)',
+    '스트리트 복서': { coin: '749767e5629240c4aee9c4f6229e46bf', emb: '5d790f3036d9f361ec6f5bfff37e1343', fx2: '상속성 이능력 피해+10%', fx4: '치명 확률+14%. 아군 파티원이 「레모라」 또는 「스테인」을 발동 후, 치명 확률이 추가로 14% 상승한다. (20초간 지속)',
       syn: { label: 'Ⅱ형(2칸) · Ⅲ형(3칸)×2 · Ⅳ형(4칸)', shapes: [['11'], ['111'], ['11', '.1'], ['.11', '11.']] } },
-    '작은 대모험': { coin: '1837672365401d70afaf4e8849615097', fx2: 'HP+10%', fx4: '착용자의 HP가 감소할 때마다 HP 상한이 4% 상승한다. (최대 10중첩, 1중첩당 10초간 지속, 「울티메이트」 시전 시 바로 10중첩 획득)',
+    '작은 대모험': { coin: '1837672365401d70afaf4e8849615097', emb: '0c56b09f1ba29058881c60a381e3d4e8', fx2: 'HP+10%', fx4: '착용자의 HP가 감소할 때마다 HP 상한이 4% 상승한다. (최대 10중첩, 1중첩당 10초간 지속, 「울티메이트」 시전 시 바로 10중첩 획득)',
       syn: { label: 'Ⅱ형(2칸)×2 · Ⅳ형(4칸)×2', shapes: [['11'], ['1', '1'], ['1111'], ['.11', '11.']] } },
-    '숲속 반딧불의 마음': { coin: '09b48dbb56e2dc281a99c9fb1983f8f9', fx2: '령속성 이능력 피해+10%', fx4: '파티원이 근처의 적에게 령속성 이능력 피해를 줄 때마다 착용자의 치명 피해가 8% 증가한다(최대 7중첩, 1중첩당 10초간 지속, 중복 발동 시 지속 시간 갱신). 필드 밖에서도 해당 효과가 유지된다.',
+    '숲속 반딧불의 마음': { coin: '09b48dbb56e2dc281a99c9fb1983f8f9', emb: '0139d7aea95d780852395d156cb66024', fx2: '령속성 이능력 피해+10%', fx4: '파티원이 근처의 적에게 령속성 이능력 피해를 줄 때마다 착용자의 치명 피해가 8% 증가한다(최대 7중첩, 1중첩당 10초간 지속, 중복 발동 시 지속 시간 갱신). 필드 밖에서도 해당 효과가 유지된다.',
       syn: { label: 'Ⅱ형(2칸) · Ⅲ형(3칸)×2 · Ⅳ형(4칸)', shapes: [['11'], ['1', '1', '1'], ['1.', '11'], ['.1', '11', '1.']] } },
-    '악마의 피: 저주': { coin: 'c831784fdad8a28040a830aba8547171', fx2: '혼속성 이능력 피해+10%', fx4: '주는 피해가 18% 증가한다. 「노바」 또는 「스테인」의 영향을 받은 유닛 공격 시 피해 증가 효과가 36%로 변경된다.',
+    '악마의 피: 저주': { coin: 'c831784fdad8a28040a830aba8547171', emb: '91557a3221614a7038856fbf476dbf99', fx2: '혼속성 이능력 피해+10%', fx4: '주는 피해가 18% 증가한다. 「노바」 또는 「스테인」의 영향을 받은 유닛 공격 시 피해 증가 효과가 36%로 변경된다.',
       syn: { label: 'Ⅱ형(2칸) · Ⅲ형(3칸)×2 · Ⅳ형(4칸)', shapes: [['1', '1'], ['1', '1', '1'], ['11', '1.'], ['.1', '11', '1.']] } },
-    '고요한 산장': { coin: '25e0216f2368ba0c30a9eee74931c263', fx2: '정신 피해+10%', fx4: '착용자가 일반 공격 시 주는 정신 피해가 12% 증가한다(최대 3중첩, 1중첩당 6초간 지속).',
+    '고요한 산장': { coin: '25e0216f2368ba0c30a9eee74931c263', emb: '76da7f6deca64a27d9717634ce8d8c8a', fx2: '정신 피해+10%', fx4: '착용자가 일반 공격 시 주는 정신 피해가 12% 증가한다(최대 3중첩, 1중첩당 6초간 지속).',
       syn: { label: 'Ⅱ형(2칸)×2 · Ⅳ형(4칸)×2', shapes: [['11'], ['1', '1'], ['1', '1', '1', '1'], ['.1', '11', '1.']] } },
-    '왕국 수호자': { coin: 'a0413581b0b04979284ba16c8363c4ae', fx2: '방어력+15%', fx4: '착용자의 방어막 효과+20%',
+    '왕국 수호자': { coin: 'a0413581b0b04979284ba16c8363c4ae', emb: '3a2ba7c232777812df115390def11bb2', fx2: '방어력+15%', fx4: '착용자의 방어막 효과+20%',
       syn: { label: 'Ⅲ형 드라이브 ×4 (3칸)', shapes: [['111'], ['1', '1', '1'], ['11', '.1'], ['.1', '11']] } }
   };
   function fxCoin(id) { return typeof assetUrl === 'function' ? assetUrl(id) : '/_blob/' + id; } // 정적 사이트는 이름표의 파일 주소, 아티팩트는 /_blob/<id>
@@ -5516,13 +5533,13 @@ function statIcHtml(label) {
   }
   // 배치 그리드: g = 그 외 블록, . = 장착 불가 칸, 숫자 = 같은 숫자끼리 한 드라이브(시너지 필수 블록)
   function pieceGrid(rows, sz, cls) {
-    var R = rows.length, C = rows[0].length, sw = cls === 'sm' ? 1.2 : 2, h = sw / 2, fill = '', line = '', inner = '';
+    var ring = cls === 'ring', R = rows.length, C = rows[0].length, sw = cls === 'sm' || ring ? 1.2 : 2, h = sw / 2, fill = '', line = '', inner = '';
     var at = function (rr, qq) { return rr >= 0 && rr < R && qq >= 0 && qq < C ? rows[rr].charAt(qq) : '.'; };
     for (var r = 0; r < R; r++) for (var q = 0; q < C; q++) {
       var ch = rows[r].charAt(q), x = q * sz, y = r * sz;
-      if (ch === '.') { if (cls !== 'sm') fill += '<rect x="' + (x + 1.5) + '" y="' + (y + 1.5) + '" width="' + (sz - 3) + '" height="' + (sz - 3) + '" fill="#ece6ec"/>'; continue; }
-      var num = /\d/.test(ch), st = num ? '#8a5415' : '#6f6a74';
-      fill += '<rect x="' + x + '" y="' + y + '" width="' + (sz + .6) + '" height="' + (sz + .6) + '" fill="' + (num ? '#e9a32f' : '#928e96') + '"/>';
+      if (ch === '.') { if (cls !== 'sm' && !ring) fill += '<rect x="' + (x + 1.5) + '" y="' + (y + 1.5) + '" width="' + (sz - 3) + '" height="' + (sz - 3) + '" fill="#ece6ec"/>'; continue; }
+      var num = /\d/.test(ch), st = ring ? '#f6c453' : num ? '#8a5415' : '#6f6a74';   // ring: 게임 화면처럼 납작한 금색 블록(바깥 테두리 없음) + 칸 사이 어두운 선
+      fill += '<rect x="' + x + '" y="' + y + '" width="' + (sz + .6) + '" height="' + (sz + .6) + '" fill="' + (ring ? '#f6c453' : num ? '#e9a32f' : '#928e96') + '"/>';
       var ln = function (ax, ay, bx, by) { line += '<path d="M' + ax + ' ' + ay + 'L' + bx + ' ' + by + '" stroke="' + st + '"/>'; };
       var same = function (rr, qq) { return num ? at(rr, qq) === ch : false; };
       if (num && same(r, q + 1)) inner += '<path d="M' + (x + sz) + ' ' + y + 'L' + (x + sz) + ' ' + (y + sz) + '"/>';
@@ -5532,14 +5549,17 @@ function statIcHtml(label) {
       if (!same(r, q - 1)) ln(x, y, x, y + sz);
       if (!same(r, q + 1)) ln(x + sz, y, x + sz, y + sz);
     }
-    return '<svg class="pg ' + (cls || '') + '" width="' + (C * sz + sw) + '" height="' + (R * sz + sw) + '" viewBox="' + (-h) + ' ' + (-h) + ' ' + (C * sz + sw) + ' ' + (R * sz + sw) + '" role="img" aria-hidden="true">' + fill + '<g fill="none" stroke="#b87a1e" stroke-width="' + (cls === 'sm' ? .7 : 1) + '" shape-rendering="crispEdges">' + inner + '</g><g fill="none" stroke-width="' + sw + '" stroke-linecap="square" shape-rendering="crispEdges">' + line + '</g></svg>';
+    return '<svg class="pg ' + (cls || '') + '" width="' + (C * sz + sw) + '" height="' + (R * sz + sw) + '" viewBox="' + (-h) + ' ' + (-h) + ' ' + (C * sz + sw) + ' ' + (R * sz + sw) + '" role="img" aria-hidden="true">' + fill + '<g fill="none" stroke="' + (ring ? '#2b2218' : '#b87a1e') + '" stroke-width="' + (ring ? 1 : cls === 'sm' ? .7 : 1) + '" shape-rendering="crispEdges">' + inner + '</g><g fill="none" stroke-width="' + sw + '" stroke-linecap="square" shape-rendering="crispEdges">' + line + '</g></svg>';
   }
   function synHtml(cart, syn) {
     syn = syn || (CART_FX[cart] && CART_FX[cart].syn);
     if (!syn || !syn.label || !Array.isArray(syn.shapes) || !syn.shapes.every(function (sh) { return Array.isArray(sh) && sh.length && sh.every(function (rw) { return typeof rw === 'string' && rw.length; }); })) return '<div class="syn-h"><b>조합 시너지</b><span>아직 공개되지 않았어요</span></div>';
     // 게임 화면처럼 「코인(동그란 테두리) + 필요한 드라이브 모양들」 한 줄. 동그란 테두리는 코인에만 두고 블록 모양에는 두지 않아요
-    var f = CART_FX[cart], coin = f && f.coin ? '<span class="syn-coin" aria-hidden="true"><img src="' + esc(fxCoin(f.coin)) + '" alt="" loading="lazy" decoding="async"></span><b class="syn-plus" aria-hidden="true">+</b>' : '';
-    return '<div class="syn-h"><b>조합 시너지</b><span>' + esc(syn.label) + '</span></div><div class="syn-row">' + coin + '<div class="syn-shapes">' + syn.shapes.map(function (sh) { return pieceGrid(sh.map(function (rw) { return rw.replace(/1/g, '1'); }), 11, 'sm'); }).join('') + '</div></div>';
+    // 게임 화면처럼 한 줄: 「코인」+「필요한 드라이브 모양들」 모두 같은 크기의 동그란 칸(금색 테두리·어두운 바닥) 안에 넣어요.
+    // 코인 칸에는 흰색 세트 문양(emb)을 금색으로 칠해서, 문양 그림이 없으면 코인 그림을 넣어요
+    var f = CART_FX[cart], inner = f && f.emb ? '<img class="syn-emb" src="' + esc(fxCoin(f.emb)) + '" alt="" loading="lazy" decoding="async">' : f && f.coin ? '<img class="syn-cn" src="' + esc(fxCoin(f.coin)) + '" alt="" loading="lazy" decoding="async">' : '';
+    var coin = inner ? '<span class="syn-ring" aria-hidden="true">' + inner + '</span><b class="syn-plus" aria-hidden="true">+</b>' : '';
+    return '<div class="syn-h"><b>조합 시너지</b><span>' + esc(syn.label) + '</span></div><div class="syn-row">' + coin + '<div class="syn-shapes">' + syn.shapes.map(function (sh) { return '<span class="syn-ring" aria-hidden="true">' + pieceGrid(sh, 8, 'ring') + '</span>'; }).join('') + '</div></div>';
   }
   function layOk(l) { // 추천 배치 한 줄: 1~9칸의 같은 너비 문자열 행(. 장착 불가 · g 그 외 블록 · 숫자 시너지 블록)만 인정
     var r = l && l.rows; if (!Array.isArray(r) || !r.length || r.length > 9 || typeof r[0] !== 'string') return false;
