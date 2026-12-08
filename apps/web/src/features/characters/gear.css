@@ -80,3 +80,24 @@
 .gr-fx .sk-row p { margin: 0; font-size: .9rem; line-height: 1.55; white-space: pre-line; }
 .ib-sub { line-height: 2.1; } .ib-sub ruby rt { font-size: .55em; letter-spacing: .02em; color: inherit; opacity: .8; font-weight: 500; }
 
+/* 콘솔 세트 효과(2세트·4세트) + 다른 세트 접이식 목록 */
+.fx-ln { margin: 10px 0 0; display: grid; gap: 8px; }
+.fx-ln > div { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 10px; align-items: start; }
+.fx-ln dt { margin: 0; padding: 2px 9px; border-radius: 999px; background: #2a2b30; color: #fff; font-size: .72rem; font-weight: 800; letter-spacing: .04em; white-space: nowrap; line-height: 1.5; }
+.fx-ln dd { margin: 0; font-size: .88rem; line-height: 1.6; color: #2b2f38; word-break: keep-all; overflow-wrap: anywhere; }
+.fx-all { margin: 12px 0 0; border-radius: 14px; border: 1px solid #cfd3dc; background: #f4f5f8; }
+.fx-all > summary { cursor: pointer; padding: 11px 14px; font-size: .9rem; font-weight: 800; list-style: none; display: flex; align-items: center; gap: 8px; border-radius: 14px; }
+.fx-all > summary::-webkit-details-marker { display: none; }
+.fx-all > summary::after { content: ""; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(45deg); transition: transform .15s; }
+.fx-all[open] > summary::after { transform: rotate(-135deg); }
+.fx-all > summary small { font-size: .74rem; font-weight: 700; opacity: .7; }
+.fx-grid { display: grid; gap: 12px; padding: 0 12px 12px; }
+.fx-set { padding: 10px 12px; border-radius: 14px; background: #e3e6ec; border: 1px solid #cfd3dc; min-width: 0; }
+.fx-hd { display: flex; align-items: center; gap: 10px; }
+.fx-hd b { font-size: .98rem; word-break: keep-all; }
+.fx-coin { flex: none; width: 40px; height: 40px; border-radius: 50%; }
+.fx-set .syn-h { margin-top: 10px; }
+:root[data-theme="dark"] .fx-ln dt { background: #3a4156; color: #e8ecf5; }
+:root[data-theme="dark"] .fx-ln dd { color: #d6dbe7; }
+:root[data-theme="dark"] .fx-all { background: #1b2030; border-color: #343c4e; }
+:root[data-theme="dark"] .fx-set { background: #222836; border-color: #343c4e; }

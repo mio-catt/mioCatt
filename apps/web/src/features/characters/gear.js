@@ -58,11 +58,44 @@
     }).join('');
     return '<div class="cg-wrap cg7" style="--pc:' + pc + '"><div class="cg-one"><svg class="cg-svg" viewBox="0 0 144 144" role="img" aria-label="배치 유형 ' + ty.t + ' 콘솔 칸"><title>배치 유형 ' + ty.t + '</title>' + cells + '</svg><div class="cg-cap"><b>배치 유형 ' + ty.t + (ty.guess ? ' <small>(포지션 기준 추정)</small>' : '') + '</b><span>콘솔 드라이브 장착 가능 칸</span><div class="cg-chips">' + chips + '</div></div></div></div>';
   }
-  // 카트리지 조합 시너지(필수 드라이브 형태): 1 = 블록, . = 빈칸
-  var CART_SYN = {
-    '음속 블루 고슴도치': { label: 'Ⅲ형 드라이브 ×4 (3칸)', shapes: [['1.', '11'], ['11', '1.'], ['11', '.1'], ['.1', '11']] },
-    '숲속 반딧불의 마음': { label: 'Ⅱ형(2칸) · Ⅲ형(3칸)×2 · Ⅳ형(4칸)', shapes: [['11'], ['1', '1', '1'], ['1.', '11'], ['.1', '11', '1.']] }
+  // 콘솔 세트(카트리지) 정보 12종 — 게임 화면 기준(2026-12-08). coin = 코인 그림(에셋 id) · fx2/fx4 = 2세트/4세트 효과 글 · syn = 조합 시너지(필수 드라이브 모양, 1 = 블록, . = 빈칸)
+  var CART_FX = {
+    '그림자 신조': { coin: '87552087c5527a98daf6faa7a86ee6ad', fx2: '공격력+10%', fx4: '착용자가 「바이레일 스킬」 시전 시 공격력이 25% 증가한다. (20초간 지속)',
+      syn: { label: 'Ⅱ형(2칸)×2 · Ⅳ형(4칸)×2', shapes: [['11'], ['1', '1'], ['1111'], ['.1', '11', '1.']] } },
+    '디아볼로스': { coin: 'a5925d9b96e4e9d361b5d4b3308aba8f', fx2: '암속성 이능력 피해+10%', fx4: '적의 암속성 이능력 저항을 12% 무시한다. 착용자가 「노바」 또는 「스코치」 반응 발동 참여 시 암속성 저항 무시 비율이 24%로 변경된다. (20초간 지속)',
+      syn: { label: 'Ⅱ형(2칸) · Ⅲ형(3칸)×2 · Ⅳ형(4칸)', shapes: [['1', '1'], ['11', '1.'], ['.1', '11'], ['1111']] } },
+    '잃어버린 빛': { coin: '6d8c19ec7612345178ed41995cba1db4', fx2: '빛속성 이능력 피해+10%', fx4: '착용자가 「울티메이트」 시전 후 주는 피해가 공격 대상 방어력의 25%를 무시한다. (20초간 지속, 해당 효과 중첩 불가)',
+      syn: { label: 'Ⅱ형(2칸) · Ⅲ형(3칸)×2 · Ⅳ형(4칸)', shapes: [['11'], ['1.', '11'], ['11', '.1'], ['1', '1', '1', '1']] } },
+    '음속 블루 고슴도치': { coin: '3a02159c3f38d3f08f5de24c2cf5c9f3', fx2: '에너지 충전 효율+12%', fx4: '착용자가 「울티메이트」 시전 시, 전체 파티원의 공격력이 15% 증가한다. (20초간 지속, 해당 효과 중첩 불가)',
+      syn: { label: 'Ⅲ형 드라이브 ×4 (3칸)', shapes: [['1.', '11'], ['11', '1.'], ['11', '.1'], ['.1', '11']] } },
+    '티아의 심야 선술집': { coin: '41fd38127539250245dbfd20c46620f5', fx2: 'HP+10%', fx4: '착용자의 치료 효율+20%',
+      syn: { label: 'Ⅲ형 드라이브 ×4 (3칸)', shapes: [['111'], ['1', '1', '1'], ['1.', '11'], ['11', '1.']] } },
+    '진홍: 쌍둥이 나비': { coin: '3532115f0af53aa1e73644102c0796fc', fx2: '주속성 이능력 피해+10%', fx4: '근처의 적이 주속성 피해를 받을 때마다 착용자의 공격력이 6% 증가한다(최대 6중첩, 1중첩당 10초간 지속, 중복 발동 시 지속 시간 갱신). 필드 밖에서도 해당 효과가 유지된다.',
+      syn: { label: 'Ⅱ형(2칸) · Ⅲ형(3칸)×2 · Ⅳ형(4칸)', shapes: [['1', '1'], ['111'], ['.1', '11'], ['.11', '11.']] } },
+    '스트리트 복서': { coin: '5d7014849fbf919939782fc0ffc2a06d', fx2: '상속성 이능력 피해+10%', fx4: '치명 확률+14%. 아군 파티원이 「레모라」 또는 「스테인」을 발동 후, 치명 확률이 추가로 14% 상승한다. (20초간 지속)',
+      syn: { label: 'Ⅱ형(2칸) · Ⅲ형(3칸)×2 · Ⅳ형(4칸)', shapes: [['11'], ['111'], ['11', '.1'], ['.11', '11.']] } },
+    '작은 대모험': { coin: '1712de28005907bd837d2d105b59e065', fx2: 'HP+10%', fx4: '착용자의 HP가 감소할 때마다 HP 상한이 4% 상승한다. (최대 10중첩, 1중첩당 10초간 지속, 「울티메이트」 시전 시 바로 10중첩 획득)',
+      syn: { label: 'Ⅱ형(2칸)×2 · Ⅳ형(4칸)×2', shapes: [['11'], ['1', '1'], ['1111'], ['.11', '11.']] } },
+    '숲속 반딧불의 마음': { coin: 'c18e8c88c0c03b00153dc7c6184193ab', fx2: '령속성 이능력 피해+10%', fx4: '파티원이 근처의 적에게 령속성 이능력 피해를 줄 때마다 착용자의 치명 피해가 8% 증가한다(최대 7중첩, 1중첩당 10초간 지속, 중복 발동 시 지속 시간 갱신). 필드 밖에서도 해당 효과가 유지된다.',
+      syn: { label: 'Ⅱ형(2칸) · Ⅲ형(3칸)×2 · Ⅳ형(4칸)', shapes: [['11'], ['1', '1', '1'], ['1.', '11'], ['.1', '11', '1.']] } },
+    '악마의 피: 저주': { coin: '4b39899d472d357c0e6a23c8d69cc123', fx2: '혼속성 이능력 피해+10%', fx4: '주는 피해가 18% 증가한다. 「노바」 또는 「스테인」의 영향을 받은 유닛 공격 시 피해 증가 효과가 36%로 변경된다.',
+      syn: { label: 'Ⅱ형(2칸) · Ⅲ형(3칸)×2 · Ⅳ형(4칸)', shapes: [['1', '1'], ['1', '1', '1'], ['11', '1.'], ['.1', '11', '1.']] } },
+    '고요한 산장': { coin: 'a389919d7c36920243475d5cad85a07e', fx2: '정신 피해+10%', fx4: '착용자가 일반 공격 시 주는 정신 피해가 12% 증가한다(최대 3중첩, 1중첩당 6초간 지속).',
+      syn: { label: 'Ⅱ형(2칸)×2 · Ⅳ형(4칸)×2', shapes: [['11'], ['1', '1'], ['1', '1', '1', '1'], ['.1', '11', '1.']] } },
+    '왕국 수호자': { coin: 'ff53ddab508c9daf5de5d790fae5c4d5', fx2: '방어력+15%', fx4: '착용자의 방어막 효과+20%',
+      syn: { label: 'Ⅲ형 드라이브 ×4 (3칸)', shapes: [['111'], ['1', '1', '1'], ['11', '.1'], ['.1', '11']] } }
   };
+  function fxCoin(id) { var st = typeof isStaticMode !== 'undefined' && isStaticMode; return st ? 'assets/' + id + '.webp' : '/_blob/' + id; } // 정적 사이트는 assets/<id>.webp, 아티팩트는 /_blob/<id>
+  function fxLines(f) { return '<dl class="fx-ln"><div><dt>2세트</dt><dd>' + esc(f.fx2) + '</dd></div><div><dt>4세트</dt><dd>' + esc(f.fx4) + '</dd></div></dl>'; }
+  function setFxHtml(cart) { var f = CART_FX[cart]; return f ? fxLines(f) : ''; } // 캐릭터 카트리지 칸 아래: 2세트·4세트 효과
+  function allSetsHtml(skip) { // 이 캐릭터 칸에 이미 나온 세트는 빼고 나머지 세트의 효과·시너지를 접어서 보여줘요(같은 내용을 두 번 쓰지 않음)
+    var names = Object.keys(CART_FX).filter(function (n) { return skip.indexOf(n) < 0; });
+    if (!names.length) return '';
+    return '<details class="fx-all"><summary>' + (skip.length ? '다른 콘솔 세트 효과' : '콘솔 세트 효과') + ' <small>' + names.length + '종</small></summary><div class="fx-grid">' + names.map(function (n) {
+      var f = CART_FX[n];
+      return '<div class="fx-set"><div class="fx-hd"><img class="fx-coin" src="' + esc(fxCoin(f.coin)) + '" alt="" loading="lazy" decoding="async"><b>「' + esc(n) + '」</b></div>' + fxLines(f) + synHtml(n) + '</div>';
+    }).join('') + '</div></details>';
+  }
   // 배치 그리드: g = 그 외 블록, . = 장착 불가 칸, 숫자 = 같은 숫자끼리 한 드라이브(시너지 필수 블록)
   function pieceGrid(rows, sz, cls) {
     var R = rows.length, C = rows[0].length, sw = cls === 'sm' ? 1.2 : 2, h = sw / 2, fill = '', line = '', inner = '';
@@ -84,7 +117,7 @@
     return '<svg class="pg ' + (cls || '') + '" width="' + (C * sz + sw) + '" height="' + (R * sz + sw) + '" viewBox="' + (-h) + ' ' + (-h) + ' ' + (C * sz + sw) + ' ' + (R * sz + sw) + '" role="img" aria-hidden="true">' + fill + '<g fill="none" stroke="#b87a1e" stroke-width="' + (cls === 'sm' ? .7 : 1) + '" shape-rendering="crispEdges">' + inner + '</g><g fill="none" stroke-width="' + sw + '" stroke-linecap="square" shape-rendering="crispEdges">' + line + '</g></svg>';
   }
   function synHtml(cart, syn) {
-    syn = syn || CART_SYN[cart];
+    syn = syn || (CART_FX[cart] && CART_FX[cart].syn);
     if (!syn || !syn.label || !Array.isArray(syn.shapes) || !syn.shapes.every(function (sh) { return Array.isArray(sh) && sh.length && sh.every(function (rw) { return typeof rw === 'string' && rw.length; }); })) return '<div class="syn-h"><b>조합 시너지</b><span>아직 공개되지 않았어요</span></div>';
     return '<div class="syn-h"><b>조합 시너지</b><span>' + esc(syn.label) + '</span></div><div class="syn-shapes">' + syn.shapes.map(function (sh) { return pieceGrid(sh.map(function (rw) { return rw.replace(/1/g, '1'); }), 11, 'sm'); }).join('') + '</div>';
   }
@@ -149,11 +182,12 @@
       var others = (d.rows || []).filter(function (x) { return x && x.value && !/^(카트리지|메인 옵션|부옵션)$/.test(x.label || ''); });
       if (shared) out += '<ul class="gr-stats gr-rows" style="--pc:' + pcv + '"><li><span>주속성</span><b>' + esc(shared.main || '-') + '</b></li><li><span>부속성</span><b>' + esc(shared.sub || '-') + '</b></li></ul>';
       if (sets.length) out += '<div class="gr-sets" style="--pc:' + pcv + '">' + sets.map(function (st) {
-        return '<div class="gr-set"><ul class="gr-stats gr-rows"><li><span>카트리지</span><b class="opt-b">' + optChips(st.cartridge) + '</b></li>' + (shared ? '' : '<li><span>주속성</span><b>' + esc(st.main || '-') + '</b></li><li><span>부속성</span><b>' + esc(st.sub || '-') + '</b></li>') + '</ul>' + synHtml(st.cartridge, st.syn) + layoutHtml(st.layouts) + '</div>';
+        return '<div class="gr-set"><ul class="gr-stats gr-rows"><li><span>카트리지</span><b class="opt-b">' + optChips(st.cartridge) + '</b></li>' + (shared ? '' : '<li><span>주속성</span><b>' + esc(st.main || '-') + '</b></li><li><span>부속성</span><b>' + esc(st.sub || '-') + '</b></li>') + '</ul>' + setFxHtml(st.cartridge) + synHtml(st.cartridge, st.syn) + layoutHtml(st.layouts) + '</div>';
       }).join('') + '</div>';
       if (others.length) out += '<ul class="gr-stats gr-rows" style="--pc:' + pcv + '">' + others.map(function (x) { return '<li><span>' + esc(LB[x.label] || x.label || '') + '</span><b>' + esc(x.value) + '</b></li>'; }).join('') + '</ul>';
       var tips = (d.tips || []).filter(Boolean);
       if (tips.length) out += '<div class="gr-fx gr-tips"><h5>운용 메모</h5>' + tips.map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + '</div>';
+      out += allSetsHtml(sets.map(function (st) { return st.cartridge; }));
       if (d.source) out += '<p class="gr-note">' + esc(d.source) + '</p>';
     }
     return out + '</div>';

@@ -97,3 +97,24 @@ test('아크 능력치 줄(arkStats) — 이름은 옅게·값은 굵게, 없으
   const card = g.gearNew('ark', '아크', { items: [{ name: '광폭의 솜뭉치', stats: ['공격력 512'] }] }, { id: 'p17' });
   assert.match(card, /class="ak-st"/, '글이 없어도 능력치만 있으면 칸을 그려요');
 });
+
+test('콘솔 세트 12종: 2·4세트 효과와 조합 시너지가 모두 들어 있고, 같은 내용은 두 번 나오지 않는다', () => {
+  const g = load(C), fx = JSON.parse(JSON.stringify(g.CART_FX)), names = Object.keys(fx);
+  assert.equal(names.length, 12, '스크린샷의 세트 12종(중복 카드 제외)');
+  for (const n of names) {
+    const f = fx[n];
+    assert.match(f.coin, /^[0-9a-f]{32}$/, n + ' 코인 에셋 id');
+    assert.ok(f.fx2 && f.fx4, n + ' 2·4세트 효과 글');
+    assert.doesNotMatch(f.fx2 + f.fx4, /영웅!|전설!|\[[24]\]/, n + ': "영웅! [2]:" · "전설! [4]:" 머리말은 2세트/4세트 칸 이름과 겹쳐서 뺀다');
+    assert.equal(f.syn.shapes.length, 4, n + ' 조합 시너지는 드라이브 4개');
+    for (const sh of f.syn.shapes) { assert.ok(sh.every(r => /^[1.]+$/.test(r) && r.length === sh[0].length), n); assert.ok(sh.join('').split('1').length - 1 >= 2, n + ' 드라이브는 2칸 이상'); }
+  }
+  const html = g.gearHtml('console', '콘솔', { ...C[1], consoleInfo: { rows: [{ label: '카트리지', value: '음속 블루 고슴도치 / 디아볼로스' }] } });
+  assert.match(html, /<dt>2세트<\/dt><dd>에너지 충전 효율\+12%<\/dd>/, '이 캐릭터 카트리지 칸에 효과가 붙음');
+  assert.match(html, /암속성 이능력 피해\+10%/);
+  assert.match(html, /다른 콘솔 세트 효과 <small>10종/, '이미 나온 2종을 뺀 나머지 10종만 접이식 목록에');
+  assert.equal((html.match(/「음속 블루 고슴도치」/g) || []).length, 0, '이 캐릭터 세트는 접이식 목록에 다시 나오지 않음');
+  assert.equal((html.match(/에너지 충전 효율\+12%/g) || []).length, 1, '같은 효과 글이 한 번만');
+  assert.match(g.gearHtml('console', '콘솔', { ...C[1], consoleInfo: { tips: ['메모'] } }), /콘솔 세트 효과 <small>12종/, '카트리지 자료가 없으면 12종을 모두 보여줌');
+  assert.doesNotMatch(g.gearHtml('console', '콘솔', { ...C[1], consoleInfo: { sets: [{ cartridge: '없는 세트' }] } }).split('<details')[0], /fx-ln/, '모르는 카트리지는 자기 칸에 효과 칸 없음(접이식 목록과는 별개)');
+});
