@@ -25,7 +25,7 @@ jobs:
   deploy:
     environment:
       name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      url: ${{ steps.deployment2.outputs.page_url || steps.deployment.outputs.page_url }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
@@ -56,4 +56,11 @@ jobs:
         with:
           path: character-site
       - id: deployment
+        uses: actions/deploy-pages@v4
+        continue-on-error: true   # 올린 직후 'No artifacts named github-pages' 로 가끔 실패해요(Actions 쪽 일시 지연) — 아래에서 한 번 더 시도
+      - name: 올리기 다시 시도(앞 단계가 일시 오류로 실패했을 때만)
+        if: steps.deployment.outcome == 'failure'
+        run: sleep 20
+      - id: deployment2
+        if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v4

@@ -6988,7 +6988,8 @@ function statIcHtml(label) {
   var BN_ARK = {"점선 너머": "assets/inline/NTE_img_BannerArk_점선-너머.webp", "만인의 갈망": "assets/inline/NTE_img_BannerArk_만인의-갈망.webp"};
   var BN_BG = {
     'Exe': { src: 'assets/inline/NTE_img_BannerBg_Exe.webp', pos: '50% 22%', arc: '암호키 특간', theme: 'bn-th-exe' },
-    '카오스': { src: 'assets/inline/NTE_img_BannerBg_카오스.webp', pos: '50% 17%', arc: '사냥꾼 특간', theme: 'bn-th-chaos' }
+    '카오스': { src: 'assets/inline/NTE_img_BannerBg_카오스.webp', pos: '50% 17%', arc: '사냥꾼 특간', theme: 'bn-th-chaos' },
+    '일로이': { src: 'assets/inline/NTE_img_BannerBg_일로이.webp', pos: '50% 28%' }
   };
   // 소식 배너의 칸 이동 계산(DOM 없음: 입력 → 출력만).
   // 트랙은 [끝 복제][1..n][처음 복제] 라서 화면 위치(q)는 0=끝 복제, 1..n=진짜 칸, n+1=처음 복제예요.
@@ -7318,10 +7319,10 @@ function statIcHtml(label) {
   // 영상이 정말 재생되는 것을 YouTube 플레이어의 메시지로 확인한 뒤에만 보여 줘요. 막힌 환경(아티팩트 등)·삽입이 허용되지 않은 영상·느린 연결이면 아무것도 바꾸지 않고 기존 배경 그대로예요.
   // 동작 줄이기 설정·데이터 절약 모드·느린 연결(2g)에서는 아예 불러오지 않아요.
   // 보여 주는 조건(hvTick 이 0.5초마다·메시지가 올 때마다 확인): 홈이 보임 · 재생 중 · 재생을 시작한 지 rvMs 가 지나고 영상 위치가 safe 초를 넘음(시작 직후 플레이어가 잠깐 띄우는 재생·일시정지 표시와 맨 앞 로고가 사라진 뒤).
-  // 끊김 없이 이어지기: 원본 영상의 2분 37초(cut=157초)부터 끝(2분 45초)까지는 보여 주지 않아요. 그래서 끝 구간에 닿기 전에(xb 초 전) 같은 영상을 처음부터 하나 더 보이지 않게 틀어 두고(대기 플레이어 s),
+  // 끊김 없이 이어지기: 원본 영상의 1분 44초(cut=104초)부터 끝(1분 50초)까지(검은 화면과 끝 로고)는 보여 주지 않아요. 그래서 끝 구간에 닿기 전에(xb 초 전) 같은 영상을 처음부터 하나 더 보이지 않게 틀어 두고(대기 플레이어 s),
   // 그 영상이 '보여도 되는 상태'(재생 중·4.5초 경과)가 되면 두 영상을 겹쳐서 서서히 바꿔요(크로스페이드). 지난 영상은 치워요. 대기 플레이어가 제때 준비되지 않으면(느린 연결 등) 예전처럼 숨겼다가 처음부터 다시 재생해요.
 // 두 번째 반복부터도 첫 재생과 같은 장면(맨 앞 로고 뒤, 약 4.6초)에서 시작하게: 대기 영상은 미리 틀어 두느라 이미 10초 넘게 흘러 있으므로, 바꾸기 lead 초 전에 보이지 않는 상태로 (4.6−남은 시간)초 지점으로 되감아 두어요 — 바뀌는 순간 4.6초가 되도록.
-  var HV = { id: 'AVC0Xtpglh4', host: 'https://www.youtube-nocookie.com', m: null, s: null, o: null, iv: 0, wait: 0, lp: 0, sx: false, shown: false, rvMs: 4500, safe: 4.5, cut: 157, pre: 1.5, xb: 5, wl: 14, fade: 1800, rs: 0, st: 4.6, lead: 3 };
+  var HV = { id: 'sAkOKhmkwww', host: 'https://www.youtube-nocookie.com', m: null, s: null, o: null, iv: 0, wait: 0, lp: 0, sx: false, shown: false, rvMs: 4500, safe: 4.5, cut: 104, pre: 1.5, xb: 5, wl: 14, fade: 1800, rs: 0, st: 4.6, lead: 3 };
   function hvAllowed() {
     if (!/^https?:$/.test(location.protocol)) return false;
     try { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return false; } catch (e) {}

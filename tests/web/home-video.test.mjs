@@ -1,7 +1,7 @@
 // 홈 배경 영상(app/home-video.js) 시험 — 화면 없이 가짜 문서·타이머·시계로 코드만 실행해요.
 // 사용자 요청: 메인 화면에서 유튜브 영상이 배경으로 재생되게(소리 없이). 지켜야 할 것: 소리를 켜는 명령을 절대 보내지 않음 ·
 // 재생이 확인되기 전에는 보이지 않음 · 막히거나 오류면 기존 배경 유지 · 동작 줄이기/데이터 절약에서는 불러오지 않음 · 다른 화면으로 가도 계속 재생(감추기만 하고 돌아오면 이어서 보임) ·
-// 원본의 2분 37초~끝은 보이지 않음 · 영상이 끊긴 것처럼 보이지 않게: 끝나기 전에 같은 영상을 처음부터 하나 더 틀어 두었다가 겹쳐서(크로스페이드) 바꿈.
+// 원본의 끝 구간(영상 끝의 검은 화면·로고)은 보이지 않음(반복 방식은 165초짜리 가상 영상·cut=157 로 확인하고, 실제 영상 설정은 맨 아래 시험이 확인) · 영상이 끊긴 것처럼 보이지 않게: 끝나기 전에 같은 영상을 처음부터 하나 더 틀어 두었다가 겹쳐서(크로스페이드) 바꿈.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -11,7 +11,7 @@ const SRC = readFileSync(new URL('../../apps/web/src/app/home-video.js', import.
 const ORIGIN = 'https://www.youtube-nocookie.com';
 
 function cls() { const s = new Set(); return { add: c => s.add(c), remove: c => s.delete(c), contains: c => s.has(c), s }; }
-function setup({ protocol = 'https:', reduced = false, conn = null, hidden = false } = {}) {
+function setup({ protocol = 'https:', reduced = false, conn = null, hidden = false, real = false } = {}) {
   const timers = [], intervals = [], posts = [], listeners = {}, T = { now: 1000000 };
   const bg = { classList: cls(), kids: [], appendChild(f) { bg.kids.push(f); f.parent = bg; } };
   const hv = { hidden, classList: cls(), querySelector: q => (q === '.home-bg' ? bg : null) };
@@ -34,6 +34,7 @@ function setup({ protocol = 'https:', reduced = false, conn = null, hidden = fal
     setInterval: (fn, ms) => { intervals.push({ fn, ms, on: true }); return intervals.length; }, clearInterval: id => { if (intervals[id - 1]) intervals[id - 1].on = false; },
   };
   vm.createContext(ctx); vm.runInContext(SRC, ctx);
+  if (!real) ctx.HV.cut = 157;   // 시험은 165초짜리 가상 영상으로 반복 방식을 확인해요(실제 영상 설정은 real: true 시험)
   const msg = (data, over = {}) => (listeners.message || []).forEach(f => f({ origin: ORIGIN, source: frames[0] && frames[0].contentWindow, data: typeof data === 'string' ? data : JSON.stringify(data), ...over }));
   const msgN = (n, data) => msg(data, { source: frames[n] && frames[n].contentWindow });
   const adv = ms => { T.now += ms; };
@@ -59,7 +60,7 @@ test('홈 배경 영상: 사용 조건 — http(s)·동작 줄이기·데이터 
 test('홈 배경 영상: 소리 끄고 직접 반복하는 주소로 삽입하고, 사용 불가 환경이면 아무것도 만들지 않는다', () => {
   const t = setup(); t.ctx.hvStart();
   assert.equal(t.frames.length, 1); const f = t.frames[0], u = new URL(f.src);
-  assert.equal(u.origin, ORIGIN); assert.equal(u.pathname, '/embed/AVC0Xtpglh4'); const q = u.searchParams;
+  assert.equal(u.origin, ORIGIN); assert.equal(u.pathname, '/embed/sAkOKhmkwww'); const q = u.searchParams;
   assert.equal(q.get('mute'), '1'); assert.equal(q.get('autoplay'), '1'); assert.equal(q.get('controls'), '0'); assert.equal(q.get('loop'), null, 'loop·playlist 를 쓰면 플레이어에 이전/다음 버튼이 떠서 직접 반복해요'); assert.equal(q.get('playlist'), null); assert.equal(q.get('enablejsapi'), '1');
   assert.match(f.attrs.allow, /autoplay/); assert.equal(f.attrs.inert, '', '포커스·조작을 받지 않음'); assert.equal(f.attrs['aria-hidden'], 'true'); assert.equal(f.tabIndex, -1); assert.equal(String(f.title).includes('소리 없음'), true);
   assert.equal(t.on(), false, '재생이 확인되기 전에는 보이지 않음'); assert.equal(f.classList.contains('on'), true, '맨 앞 영상이 보이는 쪽');
@@ -122,7 +123,7 @@ test('끊김 없이 이어지기: 끝 구간 전에 같은 영상을 처음부�
   const t = setup(); playing(t, 100); assert.equal(t.on(), true);
   t.msg(info(137.5)); assert.equal(t.frames.length, 1, '아직 대기 플레이어를 만들지 않음');
   t.msg(info(138.5)); assert.equal(t.frames.length, 2, '끝 구간(2분 32초) 14초 전에 같은 영상을 하나 더 만듦'); const s = t.frames[1];
-  assert.equal(new URL(s.src).pathname, '/embed/AVC0Xtpglh4'); assert.equal(new URL(s.src).searchParams.get('mute'), '1'); assert.equal(s.classList.contains('on'), false, '대기 영상은 투명(보이지 않음)'); assert.equal(t.frames[0].classList.contains('on'), true); assert.equal(t.on(), true, '보이는 영상은 그대로');
+  assert.equal(new URL(s.src).pathname, '/embed/sAkOKhmkwww'); assert.equal(new URL(s.src).searchParams.get('mute'), '1'); assert.equal(s.classList.contains('on'), false, '대기 영상은 투명(보이지 않음)'); assert.equal(t.frames[0].classList.contains('on'), true); assert.equal(t.on(), true, '보이는 영상은 그대로');
   t.msg(info(139)); assert.equal(t.frames.length, 2, '중복해서 만들지 않음');
   t.msgN(1, { event: 'onReady' }); assert.deepEqual(t.cmds(0, 1), ['mute', 'unloadModule', 'unloadModule', 'playVideo'], '대기 영상도 소리 끄고 자막 끄고 재생');
   t.msgN(1, { event: 'onStateChange', info: 1 }); t.adv(1000); t.msgN(1, info(1.2, { playerState: 1 })); t.msg(info(145)); assert.equal(t.frames[0].classList.contains('on'), true, '대기 영상이 준비되기 전에는 바꾸지 않음');
@@ -188,4 +189,12 @@ test('홈 배경 영상: 짧은 영상이면 그 길이에 맞춰 끝나기 전�
   const s = setup(); s.ctx.hvStart(); s.msg({ event: 'onStateChange', info: 1 }); s.adv(5000); s.msg({ event: 'infoDelivery', info: { currentTime: 10, duration: 20, playerState: 1 } }); assert.equal(s.on(), true);
   assert.equal(s.frames.length, 2, '짧은 영상이면 일찍 대기 영상을 만듦'); s.msg({ event: 'infoDelivery', info: { currentTime: 17.2, duration: 20 } }); assert.equal(s.on(), false); const k = s.posts.length; s.msg({ event: 'infoDelivery', info: { currentTime: 18.6, duration: 20 } }); assert.deepEqual(s.cmds(k, 0), ['seekTo', 'playVideo']);
   const u = setup(); playing(u, 100); u.msg(info(155.9)); const m = u.posts.length; u.adv(1200); u.ctx.hvTick(); assert.deepEqual(u.cmds(m, 0), ['seekTo', 'playVideo'], '1.2초 동안 보고가 없어도 계산상 2분 37초를 넘으면 되감음'); assert.equal(u.on(), false);
+});
+
+test('홈 배경 영상: 지금 영상(이능력자 IMPRESSIONS · 게흐로스 섬 방문, 1분 50초) — 영상 끝의 검은 화면·로고는 보이지 않는다', () => {
+  const t = setup({ real: true });
+  assert.equal(t.ctx.HV.id, 'sAkOKhmkwww'); assert.equal(t.ctx.HV.cut, 104, '실제 내용은 약 1분 44초에 끝나고 그 뒤는 검은 화면과 끝 로고');
+  assert.equal(t.ctx.hvEnd({ dur: 109.6 }), 104, '영상 끝(1분 49.6초)이 아니라 1분 44초에서 끊음');
+  assert.equal(t.ctx.hvEnd({ dur: 60 }), 58.5, '더 짧은 영상이면 끝나기 1.5초 전');
+  assert.ok(t.ctx.HV.safe >= 4 && t.ctx.HV.st >= 4, '맨 앞 HOTTA STUDIO 로고(약 3.7초)가 지난 뒤부터 보이고, 반복할 때도 그 뒤에서 시작');
 });
