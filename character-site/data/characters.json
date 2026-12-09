@@ -34888,6 +34888,7 @@
       "코델라인 가문"
     ],
     "element": "주",
+    "ark": "결합",
     "name": "앨리",
     "nameAlt": "Ellie",
     "nameCn": "绘莉",
@@ -34900,6 +34901,7 @@
     "realNameJp": "エリ・コルドレイン",
     "synergy": [],
     "version": "1.6",
+    "voiceKr": "이엘리사",
     "videos": [
       {
         "date": "2026-11-15",
@@ -34910,7 +34912,131 @@
     ],
     "growthGuide": {
       "status": "unreleased"
-    }
+    },
+    "growth": {
+      "level": {
+        "mats": [
+          [
+            {
+              "name": "라이징 헌터 가이드",
+              "img": "/_blob/4e27f7290a666a230505dac8fec13503",
+              "count": 0
+            },
+            {
+              "name": "베테랑 헌터 가이드",
+              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9",
+              "count": 0
+            },
+            {
+              "name": "특급 헌터 가이드",
+              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea",
+              "count": 325
+            }
+          ],
+          [
+            {
+              "name": "알록달록 티켓 조각",
+              "img": "/_blob/5751b0e5d4ed8697c87092ae56cadf4f",
+              "count": 86
+            }
+          ],
+          [
+            {
+              "name": "흐릿한 숫자 부호",
+              "img": "/_blob/436ca12322af574283b21bf0839b5ec8",
+              "count": 17
+            },
+            {
+              "name": "미해독 숫자 부호",
+              "img": "/_blob/8462748c16fdcc2689eca7cdd92c6331",
+              "count": 18
+            },
+            {
+              "name": "뒤틀린 숫자 부호",
+              "img": "/_blob/4ed48b828ade291384ebf05a187dbe01",
+              "count": 15
+            }
+          ],
+          [
+            {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
+              "count": 2150000
+            }
+          ]
+        ],
+        "basis": "Lv.1 → 80",
+        "min": 1,
+        "max": 80,
+        "calc": "char"
+      },
+      "skill": {
+        "mats": [
+          [
+            {
+              "name": "첫 번째 기대",
+              "img": "/_blob/838e857a48fd697e6ffec28ac21c3cf4",
+              "count": 40
+            },
+            {
+              "name": "익숙한 권태",
+              "img": "/_blob/8dc2e156833882b26ea7fecb2bf775f6",
+              "count": 40
+            },
+            {
+              "name": "「검은 모자」",
+              "img": "/_blob/6dd1d5935c30f0b3e817c29c40593cfe",
+              "count": 64
+            }
+          ],
+          [
+            {
+              "name": "사그라들지 않은 가지",
+              "count": 35
+            }
+          ],
+          [
+            {
+              "name": "흐릿한 숫자 부호",
+              "img": "/_blob/436ca12322af574283b21bf0839b5ec8",
+              "count": 40
+            },
+            {
+              "name": "미해독 숫자 부호",
+              "img": "/_blob/8462748c16fdcc2689eca7cdd92c6331",
+              "count": 40
+            },
+            {
+              "name": "뒤틀린 숫자 부호",
+              "img": "/_blob/4ed48b828ade291384ebf05a187dbe01",
+              "count": 64
+            }
+          ],
+          [
+            {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
+              "count": 1748000
+            }
+          ]
+        ],
+        "basis": "이능력 4종 1 → 10레벨"
+      }
+    },
+    "skins": [
+      {
+        "title": "꿈속 물망초",
+        "acquire": "앨리 인연 레벨 Lv.10 달성"
+      },
+      {
+        "title": "물장미",
+        "acquire": "앨리 스킨 특전 주사위 누적 횟수 달성"
+      },
+      {
+        "title": "아이리스 협주곡",
+        "acquire": "쇼핑몰 구매"
+      }
+    ]
   },
   "p27": {
     "affiliationPath": [
@@ -34963,7 +35089,132 @@
     ],
     "growthGuide": {
       "status": "unreleased"
-    }
+    },
+    "growth": {
+      "level": {
+        "mats": [
+          [
+            {
+              "name": "라이징 헌터 가이드",
+              "img": "/_blob/4e27f7290a666a230505dac8fec13503",
+              "count": 0
+            },
+            {
+              "name": "베테랑 헌터 가이드",
+              "img": "/_blob/6608e7c0f8bdb681121d8d9009b3eaa9",
+              "count": 0
+            },
+            {
+              "name": "특급 헌터 가이드",
+              "img": "/_blob/e510bdfb41e52d4bfdc86f6091c7b1ea",
+              "count": 325
+            }
+          ],
+          [
+            {
+              "name": "둥지 수호 조각",
+              "img": "/_blob/02f97233c00fd38150ccb73eb9e12717",
+              "count": 86
+            }
+          ],
+          [
+            {
+              "name": "허황된 망상",
+              "img": "/_blob/f08d37fd064bb5c1e3708f3dd6343921",
+              "count": 17
+            },
+            {
+              "name": "간절한 망상",
+              "img": "/_blob/e8ba49dc92247cd68ebe5aaf1222a561",
+              "count": 18
+            },
+            {
+              "name": "초월적 망상",
+              "img": "/_blob/4e9d9691ba2e840d07ab6c16178a147e",
+              "count": 15
+            }
+          ],
+          [
+            {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
+              "count": 2150000
+            }
+          ]
+        ],
+        "basis": "Lv.1 → 80",
+        "min": 1,
+        "max": 80,
+        "calc": "char"
+      },
+      "skill": {
+        "mats": [
+          [
+            {
+              "name": "사유의 동기화",
+              "img": "/_blob/136218ba6f35fddb172b92333391b5d3",
+              "count": 40
+            },
+            {
+              "name": "믿음의 공명",
+              "img": "/_blob/6cde7547d1f103d172bfccee5034a892",
+              "count": 40
+            },
+            {
+              "name": "「두근대는 밤」",
+              "img": "/_blob/e39dce4fc5d4a4f3eeab6bc75186c50f",
+              "count": 64
+            }
+          ],
+          [
+            {
+              "name": "속 빈 꽃씨",
+              "img": "/_blob/7256af48ed177d42fa3c646cc6108f81",
+              "count": 35
+            }
+          ],
+          [
+            {
+              "name": "허황된 망상",
+              "img": "/_blob/f08d37fd064bb5c1e3708f3dd6343921",
+              "count": 40
+            },
+            {
+              "name": "간절한 망상",
+              "img": "/_blob/e8ba49dc92247cd68ebe5aaf1222a561",
+              "count": 40
+            },
+            {
+              "name": "초월적 망상",
+              "img": "/_blob/4e9d9691ba2e840d07ab6c16178a147e",
+              "count": 64
+            }
+          ],
+          [
+            {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
+              "count": 1748000
+            }
+          ]
+        ],
+        "basis": "이능력 4종 1 → 10레벨"
+      }
+    },
+    "skins": [
+      {
+        "title": "우연한 사고",
+        "acquire": "니샤 인연 레벨 Lv.10 달성"
+      },
+      {
+        "title": "산자락의 달빛",
+        "acquire": "니샤 스킨 특전 주사위 누적 횟수 달성"
+      },
+      {
+        "title": "눈이 그친 밤",
+        "acquire": "쇼핑몰 구매"
+      }
+    ]
   },
   "p28": {
     "ability": "마탄",
@@ -36030,5 +36281,95 @@
       }
     },
     "awakenAnim": "assets/awakening/1074-Exe-awaken.webm"
+  },
+  "p29": {
+    "name": "도요",
+    "nameAlt": "Yao",
+    "order": 28,
+    "version": "미출시",
+    "summary": "세부 정보 공개 대기 중",
+    "growthGuide": {
+      "status": "unreleased"
+    }
+  },
+  "p30": {
+    "name": "아이린",
+    "nameAlt": "Ailin",
+    "order": 29,
+    "version": "미출시",
+    "summary": "세부 정보 공개 대기 중",
+    "growthGuide": {
+      "status": "unreleased"
+    }
+  },
+  "p31": {
+    "name": "마리아",
+    "nameAlt": "Maliya",
+    "order": 30,
+    "version": "미출시",
+    "summary": "세부 정보 공개 대기 중",
+    "growthGuide": {
+      "status": "unreleased"
+    }
+  },
+  "p32": {
+    "name": "리지외",
+    "nameAlt": "Lisieux",
+    "order": 31,
+    "version": "미출시",
+    "summary": "세부 정보 공개 대기 중",
+    "growthGuide": {
+      "status": "unreleased"
+    }
+  },
+  "p33": {
+    "name": "네미",
+    "nameAlt": "Nemi",
+    "order": 32,
+    "version": "미출시",
+    "summary": "세부 정보 공개 대기 중",
+    "growthGuide": {
+      "status": "unreleased"
+    }
+  },
+  "p34": {
+    "name": "네모",
+    "nameAlt": "Nemo",
+    "order": 33,
+    "version": "미출시",
+    "summary": "세부 정보 공개 대기 중",
+    "growthGuide": {
+      "status": "unreleased"
+    }
+  },
+  "p35": {
+    "name": "리아",
+    "nameAlt": "Ria",
+    "order": 34,
+    "version": "미출시",
+    "summary": "세부 정보 공개 대기 중",
+    "growthGuide": {
+      "status": "unreleased"
+    }
+  },
+  "p36": {
+    "name": "카르멘",
+    "nameAlt": "Carmen",
+    "order": 35,
+    "version": "미출시",
+    "summary": "세부 정보 공개 대기 중",
+    "growthGuide": {
+      "status": "unreleased"
+    }
+  },
+  "p37": {
+    "name": "싱클레어",
+    "nameAlt": "Sinclair-Dvorak",
+    "order": 36,
+    "version": "미출시",
+    "summary": "세부 정보 공개 대기 중",
+    "growthGuide": {
+      "status": "unreleased"
+    }
   }
 }

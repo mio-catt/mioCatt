@@ -1,4 +1,4 @@
-{"schema":1,"revision":"2373ddf530d4fed3","count":28,"items":[
+{"schema":1,"revision":"378426a306c0fef2","count":37,"items":[
 {"id":"p01","name":"감정사","nameAlt":"Zero","nameJp":"零","nameCn":"零","listImage":"/_blob/8cea8259d5566d8a7a2f58a37813ed4b","cardX":50,"cardY":-5.1,"cardZoom":1.7,"element":"빛","ark":"고체","ability":"제로 센스","positions":["서브 딜러"],"affiliation":"에이본 골동품 가게","version":"최초 출시","order":1},
 {"id":"p08","name":"구원","nameAlt":"Jiuyuan","nameJp":"九原","nameCn":"九原","image":"/_blob/80b74b3af3bb647d715dcc85bdfeac91","imageFile":"NTE_img_CharacterArt_구원.webp","cardX":36.4,"cardY":1.7,"cardZoom":2.1,"element":"령","ark":"고체","ability":"쇠락과 번영의 조례","positions":["서브 딜러"],"affiliation":"스테리 익스프레스","version":"최초 출시","order":2},
 {"id":"p04","name":"다포딜","nameAlt":"Daffodill","nameJp":"ダフォディール","nameCn":"達芬蒂爾","image":"/_blob/829a9685ed7c83d96d4f740f21af7670","imageFile":"NTE_img_CharacterArt_다포딜.webp","cardX":36.3,"cardY":-3.3,"cardZoom":1.75,"element":"암","ark":"액체","ability":"천 개의 날과 눈","positions":["서브 딜러"],"affiliation":"에이본 골동품 가게","version":"최초 출시","order":3},
@@ -26,5 +26,14 @@
 {"id":"p20","name":"엘림","nameAlt":"Elyms","nameJp":"イェルム","nameCn":"曳爾沐","image":"/_blob/e3e4581f074fc8c56b4052c7b6200327","imageFile":"NTE_img_CharacterArt_엘림.webp","cardX":58.1,"cardY":9,"cardZoom":2.1,"element":"빛","ark":"고체","ability":"******","positions":["서브 딜러"],"version":"1.5","order":25},
 {"id":"p28","name":"Exe","nameAlt":"Exe","nameJp":"Exe","nameCn":"Exe","image":"/_blob/78eea0f183670820fc4b03b44f47e6a0","imageFile":"NTE_img_CharacterArt_Exe.webp","cardX":49,"cardY":3.9,"cardZoom":2.1,"element":"암","ark":"플라스마","ability":"마탄","positions":["메인 딜러"],"version":"1.5","order":25.5},
 {"id":"p27","name":"니샤","nameAlt":"Nitsa","nameJp":"ニーシャ","nameCn":"妮夏","element":"혼","ark":"고체","version":"1.6","order":26},
-{"id":"p26","name":"앨리","nameAlt":"Ellie","nameJp":"エリ","nameCn":"绘莉","element":"주","version":"1.6","order":27}
+{"id":"p26","name":"앨리","nameAlt":"Ellie","nameJp":"エリ","nameCn":"绘莉","element":"주","ark":"결합","version":"1.6","order":27},
+{"id":"p29","name":"도요","nameAlt":"Yao","version":"미출시","order":28},
+{"id":"p30","name":"아이린","nameAlt":"Ailin","version":"미출시","order":29},
+{"id":"p31","name":"마리아","nameAlt":"Maliya","version":"미출시","order":30},
+{"id":"p32","name":"리지외","nameAlt":"Lisieux","version":"미출시","order":31},
+{"id":"p33","name":"네미","nameAlt":"Nemi","version":"미출시","order":32},
+{"id":"p34","name":"네모","nameAlt":"Nemo","version":"미출시","order":33},
+{"id":"p35","name":"리아","nameAlt":"Ria","version":"미출시","order":34},
+{"id":"p36","name":"카르멘","nameAlt":"Carmen","version":"미출시","order":35},
+{"id":"p37","name":"싱클레어","nameAlt":"Sinclair-Dvorak","version":"미출시","order":36}
 ]}

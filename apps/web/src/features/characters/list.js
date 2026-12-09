@@ -28,7 +28,7 @@
     // 일반 캐릭터는 image(파일명 *_image), 제로처럼 목록/상세가 다른 경우는 listImage(*_listImage) / detailimagefh(*_detailimagefh)를 사용
     var src = card ? (c.listImage || c.image) : (c.detailimagefh || c.image);
     var ok = typeof src === 'string' && /^(\/_blob\/|assets\/|data:image\/)/.test(src), th = ok && card ? cardThumb(c, src) : '', dt = ok && !card ? detailThumb(c, src) : '';
-    return '<div class="art' + (th ? ' th' : '') + '"' + artStyle(c) + '>' + (ok ? '<img loading="lazy" decoding="async" src="' + esc(th || dt || src) + '" alt="' + esc(c.name) + '">' : '') + '</div>';
+    return '<div class="art' + (th ? ' th' : '') + (!ok && c.version === '미출시' ? ' placeholder' : '') + '"' + artStyle(c) + '>' + (ok ? '<img loading="lazy" decoding="async" src="' + esc(th || dt || src) + '" alt="' + esc(c.name) + '">' : c.version === '미출시' ? '<span>이미지 준비 중</span>' : '') + '</div>';
   }
   function nameHtml(c) { return c.name ? esc(c.name) : '<span class="ph"></span>'; }
   // 현재 진행 중인 버전(캘린더에서 시작일이 지난 가장 최근 버전)에 출시된 캐릭터에 New! 태그

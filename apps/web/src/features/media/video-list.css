@@ -31,6 +31,8 @@
 .sk-cap { display: flex; flex-direction: column; align-items: center; gap: 2px; margin-top: 8px; text-align: center; font-size: .8rem; line-height: 1.35; color: #484d59; }
 .sk-cap .sk-pr { font-weight: 700; color: #2a2b30; }
 .sk-cap .sk-bond { font-weight: 700; color: #2a2b30; }
+.vframe.sk-placeholder { display: grid; place-items: center; padding: 18px; color: #747b8c; border: 1px dashed #aeb4c1; background: linear-gradient(145deg, rgba(40,60,100,.08), rgba(210,214,226,.36)); cursor: default; text-align: center; font-weight: 700; }
+:root[data-theme="dark"] .vframe.sk-placeholder { color: #c3cada; border-color: #596176; background: linear-gradient(145deg, rgba(40,60,100,.2), rgba(60,65,82,.5)); }
 :root[data-theme="dark"] .sk-cap { color: #aab2c4; }
 :root[data-theme="dark"] .sk-cap .sk-pr, :root[data-theme="dark"] .sk-cap .sk-bond { color: #e8ebf3; }
 .vm-wrap.skinm .vm-stage.img { background: #2a2c33 repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 14px, transparent 14px 28px); border-radius: 8px 8px 0 0; padding: 14px 14px 6px; max-height: 66vh; }
