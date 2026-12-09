@@ -34889,6 +34889,14 @@
     ],
     "element": "주",
     "ark": "결합",
+    "arkInfo": {
+      "items": [
+        {
+          "name": "꽃피움 극장",
+          "own": true
+        }
+      ]
+    },
     "name": "앨리",
     "nameAlt": "Ellie",
     "nameCn": "绘莉",
@@ -35054,6 +35062,14 @@
       "E.T.D 6팀"
     ],
     "ark": "고체",
+    "arkInfo": {
+      "items": [
+        {
+          "name": "E8=Q#",
+          "own": true
+        }
+      ]
+    },
     "element": "혼",
     "name": "니샤",
     "nameAlt": "Nitsa",
