@@ -1,5 +1,5 @@
-  var calVer = '1.5', calMonth = null;
-  function cY(md) { var a = String(md).split('/'), m = +a[0], d = +a[1]; return '2026-' + (m < 10 ? '0' : '') + m + '-' + (d < 10 ? '0' : '') + d; }
+  var calVer = '1.6', calMonth = null;
+  function cY(md) { var s = String(md); if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s; var a = s.split('/'), m = +a[0], d = +a[1]; return '2026-' + (m < 10 ? '0' : '') + m + '-' + (d < 10 ? '0' : '') + d; }
   function calKey(y, m, d) { return y + '-' + (m < 9 ? '0' : '') + (m + 1) + '-' + (d < 10 ? '0' : '') + d; }
   function calLabel(k) { return k.slice(5, 7) + '.' + k.slice(8, 10); }
   function calDay(k) { return Math.round(Date.UTC(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10)) / 86400000); }
