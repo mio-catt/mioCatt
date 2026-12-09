@@ -9,7 +9,7 @@
 3. Settings → **Variables and Secrets** 에서 추가
    - `GITHUB_TOKEN` — 종류 **Secret**, 값은 `nte-comments` 저장소 하나에만 Contents(읽기·쓰기) 권한을 준 토큰
    - `REPO` — 종류 Text, 값 `mio-catt/nte-comments`
-   - `ALLOWED_ORIGINS` — 종류 Text, 값 `https://mio-catt.github.io`
+   - `ALLOWED_ORIGINS` — 종류 Text, 값 `https://nteworld.cloud` (끝에 `/` 를 붙이지 마세요. 주소 끝의 `/` 는 브라우저 출처와 일치하지 않아요)
    - `BOARD_PATTERN` — (선택) 허용할 게시판 ID 정규식. 예: `^(party|p\d{2,3}|play|pinkpus)$` (캐릭터 `pNN`, 파티, 유틸리티 게시판 연주·핑크퍼스). 비워 두면 형식만 검사해요. **설정한다면 `play`, `pinkpus` 를 꼭 넣으세요**(빠지면 두 게시판이 404 가 돼요. 예전 `guitar` 는 더 쓰지 않아요)
      - 이미 예전 값(`^(party|p\d{2,3})$` 등)을 넣어 두었다면 **대시보드 → Worker → Settings → Variables and Secrets → `BOARD_PATTERN` → Edit** 에서 위 예시처럼 `|play|pinkpus` 를 추가하고 Deploy 하세요(변수만 바꿔도 즉시 적용, 코드 재배포 불필요). `wrangler deploy` 로 배포한다면 `wrangler.toml` 의 값이 대시보드 값을 덮어써요(이미 `play|pinkpus` 포함).
 4. 배포된 주소(`https://nte-comments.<계정>.workers.dev`)를 `index.html` 의 `var CM_API = '';` 에 넣으면 코멘트가 켜집니다.
