@@ -34927,6 +34927,9 @@
     "nameCnPy": "nī xià",
     "nameJp": "ニーシャ",
     "order": 26,
+    "positions": [
+      "메인 딜러"
+    ],
     "synergy": [],
     "version": "1.6",
     "voiceKr": "권선영",
