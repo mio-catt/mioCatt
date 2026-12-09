@@ -313,8 +313,8 @@ html.on-home::-webkit-scrollbar, html.on-home body::-webkit-scrollbar { display:
 .aw-pic .aw-anim[hidden] { display: none; }
 .aw-cap { position: absolute; font-size: clamp(.45rem, 1.5vw, .72rem); font-weight: 800; letter-spacing: .12em; color: #8d929d; }
 .aw-cap.tl { left: 3.2%; top: 1.2%; } .aw-cap.bl { left: 3.2%; bottom: 1.4%; color: #fff; font-size: clamp(.55rem, 2.2vw, 1rem); letter-spacing: .06em; text-shadow: 0 1px 2px rgba(0,0,0,.4); } .aw-cap.bc { left: 50%; bottom: 1.4%; transform: translateX(-50%); }
-.aw-arc { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
-.aw-node { position: absolute; width: 9.4%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 0; border-radius: 50%; background: radial-gradient(#2a2c33, #15161b); color: #fff; cursor: pointer; display: grid; place-items: center; padding: 0;
+.aw-arc { position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.aw-node { position: absolute; z-index: 3; width: 9.4%; aspect-ratio: 1; transform: translate(-50%, -50%); border: 0; border-radius: 50%; background: radial-gradient(#2a2c33, #15161b); color: #fff; cursor: pointer; display: grid; place-items: center; padding: 0;
   box-shadow: 0 0 0 2px rgba(255,255,255,.14), 0 3px 8px rgba(0,0,0,.55); }
 .aw-node svg { width: 48%; height: 48%; }
 .aw-img { width: 100%; height: 100%; object-fit: contain; display: block; pointer-events: none; }
