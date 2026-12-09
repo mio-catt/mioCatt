@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NTE World로 이동</title>
+<script>
+  if (location.pathname === '/character-site' || location.pathname === '/character-site/') {
+    location.replace('/' + location.search + location.hash);
+  }
+</script>
+<p>사이트 주소가 바뀌었어요. <a href="/">NTE World 열기</a></p>
+</html>
