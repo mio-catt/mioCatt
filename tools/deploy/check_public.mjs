@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// 공개 산출물 경계 검사(OPS-07). Pages 는 main 루트의 추적 파일을 그대로 공개하므로, 추적 파일이
+// 공개 산출물 경계 검사(OPS-07). Pages 배포 workflow 가 character-site/ 폴더를 공개하므로, 추적 파일이
 //   ① contracts/public-files.json 의 public/repoOnly 어디에도 없으면(분류 안 된 파일) 경고,
 //   ② forbidden 패턴(키·백업·DB·로그·비밀 이름)에 걸리면 오류,
 //   ③ 크기 상한을 넘으면 오류, ④ 텍스트 파일에 토큰·개인 키처럼 보이는 문자열이 있으면 오류.
