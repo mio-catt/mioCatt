@@ -4,7 +4,7 @@ catalog_check.py 가 '형식'이라면 이쪽은 '관계와 일관성'입니다.
 
   미디어   공급자(provider)+공급자 안의 ID 로 한 건씩. 같은 캐릭터 안의 중복은 오류, 여러 캐릭터에 걸친 같은 영상은
            '한 레코드에 여러 캐릭터 연결'이 필요하다는 안내(info). 캐릭터 없는 공용 일러스트는 그대로 허용.
-  캘린더   일정은 연도 없이 M/D 로 적혀 있어서, 앞 일정보다 거꾸로 가면 연도가 넘어간 것으로 보고 풀어서 비교해요.
+  캘린더   일정은 연도 없이 M/D 로 적혀 있어서, 앞 일정보다 거꾸로 가면 연도가 넘어간 것으로 보고 풀어서 비교해요(연도를 직접 적은 YYYY-MM-DD 도 쓸 수 있어요 — 1.6 처럼 해를 넘기는 새 일정).
            버전 사이 공백·겹침, 일정이 버전 기간 밖으로 나감, 서버별 기간이 버전 기간을 덮는지, 서버를 적지 않은 일정의 시각 기준(CALTZ=GMT+9) 명시 여부, 서버마다 tz(중국 GMT+8, 그 외 GMT+9) 명시 여부.
   육성     growth.<탭>.cost[i] 가 [] 이면 '재료가 안 드는 구간', 배열이 아니면 '자료 없음' — 서로 다른 상태로 세요.
            재료 count 는 0 이상 정수, 재료 id(없으면 name) 필요. (지금 카탈로그에는 growth 자료가 아직 없어요)
@@ -82,6 +82,22 @@ def md(s):
     return (m, d) if 1 <= m <= 12 and 1 <= d <= 31 else None
 
 
+def iso(s):
+    """'YYYY-MM-DD' → date. 이 형식이 아니면 None, 형식은 맞는데 없는 날짜(2027-02-30 등)면 False."""
+    r = re.match(r'^(\d{4})-(\d{2})-(\d{2})$', s) if isinstance(s, str) else None
+    if not r: return None
+    try: return date(int(r.group(1)), int(r.group(2)), int(r.group(3)))
+    except ValueError: return False
+
+
+def cal_date(s, ref):
+    """일정 날짜 한 칸 — 'YYYY-MM-DD'(연도가 적힌 날짜, 화면도 그대로 써요) 또는 'M/D'(ref 에 가장 가까운 해). 알 수 없거나 없는 날짜면 None."""
+    d = iso(s)
+    if d is not None: return d or None
+    x = md(s)
+    return near(x, ref) if x else None
+
+
 def near(x, ref):
     """M/D → ref 날짜에서 가장 가까운 해의 날짜(연도 전환: 12/23 다음 1/6 이면 다음 해). 없는 날짜(2/30 등)면 None."""
     best = None
@@ -103,19 +119,18 @@ def check_calendar(cal, out):
         if v not in CALD:
             out['warn'].append('%s: 일정 자료가 아직 없어요(버전 목록에는 있음)' % v); continue
         c = CALD[v]; p = c.get('period') or []
-        s0, e0 = (md(p[0]), md(p[1])) if len(p) == 2 else (None, None)
-        if not s0 or not e0: out['err'].append('%s: period 가 M/D 두 개가 아니에요 %r' % (v, p)); continue
-        ref = prev_end or date(BASE_YEAR, s0[0], 1)
-        S = near(s0, ref)
+        if len(p) != 2 or any(iso(x) is None and not md(x) for x in p): out['err'].append('%s: period 가 M/D 또는 YYYY-MM-DD 두 개가 아니에요 %r' % (v, p)); continue
+        s0 = md(p[0])
+        ref = prev_end or date(BASE_YEAR, s0[0] if s0 else 1, 1)
+        S = cal_date(p[0], ref)
         if S is None: out['err'].append('%s: 없는 날짜예요 %r' % (v, p)); continue
-        E = near(e0, S)
+        E = cal_date(p[1], S)
         if E is None or E <= S: out['err'].append('%s: 끝이 시작보다 늦지 않아요 %r' % (v, p)); continue
         if (E - S).days > 190: out['warn'].append('%s: 한 버전이 6개월보다 길어요 — 연도 전환이 잘못 해석됐는지 확인해 주세요' % v)
         servers = []
         for x in c.get('servers') or []:
-            xs, xe = md(x.get('start')), md(x.get('end'))
-            a_, b_ = (near(xs, S), None) if xs else (None, None)
-            b_ = near(xe, a_) if (a_ and xe) else None
+            a_ = cal_date(x.get('start'), S)
+            b_ = cal_date(x.get('end'), a_) if a_ else None
             if not a_ or not b_ or b_ < a_: out['err'].append('%s: 서버 "%s" 기간이 올바르지 않아요' % (v, x.get('name'))); continue
             servers.append((x.get('name'), a_, b_))
             tz = x.get('tz')
@@ -136,8 +151,7 @@ def check_calendar(cal, out):
         res[v] = (S, E); prev_end = E
         for ev in c.get('ev') or []:
             if len(ev) != 4 or ev[0] not in CALT: out['err'].append('%s: 일정 형식이 올바르지 않아요 %r' % (v, ev)); continue
-            xs, xe = md(ev[2]), md(ev[3])
-            a_ = near(xs, S) if xs else None; b_ = near(xe, a_) if (a_ and xe) else None
+            a_ = cal_date(ev[2], S); b_ = cal_date(ev[3], a_) if a_ else None
             if not a_ or not b_: out['err'].append('%s: 일정 날짜가 올바르지 않아요 %r' % (v, ev)); continue
             if b_ < a_: out['err'].append('%s: "%s" 끝이 시작보다 빨라요' % (v, ev[1])); continue
             if ev[0] == 'p': standing.append((a_, b_, ev[1], v)); continue  # 상시 이벤트는 버전 경계와 상관없이 이어져요 — 아래에서 따로 이어짐을 확인
@@ -194,6 +208,10 @@ def _check_family_row(cid, tab, mats, c, out):
     gm = ((c.get('growthGuide') or {}).get('materials')) or []
     fam = gm[1] if len(gm) > 1 else None
     want = MATERIAL_FAMILY_TIERS.get(fam)
+    if want is None and not gm and (c.get('growthGuide') or {}).get('status') == 'unreleased':
+        # 가이드가 아직 없는 미출시 캐릭터 — 가리킬 계열이 없으니, 이름이 어느 계열의 1→3단계와 순서까지 같은지만 봐요(가이드가 생기면 위 검사가 적용돼요)
+        if tuple(names) not in MATERIAL_FAMILY_TIERS.values(): out['err'].append('%s: growth.%s.mats 셋째 줄 %s 이(가) 어느 일반 소재 계열의 1→3단계와도 달라요(미출시)' % (cid, tab, names))
+        return
     if want is None: out['err'].append('%s: growth.%s.mats 셋째 줄에 소재 이름이 있는데 가이드의 일반 소재 계열(%r)을 알 수 없어요' % (cid, tab, fam)); return
     if tuple(names) != want: out['err'].append('%s: growth.%s.mats 셋째 줄 %s 이(가) 가이드 계열 %s 의 1→3단계 %s 와 달라요' % (cid, tab, names, fam, list(want)))
 

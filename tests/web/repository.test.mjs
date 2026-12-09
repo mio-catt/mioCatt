@@ -33,7 +33,7 @@ test('정적 JSON 과 아티팩트 DB 는 같은 모델을 돌려준다(같은 �
   const fromDb = { docs: Object.keys(obj).reverse().map(id => ({ id, data: () => obj[id] })) };   // 아티팩트: 문서 묶음(순서 뒤죽박죽)
   const a = R.catRows(fromStatic.docs), b = R.catRows(fromDb.docs);
   assert.deepEqual(a.map(c => c.id), b.map(c => c.id));                                // order → id 순으로 같은 정렬
-  assert.equal(a.length, 28); assert.ok(a.every((c, i) => i === 0 || (a[i - 1].order || 0) <= (c.order || 0)));
+  assert.equal(a.length, Object.keys(obj).length, '문서 수만큼 읽어요(캐릭터가 늘어도 고정 숫자에 의존하지 않아요)'); assert.ok(a.every((c, i) => i === 0 || (a[i - 1].order || 0) <= (c.order || 0)));
   // 에셋 주소는 정적에서만 /_blob/<id> → assets/NTE_img_….webp(이름표) 로 바뀌고(아티팩트는 실행 환경이 /_blob 을 해석), 그것 말고는 모든 필드가 같다
   const asStatic = x => JSON.parse(JSON.stringify(x).replace(/"\/_blob\/([0-9a-f]{32})"/g, (m, id) => { assert.ok(R.ASSET_FILE[id], '이름표에 없는 에셋 id: ' + id); return '"assets/' + R.ASSET_FILE[id] + '"'; }));
   assert.deepEqual(plain(a), plain(asStatic(b)));

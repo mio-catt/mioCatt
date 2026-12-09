@@ -51,6 +51,18 @@ class Calendar(unittest.TestCase):
         r = self.go(**{'1.5': {'period': ['11/5', '12/23'], 'ev': []}, '1.6': {'period': ['12/23', '2/3'], 'ev': [['e', 'x', '12/30', '1/20']]}})
         self.assertEqual(r['err'], [])
 
+    def test_iso_dates_are_accepted(self):
+        # 연도가 적힌 'YYYY-MM-DD' 도 M/D 와 섞어서 쓸 수 있다(1.6 일정이 이 형식 — 화면이 그대로 읽어요). 검사 규칙은 똑같이 적용된다
+        v15 = {'period': ['11/5', '12/23'], 'ev': []}
+        r = self.go(**{'1.5': v15, '1.6': {'period': ['2026-12-23', '2027-02-03'], 'servers': [{'name': 'A', 'tz': 'GMT+9', 'start': '2026-12-23', 'end': '2027-02-03'}], 'ev': [['c', 'x (A)', '2026-12-23', '2027-01-13'], ['e', 'y', '2027-01-13', '2027-02-03']]}})
+        self.assertEqual(r['err'], [])
+        self.assertIn('벗어나요', errs(self.go(**{'1.5': v15, '1.6': {'period': ['2026-12-23', '2027-02-03'], 'ev': [['e', 'z', '2026-12-23', '2027-02-10']]}})))   # 버전 기간 밖
+        self.assertIn('공백', errs(self.go(**{'1.5': v15, '1.6': {'period': ['2026-12-25', '2027-02-03'], 'ev': []}})))                                           # 앞 버전과 공백
+        self.assertIn('끝이 시작보다', errs(self.go(**{'1.5': v15, '1.6': {'period': ['2026-12-23', '2026-12-01'], 'ev': []}})))
+        self.assertIn('없는 날짜', errs(self.go(**{'1.5': v15, '1.6': {'period': ['2027-02-30', '2027-03-05'], 'ev': []}})))
+        for bad in (['2026-12-23'], ['2026/12/23', '2027/2/3'], ['26-12-23', '27-02-03'], ['2026-12-23', None]):
+            self.assertIn('M/D 또는 YYYY-MM-DD', errs(self.go(**{'1.5': v15, '1.6': {'period': bad, 'ev': []}})), bad)
+
     def test_gap_and_overlap_between_versions(self):
         self.assertIn('공백', errs(self.go(**{'1.0': {'period': ['4/1', '5/1'], 'ev': []}, '1.1': {'period': ['5/3', '6/1'], 'ev': []}})))
         self.assertIn('겹쳐', errs(self.go(**{'1.0': {'period': ['4/1', '5/1'], 'ev': []}, '1.1': {'period': ['4/28', '6/1'], 'ev': []}})))
@@ -155,6 +167,19 @@ class Growth(unittest.TestCase):
             self.assertTrue(go(tab, list(reversed(tiers))))  # 순서가 뒤바뀜
             self.assertTrue(go(tab, tiers, fam='망상'))  # 다른 계열
             self.assertTrue(go(tab, tiers, fam='없는 계열'))
+
+    def test_family_row_of_unreleased_character(self):
+        # 가이드가 아직 없는 미출시 캐릭터(status:unreleased)는 가리킬 계열이 없다 — 이름이 어느 계열의 1→3단계와 순서까지 같은지만 본다. 출시된 캐릭터는 그대로 엄격하다
+        def go(row, guide):
+            out = {'err': [], 'warn': [], 'info': [], 'stat': {}}
+            mc.check_growth({'a': {'name': 'A', 'growthGuide': guide, 'growth': {'level': {'mats': [[{}], [{}], row, [{}]]}}}}, out); return out['err']
+        num = [{'name': n} for n in ('흐릿한 숫자 부호', '미해독 숫자 부호', '뒤틀린 숫자 부호')]
+        self.assertEqual(go(num, {'status': 'unreleased'}), [])
+        self.assertEqual(go([{}, {}, {}], {'status': 'unreleased'}), [])
+        self.assertTrue(go(list(reversed(num)), {'status': 'unreleased'}))                       # 순서가 뒤바뀜
+        self.assertTrue(go([{'name': '없는 소재'}, {}, {}], {'status': 'unreleased'}))            # 어느 계열도 아님
+        self.assertTrue(go(num, {}))                                                              # 출시됐는데 가이드가 없으면 여전히 오류
+        self.assertTrue(go(num, {'status': 'pending'}))
 
     def test_basis_must_be_text(self):
         def go(b):
