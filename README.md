@@ -1,10 +1,10 @@
 # mioCatt · NTE World (이환 캐릭터 정보 · 공략 게시판)
 
 ## 어디가 '진짜' 페이지인가요?
-- **공개 주소: https://nteworld.cloud/** (Pages 가 저장소 루트를 게시해서 `/character-site/` 까지 붙여야 최신 페이지가 열려요. 저장소 이름의 대소문자도 맞춰야 해요. 루트 `/mioCatt/` 로 들어와도 `index.html` 안내 페이지가 자동으로 `/character-site/` 로 보내 줘요. `#character-p01` 같은 뒤쪽 주소 조각과 `?쿼리`는 그대로 넘겨요)
+- **공개 주소: https://nteworld.cloud/** (`character-site/` 폴더를 GitHub Actions로 사이트 루트에 배포해요. 주소는 `https://nteworld.cloud/`이고 화면 이동은 `#캐릭터-목록` 같은 해시로 표현해요. 이전 `/character-site/` 주소도 루트로 자동 이동하며, 사용자 도메인 `CNAME`은 배포물에 자동 포함돼요.)
 - **대표 페이지: `character-site/index.html`** (최신 페이지이고, **`apps/web` 의 조각을 `node tools/deploy/build.mjs` 로 조립한 생성물**이라 직접 고치지 않아요). 큰 이미지 75개는 `character-site/assets/inline/` 의 파일로 분리돼 있어서 페이지 자체는 약 0.7MB 예요. **이미지 파일 이름은 모두 `NTE_img_(사용처)_(이름).확장자`**(예: `NTE_img_Skill_라크리모사-일반-새콤달콤한-제재.webp`) 이고, 데이터가 쓰는 에셋 id → 파일 이름 대응은 `apps/web/src/shared/asset-names.js` 에 있어요(규칙·사용처 표: `docs/data-model.md` '이미지 파일 이름'). 데이터는 `character-site/data/characters.json` 을 읽어요.
 - **Claude 아티팩트용 한 파일은 `dist/artifact.html`** 이에요(빌드가 함께 만들고 저장소에는 올리지 않아요). 아티팩트는 외부 이미지를 불러올 수 없어서 이미지가 전부 안에 들어 있는 한 파일이 필요해요.
-- 저장소 루트의 `index.html` 은 **자동 이동 안내 페이지**예요(예전 "캐릭터 정보" 화면과 그 `data.js`·`icons.js`·`style.css` 는 정리했어요. 필요하면 git 기록에서 볼 수 있어요). `character-site/site/` 는 **예전 버전(레거시)** 이라 더 이상 갱신하지 않아요. 일부 이미지 경로가 맞지 않을 수 있습니다.
+- 저장소 루트의 `index.html` 은 **이전 배포 방식용 자동 이동 안내 페이지**예요(예전 "캐릭터 정보" 화면과 그 `data.js`·`icons.js`·`style.css` 는 정리했어요. 필요하면 git 기록에서 볼 수 있어요). `character-site/site/` 는 **예전 버전(레거시)** 이라 더 이상 갱신하지 않아요. 일부 이미지 경로가 맞지 않을 수 있습니다.
 - 화면 이름은 **NTE World** 예요. 캐릭터 소개에서 시작해 파티 구성·유틸리티(연주, 핑크퍼스) 같은 공유 게시판까지 넓어졌어요. (댓글 암호 키 문자열과 저장소 키 이름은 기존 글을 읽으려고 예전 이름 그대로 두었어요)
 - Claude 아티팩트로 게시된 같은 페이지는 아티팩트 DB 를 쓰고, GitHub Pages 는 `characters.json` 을 읽어요. 기능은 같고, 데이터 출처만 달라요.
 
@@ -17,9 +17,11 @@ contracts/       화면·서버·도구가 같이 지키는, 확정된 형식(�
 tools/           backup/ deploy/(빌드·카탈로그·공개 파일 검사) sync/(영상 동기화) migrate/(예전 파티 글 슬롯 정보 채우기)
 tests/           tools/(Python) worker/(Node) — 한꺼번에 돌리는 법은 아래
 docs/            architecture.md(구조·의존 방향·이전 순서), as-is-architecture.md(현재 구조·공개 진입점·논리 ERD), to-be-architecture.md(제안 구조 반영 현황·모듈 책임·데이터 흐름), d1-evaluation.md(D1 검토), data-model.md, data-flow.md, issue-2-status.md
-character-site/  최신 페이지 폴더(Pages 는 저장소 루트를 게시하므로 주소에 /character-site/ 가 붙어요): 생성된 index.html + data/ art/ assets/ (이유는 docs/architecture.md)
+character-site/  최신 페이지 폴더(GitHub Actions가 도메인 루트로 배포): 생성된 index.html + data/ art/ assets/ 및 이전 주소 이동용 404.html (이유는 docs/architecture.md)
 ```
 화면을 고치는 순서: `apps/web`(또는 `content`) 수정 → `node tools/deploy/build.mjs` → 테스트 → 커밋(생성된 `character-site/index.html` 과 `character-site/assets/inline/` 도 함께) → 아티팩트 재게시(`dist/artifact.html` 을 올려요). 푸시하면 CI 가 "생성물이 조각과 같은지" 도 확인해요.
+
+GitHub Pages는 처음 한 번만 저장소 **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 설정하세요. 이후 `.github/workflows/pages.yml` 이 `character-site/`를 배포물의 루트로 올리고, 기존 `/character-site/` 주소는 `404.html`이 `/`로 보냅니다.
 
 새 캐릭터 일러스트를 넣거나 카드 확대·위치(`cardZoom`·`cardX`·`cardY`)를 고쳤을 때는 `python3 tools/deploy/make_card_thumbs.py make` 로 목록 카드·파티 아바타용 작은 그림(전송량 절약)을 다시 만들어요. 아티팩트에 올려 받은 id 를 `apply` 로 넣는 순서는 도구 맨 위 설명에 있어요. 안 만들어도 화면은 원본 그림으로 정상 동작하지만(자동 복귀), `tests/web/card-thumbs.test.mjs` 가 빠진 것을 알려 줘요.
 
