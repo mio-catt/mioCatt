@@ -1,7 +1,7 @@
-  // 각성 데이터 항목: awakenImage = '이미지 주소', resonance1 = '첫 번째 공명 효과 설명', resonance2 = '두 번째 공명 효과 설명'
+  // 각성 데이터 항목: awakenImage = '이미지 주소', awakenAnim = '6돌 영상 주소' (감정사는 { male, female }), resonance1 / resonance2 = 공명 효과 설명
   // 자물쇠 6개를 눌러 해금합니다: 3개 해금 → 첫 번째 공명 효과, 6개 모두 해금 → 두 번째 공명 효과 (해금 상태는 이 화면에서만 유지)
   var LOCK = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z"/></svg>';
-  var awState = {}, awEffects = [], awRes = [], awTimer = null;
+  var awState = {}, awEffects = [], awRes = [], awTimer = null, awVariant = {};
   // 각성 데이터 항목(모두 선택): awakenImage = 일러스트 주소,
   //   awakenEffects = [ '1번 아이콘 효과 설명' 또는 { title: '효과 이름', text: '설명' }, ... 최대 6개 ] (3×2 아이콘 순서),
   //   resonance1 / resonance2 = 첫 번째 / 두 번째 공명 효과 설명
@@ -23,6 +23,12 @@
   function awCur() { return charIdFromHash(location.hash); }
   function awakenHtml(c) {
     var img = safeUrl(c.awakenImage);
+    var anims = Array.isArray(c.awakenAnim) ? c.awakenAnim.map(safeUrl).filter(Boolean) :
+      (c.awakenAnim && typeof c.awakenAnim === 'object' ? [safeUrl(c.awakenAnim.male), safeUrl(c.awakenAnim.female)].filter(Boolean) : [safeUrl(c.awakenAnim)].filter(Boolean));
+    var isZero = c.id === 'p01', variant = awVariant[c.id] || 'male';
+    var animAttrs = isZero && c.awakenAnim && typeof c.awakenAnim === 'object' ?
+      ' data-src-male="' + esc(safeUrl(c.awakenAnim.male)) + '" data-src-female="' + esc(safeUrl(c.awakenAnim.female)) + '"' :
+      ' data-sources="' + esc(anims.join('|')) + '"';
     awEffects = Array.isArray(c.awakenEffects) ? c.awakenEffects : [];
     awRes = [c.resonance1, c.resonance2];
     awIcons = (Array.isArray(c.awakenIcons) ? c.awakenIcons : []).slice(0, 6);
@@ -40,10 +46,11 @@
     if (ec) { var rgb = [1, 3, 5].map(function (k) { return parseInt(ec.substr(k, 2), 16); }), base = [34, 34, 42];
       dk = '#' + rgb.map(function (v, k) { return ('0' + Math.round(v * 0.5 + base[k] * 0.5).toString(16)).slice(-2); }).join(''); }
     return '<h3>각성</h3><div class="media-body"' + (ec ? ' style="--awc:' + ec + ';--awd:' + dk + '"' : '') + '><div class="aw-stage" id="aw-stage">' +
-      '<div class="aw-frame"><div class="aw-pic">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(c.name || '') + ' 각성" loading="lazy">' : '') + (safeUrl(c.awakenAnim) ? '<img class="aw-anim" data-src="' + esc(safeUrl(c.awakenAnim)) + '" alt="" hidden draggable="false">' : '') + '</div>' +
+      '<div class="aw-frame"><div class="aw-pic">' + (img ? '<img src="' + esc(img) + '" alt="' + esc(c.name || '') + ' 각성" loading="lazy">' : '') + (anims.length ? '<video class="aw-anim"' + animAttrs + ' aria-label="' + esc(c.name || '') + ' 6돌 각성 영상" muted playsinline preload="none" hidden></video>' : '') + '</div>' +
       '<span class="aw-cap tl">AWAKEN</span><span class="aw-cap bl">' + esc(c.nameAlt || c.name || '') + '</span><span class="aw-cap bc">SPECIAL FILE</span></div>' +
       '<svg class="aw-arc" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none" aria-hidden="true"><path d="M' + pts[0][0].toFixed(1) + ' ' + pts[0][1].toFixed(1) + ' A' + r + ' ' + r + ' 0 0 0 ' + pts[5][0].toFixed(1) + ' ' + pts[5][1].toFixed(1) + '" fill="none" stroke="rgba(255,255,255,.6)" stroke-width="3" stroke-dasharray="2 14" stroke-linecap="round"/></svg>' +
       dots + '</div>' +
+      (isZero ? '<div class="aw-variant" role="group" aria-label="감정사 성별 선택"><button type="button" data-aw-variant="male" class="' + (variant === 'male' ? 'on' : '') + '" aria-pressed="' + (variant === 'male') + '">남캐</button><button type="button" data-aw-variant="female" class="' + (variant === 'female' ? 'on' : '') + '" aria-pressed="' + (variant === 'female') + '">여캐</button></div>' : '') +
       '<p class="aw-hint"><span>자물쇠를 위에서부터 눌러 각성을 시작하세요</span> · 활성화 <b id="aw-cnt">0 / 6</b></p>' +
       '<div class="aw-panel" id="aw-panel" hidden></div></div>';
   }
@@ -109,18 +116,40 @@
     }
     var stage = $('aw-stage'); if (stage) { stage.classList.toggle('act', n > 0); var pn = +stage.getAttribute('data-n'); if (stage.hasAttribute('data-n') && n > pn) { var pic = stage.querySelector('.aw-pic'); if (pic) { pic.classList.remove('flash'); void pic.offsetWidth; pic.classList.add('flash'); setTimeout(function () { pic.classList.remove('flash'); }, 1000); } } stage.setAttribute('data-n', n); }
     var an = document.querySelector('#aw-stage .aw-anim'); // 각성 6개를 모두 열어 공명 2단계가 되면 연출 재생
-    if (an) { var full = n >= 6; if (full && an.hidden) { an.src = ''; an.src = an.getAttribute('data-src'); an.hidden = false; } else if (!full && !an.hidden) { an.hidden = true; an.removeAttribute('src'); } }
+    if (an) {
+      var full = n >= 6, variantSrc = an.getAttribute('data-src-' + (awVariant[id] || 'male'));
+      var sources = variantSrc ? [variantSrc] : (an.getAttribute('data-sources') || '').split('|').filter(Boolean);
+      var desired = sources[(+an.getAttribute('data-index') || 0) % Math.max(sources.length, 1)] || '';
+      if (full && sources.length && (an.hidden || an.getAttribute('data-current-src') !== desired)) {
+        an.pause(); an.currentTime = 0;
+        an.hidden = false;
+        an.setAttribute('data-index', '0');
+        an.loop = sources.length === 1;
+        an.setAttribute('data-current-src', desired); an.src = desired;
+        an.play().catch(function () {});
+      } else if (!full && !an.hidden) {
+        an.pause(); an.currentTime = 0; an.hidden = true; an.removeAttribute('src'); an.removeAttribute('data-current-src'); an.load(); an.setAttribute('data-index', '0'); an.loop = false;
+      }
+    }
+    var variantButtons = document.querySelectorAll('#awaken [data-aw-variant]');
+    for (i = 0; i < variantButtons.length; i++) {
+      var selectedVariant = (variantButtons[i].getAttribute('data-aw-variant') === (awVariant[id] || 'male'));
+      variantButtons[i].classList.toggle('on', selectedVariant);
+      variantButtons[i].setAttribute('aria-pressed', String(selectedVariant));
+    }
     var cnt = $('aw-cnt'); if (cnt) cnt.textContent = n + ' / 6';
     var p = $('aw-panel');
     if (p) { p.hidden = st.sel === null; if (st.sel !== null) p.innerHTML = awPanel(st, n); }
   }
   function awakenClick(e) {
     var t = e.target, q = function (s) { return t.closest && t.closest(s); };
-    var nd = q('.aw-node'), bt = q('.aw-btn'), tab = q('[data-tab]'), act = q('.aw-act');
-    if (!nd && !bt && !tab && !act) return;
+    var nd = q('.aw-node'), bt = q('.aw-btn'), tab = q('[data-tab]'), act = q('.aw-act'), variant = q('[data-aw-variant]');
+    if (!nd && !bt && !tab && !act && !variant) return;
     var id = awCur(); if (!id) return;
     var st = awGet(id), n = awN(st), animIdx = -1, animCls = '';
-    if (nd) {
+    if (variant) {
+      awVariant[id] = variant.getAttribute('data-aw-variant');
+    } else if (nd) {
       var i = +nd.getAttribute('data-aw');
       if (i > n) { awToast((n + 1) + '번 각성부터 위에서 아래로 차례로 열어 주세요'); nd.classList.remove('shake'); void nd.offsetWidth; nd.classList.add('shake'); return; }
       animIdx = i; animCls = 'pop';
