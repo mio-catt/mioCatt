@@ -33,5 +33,8 @@
 .aw-toast { position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%) translateY(10px); z-index: 130; max-width: 88vw; padding: 10px 18px; border-radius: 10px;
   background: rgba(10, 12, 20, .94); color: #fff; font-size: .9rem; font-weight: 600; text-align: center; border: 1px solid rgba(255, 255, 255, .18); opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s; }
 .aw-toast.show { opacity: 1; transform: translateX(-50%); }
+.aw-variant { display: flex; justify-content: center; gap: 8px; margin: 10px auto 0; }
+.aw-variant button { min-width: 72px; border: 1px solid rgba(128, 135, 152, .5); border-radius: 999px; padding: 6px 16px; background: rgba(128, 135, 152, .12); color: inherit; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; }
+.aw-variant button.on { background: var(--awc, var(--accent)); border-color: var(--awc, var(--accent)); color: #15161b; }
 /* 각성: 다른 섹션(상세 정보, 영상 모음, 스킨)과 같은 밝은 카드 + 어두운 제목 줄로 통일 */
 .awaken .media-body { background: none; padding: 12px 14px 14px; }

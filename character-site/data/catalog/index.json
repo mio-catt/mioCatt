@@ -1,4 +1,4 @@
-{"schema":1,"revision":"47b46977c95dc679","count":28,"items":[
+{"schema":1,"revision":"2373ddf530d4fed3","count":28,"items":[
 {"id":"p01","name":"감정사","nameAlt":"Zero","nameJp":"零","nameCn":"零","listImage":"/_blob/8cea8259d5566d8a7a2f58a37813ed4b","cardX":50,"cardY":-5.1,"cardZoom":1.7,"element":"빛","ark":"고체","ability":"제로 센스","positions":["서브 딜러"],"affiliation":"에이본 골동품 가게","version":"최초 출시","order":1},
 {"id":"p08","name":"구원","nameAlt":"Jiuyuan","nameJp":"九原","nameCn":"九原","image":"/_blob/80b74b3af3bb647d715dcc85bdfeac91","imageFile":"NTE_img_CharacterArt_구원.webp","cardX":36.4,"cardY":1.7,"cardZoom":2.1,"element":"령","ark":"고체","ability":"쇠락과 번영의 조례","positions":["서브 딜러"],"affiliation":"스테리 익스프레스","version":"최초 출시","order":2},
 {"id":"p04","name":"다포딜","nameAlt":"Daffodill","nameJp":"ダフォディール","nameCn":"達芬蒂爾","image":"/_blob/829a9685ed7c83d96d4f740f21af7670","imageFile":"NTE_img_CharacterArt_다포딜.webp","cardX":36.3,"cardY":-3.3,"cardZoom":1.75,"element":"암","ark":"액체","ability":"천 개의 날과 눈","positions":["서브 딜러"],"affiliation":"에이본 골동품 가게","version":"최초 출시","order":3},
@@ -25,6 +25,6 @@
 {"id":"p21","name":"아카네 린","nameAlt":"Akane Rin","nameJp":"明音 凛","nameCn":"明音凛","image":"/_blob/7215898d6631c1e665d01c1c984dff76","imageFile":"NTE_img_CharacterArt_아카네-린.webp","cardX":50,"cardY":11.3,"cardZoom":1.94,"element":"상","ark":"액체","ability":"이름 없는 별","positions":["메인 딜러"],"affiliation":"StarSign","version":"1.4","order":24},
 {"id":"p20","name":"엘림","nameAlt":"Elyms","nameJp":"イェルム","nameCn":"曳爾沐","image":"/_blob/e3e4581f074fc8c56b4052c7b6200327","imageFile":"NTE_img_CharacterArt_엘림.webp","cardX":58.1,"cardY":9,"cardZoom":2.1,"element":"빛","ark":"고체","ability":"******","positions":["서브 딜러"],"version":"1.5","order":25},
 {"id":"p28","name":"Exe","nameAlt":"Exe","nameJp":"Exe","nameCn":"Exe","image":"/_blob/78eea0f183670820fc4b03b44f47e6a0","imageFile":"NTE_img_CharacterArt_Exe.webp","cardX":49,"cardY":3.9,"cardZoom":2.1,"element":"암","ark":"플라스마","ability":"마탄","positions":["메인 딜러"],"version":"1.5","order":25.5},
-{"id":"p27","name":"니샤","nameAlt":"Nitsa","nameJp":"ニーシャ","nameCn":"妮夏","element":"혼","version":"1.6","order":26},
+{"id":"p27","name":"니샤","nameAlt":"Nitsa","nameJp":"ニーシャ","nameCn":"妮夏","element":"혼","ark":"고체","version":"1.6","order":26},
 {"id":"p26","name":"앨리","nameAlt":"Ellie","nameJp":"エリ","nameCn":"绘莉","element":"주","version":"1.6","order":27}
 ]}
