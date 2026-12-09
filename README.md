@@ -23,7 +23,7 @@ character-site/  최신 페이지 폴더(GitHub Actions가 도메인 루트로 �
 
 GitHub Pages는 처음 한 번만 저장소 **Settings → Pages → Build and deployment → Source**를 **GitHub Actions**로 설정하세요. 이후 `.github/workflows/pages.yml` 이 `character-site/`를 배포물의 루트로 올리고, 기존 `/character-site/` 주소는 `404.html`이 `/`로 보냅니다.
 
-주소가 `https://nteworld.cloud/character-site/` 로 나온다면 Source 가 아직 **Deploy from a branch** 인 거예요 — 푸시마다 예전 방식 배포(`pages build and deployment`)가 저장소 맨 위 `index.html`(→ `character-site/` 이동 안내)을 사이트에 덮어써요. 근본 해결은 Source 를 **GitHub Actions** 로 바꾸는 것(바꾸면 Actions 탭에 `pages build and deployment` 실행이 더 안 생겨요)이고, 바꾸기 전에도 `pages.yml` 이 그 배포가 끝날 때마다 한 번 더 돌아 보통 1분 안에 `/` 로 돌아와요.
+주소가 `https://nteworld.cloud/character-site/` 로 나온다면 Source 가 아직 **Deploy from a branch** 인 거예요 — 푸시마다 예전 방식 배포(`pages build and deployment`)가 저장소 맨 위 `index.html`(→ `character-site/` 이동 안내)을 사이트에 덮어써요. 근본 해결은 Source 를 **GitHub Actions** 로 바꾸는 것(바꾸면 Actions 탭에 `pages build and deployment` 실행이 더 안 생겨요)이고, 바꾸기 전에도 `pages.yml` 이 푸시마다 그 배포가 끝나길 기다렸다가 맨 마지막에 올려서 `/` 가 남게 해요(봇 워크플로 `sync-youtube`·`catalog-build` 도 푸시 뒤에 `pages.yml` 을 직접 실행해요).
 
 새 캐릭터 일러스트를 넣거나 카드 확대·위치(`cardZoom`·`cardX`·`cardY`)를 고쳤을 때는 `python3 tools/deploy/make_card_thumbs.py make` 로 목록 카드·파티 아바타용 작은 그림(전송량 절약)을 다시 만들어요. 아티팩트에 올려 받은 id 를 `apply` 로 넣는 순서는 도구 맨 위 설명에 있어요. 안 만들어도 화면은 원본 그림으로 정상 동작하지만(자동 복귀), `tests/web/card-thumbs.test.mjs` 가 빠진 것을 알려 줘요.
 

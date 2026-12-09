@@ -1,19 +1,14 @@
 name: Publish site root
 
 on:
+  # 푸시마다 올려요(어떤 파일이 바뀌었든). 저장소 Settings → Pages → Source 가 아직 'Deploy from a branch'면 GitHub 이 푸시마다
+  # 예전 방식 배포('pages build and deployment')를 같이 돌리는데, 그 배포는 저장소 맨 위 index.html(→ character-site/ 이동 안내)을
+  # 올리고 이 배포보다 늦게 끝나서 주소가 https://nteworld.cloud/character-site/ 로 되살아났어요(2번 모두 14~17초 차이).
+  # 그래서 아래 '예전 방식 배포가 끝나길 기다리기' 단계가 그 배포를 기다렸다가 맨 마지막에 올려요.
+  # (Source 를 'GitHub Actions' 로 바꾸면 예전 방식 배포가 안 생기고, 기다림 없이 바로 올라가요.)
   push:
     branches: [main]
-    paths:
-      - 'character-site/**'
-      - 'CNAME'
-      - '.github/workflows/pages.yml'
-  # 저장소 Settings → Pages → Source 가 아직 'Deploy from a branch'면 GitHub 이 푸시마다 예전 방식 배포('pages build and deployment')를
-  # 같이 돌려요. 그 배포는 저장소 맨 위(index.html → character-site/ 로 이동 안내)를 올리고 보통 이 배포보다 늦게 끝나서, 사이트 주소가
-  # https://nteworld.cloud/character-site/ 로 되살아나요. 그래서 그 배포가 끝날 때마다 이 배포를 한 번 더 돌려 항상 맨 마지막에 이 배포가 남게 해요.
-  # (Source 를 'GitHub Actions' 로 바꾸면 예전 방식 배포가 아예 안 돌아서 이 줄은 일이 없어요.)
-  workflow_run:
-    workflows: ['pages build and deployment']
-    types: [completed]
+  # 봇(GITHUB_TOKEN)의 푸시는 다른 워크플로를 깨우지 않아서, 봇 워크플로가 푸시 뒤에 이 배포를 직접 실행해요(sync-youtube·catalog-build).
   workflow_dispatch:
 
 permissions:
@@ -28,13 +23,32 @@ concurrency:
 
 jobs:
   deploy:
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.head_branch == 'main'
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - name: 예전 방식 배포가 끝나길 기다리기
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # 같은 커밋의 'pages build and deployment' 실행이 있으면 끝날 때까지(최대 7분) 기다려요. 푸시 직후 몇 초 안에 생기는데,
+          # 45초가 지나도 안 생기면 Source 가 GitHub Actions 라서 없는 것으로 보고 바로 올려요.
+          seen=0
+          while [ "$SECONDS" -lt 420 ]; do
+            st=$(gh run list --repo "$GITHUB_REPOSITORY" --commit "$GITHUB_SHA" --limit 30 --json name,status --jq '[.[] | select(.name == "pages build and deployment") | .status] | join(" ")' || true)
+            if [ -n "$st" ]; then
+              seen=1
+              case " $st " in
+                *" in_progress "*|*" queued "*|*" waiting "*|*" pending "*|*" requested "*) ;;
+                *) echo "예전 방식 배포 끝남($st) — 이어서 올려요"; break ;;
+              esac
+            elif [ "$seen" -eq 0 ] && [ "$SECONDS" -gt 45 ]; then
+              echo "예전 방식 배포 없음 — 바로 올려요"; break
+            fi
+            sleep 5
+          done
       - uses: actions/configure-pages@v5
       - name: Include custom domain
         run: cp CNAME character-site/CNAME

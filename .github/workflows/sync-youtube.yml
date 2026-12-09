@@ -29,9 +29,11 @@ jobs:
     # 커밋·푸시에 필요한 쓰기 권한은 이 작업에만 줍니다
     permissions:
       contents: write
+      actions: write   # 푸시 뒤에 사이트 배포(pages.yml)를 직접 실행해요 — 봇 푸시는 다른 워크플로를 깨우지 않아서요
     env:
       DATA: character-site/data/characters.json
       BRANCH: ${{ github.event.repository.default_branch }}
+      GH_TOKEN: ${{ github.token }}
       # 예약 실행은 항상 반영, 수동 실행은 '실제로 반영'을 켠 경우에만(그리고 기본 브랜치에서만)
       APPLY: ${{ (github.event_name == 'schedule' || inputs.apply == true) && github.ref_name == github.event.repository.default_branch }}
     steps:
@@ -74,7 +76,10 @@ jobs:
             git add "$DATA" character-site/data/catalog
             git commit -m "영상 모음 자동 반영(공식 유튜브 새 영상)"
             if git push origin "HEAD:${BRANCH}"; then
-              echo "반영 완료: $(git rev-parse --short HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0
+              echo "반영 완료: $(git rev-parse --short HEAD)" | tee -a "$GITHUB_STEP_SUMMARY"
+              # 사이트 배포를 직접 실행(안 하면 이 푸시는 사이트에 안 올라가거나, 예전 방식 배포가 주소를 character-site 로 되돌려요)
+              gh workflow run pages.yml --ref "$BRANCH" || echo "::warning::사이트 배포를 실행하지 못했어요(다음 푸시나 수동 실행에서 올라가요)"
+              exit 0
             fi
             # 그 사이 브랜치가 바뀌었다면: 내 커밋을 버리고 최신 리비전에서 수집을 다시 계산합니다(충돌 병합 대신)
             echo "푸시 실패($try/3): 최신 브랜치에서 다시 계산합니다"

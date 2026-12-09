@@ -18,7 +18,8 @@
     ver.forEach(function (v) {
       CALD[v].ev.forEach(function (x) {
         var st = x[2], en = x[3]; if (bnD(en) < t || bnD(st) > t + 21) return;
-        if (x[0] === 'c') { var ch = bnFind(x[1]); out.push({ k: 0, tag: ch && isRerun(ch) ? '복각 캐릭터' : '신규 캐릭터', title: x[1].replace(/\s*\(.*$/, ''), sub: (ch ? ch.name : x[1].replace(/\s*\(.*$/, '')) + ' 픽업 · ' + v + ' 버전', when: bnWhen(st, en, t), href: ch ? charHash(ch) : rtHash('calendar'), art: ch, bg: ch && BN_BG[ch.name] ? BN_BG[ch.name] : null });
+        // 신규/복각은 '그 캐릭터가 처음 나온 버전(ch.version)이 이 일정의 버전(v)과 같은지'로 가려요(일로이 1.2 → 1.6 일정은 복각). 지금 기간 기준(isRerun)으로 가리면 아직 시작 안 한 일정이 전부 신규로 나와요.
+        if (x[0] === 'c') { var ch = bnFind(x[1]), rr = ch ? String(ch.version || '').trim() !== v : false; out.push({ k: 0, tag: rr ? '복각 캐릭터' : '신규 캐릭터', title: x[1].replace(/\s*\(.*$/, ''), sub: (ch ? ch.name : x[1].replace(/\s*\(.*$/, '')) + ' 픽업 · ' + v + ' 버전', when: bnWhen(st, en, t), href: ch ? charHash(ch) : rtHash('calendar'), art: ch, bg: ch && BN_BG[ch.name] ? BN_BG[ch.name] : null });
           // 전용 아크 특간 배너(별도): 캐릭터 전용 아크 아이콘을 크게
           if (ch && BN_BG[ch.name] && BN_BG[ch.name].arc) {
             var own = ((ch.arkInfo && ch.arkInfo.items) || []).filter(function (a) { return a.own; })[0], ico = own ? (BN_ARK[own.name] || ARKI[own.name]) : '';
@@ -27,8 +28,11 @@
         else if (x[0] === 'e' && bnD(st) <= t) { var left = bnD(en) - t, hot = left <= 5; out.push({ k: hot ? 0.5 : 2, hot: hot, left: left, evBg: BN_EVT[x[1]] || '', tag: hot ? '이벤트 종료 임박' : '진행 중 이벤트', title: x[1], sub: v + ' 버전 이벤트', when: bnWhen(st, en, t), href: rtHash('calendar') }); }
       });
     });
+    // 업데이트 일정: 아직 시작 안 한 가장 가까운 버전(지금은 1.6)이 있으면 그 버전 시작일 기준 '1.6 버전 업데이트 예정'.
+    // 없으면(일정이 있는 마지막 버전이 이미 시작했으면) 그 버전 종료일 기준 '다음 버전 업데이트 예정' — 2.0 같은 다음 번호는 일정 자료가 생기기 전에는 적지 않아요.
     var last = ver[ver.length - 1], D = CALD[last], end = D && D.servers && D.servers.length ? D.servers[D.servers.length - 1].end : (D ? D.period[1] : '');
-    if (end && bnD(end) >= t) { var nv = (parseFloat(last) + 0.1).toFixed(1); out.push({ k: 1, tag: '업데이트 일정', title: nv + ' 버전 업데이트 예정', sub: last + ' 버전 종료일 기준 · 일정은 공지에 따라 달라질 수 있어요', when: '<b>' + end.replace('/', '.') + '</b>' + (bnD(end) > t ? ' · <b>D-' + (bnD(end) - t) + '</b>' : ' · <b>오늘</b>'), href: rtHash('calendar') }); }
+    var upc = ver.filter(function (v) { var P = CALD[v].period; return P && P[0] && bnD(P[0]) > t; })[0], upAt = upc ? CALD[upc].period[0] : end;
+    if (upAt && bnD(upAt) >= t) out.push({ k: 1, tag: '업데이트 일정', title: (upc || '다음') + ' 버전 업데이트 예정', sub: (upc ? upc + ' 버전 시작일' : last + ' 버전 종료일') + ' 기준 · 일정은 공지에 따라 달라질 수 있어요', when: '<b>' + upAt.replace('/', '.') + '</b>' + (bnD(upAt) > t ? ' · <b>D-' + (bnD(upAt) - t) + '</b>' : ' · <b>오늘</b>'), href: rtHash('calendar') });
     out.sort(function (a, b) { return a.k - b.k || (a.hot ? a.left - b.left : 0); });
     return out.slice(0, 14);
   }
