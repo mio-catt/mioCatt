@@ -34899,8 +34899,16 @@
     "realNameCn": "绘莉·柯德莱茵",
     "realNameEn": "Ellie Cordelein",
     "realNameJp": "エリ・コルドレイン",
+    "positionText": [
+      "쾌속 사이클",
+      "치료형",
+      "피해 버프형"
+    ],
     "synergy": [],
     "version": "1.6",
+    "voiceCn": "스충하오",
+    "voiceEn": "애비게일 블라이스",
+    "voiceJp": "카쿠마 아이",
     "voiceKr": "이엘리사",
     "videos": [
       {
@@ -35029,7 +35037,7 @@
         "acquire": "앨리 인연 레벨 Lv.10 달성"
       },
       {
-        "title": "물장미",
+        "title": "들장미",
         "acquire": "앨리 스킨 특전 주사위 누적 횟수 달성"
       },
       {
@@ -35053,11 +35061,18 @@
     "nameCnPy": "nī xià",
     "nameJp": "ニーシャ",
     "order": 26,
+    "positionText": [
+      "메인 딜러형"
+    ],
     "positions": [
       "메인 딜러"
     ],
+    "summary": "E.T.D 6팀의 수습 대원. 정보 정리와 지원 업무를 맡고 있다.",
     "synergy": [],
     "version": "1.6",
+    "voiceCn": "쑨옌치",
+    "voiceEn": "매들린 도로",
+    "voiceJp": "와카야마 시온",
     "voiceKr": "권선영",
     "videos": [
       {
@@ -35206,7 +35221,7 @@
     },
     "skins": [
       {
-        "title": "우연한 사고",
+        "title": "유연한 사고",
         "acquire": "니샤 인연 레벨 Lv.10 달성"
       },
       {
@@ -35214,8 +35229,12 @@
         "acquire": "니샤 스킨 특전 주사위 누적 횟수 달성"
       },
       {
-        "title": "눈이 그친 밤",
+        "title": "물속 몽상",
         "acquire": "쇼핑몰 구매"
+      },
+      {
+        "title": "눈이 그친 밤",
+        "acquire": "쇼핑몰 구매 (12월 23일)"
       }
     ]
   },
@@ -36366,6 +36385,10 @@
     }
   },
   "p37": {
+    "affiliationPath": [
+      "6대 가문",
+      "드보르자크 가문"
+    ],
     "name": "싱클레어",
     "nameAlt": "Sinclair-Dvorak",
     "order": 27.5,
