@@ -1,6 +1,6 @@
 {
-  "_설명": "GitHub Pages 는 main 브랜치 루트의 추적 파일을 그대로 공개해요. 무엇을 공개할지(public)·저장소에만 둘지(repoOnly)·절대 올리면 안 되는지(forbidden)를 여기서 정하고, tools/deploy/check_public.mjs 가 CI 에서 대조해요.",
-  "public": ["character-site/**", "index.html", "README.md"],
+  "_설명": "GitHub Pages 배포 workflow는 character-site/의 추적 파일을 사이트 루트로 올리고 CNAME을 복사해요. 무엇을 공개할지(public)·저장소에만 둘지(repoOnly)·절대 올리면 안 되는지(forbidden)를 여기서 정하고, tools/deploy/check_public.mjs 가 CI 에서 대조해요.",
+  "public": ["character-site/**", "CNAME"],
   "repoOnly": ["apps/**", "tests/**", "tools/**", "docs/**", "contracts/**", "content/**", ".github/**", ".gitignore"],
   "forbidden": ["**/.env", "**/.env.*", "**/*.pem", "**/*.key", "**/*.p12", "**/*.pfx", "**/id_rsa*", "**/*.sqlite", "**/*.sqlite3", "**/*.db", "**/node_modules/**", "**/*.nte-backup", "**/*.bak", "**/*.log", "**/.DS_Store", "**/credentials*", "**/*secret*"],
   "maxFileBytes": 20000000,
