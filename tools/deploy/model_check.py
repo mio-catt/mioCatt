@@ -12,7 +12,7 @@ catalog_check.py 가 '형식'이라면 이쪽은 '관계와 일관성'입니다.
            포지션·스킬 육성·소재 4개(강적·계열·계략 무대 스테이지·보스 모두 나무위키 목록의 이름)·추천 스탯(있으면)(칸 수 = 머리글 수, 제목 괄호 = 머리글)·각성·참고사항 형식과 **강조** 짝이 맞아야 해요. 미출시 캐릭터는 unreleased 여야 해요.
   스킬     설명의 {n} 자리표시마다 vals[n-1] 가 있어야 하고, 계수(coef) 행은 최대 레벨+공명 보너스(1) 만큼의 값을 가져야 해요(모자라면 마지막 값이 반복돼
            틀린 수치가 조용히 나와요). 도시 스킬의 레벨별 효과는 최대 레벨 이하, 중간이 비면 경고.
-  콘솔     새 형식(sets·rows·tips·trait)의 추천 배치 행은 1~9칸 같은 너비의 [.g0-9] 문자열, sets 의 시너지(syn)는 label+shapes. 콘솔 유형(consoleType)은 1~4.
+  콘솔     새 형식(sets·rows·tips·trait)의 추천 배치 행은 1~9칸 같은 너비의 [.g0-9a-z] 문자열, sets 의 시너지(syn)는 label+shapes. 콘솔 유형(consoleType)은 1~4.
            (콘솔 배치 명단에는 이름만 있는데 카탈로그에 그 이름이 없으면 안내: ID 로 consoleType 을 지정해야 연결돼요)
   참조     --against 이전 판: 사라진 캐릭터 ID 는 contracts/retired-characters.json 에 은퇴로 적혀 있어야 해요.
            --refs 커뮤니티가 가리키는 캐릭터 ID 목록(파티 글의 슬롯 등)이 카탈로그나 은퇴 목록에 있어야 해요.
@@ -370,7 +370,7 @@ def check_skills(data, out):
 def lay_ok(l):
     r = l.get('rows') if isinstance(l, dict) else None
     if not isinstance(r, list) or not r or len(r) > 9 or not isinstance(r[0], str): return False
-    return 1 <= len(r[0]) <= 9 and all(isinstance(x, str) and len(x) == len(r[0]) and re.fullmatch(r'[.g0-9]+', x) for x in r)
+    return 1 <= len(r[0]) <= 9 and all(isinstance(x, str) and len(x) == len(r[0]) and re.fullmatch(r'[.g0-9a-z]+', x) for x in r)
 
 
 def check_console(data, out):
@@ -388,7 +388,7 @@ def check_console(data, out):
         for si, s in enumerate(ci.get('sets') or []):
             if not isinstance(s, dict): out['err'].append('%s: consoleInfo.sets[%d] 가 객체가 아니에요' % (cid, si)); continue
             for li, l in enumerate(s.get('layouts') or []):
-                if not lay_ok(l): out['err'].append('%s: consoleInfo.sets[%d].layouts[%d] 의 행이 1~9칸 같은 너비의 [.g0-9] 문자열이 아니에요' % (cid, si, li))
+                if not lay_ok(l): out['err'].append('%s: consoleInfo.sets[%d].layouts[%d] 의 행이 1~9칸 같은 너비의 [.g0-9a-z] 문자열이 아니에요' % (cid, si, li))
             syn = s.get('syn')
             if syn is not None and not (isinstance(syn, dict) and syn.get('label') and isinstance(syn.get('shapes'), list) and syn['shapes'] and all(isinstance(sh, list) and sh and all(isinstance(x, str) and x for x in sh) for sh in syn['shapes'])):
                 out['err'].append('%s: consoleInfo.sets[%d].syn 은 label 과 shapes(문자열 행의 배열들)가 필요해요' % (cid, si))

@@ -361,7 +361,7 @@ class SkillsConsole(unittest.TestCase):
     def test_console_layouts_and_syn(self):
         ok = {'name': 'A', 'consoleInfo': {'sets': [{'cartridge': 'k', 'layouts': [{'name': 'x', 'rows': ['1.2', '.g3']}], 'syn': {'label': 'l', 'shapes': [['1.', '11']]}}]}}
         self.assertEqual([m for m in self.run_(ok)['err'] if 'console' in m], [])
-        for rows in ([], ['11', '1'], ['1x'], [1], ['1'] * 10):
+        for rows in ([], ['11', '1'], ['1X'], ['1-'], [1], ['1'] * 10):
             bad = copy.deepcopy(ok); bad['consoleInfo']['sets'][0]['layouts'] = [{'name': 'x', 'rows': rows}]
             self.assertIn('layouts[0]', errs(self.run_(bad)), rows)
         bad = copy.deepcopy(ok); bad['consoleInfo']['sets'][0]['syn'] = {'label': 'l'}; self.assertIn('syn', errs(self.run_(bad)))

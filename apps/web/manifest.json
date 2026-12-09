@@ -80,6 +80,7 @@
   "src/features/boards/board-kit.js",
   "src/features/boards/play.js",
   "src/features/boards/pinkpus.js",
+  "src/features/characters/console-layouts.js",
   "src/features/characters/gear.js",
   "src/features/characters/element-map.js",
   "src/features/characters/synergy.js",

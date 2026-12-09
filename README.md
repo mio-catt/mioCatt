@@ -25,6 +25,8 @@ GitHub Pages는 처음 한 번만 저장소 **Settings → Pages → Build and d
 
 새 캐릭터 일러스트를 넣거나 카드 확대·위치(`cardZoom`·`cardX`·`cardY`)를 고쳤을 때는 `python3 tools/deploy/make_card_thumbs.py make` 로 목록 카드·파티 아바타용 작은 그림(전송량 절약)을 다시 만들어요. 아티팩트에 올려 받은 id 를 `apply` 로 넣는 순서는 도구 맨 위 설명에 있어요. 안 만들어도 화면은 원본 그림으로 정상 동작하지만(자동 복귀), `tests/web/card-thumbs.test.mjs` 가 빠진 것을 알려 줘요.
 
+콘솔 칸의 **추천 콘솔 배치**(`apps/web/src/features/characters/console-layouts.js`)는 사진·계산으로 만든 표라서 손으로 고치지 않고 `python3 tools/deploy/make_console_layouts.py` 로 다시 만들어요(자세히는 docs/data-model.md 「추천 콘솔 배치」). 캐릭터 문서(`consoleInfo.sets[].layouts`)에 직접 적은 배치가 있으면 그게 우선이에요.
+
 ## 게시판(커뮤니티)
 메뉴의 **파티 구성**과 **유틸리티**(연주 · 핑크퍼스)는 같은 방식의 글·댓글·추천 게시판이에요. 글은 브라우저에서 암호화돼 댓글 Worker(`apps/worker`)를 거쳐 비공개 저장소에 저장돼요.
 

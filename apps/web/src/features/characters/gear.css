@@ -101,6 +101,28 @@
 .syn-emb { position: absolute; left: 3px; top: 3px; width: calc(100% - 6px); height: calc(100% - 6px); max-width: none; object-fit: contain; }
 /* 문양 그림이 없는 세트: 코인 그림(가장자리 여백이 커서 키우고, 그림 중심이 왼쪽 위로 6·2px 치우친 만큼 되돌려요) */
 .syn-cn { position: absolute; left: 50%; top: 50%; display: block; width: 128%; height: 128%; max-width: none; object-fit: contain; transform: translate(-47.7%, -49.2%); }
+/* 추천 콘솔 배치: 어두운 칸(콘솔 특성 카드와 같은 바탕) 안에 배치 보드 3~4개 — 필수 드라이브는 조합 시너지와 같은 금색, 그 외는 회청색, 장착 불가 칸은 흐린 ✕ */
+.lay-box { padding: 12px; border-radius: 12px; background: #2a2b30; color: #fff; }
+.lay-grid { display: grid; gap: 14px 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.lay-grid.n1 { grid-template-columns: minmax(0, 220px); }
+.lay-grid.n2 { grid-template-columns: repeat(2, minmax(0, 220px)); }
+.lay-grid.n4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 560px) { .lay-grid.n4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.lay { margin: 0; min-width: 0; }
+.lay figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; margin: 0 0 6px; font-size: .78rem; line-height: 1.35; }
+.lay figcaption b { font-weight: 800; color: #fff; }
+.lay figcaption em { font-style: normal; font-size: .64rem; font-weight: 700; padding: 0 6px; border-radius: 999px; background: rgba(255, 255, 255, .16); color: #e3e7f0; white-space: nowrap; }
+.lay-bd { display: block; width: 100%; max-width: 210px; height: auto; }
+.lay-bd .lp { stroke: none; }
+.lay-bd .lp.r { fill: #f6c453; }
+.lay-bd .lp.o { fill: #7d8699; }
+.lay-bd .lp-x { fill: rgba(255, 255, 255, .06); }
+.lay-bd .lp-c { fill: none; stroke: rgba(255, 255, 255, .22); stroke-width: 1.4; stroke-linecap: round; }
+.lay-bn { margin: 6px 0 0; display: grid; gap: 1px; font-size: .78rem; line-height: 1.35; }
+.lay-bn b { font-weight: 800; color: #f6c453; word-break: keep-all; overflow-wrap: anywhere; }
+.lay-bn small { font-size: .68rem; color: #aab2c4; }
+:root[data-theme="dark"] .lay-box { background: #2f3647; }
+@media (max-width: 440px) { .lay-box { padding: 10px; } .lay-grid { gap: 12px 8px; } .lay figcaption { font-size: .72rem; } .lay-bn { font-size: .72rem; } }
 .syn-plus { flex: none; font-size: 1.35rem; font-weight: 900; line-height: 1; color: #e0991f; }
 :root[data-theme="dark"] .fx-ln dt { background: #3a4156; color: #e8ecf5; }
 :root[data-theme="dark"] .fx-ln dd { color: #d6dbe7; }

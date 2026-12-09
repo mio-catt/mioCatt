@@ -23,12 +23,12 @@
       }).join('') + '</span>';
     }).join('<span class="opt-s">/</span>');
   }
-  // 나무위키 「이환/콘솔」 배치 유형: 7×7 콘솔 칸(# = 드라이브 장착 가능)과 유형별 캐릭터
+  // 나무위키 「이환/콘솔」 배치 유형: 7×7 콘솔 칸(# = 드라이브 장착 가능)과 유형별 캐릭터. (엘림·레이븐·아카네 린은 나무위키 명단에 없어서, 12-09 운영자가 붙여 준 추천 배치 사진의 판 모양으로 3·3·4 유형에 넣었어요)
   var CTYPE = {
     1: { g: ['.......', '.##.##.', '.#####.', '.#####.', '..###..', '..###..', '.......'], n: ['사키리', '아들러', '하니엘', '호토리', '일로이', 'Exe'] },
     2: { g: ['.......', '..####.', '.#####.', '.###.#.', '.##..#.', '.####..', '.......'], n: ['민트', '백장', '스키아', '치즈', '카오스', '잔홍', '링코'] },
-    3: { g: ['.......', '.####..', '.####..', '.##.##.', '..####.', '..####.', '.......'], n: ['감정사', '다포딜', '우미츠키', '파디아', '하토르'] },
-    4: { g: ['.......', '.......', '.#####.', '.#####.', '.#####.', '.#####.', '.......'], n: ['구원', '에드가', '나나리', '라크리모사', '신쿠'] }
+    3: { g: ['.......', '.####..', '.####..', '.##.##.', '..####.', '..####.', '.......'], n: ['감정사', '다포딜', '우미츠키', '파디아', '하토르', '엘림', '레이븐'] },
+    4: { g: ['.......', '.......', '.#####.', '.#####.', '.#####.', '.#####.', '.......'], n: ['구원', '에드가', '나나리', '라크리모사', '신쿠', '아카네 린'] }
   };
   var CROLE = { '메인 딜러': 1, '서브 딜러': 2, '버프형': 3, '생존형': 4 };
   // 배치 유형은 캐릭터 문서의 consoleType(1~4)으로 ID 기준 지정할 수 있어요(이름·별칭을 고쳐도 유형·같은 유형 링크·추정 여부가 안 바뀜). 지정이 없으면 예전처럼 명단의 이름으로 찾고, 그것도 없으면 포지션으로 추정해요.
@@ -136,16 +136,128 @@
     var coin = inner ? '<span class="syn-ring" aria-hidden="true">' + inner + '</span><b class="syn-plus" aria-hidden="true">+</b>' : '';
     return '<div class="syn-h"><b>조합 시너지</b><span>' + esc(syn.label) + '</span></div><div class="syn-row">' + coin + '<div class="syn-shapes">' + syn.shapes.map(function (sh) { return '<span class="syn-ring" aria-hidden="true">' + shardHtml(sh) + '</span>'; }).join('') + '</div></div>';
   }
-  function layOk(l) { // 추천 배치 한 줄: 1~9칸의 같은 너비 문자열 행(. 장착 불가 · g 그 외 블록 · 숫자 시너지 블록)만 인정
+  // ── 추천 콘솔 배치 ──
+  // 콘솔 칸(배치 유형별 20칸)을 필수 드라이브(조합 시너지) 4개 + 그 외 드라이브로 빈틈없이 채운 모양이에요.
+  // 자료: 캐릭터 문서 sets[].layouts 에 직접 적은 게 있으면 그것만, 없으면 게임 공통 표 CON_LAY(console-layouts.js — 운영자 사진 + 계산으로 만든 표)에서
+  //   (배치 유형 · 카트리지의 필수 드라이브 모양 묶음 · 캐릭터 특성의 Ⅱ/Ⅲ형)으로 찾아요. 배치 유형이 확실하지 않은(포지션 추정) 캐릭터는 보여 주지 않아요.
+  // 행 글자: . 장착 불가 · 숫자 = 필수 드라이브 한 개 · 영문자 = 그 외 드라이브 한 개 · g = 그 외 칸(드라이브 구분을 모를 때 — 3칸 드라이브가 많게 나눠요)
+  function layOk(l) { // 한 배치: 1~9칸의 같은 너비 문자열 행(. g 숫자 영문자 소문자)만 인정
     var r = l && l.rows; if (!Array.isArray(r) || !r.length || r.length > 9 || typeof r[0] !== 'string') return false;
-    var w = r[0].length; return w >= 1 && w <= 9 && r.every(function (x) { return typeof x === 'string' && x.length === w && /^[.g0-9]+$/.test(x); });
+    var w = r[0].length; return w >= 1 && w <= 9 && r.every(function (x) { return typeof x === 'string' && x.length === w && /^[.g0-9a-z]+$/.test(x); });
   }
-  function layoutHtml(lays) {
-    lays = Array.isArray(lays) ? lays.filter(layOk) : [];
+  // 모양 이름(돌려서 같으면 같은 이름): II·I3·L3·I4·S4·Z4 …
+  var LAY_SH = { II: ['11'], I3: ['111'], L3: ['11', '1.'], I4: ['1111'], S4: ['.11', '11.'], Z4: ['11.', '.11'], L4: ['1.', '1.', '11'], J4: ['.1', '.1', '11'], T4: ['111', '.1.'], O4: ['11', '11'] }, LAY_NM = null;
+  function layCells(rows) { var o = []; rows.forEach(function (rw, r) { for (var q = 0; q < rw.length; q++) if (rw.charAt(q) === '1') o.push([r, q]); }); return o; }
+  function layNorm(cs) { var mr = 99, mc = 99; cs.forEach(function (x) { mr = Math.min(mr, x[0]); mc = Math.min(mc, x[1]); }); return cs.map(function (x) { return [x[0] - mr, x[1] - mc]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }); }
+  function layKey(cs) { var cur = layNorm(cs), best = '', i, k; for (i = 0; i < 4; i++) { k = cur.map(function (x) { return x[0] + ',' + x[1]; }).join(' '); if (!best || k < best) best = k; cur = layNorm(cur.map(function (x) { return [x[1], -x[0]]; })); } return best; }
+  function layName(rows) { if (!LAY_NM) { LAY_NM = {}; Object.keys(LAY_SH).forEach(function (n) { LAY_NM[layKey(layCells(LAY_SH[n]))] = n; }); } return LAY_NM[layKey(layCells(rows))] || '?'; }
+  function laySize(n) { return n === 'II' ? 2 : n === 'I3' || n === 'L3' ? 3 : 4; }
+  function layFam(shapes) { // 필수 드라이브 4개의 모양 묶음 이름. 예) 'II+I3+L3+Z4'
+    var names = shapes.map(layName); if (!names.length || names.indexOf('?') >= 0) return '';
+    return names.sort(function (a, b) { return laySize(a) - laySize(b) || (a < b ? -1 : a > b ? 1 : 0); }).join('+');
+  }
+  // 콘솔 특성("Ⅲ형 드라이브를 1개 장착할 때마다 공격력+10%")에서 특화 칸 수·능력치·1개당 수치
+  function traitInfo(d) {
+    var RN = { 'Ⅱ': 2, 'Ⅲ': 3, 'Ⅳ': 4 }, m = /([ⅡⅢⅣ])형 드라이브를 1개 장착할 때마다\s*(.+?)\s*\+\s*(\d+(?:\.\d+)?)\s*%/.exec(String(d && d.traitText || '')), t = /([ⅡⅢⅣ])형 특화/.exec(String(d && d.trait || '')), sz = m ? RN[m[1]] : t ? RN[t[1]] : 0;
+    return sz ? { size: sz, stat: m ? m[2] : '', per: m ? parseFloat(m[3]) : 0 } : null;
+  }
+  function layoutsFor(cart, st, ty, ti) {
+    var own = st && Array.isArray(st.layouts) ? st.layouts.filter(layOk) : [];
+    if (own.length) return own;
+    if (!ty || ty.guess || !ti || (ti.size !== 2 && ti.size !== 3) || typeof CON_LAY === 'undefined') return [];
+    var f = CART_FX[cart], sh = st && st.syn && Array.isArray(st.syn.shapes) ? st.syn.shapes : f && f.syn && f.syn.shapes, fam = '', lst;
+    try { fam = Array.isArray(sh) ? layFam(sh) : ''; } catch (e) { fam = ''; }
+    lst = fam && Object.prototype.hasOwnProperty.call(CON_LAY, ty.t + '|' + fam + '|' + ti.size) ? CON_LAY[ty.t + '|' + fam + '|' + ti.size] : [];
+    return lst.map(function (x) { return { name: x.n, tag: x.t, rows: x.r }; }).filter(layOk);
+  }
+  function layComps(cells) { // 이어진 칸끼리 묶기
+    var left = {}, out = [];
+    cells.forEach(function (x) { left[x[0] + ',' + x[1]] = x; });
+    Object.keys(left).forEach(function (k) {
+      if (!left[k]) return;
+      var comp = [], stack = [left[k]], x; delete left[k];
+      while (stack.length) { x = stack.pop(); comp.push(x); [[1, 0], [-1, 0], [0, 1], [0, -1]].forEach(function (d) { var n = (x[0] + d[0]) + ',' + (x[1] + d[1]); if (left[n]) { stack.push(left[n]); delete left[n]; } }); }
+      out.push(comp.sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }));
+    });
+    return out;
+  }
+  function layCut(comp) { // 드라이브 구분을 모르는 그 외 칸(g)을 2~4칸 조각으로 — 3칸 조각이 가장 많은 나눔(같으면 조각 수가 적은 쪽)
+    if (comp.length <= 4 || comp.length > 12) return [comp];
+    var best = null;
+    function rec(rem, acc, n3) {
+      if (!rem.length) { if (!best || n3 > best.n3 || (n3 === best.n3 && acc.length < best.acc.length)) best = { acc: acc.slice(), n3: n3 }; return; }
+      var subs = [[rem[0]]], all = [], seen = {}, sz;
+      for (sz = 1; sz < 4; sz++) {
+        var nxt = [];
+        subs.forEach(function (sb) {
+          rem.forEach(function (c) {
+            if (sb.indexOf(c) >= 0 || !sb.some(function (x) { return Math.abs(x[0] - c[0]) + Math.abs(x[1] - c[1]) === 1; })) return;
+            var t = sb.concat([c]), key = t.map(function (x) { return x[0] * 10 + x[1]; }).sort().join('.');
+            if (!seen[key]) { seen[key] = 1; nxt.push(t); all.push(t); }
+          });
+        });
+        subs = nxt;
+      }
+      if (!all.length) all.push([rem[0]]);
+      all.forEach(function (sb) { rec(rem.filter(function (c) { return sb.indexOf(c) < 0; }), acc.concat([sb]), n3 + (sb.length === 3 ? 1 : 0)); });
+    }
+    rec(comp, [], 0);
+    return best ? best.acc : [comp];
+  }
+  function layParse(rows) { // 행 → 조각 목록 {req: 필수 드라이브인지, cells}
+    var R = rows.length, C = rows[0].length, by = {}, gs = [], pcs = [], r, q, ch;
+    for (r = 0; r < R; r++) for (q = 0; q < C; q++) { ch = rows[r].charAt(q); if (ch === '.') continue; if (ch === 'g') gs.push([r, q]); else (by[ch] = by[ch] || []).push([r, q]); }
+    Object.keys(by).forEach(function (k) { layComps(by[k]).forEach(function (cells) { pcs.push({ req: /\d/.test(k), cells: cells }); }); });
+    layComps(gs).forEach(function (comp) { layCut(comp).forEach(function (cells) { pcs.push({ req: false, cells: cells }); }); });
+    return { R: R, C: C, pcs: pcs };
+  }
+  function layBonus(L, ti) { // 특화 칸 수 드라이브가 몇 개인지와 그 보너스 글
+    if (!ti) return null;
+    var n = L.pcs.filter(function (p) { return p.cells.length === ti.size; }).length, RN = { 2: 'Ⅱ', 3: 'Ⅲ', 4: 'Ⅳ' }, tot = Math.round(n * ti.per * 100) / 100;
+    return { n: n, kind: RN[ti.size] + '형 ' + n + '개', text: ti.stat && ti.per ? ti.stat + ' +' + String(tot) + '%' : '' };
+  }
+  function layPath(cells, P, G, RR) { // 조각 하나의 바깥선 — 모서리만 둥글고 안쪽으로 꺾인 곳은 각진 모양, 이웃 조각과는 G 만큼 떨어져요
+    var set = {}, nxt = {}, st = null, h = G / 2, vs = [], cur, guard = 0, pts, d = '';
+    cells.forEach(function (x) { set[x[0] + ',' + x[1]] = 1; });
+    function has(r, q) { return !!set[r + ',' + q]; }
+    function add(x1, y1, x2, y2) { nxt[x1 + ',' + y1] = [x2, y2]; if (!st) st = [x1, y1]; }
+    cells.forEach(function (x) {
+      var r = x[0], q = x[1];
+      if (!has(r - 1, q)) add(q, r, q + 1, r);
+      if (!has(r, q + 1)) add(q + 1, r, q + 1, r + 1);
+      if (!has(r + 1, q)) add(q + 1, r + 1, q, r + 1);
+      if (!has(r, q - 1)) add(q, r + 1, q, r);
+    });
+    cur = st;
+    do { vs.push(cur); cur = nxt[cur[0] + ',' + cur[1]]; guard++; } while (cur && !(cur[0] === st[0] && cur[1] === st[1]) && guard < 80);
+    pts = vs.filter(function (v, i) { var a = vs[(i + vs.length - 1) % vs.length], b = vs[(i + 1) % vs.length]; return (v[0] - a[0]) * (b[1] - v[1]) - (v[1] - a[1]) * (b[0] - v[0]) !== 0; });
+    var n = pts.length, cmd = pts.map(function (v, i) {
+      var a = pts[(i + n - 1) % n], b = pts[(i + 1) % n], din = [Math.sign(v[0] - a[0]), Math.sign(v[1] - a[1])], dout = [Math.sign(b[0] - v[0]), Math.sign(b[1] - v[1])],
+        x = v[0] * P + h * (-din[1] - dout[1]), y = v[1] * P + h * (din[0] + dout[0]), convex = din[0] * dout[1] - din[1] * dout[0] > 0, f = function (k) { return +k.toFixed(2); };
+      return convex ? { p1: [f(x - din[0] * RR), f(y - din[1] * RR)], q: [f(x), f(y)], p2: [f(x + dout[0] * RR), f(y + dout[1] * RR)], round: true } : { p1: [f(x), f(y)], round: false };
+    });
+    d = 'M' + (cmd[0].round ? cmd[0].p2 : cmd[0].p1).join(' ');
+    cmd.forEach(function (c, i) { if (i === 0) return; d += 'L' + c.p1.join(' ') + (c.round ? 'Q' + c.q.join(' ') + ' ' + c.p2.join(' ') : ''); });
+    d += 'L' + cmd[0].p1.join(' ') + (cmd[0].round ? 'Q' + cmd[0].q.join(' ') + ' ' + cmd[0].p2.join(' ') : '') + 'Z';
+    return d;
+  }
+  function boardSvg(rows, L) {
+    var P = 22, G = 3.4, RR = 4, out = '', r, q, x, y, s = P - G, nr = L.pcs.filter(function (p) { return p.req; }).length;
+    for (r = 0; r < L.R; r++) for (q = 0; q < L.C; q++) if (rows[r].charAt(q) === '.') {
+      x = q * P + G / 2; y = r * P + G / 2;
+      out += '<rect class="lp-x" x="' + x + '" y="' + y + '" width="' + s + '" height="' + s + '" rx="' + RR + '"/><path class="lp-c" d="M' + (x + s * .32) + ' ' + (y + s * .32) + 'L' + (x + s * .68) + ' ' + (y + s * .68) + 'M' + (x + s * .68) + ' ' + (y + s * .32) + 'L' + (x + s * .32) + ' ' + (y + s * .68) + '"/>';
+    }
+    L.pcs.forEach(function (p) { out += '<path class="lp ' + (p.req ? 'r' : 'o') + '" d="' + layPath(p.cells, P, G, RR) + '"/>'; });
+    return '<svg class="lay-bd" viewBox="0 0 ' + (L.C * P) + ' ' + (L.R * P) + '" role="img" aria-label="필수 드라이브 ' + nr + '개 · 그 외 드라이브 ' + (L.pcs.length - nr) + '개">' + out + '</svg>';
+  }
+  function layoutHtml(lays, ti) {
+    lays = (Array.isArray(lays) ? lays.filter(layOk) : []).slice(0, 4);
     if (!lays.length) return '';
-    return '<div class="syn-h"><b>추천 배치</b><span class="lg"><i class="o"></i>시너지 필요 블록 <i class="g"></i>그 외 블록 <i class="x"></i>장착 불가 칸</span></div><div class="lay-row">' + lays.map(function (l) {
-      return '<figure class="lay">' + pieceGrid(l.rows, 26, '') + '<figcaption>' + esc(l.name || '배치') + '</figcaption></figure>';
-    }).join('') + '</div>';
+    return '<div class="syn-h lay-h"><b>추천 콘솔 배치</b><span class="lg"><i class="o"></i>필수 드라이브 <i class="g"></i>그 외 드라이브 <i class="x"></i>장착 불가 칸</span></div><div class="lay-box"><div class="lay-grid n' + lays.length + '">' + lays.map(function (l, i) {
+      var L = layParse(l.rows), b = layBonus(L, ti);
+      return '<figure class="lay"><figcaption><b>' + esc(l.name || '배치 ' + (i + 1)) + '</b>' + (l.tag ? '<em>' + esc(l.tag) + '</em>' : '') + '</figcaption>' + boardSvg(l.rows, L) +
+        (b ? '<p class="lay-bn">' + (b.text ? '<b>' + esc(b.text) + '</b>' : '') + '<small>' + esc(b.kind) + '</small></p>' : '') + '</figure>';
+    }).join('') + '</div></div>';
   }
   // 아크 효과 글(「효과 이름」 설명\n…)을 읽기 좋은 조각으로: 효과 이름 머리글 · 줄마다 문단 · 믹싱 1티어 수치 강조 · 괄호(믹싱 증가량/지속 조건)는 작고 연하게 · 변형 아크 줄 · 「키워드」 강조
   function arkRich(text) {
@@ -195,9 +307,10 @@
         }
       }
       var others = (d.rows || []).filter(function (x) { return x && x.value && !/^(카트리지|메인 옵션|부옵션)$/.test(x.label || ''); });
+      var ty = consoleType(c), ti = traitInfo(d);
       if (shared) out += '<ul class="gr-stats gr-rows" style="--pc:' + pcv + '"><li><span>주속성</span><b>' + esc(shared.main || '-') + '</b></li><li><span>부속성</span><b>' + esc(shared.sub || '-') + '</b></li></ul>';
       if (sets.length) out += '<div class="gr-sets" style="--pc:' + pcv + '">' + sets.map(function (st) {
-        return '<div class="gr-set"><ul class="gr-stats gr-rows"><li><span>카트리지</span><b class="opt-b">' + optChips(st.cartridge) + '</b></li>' + (shared ? '' : '<li><span>주속성</span><b>' + esc(st.main || '-') + '</b></li><li><span>부속성</span><b>' + esc(st.sub || '-') + '</b></li>') + '</ul>' + setFxHtml(st.cartridge) + synHtml(st.cartridge, st.syn) + layoutHtml(st.layouts) + '</div>';
+        return '<div class="gr-set"><ul class="gr-stats gr-rows"><li><span>카트리지</span><b class="opt-b">' + optChips(st.cartridge) + '</b></li>' + (shared ? '' : '<li><span>주속성</span><b>' + esc(st.main || '-') + '</b></li><li><span>부속성</span><b>' + esc(st.sub || '-') + '</b></li>') + '</ul>' + setFxHtml(st.cartridge) + synHtml(st.cartridge, st.syn) + layoutHtml(layoutsFor(st.cartridge, st, ty, ti), ti) + '</div>';
       }).join('') + '</div>';
       if (others.length) out += '<ul class="gr-stats gr-rows" style="--pc:' + pcv + '">' + others.map(function (x) { return '<li><span>' + esc(LB[x.label] || x.label || '') + '</span><b>' + esc(x.value) + '</b></li>'; }).join('') + '</ul>';
       var tips = (d.tips || []).filter(Boolean);

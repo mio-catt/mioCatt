@@ -43,10 +43,11 @@ test('CAT-09: 세트만·팁만·특성만 있는 새 형식 콘솔 문서도 �
 
 test('CAT-09: 추천 배치의 잘못된 행(빈 배열·길이 다름·허용되지 않은 문자·숫자 아님)은 건너뛰고 오류 없이 나머지를 그린다', () => {
   const g = load(C), good = { name: '좋은 배치', rows: ['1.2', '.g3', '444'] };
-  const bad = [{ name: 'a', rows: [] }, { name: 'b', rows: ['11', '1'] }, { name: 'c', rows: ['1x1'] }, { name: 'd', rows: [123] }, { name: 'e' }, null, { name: 'f', rows: new Array(10).fill('11') }];
+  const bad = [{ name: 'a', rows: [] }, { name: 'b', rows: ['11', '1'] }, { name: 'c', rows: ['1X1'] }, { name: 'd', rows: [123] }, { name: 'e' }, null, { name: 'f', rows: new Array(10).fill('11') }];
   const html = g.gearHtml('console', '콘솔', { ...C[1], consoleInfo: { sets: [{ cartridge: '음속 블루 고슴도치', layouts: [...bad, good] }] } });
-  assert.match(html, /좋은 배치/); for (const n of ['>a<', '>b<', '>c<', '>d<', '>e<', '>f<']) assert.ok(!html.includes('<figcaption>' + n.slice(1, -1) + '</figcaption>'), n);
-  assert.doesNotMatch(g.gearHtml('console', '콘솔', { ...C[1], consoleInfo: { sets: [{ cartridge: '디아볼로스', layouts: bad }] } }), /lay-row/, '유효한 배치가 없으면 배치 영역 없음');
+  assert.match(html, /<figcaption><b>좋은 배치<\/b>/); assert.match(html, /추천 콘솔 배치/); assert.equal((html.match(/<figure class="lay"/g) || []).length, 1, '유효한 한 개만 그림');
+  for (const n of ['a', 'b', 'c', 'd', 'e', 'f']) assert.ok(!html.includes('<figcaption><b>' + n + '</b>'), n);
+  assert.doesNotMatch(g.gearHtml('console', '콘솔', { ...C[1], consoleInfo: { sets: [{ cartridge: '디아볼로스', layouts: bad }] } }), /lay-h|class="lay"/, '유효한 배치가 없으면 배치 영역 없음');
 });
 
 test('CAT-09: 시너지 자료가 깨져 있어도 화면이 죽지 않고 미공개로 표시한다', () => {
