@@ -36289,7 +36289,7 @@
     "name": "도요",
     "nameAlt": "Yao",
     "order": 28,
-    "version": "미출시",
+    "version": "2.n",
     "summary": "세부 정보 공개 대기 중",
     "growthGuide": {
       "status": "unreleased"
@@ -36299,7 +36299,7 @@
     "name": "아이린",
     "nameAlt": "Ailin",
     "order": 29,
-    "version": "미출시",
+    "version": "2.n",
     "summary": "세부 정보 공개 대기 중",
     "growthGuide": {
       "status": "unreleased"
@@ -36309,7 +36309,7 @@
     "name": "마리아",
     "nameAlt": "Maliya",
     "order": 30,
-    "version": "미출시",
+    "version": "2.n",
     "summary": "세부 정보 공개 대기 중",
     "growthGuide": {
       "status": "unreleased"
@@ -36319,7 +36319,7 @@
     "name": "리지외",
     "nameAlt": "Lisieux",
     "order": 31,
-    "version": "미출시",
+    "version": "2.n",
     "summary": "세부 정보 공개 대기 중",
     "growthGuide": {
       "status": "unreleased"
@@ -36329,7 +36329,7 @@
     "name": "네미",
     "nameAlt": "Nemi",
     "order": 32,
-    "version": "미출시",
+    "version": "2.n",
     "summary": "세부 정보 공개 대기 중",
     "growthGuide": {
       "status": "unreleased"
@@ -36339,7 +36339,7 @@
     "name": "네모",
     "nameAlt": "Nemo",
     "order": 33,
-    "version": "미출시",
+    "version": "2.n",
     "summary": "세부 정보 공개 대기 중",
     "growthGuide": {
       "status": "unreleased"
@@ -36349,7 +36349,7 @@
     "name": "리아",
     "nameAlt": "Ria",
     "order": 34,
-    "version": "미출시",
+    "version": "2.n",
     "summary": "세부 정보 공개 대기 중",
     "growthGuide": {
       "status": "unreleased"
@@ -36359,7 +36359,7 @@
     "name": "카르멘",
     "nameAlt": "Carmen",
     "order": 35,
-    "version": "미출시",
+    "version": "2.n",
     "summary": "세부 정보 공개 대기 중",
     "growthGuide": {
       "status": "unreleased"
@@ -36368,8 +36368,8 @@
   "p37": {
     "name": "싱클레어",
     "nameAlt": "Sinclair-Dvorak",
-    "order": 36,
-    "version": "미출시",
+    "order": 27.5,
+    "version": "2.n",
     "summary": "세부 정보 공개 대기 중",
     "growthGuide": {
       "status": "unreleased"

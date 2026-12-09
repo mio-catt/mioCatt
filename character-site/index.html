@@ -3025,7 +3025,7 @@ body > #site-main { flex: 1 0 auto; }
       { n: '소속 없음' },
       { n: '기타' }
     ] },
-    // 출시 버전: 출시 정보가 정해지지 않은 예고 캐릭터는 '미출시'로 분류합니다.
+    // 출시 버전: 출시 정보가 정해지지 않은 예고 캐릭터는 '미출시'로 분류합니다. 2.n 버전에 나온다는 것만 알고 정확한 버전을 모르면 version 을 '2.n'(위 묶음 이름)으로 두고, 정해지면 '2.0' 처럼 고치세요.
     { name: '출시 버전순', field: 'version', tree: [
       { n: '1.n', c: flat(['최초 출시', '1.0', '1.1', '1.2', '1.3', '1.4', '1.5', '1.6']) },
       { n: '2.n', c: flat(['2.0']) }, { n: '미출시' }
@@ -3193,7 +3193,8 @@ body > #site-main { flex: 1 0 auto; }
     // 일반 캐릭터는 image(파일명 *_image), 제로처럼 목록/상세가 다른 경우는 listImage(*_listImage) / detailimagefh(*_detailimagefh)를 사용
     var src = card ? (c.listImage || c.image) : (c.detailimagefh || c.image);
     var ok = typeof src === 'string' && /^(\/_blob\/|assets\/|data:image\/)/.test(src), th = ok && card ? cardThumb(c, src) : '', dt = ok && !card ? detailThumb(c, src) : '';
-    return '<div class="art' + (th ? ' th' : '') + (!ok && c.version === '미출시' ? ' placeholder' : '') + '"' + artStyle(c) + '>' + (ok ? '<img loading="lazy" decoding="async" src="' + esc(th || dt || src) + '" alt="' + esc(c.name) + '">' : c.version === '미출시' ? '<span>이미지 준비 중</span>' : '') + '</div>';
+    var soon = c.version === '미출시' || /^2\./.test(String(c.version || ''));   // 아직 일러스트가 없는 예고 캐릭터(출시 버전 미정 · 2.n 에 나올 캐릭터)는 '이미지 준비 중'
+    return '<div class="art' + (th ? ' th' : '') + (!ok && soon ? ' placeholder' : '') + '"' + artStyle(c) + '>' + (ok ? '<img loading="lazy" decoding="async" src="' + esc(th || dt || src) + '" alt="' + esc(c.name) + '">' : soon ? '<span>이미지 준비 중</span>' : '') + '</div>';
   }
   function nameHtml(c) { return c.name ? esc(c.name) : '<span class="ph"></span>'; }
   // 현재 진행 중인 버전(캘린더에서 시작일이 지난 가장 최근 버전)에 출시된 캐릭터에 New! 태그
