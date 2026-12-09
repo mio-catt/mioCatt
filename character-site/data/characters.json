@@ -34919,6 +34919,7 @@
       "단속 기동대/E.T.D",
       "E.T.D 6팀"
     ],
+    "ark": "고체",
     "element": "혼",
     "name": "니샤",
     "nameAlt": "Nitsa",
@@ -34928,6 +34929,7 @@
     "order": 26,
     "synergy": [],
     "version": "1.6",
+    "voiceKr": "권선영",
     "videos": [
       {
         "date": "2026-11-14",
