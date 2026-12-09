@@ -7,7 +7,7 @@ compatibility_date = "2025-01-01"
 # 비밀이 아닌 값. wrangler 로 배포하면 대시보드의 같은 이름 변수를 이 값으로 덮어써요.
 [vars]
 REPO = "mio-catt/nte-comments"
-ALLOWED_ORIGINS = "https://mio-catt.github.io"
+ALLOWED_ORIGINS = "https://nteworld.cloud"
 BOARD_PATTERN = "^(party|p\\d{2,3}|play|pinkpus)$"   # 허용할 게시판 ID: 캐릭터 pNN · 파티 · 유틸리티(연주 play, 핑크퍼스 pinkpus). 새 게시판을 만들면 여기도 추가(tests/worker 가 확인)
 
 # GITHUB_TOKEN 은 비밀 값이라 여기에 쓰지 않아요:  wrangler secret put GITHUB_TOKEN
