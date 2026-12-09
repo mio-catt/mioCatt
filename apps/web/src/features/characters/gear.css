@@ -38,6 +38,9 @@
   .awaken .media-body:has(.aw-panel:not([hidden])) .aw-stage { grid-column: 1; grid-row: 1; width: 100%; }
   .awaken .media-body:has(.aw-panel:not([hidden])) .aw-hint { grid-column: 1; grid-row: 2; margin: 0; }
   .awaken .media-body:has(.aw-panel:not([hidden])) .aw-panel { grid-column: 2; grid-row: 1 / span 2; margin: 0; }
+  .awaken .media-body:has(.aw-panel:not([hidden])):has(.aw-variant) .aw-variant { grid-column: 1; grid-row: 2; margin: 0 auto; }
+  .awaken .media-body:has(.aw-panel:not([hidden])):has(.aw-variant) .aw-hint { grid-row: 3; }
+  .awaken .media-body:has(.aw-panel:not([hidden])):has(.aw-variant) .aw-panel { grid-row: 1 / span 3; }
 }
 .gr-body { display: grid; gap: 10px; }
 .gr-list { display: grid; gap: 10px; }

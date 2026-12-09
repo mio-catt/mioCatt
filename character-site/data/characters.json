@@ -1122,6 +1122,10 @@
           ]
         }
       }
+    },
+    "awakenAnim": {
+      "male": "assets/awakening/1046-Zero-I-awaken.webm",
+      "female": "assets/awakening/1051-Zero-II-awaken.webm"
     }
   },
   "p02": {
@@ -2754,7 +2758,8 @@
           ]
         }
       }
-    }
+    },
+    "awakenAnim": "assets/awakening/1010-Nanally-awaken.webm"
   },
   "p03": {
     "ability": "유령 잡기 게임",
@@ -3974,7 +3979,8 @@
           ]
         }
       }
-    }
+    },
+    "awakenAnim": "assets/awakening/sakiri-awaken.webm"
   },
   "p04": {
     "ability": "천 개의 날과 눈",
@@ -5196,7 +5202,8 @@
           ]
         }
       }
-    }
+    },
+    "awakenAnim": "assets/awakening/1054-Daffodil-awaken.webm"
   },
   "p05": {
     "ability": "안혼 미사",
@@ -6941,7 +6948,8 @@
           ]
         }
       }
-    }
+    },
+    "awakenAnim": "assets/awakening/lacrimosa-awaken.webm"
   },
   "p06": {
     "ability": "신의 대적자",
@@ -8396,7 +8404,8 @@
           ]
         }
       }
-    }
+    },
+    "awakenAnim": "assets/awakening/1039-Fadia-awaken.webm"
   },
   "p07": {
     "ability": "판결과 가을",
@@ -9772,7 +9781,8 @@
           ]
         }
       }
-    }
+    },
+    "awakenAnim": "assets/awakening/1023-Baicang-awaken.webm"
   },
   "p08": {
     "ability": "쇠락과 번영의 조례",
@@ -11031,7 +11041,8 @@
           ]
         }
       }
-    }
+    },
+    "awakenAnim": "assets/awakening/1055-Jiuyuan-awaken.webm"
   },
   "p09": {
     "ability": "얽매인 방랑자",
@@ -12349,7 +12360,8 @@
           ]
         }
       }
-    }
+    },
+    "awakenAnim": "assets/awakening/1025-Hathor-awaken.webm"
   },
   "p10": {
     "ability": "이슬의 세계",
@@ -13660,7 +13672,8 @@
           ]
         }
       }
-    }
+    },
+    "awakenAnim": "assets/awakening/1073-Chiz-awaken.webm"
   },
   "p11": {
     "ability": "두이노의 비가",
@@ -15142,7 +15155,8 @@
           ]
         }
       }
-    }
+    },
+    "awakenAnim": "assets/awakening/1052-Hotori-awaken.webm"
   },
   "p12": {
     "ability": "피네간의 경야",
@@ -16244,7 +16258,8 @@
           ]
         }
       }
-    }
+    },
+    "awakenAnim": "assets/awakening/1021-Edgar-awaken.webm"
   },
   "p13": {
     "ability": "아야타나",
@@ -17432,7 +17447,8 @@
           ]
         }
       }
-    }
+    },
+    "awakenAnim": "assets/awakening/1033-Adler-awaken.webm"
   },
   "p14": {
     "ability": "고양이 재채기",
@@ -18780,7 +18796,8 @@
           ]
         }
       }
-    }
+    },
+    "awakenAnim": "assets/awakening/1019-Mint-awaken.webm"
   },
   "p15": {
     "ability": "파우스트",
@@ -19971,7 +19988,8 @@
           ]
         }
       }
-    }
+    },
+    "awakenAnim": "assets/awakening/1008-Skia-awaken.webm"
   },
   "p16": {
     "ability": "기이한 은전",
@@ -21153,7 +21171,8 @@
           ]
         }
       }
-    }
+    },
+    "awakenAnim": "assets/awakening/1020-Haniel-awaken.webm"
   },
   "p17": {
     "ability": "태초에 천지를 분간할 수 있는 자는 아무도 없었다",
@@ -22522,7 +22541,8 @@
         "max": 80,
         "calc": "ark-s"
       }
-    }
+    },
+    "awakenAnim": "assets/awakening/1071-Chaos-awaken.webm"
   },
   "p18": {
     "ability": "달밤의 적룡",
@@ -24155,7 +24175,8 @@
         "max": 80,
         "calc": "ark-s"
       }
-    }
+    },
+    "awakenAnim": "assets/awakening/1076-Shinku-awaken.webm"
   },
   "p19": {
     "ability": "태아의 꿈",
@@ -25775,7 +25796,8 @@
         "max": 80,
         "calc": "ark-s"
       }
-    }
+    },
+    "awakenAnim": "assets/awakening/1075-Iroi-awaken.webm"
   },
   "p20": {
     "ability": "******",
@@ -27469,7 +27491,8 @@
         "max": 80,
         "calc": "ark-s"
       }
-    }
+    },
+    "awakenAnim": "assets/awakening/1090-Elym-awaken.webm"
   },
   "p21": {
     "ability": "이름 없는 별",
@@ -28953,7 +28976,8 @@
         "max": 80,
         "calc": "ark-s"
       }
-    }
+    },
+    "awakenAnim": "assets/awakening/1057-Akane-Rin-awaken.webm"
   },
   "p22": {
     "ability": "재앙을 되뇌는 새",
@@ -30627,7 +30651,8 @@
         "max": 80,
         "calc": "ark-s"
       }
-    }
+    },
+    "awakenAnim": "assets/awakening/1042-Raven-awaken.webm"
   },
   "p23": {
     "ability": "혹란의 눈",
@@ -32288,7 +32313,8 @@
         "max": 80,
         "calc": "ark-s"
       }
-    }
+    },
+    "awakenAnim": "assets/awakening/1036-Zankou-awaken.webm"
   },
   "p24": {
     "ability": "텔레파시",
@@ -33820,7 +33846,8 @@
         "max": 80,
         "calc": "ark-s"
       }
-    }
+    },
+    "awakenAnim": "assets/awakening/1072-Linko-awaken.webm"
   },
   "p25": {
     "ability": "청춘 콘플렉스",
@@ -34852,7 +34879,8 @@
           ]
         ]
       }
-    }
+    },
+    "awakenAnim": "assets/awakening/1070-Umitsuki-awaken.webm"
   },
   "p26": {
     "affiliationPath": [
@@ -35998,6 +36026,7 @@
         "max": 80,
         "calc": "ark-s"
       }
-    }
+    },
+    "awakenAnim": "assets/awakening/1074-Exe-awaken.webm"
   }
 }
