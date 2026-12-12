@@ -93,6 +93,12 @@
 .nt-it time { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .nt-bd { padding: 2px 16px 16px; border-top: 1px solid var(--line); font-size: .92rem; line-height: 1.65; }
 .nt-bd p { margin: 10px 0 0; } .nt-bd .up-grp { margin: 14px 0 0; } .nt-bd .up-ls { margin-top: 10px; } .nt-bd .up-grp .up-ls { margin-top: 0; }
+/* 같은 날·같은 분류를 한 글로 묶은 공지: 시각 순 소제목 */
+.nt-bd .nt-sub { margin: 16px 0 0; } .nt-bd .nt-sub + .nt-sub { margin-top: 24px; padding-top: 20px; border-top: 1px dashed var(--line); }
+.nt-bd .nt-sh { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; padding: 8px 12px 8px 14px; border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; background: color-mix(in srgb, var(--accent) 14%, var(--bg)); font-size: 1rem; font-weight: 800; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+.nt-it.c1 .nt-sh { border-left-color: #6fd3a0; background: color-mix(in srgb, #6fd3a0 14%, var(--bg)); } .nt-it.c2 .nt-sh { border-left-color: #ff9b5e; background: color-mix(in srgb, #ff9b5e 14%, var(--bg)); } .nt-it.c3 .nt-sh { border-left-color: var(--muted); background: color-mix(in srgb, var(--muted) 12%, var(--bg)); }
+.nt-it .nt-sh time { flex: none; padding: 1px 10px; border-radius: 999px; border: 1px solid currentColor; font-size: .78rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+.nt-it.c1 .nt-sh time { color: #3f9f72; } .nt-it.c2 .nt-sh time { color: #d9722c; } .nt-it.c3 .nt-sh time { color: var(--muted); }
 .nt-art { margin: 14px 0 0; max-width: 560px; line-height: 0; } .nt-art img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 5; border-radius: 10px; background: var(--surface2); }
 /* 점검 공지(넥슨 공지 형식): 핵심 안내·소제목·시간 줄은 강조색, 영향 줄은 한 단계 연하게 들여써요 */
 .nt-bd .nt-mx { margin: 14px 0 0; font-size: .94rem; line-height: 1.75; word-break: keep-all; overflow-wrap: anywhere; }

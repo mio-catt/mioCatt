@@ -111,7 +111,31 @@
       for (i = 0; i < auto.length; i++) { at = out.length; for (j = 0; j < out.length; j++) if (String(out[j].date) <= String(auto[i].date)) { at = j; break; } out.splice(at, 0, auto[i]); }
       return out;
     }
-    function ntSorted(list) { return (list || ntData()).slice().sort(function (a, b) { return (b.pin ? 1 : 0) - (a.pin ? 1 : 0); }); }   // 고정 글만 위로(나머지는 적힌 순서 = 최신순)
+    // 같은 날 · 같은 분류 글이 둘 이상이면 한 글로 묶고, 그 안에서 올린 시각(time) 순 소제목으로 나눠요. 고정 글·점검 형식(mt·mx) 글은 묶지 않아요.
+    // 시각이 모두 적혀 있으면 이른 시각부터, 하나라도 없으면 적힌 순서의 반대(= 먼저 올린 글부터). 묶인 글의 옛 주소(#공지-<번호>)는 그 소제목 자리로 열려요.
+    var NT_SUB = { '추가': '추가 사항', '개선': '개선 사항', '안내': '안내', '점검': '점검' };
+    function ntGroup(list) {
+      var out = [], at = {}, i, n, k, g;
+      for (i = 0; i < list.length; i++) {
+        n = list[i]; if (!n) continue;
+        if (n.pin || n.mt || n.mx) { out.push(n); continue; }
+        k = String(n.date) + '|' + String(n.cat);
+        if (at[k] == null) { at[k] = out.length; out.push(n); continue; }
+        g = out[at[k]];
+        if (!g.grp) { g = out[at[k]] = { id: 'g' + String(n.date).replace(/\D/g, '') + '-' + Math.max(CATS.indexOf(n.cat), 0), date: n.date, cat: n.cat, grp: [out[at[k]]] }; }
+        g.grp.push(n);
+      }
+      out.forEach(function (g) {
+        if (!g.grp) return;
+        var all = g.grp.every(function (m) { return /^\d{2}:\d{2}$/.test(String(m.time || '')); }), idx = g.grp.map(function (m, j) { return { m: m, j: j }; });
+        idx.sort(function (a, b) { return all ? (a.m.time < b.m.time ? -1 : a.m.time > b.m.time ? 1 : b.j - a.j) : b.j - a.j; });
+        g.grp = idx.map(function (x) { return x.m; });
+        g.title = moWd(g.date) + ' 홈페이지 ' + (NT_SUB[g.cat] || '안내') + ' (' + g.grp.length + '건)';
+      });
+      return out;
+    }
+    function ntSorted(list) { return ntGroup(list || ntData()).sort(function (a, b) { return (b.pin ? 1 : 0) - (a.pin ? 1 : 0); }); }   // 고정 글만 위로(나머지는 적힌 순서 = 최신순)
+    function ntHas(n, id) { return String(n.id) === String(id) || (Array.isArray(n.grp) && n.grp.some(function (m) { return String(m.id) === String(id); })); }
     function ntMt(m) {
       if (!m || !parts(m.from) || !parts(m.to)) return '';
       var same = String(m.from).slice(0, 10) === String(m.to).slice(0, 10), d = m.d || dur(m.from, m.to);
@@ -133,9 +157,14 @@
       var k = NT_ART_OF[cat], src = k && typeof NT_ART !== 'undefined' && NT_ART ? NT_ART[k[0]] : '';
       return typeof src === 'string' && /^(data:image\/(webp|png|jpeg);base64,|assets\/)/.test(src) ? '<figure class="nt-art"><img src="' + esc(src) + '" width="1280" height="400" alt="' + esc(k[1]) + '" loading="lazy" decoding="async"></figure>' : '';
     }
+    function ntBody(n) { return (n.body || []).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + upItems(n.list) + (Array.isArray(n.g) ? n.g : []).map(function (g) { return upGrp(g, ''); }).join('') + upNotes(n.n); }
+    function ntSub(m, date) {   // 묶음 안의 한 건: 올린 시각 + 제목 소제목 아래에 본문
+      var t = /^\d{2}:\d{2}$/.test(String(m.time || '')) ? '<time datetime="' + esc(m.date || date) + 'T' + esc(m.time) + '">' + esc(m.time) + '</time>' : '';
+      return '<section class="nt-sub" id="nt-' + esc(m.id) + '"><h4 class="nt-sh">' + t + '<span>' + esc(m.title) + '</span></h4>' + ntBody(m) + '</section>';
+    }
     function ntOne(n, open) {
-      var cat = CATS.indexOf(n.cat) >= 0 ? n.cat : '안내', body = (n.body || []).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join(''), ls = upItems(n.list) + (Array.isArray(n.g) ? n.g : []).map(function (g) { return upGrp(g, ''); }).join('') + upNotes(n.n);
-      return '<details class="nt-it c' + CATS.indexOf(cat) + '" id="nt-' + esc(n.id) + '"' + (open ? ' open' : '') + '><summary><span class="nt-cat">' + esc(cat) + '</span><b class="nt-ti">' + (n.pin ? '<span class="nt-pin">고정</span>' : '') + esc(n.title) + '</b><time datetime="' + esc(n.date) + '">' + esc(dotWd(n.date)) + (n.time ? ' ' + esc(n.time) : '') + '</time></summary><div class="nt-bd">' + ntArt(cat) + ntMt(n.mt) + ntMx(n.mx) + body + ls + '</div></details>';
+      var cat = CATS.indexOf(n.cat) >= 0 ? n.cat : '안내', ls = Array.isArray(n.grp) ? n.grp.map(function (m) { return ntSub(m, n.date); }).join('') : ntBody(n);
+      return '<details class="nt-it c' + CATS.indexOf(cat) + '" id="nt-' + esc(n.id) + '"' + (open ? ' open' : '') + '><summary><span class="nt-cat">' + esc(cat) + '</span><b class="nt-ti">' + (n.pin ? '<span class="nt-pin">고정</span>' : '') + esc(n.title) + '</b><time datetime="' + esc(n.date) + '">' + esc(dotWd(n.date)) + (n.time ? ' ' + esc(n.time) : '') + '</time></summary><div class="nt-bd">' + ntArt(cat) + ntMt(n.mt) + ntMx(n.mx) + ls + '</div></details>';
     }
     function ntHtml(id, cat) {
       var all = ntSorted(), hit = cat ? all.filter(function (n) { return n.cat === cat; }) : all;
@@ -143,7 +172,7 @@
         var k = c === '전체' ? all.length : all.filter(function (n) { return n.cat === c; }).length, on = (c === '전체' && !cat) || c === cat;
         return '<button type="button" class="chip" data-nc="' + (c === '전체' ? '' : c) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + c + ' <small>' + k + '</small></button>';
       }).join('');
-      var want = id && all.some(function (n) { return String(n.id) === String(id); }) ? String(id) : '';
+      var wn = id ? all.filter(function (n) { return ntHas(n, id); })[0] : null, want = wn ? String(wn.id) : '';
       var body = hit.length ? hit.map(function (n, i) { return ntOne(n, want ? String(n.id) === want : i === 0); }).join('') : '<p class="nt-none">' + (cat === '점검' ? '등록된 점검 공지가 아직 없어요. 점검이 있으면 시작·종료 시각과 함께 이곳에 올려요.' : '이 분류의 공지가 아직 없어요.') + '</p>';
       return '<div class="nt-filter" role="group" aria-label="공지 분류">' + chips + '</div><div class="nt-list">' + body + '</div>';
     }
@@ -158,5 +187,5 @@
       var b = e.target && e.target.closest ? e.target.closest('[data-nc]') : null; if (!b) return;
       ntCat = b.getAttribute('data-nc') || ''; var box = $('nt-box'); if (box) box.innerHTML = ntHtml('', ntCat);
     });
-    window.NT_TEST = { ntArt: ntArt, upArt: upArt, upToc: upToc, upItems: upItems, upHtml: upHtml, upTxt: upTxt, upStatus: upStatus, upFind: upFind, upId: upId, ntHtml: ntHtml, ntMt: ntMt, ntMx: ntMx, dur: dur };   // 시험용
+    window.NT_TEST = { ntGroup: ntGroup, ntArt: ntArt, upArt: upArt, upToc: upToc, upItems: upItems, upHtml: upHtml, upTxt: upTxt, upStatus: upStatus, upFind: upFind, upId: upId, ntHtml: ntHtml, ntMt: ntMt, ntMx: ntMx, dur: dur };   // 시험용
   })();

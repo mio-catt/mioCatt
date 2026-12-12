@@ -1806,6 +1806,12 @@ input, select, textarea { font-size: max(16px, 1em); }
 .nt-it time { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .nt-bd { padding: 2px 16px 16px; border-top: 1px solid var(--line); font-size: .92rem; line-height: 1.65; }
 .nt-bd p { margin: 10px 0 0; } .nt-bd .up-grp { margin: 14px 0 0; } .nt-bd .up-ls { margin-top: 10px; } .nt-bd .up-grp .up-ls { margin-top: 0; }
+/* 같은 날·같은 분류를 한 글로 묶은 공지: 시각 순 소제목 */
+.nt-bd .nt-sub { margin: 16px 0 0; } .nt-bd .nt-sub + .nt-sub { margin-top: 24px; padding-top: 20px; border-top: 1px dashed var(--line); }
+.nt-bd .nt-sh { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; padding: 8px 12px 8px 14px; border-left: 4px solid var(--accent); border-radius: 0 8px 8px 0; background: color-mix(in srgb, var(--accent) 14%, var(--bg)); font-size: 1rem; font-weight: 800; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
+.nt-it.c1 .nt-sh { border-left-color: #6fd3a0; background: color-mix(in srgb, #6fd3a0 14%, var(--bg)); } .nt-it.c2 .nt-sh { border-left-color: #ff9b5e; background: color-mix(in srgb, #ff9b5e 14%, var(--bg)); } .nt-it.c3 .nt-sh { border-left-color: var(--muted); background: color-mix(in srgb, var(--muted) 12%, var(--bg)); }
+.nt-it .nt-sh time { flex: none; padding: 1px 10px; border-radius: 999px; border: 1px solid currentColor; font-size: .78rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+.nt-it.c1 .nt-sh time { color: #3f9f72; } .nt-it.c2 .nt-sh time { color: #d9722c; } .nt-it.c3 .nt-sh time { color: var(--muted); }
 .nt-art { margin: 14px 0 0; max-width: 560px; line-height: 0; } .nt-art img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 5; border-radius: 10px; background: var(--surface2); }
 /* 점검 공지(넥슨 공지 형식): 핵심 안내·소제목·시간 줄은 강조색, 영향 줄은 한 단계 연하게 들여써요 */
 .nt-bd .nt-mx { margin: 14px 0 0; font-size: .94rem; line-height: 1.75; word-break: keep-all; overflow-wrap: anywhere; }
@@ -7227,6 +7233,8 @@ window.NTE_UPDATES = [
 // 홈페이지 공지(「공지」 메뉴). 위에서부터 최신 글이에요. 새 공지는 맨 위에 한 덩어리를 더하면 돼요.
 //   id    주소 끝에 붙는 번호(#공지-9) · 영문·숫자·-·_ 만
 //   date  'YYYY-MM-DD'(한국 시간) · time 'HH:MM'(선택, 글을 올린 시각)
+//         같은 날(date) · 같은 분류(cat)의 글이 둘 이상이면 화면에서 알아서 「M월 D일(요일) 홈페이지 ○○ 사항 (n건)」 한 글로 묶고, 그 안을 time 순(이른 시각부터) 소제목으로 나눠 보여 줘요. 그러니 새 글은 time 을 꼭 적어 주세요(하나라도 없으면 먼저 쓴 글부터).
+//         묶어도 예전 주소(#공지-<번호>)는 그대로 그 소제목 자리로 열려요. 고정(pin)·점검 형식(mt·mx) 글은 묶지 않아요.
 //   cat   '추가' | '개선' | '점검' | '안내'
 //   title 제목 · body 문단(글 줄마다 한 문단) · list "- 항목" 목록(선택)
 //   g     [{ s: '■ 소제목', l: ['- 항목', …], n: ['※ 안내'] }] — 소제목별로 나눠 적고 싶을 때(선택)  ·  n: ['※ 안내'] 글 끝 안내(선택)
@@ -7236,7 +7244,7 @@ window.NTE_UPDATES = [
 //   pin   true 면 맨 위에 고정
 window.NTE_NOTICES = [
   {
-    id: '10', date: '2026-12-13', cat: '개선', title: '업데이트 글을 목차·리스트 형식으로 다시 정리했어요',
+    id: '10', date: '2026-12-13', time: '03:52', cat: '개선', title: '업데이트 글을 목차·리스트 형식으로 다시 정리했어요',
     body: ['버전마다 글 맨 위에 「목차」가 생겼고, 항목을 줄글 대신 리스트로 보여 줘요.'],
     g: [{ s: '달라진 점', l: ['목차에서 섹션이나 소제목을 누르면 그 자리로 바로 이동해요. 각 섹션 제목 오른쪽의 「목차」 버튼으로 다시 올라올 수 있어요.',
       '신규 콘텐츠·탈것·이벤트·주요 개선 사항을 「■ 소제목」과 「- 항목」으로 나눠 적었어요.',
@@ -7244,26 +7252,26 @@ window.NTE_NOTICES = [
       { s: '공지 글도 같은 모양', l: ['공지 글도 「■ 소제목」 아래에 「- 항목」으로 적어요.'] }]
   },
   {
-    id: '9', date: '2026-12-13', cat: '추가', title: '「업데이트」·「공지」 메뉴를 추가했어요',
+    id: '9', date: '2026-12-13', time: '03:38', cat: '추가', title: '「업데이트」·「공지」 메뉴를 추가했어요',
     body: ['상단 메뉴에 두 곳이 새로 생겼어요.'],
     g: [{ s: '업데이트', l: ['1.0~1.6 버전별 출시일(중국·글로벌), 한정 보드, 아크 연구 모집, 신규 코스튬·이벤트·개선 사항을 한곳에 정리했어요.', 'PV·프리뷰 특별 방송은 작은 버튼으로 바로 볼 수 있어요.'] },
       { s: '공지', l: ['홈페이지에 무엇을 추가·개선했는지, 점검은 몇 시부터 몇 시까지였는지 이곳에 남겨요.'] }]
   },
   {
-    id: '8', date: '2026-12-13', cat: '추가', title: '캐릭터 목록 정렬 · 상세 「후기 남기기」 버튼',
+    id: '8', date: '2026-12-13', time: '03:14', cat: '추가', title: '캐릭터 목록 정렬 · 상세 「후기 남기기」 버튼',
     body: [],
     g: [{ s: '캐릭터 목록 정렬', l: ['「출시순」: 먼저 나온 캐릭터부터', '「출시 역순」: 가장 최근 캐릭터부터', '고른 정렬은 이 브라우저가 기억해요.'] },
       { s: '후기 남기기', l: ['각 캐릭터 상세 맨 위에 「후기 남기기」 버튼을 넣었어요. 누르면 맨 아래 후기·코멘트 입력칸으로 바로 이동해요.'] }]
   },
   {
-    id: '7', date: '2026-12-13', cat: '개선', title: '일로이 복각 배너 선명화 · 콘솔 배치 표시 정리 · 앨리 시너지',
+    id: '7', date: '2026-12-13', time: '03:38', cat: '개선', title: '일로이 복각 배너 선명화 · 콘솔 배치 표시 정리 · 앨리 시너지',
     body: [],
     g: [{ s: '배너', l: ['홈 배너의 일로이 복각 그림을 2배 크기로 다시 만들어 더 또렷하게 보이게 했어요.'] },
       { s: '추천 콘솔 배치', l: ['장착 불가 칸의 ✕ 표시를 없애고 흐린 빈 칸으로만 보이게 했어요.'] },
       { s: '캐릭터 정보', l: ['앨리: 스코치를 강화로 표시했어요(헥스·디스코드는 그대로).'] }]
   },
   {
-    id: '6', date: '2026-12-10', cat: '추가', title: '앨리·니샤 정보 반영 · 1.6 업데이트 예정 배너',
+    id: '6', date: '2026-12-10', time: '02:53', cat: '추가', title: '앨리·니샤 정보 반영 · 1.6 업데이트 예정 배너',
     body: [],
     list: ['앨리·니샤의 성우·소개·포지션·코스튬 정보와 전용 아크(앨리 「꽃피움 극장」, 니샤 「E8=Q#」)를 넣었어요.',
       '싱클레어를 드보르자크 가문으로 분류하고, 도요~싱클레어 9명을 2.n 버전 캐릭터로 정리했어요.',
@@ -7271,7 +7279,7 @@ window.NTE_NOTICES = [
       '홈 배경 영상을 새 영상으로 바꿨어요.']
   },
   {
-    id: '5', date: '2026-12-10', cat: '추가', title: '콘솔: 「추천 콘솔 배치」 추가',
+    id: '5', date: '2026-12-10', time: '02:02', cat: '추가', title: '콘솔: 「추천 콘솔 배치」 추가',
     body: ['캐릭터 상세 콘솔 영역의 조합 시너지 아래에 추천 콘솔 배치를 3~4개씩 그림으로 보여 드려요. 금색은 필수 드라이브, 회청색은 그 외 드라이브예요.'],
     list: []
   },
@@ -7651,7 +7659,31 @@ window.NTE_MAINT = {
       for (i = 0; i < auto.length; i++) { at = out.length; for (j = 0; j < out.length; j++) if (String(out[j].date) <= String(auto[i].date)) { at = j; break; } out.splice(at, 0, auto[i]); }
       return out;
     }
-    function ntSorted(list) { return (list || ntData()).slice().sort(function (a, b) { return (b.pin ? 1 : 0) - (a.pin ? 1 : 0); }); }   // 고정 글만 위로(나머지는 적힌 순서 = 최신순)
+    // 같은 날 · 같은 분류 글이 둘 이상이면 한 글로 묶고, 그 안에서 올린 시각(time) 순 소제목으로 나눠요. 고정 글·점검 형식(mt·mx) 글은 묶지 않아요.
+    // 시각이 모두 적혀 있으면 이른 시각부터, 하나라도 없으면 적힌 순서의 반대(= 먼저 올린 글부터). 묶인 글의 옛 주소(#공지-<번호>)는 그 소제목 자리로 열려요.
+    var NT_SUB = { '추가': '추가 사항', '개선': '개선 사항', '안내': '안내', '점검': '점검' };
+    function ntGroup(list) {
+      var out = [], at = {}, i, n, k, g;
+      for (i = 0; i < list.length; i++) {
+        n = list[i]; if (!n) continue;
+        if (n.pin || n.mt || n.mx) { out.push(n); continue; }
+        k = String(n.date) + '|' + String(n.cat);
+        if (at[k] == null) { at[k] = out.length; out.push(n); continue; }
+        g = out[at[k]];
+        if (!g.grp) { g = out[at[k]] = { id: 'g' + String(n.date).replace(/\D/g, '') + '-' + Math.max(CATS.indexOf(n.cat), 0), date: n.date, cat: n.cat, grp: [out[at[k]]] }; }
+        g.grp.push(n);
+      }
+      out.forEach(function (g) {
+        if (!g.grp) return;
+        var all = g.grp.every(function (m) { return /^\d{2}:\d{2}$/.test(String(m.time || '')); }), idx = g.grp.map(function (m, j) { return { m: m, j: j }; });
+        idx.sort(function (a, b) { return all ? (a.m.time < b.m.time ? -1 : a.m.time > b.m.time ? 1 : b.j - a.j) : b.j - a.j; });
+        g.grp = idx.map(function (x) { return x.m; });
+        g.title = moWd(g.date) + ' 홈페이지 ' + (NT_SUB[g.cat] || '안내') + ' (' + g.grp.length + '건)';
+      });
+      return out;
+    }
+    function ntSorted(list) { return ntGroup(list || ntData()).sort(function (a, b) { return (b.pin ? 1 : 0) - (a.pin ? 1 : 0); }); }   // 고정 글만 위로(나머지는 적힌 순서 = 최신순)
+    function ntHas(n, id) { return String(n.id) === String(id) || (Array.isArray(n.grp) && n.grp.some(function (m) { return String(m.id) === String(id); })); }
     function ntMt(m) {
       if (!m || !parts(m.from) || !parts(m.to)) return '';
       var same = String(m.from).slice(0, 10) === String(m.to).slice(0, 10), d = m.d || dur(m.from, m.to);
@@ -7673,9 +7705,14 @@ window.NTE_MAINT = {
       var k = NT_ART_OF[cat], src = k && typeof NT_ART !== 'undefined' && NT_ART ? NT_ART[k[0]] : '';
       return typeof src === 'string' && /^(data:image\/(webp|png|jpeg);base64,|assets\/)/.test(src) ? '<figure class="nt-art"><img src="' + esc(src) + '" width="1280" height="400" alt="' + esc(k[1]) + '" loading="lazy" decoding="async"></figure>' : '';
     }
+    function ntBody(n) { return (n.body || []).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join('') + upItems(n.list) + (Array.isArray(n.g) ? n.g : []).map(function (g) { return upGrp(g, ''); }).join('') + upNotes(n.n); }
+    function ntSub(m, date) {   // 묶음 안의 한 건: 올린 시각 + 제목 소제목 아래에 본문
+      var t = /^\d{2}:\d{2}$/.test(String(m.time || '')) ? '<time datetime="' + esc(m.date || date) + 'T' + esc(m.time) + '">' + esc(m.time) + '</time>' : '';
+      return '<section class="nt-sub" id="nt-' + esc(m.id) + '"><h4 class="nt-sh">' + t + '<span>' + esc(m.title) + '</span></h4>' + ntBody(m) + '</section>';
+    }
     function ntOne(n, open) {
-      var cat = CATS.indexOf(n.cat) >= 0 ? n.cat : '안내', body = (n.body || []).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join(''), ls = upItems(n.list) + (Array.isArray(n.g) ? n.g : []).map(function (g) { return upGrp(g, ''); }).join('') + upNotes(n.n);
-      return '<details class="nt-it c' + CATS.indexOf(cat) + '" id="nt-' + esc(n.id) + '"' + (open ? ' open' : '') + '><summary><span class="nt-cat">' + esc(cat) + '</span><b class="nt-ti">' + (n.pin ? '<span class="nt-pin">고정</span>' : '') + esc(n.title) + '</b><time datetime="' + esc(n.date) + '">' + esc(dotWd(n.date)) + (n.time ? ' ' + esc(n.time) : '') + '</time></summary><div class="nt-bd">' + ntArt(cat) + ntMt(n.mt) + ntMx(n.mx) + body + ls + '</div></details>';
+      var cat = CATS.indexOf(n.cat) >= 0 ? n.cat : '안내', ls = Array.isArray(n.grp) ? n.grp.map(function (m) { return ntSub(m, n.date); }).join('') : ntBody(n);
+      return '<details class="nt-it c' + CATS.indexOf(cat) + '" id="nt-' + esc(n.id) + '"' + (open ? ' open' : '') + '><summary><span class="nt-cat">' + esc(cat) + '</span><b class="nt-ti">' + (n.pin ? '<span class="nt-pin">고정</span>' : '') + esc(n.title) + '</b><time datetime="' + esc(n.date) + '">' + esc(dotWd(n.date)) + (n.time ? ' ' + esc(n.time) : '') + '</time></summary><div class="nt-bd">' + ntArt(cat) + ntMt(n.mt) + ntMx(n.mx) + ls + '</div></details>';
     }
     function ntHtml(id, cat) {
       var all = ntSorted(), hit = cat ? all.filter(function (n) { return n.cat === cat; }) : all;
@@ -7683,7 +7720,7 @@ window.NTE_MAINT = {
         var k = c === '전체' ? all.length : all.filter(function (n) { return n.cat === c; }).length, on = (c === '전체' && !cat) || c === cat;
         return '<button type="button" class="chip" data-nc="' + (c === '전체' ? '' : c) + '" aria-pressed="' + (on ? 'true' : 'false') + '">' + c + ' <small>' + k + '</small></button>';
       }).join('');
-      var want = id && all.some(function (n) { return String(n.id) === String(id); }) ? String(id) : '';
+      var wn = id ? all.filter(function (n) { return ntHas(n, id); })[0] : null, want = wn ? String(wn.id) : '';
       var body = hit.length ? hit.map(function (n, i) { return ntOne(n, want ? String(n.id) === want : i === 0); }).join('') : '<p class="nt-none">' + (cat === '점검' ? '등록된 점검 공지가 아직 없어요. 점검이 있으면 시작·종료 시각과 함께 이곳에 올려요.' : '이 분류의 공지가 아직 없어요.') + '</p>';
       return '<div class="nt-filter" role="group" aria-label="공지 분류">' + chips + '</div><div class="nt-list">' + body + '</div>';
     }
@@ -7698,7 +7735,7 @@ window.NTE_MAINT = {
       var b = e.target && e.target.closest ? e.target.closest('[data-nc]') : null; if (!b) return;
       ntCat = b.getAttribute('data-nc') || ''; var box = $('nt-box'); if (box) box.innerHTML = ntHtml('', ntCat);
     });
-    window.NT_TEST = { ntArt: ntArt, upArt: upArt, upToc: upToc, upItems: upItems, upHtml: upHtml, upTxt: upTxt, upStatus: upStatus, upFind: upFind, upId: upId, ntHtml: ntHtml, ntMt: ntMt, ntMx: ntMx, dur: dur };   // 시험용
+    window.NT_TEST = { ntGroup: ntGroup, ntArt: ntArt, upArt: upArt, upToc: upToc, upItems: upItems, upHtml: upHtml, upTxt: upTxt, upStatus: upStatus, upFind: upFind, upId: upId, ntHtml: ntHtml, ntMt: ntMt, ntMx: ntMx, dur: dur };   // 시험용
   })();
   // ── 카탈로그 읽기 경계(정규화 · ID 인덱스 · 로딩 상태 · 리비전) ──
   // 정적 JSON(GitHub Pages)과 아티팩트 DB 는 읽는 방법만 다르고, 둘 다 여기를 지나 같은 모델이 돼요(contracts/catalog-read.md).

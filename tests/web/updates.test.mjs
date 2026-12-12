@@ -100,6 +100,7 @@ test('공지 자료: 번호·분류·날짜 모양, 최신 글이 위', () => {
     assert.ok((n.body || []).length || (n.list || []).length || (n.g || []).length, n.id + ' 본문');
     for (const g of n.g || []) assert.ok(g.s && g.l && g.l.length, n.id + ' 소제목 묶음');
     if (n.cat === '점검') assert.ok(n.mt && n.mt.from && n.mt.to, '점검 공지에는 시작·종료 시각이 있어야 해요');
+    if (n.time != null) assert.match(n.time, /^([01]\d|2[0-3]):[0-5]\d$/, n.id + ' 시각 모양');
   }
   for (let i = 1; i < list.length; i++) assert.ok(list[i - 1].date >= list[i].date, '최신순');
 });
@@ -121,6 +122,44 @@ test('공지 화면: 분류별 개수 · 첫 글 펼침 · 번호 주소는 그 
   const f = T.ntHtml('', '점검'); assert.equal((f.match(/<details/g) || []).length, 1); assert.match(f, /data-nc="점검" aria-pressed="true"/);
   const none = load({ NTE_NOTICES: [notices[1]] }).T.ntHtml('', '점검'); assert.match(none, /등록된 점검 공지가 아직 없어요/); assert.ok(!/<details/.test(none));
   assert.equal(T.dur('2026-12-13 03:00', '2026-12-13 03:45'), '45분'); assert.equal(T.dur('2026-12-13 05:00', '2026-12-13 03:00'), '');
+});
+
+test('공지 묶음: 같은 날 · 같은 분류 글은 한 글로 묶고 시각 순 소제목으로 나눠요(번호 주소는 그 소제목으로 열려요)', () => {
+  const N = [
+    { id: '9', date: '2026-12-13', time: '15:00', cat: '추가', title: '늦게 올린 글', list: ['<b>둘</b>'] },
+    { id: '8', date: '2026-12-13', time: '09:30', cat: '추가', title: '일찍 올린 글', body: ['첫째'] },
+    { id: '7', date: '2026-12-13', time: '12:00', cat: '개선', title: '개선 한 건', list: ['x'] },
+    { id: '6', date: '2026-12-13', time: '13:00', cat: '추가', title: '낮에 올린 글', g: [{ s: '소제목', l: ['y'] }] },
+    { id: '5', date: '2026-12-12', cat: '추가', title: '어제 글 하나', list: ['z'] },
+    { id: '4', date: '2026-12-12', cat: '안내', title: '안내 A', list: ['a'] }, { id: '3', date: '2026-12-12', cat: '안내', title: '안내 B', list: ['b'] }];
+  const { T } = load({ NTE_NOTICES: N }), h = T.ntHtml('', '');
+  assert.equal((h.match(/<details/g) || []).length, 4, '추가 셋 → 1, 개선 1, 어제 추가 1, 어제 안내 둘 → 1');
+  assert.match(h, /전체 <small>4<\/small>/); assert.match(h, /추가 <small>2<\/small>/); assert.match(h, /안내 <small>1<\/small>/, '분류별 개수는 묶은 글 기준');
+  assert.match(h, /12월 13일\(일\) 홈페이지 추가 사항 \(3건\)/); assert.match(h, /12월 12일\(토\) 홈페이지 안내 \(2건\)/); assert.ok(!/개선 사항 \(1건\)/.test(h), '한 건뿐이면 묶지 않고 원래 제목 그대로');
+  const at = id => h.indexOf('id="nt-' + id + '"');
+  assert.ok(at('8') > 0 && at('8') < at('6') && at('6') < at('9'), '이른 시각부터: 09:30 → 13:00 → 15:00');
+  assert.match(h, /<h4 class="nt-sh"><time datetime="2026-12-13T09:30">09:30<\/time><span>일찍 올린 글<\/span><\/h4><p>첫째<\/p>/);
+  assert.match(h, /<li>&lt;b&gt;둘&lt;\/b&gt;<\/li>/); assert.ok(!/<b>둘<\/b>/.test(h), '묶어도 이스케이프');
+  assert.match(h, /id="nt-7"/); assert.ok(!/<section class="nt-sub" id="nt-7"/.test(h), '한 건짜리 글은 소제목 없이 그대로');
+  assert.match(h, /<details class="nt-it c0" id="nt-g20261213-0" open>/, '맨 위 글(묶음)이 펼쳐짐');
+  const w = T.ntHtml('8', ''); assert.match(w, /id="nt-g20261213-0" open/, '묶음 안 글의 번호 주소 → 그 묶음이 펼쳐짐'); assert.ok(/id="nt-8"/.test(w));
+  const t = T.ntHtml('', '추가'); assert.equal((t.match(/<details/g) || []).length, 2);
+  // 시각이 하나라도 없으면 먼저 쓴 글(적힌 순서의 반대)부터
+  const g2 = T.ntGroup([{ id: 'b', date: '2026-12-01', cat: '추가', title: 'B' }, { id: 'a', date: '2026-12-01', cat: '추가', title: 'A', time: '08:00' }]);
+  assert.equal(g2.length, 1); assert.deepEqual(Array.from(g2[0].grp.map(x => x.id)), ['a', 'b']);
+  // 고정 글 · 점검 형식 글은 묶지 않아요
+  const mt = { from: '2026-12-01 04:00', to: '2026-12-01 07:00' };
+  const g3 = T.ntGroup([{ id: 'p1', date: '2026-12-01', cat: '안내', title: 'P1', pin: true, body: ['x'] }, { id: 'p2', date: '2026-12-01', cat: '안내', title: 'P2', pin: true, body: ['x'] }, { id: 'm1', date: '2026-12-01', cat: '점검', title: 'M1', mt }, { id: 'm2', date: '2026-12-01', cat: '점검', title: 'M2', mt }]);
+  assert.equal(g3.length, 4);
+});
+
+test('공지 자료: 같은 날 같은 분류 묶음에 들어갈 글에는 올린 시각이 다 적혀 있어요', () => {
+  const { T, win } = load(), by = {};
+  for (const n of win.NTE_NOTICES) if (!n.pin && !n.mt && !n.mx) (by[n.date + '|' + n.cat] = by[n.date + '|' + n.cat] || []).push(n);
+  const groups = Object.values(by).filter(a => a.length > 1);
+  assert.ok(groups.length >= 3, '실제 자료에도 묶이는 날이 있어요');
+  for (const a of groups) for (const n of a) assert.match(n.time || '', /^\d{2}:\d{2}$/, n.id + ' 은(는) 같은 날 같은 분류 글이 있어 시각이 필요해요');
+  const h = T.ntHtml('', ''); for (const n of win.NTE_NOTICES) assert.equal((h.match(new RegExp('id="nt-' + n.id + '"', 'g')) || []).length, 1, n.id + ' 은(는) 화면에 한 번만');
 });
 
 test('메뉴·화면 틀: 상단 메뉴와 사이트맵에 업데이트·공지, 화면 틀과 라우터 연결', () => {
