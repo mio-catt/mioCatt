@@ -37,6 +37,13 @@ nav a:hover { color: var(--accent); }
   nav .menu-btn .chev { display: none; }
   nav .has-menu { display: flex; align-items: flex-start; }
   nav .theme-btn { position: relative; top: -1px; }
+  nav > a, nav .menu-btn { white-space: nowrap; }
+}
+/* 메뉴가 10개(업데이트·공지 추가)라서 한 줄에 다 안 들어가는 중간 폭(801~1090px)에서는 로고 아래 줄로 내려 쓰기 */
+@media (min-width: 801px) and (max-width: 1090px) {
+  header.site { flex-wrap: wrap; row-gap: 8px; }
+  .site-name { white-space: nowrap; }
+  header.site nav { flex: 1 1 100%; flex-wrap: wrap; gap: 8px 20px; }
 }
 /* 다크/라이트 모드 버튼(상단 메뉴) */
 nav .theme-btn { padding: 0; font-size: .95rem; font-weight: 400; gap: 6px; color: var(--muted); background: none; border: 0; border-radius: 0; }

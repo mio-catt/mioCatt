@@ -6,7 +6,7 @@ import vm from 'node:vm';
 
 const src = readFileSync(new URL('../../apps/web/src/shared/route-names.js', import.meta.url), 'utf8');
 function load() { const ctx = {}; vm.createContext(ctx); vm.runInContext(src, ctx); return ctx; }
-const NAMES = { list: '캐릭터-목록', calendar: '버전-캘린더-일정', gallery: '갤러리', party: '파티-구성', naps: 'NAPS', play: '연주', pinkpus: '핑크퍼스' };
+const NAMES = { list: '캐릭터-목록', calendar: '버전-캘린더-일정', gallery: '갤러리', party: '파티-구성', naps: 'NAPS', play: '연주', pinkpus: '핑크퍼스', updates: '업데이트', notice: '공지' };
 
 test('안쪽 이름 → 한국어 주소 (글 번호는 -로 이어요)', () => {
   const g = load();
@@ -28,6 +28,8 @@ test('한국어 주소·인코딩된 주소·대소문자·예전 영문 주소�
   assert.equal(g.rtInner('#' + encodeURIComponent('연주-abc')), 'play-abc');
   assert.equal(g.rtInner('#핑크퍼스-Ab_1'), 'pinkpus-Ab_1', '글 번호의 대소문자는 그대로');
   assert.equal(g.rtInner('#party-12'), 'party-12', '예전 영문 글 번호 주소');
+  assert.equal(g.rtInner('#업데이트-1-6'), 'updates-1-6', '버전 주소'); assert.equal(g.rtInner('#공지-9'), 'notice-9', '공지 번호 주소');
+  assert.equal(g.rtHash('updates', '1-6'), '#업데이트-1-6'); assert.equal(g.rtHash('notice', '9'), '#공지-9');
 });
 
 test('화면 주소가 아니면 풀어 쓴 글자 그대로 (캐릭터 이름·알 수 없는 주소)', () => {
@@ -48,6 +50,7 @@ test('안쪽 이름 주소를 한국어 주소로: 화면 주소가 아니면 �
   assert.equal(g.rtOuter('party-12'), '#파티-구성-12');
   assert.equal(g.rtOuter('play-abc'), '#연주-abc');
   assert.equal(g.rtOuter('pinkpus-1'), '#핑크퍼스-1');
+  assert.equal(g.rtOuter('updates'), '#업데이트'); assert.equal(g.rtOuter('updates-1-6'), '#업데이트-1-6'); assert.equal(g.rtOuter('notice-9'), '#공지-9');
   for (const x of ['naps-1', 'gallery-2', 'list-3', 'home', '', '잔홍', 'character-p23', 'party-']) assert.equal(g.rtOuter(x), '', JSON.stringify(x));
   assert.equal(g.rtOuter(null), '');
 });

@@ -101,7 +101,7 @@
 .syn-emb { position: absolute; left: 3px; top: 3px; width: calc(100% - 6px); height: calc(100% - 6px); max-width: none; object-fit: contain; }
 /* 문양 그림이 없는 세트: 코인 그림(가장자리 여백이 커서 키우고, 그림 중심이 왼쪽 위로 6·2px 치우친 만큼 되돌려요) */
 .syn-cn { position: absolute; left: 50%; top: 50%; display: block; width: 128%; height: 128%; max-width: none; object-fit: contain; transform: translate(-47.7%, -49.2%); }
-/* 추천 콘솔 배치: 어두운 칸(콘솔 특성 카드와 같은 바탕) 안에 배치 보드 3~4개 — 필수 드라이브는 조합 시너지와 같은 금색, 그 외는 회청색, 장착 불가 칸은 흐린 ✕ */
+/* 추천 콘솔 배치: 어두운 칸(콘솔 특성 카드와 같은 바탕) 안에 배치 보드 3~4개 — 필수 드라이브는 조합 시너지와 같은 금색, 그 외는 회청색, 장착 불가 칸은 흐린 빈 칸(✕ 표시 없음) */
 .lay-box { padding: 12px; border-radius: 12px; background: #2a2b30; color: #fff; }
 .lay-grid { display: grid; gap: 14px 12px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .lay-grid.n1 { grid-template-columns: minmax(0, 220px); }
@@ -117,7 +117,6 @@
 .lay-bd .lp.r { fill: #f6c453; }
 .lay-bd .lp.o { fill: #7d8699; }
 .lay-bd .lp-x { fill: rgba(255, 255, 255, .06); }
-.lay-bd .lp-c { fill: none; stroke: rgba(255, 255, 255, .22); stroke-width: 1.4; stroke-linecap: round; }
 .lay-bn { margin: 6px 0 0; display: grid; gap: 1px; font-size: .78rem; line-height: 1.35; }
 .lay-bn b { font-weight: 800; color: #f6c453; word-break: keep-all; overflow-wrap: anywhere; }
 .lay-bn small { font-size: .68rem; color: #aab2c4; }

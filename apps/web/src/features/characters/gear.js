@@ -6,7 +6,7 @@
     ark: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="12" height="16" rx="2"/><path d="M9 21h10a1 1 0 0 0 1-1V8M9 7h4M9 11h4"/></svg>',
     console: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><rect x="8.500" y="5" width="7" height="7" rx="1"/><circle cx="12" cy="16.500" r="1.800"/></svg>'
   };
-  // 나무위키 기반 정리형: arkInfo = { items:[{tier,name,text}] }, consoleInfo = { trait, traitText, rows:[{label,value}], tips:[문단] }
+  // 정리형: arkInfo = { items:[{tier,name,text}] }, consoleInfo = { trait, traitText, rows:[{label,value}], tips:[문단] }
   var CGRID = {
     '메인 딜러': ['##.##', '#####', '#####', '.###.', '.###.'],
     '서브 딜러': ['.####', '#####', '###.#', '##..#', '####.'],
@@ -23,7 +23,7 @@
       }).join('') + '</span>';
     }).join('<span class="opt-s">/</span>');
   }
-  // 나무위키 「이환/콘솔」 배치 유형: 7×7 콘솔 칸(# = 드라이브 장착 가능)과 유형별 캐릭터. (엘림·레이븐·아카네 린은 나무위키 명단에 없어서, 12-09 운영자가 붙여 준 추천 배치 사진의 판 모양으로 3·3·4 유형에 넣었어요)
+  // 콘솔 배치 유형: 7×7 콘솔 칸(# = 드라이브 장착 가능)과 유형별 캐릭터. (엘림·레이븐·아카네 린은 기존 명단에 없어서, 12-09 운영자가 붙여 준 추천 배치 사진의 판 모양으로 3·3·4 유형에 넣었어요)
   var CTYPE = {
     1: { g: ['.......', '.##.##.', '.#####.', '.#####.', '..###..', '..###..', '.......'], n: ['사키리', '아들러', '하니엘', '호토리', '일로이', 'Exe'] },
     2: { g: ['.......', '..####.', '.#####.', '.###.#.', '.##..#.', '.####..', '.......'], n: ['민트', '백장', '스키아', '치즈', '카오스', '잔홍', '링코'] },
@@ -245,7 +245,7 @@
     var P = 22, G = 3.4, RR = 4, out = '', r, q, x, y, s = P - G, nr = L.pcs.filter(function (p) { return p.req; }).length;
     for (r = 0; r < L.R; r++) for (q = 0; q < L.C; q++) if (rows[r].charAt(q) === '.') {
       x = q * P + G / 2; y = r * P + G / 2;
-      out += '<rect class="lp-x" x="' + x + '" y="' + y + '" width="' + s + '" height="' + s + '" rx="' + RR + '"/><path class="lp-c" d="M' + (x + s * .32) + ' ' + (y + s * .32) + 'L' + (x + s * .68) + ' ' + (y + s * .68) + 'M' + (x + s * .68) + ' ' + (y + s * .32) + 'L' + (x + s * .32) + ' ' + (y + s * .68) + '"/>';
+      out += '<rect class="lp-x" x="' + x + '" y="' + y + '" width="' + s + '" height="' + s + '" rx="' + RR + '"/>';   // 장착 불가 칸은 흐린 빈 칸으로만 보여요(✕ 표시는 뺐어요)
     }
     L.pcs.forEach(function (p) { out += '<path class="lp ' + (p.req ? 'r' : 'o') + '" d="' + layPath(p.cells, P, G, RR) + '"/>'; });
     return '<svg class="lay-bd" viewBox="0 0 ' + (L.C * P) + ' ' + (L.R * P) + '" role="img" aria-label="필수 드라이브 ' + nr + '개 · 그 외 드라이브 ' + (L.pcs.length - nr) + '개">' + out + '</svg>';
