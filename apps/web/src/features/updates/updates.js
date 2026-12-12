@@ -82,8 +82,9 @@
           upArt(cur) +
           '<header class="up-head"><div class="up-num" aria-hidden="true">' + esc(cur.v) + '</div><div class="up-ttl"><h3 id="up-vt"><span class="sr-only">' + esc(cur.v) + ' 버전 </span>「' + esc(cur.title) + '」</h3>' +
           '<p class="up-dt"><span>중국 <b>' + esc(dotted(cur.cn)) + '</b></span><span>글로벌 <b>' + esc(dotted(cur.gl)) + '</b></span>' + (st.t ? '<span class="up-st ' + st.k + '">' + esc(st.t) + '</span>' : '') + '</p>' +
-          (vids ? '<p class="up-vids">' + vids + '</p>' : '') + '</div></header>' +
-          (cur.quote && cur.quote.length ? '<blockquote class="up-quote">' + cur.quote.map(function (q) { return '<p>' + esc(q) + '</p>'; }).join('') + '</blockquote>' : '') +
+          '</div></header>' +
+          (cur.quote && cur.quote.length ? '<div class="up-intro">' + cur.quote.map(function (q) { return '<p>' + esc(q) + '</p>'; }).join('') + '</div>' : '') +   // 버전 소개 문구: 제목·날짜 바로 아래
+          (vids ? '<p class="up-vids">' + vids + '</p>' : '') +
           (cur.note ? '<div class="up-nbox">' + upTxt(cur.note) + '</div>' : '') +
           '<p class="up-hello">안녕하세요. ' + esc(cur.v) + ' 버전 「' + esc(cur.title) + '」 업데이트 내용을 정리했어요.</p>' +
           upToc(cur.blocks, '#업데이트-' + upId(cur.v)) +
