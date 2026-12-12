@@ -274,6 +274,7 @@
 | `Ark` · `ArkType` | 아크 아이콘 · 아크 종류(고체·액체…) (페이지 안에 내장 → `assets/inline/`) | `<아크 이름>` · `<종류>` |
 | `BannerArk` · `BannerBg` · `BannerEvent` · `BannerHero` | 배너 배경·이벤트 그림 (`assets/inline/`) | `<이름>` |
 | `UpdateArt` · `NoticeArt` | 업데이트 버전 맨 위 그림 · 공지 분류별 배너 (`assets/inline/`) | `<버전 1-6>` · `<패치-노트>` |
+| `MaintArt` | 「점검 중」 화면의 마스코트(투명 배경 스티커 모양) (`assets/inline/`) | `<마스코트>` |
 | `SkinPrice` · `Dice` · `Avatar` | 스킨 가격 아이콘 · 주사위 · 공식 계정 프로필 (`assets/inline/`) | `<이름>` |
 | `Unused` | 어디에도 안 쓰는 남은 파일 | |
 

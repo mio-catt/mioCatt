@@ -1,12 +1,13 @@
 /* 정기 점검: 「점검 중」 화면(#mt-screen) · 점검 전 알림(#mt-bar). 동작은 maint.js */
 html.mt-on { overflow: hidden; }
 html.mt-on body > *:not(#mt-screen):not(#mt-bar):not(script):not(style) { visibility: hidden !important; }
-.mt-screen { position: fixed; inset: 0; z-index: 100000; display: grid; place-items: center; overflow-y: auto; box-sizing: border-box; text-align: center; color: var(--ink);
+.mt-screen { position: fixed; inset: 0; z-index: 100000; display: flex; overflow-y: auto; box-sizing: border-box; text-align: center; color: var(--ink);
   padding: max(20px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(20px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
   background: radial-gradient(ellipse 80% 60% at 50% 0%, color-mix(in srgb, var(--accent) 20%, var(--bg)), var(--bg) 70%); }
 .mt-screen[hidden] { display: none; }
-.mt-card { width: min(540px, 100%); box-sizing: border-box; padding: 34px 28px 28px; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); border-radius: 22px; background: color-mix(in srgb, var(--surface) 92%, transparent); box-shadow: 0 22px 60px rgba(0, 0, 0, .38); }
+.mt-card { margin: auto; width: min(540px, 100%); box-sizing: border-box; padding: 34px 28px 28px; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); border-radius: 22px; background: color-mix(in srgb, var(--surface) 92%, transparent); box-shadow: 0 22px 60px rgba(0, 0, 0, .38); }
 .mt-ic { display: inline-grid; place-items: center; width: 76px; height: 76px; margin-bottom: 14px; border-radius: 50%; color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface2)); border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.mt-art { display: block; width: min(210px, 56vw); height: auto; margin: -4px auto 12px; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .5)); }
 .mt-kick { margin: 0 0 6px; font-size: .78rem; font-weight: 800; letter-spacing: .12em; color: var(--accent); }
 .mt-h { margin: 0; font-size: clamp(1.25rem, 4.6vw, 1.7rem); line-height: 1.4; font-weight: 800; word-break: keep-all; text-wrap: balance; }
 .mt-sorry { margin: 10px 0 0; font-size: 1rem; color: var(--muted); }
@@ -35,10 +36,12 @@ html.mt-on body > *:not(#mt-screen):not(#mt-bar):not(script):not(style) { visibi
 .mt-bar-on { flex: none; font-size: .72rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
 .mt-bar-x { flex: none; font: inherit; font-size: .9rem; line-height: 1; padding: 5px 7px; border: 0; border-radius: 8px; cursor: pointer; color: var(--muted); background: transparent; }
 .mt-bar-x:hover, .mt-bar-x:focus-visible { color: var(--ink); background: var(--surface2); }
+@media (max-height: 860px) { .mt-art { width: min(160px, 44vw); margin-bottom: 8px; } }
 @media (max-width: 520px) {
-  .mt-card { padding: 28px 18px 22px; border-radius: 18px; }
+  .mt-card { padding: 24px 18px 22px; border-radius: 18px; }
+  .mt-art { width: min(160px, 44vw); }
   .mt-bar { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: start; }
   .mt-bar-n, .mt-bar-on { grid-column: 2 / 4; justify-self: start; }
   .mt-bar-x { grid-column: 3; grid-row: 1; }
 }
-@media (prefers-reduced-motion: no-preference) { .mt-card { animation: mt-in .35s ease-out both; } @keyframes mt-in { from { opacity: 0; transform: translateY(10px); } } }
+@media (prefers-reduced-motion: no-preference) { .mt-card { animation: mt-in .35s ease-out both; } @keyframes mt-in { from { opacity: 0; transform: translateY(10px); } } .mt-art { animation: mt-float 3.8s ease-in-out infinite; } @keyframes mt-float { 50% { transform: translateY(-6px); } } }

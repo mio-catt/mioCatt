@@ -1842,12 +1842,13 @@ input, select, textarea { font-size: max(16px, 1em); }
 /* 정기 점검: 「점검 중」 화면(#mt-screen) · 점검 전 알림(#mt-bar). 동작은 maint.js */
 html.mt-on { overflow: hidden; }
 html.mt-on body > *:not(#mt-screen):not(#mt-bar):not(script):not(style) { visibility: hidden !important; }
-.mt-screen { position: fixed; inset: 0; z-index: 100000; display: grid; place-items: center; overflow-y: auto; box-sizing: border-box; text-align: center; color: var(--ink);
+.mt-screen { position: fixed; inset: 0; z-index: 100000; display: flex; overflow-y: auto; box-sizing: border-box; text-align: center; color: var(--ink);
   padding: max(20px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(20px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
   background: radial-gradient(ellipse 80% 60% at 50% 0%, color-mix(in srgb, var(--accent) 20%, var(--bg)), var(--bg) 70%); }
 .mt-screen[hidden] { display: none; }
-.mt-card { width: min(540px, 100%); box-sizing: border-box; padding: 34px 28px 28px; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); border-radius: 22px; background: color-mix(in srgb, var(--surface) 92%, transparent); box-shadow: 0 22px 60px rgba(0, 0, 0, .38); }
+.mt-card { margin: auto; width: min(540px, 100%); box-sizing: border-box; padding: 34px 28px 28px; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); border-radius: 22px; background: color-mix(in srgb, var(--surface) 92%, transparent); box-shadow: 0 22px 60px rgba(0, 0, 0, .38); }
 .mt-ic { display: inline-grid; place-items: center; width: 76px; height: 76px; margin-bottom: 14px; border-radius: 50%; color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface2)); border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); }
+.mt-art { display: block; width: min(210px, 56vw); height: auto; margin: -4px auto 12px; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .5)); }
 .mt-kick { margin: 0 0 6px; font-size: .78rem; font-weight: 800; letter-spacing: .12em; color: var(--accent); }
 .mt-h { margin: 0; font-size: clamp(1.25rem, 4.6vw, 1.7rem); line-height: 1.4; font-weight: 800; word-break: keep-all; text-wrap: balance; }
 .mt-sorry { margin: 10px 0 0; font-size: 1rem; color: var(--muted); }
@@ -1876,13 +1877,15 @@ html.mt-on body > *:not(#mt-screen):not(#mt-bar):not(script):not(style) { visibi
 .mt-bar-on { flex: none; font-size: .72rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
 .mt-bar-x { flex: none; font: inherit; font-size: .9rem; line-height: 1; padding: 5px 7px; border: 0; border-radius: 8px; cursor: pointer; color: var(--muted); background: transparent; }
 .mt-bar-x:hover, .mt-bar-x:focus-visible { color: var(--ink); background: var(--surface2); }
+@media (max-height: 860px) { .mt-art { width: min(160px, 44vw); margin-bottom: 8px; } }
 @media (max-width: 520px) {
-  .mt-card { padding: 28px 18px 22px; border-radius: 18px; }
+  .mt-card { padding: 24px 18px 22px; border-radius: 18px; }
+  .mt-art { width: min(160px, 44vw); }
   .mt-bar { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: start; }
   .mt-bar-n, .mt-bar-on { grid-column: 2 / 4; justify-self: start; }
   .mt-bar-x { grid-column: 3; grid-row: 1; }
 }
-@media (prefers-reduced-motion: no-preference) { .mt-card { animation: mt-in .35s ease-out both; } @keyframes mt-in { from { opacity: 0; transform: translateY(10px); } } }
+@media (prefers-reduced-motion: no-preference) { .mt-card { animation: mt-in .35s ease-out both; } @keyframes mt-in { from { opacity: 0; transform: translateY(10px); } } .mt-art { animation: mt-float 3.8s ease-in-out infinite; } @keyframes mt-float { 50% { transform: translateY(-6px); } } }
 /* ===== 코멘트(후기·소감) ===== */
 .cmt .cm-note { margin: 0 0 10px; font-size: .84rem; line-height: 1.55; color: #566072; }
 .cmt .cm-note b { color: #2a2b30; }
@@ -7309,6 +7312,8 @@ window.NTE_NOTICES = [
     list: []
   }
 ];
+  // 「점검 중」 화면에 나오는 마스코트(투명 배경 스티커 모양, 520x597 webp). features/maintenance/maint.js 가 읽어요.
+  var MT_ART = "assets/inline/NTE_img_MaintArt_마스코트.webp";
 // 정기 점검 설정. 「점검 중」 화면 · 점검 전 알림 · 공지 자동 게시가 모두 이 파일을 읽어요. 시간은 전부 한국 시간(KST)이에요.
 //   first          이 달(YYYY-MM)부터 점검을 시작해요. 이전 달은 점검도 공지도 없어요.
 //   nth · weekday  매월 n번째 요일(weekday 0=일 … 6=토). 지금은 2번째 일요일
@@ -7421,7 +7426,7 @@ window.NTE_MAINT = {
       };
     }
     function doneNotice(o, c) {
-      var d = o.done || {}, rows = [{ t: moWd(o.start) + ' ' + kor(o.start) + ' ~ ' + rowEnd(o) + (o.doneEnd ? '(' + durTxt(o.doneEnd - o.start) + ')' : ''), d: o.doneEnd ? [] : ['정확한 종료 시각은 확인되는 대로 덧붙이겠습니다.'] }];
+      var d = o.done || {}, rows = [{ t: moWd(o.start) + ' ' + kor(o.start) + ' ~ ' + rowEnd(o) + (o.doneEnd ? '(' + durTxt(o.doneEnd - o.start) + ')' : ''), d: o.doneEnd ? [] : ['정확한 종료 시각은 확인되는 대로 추가로 알려드리겠습니다.'] }];
       if (d.l && d.l.length) rows.push({ t: '점검 결과', d: d.l });
       return {
         id: 'mt-' + o.ym + '-done', cat: '점검', date: o.date,
@@ -7451,6 +7456,10 @@ window.NTE_MAINT = {
     // ---------- 화면(방문자 브라우저에서만) ----------
     if (typeof document === 'undefined' || !document.body || !document.createElement) return;
     var scr = null, bar = null, fired = {}, ICON = '<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a1.9 1.9 0 0 0 2.7 2.7l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.4 2.4-2.1-.6-.6-2.1z"/></svg>';
+    function art() {   // 마스코트(shared/assets/maint-art.js 의 MT_ART). 없으면 렌치 아이콘
+      var src = typeof MT_ART !== 'undefined' ? MT_ART : '';
+      return typeof src === 'string' && /^(data:image\/webp;base64,|assets\/)/.test(src) ? '<img class="mt-art" src="' + x(src) + '" width="260" height="299" alt="" decoding="async">' : '<div class="mt-ic">' + ICON + '</div>';
+    }
     function leftTxt(ms) { var m = Math.max(1, Math.ceil(ms / 60000)), h = Math.floor(m / 60), r = m % 60; return ((h ? h + '시간 ' : '') + (r || !h ? r + '분' : '')).trim(); }
     function mk(tag, id, cls, html) { var e = document.createElement(tag); e.id = id; e.className = cls; e.innerHTML = html; return e; }
     function fake(kind, nowW, c) {   // 미리보기용: 이번 달(이미 지났으면 다음 달) 점검일을 본보기로
@@ -7466,7 +7475,7 @@ window.NTE_MAINT = {
         scr.addEventListener('click', function (e) { var b = e.target && e.target.closest ? e.target.closest('#mt-reload') : null; if (b) { try { location.reload(); } catch (err) {} } });
         document.body.appendChild(scr);
       }
-      scr.innerHTML = '<div class="mt-card"><div class="mt-ic">' + ICON + '</div><p class="mt-kick">정기 점검</p>' +
+      scr.innerHTML = '<div class="mt-card">' + art() + '<p class="mt-kick">정기 점검</p>' +
         '<h1 class="mt-h">현재 NTE World 홈페이지 점검 중입니다</h1><p class="mt-sorry">불편을 끼쳐드려 죄송합니다.</p>' +
         '<dl class="mt-info"><div><dt>점검 일시</dt><dd>' + x(ymdWd(o.start) + ' ' + span(o)) + (howLong(o) ? ' <small>(' + x(howLong(o)) + ')</small>' : '') + '</dd></div>' +
         '<div><dt>점검 내용</dt><dd><ul class="mt-chips">' + areas + '</ul></dd></div></dl>' +

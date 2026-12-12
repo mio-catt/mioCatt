@@ -77,7 +77,7 @@ test('점검 공지는 넥슨 공지처럼 짧아요: 인사 · 핵심 안내 ·
   assert.equal(m.rows[0].t, '1월 10일(일) 오전 4시 ~ 오전 7시 이내(약 2~3시간)'); assert.deepEqual(Array.from(m.rows[0].d), ['홈페이지 이용이 원활하지 않습니다.', '점검 항목: 기능·콘텐츠 · 속도·성능 · 모바일·검색 · 보안·개인정보']);
   assert.ok(m.after.some(t => /감사합니다/.test(t)));
   const done = T.notices(w(2027, 1, 10, 8))[0]; assert.equal(done.title, '1/10(일) 홈페이지 정기 점검 완료 안내');
-  assert.equal(done.mx.rows[0].t, '1월 10일(일) 오전 4시 ~ 오전 7시 이내'); assert.match(done.mx.rows[0].d[0], /덧붙이겠습니다/, '실제 종료 시각을 모를 땐 아는 척하지 않아요');
+  assert.equal(done.mx.rows[0].t, '1월 10일(일) 오전 4시 ~ 오전 7시 이내'); assert.match(done.mx.rows[0].d[0], /추가로 알려드리겠습니다/, '실제 종료 시각을 모를 땐 아는 척하지 않아요');
   // 실제 종료 시각·결과를 적으면 그대로 반영
   const real = load({ overrides: [{ date: '2027-01-10', note: '조금 늦게 시작해요', done: { to: '06:10', l: ['링크 점검 이상 없음'], n: ['※ 이상 없음'] } }] }).T;
   const r = real.notices(w(2027, 1, 10, 8)); assert.equal(r[0].mx.rows[0].t, '1월 10일(일) 오전 4시 ~ 오전 6시 10분(2시간 10분)'); assert.equal(r[0].mx.rows[0].d.length, 0);
@@ -112,10 +112,13 @@ test('배선: 설정·로직이 updates.js 보다 먼저 올라가고, 화면·�
   assert.ok(ix('../../content/maintenance/schedule.js') > 0 && ix('src/features/maintenance/maint.js') > ix('../../content/maintenance/schedule.js'));
   assert.ok(ix('src/features/maintenance/maint.js') < ix('src/features/updates/updates.js'), '공지가 그려질 때 점검 API 가 있어야 해요');
   assert.ok(ix('src/features/maintenance/maint.css') > 0);
+  assert.ok(ix('src/shared/assets/maint-art.js') > 0 && ix('src/shared/assets/maint-art.js') < ix('src/features/maintenance/maint.js'), '마스코트 그림(MT_ART)이 먼저');
+  assert.match(rd('apps/web/src/shared/assets/maint-art.js'), /^\s*\/\/[^\n]*\n\s*var MT_ART = "data:image\/webp;base64,[A-Za-z0-9+/=]{1000,}";\s*$/);
   const js = rd('apps/web/src/features/maintenance/maint.js'), css = rd('apps/web/src/features/maintenance/maint.css');
   assert.ok(js.includes('현재 NTE World 홈페이지 점검 중입니다') && js.includes('불편을 끼쳐드려 죄송합니다.'), '점검 화면 문구');
   for (const q of ['maint=preview', 'maint=alert', 'maint=off', 'mnow=']) assert.ok(js.includes(q), q);
   assert.ok(js.includes('role", \'alert\'') || js.includes("setAttribute('role', 'alert')"));
-  assert.ok(css.includes('html.mt-on') && css.includes('.mt-screen') && css.includes('.mt-bar'));
+  assert.ok(css.includes('html.mt-on') && css.includes('.mt-screen') && css.includes('.mt-bar') && css.includes('.mt-art'));
+  assert.ok(js.includes('MT_ART') && js.includes('class="mt-art"') && js.includes('alt=""'), '점검 화면에 마스코트(꾸밈 그림이라 alt 비움)');
   assert.ok(!/https?:\/\//.test(js + css), '바깥 주소 없음');
 });

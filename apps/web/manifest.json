@@ -99,6 +99,7 @@
   "src/features/media/gallery.js",
   "../../content/updates/versions.js",
   "../../content/notices/notices.js",
+  "src/shared/assets/maint-art.js",
   "../../content/maintenance/schedule.js",
   "src/features/maintenance/maint.js",
   "src/shared/assets/update-art.js",
