@@ -55,6 +55,8 @@
 .bn-arkb { background: linear-gradient(115deg, #0a2a6a 0%, #1b2f86 52%, #0a1230 100%); }
 .bn-arkb.bn-th-exe { background: linear-gradient(115deg, #06255e 0%, #1b3a9c 48%, #170f46 100%); }
 .bn-arkb.bn-th-chaos { background: linear-gradient(115deg, #1a2a6c 0%, #6a1f55 56%, #170d2e 100%); }
+.bn-arkb.bn-th-iroi { background: linear-gradient(115deg, #0b3b34 0%, #1f6b59 46%, #4d1634 100%); }
+.bn-arkb.bn-th-nisha { background: linear-gradient(115deg, #101a4f 0%, #3a2a8a 52%, #1a0d3a 100%); }
 .bn-arkw { position: absolute; right: 16px; top: 50%; width: 112px; height: 112px; margin-top: -60px; display: grid; place-items: center; z-index: -1; }
 .bn-arkw::before { content: ""; position: absolute; inset: -14%; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.34), rgba(160,200,255,.12) 55%, transparent 72%); }
 .bn-arkw::after { content: ""; position: absolute; inset: 6%; border-radius: 26px; border: 1px solid rgba(255,255,255,.28); transform: rotate(8deg); }

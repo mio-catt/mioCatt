@@ -100,7 +100,6 @@ h2 { font-size: 1.05rem; font-weight: 700; margin: 0 0 16px; padding-left: 12px;
 .mini.new { animation: pop 1s ease-out; }
 @keyframes pop { 0% { opacity: 0; transform: scale(.9); } 40% { box-shadow: 0 0 0 3px var(--accent), 0 0 28px var(--accent); } 100% { opacity: 1; transform: none; } }
 .art { aspect-ratio: 3 / 4; background: repeating-linear-gradient(135deg, #232326 0 18px, #1b1b1d 18px 36px); }
-.art.placeholder { display: grid; place-items: center; padding: 14px; color: #aeb5c7; text-align: center; font-size: .82rem; font-weight: 700; background: repeating-linear-gradient(135deg, #232326 0 18px, #1b1b1d 18px 36px); }
 .art img { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* 목록 카드: 전신 일러스트의 윗부분(상반신)을 비율 그대로 크게 보여줌 */
 .mini .art { overflow: hidden; }
@@ -1238,8 +1237,6 @@ input, select, textarea { font-size: max(16px, 1em); }
 .bn-slide .bn-dd.bn-today { background: linear-gradient(180deg, #ffeab0, #e9c27c); font-size: 1.02rem; letter-spacing: .01em; animation: bnRingG 1.8s ease-out infinite; }
 .bn-slide .bn-dd.bn-onair { display: inline-flex; align-items: center; gap: 8px; background: #e5202e; border-color: #ffc2bb; color: #fff; font-size: 1.02rem; letter-spacing: .1em; animation: bnRingR 1.4s ease-out infinite; }
 .bn-lamp { flex: none; width: 10px; height: 10px; border-radius: 50%; background: #fff; box-shadow: 0 0 8px 2px rgba(255,255,255,.8); animation: bnLamp 1s ease-in-out infinite; }
-.bn-slide .bn-dd.bn-vod { display: inline-flex; align-items: center; gap: 7px; background: rgba(14,20,40,.82); border-color: rgba(233,194,124,.75); color: #ffe3b0; }
-.bn-vod::before { content: ""; width: 0; height: 0; border-left: 8px solid #e9c27c; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
 .bn-cd { position: absolute; top: 46px; right: 12px; z-index: 1; padding: 2px 11px; border-radius: 999px; background: rgba(22,6,18,.7); border: 1px solid rgba(233,194,124,.65); color: #ffe9b8; font-size: .78rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; box-shadow: 0 2px 8px rgba(20,4,14,.4); }
 @media (min-width: 768px) { .bn-cd { top: 58px; right: 64px; font-size: .86rem; padding: 3px 14px; } }
 /* 시청 버튼 */
@@ -1456,6 +1453,8 @@ input, select, textarea { font-size: max(16px, 1em); }
 .bn-arkb { background: linear-gradient(115deg, #0a2a6a 0%, #1b2f86 52%, #0a1230 100%); }
 .bn-arkb.bn-th-exe { background: linear-gradient(115deg, #06255e 0%, #1b3a9c 48%, #170f46 100%); }
 .bn-arkb.bn-th-chaos { background: linear-gradient(115deg, #1a2a6c 0%, #6a1f55 56%, #170d2e 100%); }
+.bn-arkb.bn-th-iroi { background: linear-gradient(115deg, #0b3b34 0%, #1f6b59 46%, #4d1634 100%); }
+.bn-arkb.bn-th-nisha { background: linear-gradient(115deg, #101a4f 0%, #3a2a8a 52%, #1a0d3a 100%); }
 .bn-arkw { position: absolute; right: 16px; top: 50%; width: 112px; height: 112px; margin-top: -60px; display: grid; place-items: center; z-index: -1; }
 .bn-arkw::before { content: ""; position: absolute; inset: -14%; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.34), rgba(160,200,255,.12) 55%, transparent 72%); }
 .bn-arkw::after { content: ""; position: absolute; inset: 6%; border-radius: 26px; border: 1px solid rgba(255,255,255,.28); transform: rotate(8deg); }
@@ -3416,8 +3415,7 @@ body > #site-main { flex: 1 0 auto; }
     // 일반 캐릭터는 image(파일명 *_image), 제로처럼 목록/상세가 다른 경우는 listImage(*_listImage) / detailimagefh(*_detailimagefh)를 사용
     var src = card ? (c.listImage || c.image) : (c.detailimagefh || c.image);
     var ok = typeof src === 'string' && /^(\/_blob\/|assets\/|data:image\/)/.test(src), th = ok && card ? cardThumb(c, src) : '', dt = ok && !card ? detailThumb(c, src) : '';
-    var soon = c.version === '미출시' || /^2\./.test(String(c.version || ''));   // 아직 일러스트가 없는 예고 캐릭터(출시 버전 미정 · 2.n 에 나올 캐릭터)는 '이미지 준비 중'
-    return '<div class="art' + (th ? ' th' : '') + (!ok && soon ? ' placeholder' : '') + '"' + artStyle(c) + '>' + (ok ? '<img loading="lazy" decoding="async" src="' + esc(th || dt || src) + '" alt="' + esc(c.name) + '">' : soon ? '<span>이미지 준비 중</span>' : '') + '</div>';
+    return '<div class="art' + (th ? ' th' : '') + '"' + artStyle(c) + '>' + (ok ? '<img loading="lazy" decoding="async" src="' + esc(th || dt || src) + '" alt="' + esc(c.name) + '">' : '') + '</div>';
   }
   function nameHtml(c) { return c.name ? esc(c.name) : '<span class="ph"></span>'; }
   // 현재 진행 중인 버전(캘린더에서 시작일이 지난 가장 최근 버전)에 출시된 캐릭터에 New! 태그
@@ -3661,7 +3659,7 @@ function statIcHtml(label) {
       var t = esc(raw);
       var bond = v.bond === true || /인연/.test(String(v.acquire || ''));
       var acq = bond ? '' : String(v.acquire || ''), pr = bond ? '' : String(v.price || ''), ds = String(v.desc || '');
-      if (!img) return '<div class="mv sk" data-sg="' + (male ? 'm' : 'f') + '"' + (anyM && !male ? ' hidden' : '') + '><p class="vt">' + t + '</p><div class="vframe skf sk-placeholder" aria-label="' + t + '"><span>이미지 준비 중</span></div><div class="sk-cap">' + (bond ? '<span class="sk-bond">인연 Lv. 10 달성시 지급</span>' : acq ? '<span>' + esc(acq) + '</span>' : '') + '</div></div>';
+      if (!img) return '<div class="mv sk" data-sg="' + (male ? 'm' : 'f') + '"' + (anyM && !male ? ' hidden' : '') + '><p class="vt">' + t + '</p><div class="vframe skf sk-placeholder" aria-label="' + t + '"></div><div class="sk-cap">' + (bond ? '<span class="sk-bond">인연 Lv. 10 달성시 지급</span>' : acq ? '<span>' + esc(acq) + '</span>' : '') + '</div></div>';
       var dflt = !bond && acq === '기본'; if (dflt) pr = '';
       var prs = Array.isArray(v.prices) ? v.prices.filter(function (p) { return p && p.text; }) : [];
       var cap = dflt ? '<span class="sk-pr">기본</span>' : prs.length ? '<span class="sk-pr"><img class="pr-ic dice-ic" src="assets/inline/NTE_img_Dice_주사위.png" alt="">블라인드 천장 보상</span>' : bond ? '<span class="sk-bond">인연 Lv. 10 달성시 지급' + skIc('bond') + '</span>' : ((acq ? '<span>' + esc(acq) + '</span>' : '') + (pr ? '<span class="sk-pr">' + skPrice(acq, pr) + '</span>' : ''));
@@ -7958,11 +7956,14 @@ window.NTE_MAINT = {
   };
   function bnImg(u) { return typeof u === 'string' && /^(data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+|assets\/inline\/NTE_img_[A-Za-z]+_[0-9A-Za-z\uAC00-\uD7A3\u3131-\u318E-]+\.(webp|png|jpg)|https:\/\/[^\s"'<>]+)$/.test(u) ? u : ''; }
   // 픽업 배너 배경(공식 일러스트에서 캐릭터 부분만 잘라 사용): 이름 → { src, pos(세로 초점) }
-  var BN_ARK = {"점선 너머": "assets/inline/NTE_img_BannerArk_점선-너머.webp", "만인의 갈망": "assets/inline/NTE_img_BannerArk_만인의-갈망.webp"};
+  var BN_ARK = {"금기의 문": "assets/inline/NTE_img_BannerArk_금기의-문.webp", "점선 너머": "assets/inline/NTE_img_BannerArk_점선-너머.webp", "만인의 갈망": "assets/inline/NTE_img_BannerArk_만인의-갈망.webp"};
+  // 아직 그림이 공개되지 않은 전용 아크(예: 니샤의 E8=Q#)에 쓰는 「?」 자리표시 아이콘
+  var BN_ARK_NONE = "data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA1MTIgNTEyJz48ZyB0cmFuc2Zvcm09J3JvdGF0ZSgtOCAyNTYgMjU2KSc+PHJlY3QgeD0nMTIwJyB5PSc4Nicgd2lkdGg9JzI3MicgaGVpZ2h0PSczNDAnIHJ4PSczNCcgZmlsbD0ncmdiYSgyNTUsMjU1LDI1NSwuMTApJyBzdHJva2U9JyNmZmYnIHN0cm9rZS1vcGFjaXR5PScuOCcgc3Ryb2tlLXdpZHRoPScxNCcgc3Ryb2tlLWRhc2hhcnJheT0nMzYgMjYnLz48dGV4dCB4PScyNTYnIHk9JzMxOCcgZm9udC1zaXplPScyMzAnIGZvbnQtd2VpZ2h0PSc4MDAnIHRleHQtYW5jaG9yPSdtaWRkbGUnIGZpbGw9JyNmZmYnIGZpbGwtb3BhY2l0eT0nLjknIGZvbnQtZmFtaWx5PSdzYW5zLXNlcmlmJz4/PC90ZXh0PjwvZz48L3N2Zz4=";
   var BN_BG = {
     'Exe': { src: 'assets/inline/NTE_img_BannerBg_Exe.webp', pos: '50% 22%', arc: '암호키 특간', theme: 'bn-th-exe' },
     '카오스': { src: 'assets/inline/NTE_img_BannerBg_카오스.webp', pos: '50% 17%', arc: '사냥꾼 특간', theme: 'bn-th-chaos' },
-    '일로이': { src: 'assets/inline/NTE_img_BannerBg_일로이.webp', pos: '50% 28%' }
+    '일로이': { src: 'assets/inline/NTE_img_BannerBg_일로이.webp', pos: '50% 28%', arc: '꿈의 문 특간', theme: 'bn-th-iroi' },
+    '니샤': { arc: '종반 특간', theme: 'bn-th-nisha' }
   };
   // 소식 배너의 칸 이동 계산(DOM 없음: 입력 → 출력만).
   // 트랙은 [끝 복제][1..n][처음 복제] 라서 화면 위치(q)는 0=끝 복제, 1..n=진짜 칸, n+1=처음 복제예요.
@@ -7995,10 +7996,10 @@ window.NTE_MAINT = {
       CALD[v].ev.forEach(function (x) {
         var st = x[2], en = x[3]; if (bnD(en) < t || bnD(st) > t + 21) return;
         // 신규/복각은 '그 캐릭터가 처음 나온 버전(ch.version)이 이 일정의 버전(v)과 같은지'로 가려요(일로이 1.2 → 1.6 일정은 복각). 지금 기간 기준(isRerun)으로 가리면 아직 시작 안 한 일정이 전부 신규로 나와요.
-        if (x[0] === 'c') { var ch = bnFind(x[1]), rr = ch ? String(ch.version || '').trim() !== v : false; out.push({ k: 0, tag: rr ? '복각 캐릭터' : '신규 캐릭터', title: x[1].replace(/\s*\(.*$/, ''), sub: (ch ? ch.name : x[1].replace(/\s*\(.*$/, '')) + ' 픽업 · ' + v + ' 버전', when: bnWhen(st, en, t), href: ch ? charHash(ch) : rtHash('calendar'), art: ch, bg: ch && BN_BG[ch.name] ? BN_BG[ch.name] : null });
+        if (x[0] === 'c') { var ch = bnFind(x[1]), rr = ch ? String(ch.version || '').trim() !== v : false; out.push({ k: 0, tag: rr ? '복각 캐릭터' : '신규 캐릭터', title: x[1].replace(/\s*\(.*$/, ''), sub: (ch ? ch.name : x[1].replace(/\s*\(.*$/, '')) + ' 픽업 · ' + v + ' 버전', when: bnWhen(st, en, t), href: ch ? charHash(ch) : rtHash('calendar'), art: ch, bg: ch && BN_BG[ch.name] && BN_BG[ch.name].src ? BN_BG[ch.name] : null });
           // 전용 아크 특간 배너(별도): 캐릭터 전용 아크 아이콘을 크게
           if (ch && BN_BG[ch.name] && BN_BG[ch.name].arc) {
-            var own = ((ch.arkInfo && ch.arkInfo.items) || []).filter(function (a) { return a.own; })[0], ico = own ? (BN_ARK[own.name] || ARKI[own.name]) : '';
+            var own = ((ch.arkInfo && ch.arkInfo.items) || []).filter(function (a) { return a.own; })[0], ico = own ? (BN_ARK[own.name] || ARKI[own.name] || BN_ARK_NONE) : '';
             if (ico) out.push({ k: 0, tag: '전용 아크', title: BN_BG[ch.name].arc, sub: ch.name + ' 전용 아크 「' + own.name + '」 · ' + v + ' 버전', when: bnWhen(st, en, t), href: charHash(ch), arkIcon: ico, theme: BN_BG[ch.name].theme || '' });
           } }
         else if (x[0] === 'e' && bnD(st) <= t) { var left = bnD(en) - t, hot = left <= 5; out.push({ k: hot ? 0.5 : 2, hot: hot, left: left, evBg: BN_EVT[x[1]] || '', tag: hot ? '이벤트 종료 임박' : '진행 중 이벤트', title: x[1], sub: v + ' 버전 이벤트', when: bnWhen(st, en, t), href: rtHash('calendar') }); }
@@ -8114,7 +8115,7 @@ window.NTE_MAINT = {
   // 방송 배너 오른쪽 위 칩: 방송 중 ON AIR(깜빡이는 램프) · 당일 시각 + 남은 시간 · 종료 다시보기 · 그 외 D-n
   function bnChip(x) {
     if (x.ph === 'live') return '<span class="bn-dd bn-onair" aria-hidden="true"><i class="bn-lamp"></i>ON AIR</span>';
-    if (x.ph === 'ended') return '<span class="bn-dd bn-vod" aria-hidden="true">다시보기</span>';
+    if (x.ph === 'ended') return '';   // 종료 후엔 위쪽 칩 없이 아래 「다시보기」 버튼만 (같은 글을 두 번 띄우지 않아요)
     if (x.ph === 'today') return '<span class="bn-dd bn-today" aria-hidden="true">오늘 ' + esc(x.time) + '</span><span class="bn-cd" data-st="' + (+x.st || 0) + '" aria-hidden="true">' + esc(bnCount((+x.st || 0) - Date.now())) + '</span>';
     return '<span class="bn-dd" aria-hidden="true">' + esc(String(x.when).replace(/<[^>]+>/g, '')) + '</span>';
   }

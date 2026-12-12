@@ -19,10 +19,10 @@
       CALD[v].ev.forEach(function (x) {
         var st = x[2], en = x[3]; if (bnD(en) < t || bnD(st) > t + 21) return;
         // 신규/복각은 '그 캐릭터가 처음 나온 버전(ch.version)이 이 일정의 버전(v)과 같은지'로 가려요(일로이 1.2 → 1.6 일정은 복각). 지금 기간 기준(isRerun)으로 가리면 아직 시작 안 한 일정이 전부 신규로 나와요.
-        if (x[0] === 'c') { var ch = bnFind(x[1]), rr = ch ? String(ch.version || '').trim() !== v : false; out.push({ k: 0, tag: rr ? '복각 캐릭터' : '신규 캐릭터', title: x[1].replace(/\s*\(.*$/, ''), sub: (ch ? ch.name : x[1].replace(/\s*\(.*$/, '')) + ' 픽업 · ' + v + ' 버전', when: bnWhen(st, en, t), href: ch ? charHash(ch) : rtHash('calendar'), art: ch, bg: ch && BN_BG[ch.name] ? BN_BG[ch.name] : null });
+        if (x[0] === 'c') { var ch = bnFind(x[1]), rr = ch ? String(ch.version || '').trim() !== v : false; out.push({ k: 0, tag: rr ? '복각 캐릭터' : '신규 캐릭터', title: x[1].replace(/\s*\(.*$/, ''), sub: (ch ? ch.name : x[1].replace(/\s*\(.*$/, '')) + ' 픽업 · ' + v + ' 버전', when: bnWhen(st, en, t), href: ch ? charHash(ch) : rtHash('calendar'), art: ch, bg: ch && BN_BG[ch.name] && BN_BG[ch.name].src ? BN_BG[ch.name] : null });
           // 전용 아크 특간 배너(별도): 캐릭터 전용 아크 아이콘을 크게
           if (ch && BN_BG[ch.name] && BN_BG[ch.name].arc) {
-            var own = ((ch.arkInfo && ch.arkInfo.items) || []).filter(function (a) { return a.own; })[0], ico = own ? (BN_ARK[own.name] || ARKI[own.name]) : '';
+            var own = ((ch.arkInfo && ch.arkInfo.items) || []).filter(function (a) { return a.own; })[0], ico = own ? (BN_ARK[own.name] || ARKI[own.name] || BN_ARK_NONE) : '';
             if (ico) out.push({ k: 0, tag: '전용 아크', title: BN_BG[ch.name].arc, sub: ch.name + ' 전용 아크 「' + own.name + '」 · ' + v + ' 버전', when: bnWhen(st, en, t), href: charHash(ch), arkIcon: ico, theme: BN_BG[ch.name].theme || '' });
           } }
         else if (x[0] === 'e' && bnD(st) <= t) { var left = bnD(en) - t, hot = left <= 5; out.push({ k: hot ? 0.5 : 2, hot: hot, left: left, evBg: BN_EVT[x[1]] || '', tag: hot ? '이벤트 종료 임박' : '진행 중 이벤트', title: x[1], sub: v + ' 버전 이벤트', when: bnWhen(st, en, t), href: rtHash('calendar') }); }
@@ -138,7 +138,7 @@
   // 방송 배너 오른쪽 위 칩: 방송 중 ON AIR(깜빡이는 램프) · 당일 시각 + 남은 시간 · 종료 다시보기 · 그 외 D-n
   function bnChip(x) {
     if (x.ph === 'live') return '<span class="bn-dd bn-onair" aria-hidden="true"><i class="bn-lamp"></i>ON AIR</span>';
-    if (x.ph === 'ended') return '<span class="bn-dd bn-vod" aria-hidden="true">다시보기</span>';
+    if (x.ph === 'ended') return '';   // 종료 후엔 위쪽 칩 없이 아래 「다시보기」 버튼만 (같은 글을 두 번 띄우지 않아요)
     if (x.ph === 'today') return '<span class="bn-dd bn-today" aria-hidden="true">오늘 ' + esc(x.time) + '</span><span class="bn-cd" data-st="' + (+x.st || 0) + '" aria-hidden="true">' + esc(bnCount((+x.st || 0) - Date.now())) + '</span>';
     return '<span class="bn-dd" aria-hidden="true">' + esc(String(x.when).replace(/<[^>]+>/g, '')) + '</span>';
   }
