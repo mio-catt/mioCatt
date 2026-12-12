@@ -94,6 +94,13 @@
 .nt-bd { padding: 2px 16px 16px; border-top: 1px solid var(--line); font-size: .92rem; line-height: 1.65; }
 .nt-bd p { margin: 10px 0 0; } .nt-bd .up-grp { margin: 14px 0 0; } .nt-bd .up-ls { margin-top: 10px; } .nt-bd .up-grp .up-ls { margin-top: 0; }
 .nt-art { margin: 14px 0 0; max-width: 560px; line-height: 0; } .nt-art img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 5; border-radius: 10px; background: var(--surface2); }
+/* 점검 공지(넥슨 공지 형식): 핵심 안내·소제목·시간 줄은 강조색, 영향 줄은 한 단계 연하게 들여써요 */
+.nt-bd .nt-mx { margin: 14px 0 0; font-size: .94rem; line-height: 1.75; word-break: keep-all; overflow-wrap: anywhere; }
+.nt-ln { display: block; }
+.nt-key, .nt-sec, .nt-wt { color: color-mix(in srgb, #ff8a3d 78%, var(--ink)); }
+.nt-sec, .nt-wt { font-weight: 800; } .nt-key { font-weight: 700; }
+.nt-bd .nt-win { margin-top: 8px; } .nt-bd .nt-sec + .nt-win { margin-top: 6px; }
+.nt-wd { padding-left: 1.2em; color: color-mix(in srgb, #ff8a3d 58%, var(--ink)); }
 .nt-mt { margin: 12px 0 0; padding: 10px 14px; border-radius: 10px; background: var(--surface2); border-left: 3px solid #ff9b5e; display: grid; gap: 2px; }
 .nt-mt b { font-size: .78rem; color: #ff9b5e; } .nt-mt span { font-weight: 700; font-variant-numeric: tabular-nums; } .nt-mt small { font-weight: 500; color: var(--muted); } .nt-mt em { font-style: normal; color: var(--muted); font-size: .86rem; }
 .nt-none { padding: 24px 8px; text-align: center; color: var(--muted); }

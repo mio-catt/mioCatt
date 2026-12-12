@@ -103,12 +103,30 @@
 
     // ---------- 공지 ----------
     var CATS = ['추가', '개선', '점검', '안내'], ntCat = '';
-    function ntData() { return Array.isArray(window.NTE_NOTICES) ? window.NTE_NOTICES : []; }
+    function ntData() {   // 적어 둔 공지 + 정기 점검 자동 공지(예고·완료, features/maintenance/maint.js). 자동 글은 날짜에 맞는 자리에 끼워 넣어요(적어 둔 글의 순서는 그대로)
+      var base = Array.isArray(window.NTE_NOTICES) ? window.NTE_NOTICES : [], api = window.NTE_MAINT_API, auto = [], out, i, j, at;
+      try { auto = api && api.notices ? api.notices(api.clock()) : []; } catch (e) { auto = []; }
+      if (!auto.length) return base;
+      out = base.slice();
+      for (i = 0; i < auto.length; i++) { at = out.length; for (j = 0; j < out.length; j++) if (String(out[j].date) <= String(auto[i].date)) { at = j; break; } out.splice(at, 0, auto[i]); }
+      return out;
+    }
     function ntSorted(list) { return (list || ntData()).slice().sort(function (a, b) { return (b.pin ? 1 : 0) - (a.pin ? 1 : 0); }); }   // 고정 글만 위로(나머지는 적힌 순서 = 최신순)
     function ntMt(m) {
       if (!m || !parts(m.from) || !parts(m.to)) return '';
-      var same = String(m.from).slice(0, 10) === String(m.to).slice(0, 10), d = dur(m.from, m.to);
+      var same = String(m.from).slice(0, 10) === String(m.to).slice(0, 10), d = m.d || dur(m.from, m.to);
       return '<div class="nt-mt"><b>점검 시간</b><span>' + esc(moWd(m.from) + ' ' + hm(m.from) + ' ~ ' + (same ? '' : moWd(m.to) + ' ') + hm(m.to)) + ' <small>(한국 시간' + (d ? ' · ' + esc(d) : '') + ')</small></span>' + (m.note ? '<em>' + esc(m.note) + '</em>' : '') + '</div>';
+    }
+    // 점검 공지 형식(넥슨 공지처럼): 인사 → 강조색 핵심 안내(lead) → 양해 문단(sorry) → ▣ 소제목(sec) → 「- 시간」 + 「: 영향」(rows) → 마무리 문단(after)
+    function ntMx(m) {
+      if (!m || typeof m !== 'object') return '';
+      var L = function (a) { return (Array.isArray(a) ? a : a ? [a] : []).map(function (t) { return '<span class="nt-ln">' + esc(t) + '</span>'; }).join(''); };
+      var P = function (cls, a) { var h = L(a); return h ? '<p class="nt-mx' + (cls ? ' ' + cls : '') + '">' + h + '</p>' : ''; };
+      var rows = Array.isArray(m.rows) ? m.rows : [];
+      return P('', m.hello == null ? '안녕하세요, NTE World 방문자 여러분.' : m.hello) + P('nt-key', m.lead) + P('', m.sorry) +
+        (rows.length ? (m.sec ? P('nt-sec', '▣ ' + m.sec) : '') + rows.map(function (r) {
+          return '<p class="nt-mx nt-win"><span class="nt-ln nt-wt">- ' + esc(r && r.t) + '</span>' + (Array.isArray(r && r.d) ? r.d : []).map(function (d) { return '<span class="nt-ln nt-wd">: ' + esc(d) + '</span>'; }).join('') + '</p>';
+        }).join('') : '') + (Array.isArray(m.after) ? m.after : []).map(function (t) { return P('', t); }).join('');
     }
     var NT_ART_OF = { '추가': ['patch', '패치 노트'], '개선': ['patch', '패치 노트'], '점검': ['maint', '점검 안내'], '안내': ['notice', '공지'] };
     function ntArt(cat) {   // 분류에 맞는 배너: 추가·개선 → 패치 노트, 점검 → 점검 안내, 안내 → 공지 (이미지는 shared/assets/notice-art.js 의 NT_ART)
@@ -117,7 +135,7 @@
     }
     function ntOne(n, open) {
       var cat = CATS.indexOf(n.cat) >= 0 ? n.cat : '안내', body = (n.body || []).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join(''), ls = upItems(n.list) + (Array.isArray(n.g) ? n.g : []).map(function (g) { return upGrp(g, ''); }).join('') + upNotes(n.n);
-      return '<details class="nt-it c' + CATS.indexOf(cat) + '" id="nt-' + esc(n.id) + '"' + (open ? ' open' : '') + '><summary><span class="nt-cat">' + esc(cat) + '</span><b class="nt-ti">' + (n.pin ? '<span class="nt-pin">고정</span>' : '') + esc(n.title) + '</b><time datetime="' + esc(n.date) + '">' + esc(dotWd(n.date)) + (n.time ? ' ' + esc(n.time) : '') + '</time></summary><div class="nt-bd">' + ntArt(cat) + ntMt(n.mt) + body + ls + '</div></details>';
+      return '<details class="nt-it c' + CATS.indexOf(cat) + '" id="nt-' + esc(n.id) + '"' + (open ? ' open' : '') + '><summary><span class="nt-cat">' + esc(cat) + '</span><b class="nt-ti">' + (n.pin ? '<span class="nt-pin">고정</span>' : '') + esc(n.title) + '</b><time datetime="' + esc(n.date) + '">' + esc(dotWd(n.date)) + (n.time ? ' ' + esc(n.time) : '') + '</time></summary><div class="nt-bd">' + ntArt(cat) + ntMt(n.mt) + ntMx(n.mx) + body + ls + '</div></details>';
     }
     function ntHtml(id, cat) {
       var all = ntSorted(), hit = cat ? all.filter(function (n) { return n.cat === cat; }) : all;
@@ -140,5 +158,5 @@
       var b = e.target && e.target.closest ? e.target.closest('[data-nc]') : null; if (!b) return;
       ntCat = b.getAttribute('data-nc') || ''; var box = $('nt-box'); if (box) box.innerHTML = ntHtml('', ntCat);
     });
-    window.NT_TEST = { ntArt: ntArt, upArt: upArt, upToc: upToc, upItems: upItems, upHtml: upHtml, upTxt: upTxt, upStatus: upStatus, upFind: upFind, upId: upId, ntHtml: ntHtml, ntMt: ntMt, dur: dur };   // 시험용
+    window.NT_TEST = { ntArt: ntArt, upArt: upArt, upToc: upToc, upItems: upItems, upHtml: upHtml, upTxt: upTxt, upStatus: upStatus, upFind: upFind, upId: upId, ntHtml: ntHtml, ntMt: ntMt, ntMx: ntMx, dur: dur };   // 시험용
   })();
