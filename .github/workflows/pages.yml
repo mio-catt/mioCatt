@@ -1,11 +1,11 @@
 name: Publish site root
 
 on:
-  # 푸시마다 올려요(어떤 파일이 바뀌었든). 저장소 Settings → Pages → Source 가 아직 'Deploy from a branch'면 GitHub 이 푸시마다
-  # 예전 방식 배포('pages build and deployment')를 같이 돌리는데, 그 배포는 저장소 맨 위 index.html(→ character-site/ 이동 안내)을
-  # 올리고 이 배포보다 늦게 끝나서 주소가 https://nteworld.cloud/character-site/ 로 되살아났어요(2번 모두 14~17초 차이).
-  # 그래서 아래 '예전 방식 배포가 끝나길 기다리기' 단계가 그 배포를 기다렸다가 맨 마지막에 올려요.
-  # (Source 를 'GitHub Actions' 로 바꾸면 예전 방식 배포가 안 생기고, 기다림 없이 바로 올라가요.)
+  # 푸시마다 올려요(어떤 파일이 바뀌었든). 저장소 Settings → Pages → Source 는 2026-12-13 에 'GitHub Actions' 로 바꿨어요.
+  # 예전 'Deploy from a branch' 일 때는 GitHub 이 푸시마다 예전 방식 배포('pages build and deployment')를 같이 돌렸고,
+  # 그 배포가 저장소 맨 위 index.html(→ character-site/ 이동 안내)을 올리고 이 배포보다 늦게 끝나서 주소가
+  # https://nteworld.cloud/character-site/ 로 되살아났어요. 지금은 그 배포가 안 생기니 아래 '예전 방식 배포가 끝나길 기다리기'는
+  # 45초 뒤 바로 넘어가요. Source 가 다시 'Deploy from a branch' 로 돌아가도 그 단계가 막아 주니 지우지 마세요.
   push:
     branches: [main]
   # 봇(GITHUB_TOKEN)의 푸시는 다른 워크플로를 깨우지 않아서, 봇 워크플로가 푸시 뒤에 이 배포를 직접 실행해요(sync-youtube·catalog-build).
