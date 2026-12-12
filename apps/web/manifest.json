@@ -98,6 +98,8 @@
   "src/features/media/gallery.js",
   "../../content/updates/versions.js",
   "../../content/notices/notices.js",
+  "src/shared/assets/update-art.js",
+  "src/shared/assets/notice-art.js",
   "src/features/updates/updates.js",
   "src/features/characters/repository.js",
   "src/app/router-data.js",

@@ -1,6 +1,6 @@
   // ===== 업데이트(#업데이트 · #업데이트-1-6) · 공지(#공지 · #공지-9) 화면 =====
   // 자료는 content/updates/versions.js(window.NTE_UPDATES) · content/notices/notices.js(window.NTE_NOTICES) 에 있고, 여기서는 그려 주기만 해요.
-  // 글자는 모두 esc()를 거치고, 바깥 링크는 유튜브 영상 주소(youtu.be/<11글자>)만 만들어요. 업데이트 내역은 줄글(문단) 위주이고 표는 대응 관계가 있는 곳에만 써요.
+  // 글자는 모두 esc()를 거치고, 바깥 링크는 유튜브 영상 주소(youtu.be/<11글자>)만 만들어요. 업데이트·공지 글은 목차(■ 섹션 / - 소제목) · 섹션 제목 띠 · "- 항목" 리스트 · 주황색 ※ 안내 · (짝이 있는 자료만) 표 순서로 그려요.
   (function () {
     var WD = '일월화수목금토';
     function p2(n) { return n < 10 ? '0' + n : String(n); }
@@ -35,8 +35,39 @@
         t.rows.map(function (r) { return '<tr>' + r.map(function (c, i) { return i === 0 ? '<th scope="row">' + upTxt(c) + '</th>' : '<td data-l="' + esc(t.head[i] || '') + '">' + upCell(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
     }
     function upParas(a) { return (Array.isArray(a) ? a : []).map(function (x) { return '<p>' + upTxt(x) + '</p>'; }).join(''); }
-    function upBlk(b) {
-      return '<section class="up-blk' + (b.soon ? ' soon' : '') + '"><h4>' + esc(b.h) + '</h4>' + upParas(b.p) + upTable(b.t) + upParas(b.after) + '</section>';
+    // "- 항목" 리스트(항목 안에 { x, l:[…] } 를 넣으면 "· 하위 항목"이 붙어요)
+    function upItems(l) {
+      var a = (Array.isArray(l) ? l : []).map(function (it) {
+        if (it && typeof it === 'object') {
+          var sub = Array.isArray(it.l) && it.l.length ? '<ul>' + it.l.map(function (x) { return '<li>' + upTxt(x) + '</li>'; }).join('') + '</ul>' : '';
+          return '<li>' + upTxt(it.x) + sub + '</li>';
+        }
+        return '<li>' + upTxt(it) + '</li>';
+      });
+      return a.length ? '<ul class="up-ls">' + a.join('') + '</ul>' : '';
+    }
+    function upNotes(n) { return (Array.isArray(n) ? n : []).map(function (x) { return '<p class="up-note">※ ' + upTxt(x) + '</p>'; }).join(''); }   // 주황색 ※ 안내문
+    function upGrp(g, id) {   // "■ 소제목" + 리스트 · 표 · ※ 안내
+      var one = g.s && Array.isArray(g.l) && g.l.length === 1 && typeof g.l[0] === 'string' && g.l[0].length <= 30 && !g.p && !g.t && !g.n;   // 항목이 하나뿐이면 소제목 옆에 한 줄로
+      return '<div class="up-grp' + (one ? ' one' : '') + '"' + (id ? ' id="' + id + '"' : '') + '>' + (g.s ? '<h5>' + esc(g.s) + '</h5>' : '') + upParas(g.p) + upItems(g.l) + upTable(g.t) + upNotes(g.n) + '</div>';
+    }
+    function upBlk(b, i) {
+      var id = 'up-s' + (i + 1), gs = (Array.isArray(b.g) ? b.g : []).map(function (g, j) { return upGrp(g, id + '-g' + (j + 1)); }).join('');
+      return '<section class="up-blk' + (b.soon ? ' soon' : '') + '" id="' + id + '"><h4><span>' + esc(b.h) + '</span><button type="button" class="up-top" data-to="up-toc" aria-label="목차로 이동">목차</button></h4>' +
+        upParas(b.p) + upItems(b.l) + gs + upTable(b.t) + upParas(b.after) + upNotes(b.n) + '</section>';
+    }
+    // 목차: "■ 섹션" 아래 소제목이 둘 이상이면 "- 소제목"을 달아요. 누르면 그 자리로 부드럽게 이동(주소는 그대로).
+    function upToc(blocks, href) {
+      var li = (blocks || []).map(function (b, i) {
+        var id = 'up-s' + (i + 1), g = Array.isArray(b.g) ? b.g : [];
+        var sub = g.length > 1 ? '<ul>' + g.map(function (x, j) { return x && x.s ? '<li><a href="' + href + '" data-to="' + id + '-g' + (j + 1) + '">' + esc(x.s) + '</a></li>' : ''; }).join('') + '</ul>' : '';
+        return '<li><a href="' + href + '" data-to="' + id + '">' + esc(b.h) + '</a>' + sub + '</li>';
+      }).join('');
+      return '<div class="up-toc" id="up-toc" role="navigation" aria-label="목차"><h4>목차</h4><ul class="up-tl">' + li + '</ul></div>';
+    }
+    function upArt(v) {   // 버전 맨 위 키 비주얼(없는 버전은 그리지 않아요). 이미지는 apps/web/src/shared/assets/update-art.js 의 UP_ART
+      var src = typeof UP_ART !== 'undefined' && UP_ART ? UP_ART[v && v.v] : '';
+      return typeof src === 'string' && /^(data:image\/(webp|png|jpeg);base64,|assets\/)/.test(src) ? '<figure class="up-art"><img src="' + esc(src) + '" width="1280" height="720" alt="' + esc(v.v) + ' 버전 「' + esc(v.title) + '」 키 비주얼" decoding="async"></figure>' : '';
     }
     function upHtml(id, now) {
       var list = upData(); if (!list.length) return '<p class="count">등록된 업데이트가 아직 없어요.</p>';
@@ -48,14 +79,26 @@
       var vids = (cur.vids || []).map(ytLink).join('');
       return '<div class="up-tabs" role="group" aria-label="버전 선택">' + tabs + '</div>' +
         '<article class="up-ver" aria-labelledby="up-vt">' +
+          upArt(cur) +
           '<header class="up-head"><div class="up-num" aria-hidden="true">' + esc(cur.v) + '</div><div class="up-ttl"><h3 id="up-vt"><span class="sr-only">' + esc(cur.v) + ' 버전 </span>「' + esc(cur.title) + '」</h3>' +
           '<p class="up-dt"><span>중국 <b>' + esc(dotted(cur.cn)) + '</b></span><span>글로벌 <b>' + esc(dotted(cur.gl)) + '</b></span>' + (st.t ? '<span class="up-st ' + st.k + '">' + esc(st.t) + '</span>' : '') + '</p>' +
           (vids ? '<p class="up-vids">' + vids + '</p>' : '') + '</div></header>' +
           (cur.quote && cur.quote.length ? '<blockquote class="up-quote">' + cur.quote.map(function (q) { return '<p>' + esc(q) + '</p>'; }).join('') + '</blockquote>' : '') +
+          (cur.note ? '<div class="up-nbox">' + upTxt(cur.note) + '</div>' : '') +
+          '<p class="up-hello">안녕하세요. ' + esc(cur.v) + ' 버전 「' + esc(cur.title) + '」 업데이트 내용을 정리했어요.</p>' +
+          upToc(cur.blocks, '#업데이트-' + upId(cur.v)) +
           '<div class="up-body">' + (cur.blocks || []).map(upBlk).join('') + '</div>' +
         '</article>';
     }
     window.upRender = function (id) { var b = $('up-box'); if (b) b.innerHTML = upHtml(id); };
+    if ($('up-box')) $('up-box').addEventListener('click', function (e) {   // 목차·「목차」 버튼: 같은 화면 안에서 해당 자리로 이동
+      var a = e.target && e.target.closest ? e.target.closest('[data-to]') : null; if (!a) return;
+      var el = document.getElementById(a.getAttribute('data-to')); if (!el) return;
+      e.preventDefault();
+      var rm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      try { el.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' }); } catch (err) { el.scrollIntoView(); }
+      try { el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); } catch (err) {}
+    });
 
     // ---------- 공지 ----------
     var CATS = ['추가', '개선', '점검', '안내'], ntCat = '';
@@ -66,9 +109,14 @@
       var same = String(m.from).slice(0, 10) === String(m.to).slice(0, 10), d = dur(m.from, m.to);
       return '<div class="nt-mt"><b>점검 시간</b><span>' + esc(moWd(m.from) + ' ' + hm(m.from) + ' ~ ' + (same ? '' : moWd(m.to) + ' ') + hm(m.to)) + ' <small>(한국 시간' + (d ? ' · ' + esc(d) : '') + ')</small></span>' + (m.note ? '<em>' + esc(m.note) + '</em>' : '') + '</div>';
     }
+    var NT_ART_OF = { '추가': ['patch', '패치 노트'], '개선': ['patch', '패치 노트'], '점검': ['maint', '점검 안내'], '안내': ['notice', '공지'] };
+    function ntArt(cat) {   // 분류에 맞는 배너: 추가·개선 → 패치 노트, 점검 → 점검 안내, 안내 → 공지 (이미지는 shared/assets/notice-art.js 의 NT_ART)
+      var k = NT_ART_OF[cat], src = k && typeof NT_ART !== 'undefined' && NT_ART ? NT_ART[k[0]] : '';
+      return typeof src === 'string' && /^(data:image\/(webp|png|jpeg);base64,|assets\/)/.test(src) ? '<figure class="nt-art"><img src="' + esc(src) + '" width="1280" height="400" alt="' + esc(k[1]) + '" loading="lazy" decoding="async"></figure>' : '';
+    }
     function ntOne(n, open) {
-      var cat = CATS.indexOf(n.cat) >= 0 ? n.cat : '안내', body = (n.body || []).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join(''), ls = (n.list || []).length ? '<ul>' + n.list.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '';
-      return '<details class="nt-it c' + CATS.indexOf(cat) + '" id="nt-' + esc(n.id) + '"' + (open ? ' open' : '') + '><summary><span class="nt-cat">' + esc(cat) + '</span><b class="nt-ti">' + (n.pin ? '<span class="nt-pin">고정</span>' : '') + esc(n.title) + '</b><time datetime="' + esc(n.date) + '">' + esc(dotWd(n.date)) + (n.time ? ' ' + esc(n.time) : '') + '</time></summary><div class="nt-bd">' + ntMt(n.mt) + body + ls + '</div></details>';
+      var cat = CATS.indexOf(n.cat) >= 0 ? n.cat : '안내', body = (n.body || []).map(function (t) { return '<p>' + esc(t) + '</p>'; }).join(''), ls = upItems(n.list) + (Array.isArray(n.g) ? n.g : []).map(function (g) { return upGrp(g, ''); }).join('') + upNotes(n.n);
+      return '<details class="nt-it c' + CATS.indexOf(cat) + '" id="nt-' + esc(n.id) + '"' + (open ? ' open' : '') + '><summary><span class="nt-cat">' + esc(cat) + '</span><b class="nt-ti">' + (n.pin ? '<span class="nt-pin">고정</span>' : '') + esc(n.title) + '</b><time datetime="' + esc(n.date) + '">' + esc(dotWd(n.date)) + (n.time ? ' ' + esc(n.time) : '') + '</time></summary><div class="nt-bd">' + ntArt(cat) + ntMt(n.mt) + body + ls + '</div></details>';
     }
     function ntHtml(id, cat) {
       var all = ntSorted(), hit = cat ? all.filter(function (n) { return n.cat === cat; }) : all;
@@ -91,5 +139,5 @@
       var b = e.target && e.target.closest ? e.target.closest('[data-nc]') : null; if (!b) return;
       ntCat = b.getAttribute('data-nc') || ''; var box = $('nt-box'); if (box) box.innerHTML = ntHtml('', ntCat);
     });
-    window.NT_TEST = { upHtml: upHtml, upTxt: upTxt, upStatus: upStatus, upFind: upFind, upId: upId, ntHtml: ntHtml, ntMt: ntMt, dur: dur };   // 시험용
+    window.NT_TEST = { ntArt: ntArt, upArt: upArt, upToc: upToc, upItems: upItems, upHtml: upHtml, upTxt: upTxt, upStatus: upStatus, upFind: upFind, upId: upId, ntHtml: ntHtml, ntMt: ntMt, dur: dur };   // 시험용
   })();
