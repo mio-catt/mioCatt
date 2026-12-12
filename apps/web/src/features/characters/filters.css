@@ -30,5 +30,10 @@ body.dim::after { content: ""; position: fixed; inset: 0; background: rgba(2, 5,
 body.dim #filters { position: relative; z-index: 35; }
 .col.open > .level { position: absolute; top: 100%; left: 0; right: 0; margin-top: 6px; z-index: 40; padding: 10px; background: var(--surface);
   border: 1px solid var(--line); border-top: 1px solid var(--line); max-height: 60vh; overflow-y: auto; scrollbar-width: thin; box-shadow: 0 18px 44px rgba(0, 0, 0, .6); }
-
-
+/* 목록 정렬: 총 N명 · 정렬(출시순 | 출시 역순) */
+.count-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 14px; margin: -8px 0 16px; }
+.count-row .count { margin: 0; }
+.sort-row { display: flex; align-items: center; gap: 6px; }
+.sort-row .sort-lb { margin-right: 4px; color: var(--muted); font-size: .82rem; }
+.sort-row .chip { font-size: .82rem; padding: 6px 18px; }
+@media (max-width: 720px) { .count-row { margin: -4px 0 10px; } .sort-row .chip { padding: 6px 14px; } }

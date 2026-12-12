@@ -9,7 +9,10 @@
     </div>
 
     <h2 id="list-title">캐릭터 목록</h2>
-    <p class="count" id="count"></p>
+    <div class="count-row">
+      <p class="count" id="count"></p>
+      <div class="sort-row" id="list-sort" role="group" aria-label="정렬"><span class="sort-lb">정렬</span><button type="button" class="chip" data-rev="0" aria-pressed="true">출시순</button><button type="button" class="chip" data-rev="1" aria-pressed="false">출시 역순</button></div>
+    </div>
     <div class="grid" id="grid"></div>
   </section>
 
@@ -45,7 +48,10 @@
 
   <section id="detail-view" aria-label="캐릭터 상세" hidden>
     <div class="detail-wrap">
-      <a class="back" href="#캐릭터-목록">← 캐릭터 목록</a>
+      <div class="detail-top">
+        <a class="back" href="#캐릭터-목록">← 캐릭터 목록</a>
+        <button type="button" class="cm-jump" id="cm-jump" aria-label="후기·코멘트 남기는 곳(맨 아래)으로 이동" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>후기 남기기</span><b id="cm-jump-n" class="cm-jn"></b></button>
+      </div>
       <p class="detail-msg" id="detail-msg"></p>
       <article class="infobox" id="infobox" hidden></article>
       <section class="media" id="elemap" aria-label="속성" hidden></section>

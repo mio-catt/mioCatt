@@ -25,6 +25,8 @@ GitHub Pages는 처음 한 번만 저장소 **Settings → Pages → Build and d
 
 주소가 `https://nteworld.cloud/character-site/` 로 나온다면 Source 가 아직 **Deploy from a branch** 인 거예요 — 푸시마다 예전 방식 배포(`pages build and deployment`)가 저장소 맨 위 `index.html`(→ `character-site/` 이동 안내)을 사이트에 덮어써요. 근본 해결은 Source 를 **GitHub Actions** 로 바꾸는 것(바꾸면 Actions 탭에 `pages build and deployment` 실행이 더 안 생겨요)이고, 바꾸기 전에도 `pages.yml` 이 푸시마다 그 배포가 끝나길 기다렸다가 맨 마지막에 올려서 `/` 가 남게 해요(봇 워크플로 `sync-youtube`·`catalog-build` 도 푸시 뒤에 `pages.yml` 을 직접 실행해요).
 
+`character-site/index.html` 은 빌드가 만드는 파일이라 직접 고치면 다음 빌드에서 사라져요. 구글 태그 매니저(분석) 코드는 `apps/web/src/app/head-analytics.html` 에 있고, 빌드가 Pages 용 `index.html` 의 `<head>` 맨 앞에만 넣어요(Claude 아티팩트 `dist/artifact.html` 에는 안 들어가요). 코드를 바꾸려면 이 파일을 고치고 다시 빌드하세요.
+
 새 캐릭터 일러스트를 넣거나 카드 확대·위치(`cardZoom`·`cardX`·`cardY`)를 고쳤을 때는 `python3 tools/deploy/make_card_thumbs.py make` 로 목록 카드·파티 아바타용 작은 그림(전송량 절약)을 다시 만들어요. 아티팩트에 올려 받은 id 를 `apply` 로 넣는 순서는 도구 맨 위 설명에 있어요. 안 만들어도 화면은 원본 그림으로 정상 동작하지만(자동 복귀), `tests/web/card-thumbs.test.mjs` 가 빠진 것을 알려 줘요.
 
 콘솔 칸의 **추천 콘솔 배치**(`apps/web/src/features/characters/console-layouts.js`)는 사진·계산으로 만든 표라서 손으로 고치지 않고 `python3 tools/deploy/make_console_layouts.py` 로 다시 만들어요(자세히는 docs/data-model.md 「추천 콘솔 배치」). 캐릭터 문서(`consoleInfo.sets[].layouts`)에 직접 적은 배치가 있으면 그게 우선이에요.

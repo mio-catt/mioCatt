@@ -1,6 +1,7 @@
 {
  "output": "character-site/index.html",
  "singleOutput": "dist/artifact.html",
+ "siteHead": "src/app/head-analytics.html",
  "splitAssets": {
     "names": "apps/web/inline-names.json", "dir": "character-site/assets/inline", "urlPrefix": "assets/inline/", "minBytes": 3000 },
  "parts": [

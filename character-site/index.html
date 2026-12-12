@@ -149,8 +149,13 @@ body.dim::after { content: ""; position: fixed; inset: 0; background: rgba(2, 5,
 body.dim #filters { position: relative; z-index: 35; }
 .col.open > .level { position: absolute; top: 100%; left: 0; right: 0; margin-top: 6px; z-index: 40; padding: 10px; background: var(--surface);
   border: 1px solid var(--line); border-top: 1px solid var(--line); max-height: 60vh; overflow-y: auto; scrollbar-width: thin; box-shadow: 0 18px 44px rgba(0, 0, 0, .6); }
-
-
+/* 목록 정렬: 총 N명 · 정렬(출시순 | 출시 역순) */
+.count-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 14px; margin: -8px 0 16px; }
+.count-row .count { margin: 0; }
+.sort-row { display: flex; align-items: center; gap: 6px; }
+.sort-row .sort-lb { margin-right: 4px; color: var(--muted); font-size: .82rem; }
+.sort-row .chip { font-size: .82rem; padding: 6px 18px; }
+@media (max-width: 720px) { .count-row { margin: -4px 0 10px; } .sort-row .chip { padding: 6px 14px; } }
 /* 버전 캘린더 */
 .cal-vers { margin: 0 0 16px; display: flex; flex-direction: column; gap: 8px; }
 .cal-vrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
@@ -590,7 +595,7 @@ button.sk-cl:focus-visible { outline: 2px solid #1f8fb0; outline-offset: 2px; }
 @media (min-width: 1000px) {
   /* 데스크톱: 상세 화면을 2열로 나란히 배치 (모바일은 기존 1열 유지) */
   .detail-wrap { max-width: 1040px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
-  .detail-wrap > .back, .detail-wrap > .detail-msg { grid-column: 1 / -1; order: 0; margin-bottom: 0; }
+  .detail-wrap > .back, .detail-wrap > .detail-top, .detail-wrap > .detail-msg { grid-column: 1 / -1; order: 0; margin-bottom: 0; }   /* 맨 위 줄(← 캐릭터 목록 · 후기 남기기)은 두 칸에 걸쳐요 */
   .gear-pair { display: contents; }
   .detail-wrap .media, .detail-wrap .infobox, .detail-wrap .gear-pair > .media { margin: 0; min-width: 0; }
   #infobox, #elemap { align-self: stretch; }
@@ -1756,6 +1761,18 @@ input, select, textarea { font-size: max(16px, 1em); }
 
 .cm-msg.cm-warn { min-height: 0; margin: 0 0 8px; padding: 8px 10px; border-radius: 8px; background: rgba(179, 38, 30, .08); font-weight: 600; line-height: 1.5; }
 :root[data-theme="dark"] .cm-msg.cm-warn { background: rgba(255, 155, 148, .1); }
+/* 상세 맨 위 줄: ← 캐릭터 목록 · 후기 남기기(맨 아래 코멘트 칸으로 바로 이동) */
+.detail-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 20px; }
+.detail-top .back { margin-bottom: 0; }
+.cm-jump { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 8px 16px; border: 0; border-radius: 999px; background: #2a2b30; color: #fff; font: inherit; font-weight: 800; font-size: .88rem; cursor: pointer; }
+.cm-jump:hover { background: #3a3c44; }
+.cm-jump:focus-visible { outline: 3px solid var(--accent, #2fe6ff); outline-offset: 3px; }
+.cm-jump svg { flex: none; }
+.cm-jump .cm-jn { min-width: 1.5em; padding: 0 6px; border-radius: 999px; background: rgba(255,255,255,.2); font-size: .76rem; font-weight: 800; line-height: 1.5; text-align: center; }
+.cm-jump .cm-jn:empty { display: none; }
+:root[data-theme="dark"] .cm-jump { background: #2f3647; box-shadow: inset 0 0 0 1px rgba(143,166,255,.35); }
+:root[data-theme="dark"] .cm-jump:hover { background: #3a4259; }
+.cmt { scroll-margin-top: 12px; }
 /* 육성(레벨·아크·이능력·콘솔) */
 .mats .gw-tabs { max-width: none; width: 100%; margin-bottom: 12px; padding: 0; gap: 4px; background: none; border-radius: 0; }
 /* 육성 탭 — 납작한 칸 + 아래 굵은 밑줄 바(게임 사이트 메뉴 모양). 밑줄·글자는 기존 검정 계열, 고른 탭만 진하고 굵게 */
@@ -2043,7 +2060,10 @@ body > #site-main { flex: 1 0 auto; }
     </div>
 
     <h2 id="list-title">캐릭터 목록</h2>
-    <p class="count" id="count"></p>
+    <div class="count-row">
+      <p class="count" id="count"></p>
+      <div class="sort-row" id="list-sort" role="group" aria-label="정렬"><span class="sort-lb">정렬</span><button type="button" class="chip" data-rev="0" aria-pressed="true">출시순</button><button type="button" class="chip" data-rev="1" aria-pressed="false">출시 역순</button></div>
+    </div>
     <div class="grid" id="grid"></div>
   </section>
 
@@ -2079,7 +2099,10 @@ body > #site-main { flex: 1 0 auto; }
 
   <section id="detail-view" aria-label="캐릭터 상세" hidden>
     <div class="detail-wrap">
-      <a class="back" href="#캐릭터-목록">← 캐릭터 목록</a>
+      <div class="detail-top">
+        <a class="back" href="#캐릭터-목록">← 캐릭터 목록</a>
+        <button type="button" class="cm-jump" id="cm-jump" aria-label="후기·코멘트 남기는 곳(맨 아래)으로 이동" hidden><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg><span>후기 남기기</span><b id="cm-jump-n" class="cm-jn"></b></button>
+      </div>
       <p class="detail-msg" id="detail-msg"></p>
       <article class="infobox" id="infobox" hidden></article>
       <section class="media" id="elemap" aria-label="속성" hidden></section>
@@ -3275,9 +3298,14 @@ body > #site-main { flex: 1 0 auto; }
       '</div></div></div>';
   }
 
+  // 정렬: 출시순(기본 — 먼저 나온 캐릭터부터) / 출시 역순(가장 최근 캐릭터부터). 고른 값은 이 브라우저에만 기억해요(못 기억해도 그냥 출시순).
+  var listRev = false; try { listRev = localStorage.getItem('nte.listRev') === '1'; } catch (e) {}
+  function listOrder(arr, rev) { return rev ? arr.slice().reverse() : arr; }
   function render() {
     var shown = [];
     store.forEach(function (c, i) { if (matches(c, i)) shown.push(c); });
+    shown = listOrder(shown, listRev);
+    Array.prototype.forEach.call(document.querySelectorAll('#list-sort [data-rev]'), function (b) { b.setAttribute('aria-pressed', (b.getAttribute('data-rev') === '1') === listRev ? 'true' : 'false'); });
     $('count').textContent = loaded ? '총 ' + shown.length + '명' : (failed ? '저장소에 연결하지 못해 임시 목록을 보여줘요.' : '불러오는 중…');
     $('grid').innerHTML = shown.length ? shown.map(cardHtml).join('') :
       (loaded ? '<p class="empty">' + (store.length ? '선택한 분류에 해당하는 캐릭터가 없어요.' : '아직 등록된 캐릭터가 없어요.') + '</p>' : '');
@@ -3308,6 +3336,12 @@ body > #site-main { flex: 1 0 auto; }
     }
     var first = document.querySelector('#filters button'); if (first) first.focus();   // 눌렀던 버튼이 사라졌다면(초기화 등) 첫 버튼
   }
+  if ($('list-sort')) $('list-sort').addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-rev]') : null; if (!b) return;
+    var r = b.getAttribute('data-rev') === '1'; if (r === listRev) return;
+    listRev = r; try { localStorage.setItem('nte.listRev', r ? '1' : '0'); } catch (x) {}
+    render();
+  });
   $('filters').addEventListener('click', function (e) {
     var b = e.target.closest('button');
     if (!b) return;
@@ -4363,6 +4397,7 @@ function statIcHtml(label) {
     roots.sort(S === 'old' ? function (a, b) { return a.it.t - b.it.t; } : S === 'up' ? function (a, b) { return ((b.it.up || []).length - (a.it.up || []).length) || byT(a, b); } : S === 'down' ? function (a, b) { return ((b.it.dn || []).length - (a.it.dn || []).length) || byT(a, b); } : byT);
     Array.prototype.forEach.call(document.querySelectorAll('#cm-sort .cm-sb'), function (b) { var on = b.getAttribute('data-s') === S; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     var n = $('cm-n'); if (n) n.textContent = CM.ready ? ' ' + rows.filter(function (r) { return !r.it.g; }).length : '';
+    var jn = $('cm-jump-n'); if (jn) jn.textContent = CM.ready ? String(rows.filter(function (r) { return !r.it.g; }).length) : '';   // 상세 맨 위 '후기 남기기' 버튼 옆 코멘트 수
     var more = $('cm-more'); if (more) { more.hidden = roots.length <= CM.shown; more.textContent = '더 보기 (' + (roots.length - CM.shown) + ')'; }
     if (!CM.ready) { ul.innerHTML = CM.failed ? '' : '<li class="cm-empty">' + (CM.slow ? '서버에 아직 연결되지 않았어요. 잠시 뒤 다시 확인해 주세요.' : '불러오는 중…') + '</li>'; return; }
     if (!roots.length) { ul.innerHTML = '<li class="cm-empty">아직 코멘트가 없어요. 첫 후기를 남겨 보세요!</li>'; return; }
@@ -4384,6 +4419,7 @@ function statIcHtml(label) {
   }
   function cmUpdate(c) {
     var b = $('cmtbox'); if (!b) return; b.hidden = !c;
+    var jb = $('cm-jump'); if (jb) jb.hidden = !c;   // 코멘트 칸이 보일 때만 '후기 남기기' 버튼도 보여요
     if (!c) { b.innerHTML = ''; b.removeAttribute('data-cid'); CM.cur = ''; return; }
     CM.name = String(c.name || '').trim();
     cmStart();
@@ -4421,6 +4457,15 @@ function statIcHtml(label) {
     }
     if (m) { m.className = 'cm-msg'; m.textContent = code === 'quota_exceeded' ? '저장 공간이 가득 차서 지금은 남길 수 없어요.' : code === 'resource_exhausted' ? '요청이 너무 많아요. 잠시 뒤 다시 시도해 주세요.' : '저장에 실패했어요. 잠시 뒤 다시 시도해 주세요.'; }
   }
+  // 상세 맨 위 '후기 남기기' 버튼(#cm-jump): 맨 아래 코멘트 칸(#cmtbox)으로 바로 내려가고, 글을 쓸 수 있는 상태면 입력창에 커서를 둬요.
+  // 움직임 줄이기 설정이면 부드럽게 내려가지 않고 바로 가요. 입력창에 커서를 둘 때는 내려가는 동작을 끊지 않게 preventScroll 로 둬요.
+  function cmJump() {
+    var b = $('cmtbox'); if (!b || b.hidden) return;
+    var rm = false; try { rm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+    try { b.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' }); } catch (e) { b.scrollIntoView(); }
+    var ta = $('cm-ta'); if (ta && ta.focus) { try { ta.focus({ preventScroll: true }); } catch (e) { ta.focus(); } }
+  }
+  if ($('cm-jump')) $('cm-jump').addEventListener('click', cmJump);
   $('cmtbox').addEventListener('input', function (e) {
     if (e.target && e.target.id === 'cm-rp') { CM.rdraft = e.target.value; $('cm-rcnt').textContent = e.target.value.length + ' / ' + CM_MAX; return; }
     if (e.target && e.target.id === 'cm-ed') { CM.draft = e.target.value; $('cm-ecnt').textContent = e.target.value.length + ' / ' + CM_MAX; return; }

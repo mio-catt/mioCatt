@@ -65,6 +65,7 @@
     roots.sort(S === 'old' ? function (a, b) { return a.it.t - b.it.t; } : S === 'up' ? function (a, b) { return ((b.it.up || []).length - (a.it.up || []).length) || byT(a, b); } : S === 'down' ? function (a, b) { return ((b.it.dn || []).length - (a.it.dn || []).length) || byT(a, b); } : byT);
     Array.prototype.forEach.call(document.querySelectorAll('#cm-sort .cm-sb'), function (b) { var on = b.getAttribute('data-s') === S; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     var n = $('cm-n'); if (n) n.textContent = CM.ready ? ' ' + rows.filter(function (r) { return !r.it.g; }).length : '';
+    var jn = $('cm-jump-n'); if (jn) jn.textContent = CM.ready ? String(rows.filter(function (r) { return !r.it.g; }).length) : '';   // 상세 맨 위 '후기 남기기' 버튼 옆 코멘트 수
     var more = $('cm-more'); if (more) { more.hidden = roots.length <= CM.shown; more.textContent = '더 보기 (' + (roots.length - CM.shown) + ')'; }
     if (!CM.ready) { ul.innerHTML = CM.failed ? '' : '<li class="cm-empty">' + (CM.slow ? '서버에 아직 연결되지 않았어요. 잠시 뒤 다시 확인해 주세요.' : '불러오는 중…') + '</li>'; return; }
     if (!roots.length) { ul.innerHTML = '<li class="cm-empty">아직 코멘트가 없어요. 첫 후기를 남겨 보세요!</li>'; return; }
@@ -86,6 +87,7 @@
   }
   function cmUpdate(c) {
     var b = $('cmtbox'); if (!b) return; b.hidden = !c;
+    var jb = $('cm-jump'); if (jb) jb.hidden = !c;   // 코멘트 칸이 보일 때만 '후기 남기기' 버튼도 보여요
     if (!c) { b.innerHTML = ''; b.removeAttribute('data-cid'); CM.cur = ''; return; }
     CM.name = String(c.name || '').trim();
     cmStart();
@@ -123,6 +125,15 @@
     }
     if (m) { m.className = 'cm-msg'; m.textContent = code === 'quota_exceeded' ? '저장 공간이 가득 차서 지금은 남길 수 없어요.' : code === 'resource_exhausted' ? '요청이 너무 많아요. 잠시 뒤 다시 시도해 주세요.' : '저장에 실패했어요. 잠시 뒤 다시 시도해 주세요.'; }
   }
+  // 상세 맨 위 '후기 남기기' 버튼(#cm-jump): 맨 아래 코멘트 칸(#cmtbox)으로 바로 내려가고, 글을 쓸 수 있는 상태면 입력창에 커서를 둬요.
+  // 움직임 줄이기 설정이면 부드럽게 내려가지 않고 바로 가요. 입력창에 커서를 둘 때는 내려가는 동작을 끊지 않게 preventScroll 로 둬요.
+  function cmJump() {
+    var b = $('cmtbox'); if (!b || b.hidden) return;
+    var rm = false; try { rm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+    try { b.scrollIntoView({ behavior: rm ? 'auto' : 'smooth', block: 'start' }); } catch (e) { b.scrollIntoView(); }
+    var ta = $('cm-ta'); if (ta && ta.focus) { try { ta.focus({ preventScroll: true }); } catch (e) { ta.focus(); } }
+  }
+  if ($('cm-jump')) $('cm-jump').addEventListener('click', cmJump);
   $('cmtbox').addEventListener('input', function (e) {
     if (e.target && e.target.id === 'cm-rp') { CM.rdraft = e.target.value; $('cm-rcnt').textContent = e.target.value.length + ' / ' + CM_MAX; return; }
     if (e.target && e.target.id === 'cm-ed') { CM.draft = e.target.value; $('cm-ecnt').textContent = e.target.value.length + ' / ' + CM_MAX; return; }

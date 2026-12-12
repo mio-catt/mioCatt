@@ -104,9 +104,14 @@
       '</div></div></div>';
   }
 
+  // 정렬: 출시순(기본 — 먼저 나온 캐릭터부터) / 출시 역순(가장 최근 캐릭터부터). 고른 값은 이 브라우저에만 기억해요(못 기억해도 그냥 출시순).
+  var listRev = false; try { listRev = localStorage.getItem('nte.listRev') === '1'; } catch (e) {}
+  function listOrder(arr, rev) { return rev ? arr.slice().reverse() : arr; }
   function render() {
     var shown = [];
     store.forEach(function (c, i) { if (matches(c, i)) shown.push(c); });
+    shown = listOrder(shown, listRev);
+    Array.prototype.forEach.call(document.querySelectorAll('#list-sort [data-rev]'), function (b) { b.setAttribute('aria-pressed', (b.getAttribute('data-rev') === '1') === listRev ? 'true' : 'false'); });
     $('count').textContent = loaded ? '총 ' + shown.length + '명' : (failed ? '저장소에 연결하지 못해 임시 목록을 보여줘요.' : '불러오는 중…');
     $('grid').innerHTML = shown.length ? shown.map(cardHtml).join('') :
       (loaded ? '<p class="empty">' + (store.length ? '선택한 분류에 해당하는 캐릭터가 없어요.' : '아직 등록된 캐릭터가 없어요.') + '</p>' : '');
@@ -137,6 +142,12 @@
     }
     var first = document.querySelector('#filters button'); if (first) first.focus();   // 눌렀던 버튼이 사라졌다면(초기화 등) 첫 버튼
   }
+  if ($('list-sort')) $('list-sort').addEventListener('click', function (e) {
+    var b = e.target && e.target.closest ? e.target.closest('[data-rev]') : null; if (!b) return;
+    var r = b.getAttribute('data-rev') === '1'; if (r === listRev) return;
+    listRev = r; try { localStorage.setItem('nte.listRev', r ? '1' : '0'); } catch (x) {}
+    render();
+  });
   $('filters').addEventListener('click', function (e) {
     var b = e.target.closest('button');
     if (!b) return;

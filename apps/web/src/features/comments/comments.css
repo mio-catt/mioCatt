@@ -53,3 +53,15 @@
 
 .cm-msg.cm-warn { min-height: 0; margin: 0 0 8px; padding: 8px 10px; border-radius: 8px; background: rgba(179, 38, 30, .08); font-weight: 600; line-height: 1.5; }
 :root[data-theme="dark"] .cm-msg.cm-warn { background: rgba(255, 155, 148, .1); }
+/* 상세 맨 위 줄: ← 캐릭터 목록 · 후기 남기기(맨 아래 코멘트 칸으로 바로 이동) */
+.detail-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 12px; margin-bottom: 20px; }
+.detail-top .back { margin-bottom: 0; }
+.cm-jump { display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 8px 16px; border: 0; border-radius: 999px; background: #2a2b30; color: #fff; font: inherit; font-weight: 800; font-size: .88rem; cursor: pointer; }
+.cm-jump:hover { background: #3a3c44; }
+.cm-jump:focus-visible { outline: 3px solid var(--accent, #2fe6ff); outline-offset: 3px; }
+.cm-jump svg { flex: none; }
+.cm-jump .cm-jn { min-width: 1.5em; padding: 0 6px; border-radius: 999px; background: rgba(255,255,255,.2); font-size: .76rem; font-weight: 800; line-height: 1.5; text-align: center; }
+.cm-jump .cm-jn:empty { display: none; }
+:root[data-theme="dark"] .cm-jump { background: #2f3647; box-shadow: inset 0 0 0 1px rgba(143,166,255,.35); }
+:root[data-theme="dark"] .cm-jump:hover { background: #3a4259; }
+.cmt { scroll-margin-top: 12px; }

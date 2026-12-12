@@ -23,9 +23,14 @@ for (const p of manifest.parts) {
   parts.push(readFileSync(f, 'utf8'));
 }
 const single = parts.join('');
+// 사이트 전용 머리말(분석 코드 등): GitHub Pages 용 페이지에만 <head> 바로 뒤에 넣어요. 아티팩트용 한 파일에는 넣지 않아요(외부 스크립트를 막기도 하고, 방문 기록을 모을 이유도 없어서요).
+// 예전에는 이 코드를 생성된 character-site/index.html 에 직접 적었는데 다시 만들 때마다 사라져서, 조각(apps/web/src/app/head-analytics.html)으로 옮겼어요.
+const siteHead = manifest.siteHead ? readFileSync(resolve(webDir, manifest.siteHead), 'utf8') : '';
+if (siteHead && single.split('<head>\n').length !== 2) throw new Error('siteHead 를 넣을 <head> 줄을 하나만 찾아야 해요.');
+const siteSingle = siteHead ? single.replace('<head>\n', () => '<head>\n' + siteHead) : single;
 const sp = manifest.splitAssets || null;
 const names = sp && sp.names ? JSON.parse(readFileSync(join(root, sp.names), 'utf8')) : null;
-const pages = sp ? splitAssets(single, { minBytes: sp.minBytes, urlPrefix: sp.urlPrefix, names }) : { html: single, files: new Map(), moved: 0 };
+const pages = sp ? splitAssets(siteSingle, { minBytes: sp.minBytes, urlPrefix: sp.urlPrefix, names }) : { html: siteSingle, files: new Map(), moved: 0 };
 const out = join(root, manifest.output), assetsDir = sp ? join(root, sp.dir) : null;
 const have = () => (assetsDir && existsSync(assetsDir) ? readdirSync(assetsDir) : []);
 
