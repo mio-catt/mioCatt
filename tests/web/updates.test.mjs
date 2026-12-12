@@ -68,7 +68,7 @@ test('업데이트 화면: 버전 고르기 · 목차 · 섹션 띠 · ■ 소�
   assert.equal((h.match(/class="up-yt"/g) || []).length, 1); assert.match(h, /href="https:\/\/youtu\.be\/NVOMzgo9Bl4" target="_blank" rel="noopener noreferrer"/);
   const h15 = T.upHtml('1-5', now); assert.equal((h15.match(/class="up-yt"/g) || []).length, 2); assert.match(h15, />PV<span class="sr-only">/);
   assert.match(h15, /<\/header><div class="up-intro"><p>조금은 믿기 힘든 세이브 데이터\. 실화이면서도 허구인 이야기\.<\/p><p>전화로 오래도록 수다 떨어 볼래\?<\/p><\/div><p class="up-vids">/, '버전 소개 문구는 제목·날짜 바로 아래, 영상 버튼보다 위');
-  assert.ok(!/up-intro/.test(h), '소개 문구가 없는 버전(1.6)은 칸을 만들지 않아요'); assert.ok(!/up-quote/.test(h15));
+  assert.match(h, /<\/header><div class="up-intro"><p>「무대로 돌아오셨군요, 공주님\.」<\/p><p>「기대하지\.\.\. 그대의 결말을\.」<\/p><\/div><p class="up-vids">/, '1.6 PV 소개 문구도 같은 자리'); assert.ok(!/up-quote/.test(h15));
   assert.match(T.upHtml('1-1', now), /<div class="up-intro"><p>자욱한 안개 너머로 파도 소리가 울려 퍼집니다\./);
   assert.match(T.upHtml('1-3', now), /<span>최적화 및 오류 수정<\/span>/); assert.match(T.upHtml('1-3', now), /<h5>오류 수정<\/h5>/);
   assert.match(T.upHtml('1-4', now), /<th scope="row">Lv\.45<\/th>/, '멤버십 보상은 표');
