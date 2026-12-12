@@ -1848,7 +1848,7 @@ html.mt-on body > *:not(#mt-screen):not(#mt-bar):not(script):not(style) { visibi
 .mt-screen[hidden] { display: none; }
 .mt-card { margin: auto; width: min(540px, 100%); box-sizing: border-box; padding: 34px 28px 28px; border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); border-radius: 22px; background: color-mix(in srgb, var(--surface) 92%, transparent); box-shadow: 0 22px 60px rgba(0, 0, 0, .38); }
 .mt-ic { display: inline-grid; place-items: center; width: 76px; height: 76px; margin-bottom: 14px; border-radius: 50%; color: var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface2)); border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line)); }
-.mt-art { display: block; width: min(210px, 56vw); height: auto; margin: -4px auto 12px; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .5)); }
+.mt-art { display: block; width: min(250px, 66vw); height: auto; margin: -4px auto 12px; filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .5)); }
 .mt-kick { margin: 0 0 6px; font-size: .78rem; font-weight: 800; letter-spacing: .12em; color: var(--accent); }
 .mt-h { margin: 0; font-size: clamp(1.25rem, 4.6vw, 1.7rem); line-height: 1.4; font-weight: 800; word-break: keep-all; text-wrap: balance; }
 .mt-sorry { margin: 10px 0 0; font-size: 1rem; color: var(--muted); }
@@ -1857,8 +1857,6 @@ html.mt-on body > *:not(#mt-screen):not(#mt-bar):not(script):not(style) { visibi
 .mt-info dt { margin: 0 0 4px; font-size: .74rem; font-weight: 800; color: var(--muted); }
 .mt-info dd { margin: 0; font-size: .95rem; line-height: 1.6; font-weight: 700; word-break: keep-all; overflow-wrap: anywhere; }
 .mt-info dd small { font-weight: 600; color: var(--muted); font-size: .84rem; }
-.mt-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
-.mt-chips li { padding: 3px 11px; border-radius: 999px; font-size: .8rem; font-weight: 700; border: 1px solid color-mix(in srgb, var(--accent) 40%, var(--line)); background: color-mix(in srgb, var(--accent) 10%, var(--surface2)); }
 .mt-st { margin: 18px 0 0; font-size: .92rem; font-weight: 800; color: var(--accent); }
 .mt-note { margin: 6px 0 0; font-size: .84rem; line-height: 1.6; color: var(--muted); word-break: keep-all; }
 .mt-btn { margin-top: 18px; font: inherit; font-size: .9rem; font-weight: 800; padding: 9px 22px; border-radius: 999px; cursor: pointer; color: var(--bg); background: var(--accent); border: 0; }
@@ -1877,10 +1875,10 @@ html.mt-on body > *:not(#mt-screen):not(#mt-bar):not(script):not(style) { visibi
 .mt-bar-on { flex: none; font-size: .72rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
 .mt-bar-x { flex: none; font: inherit; font-size: .9rem; line-height: 1; padding: 5px 7px; border: 0; border-radius: 8px; cursor: pointer; color: var(--muted); background: transparent; }
 .mt-bar-x:hover, .mt-bar-x:focus-visible { color: var(--ink); background: var(--surface2); }
-@media (max-height: 860px) { .mt-art { width: min(160px, 44vw); margin-bottom: 8px; } }
+@media (max-height: 700px) { .mt-art { width: min(180px, 50vw); margin-bottom: 8px; } }
 @media (max-width: 520px) {
   .mt-card { padding: 24px 18px 22px; border-radius: 18px; }
-  .mt-art { width: min(160px, 44vw); }
+  .mt-art { width: min(210px, 58vw); }
   .mt-bar { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; align-items: start; }
   .mt-bar-n, .mt-bar-on { grid-column: 2 / 4; justify-self: start; }
   .mt-bar-x { grid-column: 3; grid-row: 1; }
@@ -7312,7 +7310,7 @@ window.NTE_NOTICES = [
     list: []
   }
 ];
-  // 「점검 중」 화면에 나오는 마스코트(투명 배경 스티커 모양, 520x597 webp). features/maintenance/maint.js 가 읽어요.
+  // 「점검 중」 화면에 나오는 마스코트(투명 배경 스티커 모양, 818x744 webp). features/maintenance/maint.js 가 읽어요.
   var MT_ART = "assets/inline/NTE_img_MaintArt_마스코트.webp";
 // 정기 점검 설정. 「점검 중」 화면 · 점검 전 알림 · 공지 자동 게시가 모두 이 파일을 읽어요. 시간은 전부 한국 시간(KST)이에요.
 //   first          이 달(YYYY-MM)부터 점검을 시작해요. 이전 달은 점검도 공지도 없어요.
@@ -7458,7 +7456,7 @@ window.NTE_MAINT = {
     var scr = null, bar = null, fired = {}, ICON = '<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a1.9 1.9 0 0 0 2.7 2.7l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.4 2.4-2.1-.6-.6-2.1z"/></svg>';
     function art() {   // 마스코트(shared/assets/maint-art.js 의 MT_ART). 없으면 렌치 아이콘
       var src = typeof MT_ART !== 'undefined' ? MT_ART : '';
-      return typeof src === 'string' && /^(data:image\/webp;base64,|assets\/)/.test(src) ? '<img class="mt-art" src="' + x(src) + '" width="260" height="299" alt="" decoding="async">' : '<div class="mt-ic">' + ICON + '</div>';
+      return typeof src === 'string' && /^(data:image\/webp;base64,|assets\/)/.test(src) ? '<img class="mt-art" src="' + x(src) + '" width="260" height="236" alt="" decoding="async">' : '<div class="mt-ic">' + ICON + '</div>';
     }
     function leftTxt(ms) { var m = Math.max(1, Math.ceil(ms / 60000)), h = Math.floor(m / 60), r = m % 60; return ((h ? h + '시간 ' : '') + (r || !h ? r + '분' : '')).trim(); }
     function mk(tag, id, cls, html) { var e = document.createElement(tag); e.id = id; e.className = cls; e.innerHTML = html; return e; }
@@ -7468,7 +7466,7 @@ window.NTE_MAINT = {
       return o ? (kind === 'alert' ? { k: 'alert', o: o, left: 95 * 60000, fake: 1 } : { k: 'on', o: o, mins: 12, phase: 'run', fake: 1 }) : { k: 'none' };
     }
     function showScreen(st, c) {
-      var o = st.o, areas = (c.areas || []).map(function (a) { return '<li>' + x(a.s || a.h) + '</li>'; }).join('');
+      var o = st.o;
       var stT = st.phase === 'soon' ? '곧 마무리돼요 · 예정 시간이 거의 끝났어요' : '점검 진행 중 · 시작한 지 ' + (st.mins < 1 ? '1분 미만' : leftTxt(st.mins * 60000)) + ' 지났어요';
       if (!scr) {
         scr = mk('main', 'mt-screen', 'mt-screen', ''); scr.setAttribute('role', 'alert'); scr.setAttribute('aria-live', 'polite');
@@ -7478,7 +7476,7 @@ window.NTE_MAINT = {
       scr.innerHTML = '<div class="mt-card">' + art() + '<p class="mt-kick">정기 점검</p>' +
         '<h1 class="mt-h">현재 NTE World 홈페이지 점검 중입니다</h1><p class="mt-sorry">불편을 끼쳐드려 죄송합니다.</p>' +
         '<dl class="mt-info"><div><dt>점검 일시</dt><dd>' + x(ymdWd(o.start) + ' ' + span(o)) + (howLong(o) ? ' <small>(' + x(howLong(o)) + ')</small>' : '') + '</dd></div>' +
-        '<div><dt>점검 내용</dt><dd><ul class="mt-chips">' + areas + '</ul></dd></div></dl>' +
+        '</dl>' +
         '<p class="mt-st">' + x(stT) + '</p><p class="mt-note">점검이 끝나면 이 화면이 저절로 사라져요. 계속 이 화면이면 새로고침해 주세요.</p>' +
         '<button type="button" class="mt-btn" id="mt-reload">새로고침</button></div>';
       scr.hidden = false; document.documentElement.classList.add('mt-on');

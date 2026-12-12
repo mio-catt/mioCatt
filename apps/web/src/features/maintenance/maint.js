@@ -103,7 +103,7 @@
     var scr = null, bar = null, fired = {}, ICON = '<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a1.9 1.9 0 0 0 2.7 2.7l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.4 2.4-2.1-.6-.6-2.1z"/></svg>';
     function art() {   // 마스코트(shared/assets/maint-art.js 의 MT_ART). 없으면 렌치 아이콘
       var src = typeof MT_ART !== 'undefined' ? MT_ART : '';
-      return typeof src === 'string' && /^(data:image\/webp;base64,|assets\/)/.test(src) ? '<img class="mt-art" src="' + x(src) + '" width="260" height="299" alt="" decoding="async">' : '<div class="mt-ic">' + ICON + '</div>';
+      return typeof src === 'string' && /^(data:image\/webp;base64,|assets\/)/.test(src) ? '<img class="mt-art" src="' + x(src) + '" width="260" height="236" alt="" decoding="async">' : '<div class="mt-ic">' + ICON + '</div>';
     }
     function leftTxt(ms) { var m = Math.max(1, Math.ceil(ms / 60000)), h = Math.floor(m / 60), r = m % 60; return ((h ? h + '시간 ' : '') + (r || !h ? r + '분' : '')).trim(); }
     function mk(tag, id, cls, html) { var e = document.createElement(tag); e.id = id; e.className = cls; e.innerHTML = html; return e; }
@@ -113,7 +113,7 @@
       return o ? (kind === 'alert' ? { k: 'alert', o: o, left: 95 * 60000, fake: 1 } : { k: 'on', o: o, mins: 12, phase: 'run', fake: 1 }) : { k: 'none' };
     }
     function showScreen(st, c) {
-      var o = st.o, areas = (c.areas || []).map(function (a) { return '<li>' + x(a.s || a.h) + '</li>'; }).join('');
+      var o = st.o;
       var stT = st.phase === 'soon' ? '곧 마무리돼요 · 예정 시간이 거의 끝났어요' : '점검 진행 중 · 시작한 지 ' + (st.mins < 1 ? '1분 미만' : leftTxt(st.mins * 60000)) + ' 지났어요';
       if (!scr) {
         scr = mk('main', 'mt-screen', 'mt-screen', ''); scr.setAttribute('role', 'alert'); scr.setAttribute('aria-live', 'polite');
@@ -123,7 +123,7 @@
       scr.innerHTML = '<div class="mt-card">' + art() + '<p class="mt-kick">정기 점검</p>' +
         '<h1 class="mt-h">현재 NTE World 홈페이지 점검 중입니다</h1><p class="mt-sorry">불편을 끼쳐드려 죄송합니다.</p>' +
         '<dl class="mt-info"><div><dt>점검 일시</dt><dd>' + x(ymdWd(o.start) + ' ' + span(o)) + (howLong(o) ? ' <small>(' + x(howLong(o)) + ')</small>' : '') + '</dd></div>' +
-        '<div><dt>점검 내용</dt><dd><ul class="mt-chips">' + areas + '</ul></dd></div></dl>' +
+        '</dl>' +
         '<p class="mt-st">' + x(stT) + '</p><p class="mt-note">점검이 끝나면 이 화면이 저절로 사라져요. 계속 이 화면이면 새로고침해 주세요.</p>' +
         '<button type="button" class="mt-btn" id="mt-reload">새로고침</button></div>';
       scr.hidden = false; document.documentElement.classList.add('mt-on');
