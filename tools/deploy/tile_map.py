@@ -204,7 +204,28 @@ def prune_hidden(items, step=4):
     return keep
 
 
-def build(tile_dir, base_path='', dir512='', prune=True, dir_clean=''):
+def prune_covered(items, min_cover=0.99, step=4):
+    """(아티팩트 전용) 위에 깔린 타일이 거의 다 덮은 흐린 타일도 빼요 — 같은 자리를 더 선명한 그림이 이미 보여 주는 "겹친 사진"이에요.
+    맨 위 칸부터 거꾸로 보며, 지도 `step` 단위 칸 중 위 타일이 덮은 비율이 `min_cover` 이상이면 빼요(빠진 타일은 덮은 걸로 세지 않아요).
+    그림이 있는 타일만 빼고(한 가지 색 사각형은 용량이 0), 사이트용 그림에는 쓰지 않아요 — 비치던 가장자리 조각만 한 단계 낮은 그림으로 바뀌어요."""
+    n = WORLD // step
+    cov = np.zeros((n, n), dtype=bool)
+    keep = []
+    for it in reversed(items):
+        _, x0, y0, size = it[:4]
+        i0, i1 = int(round(x0 / step)), min(n, int(round((x0 + size) / step)))
+        j0, j1 = int(round(y0 / step)), min(n, int(round((y0 + size) / step)))
+        if i1 > i0 and j1 > j0:
+            frac = cov[j0:j1, i0:i1].mean()
+            if it[5] > 0 and frac >= min_cover:
+                continue
+            cov[j0:j1, i0:i1] = True
+        keep.append(it)
+    keep.reverse()
+    return keep
+
+
+def build(tile_dir, base_path='', dir512='', prune=True, dir_clean='', cover=0.0):
     """타일 폴더(+ 512px 타일 폴더) → (SVG 글자, 요약)."""
     tiles = load_all(tile_dir)
     t512 = load_512(dir512)
@@ -297,6 +318,12 @@ def build(tile_dir, base_path='', dir512='', prune=True, dir_clean=''):
         stats['pruned'] = len(items) - len(kept)
         stats['pruned_bytes'] = sum(i[5] for i in items) - sum(i[5] for i in kept)
         items = kept
+    stats['lite'] = stats['lite_bytes'] = 0
+    if cover and cover > 0:   # 아티팩트 전용: 거의 다 덮인 흐린 타일도 빼요
+        kept = prune_covered(items, cover)
+        stats['lite'] = len(items) - len(kept)
+        stats['lite_bytes'] = sum(i[5] for i in items) - sum(i[5] for i in kept)
+        items = kept
     parts, ingroup = [], False
     for it in items:
         if (it[0] == 'w') != ingroup:
@@ -317,6 +344,19 @@ def build(tile_dir, base_path='', dir512='', prune=True, dir_clean=''):
     return svg, stats
 
 
+def swap_artifact(html_path, map_id, svg):
+    """아티팩트 HTML 의 NM_ART[map_id] (data:image/svg+xml;base64,…) 한 곳만 이 SVG 로 바꿔 써요. 못 찾거나 둘 이상이면 멈춰요."""
+    with open(html_path, encoding='utf-8') as f:
+        h = f.read()
+    pat = re.compile(r'("%s":\s*")data:image/svg\+xml;base64,[A-Za-z0-9+/=]+(")' % re.escape(map_id))
+    if len(pat.findall(h)) != 1:
+        raise SystemExit('%s 에서 NM_ART["%s"] 의 SVG 그림 주소를 정확히 한 곳 찾지 못했어요(%d곳)' % (html_path, map_id, len(pat.findall(h))))
+    b64 = base64.b64encode(svg.encode('utf-8')).decode('ascii')
+    h = pat.sub(lambda m: m.group(1) + 'data:image/svg+xml;base64,' + b64 + m.group(2), h, count=1)
+    with open(html_path, 'w', encoding='utf-8') as f:
+        f.write(h)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description='지도 타일 → 원본 그대로 쌓은 SVG')
     ap.add_argument('tiles', help='타일 폴더(<단계>_<가로>_<세로>.jpg)')
@@ -326,9 +366,12 @@ def main(argv=None):
     ap.add_argument('--clean', default=None, help='다듬은 타일 폴더(<단계>_<가로>_<세로>.webp, clean_tiles.py 결과). 안 주면 타일 폴더 옆의 main-clean 이 있으면 그걸 써요')
     ap.add_argument('--keep-hidden', action='store_true', help='위 타일에 통째로 가려진 타일도 그대로 둬요(기본은 용량을 아끼려고 빼요)')
     ap.add_argument('--embed', default='', help='만든 SVG 를 map-art.js 에 이 지도 id 의 그림으로 넣어요')
+    ap.add_argument('--lite-artifact', default='', metavar='HTML', help='아티팩트용 한 파일(dist/artifact.html)의 지도 그림을, 더 선명한 타일이 거의 다 덮은 흐린 타일을 뺀 가벼운 SVG 로 바꿔요(사이트용 파일은 안 건드려요)')
+    ap.add_argument('--lite-cover', type=float, default=0.99, help='--lite-artifact 에서 위 타일이 이 비율 이상 덮은 타일을 빼요(기본 0.99)')
+    ap.add_argument('--lite-id', default='main', help='--lite-artifact 로 바꿀 지도 id(기본 main)')
     a = ap.parse_args(argv)
-    if not a.output and not a.embed:
-        ap.error('출력 .svg 나 --embed 중 하나는 있어야 해요')
+    if not a.output and not a.embed and not a.lite_artifact:
+        ap.error('출력 .svg · --embed · --lite-artifact 중 하나는 있어야 해요')
     d512 = a.tiles512
     if d512 is None:
         cand = os.path.join(os.path.dirname(os.path.normpath(a.tiles)), os.path.basename(os.path.normpath(a.tiles)) + '-512')
@@ -337,6 +380,12 @@ def main(argv=None):
     if dcl is None:
         cand = os.path.join(os.path.dirname(os.path.normpath(a.tiles)), os.path.basename(os.path.normpath(a.tiles)) + '-clean')
         dcl = cand if os.path.isdir(cand) else ''
+    if a.lite_artifact:
+        lite, ls = build(a.tiles, a.base, d512, prune=not a.keep_hidden, dir_clean=dcl, cover=a.lite_cover)
+        swap_artifact(a.lite_artifact, a.lite_id, lite)
+        print('아티팩트 %s 의 [%s] 지도 그림을 가벼운 판으로 바꿈: SVG %.0f KB, 겹쳐서 뺀 타일 %d장(그림 %.0f KB)' % (a.lite_artifact, a.lite_id, len(lite.encode('utf-8')) / 1024, ls['lite'], ls['lite_bytes'] / 1024))
+        if not a.output and not a.embed:
+            return
     svg, stats = build(a.tiles, a.base, d512, prune=not a.keep_hidden, dir_clean=dcl)
     kb = len(svg.encode('utf-8')) / 1024
     if a.output:

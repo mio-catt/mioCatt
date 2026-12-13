@@ -195,6 +195,65 @@ class TileMap(unittest.TestCase):
         self.assertNotRegex(svg, r'<image x="%s" y="%s" width="160\.' % (M.T._f(k * 160), M.T._f(k * 160)))
         self.assertEqual(st['pruned'], 1)
 
+    # ---- 아티팩트 전용: 거의 다 덮인 흐린 타일 빼기(--lite-artifact) ----
+    def _lite_tiles(self):
+        road_tile(os.path.join(self.td, '5_7_7.jpg'))
+        for x, y in [(14, 14), (15, 14), (14, 15)]:
+            road_tile(os.path.join(self.td, '6_%d_%d.jpg' % (x, y)))                  # 단계 5 (7,7) 의 3/4 만 덮여요
+        road_tile(os.path.join(self.td, '5_2_2.jpg'))
+        for x, y in [(4, 4), (5, 4), (4, 5), (5, 5)]:
+            road_tile(os.path.join(self.td, '6_%d_%d.jpg' % (x, y)))                  # 단계 5 (2,2) 는 통째로 덮여요(기본으로도 빠져요)
+
+    def test_lite_cover_drops_mostly_covered_tiles_only_when_asked(self):
+        self._lite_tiles()
+        z5 = lambda c: r'<image x="%s" y="%s" width="32\d' % (M.T._f(c * 320), M.T._f(c * 320))
+        svg0, st0 = M.build(self.td, self.base)                                        # 기본(사이트용): 3/4 덮인 타일은 남아요
+        self.assertRegex(svg0, z5(7)); self.assertEqual(st0['lite'], 0)
+        svg1, st1 = M.build(self.td, self.base, cover=0.99)                           # 99% 이상 덮인 것만 빼니까 3/4 는 그대로
+        self.assertEqual(svg1, svg0)
+        svg2, st2 = M.build(self.td, self.base, cover=0.7)                            # 70% 이상이면 3/4 덮인 타일도 빠져요
+        self.assertNotRegex(svg2, z5(7)); self.assertEqual(st2['lite'], 1); self.assertGreater(st2['lite_bytes'], 0)
+        self.assertLess(len(svg2), len(svg0))
+        for c in (4, 5):   # 덮은 쪽(단계 6)은 그대로
+            self.assertIn('<image x="%s" y="%s"' % (M.T._f(c * 160), M.T._f(c * 160)), svg2)
+
+    def test_prune_covered_keeps_flat_rects_and_does_not_count_dropped_tiles(self):
+        e = lambda x, y, sz, nb: ('', x, y, sz, '<e %s %s/>' % (x, y), nb)
+        top = e(0, 0, 400, 100)                      # 맨 위(그림)
+        mid = e(0, 0, 400, 100)                      # 맨 위가 통째로 덮음 → 빠져요
+        low = e(0, 0, 400, 100)                      # 맨 위만 덮은 걸로 세요(빠진 mid 는 안 세요) → 이것도 빠져요
+        flat = ('', 0, 0, 400, '<rect/>', 0)         # 용량 0 인 사각형은 안 빼요
+        kept = M.prune_covered([low, flat, mid, top], 0.99)
+        self.assertEqual([i[4] for i in kept], ['<rect/>', '<e 0 0/>'])
+        self.assertEqual(len(M.prune_covered([e(0, 0, 400, 5), e(200, 0, 400, 5)], 0.99)), 2, '반만 덮이면 둘 다 남아요')
+
+    def test_swap_artifact_replaces_exactly_one_map_picture(self):
+        h = os.path.join(self.d, 'a.html')
+        with open(h, 'w', encoding='utf-8') as f:
+            f.write('<script>var NM_ART = {\n  "main": "data:image/svg+xml;base64,AAAA",\n  "other": "data:image/webp;base64,BBBB"\n};</script>')
+        M.swap_artifact(h, 'main', '<svg/>')
+        out = Path(h).read_text(encoding='utf-8')
+        self.assertIn('"main": "data:image/svg+xml;base64,' + base64.b64encode(b'<svg/>').decode() + '"', out)
+        self.assertIn('"other": "data:image/webp;base64,BBBB"', out); self.assertNotIn('AAAA', out)
+        with self.assertRaises(SystemExit):
+            M.swap_artifact(h, 'nope', '<svg/>')
+        with open(h, 'w', encoding='utf-8') as f:
+            f.write('"main": "data:image/svg+xml;base64,AA" "main": "data:image/svg+xml;base64,BB"')
+        with self.assertRaises(SystemExit):
+            M.swap_artifact(h, 'main', '<svg/>')
+
+    def test_lite_artifact_cli_leaves_site_files_alone(self):
+        self._lite_tiles()
+        h = os.path.join(self.d, 'a.html')
+        with open(h, 'w', encoding='utf-8') as f:
+            f.write('var NM_ART = {\n  "main": "data:image/svg+xml;base64,AAAA"\n};')
+        art = Path(M.T.ART_JS); before = art.read_bytes() if art.exists() else None
+        M.main([self.td, '--base', self.base, '--lite-artifact', h, '--lite-cover', '0.7'])
+        after = art.read_bytes() if art.exists() else None
+        self.assertEqual(before, after, '사이트용 map-art.js 는 그대로')
+        svg = base64.b64decode(re.search(r'base64,([A-Za-z0-9+/=]+)"', Path(h).read_text(encoding='utf-8')).group(1)).decode()
+        self.assertTrue(svg.startswith('<svg')); self.assertNotRegex(svg, r'<image x="2240" y="2240" width="32\d')
+
     # ---- 다듬은 타일(clean_tiles.py 결과, 512px webp) ----
     def _clean(self, z, x, y, ok=True, v=15):
         d = os.path.join(self.d, 'clean'); os.makedirs(d, exist_ok=True)
