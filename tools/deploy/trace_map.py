@@ -234,6 +234,8 @@ TILE_PX = 256
 TILE_RE = re.compile(r'^(\d+)_(\d+)_(\d+)\.(?:jpe?g|png|webp)$', re.I)
 PATCH_THRESHOLDS = '6.5,27,36.5,42.5,64'   # 바다 | 땅(빗금 무늬는 이 아래) | 건물 세 톤 | 길
 PATCH_FEATHER = 64.0   # 조각 가장자리를 섞는 폭(지도 단위 = 기본 그림 6.4픽셀)
+PATCH_TOL = 0.8        # 조각 윤곽선 단순화 허용 오차(조각 픽셀) — 타일이 수백 장이어도 지도 그림이 아티팩트 한도(16MB)에 들어오게
+PATCH_MIN_AREA = 4.0   # 이보다 작은 조각 얼룩은 버려요(제곱 픽셀)
 
 
 def load_tiles(tile_dir):
@@ -268,13 +270,13 @@ def tile_groups(cells):
 
 def compose(level, x0, y0, x1, y1, tiles, base_rgb):
     """단계 level 의 칸 [x0,x1)×[y0,y1) 을 한 장(RGB, float)으로 — 타일이 있으면 그걸, 없는 칸은 한 단계 아래 그림을 2배 키워서 채워요."""
-    out = np.zeros(((y1 - y0) * TILE_PX, (x1 - x0) * TILE_PX, 3))
+    out = np.zeros(((y1 - y0) * TILE_PX, (x1 - x0) * TILE_PX, 3), dtype=np.float32)   # 큰 덩어리는 수천만 픽셀이라 float32 로(메모리 절반)
     hole = []
     for y in range(y0, y1):
         for x in range(x0, x1):
             p = tiles.get((level, x, y))
             if p:
-                out[(y - y0) * TILE_PX:(y - y0 + 1) * TILE_PX, (x - x0) * TILE_PX:(x - x0 + 1) * TILE_PX] = np.asarray(Image.open(p).convert('RGB').resize((TILE_PX, TILE_PX)), dtype=float)
+                out[(y - y0) * TILE_PX:(y - y0 + 1) * TILE_PX, (x - x0) * TILE_PX:(x - x0 + 1) * TILE_PX] = np.asarray(Image.open(p).convert('RGB').resize((TILE_PX, TILE_PX)), dtype=np.float32)
             else:
                 hole.append((x, y))
     if hole:
@@ -283,7 +285,7 @@ def compose(level, x0, y0, x1, y1, tiles, base_rgb):
             up = base_rgb[py0 * TILE_PX:py1 * TILE_PX, px0 * TILE_PX:px1 * TILE_PX]
         else:
             up = compose(level - 1, px0, py0, px1, py1, tiles, base_rgb)
-        big = np.asarray(Image.fromarray(np.clip(up, 0, 255).astype(np.uint8)).resize((up.shape[1] * 2, up.shape[0] * 2), Image.BICUBIC), dtype=float)
+        big = np.asarray(Image.fromarray(np.clip(up, 0, 255).astype(np.uint8)).resize((up.shape[1] * 2, up.shape[0] * 2), Image.BICUBIC), dtype=np.float32)
         for x, y in hole:
             oy, ox = (y - 2 * py0) * TILE_PX, (x - 2 * px0) * TILE_PX
             out[(y - y0) * TILE_PX:(y - y0 + 1) * TILE_PX, (x - x0) * TILE_PX:(x - x0 + 1) * TILE_PX] = big[oy:oy + TILE_PX, ox:ox + TILE_PX]
@@ -293,6 +295,7 @@ def compose(level, x0, y0, x1, y1, tiles, base_rgb):
 def trace_patch(rgb, thresholds, kk, bright=1.5, blur=0.7, tol=0.25, csmooth=1.2, corner=48.0, min_area=2.0, bld_gain=0.35, hi_gain=0.18, median=3):
     """조각 한 장(RGB)을 색 단계 겹쳐 그리기로 따요 → (바다색 hex, [(색 hex, path d), …]). 좌표는 조각 픽셀 × kk 정수."""
     from scipy.ndimage import median_filter as med
+    rgb = np.asarray(rgb, dtype=np.float32)
     gray_raw = rgb.mean(axis=2)
     gray = med(gray_raw, size=median, mode='nearest') if median > 1 else gray_raw
     thr = np.array(sorted(thresholds), dtype=float)
@@ -320,7 +323,7 @@ def trace_patch(rgb, thresholds, kk, bright=1.5, blur=0.7, tol=0.25, csmooth=1.2
     return hexc(colors[0]), out
 
 
-def patch_svg(tile_dir, base_rgb, world_w, bright=1.5, thresholds=None, bld_gain=0.35, hi_gain=0.18, feather=PATCH_FEATHER, blur=0.7, csmooth=1.2, tol=0.25, min_area=2.0):
+def patch_svg(tile_dir, base_rgb, world_w, bright=1.5, thresholds=None, bld_gain=0.35, hi_gain=0.18, feather=PATCH_FEATHER, blur=0.7, csmooth=1.2, tol=PATCH_TOL, min_area=PATCH_MIN_AREA):
     """타일 폴더 → 기본 지도 위에 얹을 SVG 조각들(문자열)과 요약. 낮은 단계부터 차례로 얹어서 높은 단계가 맨 위에 와요."""
     tiles = load_tiles(tile_dir)
     if not tiles:
@@ -335,6 +338,8 @@ def patch_svg(tile_dir, base_rgb, world_w, bright=1.5, thresholds=None, bld_gain
             pxu = tu / TILE_PX      # 조각 픽셀 한 칸의 지도 단위 크기
             kk = max(1, int(math.ceil(pxu / 0.25)))   # 좌표 한 눈금 ≈ 지도 단위 0.25 (화면 확대 4배에서도 1픽셀 안쪽)
             sea, layers = trace_patch(rgb, thr, kk, bright=bright, blur=blur, tol=tol, csmooth=csmooth, min_area=min_area, bld_gain=bld_gain, hi_gain=hi_gain)
+            shape = rgb.shape
+            del rgb   # 큰 덩어리가 다음 덩어리와 한꺼번에 메모리에 남지 않게
             if not layers:   # 땅·바다뿐인 조각은 기본 지도와 다를 게 없어요 — 얹지 않아요
                 continue
             ox, oy, w, h = x0 * tu, y0 * tu, (x1 - x0) * tu, (y1 - y0) * tu
@@ -347,9 +352,9 @@ def patch_svg(tile_dir, base_rgb, world_w, bright=1.5, thresholds=None, bld_gain
                             % (tag, n, _f(ox), _f(oy), _f(w), _f(h), _f(ox), _f(oy), _f(w), _f(h), gid, n))
             sc = pxu / kk
             body.append('<g mask="url(#pmv%d)"><g mask="url(#pmh%d)"><g transform="translate(%s %s) scale(%s)"><rect width="%d" height="%d" fill="%s"/>%s</g></g></g>'
-                        % (n, n, _f(ox), _f(oy), '%.6f' % sc, rgb.shape[1] * kk, rgb.shape[0] * kk, sea,
+                        % (n, n, _f(ox), _f(oy), '%.6f' % sc, shape[1] * kk, shape[0] * kk, sea,
                            ''.join('<path fill="%s" fill-rule="evenodd" d="%s"/>' % (c, d) for c, d in layers)))
-            info.append({'level': z, 'cells': (x0, y0, x1, y1), 'size_px': (rgb.shape[1], rgb.shape[0]), 'kk': kk, 'layers': len(layers), 'paths': sum(d.count('M') for _, d in layers)})
+            info.append({'level': z, 'cells': (x0, y0, x1, y1), 'size_px': (shape[1], shape[0]), 'kk': kk, 'layers': len(layers), 'paths': sum(d.count('M') for _, d in layers)})
             n += 1
     if not body:
         return '', []
@@ -419,12 +424,14 @@ def main(argv=None):
     ap.add_argument('--tiles', default=None, help='높은 확대 단계 타일 폴더(<단계>_<가로>_<세로>.jpg). 안 주면 --embed 의 지도 id 로 content/map/source/tiles/<id>/ 를 봐요. 없으면 기본 지도만')
     ap.add_argument('--patch-thresholds', default=PATCH_THRESHOLDS, help='조각을 나누는 밝기 경계(쉼표) — 땅의 빗금 무늬(밝기 13~23) 위로 잡아야 무늬가 안 따라와요')
     ap.add_argument('--patch-feather', type=float, default=PATCH_FEATHER, help='조각 가장자리를 기본 지도와 섞는 폭(지도 단위, 10 = 기본 그림 1픽셀)')
+    ap.add_argument('--patch-tol', type=float, default=PATCH_TOL, help='조각 윤곽선 단순화 허용 오차(조각 픽셀). 작을수록 매끈하지만 그림이 커져요(0.25 = 아주 촘촘, 0.8 = 기본, 1.0 이상은 횡단보도 줄무늬가 사라져요)')
+    ap.add_argument('--patch-min-area', type=float, default=PATCH_MIN_AREA, help='이보다 작은 조각 얼룩은 버려요(제곱 픽셀)')
     a = ap.parse_args(argv)
     th = [float(x) for x in (a.thresholds or (ROAD_THRESHOLDS if a.roads > 0 else THRESHOLDS)).split(',') if x.strip()]
     if a.roads > 0:
         th = [t for t in th if t < a.roads - 3]
     tile_dir = a.tiles if a.tiles is not None else (os.path.join('content', 'map', 'source', 'tiles', a.embed) if a.embed else '')
-    patch_opts = {'thresholds': [float(x) for x in a.patch_thresholds.split(',') if x.strip()], 'feather': a.patch_feather}
+    patch_opts = {'thresholds': [float(x) for x in a.patch_thresholds.split(',') if x.strip()], 'feather': a.patch_feather, 'tol': a.patch_tol, 'min_area': a.patch_min_area}
     svg, cent, stats = trace(a.input, a.levels, a.tol, a.bright, a.size, a.blur, a.min_area, thresholds=th or None, blur_low=a.blur_low, soft_below=a.soft_below, sharpen=a.sharpen, feather=a.feather, denoise=a.denoise, median=a.median, csmooth=a.csmooth, denoise_from=a.denoise_from, hi_gain=a.hi_gain, roads=a.roads, bld_gain=a.bld_gain, tile_dir=tile_dir, patch_opts=patch_opts)
     if not a.output and not a.embed:
         ap.error('출력 .svg 나 --embed 중 하나는 있어야 해요')

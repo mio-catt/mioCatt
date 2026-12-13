@@ -154,6 +154,17 @@ class Patches(unittest.TestCase):
         self.assertLess(r[448, 100], 5, '조각 밖은 그대로(바다 검정)')
         self.assertGreater(r[400, 310], 20, '가림막이 한가운데를 가리지 않아요')
 
+    def test_patch_tolerance_trades_size_for_detail(self):
+        from PIL import ImageDraw
+        im = Image.new('RGB', (256, 256), (15, 15, 15)); dr = ImageDraw.Draw(im)
+        dr.ellipse((40, 40, 216, 216), fill=(110, 110, 110)); dr.ellipse((90, 90, 166, 166), fill=(15, 15, 15))   # 굽은 고리 모양
+        im.save(os.path.join(self.td, '4_1_1.jpg'))
+        base = np.full((1024, 1024, 3), 15.0)
+        fine, _ = T.patch_svg(self.td, base, 10240, bright=1.0, bld_gain=0.0, hi_gain=0.0, tol=0.25, min_area=2.0)
+        coarse, _ = T.patch_svg(self.td, base, 10240, bright=1.0, bld_gain=0.0, hi_gain=0.0)   # 기본값(PATCH_TOL)
+        self.assertGreater(len(fine), 0); self.assertLess(len(coarse), len(fine), '허용 오차를 키우면 그림이 작아져요')
+        self.assertEqual((T.PATCH_TOL, T.PATCH_MIN_AREA), (0.8, 4.0))
+
     def test_empty_patch_is_skipped_and_no_tiles_means_none(self):
         Image.fromarray(np.full((256, 256, 3), 1, np.uint8)).save(os.path.join(self.td, '3_0_5.jpg'))   # 바다뿐인 타일
         frag, info = T.patch_svg(self.td, np.zeros((1024, 1024, 3)), 10240); self.assertEqual((frag, info), ('', []))
