@@ -4,6 +4,7 @@
 //   · GitHub Pages 용  character-site/index.html  — 큰 이미지(base64)를 character-site/assets/inline/ 의 파일로 뺀 가벼운 페이지(저장소에 올라가요)
 //   · Claude 아티팩트용 dist/artifact.html        — 이미지가 전부 안에 들어 있는 한 파일(아티팩트는 외부 이미지를 못 불러와요. 저장소에는 올리지 않아요)
 //   node tools/deploy/build.mjs          두 산출물을 만들어 씀(안 쓰는 옛 이미지 파일은 지워요)
+//   node tools/deploy/build.mjs --compact-artifact  아티팩트용 한 파일에서 큰 지도 SVG 를 글자로 넣어 2.3MB 줄여요(기본은 꺼짐: compact_artifact.mjs 설명 참고)
 //   node tools/deploy/build.mjs --check  저장소에 올라가는 산출물(Pages 용 페이지 + 이미지 파일)이 조각과 같은지만 확인(다르면 종료 코드 1)
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { dirname, join, resolve, relative } from 'node:path';
@@ -61,8 +62,9 @@ if (check) {
   console.log('만듦: ' + manifest.output + ' ← ' + parts.length + '개 조각 (' + pages.html.length + '자, 이미지 파일 ' + pages.files.size + '개를 ' + (sp ? sp.dir : '-') + ' 로 분리)');
   if (manifest.singleOutput) {
     const so = join(root, manifest.singleOutput);
-    // 아티팩트(한 파일)는 16MB 한도가 있어서, 큰 지도 SVG 는 base64 로 한 번 더 감싸지 않고 글자 그대로 넣어요(그림은 그대로, 약 1/4 가벼워짐).
-    const art = compactSvgUris(single);
+    // --compact-artifact: 큰 지도 SVG 를 base64 로 한 번 더 감싸지 않고 글자 그대로 넣어요(그림은 그대로, 약 2.3MB 가벼워짐).
+    // 기본으로는 끄고 있어요: 글자로 넣으면 SVG 안의 타일 그림 주소 1400여 개가 겉으로 드러나서, 아티팩트 게시 때 "data: 주소가 너무 많아 조직 밖 사람은 못 연다"는 경고가 떠요.
+    const art = process.argv.includes('--compact-artifact') ? compactSvgUris(single) : { html: single, count: 0, saved: 0 };
     mkdirSync(dirname(so), { recursive: true }); writeFileSync(so, art.html);
     console.log('만듦: ' + manifest.singleOutput + ' (아티팩트용 한 파일, ' + art.html.length + '자' + (art.count ? ', 지도 SVG ' + art.count + '개를 글자로 넣어 ' + art.saved + '자 줄임' : '') + ')');
   }
