@@ -17,15 +17,17 @@ html.nm-lock { overflow: hidden; }
 .nm-tb[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #04121a; }
 .nm-tb[hidden] { display: none; }
 
-.nm-stage { position: relative; overflow: hidden; height: clamp(360px, 70vh, 780px); height: clamp(360px, 70svh, 780px); border: 1px solid var(--line); border-radius: 16px; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
-  background: radial-gradient(ellipse at 50% 40%, color-mix(in srgb, var(--accent) 7%, var(--surface)), var(--bg) 85%); }
+.nm-stage { position: relative; overflow: hidden; height: clamp(360px, 72vh, 860px); height: clamp(360px, 72svh, 860px); border: 1px solid var(--line); border-radius: 16px; touch-action: none; cursor: grab; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  background: var(--nm-sea, #020202); }   /* 지도 그림의 바다색과 같은 검정: 그림보다 무대가 넓어 생기는 빈 공간이 그림 가장자리와 이어져 보여요 */
 .nm-stage.drag { cursor: grabbing; }
 .nm-stage.pick { cursor: crosshair; }
 .nm-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .nm-world { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
 .nm-stage.anim .nm-world { transition: transform .28s cubic-bezier(.2, .7, .2, 1); }
 .nm-stage.anim .nm-pin > svg, .nm-stage.anim .nm-tip { transition: transform .28s cubic-bezier(.2, .7, .2, 1); }
-.nm-img { display: block; width: 100%; height: 100%; max-width: none; pointer-events: none; -webkit-user-drag: none; }
+.nm-img { display: block; width: 100%; height: 100%; max-width: none; pointer-events: none; -webkit-user-drag: none; filter: brightness(var(--nm-bright, 1.5)) contrast(1.04);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent); -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent); mask-composite: intersect; }   /* 그림 네 가장자리 4% 는 검정으로 번지게 해서 그림 끝(회색 땅)과 빈 공간 사이의 줄이 안 보이게 */   /* 게임 속 지도가 어두운 판이라 길·건물이 잘 보이게 조금 밝혀요(--nm-bright 로 조절, 1 = 원본) */
 .nm-msg { position: absolute; inset: 0; margin: 0; display: grid; place-content: center; justify-items: center; gap: 10px; text-align: center; color: var(--muted); font-size: .92rem; pointer-events: none; }
 .nm-msg[hidden] { display: none; }
 .nm-retry { pointer-events: auto; font: inherit; font-size: .84rem; font-weight: 700; padding: 5px 14px; border-radius: 999px; border: 1px solid var(--accent); background: none; color: var(--accent); cursor: pointer; }

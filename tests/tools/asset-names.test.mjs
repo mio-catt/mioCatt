@@ -10,7 +10,7 @@ const site = new URL('../../character-site/', import.meta.url);
 const rd = p => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
 const NAME = /^NTE_img_([A-Za-z]+)_([0-9A-Za-z가-힣ㄱ-ㆎ-]+)\.(webp|png|jpg|gif)$/;
 const USAGES = new Set(['Character', 'CharacterArt', 'Awaken', 'Skin', 'SkinThumb', 'SkinPrice', 'Skill', 'Material', 'ConsolePiece', 'ConsoleCoin', 'ConsoleEmblem', 'ConsoleShard', 'CharacterThumb', 'CharacterFace', 'CharacterDetail',
-  'StatIcon', 'Ark', 'ArkType', 'BannerArk', 'BannerBg', 'BannerEvent', 'BannerHero', 'Dice', 'Avatar', 'UpdateArt', 'NoticeArt', 'MaintArt', 'Unused']);
+  'StatIcon', 'Ark', 'ArkType', 'BannerArk', 'BannerBg', 'BannerEvent', 'BannerHero', 'Dice', 'Avatar', 'UpdateArt', 'NoticeArt', 'MaintArt', 'MapArt', 'Unused']);
 const files = dir => readdirSync(new URL(dir, site)).filter(n => statSync(new URL(dir + n, site)).isFile());
 const assetFiles = files('assets/'), inlineFiles = files('assets/inline/'), artFiles = files('art/');
 

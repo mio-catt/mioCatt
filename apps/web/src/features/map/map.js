@@ -9,7 +9,7 @@
     function r2(n) { return Math.round(n * 100) / 100; }
     function clamp(n, a, b) { return Math.min(b, Math.max(a, n)); }
     function fitScale(W, H, iw, ih) { return (W > 0 && H > 0 && iw > 0 && ih > 0) ? Math.min(W / iw, H / ih) : 1; }
-    function limits(W, H, iw, ih) { var f = fitScale(W, H, iw, ih); return { min: f, max: Math.max(f * 8, 2) }; }   // 가장 작게 = 그림 전체가 보일 때, 가장 크게 = 전체의 8배(그림 원본 크기의 2배는 항상 볼 수 있게)
+    function limits(W, H, iw, ih) { var f = fitScale(W, H, iw, ih); return { min: f, max: Math.max(f * 4, 3) }; }   // 가장 작게 = 그림 전체가 보일 때, 가장 크게 = 전체의 4배(그림이 커서 전체 배율이 작으면 원본 크기의 3배까지)
     function clampView(v, W, H, iw, ih) {   // 배율을 한계 안으로, 그림이 무대 밖으로 다 나가 빈 칸만 보이지 않게(그림이 무대보다 작은 쪽은 가운데)
       var lim = limits(W, H, iw, ih), s = clamp(v.s, lim.min, lim.max), w = iw * s, h = ih * s;
       return { s: s, x: w <= W ? (W - w) / 2 : clamp(v.x, W - w, 0), y: h <= H ? (H - h) / 2 : clamp(v.y, H - h, 0) };

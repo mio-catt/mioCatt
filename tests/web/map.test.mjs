@@ -21,8 +21,8 @@ const near = (a, b, e = 1e-9) => assert.ok(Math.abs(a - b) <= e, a + ' ≈ ' + b
 test('보기 계산: 전체 보기 배율 · 한계 · 가운데 맞추기 · 그림 밖으로 안 끌려요', () => {
   const { T } = load();
   near(T.fitScale(800, 600, 3200, 2000), 0.25); near(T.fitScale(800, 600, 1000, 3000), 0.2); assert.equal(T.fitScale(0, 600, 3200, 2000), 1, '무대 크기를 모를 땐 1');
-  const lim = T.limits(800, 600, 3200, 2000); near(lim.min, 0.25); near(lim.max, 2, 1e-9);   // 전체의 8배(2.0)와 원본의 2배(2) 중 큰 쪽
-  assert.ok(T.limits(800, 600, 100, 100).max > 2, '작은 그림은 전체의 8배까지');
+  const lim = T.limits(800, 600, 3200, 2000); near(lim.min, 0.25); near(lim.max, 3, 1e-9);   // 전체의 4배(1.0)와 원본의 3배(3) 중 큰 쪽
+  near(T.limits(800, 600, 1000, 500).max, 3.2, 1e-9); assert.ok(T.limits(800, 600, 100, 100).max >= 24, '작은 그림은 전체의 4배(여기선 원본의 24배)까지');
   const f = T.fitView(800, 600, 3200, 2000);   // 가로가 꽉 차고 세로는 가운데(남는 100px 의 절반)
   near(f.s, 0.25); near(f.x, 0); near(f.y, 50);
   const big = T.clampView({ s: 1, x: 500, y: 500 }, 800, 600, 3200, 2000);   // 확대한 상태: 그림 왼쪽 위 모서리가 무대 안으로 들어오지 않아요
@@ -41,7 +41,7 @@ test('확대: 마우스(손가락) 아래 그림 자리가 그대로 · 한계�
     const b = pt(v, px, py), z = T.zoomAt(v, v.s * 3, px, py, W, H, iw, ih), a = pt(z, px, py);
     assert.ok(Math.abs(a.x - b.x) < 0.02 && Math.abs(a.y - b.y) < 0.02, px + ',' + py + ' → ' + JSON.stringify(b) + ' / ' + JSON.stringify(a));
   }
-  v = T.zoomAt(v, v.s * 1000, 400, 300, W, H, iw, ih); near(v.s, 2);
+  v = T.zoomAt(v, v.s * 1000, 400, 300, W, H, iw, ih); near(v.s, 3);
   v = T.zoomAt(v, 0.0001, 400, 300, W, H, iw, ih); near(v.s, 0.25);
 });
 
