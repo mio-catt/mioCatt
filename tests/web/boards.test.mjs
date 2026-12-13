@@ -7,7 +7,8 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const read = f => readFileSync(new URL('../../apps/web/src/features/' + f, import.meta.url), 'utf8');
-const SRC = ['media/helpers.js', '../shared/route-names.js', 'boards/board-kit.js', 'boards/play.js', 'boards/pinkpus.js'].map(read).join('\n');
+const uiSrc = read('comments/ui.js'), TOMB_HELPERS = uiSrc.slice(uiSrc.indexOf('  var CM_PRISON = '), uiSrc.indexOf('  function cmAdmMsg(e)'));   // 수감된 댓글·글 문구와 끼워 넣기 도우미는 실제 코드를 그대로 씀
+const SRC = ['media/helpers.js', '../shared/route-names.js', 'boards/board-kit.js', 'boards/play.js', 'boards/pinkpus.js'].map(read).join('\n') + '\n' + TOMB_HELPERS;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => '&#' + ch.charCodeAt(0) + ';');
 const plain = x => JSON.parse(JSON.stringify(x));
 function el() { const e = { value: '', textContent: '', innerHTML: '', className: '', hidden: false, disabled: false, children: [], classList: { toggle() {}, add() {}, remove() {}, contains: () => false }, addEventListener() {}, querySelector: () => null, querySelectorAll: () => [], contains: () => false, setAttribute() {}, getAttribute: () => null, focus() {}, scrollIntoView() {} }; return e; }
@@ -17,7 +18,7 @@ function load(over = {}) {
     window: {}, JSON, Object, Math, Array, Date, Promise, TextEncoder, console, setTimeout, clearTimeout, Number, String, parseInt, isFinite,
     esc, store: [{ id: 'p01', name: '감정사' }, { id: 'p02', name: '사키리' }], CAT: { byId: { p01: {}, p02: {} } },
     ptCh: id => ({ p01: 1, p02: 1 })[id] || null, ptNm: id => id, ptAv: () => '<span class="pt-av"></span>',
-    cmEnc8: t => new TextEncoder().encode(t), cmNick: u => 'nick-' + u, cmTime: () => 't', vtIc: () => '', cmOpen: async () => null, cmValid: () => true, cmFlash() {}, cmStart() {},
+    cmEnc8: t => new TextEncoder().encode(t), cmNick: u => 'nick-' + u, cmTime: () => 't', vtIc: () => '', cmOpen: async () => null, cmValid: () => true, cmFlash() {}, cmStart() {}, cmAdm: () => false,
     CM: { uid: 'me', db: true, can: true, be: 'gh', cache: {}, last: 0, plain: {}, keyVol: false }, calls, els,
     document: { activeElement: null },
     $: id => (id in els ? els[id] : (els[id] = el())),
@@ -213,6 +214,23 @@ test('글 목록 HTML: 내 글에만 수정·삭제, 추천 10번 이상 비추�
   assert.match(other, /href="#연주-abc123"/, '글 링크는 한국어 화면 주소');
   assert.match(other, /data-act="vote"[^>]*aria-disabled="true"|data-act="vote"/); assert.match(mine, /data-why="mine"[^>]*aria-disabled="true"/, '내 글에는 투표 불가');
   const jailed = c.bdPostHtml(B, mk('you', { dn: new Array(10).fill('x') }), 0, [], {}); assert.match(jailed, /pt-jailed/); assert.doesNotMatch(jailed, /pf-cs/, '가려진 글은 본문을 그리지 않음');
+});
+
+test('글 목록 HTML: 관리자에게만 남의 글·댓글에 「관리자 삭제」가 보이고(내 글엔 보통 삭제), 수감된 댓글은 문구만 남는다', () => {
+  const p = { ti: 't', ds: '', sg: '', tn: '', ky: '', bp: 0, cd: '', ia: 'g', md: 'k', st: [], y: [] };
+  const mk = (u, extra = {}) => ({ r: { u, it: { i: 'abc123', k: 'play', t: 1, ...extra } }, p });
+  const kid = (u, i, extra = {}) => ({ u, it: { i, k: 'play', t: 2, p: 'abc123', ...extra } });
+  const v = load(), a = load({ cmAdm: () => true });
+  assert.doesNotMatch(v.bdPostHtml(v.PLAY, mk('you'), 0, [], {}), /data-adm/, '방문자에겐 없음');
+  const post = a.bdPostHtml(a.PLAY, mk('you'), 0, [], {}); assert.match(post, /data-act="del" data-adm="1" data-t="관리자 삭제"/); assert.doesNotMatch(post, /data-act="edit"/, '남의 글은 고칠 수 없음');
+  const own = a.bdPostHtml(a.PLAY, mk('me'), 0, [], {}); assert.doesNotMatch(own, /data-adm/, '관리자라도 내 글은 보통 삭제');
+  a.PLAY.S.open.abc123 = true; v.PLAY.S.open.abc123 = true;
+  const kids = [kid('you', 'k1'), kid('you', 'k2', { g: 2, v: '', d: '' }), kid('you', 'k3', { g: 1, v: '', d: '' }), kid('me', 'k4')], T = { k1: '안녕', k4: '내 댓글' };
+  const ha = a.bdPostHtml(a.PLAY, mk('you'), 0, kids, T), hv = v.bdPostHtml(v.PLAY, mk('you'), 0, kids, T);
+  assert.equal((ha.match(/수감된 댓글입니다\./g) || []).length, 1, '관리자가 지운 댓글(g:2)만 수감 문구로 남음'); assert.doesNotMatch(ha, /삭제된 코멘트/, '작성자가 지운 답글(g:1)은 그대로 숨김');
+  assert.match(ha, /댓글 2</, '개수에는 수감·삭제 자리를 세지 않음');
+  assert.match(ha, /data-act="rdel" data-adm="1"[^>]*data-i="k1"/); assert.doesNotMatch(ha, /data-adm="1"[^>]*data-i="k4"/, '내 댓글엔 관리자 버튼 없음'); assert.doesNotMatch(ha, /data-adm="1"[^>]*data-i="k2"/, '이미 수감된 댓글엔 버튼 없음');
+  assert.doesNotMatch(hv, /data-adm/); assert.match(hv, /수감된 댓글입니다\./, '방문자에게도 수감 문구는 보임');
 });
 
 test('저장: 새 글은 같은 작업 번호 키로 올리고, 저장 불확실이면 같은 내용으로 다시 눌러도 같은 키를 쓴다(COM-13)', async () => {

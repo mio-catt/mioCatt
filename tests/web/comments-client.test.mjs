@@ -226,3 +226,48 @@ test('ADM: 화면 코드 — 수감 문구·관리자 삭제 버튼·답글 자�
     assert.match(s, /cmAdmMsg\(er\)/, n + ': 관리자 삭제 오류 안내');
   }
 });
+
+// ── 관리자 삭제: 게시판 글(최상위) → '수감된 글입니다.' ──
+function loadMerge() {
+  const src = readFileSync(new URL('../../apps/web/src/features/comments/ui.js', import.meta.url), 'utf8');
+  const a = src.indexOf("  var CM_PRISON_POST"), b = src.indexOf('  function cmAdmMsg(e)');
+  assert.ok(a > 0 && b > a, '수감된 글 도우미를 찾을 수 없어요');
+  const ctx = { esc: s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;') }; vm.createContext(ctx); vm.runInContext(src.slice(a, b), ctx); return ctx;
+}
+const post = (i, t) => ({ r: { it: { i, t } } }), tomb = (i, t) => ({ r: { it: { i, t, g: 2 } }, gone: true });
+const ids = a => a.map(x => x.r.it.i).join(',');
+
+test('ADM-글: 수감된 글 자리는 최신순·오래된순에서 시간 순서대로 끼워 넣고, 다른 정렬에서는 끝에 붙인다', () => {
+  const c = loadMerge(), vis = [post('p5', 50), post('p3', 30), post('p1', 10)], ts = [tomb('t4', 40), tomb('t0', 0), tomb('t9', 90)];
+  assert.equal(ids(c.cmMergeTombs(vis, ts, 'new', true)), 't9,p5,t4,p3,p1,t0');
+  assert.equal(ids(c.cmMergeTombs(vis.slice().reverse(), ts, 'old', true)), 't0,p1,p3,t4,p5,t9');
+  assert.equal(ids(c.cmMergeTombs(vis, ts, 'up', true)), 'p5,p3,p1,t9,t4,t0', '추천순 등은 끝에(최신 순)');
+  assert.equal(ids(c.cmMergeTombs(vis, [], 'new', true)), 'p5,p3,p1'); assert.equal(c.cmMergeTombs(vis, [], 'new', true), vis, '없으면 그대로');
+});
+
+test('ADM-글: 더 보기로 잘려 있으면 보이는 구간의 수감 자리만 보이고, 글이 하나도 없어도 수감 자리는 보인다', () => {
+  const c = loadMerge(), ts = [tomb('t4', 40), tomb('t0', 0), tomb('t9', 90)], vis = [post('p5', 50), post('p3', 30)];
+  assert.equal(ids(c.cmMergeTombs(vis, ts, 'new', false)), 't9,p5,t4,p3', '맨 아래(오래된 쪽) 글보다 오래된 t0 는 다음 쪽에서');
+  assert.equal(ids(c.cmMergeTombs(vis.slice().reverse(), ts, 'old', false)), 't0,p3,t4,p5', '오래된순에선 가장 새 글보다 새로운 t9 는 다음 쪽에서');
+  assert.equal(ids(c.cmMergeTombs(vis, ts, 'up', false)), 'p5,p3', '다른 정렬은 마지막 쪽에서만');
+  assert.equal(ids(c.cmMergeTombs([], ts, 'new', true)), 't9,t4,t0'); assert.equal(ids(c.cmMergeTombs([], ts, 'new', false)), '');
+});
+
+test('ADM-글: 수감 자리 모양은 문구뿐(본문·버튼·작성자 없음)이고 글 id 만 달린다', () => {
+  const c = loadMerge(), h = c.cmTombHtml(tomb('ab"c', 1));
+  assert.equal(h, '<li class="pt-post pt-gone" data-i="ab&quot;c"><p class="pt-prison">수감된 글입니다.</p></li>');
+  assert.doesNotMatch(h, /button|data-act|<b>/);
+});
+
+test('ADM-글: 파티·연주·핑크퍼스 글 화면 코드 — 남의 글에 관리자 삭제, 수감 자리(개수 제외), 필터를 건 동안엔 숨김', () => {
+  const rd = f => readFileSync(new URL('../../apps/web/src/features/' + f, import.meta.url), 'utf8');
+  for (const [n, s] of [['parties', rd('parties/board.js')], ['boards', rd('boards/board-kit.js')]]) {
+    assert.match(s, /else if \(r\.it\.g === 2\) tombs\.push\(\{ r: r, gone: true \}\)/, n + ': g:2 글을 따로 모음(글 개수에는 안 셈: posts 에 안 넣음)');
+    assert.match(s, /cmMergeTombs\(vis, showT,/, n + ': 수감 자리를 보이는 글 사이에 끼움');
+    assert.match(s, /x\.gone \? cmTombHtml\(x\)/, n + ': 수감 자리 표시');
+    assert.match(s, /showT = [^;]*\? tombs : \[\]/, n + ': 필터를 건 동안엔 숨김');
+    assert.match(s, /data-act="del" data-adm="1"/, n + ': 남의 글 관리자 삭제 버튼');
+    assert.match(s, /!list\.length && !showT\.length/, n + ': 글이 다 수감돼도 빈 목록 안내로 덮지 않음');
+  }
+  assert.match(rd('comments/ui.js'), /CM_PRISON_POST = '수감된 글입니다\.'/);
+});

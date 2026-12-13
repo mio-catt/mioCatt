@@ -142,7 +142,7 @@ function applyDelete(list, cid, id, u, admin) {
   if (ix < 0) return { error: 'gone', status: 404 };
   if (admin && list[ix].u !== u) {
     if (list[ix].g) return { error: 'gone', status: 404 };
-    const o = list[ix], tomb = list[ix] = { i: o.i, k: cid, t: o.t, v: '', d: '', u: o.u, g: 2, r: REV(o) + 1 }; if (o.p) tomb.p = o.p;
+    const o = list[ix], tomb = list[ix] = { i: o.i, k: cid, t: o.t, v: '', d: '', u: o.u, g: 2, r: REV(o) + 1, ...(o.p ? { p: o.p } : {}) };
     return { items: list, item: tomb };
   }
   if (list[ix].u !== u) return { error: 'not_yours', status: 403 };

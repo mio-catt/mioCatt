@@ -100,7 +100,7 @@
       '<div class="pt-ft">' + (gh ? ['up', 'down'].map(function (d) { var on = d === 'up' ? my : myd, n = d === 'up' ? up.length : dn.length;
         return '<button type="button" class="pt-vt' + (d === 'down' ? ' dn' : '') + (on ? ' on' : '') + '" data-act="vote" data-v="' + d + '" data-i="' + esc(id) + '" data-why="' + (mine ? 'mine' : canW ? '' : 'off') + '"' + (mine || !canW ? ' aria-disabled="true"' : '') + ' aria-pressed="' + on + '">' + vtIc(d) + ' ' + (d === 'up' ? '추천' : '비추천') + ' <b>' + n + '</b></button>'; }).join('') : '') +
       (dn.length >= 10 ? '<button type="button" class="pt-lk" data-act="jail" data-i="' + esc(id) + '">다시 가리기</button>' : '') + '<button type="button" class="pt-ct' + (o ? ' on' : '') + '" data-act="rp" data-i="' + esc(id) + '">댓글 ' + nk + '</button>' +
-      (mine ? '<button type="button" class="pt-lk" data-act="edit" data-i="' + esc(id) + '">수정</button><button type="button" class="pt-lk pt-del" data-act="del" data-u="' + esc(x.r.u) + '" data-i="' + esc(id) + '">삭제</button>' : '') + '</div>';
+      (mine ? '<button type="button" class="pt-lk" data-act="edit" data-i="' + esc(id) + '">수정</button><button type="button" class="pt-lk pt-del" data-act="del" data-u="' + esc(x.r.u) + '" data-i="' + esc(id) + '">삭제</button>' : cmAdm() ? '<button type="button" class="pt-lk pt-del pt-adm" data-act="del" data-adm="1" data-t="관리자 삭제" data-u="' + esc(x.r.u) + '" data-i="' + esc(id) + '" title="관리자 전용">관리자 삭제</button>' : '') + '</div>';
     if (o) {
       h += '<div class="pt-rpw"><ul class="pt-rps">' + ks.map(function (k) {
         var km = CM.uid && k.u === CM.uid;
@@ -119,9 +119,9 @@
     var nb = $('pt-new'); if (nb) nb.hidden = !ptCanWrite() && ptReady(); ptOwnSum();
     if (!loaded) { box.innerHTML = '<li class="pt-empty">불러오는 중…</li>'; return; }
     if (!ptReady()) { var sm0 = $('pt-sum'); if (sm0) sm0.textContent = ''; box.innerHTML = '<li class="pt-empty">' + (PT.failed || CM.failed ? '코멘트 서버에 연결하지 못했어요. 잠시 뒤 새로고침해 주세요.' : '불러오는 중…') + '</li>'; $('pt-more').hidden = true; return; }
-    var rows = ptRows(), byId = {}, posts = [], kids = {};
+    var rows = ptRows(), byId = {}, posts = [], kids = {}, tombs = [];
     rows.forEach(function (r) { byId[r.it.i] = r; });
-    rows.forEach(function (r) { if (r.it.p) { if (byId[r.it.p]) (kids[r.it.p] = kids[r.it.p] || []).push(r); } else if (!r.it.g) posts.push(r); });
+    rows.forEach(function (r) { if (r.it.p) { if (byId[r.it.p]) (kids[r.it.p] = kids[r.it.p] || []).push(r); } else if (!r.it.g) posts.push(r); else if (r.it.g === 2) tombs.push({ r: r, gone: true }); }); // 관리자가 지운 글(g:2)은 '수감된 글입니다.' 자리로 남기고 개수에는 세지 않음
     var tok = ++PT.tok;
     Promise.all(posts.map(function (r) { return cmOpen(r.it); })).then(function (tx) {
       if (tok !== PT.tok) return;
@@ -146,13 +146,14 @@
       }
       var more = $('pt-more'), vis = list.slice(0, PT.shown); var sm = $('pt-sum'); if (sm) sm.innerHTML += ' · 지금 보기 <b>' + list.length + '개</b>' + (fid && !full.some(function (x) { return x.r.it.i === fid; }) ? ' · 찾는 글은 삭제되었거나 없어요. 전체 목록을 보여 드려요' : '');
       more.hidden = list.length <= PT.shown; more.textContent = '더 보기 (' + (list.length - PT.shown) + ')';
-      if (!list.length) { box.innerHTML = '<li class="pt-empty">' + (all ? '조건에 맞는 파티가 아직 없어요. 필터를 바꾸거나 보유 캐릭터를 더 골라 보세요.' : '아직 올라온 파티가 없어요. 첫 파티 구성을 올려 보세요!') + '</li>'; return; }
+      var showT = PT.flt === 'all' && !PT.cf ? tombs : []; // 필터를 건 동안에는 수감된 자리를 숨김
+      if (!list.length && !showT.length) { box.innerHTML = '<li class="pt-empty">' + (all ? '조건에 맞는 파티가 아직 없어요. 필터를 바꾸거나 보유 캐릭터를 더 골라 보세요.' : '아직 올라온 파티가 없어요. 첫 파티 구성을 올려 보세요!') + '</li>'; return; }
       var need = []; vis.forEach(function (x) { if (PT.open[x.r.it.i]) (kids[x.r.it.i] || []).forEach(function (k) { if (!k.it.g) need.push(k); }); });
       Promise.all(need.map(function (k) { return cmOpen(k.it); })).then(function (rt) {
         if (tok !== PT.tok) return;
         var T = {}; need.forEach(function (k, i) { T[k.it.i] = rt[i]; });
         var keep = document.activeElement && document.activeElement.classList && document.activeElement.classList.contains('pt-rta') ? document.activeElement.getAttribute('data-i') : null;
-        box.innerHTML = vis.map(function (x, i) { return ptPostHtml(x, S === 'up' && (x.r.it.up || []).length > 0 && i < 3 ? i + 1 : 0, kids[x.r.it.i] || [], T); }).join('');
+        box.innerHTML = cmMergeTombs(vis, showT, S, list.length <= PT.shown).map(function (x, i) { return x.gone ? cmTombHtml(x) : ptPostHtml(x, S === 'up' && (x.r.it.up || []).length > 0 && i < 3 ? i + 1 : 0, kids[x.r.it.i] || [], T); }).join('');
         if (PT.focus && PT.fdone !== PT.focus) { var fe = box.querySelector('.pt-post[data-i="' + PT.focus + '"]'); if (fe) { PT.fdone = PT.focus; fe.classList.add('pt-hit'); fe.setAttribute('tabindex', '-1'); fe.scrollIntoView({ block: 'center' }); try { fe.focus({ preventScroll: true }); } catch (e) {} } }
         if (keep) { var ta = box.querySelector('.pt-rta[data-i="' + keep + '"]'); if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } }
       });

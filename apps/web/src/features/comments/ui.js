@@ -114,6 +114,16 @@
     return e && (e.code === 'timeout' || e.code === 'bad_body') ? '서버 응답을 확인하지 못했어요. 새로고침해서 확인해 주세요.' : '코멘트 서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
   }
   var CM_PRISON = '수감된 댓글입니다.'; // 관리자가 지운 코멘트(g:2)가 보이는 문구
+  var CM_PRISON_POST = '수감된 글입니다.'; // 관리자가 지운 게시판 글(최상위, g:2)
+  function cmTombHtml(x) { return '<li class="pt-post pt-gone" data-i="' + esc(x.r.it.i) + '"><p class="pt-prison">' + CM_PRISON_POST + '</p></li>'; }
+  function cmMergeTombs(vis, tombs, mode, complete) { // 보이는 글 사이에 '수감된 글' 자리를 시간 순서대로 끼워 넣음(최신순·오래된순). 그 밖의 정렬은 끝에 붙이고, 더 보기로 잘려 있으면 보이는 구간의 것만
+    if (!tombs.length) return vis;
+    var asc = mode === 'old', tm = function (x) { return x.r.it.t; }, ts = tombs.slice().sort(function (a, b) { return asc ? tm(a) - tm(b) : tm(b) - tm(a); });
+    if (mode !== 'new' && mode !== 'old') return complete ? vis.concat(ts) : vis;
+    if (!complete && vis.length) { var edge = tm(vis[vis.length - 1]); ts = ts.filter(function (x) { return asc ? tm(x) <= edge : tm(x) >= edge; }); }
+    else if (!complete) ts = [];
+    var out = vis.concat(ts); out.sort(function (a, b) { return asc ? tm(a) - tm(b) : tm(b) - tm(a); }); return out;
+  }
   function cmAdmMsg(e) { // 관리자 삭제가 실패했을 때 그 자리에서 알리는 말
     var c = e && e.code, er = e && e.err;
     if (c === 'gone' || (c === 'http' && er === 'gone')) return '이미 삭제된 코멘트예요.';
