@@ -34,7 +34,7 @@ GitHub Pages는 처음 한 번만 저장소 **Settings → Pages → Build and d
 ## 게시판(커뮤니티)
 메뉴의 **파티 구성**과 **유틸리티**(연주 · 핑크퍼스)는 같은 방식의 글·댓글·추천 게시판이에요. 글은 브라우저에서 암호화돼 댓글 Worker(`apps/worker`)를 거쳐 비공개 저장소에 저장돼요.
 
-상단 메뉴의 **NAPS**는 게임 속 지도 메뉴예요(`#NAPS`). 끌어서 이동 · 휠/두 손가락 확대·축소 · 핀(분류 단추 · 검색 · 목록) · 크게 보기를 지원하는 지도 뷰어(`apps/web/src/features/map/`)예요. 지도 그림은 게임 타일 원본(`content/map/source/tiles/main/<단계>_<가로>_<세로>.jpg`)을 손대지 않고 한 장의 SVG 로 깔아 만들어요(`python3 tools/deploy/tile_map.py content/map/source/tiles/main --embed main` → `apps/web/src/shared/assets/map-art.js`; 자리마다 가장 자세한 타일이 보여요; 칸 크기가 다른 512px webp 타일 묶음 `content/map/source/tiles/main-512` 도 같이 깔아요. 비트맵 한 장뿐일 땐 `tools/deploy/trace_map.py` 로 벡터를 만들 수도 있어요), 핀·분류는 `content/map/map.js` 에 넣고(자세히는 `content/README.md` 의 '지도'), 그림이 없으면 "이미지 준비 중" 화면이 나와요.
+**유틸리티** 메뉴 맨 위의 **NAPS**는 게임 속 지도 메뉴예요(`#NAPS`, 사이트맵에서도 유틸리티 아래에 있어요). 끌어서 이동 · 휠/두 손가락 확대·축소 · 핀(분류 단추 · 검색 · 목록) · 크게 보기를 지원하는 지도 뷰어(`apps/web/src/features/map/`)예요. 지도 그림은 게임 타일 원본(`content/map/source/tiles/main/<단계>_<가로>_<세로>.jpg`)을 손대지 않고 한 장의 SVG 로 깔아 만들어요(`python3 tools/deploy/tile_map.py content/map/source/tiles/main --embed main` → `apps/web/src/shared/assets/map-art.js`; 자리마다 가장 자세한 타일이 보여요; 칸 크기가 다른 512px webp 타일 묶음 `content/map/source/tiles/main-512` 도 같이 깔아요. 비트맵 한 장뿐일 땐 `tools/deploy/trace_map.py` 로 벡터를 만들 수도 있어요), 핀·분류는 `content/map/map.js` 에 넣고(자세히는 `content/README.md` 의 '지도'), 그림이 없으면 "이미지 준비 중" 화면이 나와요.
 
 | 게시판 | 해시 | 코드 | 올리는 것 |
 |---|---|---|---|
