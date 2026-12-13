@@ -195,6 +195,42 @@ class TileMap(unittest.TestCase):
         self.assertNotRegex(svg, r'<image x="%s" y="%s" width="160\.' % (M.T._f(k * 160), M.T._f(k * 160)))
         self.assertEqual(st['pruned'], 1)
 
+    # ---- 다듬은 타일(clean_tiles.py 결과, 512px webp) ----
+    def _clean(self, z, x, y, ok=True, v=15):
+        d = os.path.join(self.d, 'clean'); os.makedirs(d, exist_ok=True)
+        p = os.path.join(d, '%d_%d_%d.webp' % (z, x, y))
+        if not ok:
+            with open(p, 'wb') as fh:
+                fh.write(b'No Content: x')
+            return p
+        a = np.full((512, 512, 3), v, np.uint8); a[:, 200:232] = 190
+        Image.fromarray(a).save(p, 'WEBP', quality=90)
+        return p
+
+    def test_load_clean_filters(self):
+        self._clean(6, 3, 3); self._clean(6, 4, 3, ok=False); self._clean(7, 0, 0); self._clean(3, 9, 0)
+        self.assertEqual(sorted(M.load_clean(os.path.join(self.d, 'clean'))), [(6, 3, 3)], '진짜 webp · 단계 2~6 · 범위 안만')
+        self.assertEqual(M.load_clean(''), {}); self.assertEqual(M.load_clean(os.path.join(self.d, 'none')), {})
+
+    def test_clean_tile_replaces_original_jpg(self):
+        p = os.path.join(self.td, '6_20_20.jpg'); road_tile(p)
+        c = self._clean(6, 20, 20)
+        svg, st = M.build(self.td, self.base, dir_clean=os.path.join(self.d, 'clean'))
+        with open(p, 'rb') as f:
+            self.assertNotIn(base64.b64encode(f.read()).decode(), svg, '다듬은 타일이 있으면 원본 jpg 는 안 깔아요')
+        with open(c, 'rb') as f:
+            self.assertIn(base64.b64encode(f.read()).decode(), svg, '다듬은 타일 바이트가 그대로 들어가요')
+        self.assertRegex(svg, r'<image x="%s" y="%s" width="160\.\d+" height="160\.\d+" preserveAspectRatio="none" href="data:image/webp;base64,' % (M.T._f(20 * 160), M.T._f(20 * 160)))
+        self.assertEqual(st['clean'], 1)
+        svg0, st0 = M.build(self.td, self.base)
+        self.assertEqual(st0['clean'], 0); self.assertIn('data:image/jpeg', svg0)
+
+    def test_clean_flat_tile_still_skipped_against_underlying(self):
+        d = os.path.join(self.d, 'clean'); os.makedirs(d, exist_ok=True)
+        Image.fromarray(np.full((512, 512, 3), 20, np.uint8)).save(os.path.join(d, '5_4_4.webp'), 'WEBP', lossless=True)
+        svg, st = M.build(self.td, self.base, dir_clean=d)
+        self.assertEqual(st['skipped'] >= 1, True); self.assertNotRegex(svg, r'<image x="1280" y="1280"')
+
     def test_feather_edges_present(self):
         svg, _ = M.build(self.td, self.base)
         for i in ('fl', 'fr', 'ft', 'fb'):

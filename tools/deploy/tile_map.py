@@ -5,6 +5,7 @@
 이 도구는 타일 그림을 손대지 않고(JPEG 바이트 그대로) 단계 낮은 것부터 차례로 깔아요 — 단계 2(전체 4×4칸) → 3 → 4 → 5 → 6.
 그래서 어느 자리든 **그 자리에 있는 가장 자세한 원본 타일**이 보여요(타일이 없는 칸은 한 단계 낮은 타일이 늘어나 보여요).
 
+- `tools/deploy/clean_tiles.py` 로 잡티를 지우고 모서리를 매끈하게 다듬은 타일(`--clean` 폴더의 `<단계>_<가로>_<세로>.webp`, 512px)이 있는 칸은 원본 jpg 대신 그걸 깔아요.
 - 칸 크기가 다른 **512px 타일**(`--tiles512` 폴더의 `z3/<가로>_<세로>.webp`, `z4/…` — 세상을 z3 은 25×25칸, z4 는 51×51칸으로 나눈 것)도 같은 방식으로 얹어요.
   해상도(지도 한 칸당 픽셀 수)가 낮은 것부터 차례로 깔아서(… 단계 5 → 512px z3 → 단계 6 → 512px z4) 어느 자리든 가장 자세한 원본이 위에 와요.
 - 한 칸이 모두 같은 색이면(바다 · 빈 칸) 그림 대신 사각형 하나로 적어서 용량을 아껴요.
@@ -55,6 +56,24 @@ def load_all(tile_dir):
                 z, x, y = (int(v) for v in m.groups()[:3])
                 if z <= MAX_LEVEL and x < 2 ** z and y < 2 ** z:
                     out[(z, x, y)] = os.path.join(tile_dir, name)
+    return out
+
+
+def load_clean(dir_clean):
+    """{(단계, 가로, 세로): 파일 경로} — 다듬은 타일(`<단계>_<가로>_<세로>.webp`), 범위 안이고 진짜 webp 인 것만."""
+    out = {}
+    if dir_clean and os.path.isdir(dir_clean):
+        for name in sorted(os.listdir(dir_clean)):
+            m = re.match(r'^(\d+)_(\d+)_(\d+)\.webp$', name)
+            if not m:
+                continue
+            z, x, y = (int(v) for v in m.groups())
+            if BASE_LEVEL <= z <= MAX_LEVEL and x < 2 ** z and y < 2 ** z:
+                path = os.path.join(dir_clean, name)
+                with open(path, 'rb') as fh:
+                    head = fh.read(12)
+                if head[:4] == b'RIFF' and head[8:12] == b'WEBP':
+                    out[(z, x, y)] = path
     return out
 
 
@@ -185,15 +204,16 @@ def prune_hidden(items, step=4):
     return keep
 
 
-def build(tile_dir, base_path='', dir512='', prune=True):
+def build(tile_dir, base_path='', dir512='', prune=True, dir_clean=''):
     """타일 폴더(+ 512px 타일 폴더) → (SVG 글자, 요약)."""
     tiles = load_all(tile_dir)
     t512 = load_512(dir512)
+    clean = load_clean(dir_clean)
     base = None
     if base_path and os.path.exists(base_path):
         base = Image.open(base_path).convert('RGB')
     items = []   # (묶음('' | 'w'), x0, y0, 크기, SVG 요소, 그림 바이트 수) — 깐 순서대로
-    stats = {'rect': 0, 'img': 0, 'img_bytes': 0, 'levels': {}, 'base_crop': 0, 'skipped': 0, 'w512': {}, 'w512_bytes': 0}
+    stats = {'rect': 0, 'img': 0, 'img_bytes': 0, 'levels': {}, 'base_crop': 0, 'skipped': 0, 'w512': {}, 'w512_bytes': 0, 'clean': 0}
     shown = {}   # (단계, 가로, 세로) → 지금 보이는 그림(RGB 배열, 한 가지 색이면 색 하나)
     canvas = Canvas()
     n2 = 2 ** BASE_LEVEL
@@ -225,12 +245,18 @@ def build(tile_dir, base_path='', dir512='', prune=True):
         if z == BASE_LEVEL:
             cells = [(x, y) for y in range(n2) for x in range(n2)]
         else:
-            cells = sorted({(x, y) for (zz, x, y) in tiles if zz == z}, key=lambda c: (c[1], c[0]))
+            cells = sorted({(x, y) for (zz, x, y) in list(tiles) + list(clean) if zz == z}, key=lambda c: (c[1], c[0]))
         tu = WORLD / 2 ** z
         cnt = 0
         for (x, y) in cells:
             path = tiles.get((z, x, y))
-            if path:
+            cpath = clean.get((z, x, y))
+            if cpath:   # 다듬은 타일(512px webp)이 있으면 원본 jpg 대신
+                with open(cpath, 'rb') as fh:
+                    raw = fh.read()
+                im = Image.open(io.BytesIO(raw)).convert('RGB')
+                mime = 'image/webp'; stats['clean'] += 1
+            elif path:
                 with open(path, 'rb') as fh:
                     raw = fh.read()
                 im = Image.open(io.BytesIO(raw)).convert('RGB')
@@ -245,6 +271,8 @@ def build(tile_dir, base_path='', dir512='', prune=True):
                 stats['base_crop'] += 1
             else:
                 continue
+            if im.size != (TILE_PX, TILE_PX):   # 다듬은 타일은 512px — 아래 비교·기록은 256px 로 줄여서
+                im = im.resize((TILE_PX, TILE_PX), Image.BOX) if cpath else im
             flat = classify(im)
             if flat:
                 under, sd = underlying(shown, z, x, y)
@@ -295,6 +323,7 @@ def main(argv=None):
     ap.add_argument('output', nargs='?', default='')
     ap.add_argument('--tiles512', default=None, help='512px 타일 폴더(z3/·z4/ 안에 <가로>_<세로>.webp). 안 주면 타일 폴더 옆의 main-512 가 있으면 그걸 써요')
     ap.add_argument('--base', default='content/map/source/main-1024.webp', help='단계 2 의 빠진 칸을 채울 기본 그림(무손실)')
+    ap.add_argument('--clean', default=None, help='다듬은 타일 폴더(<단계>_<가로>_<세로>.webp, clean_tiles.py 결과). 안 주면 타일 폴더 옆의 main-clean 이 있으면 그걸 써요')
     ap.add_argument('--keep-hidden', action='store_true', help='위 타일에 통째로 가려진 타일도 그대로 둬요(기본은 용량을 아끼려고 빼요)')
     ap.add_argument('--embed', default='', help='만든 SVG 를 map-art.js 에 이 지도 id 의 그림으로 넣어요')
     a = ap.parse_args(argv)
@@ -304,7 +333,11 @@ def main(argv=None):
     if d512 is None:
         cand = os.path.join(os.path.dirname(os.path.normpath(a.tiles)), os.path.basename(os.path.normpath(a.tiles)) + '-512')
         d512 = cand if os.path.isdir(cand) else ''
-    svg, stats = build(a.tiles, a.base, d512, prune=not a.keep_hidden)
+    dcl = a.clean
+    if dcl is None:
+        cand = os.path.join(os.path.dirname(os.path.normpath(a.tiles)), os.path.basename(os.path.normpath(a.tiles)) + '-clean')
+        dcl = cand if os.path.isdir(cand) else ''
+    svg, stats = build(a.tiles, a.base, d512, prune=not a.keep_hidden, dir_clean=dcl)
     kb = len(svg.encode('utf-8')) / 1024
     if a.output:
         with open(a.output, 'w', encoding='utf-8') as f:
@@ -313,7 +346,7 @@ def main(argv=None):
     if a.embed:
         T.embed(svg, a.embed)
         print('넣음: %s [%s] (SVG %.0f KB)' % (T.ART_JS, a.embed, kb))
-    print('단계별 타일', stats['levels'], '· 그림 %d장(%.0f KB) · 한 가지 색 %d칸(아래와 같아서 뺀 칸 %d) · 기본 그림에서 자른 칸 %d · 512px 타일 %s(%.0f KB) · 가려져서 뺀 타일 %d장(%.0f KB)' % (stats['img'], stats['img_bytes'] / 1024, stats['rect'], stats['skipped'], stats['base_crop'], stats['w512'], stats['w512_bytes'] / 1024, stats['pruned'], stats['pruned_bytes'] / 1024))
+    print('단계별 타일', stats['levels'], '· 그림 %d장(%.0f KB) · 한 가지 색 %d칸(아래와 같아서 뺀 칸 %d) · 기본 그림에서 자른 칸 %d · 512px 타일 %s(%.0f KB) · 가려져서 뺀 타일 %d장(%.0f KB) · 다듬은 타일 %d칸' % (stats['img'], stats['img_bytes'] / 1024, stats['rect'], stats['skipped'], stats['base_crop'], stats['w512'], stats['w512_bytes'] / 1024, stats['pruned'], stats['pruned_bytes'] / 1024, stats['clean']))
 
 
 if __name__ == '__main__':
