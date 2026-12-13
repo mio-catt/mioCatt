@@ -2,7 +2,7 @@
 """지도 비트맵(webp·png)을 벡터(SVG)로 바꿔요 — 확대해도 깨지지 않는 NAPS 지도용.
 
   python3 tools/deploy/trace_map.py content/map/source/main-1024.webp --embed main
-  python3 tools/deploy/trace_map.py <입력 그림> <출력 .svg> [--thresholds …] [--tol 0.3] [--bright 1.5] [--size 4096] [--blur 0.6] [--sharpen 3] [--denoise 3] [--csmooth 1.5] [--min-area 1.0]
+  python3 tools/deploy/trace_map.py <입력 그림> <출력 .svg> [--thresholds …] [--tol 0.3] [--bright 1.5] [--size 4096] [--blur 0.6] [--sharpen 3] [--denoise 3] [--csmooth 1.5] [--roads 56] [--bld-gain 0.35] [--min-area 1.0]
 
   --embed <지도 id> : 만든 SVG 를 apps/web/src/shared/assets/map-art.js 에 그 id 의 그림으로 넣어요(다른 지도 그림은 그대로 둬요). 출력 .svg 는 안 줘도 돼요.
 
@@ -112,7 +112,7 @@ def area(p):
     return 0.5 * abs(np.dot(x, np.roll(y, -1)) - np.dot(y, np.roll(x, -1)))
 
 
-def trace(path_in, levels=10, tol=0.3, bright=1.5, size=4096, blur=0.7, min_area=1.2, corner=48.0, thresholds=None, blur_low=1.0, soft_below=14.0, tol_soft=0.55, sharpen=0.0, feather=0.0, denoise=0.0, median=0, csmooth=0.0, denoise_from=22.0, hi_gain=0.0):
+def trace(path_in, levels=10, tol=0.3, bright=1.5, size=4096, blur=0.7, min_area=1.2, corner=48.0, thresholds=None, blur_low=1.0, soft_below=14.0, tol_soft=0.55, sharpen=0.0, feather=0.0, denoise=0.0, median=0, csmooth=0.0, denoise_from=22.0, hi_gain=0.0, roads=0.0, bld_gain=0.0):
     im = Image.open(path_in).convert('RGB')
     rgb = np.asarray(im).astype(float)
     h, w = rgb.shape[:2]
@@ -131,18 +131,37 @@ def trace(path_in, levels=10, tol=0.3, bright=1.5, size=4096, blur=0.7, min_area
     else:
         cent = kmeans_1d(vals, hist[hist > 0], levels)
         thr = (cent[:-1] + cent[1:]) / 2.0
+    sg = lambda a: steepen(a, sharpen) if sharpen else a
+    sgray, sgray_raw = sg(gray), sg(gray_raw)
+    near = None
+    if roads > 0:
+        # 길 분리: 길(밝은 곳)은 따로 한 겹으로 또렷하게 그리고, 건물·땅 단계는 「길을 주변 값으로 메운 그림」에서 따요.
+        # 그래야 길 가장자리의 번진 경계가 건물 단계의 겹겹이 테두리(흐릿한 후광)로 남지 않아요.
+        from scipy.ndimage import binary_dilation
+        near = binary_dilation(gaussian_filter(gray_raw, blur) >= roads * 0.9, iterations=2)
+        wgt = (~near).astype(float)
+
+        def fill(a):
+            out, miss = a.copy(), near.copy()
+            for sig in (3.0, 8.0, 20.0):
+                num, den = gaussian_filter(a * wgt, sig), gaussian_filter(wgt, sig)
+                ok = miss & (den > 0.02)
+                out[ok] = num[ok] / den[ok]
+                miss &= ~ok
+            out[miss] = np.median(a[~near])
+            return out
+        sgray_road, sgray, sgray_raw = steepen(gray_raw, max(sharpen, 4.0)), fill(sgray), fill(sgray_raw)   # 길 겹은 잡티 제거 없이(얇은 길의 꼭대기를 안 깎게) 가파르게
     # 단계별 색: 그 단계에 속한 픽셀의 평균 색
     band = np.digitize(gray_raw, thr)   # 잡티 제거 전 밝기로 나눠야 길(얇고 밝은 선)의 진짜 밝기가 색에 담겨요
     colors = []
     for j in range(len(cent)):
-        m = band == j
+        m = (band == j) if near is None else ((band == j) & ~near)
         colors.append(rgb[m].mean(axis=0) if m.any() else np.array([cent[j]] * 3))
     # 얇고 밝은 길은 흐림·잡티 제거에서 꼭대기가 깎여 원본보다 어두워져요 → 밝은 단계(40 → 78)일수록 색을 hi_gain 비율까지 올려 맞춰요
     for j in range(1, len(cent)):
-        colors[j] = np.clip(colors[j] * (1.0 + hi_gain * float(np.clip((thr[j - 1] - 40.0) / 38.0, 0, 1))), 0, 255 / max(bright, 1e-9))
+        t = thr[j - 1]   # 건물 단계(18 → 40)는 bld_gain 비율까지 밝혀 땅과 구분되게 해요
+        colors[j] = np.clip(colors[j] * (1.0 + hi_gain * float(np.clip((t - 40.0) / 38.0, 0, 1)) + bld_gain * float(np.clip((t - 18.0) / 22.0, 0, 1))), 0, 255 / max(bright, 1e-9))
     pad = 3
-    sg = lambda a: steepen(a, sharpen) if sharpen else a
-    sgray, sgray_raw = sg(gray), sg(gray_raw)
     def padded(sig, src):
         g = np.pad(gaussian_filter(src, sig), pad, mode='edge')
         g[:pad, :] = g[-pad:, :] = cent[0]   # 그림 밖은 가장 어두운 단계로 둬서 윤곽이 닫혀요
@@ -155,24 +174,34 @@ def trace(path_in, levels=10, tol=0.3, bright=1.5, size=4096, blur=0.7, min_area
     parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" shape-rendering="geometricPrecision">' % (w * k, h * k, size, round(size * h / w)),
              '<rect width="%d" height="%d" fill="%s"/>' % (w * k, h * k, hexc(colors[0]))]
     stats = []
-    for j in range(1, len(cent)):
-        soft = thr[j - 1] < soft_below   # 어두운 바다·땅 빛번짐은 흐림을 더 줘서 윤곽이 울퉁불퉁하지 않게
+    def paths(g, level, tol_):
         d = []
-        for c in find_contours(g_soft if soft else (g_fine if thr[j - 1] >= denoise_from else g_fine_raw), thr[j - 1]):
+        for c in find_contours(g, level):
             if len(c) < 4 or not np.allclose(c[0], c[-1]):
                 continue
             if csmooth > 0 and len(c) > 12:   # 윤곽선 자체의 픽셀 단위 울퉁불퉁함을 눌러요(닫힌 곡선이라 끝을 이어서)
                 c = gaussian_filter1d(c[:-1], csmooth, axis=0, mode='wrap'); c = np.vstack([c, c[:1]])
-            c = approximate_polygon(c, tol_soft if soft and len(c) > 120 else tol)[:-1]
+            c = approximate_polygon(c, tol_ if len(c) > 120 else tol)[:-1]
             if len(c) < 3:
                 continue
             q = np.stack([c[:, 1] - pad + 0.5, c[:, 0] - pad + 0.5], axis=1)   # (열, 행) → (x, y), 픽셀 가운데 → 픽셀 모서리 기준
             if area(q) < min_area:
                 continue
             d.append(smooth_path(q, corner, k))
+        return d
+    for j in range(1, len(cent)):
+        soft = thr[j - 1] < soft_below   # 어두운 바다·땅 빛번짐은 흐림을 더 줘서 윤곽이 울퉁불퉁하지 않게
+        d = paths(g_soft if soft else (g_fine if thr[j - 1] >= denoise_from else g_fine_raw), thr[j - 1], tol_soft if soft else tol)
         if d:
             parts.append('<path fill="%s" fill-rule="evenodd" d="%s"/>' % (hexc(colors[j]), ''.join(d)))
         stats.append((j, round(float(cent[j]), 1), len(d)))
+    if roads > 0:   # 길: 맨 위에 한 겹, 반쯤 밝아지는 자리(roads)에서 딱 잘라 가장자리가 또렷해요
+        d = paths(padded(min(blur, 0.45), sgray_road), roads, tol)
+        core = gray_raw >= roads + 18
+        rc = rgb[core].mean(axis=0) * (1.0 + 0.25 * hi_gain) if core.any() else np.array([cent[-1]] * 3)
+        if d:
+            parts.append('<path fill="%s" fill-rule="evenodd" d="%s"/>' % (hexc(rc), ''.join(d)))
+        stats.append(('road', round(float(roads), 1), len(d)))
     if feather > 0:   # 그림 네 가장자리를 바다색으로 번지게 해서 그림 끝과 빈 공간 사이의 줄이 안 보이게(화면 쪽 CSS 가림 대신 그림에 구워요)
         fw, fh, sea = round(w * k * feather), round(h * k * feather), hexc(colors[0])
         parts.append('<defs>' + ''.join('<linearGradient id="%s" x1="%d" y1="%d" x2="%d" y2="%d"><stop offset="0" stop-color="%s"/><stop offset="1" stop-color="%s" stop-opacity="0"/></linearGradient>' % (i, *xy, sea, sea)
@@ -184,6 +213,7 @@ def trace(path_in, levels=10, tol=0.3, bright=1.5, size=4096, blur=0.7, min_area
 
 
 THRESHOLDS = '3,5,7,9,11,14.5,16,17.5,19,21,23,25,27,29,31,34,37,40,44,48,53,58,64,70,78,86,92,97'
+ROAD_THRESHOLDS = '3,5,7,9,11,14.5,16,17.5,19,21,24,28,33,39,46'   # --roads 일 때(건물·땅 단계). 길은 따로 한 겹
 ART_JS = 'apps/web/src/shared/assets/map-art.js'
 
 
@@ -220,7 +250,7 @@ def main(argv=None):
     ap.add_argument('output', nargs='?', default='')
     ap.add_argument('--embed', default='', help='만든 SVG 를 map-art.js 에 이 지도 id 의 그림으로 넣어요')
     ap.add_argument('--levels', type=int, default=10, help='밝기 단계 수(--thresholds 를 비우면 이 수만큼 k-평균으로 나눠요)')
-    ap.add_argument('--thresholds', default=THRESHOLDS, help='밝기 경계를 직접 정해요(쉼표). 흐린 선·건물 윤곽을 살리려고 어두운 쪽을 촘촘하게 뒀어요')
+    ap.add_argument('--thresholds', default='', help='밝기 경계를 직접 정해요(쉼표). 흐린 선·건물 윤곽을 살리려고 어두운 쪽을 촘촘하게 뒀어요')
     ap.add_argument('--tol', type=float, default=0.3, help='윤곽 단순화 허용 오차(픽셀)')
     ap.add_argument('--bright', type=float, default=1.5, help='색을 밝게 구워 넣는 배수(1 = 원본)')
     ap.add_argument('--size', type=int, default=4096, help='SVG 가로 크기(px) — 화면에서 확대 한계를 정해요(세로는 비율대로)')
@@ -234,10 +264,14 @@ def main(argv=None):
     ap.add_argument('--csmooth', type=float, default=1.5, help='윤곽선 매끈하게(점 몇 개 폭으로 흐리기, 0 = 안 함, 보통 1~2)')
     ap.add_argument('--denoise-from', type=float, default=22.0, help='잡티 제거본을 쓰기 시작하는 밝기 경계(그보다 어두운 흐린 선은 원래 밝기로)')
     ap.add_argument('--hi-gain', type=float, default=0.18, help='밝은 단계(길) 색을 더 밝게 맞추는 비율(0 = 안 함)')
+    ap.add_argument('--roads', type=float, default=56.0, help='길을 따로 또렷하게 그릴 밝기 경계(0 = 안 함, 기본 56). 주면 그 아래 단계로만 건물·땅을 나눠요')
+    ap.add_argument('--bld-gain', type=float, default=0.35, help='건물 단계 색을 밝게 해서 땅과 구분하는 비율(0 = 원본 그대로, 보통 0.3)')
     ap.add_argument('--min-area', type=float, default=1.0, help='이보다 작은 얼룩은 버려요(제곱 픽셀)')
     a = ap.parse_args(argv)
-    th = [float(x) for x in a.thresholds.split(',') if x.strip()]
-    svg, cent, stats = trace(a.input, a.levels, a.tol, a.bright, a.size, a.blur, a.min_area, thresholds=th or None, blur_low=a.blur_low, soft_below=a.soft_below, sharpen=a.sharpen, feather=a.feather, denoise=a.denoise, median=a.median, csmooth=a.csmooth, denoise_from=a.denoise_from, hi_gain=a.hi_gain)
+    th = [float(x) for x in (a.thresholds or (ROAD_THRESHOLDS if a.roads > 0 else THRESHOLDS)).split(',') if x.strip()]
+    if a.roads > 0:
+        th = [t for t in th if t < a.roads - 3]
+    svg, cent, stats = trace(a.input, a.levels, a.tol, a.bright, a.size, a.blur, a.min_area, thresholds=th or None, blur_low=a.blur_low, soft_below=a.soft_below, sharpen=a.sharpen, feather=a.feather, denoise=a.denoise, median=a.median, csmooth=a.csmooth, denoise_from=a.denoise_from, hi_gain=a.hi_gain, roads=a.roads, bld_gain=a.bld_gain)
     if not a.output and not a.embed:
         ap.error('출력 .svg 나 --embed 중 하나는 있어야 해요')
     if a.output:

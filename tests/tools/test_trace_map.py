@@ -50,6 +50,22 @@ class TraceMap(unittest.TestCase):
         self.assertLess(r[5:15, 5:15].mean(), 12, '바다')
         self.assertGreater(r[59, 20:30].mean(), 18, '흐린 건물 자리도 남아요')
 
+    def test_roads_are_crisp_single_layer(self):
+        """--roads: 길은 맨 위 한 겹(딱 떨어지는 가장자리), 길 둘레에 건물 단계의 후광 테두리가 없어요."""
+        import subprocess, shutil
+        if not shutil.which('rsvg-convert'):
+            self.skipTest('rsvg-convert 없음')
+        svg, _, stats = T.trace(self.src, thresholds=[3, 8, 14, 20, 30, 46], bright=1.0, size=96 * 8, feather=0.0, roads=56.0, sharpen=3.0, blur=0.5)
+        self.assertEqual(stats[-1][0], 'road'); self.assertGreaterEqual(stats[-1][2], 1)
+        self.assertRegex(svg.rstrip().split('\n')[-2], r'^<path fill="#[0-9a-f]{6}"', '길 한 겹이 맨 위(맨 마지막 path)')
+        out = os.path.join(self.d, 'r.svg'); open(out, 'w', encoding='utf-8').write(svg)
+        png = os.path.join(self.d, 'r.png'); subprocess.run(['rsvg-convert', '-w', '768', '-h', '768', out, '-o', png], check=True)
+        r = np.asarray(Image.open(png).convert('L')).astype(float)
+        row = r[42 * 8 - 40: 42 * 8 + 40, 40 * 8]   # 가로 길(두께 4픽셀 = 32) 단면: 바깥 → 안 → 바깥
+        inside = (row > 80).sum(); self.assertTrue(24 <= inside <= 44, '길 두께 ' + str(inside))
+        edge = row[(row > 25) & (row < 70)]   # 가장자리 번짐(중간 밝기) 칸 수 — 또렷하면 아주 적어요
+        self.assertLessEqual(len(edge), 6, '가장자리 번짐 ' + str(len(edge)))
+
     def test_steepen_keeps_range_and_faint(self):
         g = np.zeros((20, 20)); g[:, 10:] = 100; g = T.gaussian_filter(g, 1.0)
         s = T.steepen(g, 2.5)
