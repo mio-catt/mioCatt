@@ -33,7 +33,7 @@ test('업데이트 자료: 1.6 → 1.0 최신순, 날짜·영상 주소 모양�
     }
   }
   for (let i = 1; i < list.length; i++) assert.ok(list[i - 1].gl > list[i].gl, '날짜도 최신순');
-  assert.equal(list[0].vids.length, 1, '1.6 은 프리뷰 특별 방송만'); assert.equal(list[1].vids.length, 2);
+  assert.deepEqual(Array.from(list[0].vids.map(x => x.k)), ['PV', '프리뷰 특별 방송'], '1.6 은 PV · 프리뷰 특별 방송'); assert.equal(list[0].vids[0].id, '-RxSHNpIW6Y'); assert.equal(list[1].vids.length, 2);
   const tables = list.reduce((n, v) => n + v.blocks.filter(b => b.t).length, 0), lists = list.reduce((n, v) => n + v.blocks.filter(b => b.l || b.g).length, 0);
   assert.ok(lists > tables, '나열은 리스트가 주고 표는 짝이 있는 자료에만 써요(리스트 섹션 ' + lists + ' · 표 ' + tables + ')');
   assert.ok(list.every(v => v.blocks.some(b => b.l)), '모든 버전에 「주요 개선 사항」 리스트가 있어요');
@@ -65,7 +65,7 @@ test('업데이트 화면: 버전 고르기 · 목차 · 섹션 띠 · ■ 소�
   assert.match(h, /<tr><th scope="row"><span class="up-rl">전반<\/span><small class="up-pd">12\.23 ~ 1\.13<\/small><\/th><td data-l="한정 보드"><span class="up-cl">다양체 이론 — 니샤 <em class="up-tg nw">신규<\/em><\/span><span class="up-cl">생명선 — 일로이 <em class="up-tg rr">복각<\/em><\/span><\/td>/);
   assert.match(h, /<span>향후 업데이트 예고<\/span>/); assert.match(h, /class="up-blk soon"/);
   assert.ok(!/<ul class="up-ls"><li>[^<]{90,}/.test(h), '항목은 한 줄 요약으로 짧게 써요');
-  assert.equal((h.match(/class="up-yt"/g) || []).length, 1); assert.match(h, /href="https:\/\/youtu\.be\/NVOMzgo9Bl4" target="_blank" rel="noopener noreferrer"/);
+  assert.equal((h.match(/class="up-yt"/g) || []).length, 2, '1.6: PV + 프리뷰 특별 방송'); assert.match(h, /href="https:\/\/youtu\.be\/-RxSHNpIW6Y" target="_blank" rel="noopener noreferrer"/); assert.match(h, /href="https:\/\/youtu\.be\/NVOMzgo9Bl4" target="_blank" rel="noopener noreferrer"/);
   const h15 = T.upHtml('1-5', now); assert.equal((h15.match(/class="up-yt"/g) || []).length, 2); assert.match(h15, />PV<span class="sr-only">/);
   assert.match(h15, /<\/header><div class="up-intro"><p>조금은 믿기 힘든 세이브 데이터\. 실화이면서도 허구인 이야기\.<\/p><p>전화로 오래도록 수다 떨어 볼래\?<\/p><\/div><p class="up-vids">/, '버전 소개 문구는 제목·날짜 바로 아래, 영상 버튼보다 위');
   assert.match(h, /<\/header><div class="up-intro"><p>「무대로 돌아오셨군요, 공주님\.」<\/p><p>「기대하지\.\.\. 그대의 결말을\.」<\/p><\/div><p class="up-vids">/, '1.6 PV 소개 문구도 같은 자리'); assert.ok(!/up-quote/.test(h15));
