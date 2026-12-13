@@ -6,7 +6,7 @@
 // 필요한 설정(Workers 대시보드 → Settings → Variables and Secrets)
 //   GITHUB_TOKEN     (Secret) 코멘트 저장소 하나에만 Contents 읽기·쓰기 권한을 준 토큰
 //   REPO             (Text)   예: mio-catt/nte-comments
-//   ALLOWED_ORIGINS  (Text)   예: https://nteworld.cloud   (쉼표로 여러 개)
+//   ALLOWED_ORIGINS  (Text)   예: https://nteworld.cloud   (끝에 / 없이, 쉼표로 여러 개)
 //   ADMIN_HASH       (Secret, 선택) 관리자 삭제용. 설정하면 관리자 표식을 가진 사이트가 남의 코멘트를 지울 수 있어요(지운 자리는 g:2 '수감'으로 남음). 값 만드는 법: apps/worker/README.md · tools/deploy/maint_key.mjs
 //   BOARD_PATTERN    (Text, 선택) 허용할 게시판 ID 정규식. 예: ^(party|p\d{2,3}|play|pinkpus)$ (설정하면 play·pinkpus 포함 필수) — 비우면 형식(영문·숫자·_-, 40자)만 검사
 //
