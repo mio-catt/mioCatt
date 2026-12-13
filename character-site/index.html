@@ -6109,14 +6109,15 @@ function statIcHtml(label) {
       return { pr: pr };
     };
   }
-  // 입력 상태(글쓰기 폼) 초기값: 기존 글 p 가 있으면 그 내용을, 없으면 파티마다 빈 슬롯 1개로
+  // 입력 상태(글쓰기 폼) 초기값: 기존 글 p 가 있으면 그 내용을, 새 글이면 파티마다 기본 PT_SLOTS(4)명 자리로(파티 구성 게시판과 같음) —
+  // 빈 채로 둔 자리는 올릴 때 저절로 빠지니, 2명·3명·1명만 채워도 그만큼만 저장·표시돼요.
   function mpBlank(n) {
     return function (p) {
       var pr = [];
       for (var i = 0; i < n; i++) {
         var src = p && p.pr[i];
         if (src) pr.push(src.map(function (s) { return { r: s.r, o: s.o.map(function (x) { return [x[0], x[1]]; }) }; }));
-        else pr.push([{ r: '', o: [['', 0]] }]);
+        else { var party = []; for (var j = 0; j < PT_SLOTS; j++) party.push({ r: '', o: [['', 0]] }); pr.push(party); }
       }
       return { pr: pr };
     };
@@ -6201,7 +6202,7 @@ function statIcHtml(label) {
     return false;
   }
   function mpBadge(labels) {
-    return function (p) { return '<span class="pt-st">' + esc(p.pr.map(function (party, i) { return labels[i] + ' ' + party.length; }).join(' · ')) + '</span>'; };
+    return function (p) { return '<span class="pt-st">' + esc(p.pr.map(function (party, i) { return labels[i] + ' ' + party.length + '인'; }).join(' · ')) + '</span>'; };
   }
   function mpBody(labels) {
     return function (p) {
