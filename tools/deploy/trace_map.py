@@ -1,0 +1,236 @@
+#!/usr/bin/env python3
+"""지도 비트맵(webp·png)을 벡터(SVG)로 바꿔요 — 확대해도 깨지지 않는 NAPS 지도용.
+
+  python3 tools/deploy/trace_map.py content/map/source/main-1024.webp --embed main
+  python3 tools/deploy/trace_map.py <입력 그림> <출력 .svg> [--thresholds …] [--tol 0.3] [--bright 1.5] [--size 4096] [--blur 0.5] [--sharpen 2.5] [--min-area 1.0]
+
+  --embed <지도 id> : 만든 SVG 를 apps/web/src/shared/assets/map-art.js 에 그 id 의 그림으로 넣어요(다른 지도 그림은 그대로 둬요). 출력 .svg 는 안 줘도 돼요.
+
+방법(색 단계 겹쳐 그리기): 그림의 밝기를 단계(기본 28단계, --thresholds)로 나누고, 단계마다 「그 밝기 이상인 곳」의 윤곽선을 따서(marching squares, 소수점 위치까지)
+어두운 단계부터 차례로 겹쳐 칠해요. 흐린 선·건물 윤곽까지 남도록 어두운 쪽 단계를 촘촘하게 뒀어요. 윤곽선은 곡선(3차 베지어)으로 이어서 확대해도 각지지 않게 하고, 꺾이는 모서리(건물·교차로)는 그대로 둬요.
+- 조각 그림이 원래 1024px 비트맵이라 윤곽의 위치는 그 해상도 안에서만 정확해요. 선이 매끄럽게 확대될 뿐, 없던 자세한 모양이 생기지는 않아요.
+  더 자세한 지도(확대 단계가 높은 조각)가 있으면 같은 방법으로 다시 만들면 돼요.
+- 색은 --bright 배만큼 밝게 구워 넣어요(원본 지도가 어두운 판이라). 1 이면 원본 밝기.
+- 쓰는 것: numpy · scipy · scikit-image · Pillow (설치 안 하고 있는 것만 써요).
+"""
+import argparse
+import base64
+import sys
+
+import numpy as np
+from PIL import Image
+from scipy.ndimage import gaussian_filter, maximum_filter, minimum_filter
+from skimage.measure import find_contours, approximate_polygon
+
+
+def kmeans_1d(values, weights, k, iters=60):
+    """밝기(0~255) 히스토그램을 가중치로 쓰는 1차원 k-평균. 빈 칸 없이 고르게 나뉘도록 분위로 시작해요."""
+    order = np.argsort(values)
+    v, w = values[order].astype(float), weights[order].astype(float)
+    cum = np.cumsum(w) / w.sum()
+    # 시작점: 어두운 쪽에 몰린 분포라서 로그 간격으로 흩어 놓아요(바다 · 땅 · 건물 · 길이 각각 한 단계씩 갖게)
+    c = np.unique(np.quantile(v, np.linspace(0.0, 1.0, k)))
+    c = np.unique(np.concatenate([c, np.geomspace(max(v.min(), 1), max(v.max(), 2), k)]))
+    c = c[np.linspace(0, len(c) - 1, k).round().astype(int)]
+    for _ in range(iters):
+        idx = np.abs(v[:, None] - c[None, :]).argmin(axis=1)
+        nc = np.array([np.average(v[idx == j], weights=w[idx == j]) if np.any(idx == j) else c[j] for j in range(k)])
+        if np.allclose(nc, c, atol=1e-3):
+            break
+        c = nc
+    return np.sort(c)
+
+
+def steepen(gray, k=2.5, gate=28.0):
+    """굵은 가장자리(길·큰 건물)의 번진 경계를 가파르게 — 확대했을 때 가장자리가 또렷하도록.
+    3×3 안의 최저·최고 밝기 사이에서 S자 곡선으로 밀어요. 밝기 차이가 gate 아래인 흐린 선·건물 윤곽은 그대로 둬요."""
+    lo, hi = minimum_filter(gray, size=3), maximum_filter(gray, size=3)
+    rng = np.maximum(hi - lo, 1e-6)
+    t = np.clip((gray - lo) / rng, 0, 1)
+    t2 = 0.5 + 0.5 * np.tanh(k * (t - 0.5)) / np.tanh(k * 0.5)
+    wgt = np.clip((rng - gate) / gate, 0, 1)
+    return gray + wgt * (lo + t2 * rng - gray)
+
+
+def corner_flags(p, deg):
+    """각 점에서 꺾인 각이 deg 도를 넘으면 모서리(True)."""
+    n = len(p)
+    a = p - np.roll(p, 1, axis=0)
+    b = np.roll(p, -1, axis=0) - p
+    na, nb = np.linalg.norm(a, axis=1), np.linalg.norm(b, axis=1)
+    cos = np.einsum('ij,ij->i', a, b) / np.maximum(na * nb, 1e-9)
+    return np.degrees(np.arccos(np.clip(cos, -1, 1))) > deg
+
+
+def num(v, prev_digit):
+    """정수 v 를 path 에 쓸 글자로: 음수는 '-' 가 구분자 노릇을 하고, 양수는 앞 숫자와 붙지 않게 공백을 넣어요."""
+    t = str(int(v))
+    return t if (t[0] == '-' or not prev_digit) else ' ' + t
+
+
+def emit(cmd, nums, state):
+    """path 명령 cmd(c · l)와 숫자들을 이어 붙여요. 같은 명령이 이어지면 글자를 생략해요(SVG 규칙)."""
+    out = ''
+    if state['cmd'] != cmd:
+        out += cmd
+        state['cmd'] = cmd
+        state['digit'] = False
+    for v in nums:
+        t = num(v, state['digit'])
+        out += t
+        state['digit'] = True
+    return out
+
+
+def smooth_path(p, corner_deg, k):
+    """닫힌 점 목록 p(마지막 점 = 처음 점 아님; 픽셀 단위) → SVG path(좌표를 k 배 해서 정수로, 상대 좌표).
+    모서리가 아닌 곳은 Catmull-Rom 곡선(3차 베지어), 모서리는 꺾어요."""
+    n = len(p)
+    if n < 3:
+        return ''
+    cor = corner_flags(p, corner_deg)
+    q = p * k
+    r = np.round(q)
+    st = {'cmd': 'M', 'digit': False}
+    out = 'M' + str(int(r[0][0])) + ' ' + str(int(r[0][1]))
+    st['digit'] = True
+    for i in range(n):
+        p0, p1, p2, p3 = q[(i - 1) % n], q[i], q[(i + 1) % n], q[(i + 2) % n]
+        r1, r2 = r[i], r[(i + 1) % n]
+        t1 = np.zeros(2) if cor[i] else (p2 - p0) / 6.0
+        t2 = np.zeros(2) if cor[(i + 1) % n] else (p3 - p1) / 6.0
+        if not t1.any() and not t2.any():
+            out += emit('l', [r2[0] - r1[0], r2[1] - r1[1]], st)
+        else:
+            c1, c2 = np.round(p1 + t1), np.round(p2 - t2)
+            out += emit('c', [c1[0] - r1[0], c1[1] - r1[1], c2[0] - r1[0], c2[1] - r1[1], r2[0] - r1[0], r2[1] - r1[1]], st)
+    return out + 'z'
+
+
+def area(p):
+    x, y = p[:, 0], p[:, 1]
+    return 0.5 * abs(np.dot(x, np.roll(y, -1)) - np.dot(y, np.roll(x, -1)))
+
+
+def trace(path_in, levels=10, tol=0.3, bright=1.5, size=4096, blur=0.7, min_area=1.2, corner=48.0, thresholds=None, blur_low=1.0, soft_below=14.0, tol_soft=0.55, sharpen=0.0, feather=0.0):
+    im = Image.open(path_in).convert('RGB')
+    rgb = np.asarray(im).astype(float)
+    h, w = rgb.shape[:2]
+    gray = rgb.mean(axis=2)
+    hist = np.bincount(np.clip(gray.round().astype(int), 0, 255).ravel(), minlength=256)
+    vals = np.arange(256)[hist > 0]
+    if thresholds:
+        thr = np.array(sorted(thresholds), dtype=float)
+        cent = np.concatenate([[thr[0] / 2.0], (thr[:-1] + thr[1:]) / 2.0, [(thr[-1] + gray.max()) / 2.0]])
+    else:
+        cent = kmeans_1d(vals, hist[hist > 0], levels)
+        thr = (cent[:-1] + cent[1:]) / 2.0
+    # 단계별 색: 그 단계에 속한 픽셀의 평균 색
+    band = np.digitize(gray, thr)
+    colors = []
+    for j in range(len(cent)):
+        m = band == j
+        colors.append(rgb[m].mean(axis=0) if m.any() else np.array([cent[j]] * 3))
+    pad = 3
+    sgray = steepen(gray, sharpen) if sharpen else gray
+    def padded(sig):
+        g = np.pad(gaussian_filter(sgray, sig), pad, mode='edge')
+        g[:pad, :] = g[-pad:, :] = cent[0]   # 그림 밖은 가장 어두운 단계로 둬서 윤곽이 닫혀요
+        g[:, :pad] = g[:, -pad:] = cent[0]
+        return g
+    g_fine, g_soft = padded(blur), padded(blur_low)
+    k = 10   # 좌표를 10 배 해서 정수로 적어요(0.1 픽셀 단위) — 글자 수가 크게 줄어요
+    hexc = lambda c: '#%02x%02x%02x' % tuple(int(min(255, round(x * bright))) for x in c)
+    parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" shape-rendering="geometricPrecision">' % (w * k, h * k, size, round(size * h / w)),
+             '<rect width="%d" height="%d" fill="%s"/>' % (w * k, h * k, hexc(colors[0]))]
+    stats = []
+    for j in range(1, len(cent)):
+        soft = thr[j - 1] < soft_below   # 어두운 바다·땅 빛번짐은 흐림을 더 줘서 윤곽이 울퉁불퉁하지 않게
+        d = []
+        for c in find_contours(g_soft if soft else g_fine, thr[j - 1]):
+            if len(c) < 4 or not np.allclose(c[0], c[-1]):
+                continue
+            c = approximate_polygon(c, tol_soft if soft and len(c) > 120 else tol)[:-1]
+            if len(c) < 3:
+                continue
+            q = np.stack([c[:, 1] - pad + 0.5, c[:, 0] - pad + 0.5], axis=1)   # (열, 행) → (x, y), 픽셀 가운데 → 픽셀 모서리 기준
+            if area(q) < min_area:
+                continue
+            d.append(smooth_path(q, corner, k))
+        if d:
+            parts.append('<path fill="%s" fill-rule="evenodd" d="%s"/>' % (hexc(colors[j]), ''.join(d)))
+        stats.append((j, round(float(cent[j]), 1), len(d)))
+    if feather > 0:   # 그림 네 가장자리를 바다색으로 번지게 해서 그림 끝과 빈 공간 사이의 줄이 안 보이게(화면 쪽 CSS 가림 대신 그림에 구워요)
+        fw, fh, sea = round(w * k * feather), round(h * k * feather), hexc(colors[0])
+        parts.append('<defs>' + ''.join('<linearGradient id="%s" x1="%d" y1="%d" x2="%d" y2="%d"><stop offset="0" stop-color="%s"/><stop offset="1" stop-color="%s" stop-opacity="0"/></linearGradient>' % (i, *xy, sea, sea)
+                                         for i, xy in (('fl', (0, 0, 1, 0)), ('fr', (1, 0, 0, 0)), ('ft', (0, 0, 0, 1)), ('fb', (0, 1, 0, 0)))) + '</defs>')
+        parts.append('<rect width="%d" height="%d" fill="url(#fl)"/><rect x="%d" width="%d" height="%d" fill="url(#fr)"/><rect width="%d" height="%d" fill="url(#ft)"/><rect y="%d" width="%d" height="%d" fill="url(#fb)"/>'
+                     % (fw, h * k, w * k - fw, fw, h * k, w * k, fh, h * k - fh, w * k, fh))
+    parts.append('</svg>')
+    return '\n'.join(parts), cent, stats
+
+
+THRESHOLDS = '3,5,7,9,11,14.5,16,17.5,19,21,23,25,27,29,31,34,37,40,44,48,53,58,64,70,78,86,92,97'
+ART_JS = 'apps/web/src/shared/assets/map-art.js'
+
+
+def embed(svg, map_id, js_path=ART_JS):
+    """map-art.js 의 NM_ART 에서 map_id 칸만 이 SVG(data URI)로 바꿔요."""
+    import json
+    import os
+    import re
+    art = {}
+    if os.path.exists(js_path):
+        m = re.search(r'var NM_ART = (\{.*\});', open(js_path, encoding='utf-8').read(), re.S)
+        if m:
+            art = json.loads(m.group(1))
+    raw = svg.encode('utf-8')
+    art[map_id] = 'data:image/svg+xml;base64,' + base64.b64encode(raw).decode('ascii')
+    # 사이트용 파일 이름표(apps/web/inline-names.json)도 새 그림의 해시로 맞춰요(이름은 NTE_img_MapArt_<지도 id>)
+    import hashlib
+    names_path = os.path.join(os.path.dirname(os.path.abspath(js_path)), '..', '..', '..', 'inline-names.json')
+    if os.path.exists(names_path):
+        names = json.load(open(names_path, encoding='utf-8'))
+        want = 'NTE_img_MapArt_' + map_id
+        names = {k: v for k, v in names.items() if v != want}
+        names[hashlib.sha256(raw).hexdigest()[:20]] = want
+        with open(names_path, 'w', encoding='utf-8') as f:
+            f.write(json.dumps(names, ensure_ascii=False, indent=1) + '\n')
+    head = '// 지도 그림(자동 생성 — tools/deploy/trace_map.py --embed 로 만들어요). 지도 id → data URI.\n// 그림 원본 비트맵은 content/map/source/ 에 있어요. 직접 고치지 마세요.\n'
+    with open(js_path, 'w', encoding='utf-8') as f:
+        f.write(head + 'var NM_ART = ' + json.dumps(art, ensure_ascii=False, indent=2) + ';\n')
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description='지도 비트맵 → 벡터(SVG)')
+    ap.add_argument('input')
+    ap.add_argument('output', nargs='?', default='')
+    ap.add_argument('--embed', default='', help='만든 SVG 를 map-art.js 에 이 지도 id 의 그림으로 넣어요')
+    ap.add_argument('--levels', type=int, default=10, help='밝기 단계 수(--thresholds 를 비우면 이 수만큼 k-평균으로 나눠요)')
+    ap.add_argument('--thresholds', default=THRESHOLDS, help='밝기 경계를 직접 정해요(쉼표). 흐린 선·건물 윤곽을 살리려고 어두운 쪽을 촘촘하게 뒀어요')
+    ap.add_argument('--tol', type=float, default=0.3, help='윤곽 단순화 허용 오차(픽셀)')
+    ap.add_argument('--bright', type=float, default=1.5, help='색을 밝게 구워 넣는 배수(1 = 원본)')
+    ap.add_argument('--size', type=int, default=4096, help='SVG 가로 크기(px) — 화면에서 확대 한계를 정해요(세로는 비율대로)')
+    ap.add_argument('--blur', type=float, default=0.5, help='JPEG 잡티를 누르는 흐림(픽셀)')
+    ap.add_argument('--blur-low', type=float, default=1.0, help='어두운 구간(--soft-below 미만)의 흐림 — 바다·땅 경계의 빛번짐을 매끈하게')
+    ap.add_argument('--soft-below', type=float, default=14.0, help='이 밝기 경계보다 어두운 쪽은 흐림 · 허용 오차를 크게')
+    ap.add_argument('--sharpen', type=float, default=2.5, help='굵은 가장자리를 또렷하게(S자 곡선 세기, 0 = 안 함, 보통 2~3)')
+    ap.add_argument('--feather', type=float, default=0.04, help='네 가장자리를 바다색으로 번지게 할 폭(그림 너비의 비율, 0 = 안 함)')
+    ap.add_argument('--min-area', type=float, default=1.0, help='이보다 작은 얼룩은 버려요(제곱 픽셀)')
+    a = ap.parse_args(argv)
+    th = [float(x) for x in a.thresholds.split(',') if x.strip()]
+    svg, cent, stats = trace(a.input, a.levels, a.tol, a.bright, a.size, a.blur, a.min_area, thresholds=th or None, blur_low=a.blur_low, soft_below=a.soft_below, sharpen=a.sharpen, feather=a.feather)
+    if not a.output and not a.embed:
+        ap.error('출력 .svg 나 --embed 중 하나는 있어야 해요')
+    if a.output:
+        with open(a.output, 'w', encoding='utf-8') as f:
+            f.write(svg)
+        print('만듦: %s (%.0f KB)' % (a.output, len(svg.encode('utf-8')) / 1024))
+    if a.embed:
+        embed(svg, a.embed)
+        print('넣음: %s [%s] (SVG %.0f KB)' % (ART_JS, a.embed, len(svg.encode('utf-8')) / 1024))
+    print('단계별 윤곽 수', stats)
+
+
+if __name__ == '__main__':
+    main()

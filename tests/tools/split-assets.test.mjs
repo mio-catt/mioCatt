@@ -46,7 +46,7 @@ test('저장소의 Pages 용 페이지: 큰 data: 이미지가 없고, 가리키
   const dir = new URL('../../character-site/', import.meta.url), html = readFileSync(new URL('index.html', dir), 'utf8');
   const big = [...html.matchAll(/data:image\/[a-z]+;base64,([A-Za-z0-9+/=]+)/g)].filter(m => m[1].length > 4000);
   assert.equal(big.length, 0, '큰 base64 이미지가 남아 있으면 안 돼요');
-  const used = new Set([...html.matchAll(/assets\/inline\/(NTE_img_[A-Za-z]+_[0-9A-Za-z\uAC00-\uD7A3\u3131-\u318E-]+\.(?:webp|png|jpg|gif))/g)].map(m => m[1]));
+  const used = new Set([...html.matchAll(/assets\/inline\/(NTE_img_[A-Za-z]+_[0-9A-Za-z\uAC00-\uD7A3\u3131-\u318E-]+\.(?:webp|png|jpg|gif|svg))/g)].map(m => m[1]));
   for (const n of used) assert.match(n, INLINE_NAME, n);
   assert.doesNotMatch(html, /assets\/inline\/[0-9a-f]{20}\./, '옛 해시 이름이 남아 있으면 안 돼요');
   assert.ok(used.size > 20, '분리된 이미지가 있어야 해요');

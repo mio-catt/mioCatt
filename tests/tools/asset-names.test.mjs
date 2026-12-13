@@ -8,7 +8,7 @@ import { INLINE_NAME } from '../../tools/deploy/split_assets.mjs';
 
 const site = new URL('../../character-site/', import.meta.url);
 const rd = p => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
-const NAME = /^NTE_img_([A-Za-z]+)_([0-9A-Za-z가-힣ㄱ-ㆎ-]+)\.(webp|png|jpg|gif)$/;
+const NAME = /^NTE_img_([A-Za-z]+)_([0-9A-Za-z가-힣ㄱ-ㆎ-]+)\.(webp|png|jpg|gif|svg)$/;
 const USAGES = new Set(['Character', 'CharacterArt', 'Awaken', 'Skin', 'SkinThumb', 'SkinPrice', 'Skill', 'Material', 'ConsolePiece', 'ConsoleCoin', 'ConsoleEmblem', 'ConsoleShard', 'CharacterThumb', 'CharacterFace', 'CharacterDetail',
   'StatIcon', 'Ark', 'ArkType', 'BannerArk', 'BannerBg', 'BannerEvent', 'BannerHero', 'Dice', 'Avatar', 'UpdateArt', 'NoticeArt', 'MaintArt', 'MapArt', 'Unused']);
 const files = dir => readdirSync(new URL(dir, site)).filter(n => statSync(new URL(dir + n, site)).isFile());
@@ -130,6 +130,10 @@ test('페이지 안에 내장했다 빼낸 이미지(assets/inline)는 모두 �
   for (const n of inlineFiles) assert.match(n, INLINE_NAME, n);
   const ctx = {}; vm.createContext(ctx); vm.runInContext(rd('apps/web/src/features/calendar/banner-img.js'), ctx);
   const html = rd('character-site/index.html');
-  for (const n of inlineFiles) { assert.equal(ctx.bnImg('assets/inline/' + n), 'assets/inline/' + n, n); assert.ok(html.includes('assets/inline/' + n), '페이지가 안 쓰는 파일 ' + n); }
+  for (const n of inlineFiles) {
+    if (n.endsWith('.svg')) { assert.match(n, /^NTE_img_MapArt_/, n + ': 벡터(svg)는 NAPS 지도 그림만 써요'); assert.equal(ctx.bnImg('assets/inline/' + n), '', '배너에는 svg 를 안 받아요'); }
+    else assert.equal(ctx.bnImg('assets/inline/' + n), 'assets/inline/' + n, n);
+    assert.ok(html.includes('assets/inline/' + n), '페이지가 안 쓰는 파일 ' + n);
+  }
   assert.equal(ctx.bnImg('assets/inline/0123456789abcdef0123.webp'), '', '옛 해시 이름은 받지 않아요');
 });

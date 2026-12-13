@@ -22,12 +22,13 @@ html.nm-lock { overflow: hidden; }
 .nm-stage.drag { cursor: grabbing; }
 .nm-stage.pick { cursor: crosshair; }
 .nm-stage:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.nm-world { position: absolute; left: 0; top: 0; transform-origin: 0 0; will-change: transform; }
+.nm-world { position: absolute; left: 0; top: 0; transform-origin: 0 0; }   /* will-change 는 안 써요: 쓰면 처음 크기로 그린 그림을 늘려 보여서 벡터가 확대할수록 흐려져요 */
 .nm-stage.anim .nm-world { transition: transform .28s cubic-bezier(.2, .7, .2, 1); }
 .nm-stage.anim .nm-pin > svg, .nm-stage.anim .nm-tip { transition: transform .28s cubic-bezier(.2, .7, .2, 1); }
-.nm-img { display: block; width: 100%; height: 100%; max-width: none; pointer-events: none; -webkit-user-drag: none; filter: brightness(var(--nm-bright, 1.5)) contrast(1.04);
+.nm-img { display: block; width: 100%; height: 100%; max-width: none; pointer-events: none; -webkit-user-drag: none;
   -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent); -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent); mask-composite: intersect; }   /* 그림 네 가장자리 4% 는 검정으로 번지게 해서 그림 끝(회색 땅)과 빈 공간 사이의 줄이 안 보이게 */   /* 게임 속 지도가 어두운 판이라 길·건물이 잘 보이게 조금 밝혀요(--nm-bright 로 조절, 1 = 원본) */
+  mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent), linear-gradient(to bottom, transparent, #000 4%, #000 96%, transparent); mask-composite: intersect; }   /* 그림 네 가장자리 4% 는 검정으로 번지게 해서 그림 끝(회색 땅)과 빈 공간 사이의 줄이 안 보이게. 밝기는 벡터 그림에 미리 구워 넣었어요(trace_map.py --bright) */
+.nm-cv { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: block; max-width: none; pointer-events: none; }   /* 벡터 지도: nm-base(전체, 작게 한 번) 위에 nm-hi(보이는 자리, 화면 해상도)를 겹쳐요 */
 .nm-msg { position: absolute; inset: 0; margin: 0; display: grid; place-content: center; justify-items: center; gap: 10px; text-align: center; color: var(--muted); font-size: .92rem; pointer-events: none; }
 .nm-msg[hidden] { display: none; }
 .nm-retry { pointer-events: auto; font: inherit; font-size: .84rem; font-weight: 700; padding: 5px 14px; border-radius: 999px; border: 1px solid var(--accent); background: none; color: var(--accent); cursor: pointer; }

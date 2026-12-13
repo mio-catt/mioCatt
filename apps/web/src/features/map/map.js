@@ -9,7 +9,17 @@
     function r2(n) { return Math.round(n * 100) / 100; }
     function clamp(n, a, b) { return Math.min(b, Math.max(a, n)); }
     function fitScale(W, H, iw, ih) { return (W > 0 && H > 0 && iw > 0 && ih > 0) ? Math.min(W / iw, H / ih) : 1; }
-    function limits(W, H, iw, ih) { var f = fitScale(W, H, iw, ih); return { min: f, max: Math.max(f * 4, 3) }; }   // 가장 작게 = 그림 전체가 보일 때, 가장 크게 = 전체의 4배(그림이 커서 전체 배율이 작으면 원본 크기의 3배까지)
+    // 벡터 그림을 다시 그릴 자리: 지금 보이는 곳 + 사방 margin 만큼(그림 좌표), 화면 해상도(dpr)로. 픽셀 수가 cap 을 넘으면 줄여요.
+    function hiRegion(v, W, H, iw, ih, dpr, cap, margin) {
+      if (!v || !(v.s > 0) || !(W > 0) || !(H > 0) || !(iw > 0) || !(ih > 0)) return null;
+      var mx = W / v.s * margin, my = H / v.s * margin;
+      var x0 = Math.max(0, -v.x / v.s - mx), y0 = Math.max(0, -v.y / v.s - my), x1 = Math.min(iw, (W - v.x) / v.s + mx), y1 = Math.min(ih, (H - v.y) / v.s + my);
+      var w = x1 - x0, h = y1 - y0; if (!(w >= 1) || !(h >= 1)) return null;
+      var pw = w * v.s * dpr, ph = h * v.s * dpr, k = Math.min(1, Math.sqrt(cap / (pw * ph)));
+      return { x: x0, y: y0, w: w, h: h, pw: Math.max(1, Math.round(pw * k)), ph: Math.max(1, Math.round(ph * k)) };
+    }
+    var BASE_PX = 2048, HI_CAP = 12e6;   // 벡터를 한 번에 그려 두는 가로 픽셀 · 다시 그릴 때 최대 픽셀 수
+    function limits(W, H, iw, ih) { var f = fitScale(W, H, iw, ih); return { min: f, max: Math.max(f * 4, 2) }; }   // 가장 작게 = 그림 전체가 보일 때, 가장 크게 = 전체의 4배(그림이 커서 전체 배율이 작으면 원본 크기의 2배까지)
     function clampView(v, W, H, iw, ih) {   // 배율을 한계 안으로, 그림이 무대 밖으로 다 나가 빈 칸만 보이지 않게(그림이 무대보다 작은 쪽은 가운데)
       var lim = limits(W, H, iw, ih), s = clamp(v.s, lim.min, lim.max), w = iw * s, h = ih * s;
       return { s: s, x: w <= W ? (W - w) / 2 : clamp(v.x, W - w, 0), y: h <= H ? (H - h) / 2 : clamp(v.y, H - h, 0) };
@@ -52,7 +62,7 @@
     function catOf(id) { var a = catsAll(); for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return null; }
     function artOf(m) {   // 그림 주소(페이지 안 data 주소, 또는 사이트에서 빼낸 assets/inline/ 파일). 그 밖의 값은 쓰지 않아요
       var a = (typeof NM_ART !== 'undefined' && NM_ART) || {}, s = m ? a[m.art] : '';
-      return typeof s === 'string' && /^(data:image\/(webp|png|jpeg);base64,|assets\/inline\/)/.test(s) ? s : '';
+      return typeof s === 'string' && /^(data:image\/(webp|png|jpeg|svg\+xml);base64,|assets\/inline\/)/.test(s) ? s : '';
     }
 
     // ---------- 화면 ----------
@@ -77,9 +87,9 @@
         '<button type="button" class="nm-tb" data-nm="big" aria-pressed="false">크게 보기</button></div></div>';
     }
     function emptyHtml() { return '<div class="nm-empty" role="status">' + MAP_SVG + '<b>지도 이미지를 준비하고 있어요</b><span>곧 이곳에서 게임 속 지도를 볼 수 있어요.</span></div>'; }
-    function stageHtml() {
+    function stageHtml(vec) {
       return '<div class="nm-stage" id="nm-stage" tabindex="0" role="application" aria-label="지도 — 끌어서 이동, 마우스 휠이나 두 손가락으로 확대·축소, 방향키로 이동, 플러스·마이너스 키로 확대·축소">' +
-        '<div class="nm-world" id="nm-world"><img class="nm-img" id="nm-img" alt="" draggable="false"><div class="nm-pins" id="nm-pins"></div><i class="nm-dot" id="nm-dot" hidden></i></div>' +
+        '<div class="nm-world" id="nm-world">' + (vec ? '<canvas class="nm-cv" id="nm-base"></canvas><canvas class="nm-cv" id="nm-hi"></canvas>' : '<img class="nm-img" id="nm-img" alt="" draggable="false">') + '<div class="nm-pins" id="nm-pins"></div><i class="nm-dot" id="nm-dot" hidden></i></div>' +
         '<p class="nm-msg" id="nm-msg" role="status">지도를 불러오고 있어요…</p>' +
         '<div class="nm-zoom" role="group" aria-label="확대·축소">' +
         '<button type="button" class="nm-zb" data-nm="in" aria-label="확대">＋</button><button type="button" class="nm-zb" data-nm="out" aria-label="축소">－</button>' +
@@ -89,19 +99,21 @@
     function build(m) {
       var box = $n('nm-box'); if (!box) return;
       var art = artOf(m), pins = pinsOf(m);
-      NM.map = m.id; NM.built = m.id + '|' + (art ? 1 : 0); NM.v = null; NM.fit = 0; NM.size = null; NM.loaded = false; NM.sel = ''; NM.last = null;
+      clearTimeout(NM.ht); NM.vec = isVec(art); NM.map = m.id; NM.built = m.id + '|' + (art ? 1 : 0); NM.v = null; NM.fit = 0; NM.size = null; NM.loaded = false; NM.sel = ''; NM.last = null;
       if (NM.ro) { try { NM.ro.disconnect(); } catch (e) {} NM.ro = null; }
       if (!art) { box.innerHTML = '<div class="nm-box" id="nm-root">' + tabsHtml(mapsAll(), m) + emptyHtml() + '</div>'; if (NM.big) setBig(false); return; }
-      box.innerHTML = '<div class="nm-box' + (NM.big ? ' big' : '') + '" id="nm-root">' + tabsHtml(mapsAll(), m) + barHtml(pins) + stageHtml() +
+      box.innerHTML = '<div class="nm-box' + (NM.big ? ' big' : '') + '" id="nm-root">' + tabsHtml(mapsAll(), m) + barHtml(pins) + stageHtml(NM.vec) +
         '<p class="nm-adm" id="nm-adm" hidden></p>' +
         '<p class="nm-hint">끌어서 이동 · 마우스 휠이나 두 손가락으로 확대·축소 · 두 번 누르면 확대</p>' +
         '<details class="nm-list" id="nm-list" hidden></details></div>';
-      var st = $n('nm-stage'), img = $n('nm-img');
+      var st = $n('nm-stage'), img = NM.vec ? new Image() : $n('nm-img'); NM.src = NM.vec ? img : null;   // 벡터는 화면에 안 붙이고 그림 객체로만 들고 있어요(그리는 건 canvas)
       bindStage(st);
       img.onload = function () {
         NM.iw = img.naturalWidth || 0; NM.ih = img.naturalHeight || 0; if (!NM.iw || !NM.ih) return img.onerror();
         var w = $n('nm-world'); w.style.width = NM.iw + 'px'; w.style.height = NM.ih + 'px';
-        NM.loaded = true; $n('nm-msg').hidden = true; layout();
+        NM.loaded = true; layout();
+        if (NM.vec) setTimeout(function () { drawBase(); drawHi(); var g = $n('nm-msg'); if (g && NM.loaded) g.hidden = true; }, 30);   // 먼저 화면을 한 번 그린 뒤 벡터를 그려요
+        else $n('nm-msg').hidden = true;
       };
       img.onerror = function () { var g = $n('nm-msg'); if (g) { g.hidden = false; g.innerHTML = '지도 그림을 불러오지 못했어요. <button type="button" class="nm-retry" data-nm="retry">다시 시도</button>'; } };
       img.src = art;
@@ -111,10 +123,27 @@
 
     // ---------- 보기 적용 ----------
     function size() { var s = $n('nm-stage'); return s ? { W: s.clientWidth, H: s.clientHeight } : { W: 0, H: 0 }; }
+    function isVec(a) { return /^data:image\/svg\+xml;base64,|^assets\/inline\/.*\.svg$/.test(a || ''); }
+    // 벡터(svg) 그림: 큰 svg 를 끌 때마다 그리면 버벅여서, 전체를 작게 한 번 그려 둔 그림(nm-base)을 움직이고,
+    // 멈추면 보이는 자리만 화면 해상도로 다시 그려(nm-hi) 얼마나 확대해도 또렷하게 해요.
+    function drawBase() {
+      var c = $n('nm-base'), img = NM.src; if (!c || !img || !NM.iw) return;
+      var bw = Math.min(BASE_PX, NM.iw), bh = Math.max(1, Math.round(bw * NM.ih / NM.iw));
+      try { c.width = bw; c.height = bh; c.getContext('2d').drawImage(img, 0, 0, bw, bh); } catch (e) { var g = $n('nm-msg'); if (g) { g.hidden = false; g.textContent = '지도 그림을 그리지 못했어요.'; } }
+    }
+    function drawHi() {
+      var c = $n('nm-hi'), img = NM.src, z = size(); if (!NM.vec || !c || !img || !NM.loaded || !NM.v || !z.W) return;
+      var r = hiRegion(NM.v, z.W, z.H, NM.iw, NM.ih, Math.min(window.devicePixelRatio || 1, 2), HI_CAP, 0.25); if (!r) return;
+      try {
+        c.width = r.pw; c.height = r.ph; c.style.left = r.x + 'px'; c.style.top = r.y + 'px'; c.style.width = r.w + 'px'; c.style.height = r.h + 'px';
+        c.getContext('2d').drawImage(img, r.x, r.y, r.w, r.h, 0, 0, r.pw, r.ph); NM.hi = r;
+      } catch (e) {}
+    }
     function apply() {
       var w = $n('nm-world'), s = $n('nm-stage'); if (!w || !s || !NM.v) return;
       w.style.transform = 'translate(' + NM.v.x.toFixed(2) + 'px,' + NM.v.y.toFixed(2) + 'px) scale(' + NM.v.s.toFixed(5) + ')';
       s.style.setProperty('--nm-inv', (1 / NM.v.s).toFixed(5));
+      if (NM.vec) { clearTimeout(NM.ht); NM.ht = setTimeout(drawHi, s.classList.contains('anim') ? 380 : 180); }   // 움직임이 멈추면 또렷하게 다시 그려요
       var fl = s.querySelector('.nm-zf'); if (fl) fl.classList.toggle('on', NM.v.s > NM.fit * 1.02);   // 확대해 둔 동안만 「전체 보기」 단추를 도드라지게
     }
     function layout() {   // 처음 · 화면 크기가 바뀔 때(크게 보기 · 회전 포함): 보던 가운데와 확대 정도를 지켜요
@@ -297,9 +326,9 @@
       if (!m) { box.innerHTML = '<p class="nm-none">등록된 지도가 없어요.</p>'; NM.built = ''; return; }
       if (NM.built !== m.id + '|' + (artOf(m) ? 1 : 0) || !$n('nm-root')) build(m); else { showAdmin(); layout(); }
     };
-    window.napsLeave = function () { if (NM.big) setBig(false); };   // 다른 화면으로 가면 크게 보기를 풀어 스크롤이 잠기지 않게
+    window.napsLeave = function () { clearTimeout(NM.ht); if (NM.big) setBig(false); };   // 다른 화면으로 가면 크게 보기를 풀어 스크롤이 잠기지 않게
     window.NM_TEST = {
-      fitScale: fitScale, limits: limits, clampView: clampView, fitView: fitView, zoomAt: zoomAt, toPct: toPct, focusView: focusView,
+      fitScale: fitScale, limits: limits, hiRegion: hiRegion, isVec: isVec, clampView: clampView, fitView: fitView, zoomAt: zoomAt, toPct: toPct, focusView: focusView,
       pinsOf: pinsOf, visibleOf: visibleOf, artOf: artOf, catsAll: catsAll, colorOk: colorOk, state: NM, snippet: snippet,
       setArt: function (id, src) { if (typeof NM_ART !== 'undefined') NM_ART[id] = src; NM.built = ''; if ($n('nm-box') && $n('nm-box').offsetParent) window.napsRender(); }
     };

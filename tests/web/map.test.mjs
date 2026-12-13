@@ -21,7 +21,7 @@ const near = (a, b, e = 1e-9) => assert.ok(Math.abs(a - b) <= e, a + ' ≈ ' + b
 test('보기 계산: 전체 보기 배율 · 한계 · 가운데 맞추기 · 그림 밖으로 안 끌려요', () => {
   const { T } = load();
   near(T.fitScale(800, 600, 3200, 2000), 0.25); near(T.fitScale(800, 600, 1000, 3000), 0.2); assert.equal(T.fitScale(0, 600, 3200, 2000), 1, '무대 크기를 모를 땐 1');
-  const lim = T.limits(800, 600, 3200, 2000); near(lim.min, 0.25); near(lim.max, 3, 1e-9);   // 전체의 4배(1.0)와 원본의 3배(3) 중 큰 쪽
+  const lim = T.limits(800, 600, 3200, 2000); near(lim.min, 0.25); near(lim.max, 2, 1e-9);   // 전체의 4배(1.0)와 원본의 2배(2) 중 큰 쪽
   near(T.limits(800, 600, 1000, 500).max, 3.2, 1e-9); assert.ok(T.limits(800, 600, 100, 100).max >= 24, '작은 그림은 전체의 4배(여기선 원본의 24배)까지');
   const f = T.fitView(800, 600, 3200, 2000);   // 가로가 꽉 차고 세로는 가운데(남는 100px 의 절반)
   near(f.s, 0.25); near(f.x, 0); near(f.y, 50);
@@ -41,7 +41,7 @@ test('확대: 마우스(손가락) 아래 그림 자리가 그대로 · 한계�
     const b = pt(v, px, py), z = T.zoomAt(v, v.s * 3, px, py, W, H, iw, ih), a = pt(z, px, py);
     assert.ok(Math.abs(a.x - b.x) < 0.02 && Math.abs(a.y - b.y) < 0.02, px + ',' + py + ' → ' + JSON.stringify(b) + ' / ' + JSON.stringify(a));
   }
-  v = T.zoomAt(v, v.s * 1000, 400, 300, W, H, iw, ih); near(v.s, 3);
+  v = T.zoomAt(v, v.s * 1000, 400, 300, W, H, iw, ih); near(v.s, 2);
   v = T.zoomAt(v, 0.0001, 400, 300, W, H, iw, ih); near(v.s, 0.25);
 });
 
@@ -76,11 +76,27 @@ test('핀 걸러내기: 끈 분류 · 검색어(이름 · 설명, 대소문자 �
   assert.deepEqual(ids({}, '  알파 '), []); assert.deepEqual(ids({}, 'ALPHA'), ['1']); assert.deepEqual(ids({}, '무기'), ['2']); assert.deepEqual(ids({ b: false }, '무기'), []);
 });
 
+test('벡터 그림 다시 그릴 자리(hiRegion): 보이는 곳 + 여백, 그림 안으로 자르고, 픽셀 수 한도를 지켜요', () => {
+  const { T } = load(), near = (a, b, e = 1e-6) => assert.ok(Math.abs(a - b) < e, a + ' ≈ ' + b);
+  // 4096×4096 그림, 800×600 화면, 배율 1 에서 (1000, 2000) 이 화면 왼쪽 위
+  let r = T.hiRegion({ s: 1, x: -1000, y: -2000 }, 800, 600, 4096, 4096, 1, 12e6, 0.25);
+  near(r.x, 800); near(r.y, 1850); near(r.w, 1200); near(r.h, 900); assert.deepEqual([r.pw, r.ph], [1200, 900], '화면 픽셀 1:1');
+  r = T.hiRegion({ s: 1, x: -1000, y: -2000 }, 800, 600, 4096, 4096, 2, 12e6, 0.25); assert.deepEqual([r.pw, r.ph], [2400, 1800], 'dpr 2 면 두 배 해상도');
+  r = T.hiRegion({ s: 0.2, x: 100, y: 0 }, 800, 600, 4096, 4096, 1, 12e6, 0.25); near(r.x, 0); near(r.y, 0); assert.ok(r.x + r.w <= 4096 && r.y + r.h <= 4096, '그림 밖은 안 그려요');
+  r = T.hiRegion({ s: 3, x: -3000, y: -3000 }, 1600, 1200, 4096, 4096, 2, 1e6, 0.25); assert.ok(r.pw * r.ph <= 1e6 * 1.01, '픽셀 수 한도'); near(r.pw / r.ph, r.w / r.h, 0.01);
+  for (const bad of [null, { s: 0, x: 0, y: 0 }, { s: NaN, x: 0, y: 0 }]) assert.equal(T.hiRegion(bad, 800, 600, 4096, 4096, 1, 12e6, 0.25), null);
+  assert.equal(T.hiRegion({ s: 1, x: 0, y: 0 }, 0, 600, 4096, 4096, 1, 12e6, 0.25), null); assert.equal(T.hiRegion({ s: 1, x: 0, y: 0 }, 800, 600, 0, 0, 1, 12e6, 0.25), null);
+  assert.equal(T.isVec('data:image/svg+xml;base64,AAAA'), true); assert.equal(T.isVec('assets/inline/NTE_img_MapArt_main.svg'), true);
+  for (const x of ['data:image/webp;base64,AAAA', 'assets/inline/NTE_img_MapArt_main.webp', '', null]) assert.equal(T.isVec(x), false, String(x));
+});
+
 test('그림 주소: 페이지 안 data 이미지와 사이트에서 빼낸 assets/inline 만 써요', () => {
   const ok = s => load({ maps: [{ id: 'm', art: 'm', pins: [] }] }, { m: s }).T.artOf({ art: 'm' });
   assert.equal(ok('data:image/webp;base64,AAAA'), 'data:image/webp;base64,AAAA'); assert.equal(ok('data:image/png;base64,AAAA'), 'data:image/png;base64,AAAA');
+  assert.equal(ok('data:image/svg+xml;base64,AAAA'), 'data:image/svg+xml;base64,AAAA', '벡터(svg) data 주소');
+  assert.equal(ok('assets/inline/NTE_img_MapArt_main.svg'), 'assets/inline/NTE_img_MapArt_main.svg');
   assert.equal(ok('assets/inline/NTE_img_MapArt_main.webp'), 'assets/inline/NTE_img_MapArt_main.webp');
-  for (const bad of ['javascript:alert(1)', 'https://example.com/a.webp', 'data:text/html;base64,AAAA', 'data:image/svg+xml;base64,AAAA', '', null, 5, '//x/y.png', '../a.png']) assert.equal(ok(bad), '', String(bad));
+  for (const bad of ['javascript:alert(1)', 'https://example.com/a.webp', 'data:text/html;base64,AAAA', 'data:image/svg+xml;utf8,<svg onload=alert(1)>', 'data:image/svg+xml,<svg/>', '', null, 5, '//x/y.png', '../a.png']) assert.equal(ok(bad), '', String(bad));
   assert.equal(load().T.artOf({ art: 'none' }), '', '그림이 없으면 빈 값(= 준비 중 화면)'); assert.equal(load().T.artOf(null), '');
 });
 
@@ -109,9 +125,15 @@ test('자료 파일(content/map/map.js): 지도 id 가 겹치지 않고 핀 좌�
   }
 });
 
-test('그림 자료(map-art.js): 지도마다 webp 이거나 비어 있어요', () => {
+test('그림 자료(map-art.js): 지도마다 벡터(svg)·webp 그림이에요', () => {
   const ctx = { }; vm.createContext(ctx); vm.runInContext(ART, ctx); const a = vm.runInContext('NM_ART', ctx);
-  for (const [k, v] of Object.entries(a)) assert.match(v, /^data:image\/webp;base64,[A-Za-z0-9+/=]+$/, k + ' 은 webp data 주소');
+  for (const [k, v] of Object.entries(a)) assert.match(v, /^data:image\/(svg\+xml|webp);base64,[A-Za-z0-9+/=]+$/, k + ' 은 svg·webp data 주소');
+  if (/^data:image\/svg/.test(a.main || '')) {   // 벡터 지도는 스크립트·바깥 주소가 없는 순수 도형이어야 해요
+    const svg = Buffer.from(a.main.split(',')[1], 'base64').toString('utf8');
+    assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 \d+ \d+" width="\d+" height="\d+"/);
+    assert.doesNotMatch(svg, /<script|<foreignObject|<image|<use|href=|onload|@import|javascript:/i, 'svg 안에 도형 말고는 없어요');
+    assert.ok((svg.match(/<path /g) || []).length >= 10, '단계별 윤곽 path');
+  }
   const { win } = load();
   for (const m of win.NTE_MAP.maps) if (a[m.art]) assert.ok(a[m.art].length > 1000, m.id + ' 그림이 너무 작아요');
 });
