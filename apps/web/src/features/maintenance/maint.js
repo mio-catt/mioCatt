@@ -54,12 +54,10 @@
     function howLong(o) { return o.doneEnd ? '' : o.lo === o.hi ? '약 ' + o.lo + '시간' : '약 ' + o.lo + '~' + o.hi + '시간'; }
     function durTxt(ms) { var m = Math.round(ms / 60000), h = Math.floor(m / 60), r = m % 60; return ((h ? h + '시간 ' : '') + (r ? r + '분' : '')).trim(); }
     function sd(ms) { var d = new Date(ms); return (d.getUTCMonth() + 1) + '/' + d.getUTCDate() + '(' + WD.charAt(d.getUTCDay()) + ')'; }
-    function names(c) { return (c.areas || []).map(function (a) { return a.s || a.h; }).join(' · '); }
 
-    // 공지는 넥슨 점검 공지처럼 짧게(인사 → 핵심 안내 → 양해 → ▣ 점검시간과 작업영향 → 마무리). 점검 항목은 이름만, 자세한 항목은 schedule.js 의 areas[].l
+    // 공지는 넥슨 점검 공지처럼 짧게(인사 → 핵심 안내 → 양해 → ▣ 점검시간과 작업영향 → 마무리). 점검 항목(areas)은 공지·점검 화면에 내보내지 않고 점검하는 사람의 체크리스트로만 써요
     function preNotice(o, over, c) {
       var n = o.ov && o.ov.note, rows = [{ t: moWd(o.start) + ' ' + kor(o.start) + ' ~ ' + rowEnd(o) + '(' + howLong(o) + ')', d: ['홈페이지 이용이 원활하지 않습니다.'] }];
-      if (names(c)) rows[0].d.push('점검 항목: ' + names(c));
       return {
         id: 'mt-' + o.ym + '-pre', cat: '점검', pin: !over, date: dstr(o.day - (c.announceDays == null ? 4 : c.announceDays) * DAY),
         title: sd(o.start) + ' 홈페이지 정기 점검 안내',

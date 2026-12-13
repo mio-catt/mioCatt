@@ -7326,7 +7326,7 @@ window.NTE_NOTICES = [
 //   announceDays   점검일 며칠 전(0시)에 공지 「정기 점검 예고」를 올릴지
 //   alertHours     점검 몇 시간 전부터 화면 아래에 알림을 띄울지(브라우저 알림 허용한 방문자에겐 시스템 알림도)
 //   keep           공지에 남겨 둘 점검 회차 수(예고 + 완료가 한 회차)
-//   areas          점검하는 영역 4가지: h 제목 · s 짧은 이름(점검 화면·공지에 나가요) · l 점검하는 사람이 보는 세부 항목(화면에는 안 나가요)
+//   areas          점검하는 영역 4가지: h 제목 · s 짧은 이름 · l 세부 항목 — 모두 점검하는 사람의 체크리스트예요(점검 화면·공지에는 안 나가요)
 //   overrides      그 달만 다르게 할 때 { date:'YYYY-MM-DD'(원래 점검일), skip:true | start:'05:00' | hours:[2,4] | note:'공지에 덧붙일 말',
 //                  done:{ to:'06:10'(실제 끝난 시각), l:['점검 결과 …'], n:['※ 안내'] } } — done 은 점검이 끝난 뒤 「점검 완료」 공지에 실제 결과를 적을 때 써요
 window.NTE_MAINT = {
@@ -7413,12 +7413,10 @@ window.NTE_MAINT = {
     function howLong(o) { return o.doneEnd ? '' : o.lo === o.hi ? '약 ' + o.lo + '시간' : '약 ' + o.lo + '~' + o.hi + '시간'; }
     function durTxt(ms) { var m = Math.round(ms / 60000), h = Math.floor(m / 60), r = m % 60; return ((h ? h + '시간 ' : '') + (r ? r + '분' : '')).trim(); }
     function sd(ms) { var d = new Date(ms); return (d.getUTCMonth() + 1) + '/' + d.getUTCDate() + '(' + WD.charAt(d.getUTCDay()) + ')'; }
-    function names(c) { return (c.areas || []).map(function (a) { return a.s || a.h; }).join(' · '); }
 
-    // 공지는 넥슨 점검 공지처럼 짧게(인사 → 핵심 안내 → 양해 → ▣ 점검시간과 작업영향 → 마무리). 점검 항목은 이름만, 자세한 항목은 schedule.js 의 areas[].l
+    // 공지는 넥슨 점검 공지처럼 짧게(인사 → 핵심 안내 → 양해 → ▣ 점검시간과 작업영향 → 마무리). 점검 항목(areas)은 공지·점검 화면에 내보내지 않고 점검하는 사람의 체크리스트로만 써요
     function preNotice(o, over, c) {
       var n = o.ov && o.ov.note, rows = [{ t: moWd(o.start) + ' ' + kor(o.start) + ' ~ ' + rowEnd(o) + '(' + howLong(o) + ')', d: ['홈페이지 이용이 원활하지 않습니다.'] }];
-      if (names(c)) rows[0].d.push('점검 항목: ' + names(c));
       return {
         id: 'mt-' + o.ym + '-pre', cat: '점검', pin: !over, date: dstr(o.day - (c.announceDays == null ? 4 : c.announceDays) * DAY),
         title: sd(o.start) + ' 홈페이지 정기 점검 안내',

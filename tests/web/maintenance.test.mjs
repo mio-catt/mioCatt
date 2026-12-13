@@ -74,7 +74,7 @@ test('점검 공지는 넥슨 공지처럼 짧아요: 인사 · 핵심 안내 ·
   assert.equal(pre.title, '1/10(일) 홈페이지 정기 점검 안내'); assert.ok(!pre.g && !pre.list && !pre.mt, '긴 목록·시간 상자 없이 mx 한 덩어리');
   assert.deepEqual(Array.from(m.lead), ['1월 10일(일) 오전 4시부터 오전 6시~7시까지 홈페이지 정기 점검이 진행되어,', '홈페이지 이용이 원활하지 않습니다.']);
   assert.equal(m.sec, '점검시간과 작업영향'); assert.equal(m.rows.length, 1);
-  assert.equal(m.rows[0].t, '1월 10일(일) 오전 4시 ~ 오전 7시 이내(약 2~3시간)'); assert.deepEqual(Array.from(m.rows[0].d), ['홈페이지 이용이 원활하지 않습니다.', '점검 항목: 기능·콘텐츠 · 속도·성능 · 모바일·검색 · 보안·개인정보']);
+  assert.equal(m.rows[0].t, '1월 10일(일) 오전 4시 ~ 오전 7시 이내(약 2~3시간)'); assert.deepEqual(Array.from(m.rows[0].d), ['홈페이지 이용이 원활하지 않습니다.']);
   assert.ok(m.after.some(t => /감사합니다/.test(t)));
   const done = T.notices(w(2027, 1, 10, 8))[0]; assert.equal(done.title, '1/10(일) 홈페이지 정기 점검 완료 안내');
   assert.equal(done.mx.rows[0].t, '1월 10일(일) 오전 4시 ~ 오전 7시 이내'); assert.match(done.mx.rows[0].d[0], /추가로 알려드리겠습니다/, '실제 종료 시각을 모를 땐 아는 척하지 않아요');
