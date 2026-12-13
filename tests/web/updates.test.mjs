@@ -62,7 +62,7 @@ test('업데이트 화면: 버전 고르기 · 목차 · 섹션 띠 · ■ 소�
   assert.match(h, /<span>한정 보드와 아크 연구 모집<\/span>[^]*?<\/h4><div class="up-tw"><table class="up-tb wide"><thead><tr><th scope="col">시기<\/th><th scope="col">한정 보드<\/th><th scope="col">아크 연구 모집<\/th>/);
   // 칸이 2개인 표(코스튬)는 모바일에서도 표 그대로 두려고 wide 꼬리표를 붙이지 않아요
   assert.match(h, /<span>신규 캐릭터 코스튬<\/span>[^]*?<\/h4><div class="up-tw"><table class="up-tb"><thead>/);
-  assert.match(h, /<tr><th scope="row">전반<\/th><td data-l="한정 보드"><span class="up-cl">다양체 이론 — 니샤 <em class="up-tg nw">신규<\/em><\/span><span class="up-cl">생명선 — 일로이 <em class="up-tg rr">복각<\/em><\/span><\/td>/);
+  assert.match(h, /<tr><th scope="row"><span class="up-rl">전반<\/span><small class="up-pd">12\.23 ~ 1\.13<\/small><\/th><td data-l="한정 보드"><span class="up-cl">다양체 이론 — 니샤 <em class="up-tg nw">신규<\/em><\/span><span class="up-cl">생명선 — 일로이 <em class="up-tg rr">복각<\/em><\/span><\/td>/);
   assert.match(h, /<span>향후 업데이트 예고<\/span>/); assert.match(h, /class="up-blk soon"/);
   assert.ok(!/<ul class="up-ls"><li>[^<]{90,}/.test(h), '항목은 한 줄 요약으로 짧게 써요');
   assert.equal((h.match(/class="up-yt"/g) || []).length, 1); assert.match(h, /href="https:\/\/youtu\.be\/NVOMzgo9Bl4" target="_blank" rel="noopener noreferrer"/);
@@ -160,6 +160,22 @@ test('공지 자료: 같은 날 같은 분류 묶음에 들어갈 글에는 올�
   assert.ok(groups.length >= 3, '실제 자료에도 묶이는 날이 있어요');
   for (const a of groups) for (const n of a) assert.match(n.time || '', /^\d{2}:\d{2}$/, n.id + ' 은(는) 같은 날 같은 분류 글이 있어 시각이 필요해요');
   const h = T.ntHtml('', ''); for (const n of win.NTE_NOTICES) assert.equal((h.match(new RegExp('id="nt-' + n.id + '"', 'g')) || []).length, 1, n.id + ' 은(는) 화면에 한 번만');
+});
+
+test('한정 보드 표: 전반·후반 칸에 기간이 붙고, 캘린더의 캐릭터 일정과 같아요', () => {
+  const { T, win } = load(), cal = rd('content/events/calendar-events.js'), md = x => { const m = /^(?:\d{4}-)?(\d{1,2})[-/](\d{1,2})$/.exec(x); return m ? +m[1] + '.' + +m[2] : x; };
+  const wins = {}; for (const b of cal.split(/\n    '(?=\d\.\d)/).slice(1)) { const a = []; for (const m of b.matchAll(/\['c', '[^']*', '([^']+)', '([^']+)'\]/g)) { const k = md(m[1]) + ' ~ ' + md(m[2]); if (!a.includes(k)) a.push(k); } wins[b.slice(0, 3)] = a; }
+  assert.ok(Object.keys(wins).length >= 7);
+  for (const u of win.NTE_UPDATES) {
+    const blk = u.blocks.find(b => b.h === '한정 보드와 아크 연구 모집'); assert.ok(blk, u.v + ' 표');
+    const got = blk.t.rows.map(r => Array.isArray(r[0]) ? r[0][1] : ''), lab = blk.t.rows.map(r => Array.isArray(r[0]) ? r[0][0] : r[0]);
+    assert.deepEqual(Array.from(lab), ['전반', '후반'], u.v); assert.deepEqual(Array.from(got), wins[u.v], u.v + ' 한정 보드 기간이 캘린더 일정과 달라요');
+    assert.ok((blk.n || []).some(x => /기간은 한국 서버/.test(x)), u.v + ' 기준 안내');
+  }
+  const h = T.upHtml('1-0', new Date(2027, 0, 1)); assert.match(h, /<th scope="row"><span class="up-rl">후반<\/span><small class="up-pd">5\.13 ~ 6\.3<\/small><\/th>/);
+  assert.match(h, /<p class="up-note">※ 기간은 한국 서버\(GMT\+9\) 기준이고, 종료일 오전 5시에 끝나요\.<\/p>/);
+  // 첫 칸을 글자로만 적은 표는 그대로
+  assert.match(T.upHtml('1-0', new Date(2027, 0, 1)), /<th scope="row">[^<]*<\/th>/);
 });
 
 test('메뉴·화면 틀: 상단 메뉴와 사이트맵에 업데이트·공지, 화면 틀과 라우터 연결', () => {

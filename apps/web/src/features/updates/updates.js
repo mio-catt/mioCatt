@@ -32,7 +32,7 @@
     function upTable(t) {
       if (!t || !Array.isArray(t.head) || !Array.isArray(t.rows) || !t.rows.length) return '';
       return '<div class="up-tw"><table class="up-tb' + (t.head.length > 2 ? ' wide' : '') + '"><thead><tr>' + t.head.map(function (h) { return '<th scope="col">' + esc(h) + '</th>'; }).join('') + '</tr></thead><tbody>' +
-        t.rows.map(function (r) { return '<tr>' + r.map(function (c, i) { return i === 0 ? '<th scope="row">' + upTxt(c) + '</th>' : '<td data-l="' + esc(t.head[i] || '') + '">' + upCell(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+        t.rows.map(function (r) { return '<tr>' + r.map(function (c, i) { return i === 0 ? '<th scope="row">' + (Array.isArray(c) ? '<span class="up-rl">' + upTxt(c[0]) + '</span>' + (c[1] ? '<small class="up-pd">' + esc(c[1]) + '</small>' : '') : upTxt(c)) + '</th>' : '<td data-l="' + esc(t.head[i] || '') + '">' + upCell(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
     }
     function upParas(a) { return (Array.isArray(a) ? a : []).map(function (x) { return '<p>' + upTxt(x) + '</p>'; }).join(''); }
     // "- 항목" 리스트(항목 안에 { x, l:[…] } 를 넣으면 "· 하위 항목"이 붙어요)

@@ -72,6 +72,7 @@
 .up-tb tr:last-child > * { border-bottom: 0; }
 .up-tb thead th { font-size: .78rem; font-weight: 800; color: var(--muted); background: color-mix(in srgb, var(--ink) 7%, var(--bg)); box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--ink) 18%, var(--line)); white-space: nowrap; }
 .up-tb tbody th { width: 1%; white-space: nowrap; font-weight: 800; }
+.up-tb tbody th .up-pd { display: block; margin-top: 2px; font-size: .76rem; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
 .up-tb td { word-break: keep-all; overflow-wrap: anywhere; }
 .up-cl { display: block; } .up-cl + .up-cl { margin-top: 3px; }
 .up-tg { margin-left: 6px; font-style: normal; font-size: .68rem; font-weight: 800; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; vertical-align: 1px; }
@@ -124,6 +125,7 @@
   .up-tb.wide thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .up-tb.wide tr { margin: 0 0 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); overflow: hidden; }
   .up-tb.wide tbody th { width: auto; padding: 8px 12px; background: var(--surface2); border-bottom: 1px solid var(--line); }
+  .up-tb.wide tbody th .up-pd { display: inline; margin: 0 0 0 8px; }
   .up-tb.wide td { padding: 8px 12px; border-bottom: 1px solid var(--line); } .up-tb.wide td:last-child { border-bottom: 0; }
   .up-tb.wide td::before { content: attr(data-l); display: block; margin-bottom: 2px; font-size: .7rem; font-weight: 800; color: var(--muted); }
   .up-tb th, .up-tb td { padding: 8px 10px; }
