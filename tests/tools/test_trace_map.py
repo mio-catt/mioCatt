@@ -88,5 +88,86 @@ class TraceMap(unittest.TestCase):
             T.main([self.src])
 
 
+def road_tile(path, kind='v'):
+    """256×256 타일: 어두운 땅(15) 위에 밝은 길(83) 한 줄 + 건물(45) 하나."""
+    a = np.full((256, 256, 3), 15, np.uint8)
+    if kind == 'v':
+        a[:, 100:116] = 83
+    a[40:80, 160:200] = 45
+    Image.fromarray(a).save(path, quality=95)
+
+
+class Patches(unittest.TestCase):
+    """높은 확대 단계 타일(<단계>_<가로>_<세로>.jpg)을 벡터 조각으로 얹는 부분."""
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+        self.td = os.path.join(self.d, 'tiles'); os.makedirs(self.td)
+
+    def test_load_tiles_filters_names_and_levels(self):
+        for n in ['3_1_1.jpg', '6_20_29.JPG', '2_0_0.jpg', '4_99_0.jpg', 'x_1_1.jpg', '3_1.jpg', 'note.txt', '5_3_4.png']:
+            open(os.path.join(self.td, n), 'wb').write(b'x')
+        got = T.load_tiles(self.td)
+        self.assertEqual(sorted(got), [(3, 1, 1), (5, 3, 4), (6, 20, 29)], '단계 2 이하 · 범위 밖 · 이상한 이름은 빼요')
+        self.assertEqual(T.load_tiles(os.path.join(self.d, 'none')), {}); self.assertEqual(T.load_tiles(''), {})
+
+    def test_tile_groups_connected_components(self):
+        g = T.tile_groups({(1, 1), (2, 1), (1, 2), (5, 5), (6, 6)})
+        self.assertEqual(g, [(1, 1, 3, 3), (5, 5, 6, 6), (6, 6, 7, 7)], '가로·세로로 이어진 칸끼리만 한 덩어리(대각선은 따로)')
+
+    def test_compose_uses_tile_and_fills_holes_from_lower_level(self):
+        base = np.zeros((1024, 1024, 3)); base[:, :] = 40; base[0:256, 0:256] = 200   # 단계 2 의 (0,0)칸만 밝음
+        road_tile(os.path.join(self.td, '3_0_0.jpg'))
+        tiles = T.load_tiles(self.td)
+        one = T.compose(3, 0, 0, 1, 1, tiles, base); self.assertEqual(one.shape, (256, 256, 3))
+        self.assertGreater(one[100, 108].mean(), 70, '있는 타일 그대로')
+        two = T.compose(3, 0, 0, 2, 1, tiles, base)   # (1,0)칸은 타일이 없어서 단계 2 (0,0)칸(밝음 200)을 2배 키워 채워요
+        self.assertEqual(two.shape, (256, 512, 3)); self.assertGreater(two[:, 256:].mean(), 190); self.assertLess(two[0, 0].mean(), 30)
+        deep = T.compose(5, 0, 0, 1, 1, {}, base)   # 한참 아래 단계(5)도 단계 2 까지 거슬러 올라가 채워요
+        self.assertEqual(deep.shape, (256, 256, 3)); self.assertGreater(deep.mean(), 190)
+
+    def test_patch_svg_shape_and_position(self):
+        road_tile(os.path.join(self.td, '4_5_6.jpg'))
+        base = np.full((1024, 1024, 3), 15.0)
+        frag, info = T.patch_svg(self.td, base, 10240, bright=1.0, bld_gain=0.0, hi_gain=0.0)
+        self.assertEqual(len(info), 1); self.assertEqual(info[0]['level'], 4); self.assertEqual(info[0]['cells'], (5, 6, 6, 7))
+        tu = 10240 / 16   # 단계 4 에서 타일 한 칸 = 640 지도 단위
+        self.assertIn('translate(%d %d)' % (5 * tu, 6 * tu), frag, '조각 위치(칸 번호 × 칸 크기)')
+        self.assertEqual(frag.count('<mask '), 2); self.assertEqual(frag.count('<linearGradient'), 2)
+        self.assertRegex(frag, r'<g mask="url\(#pmv0\)"><g mask="url\(#pmh0\)">')
+        self.assertNotRegex(frag, r'<script|href=|<image|onload', '도형 말고는 없어요')
+        for ref in re.findall(r'url\(#([a-z0-9]+)\)', frag):
+            self.assertIn('id="%s"' % ref, frag, '가림막 · 그라데이션 참조가 다 정의돼 있어요')
+
+    def test_patch_renders_in_the_right_place(self):
+        import subprocess, shutil
+        if not shutil.which('rsvg-convert'):
+            self.skipTest('rsvg-convert 없음')
+        road_tile(os.path.join(self.td, '3_2_3.jpg'))   # 단계 3: 칸 크기 1280 단위 → (2,3) 칸은 x 2560~3840, y 3840~5120
+        base = np.full((1024, 1024, 3), 15.0)
+        frag, _ = T.patch_svg(self.td, base, 10240, bright=1.0, bld_gain=0.0, hi_gain=0.0)
+        svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10240 10240" width="1024" height="1024"><rect width="10240" height="10240" fill="#000"/>' + frag + '</svg>'
+        out = os.path.join(self.d, 'p.svg'); open(out, 'w', encoding='utf-8').write(svg)
+        png = os.path.join(self.d, 'p.png'); subprocess.run(['rsvg-convert', '-w', '1024', '-h', '1024', out, '-o', png], check=True)
+        r = np.asarray(Image.open(png).convert('L')).astype(float)
+        # 길: 타일 x 100~116 → 지도 단위 2560 + 100*5 = 3060~3140 → 1024px 그림에서 x 306~314. 타일 가운데 높이(y≈4480 → 448)
+        self.assertGreater(r[448, 310], 60, '길이 제자리(x 310)에 있어요'); self.assertLess(r[448, 290], 30, '길 옆은 땅(어두움)')
+        self.assertLess(r[448, 100], 5, '조각 밖은 그대로(바다 검정)')
+        self.assertGreater(r[400, 310], 20, '가림막이 한가운데를 가리지 않아요')
+
+    def test_empty_patch_is_skipped_and_no_tiles_means_none(self):
+        Image.fromarray(np.full((256, 256, 3), 1, np.uint8)).save(os.path.join(self.td, '3_0_5.jpg'))   # 바다뿐인 타일
+        frag, info = T.patch_svg(self.td, np.zeros((1024, 1024, 3)), 10240); self.assertEqual((frag, info), ('', []))
+        self.assertEqual(T.patch_svg(os.path.join(self.d, 'none'), np.zeros((1024, 1024, 3)), 10240), ('', []))
+
+    def test_trace_inserts_patches_below_edge_feather(self):
+        src = os.path.join(self.d, 'in.png'); fake(src)   # 96px 기본 그림(세상 960 단위)
+        road_tile(os.path.join(self.td, '3_1_1.jpg'))
+        svg, _, stats = T.trace(src, thresholds=TH, bright=1.5, size=512, feather=0.04, tile_dir=self.td)
+        self.assertIn('<mask ', svg); self.assertEqual([x for x in stats if x[0] == 'patch'][0][1], 3)
+        self.assertLess(svg.index('<mask '), svg.index('id="fl"'), '지도 가장자리 번짐(맨 위)보다 아래에 얹어요')
+        plain, _, _ = T.trace(src, thresholds=TH, bright=1.5, size=512, feather=0.04)
+        self.assertNotIn('<mask ', plain)
+
+
 if __name__ == '__main__':
     unittest.main()

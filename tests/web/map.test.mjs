@@ -21,8 +21,8 @@ const near = (a, b, e = 1e-9) => assert.ok(Math.abs(a - b) <= e, a + ' ≈ ' + b
 test('보기 계산: 전체 보기 배율 · 한계 · 가운데 맞추기 · 그림 밖으로 안 끌려요', () => {
   const { T } = load();
   near(T.fitScale(800, 600, 3200, 2000), 0.25); near(T.fitScale(800, 600, 1000, 3000), 0.2); assert.equal(T.fitScale(0, 600, 3200, 2000), 1, '무대 크기를 모를 땐 1');
-  const lim = T.limits(800, 600, 3200, 2000); near(lim.min, 0.25); near(lim.max, 2, 1e-9);   // 전체의 4배(1.0)와 원본의 2배(2) 중 큰 쪽
-  near(T.limits(800, 600, 1000, 500).max, 3.2, 1e-9); assert.ok(T.limits(800, 600, 100, 100).max >= 24, '작은 그림은 전체의 4배(여기선 원본의 24배)까지');
+  const lim = T.limits(800, 600, 3200, 2000); near(lim.min, 0.25); near(lim.max, 4, 1e-9);   // 전체의 4배(1.0)와 원본의 4배(4) 중 큰 쪽
+  near(T.limits(800, 600, 1000, 500).max, 4, 1e-9); near(T.limits(800, 600, 400, 300).max, 8, 1e-9); assert.ok(T.limits(800, 600, 100, 100).max >= 24, '작은 그림은 전체의 4배(여기선 원본의 24배)까지');
   const f = T.fitView(800, 600, 3200, 2000);   // 가로가 꽉 차고 세로는 가운데(남는 100px 의 절반)
   near(f.s, 0.25); near(f.x, 0); near(f.y, 50);
   const big = T.clampView({ s: 1, x: 500, y: 500 }, 800, 600, 3200, 2000);   // 확대한 상태: 그림 왼쪽 위 모서리가 무대 안으로 들어오지 않아요
@@ -41,7 +41,7 @@ test('확대: 마우스(손가락) 아래 그림 자리가 그대로 · 한계�
     const b = pt(v, px, py), z = T.zoomAt(v, v.s * 3, px, py, W, H, iw, ih), a = pt(z, px, py);
     assert.ok(Math.abs(a.x - b.x) < 0.02 && Math.abs(a.y - b.y) < 0.02, px + ',' + py + ' → ' + JSON.stringify(b) + ' / ' + JSON.stringify(a));
   }
-  v = T.zoomAt(v, v.s * 1000, 400, 300, W, H, iw, ih); near(v.s, 2);
+  v = T.zoomAt(v, v.s * 1000, 400, 300, W, H, iw, ih); near(v.s, 4);
   v = T.zoomAt(v, 0.0001, 400, 300, W, H, iw, ih); near(v.s, 0.25);
 });
 
@@ -133,6 +133,7 @@ test('그림 자료(map-art.js): 지도마다 벡터(svg)·webp 그림이에요'
     assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 \d+ \d+" width="\d+" height="\d+"/);
     assert.doesNotMatch(svg, /<script|<foreignObject|<image|<use|href=|onload|@import|javascript:/i, 'svg 안에 도형 말고는 없어요');
     assert.ok((svg.match(/<path /g) || []).length >= 10, '단계별 윤곽 path');
+    for (const m of svg.matchAll(/url\(#([A-Za-z0-9_-]+)\)/g)) assert.ok(svg.includes('id="' + m[1] + '"'), 'svg 안 참조 #' + m[1] + ' 가 정의돼 있어요');   // 가장자리 번짐·조각 가림막
   }
   const { win } = load();
   for (const m of win.NTE_MAP.maps) if (a[m.art]) assert.ok(a[m.art].length > 1000, m.id + ' 그림이 너무 작아요');
