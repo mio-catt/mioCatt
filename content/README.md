@@ -11,6 +11,14 @@
 | `updates/versions.js` | 업데이트 게시판 — 버전별 내역(`window.NTE_UPDATES`) | 빌드 → 아티팩트 재게시 |
 | `notices/notices.js` | 공지 게시판 — 홈페이지 변경·점검·안내(`window.NTE_NOTICES`) | 빌드 → 아티팩트 재게시 |
 | `maintenance/schedule.js` | 정기 점검(매월 2번째 일요일 04:00) 일정·점검 항목·그 달 예외(`window.NTE_MAINT`) | 빌드 → 아티팩트 재게시 |
+| `map/map.js` | NAPS 지도 — 지도 목록 · 핀(장소) · 분류(`window.NTE_MAP`). 그림은 `apps/web/src/shared/assets/map-art.js`(`NM_ART`) | 빌드 → 아티팩트 재게시 |
+
+**NAPS 지도(`map/map.js`)** — `#NAPS` 화면의 지도예요. 그림이 없으면 「지도 이미지를 준비하고 있어요」 화면이 나오고, 그림을 넣으면 뷰어가 저절로 켜져요(끌어서 이동 · 마우스 휠/두 손가락 확대·축소 · 더블클릭 확대 · 방향키·`+`·`-`·`0` · 「크게 보기」).
+- **그림 넣기**: webp 한 장을 `apps/web/src/shared/assets/map-art.js` 의 `NM_ART` 에 `{"main": "data:image/webp;base64,…"}` 로 넣어요(키는 `map.js` 의 `art`). 확대해서 볼 지도라 가로·세로 4000px 안팎, 3MB 안쪽이 좋아요. 빌드 뒤 `character-site/assets/inline/` 에 생긴 해시 파일 이름을 `apps/web/inline-names.json` 에 `NTE_img_MapArt_<이름>` 으로 적어 주세요(`tests/tools/asset-names.test.mjs`).
+- **지도**: `maps: [{ id, name, art, pins }]`. 둘 이상이면 위에 탭이 생겨요. **분류**: `cats: [{ id, n: '이름', c: '#rrggbb' }]`(핀이 있는 분류만 단추로 나와요).
+- **핀**: `{ id, x, y, c, n, d }` — `x`·`y` 는 그림 맨 왼쪽 위 0 · 맨 오른쪽 아래 100 인 **퍼센트**(그림을 더 큰 것으로 바꿔도 자리가 그대로예요). `c` 는 분류 id(선택), `n` 이름, `d` 설명(선택, 줄바꿈 가능). 핀이 하나라도 있으면 검색 칸 · 분류 단추 · 장소 목록이 나와요.
+- **좌표 찍기**: `https://nteworld.cloud/?admin` 으로 연 관리자 브라우저(또는 아티팩트 소유자)에게만 지도 위 「좌표 찍기」 단추가 보여요. 켜고 지도를 누르면 `{ id: '', x: 41.23, y: 63.51, c: '', n: '', d: '' }` 가 나와요 — 「복사」해서 `pins` 에 붙이고 `id` · `n` 을 채우면 돼요.
+- 지도는 브라우저에 아무것도 저장하지 않고 어디에도 요청을 보내지 않아요. 시험: `tests/web/map.test.mjs`.
 
 **방송(공방) 배너** — `events/banners.js` 의 `hero: true` 항목에 `at`(방송 날짜 `'MM/DD'`) · `time`(시작 시각 `'HH:MM'`, 한국 시간) · `dur`(예상 방송 길이, 분 · 없으면 60) 를 적으면 시간에 따라 저절로 바뀌어요(`calendar/banner-air.js`, 시험 `tests/web/banner-air.test.mjs`).
 

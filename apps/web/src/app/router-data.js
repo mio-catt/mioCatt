@@ -27,7 +27,7 @@
     var cal = (h === 'calendar');
     var pm = /^party-([A-Za-z0-9_-]{1,40})$/.exec(h), gal = (h === 'gallery'), pty = (h === 'party') || !!pm;   // #파티-구성-<글 번호>(예전 #party-<글 번호>): 파티 게시판에서 그 글로 바로 이동(새 탭·새로고침·뒤로 가기에서도 같은 글)
     PT.focus = pm ? pm[1] : ''; if (!pm) PT.fdone = '';
-    var nps = (h === 'naps');   // NAPS: 게임 속 지도 메뉴(지금은 준비 중 화면)
+    var nps = (h === 'naps');   // NAPS: 게임 속 지도(features/map/map.js)
     var bdm = /^(play|pinkpus)(?:-([A-Za-z0-9_-]{1,40}))?$/.exec(h), bdk = bdm ? bdm[1] : '';   // 유틸리티 게시판: #연주 · #핑크퍼스 (예전 #play · #pinkpus, 끝에 -<글 번호>를 붙이면 그 글로 바로 이동)
     bdFocus(bdk, bdm && bdm[2] || '');
     var um = /^(updates|notice)(?:-([A-Za-z0-9_-]{1,40}))?$/.exec(h), ubd = um ? um[1] : '';   // #업데이트(-1-6 = 그 버전) · #공지(-9 = 그 공지)
@@ -42,6 +42,7 @@
     if (gal) galRender();
     if (pty) ptRender();
     if (bdk) bdRender(bdk);
+    if (nps) napsRender(); else napsLeave();   // 지도: 들어올 때 그리고, 나가면 「크게 보기」를 풀어요
     if (!dataOnly) { if (ubd === 'updates') upRender(um[2] || ''); else if (ubd === 'notice') ntRender(um[2] || ''); }   // 카탈로그 갱신(dataOnly) 때는 다시 그리지 않아요(펼쳐 둔 공지가 접히지 않게)
     $('detail-view').hidden = !m;
     if (c && (lg || ck !== charSlug(c))) { try { history.replaceState(history.state, '', charHash(c)); } catch (e) {} }   // 번호·영문 주소로 들어와도 주소창은 한국어 표기로 바로잡아요(기록·뒤로 가기는 그대로)
