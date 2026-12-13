@@ -4,9 +4,10 @@
   // 이 사이트는 정적 사이트라 서버를 끌 수는 없어요: 방문자 기기의 시계로 점검 시간인지 보고 화면을 덮어요.
   //   주소 뒤 ?maint=preview(점검 중 화면 미리보기) · ?maint=alert(점검 전 알림 미리보기) · ?maint=off(점검 중에도 사이트 열기) · ?mnow=2027-01-10T04:30(그 시각이라고 치고 보기)
   //   — 이 네 가지와 화면 왼쪽 아래 「점검 관리」 패널은 관리자(나)만 써요. 다른 방문자는 주소에 붙여도 소용없고, 실제 점검 시간에만 점검 화면·알림을 봐요.
-  //   관리자 = ① 이 아티팩트의 소유자(claude.use('user').isOwner()) ② 주소 뒤 ?admin 을 붙여 열쇠를 넣은 브라우저(열쇠의 해시만 content/maintenance/schedule.js 의 adminHash 에 있어요).
+  //   관리자 = ① 이 아티팩트의 소유자(claude.use('user').isOwner()) ② 주소 뒤 ?admin 을 붙여 열쇠를 넣은 브라우저(열쇠 자체는 어디에도 없고 content/maintenance/schedule.js 의 adminHash·adminTok 해시만 있어요).
+  //   개발자 도구 대비: 관리자 표식은 열쇠에서만 나오는 값이라 흉내 낼 수 없고, 점검 중 화면을 지우거나 숨기면 바로 되돌려요(브라우저에 코드가 통째로 내려오는 정적 사이트라 완전히 막을 수는 없어요).
   (function () {
-    var HM = 3600000, DAY = 86400000, KST = 9 * HM, WD = '일월화수목금토';
+    var HM = 3600000, DAY = 86400000, KST = 9 * HM, WD = '일월화수목금토', NOW = Date.now ? Date.now.bind(Date) : function () { return +new Date(); };   // NOW: 불러올 때의 진짜 시계 함수(나중에 Date.now 를 바꿔 끼워도 영향 없게)
     function p2(n) { return n < 10 ? '0' + n : String(n); }
     function x(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
     function cfg() { return window.NTE_MAINT || null; }
@@ -96,8 +97,14 @@
     function qs(k) { var m = typeof location !== 'undefined' && new RegExp('[?&]' + k + '=([^&#]*)').exec(location.search || ''); try { return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return ''; } }
     function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
     function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
-    function tag() { var c = cfg(); return c && c.adminHash ? String(c.adminHash).slice(0, 16) : ''; }   // 열어 둔 브라우저의 표식 = 열쇠 해시 앞부분. 열쇠(해시)를 바꾸면 예전 표식은 저절로 무효
-    function isAdmin() { var t = tag(); return owner || memAdm || (!!t && lsGet(LS_ADM) === t); }
+    function norm(txt) { return String(txt || '').replace(/[\s-]/g, '').toUpperCase(); }
+    var tokKey = '', tokRes = false;
+    function tokOk(v) {   // 이 브라우저에 저장된 표식이 맞는지: sha256('nte-mt-chk:' + 표식) 이 설정의 adminTok 과 같아야 해요. 표식은 열쇠에서만 나와서 공개된 해시로는 만들 수 없어요
+      var c = cfg(), t = c && c.adminTok; if (!t || typeof v !== 'string' || v.length !== 64) return false;
+      if (v + '|' + t !== tokKey) { tokKey = v + '|' + t; tokRes = sha256('nte-mt-chk:' + v) === String(t).toLowerCase(); }
+      return tokRes;
+    }
+    function isAdmin() { return owner || memAdm || tokOk(lsGet(LS_ADM)); }
     function fire() { for (var i = 0; i < subs.length; i++) { try { subs[i](); } catch (e) {} } }
     function setO(k, v) { memo[k] = v; try { v ? sessionStorage.setItem('nte-mt-adm-' + k, v) : sessionStorage.removeItem('nte-mt-adm-' + k); } catch (e) {} }   // 패널에서 고른 값: 이 페이지(메모리)와 이 탭의 새로고침(sessionStorage)에서만
     function opt(k) { return isAdmin() ? (memo[k] || qs(k) || ssGet('nte-mt-adm-' + k) || '') : ''; }   // 우선순위: 패널에서 방금 고른 값 > 주소 값 > 이 탭에서 전에 고른 값. 관리자가 아니면 늘 빈 값 = 실제 시간 그대로
@@ -122,8 +129,12 @@
       for (i = 0; i < 8; i++) out += ('00000000' + (h[i] >>> 0).toString(16)).slice(-8);
       return out;
     }
-    function keyOk(txt) { var c = cfg(), hh = c && c.adminHash, k = String(txt || '').replace(/[\s-]/g, '').toUpperCase(); return !!(hh && k && sha256('nte-mt:' + k) === String(hh).toLowerCase()); }
-    function unlock() { memAdm = true; try { localStorage.setItem(LS_ADM, tag()); } catch (e) {} fire(); }
+    function keyOk(txt) { var c = cfg(), hh = c && c.adminHash, k = norm(txt); return !!(hh && k && sha256('nte-mt:' + k) === String(hh).toLowerCase()); }
+    function tokOf(txt) { return sha256('nte-mt-tok:' + norm(txt)); }   // 열쇠에서만 나오는 표식(열쇠 자체는 저장하지 않아요)
+    function unlockWith(txt) {   // 열쇠가 맞을 때만 관리자로. 콘솔에서 열쇠 없이 부르는 지름길은 없어요
+      if (!keyOk(txt)) return false;
+      memAdm = true; try { localStorage.setItem(LS_ADM, tokOf(txt)); } catch (e) {} fire(); return true;
+    }
     function lock() { memAdm = false; memo = {}; try { localStorage.removeItem(LS_ADM); } catch (e) {} try { ['maint', 'mnow'].forEach(function (k) { sessionStorage.removeItem('nte-mt-adm-' + k); }); } catch (e) {} fire(); }
     try {   // 아티팩트 소유자면 관리자(소유자 확인은 아티팩트 서버가 해 줘요). 다른 곳에선 window.claude 가 없어요
       var cl = typeof window !== 'undefined' && window.claude;
@@ -131,14 +142,14 @@
     } catch (e) {}
     function clock() {   // 한국 시계 시각(wall ms). 관리자가 ?mnow=2027-01-10T04:30 이라 하면 그 시각
       var m = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?$/.exec(opt('mnow'));
-      return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0)) : Date.now() + KST;
+      return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0)) : NOW() + KST;
     }
     window.NTE_MAINT_API = { nthDay: nthDay, occ: occ, listOcc: listOcc, state: state, notices: notices, clock: clock, span: span, admin: isAdmin };
-    window.MT_TEST = { nthDay: nthDay, occ: occ, state: state, notices: notices, span: span, kor: kor, howLong: howLong, wstr: wstr, rowEnd: rowEnd, sha256: sha256, keyOk: keyOk, isAdmin: isAdmin, unlock: unlock, lock: lock, opt: opt, setO: setO };   // 시험용
+    window.MT_TEST = { nthDay: nthDay, occ: occ, state: state, notices: notices, span: span, kor: kor, howLong: howLong, wstr: wstr, rowEnd: rowEnd, sha256: sha256, keyOk: keyOk, tokOf: tokOf, tokOk: tokOk, isAdmin: isAdmin, unlockWith: unlockWith, lock: lock, opt: opt, setO: setO };   // 시험용
 
     // ---------- 화면(방문자 브라우저에서만) ----------
     if (typeof document === 'undefined' || !document.body || !document.createElement) return;
-    var scr = null, bar = null, fired = {}, ICON = '<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a1.9 1.9 0 0 0 2.7 2.7l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.4 2.4-2.1-.6-.6-2.1z"/></svg>';
+    var scr = null, bar = null, live = false, guard = null, fired = {}, ICON = '<svg viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a1.9 1.9 0 0 0 2.7 2.7l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.4 2.4-2.1-.6-.6-2.1z"/></svg>';
     function art() {   // 마스코트(shared/assets/maint-art.js 의 MT_ART). 없으면 렌치 아이콘
       var src = typeof MT_ART !== 'undefined' ? MT_ART : '';
       return typeof src === 'string' && /^(data:image\/webp;base64,|assets\/)/.test(src) ? '<img class="mt-art" src="' + x(src) + '" width="260" height="236" alt="" decoding="async">' : '<div class="mt-ic">' + ICON + '</div>';
@@ -156,16 +167,24 @@
       if (!scr) {
         scr = mk('main', 'mt-screen', 'mt-screen', ''); scr.setAttribute('role', 'alert'); scr.setAttribute('aria-live', 'polite');
         scr.addEventListener('click', function (e) { var b = e.target && e.target.closest ? e.target.closest('#mt-reload') : null; if (b) { try { location.reload(); } catch (err) {} } });
-        document.body.appendChild(scr);
       }
+      if (scr.parentNode !== document.body) document.body.appendChild(scr);   // 개발자 도구로 지웠다면 다시 붙여요
+      if (scr.id !== 'mt-screen') scr.id = 'mt-screen'; if (scr.className !== 'mt-screen') scr.className = 'mt-screen'; if (scr.hasAttribute('style')) scr.removeAttribute('style');
       scr.innerHTML = '<div class="mt-card">' + art() + '<p class="mt-kick">정기 점검</p>' +
         '<h1 class="mt-h">현재 NTE World 홈페이지 점검 중입니다</h1><p class="mt-sorry">불편을 끼쳐드려 죄송합니다.</p>' +
         '<dl class="mt-info"><div><dt>점검 일시</dt><dd>' + x(ymdWd(o.start) + ' ' + span(o)) + (howLong(o) ? ' <small>(' + x(howLong(o)) + ')</small>' : '') + '</dd></div>' +
         '</dl>' +
         '<p class="mt-st">' + x(stT) + '</p><p class="mt-note">점검이 끝나면 이 화면이 저절로 사라져요. 계속 이 화면이면 새로고침해 주세요.</p>' +
         '<button type="button" class="mt-btn" id="mt-reload">새로고침</button></div>';
-      scr.hidden = false; document.documentElement.classList.add('mt-on');
+      scr.hidden = false; if (!document.documentElement.classList.contains('mt-on')) document.documentElement.classList.add('mt-on'); guardWatch();   // 이미 있는데 add 하면 변경 알림이 또 와서 되돌리기 장치가 끝없이 돌아요
       if (document.title.indexOf('점검 중 · ') !== 0) document.title = '점검 중 · ' + document.title;
+    }
+    // 진짜 점검 중(미리보기 아님)엔 개발자 도구로 점검 화면을 지우거나 숨기거나 꾸밈을 바꿔도 바로 되돌려요. 완전히 막는 건 아니에요(브라우저가 코드를 통째로 받으니까요): 진짜 차단은 서버에서만 가능해요
+    function guardWatch() {
+      if (guard || typeof MutationObserver === 'undefined') return;
+      var gn = 0, gt = 0;   // 안전장치: 1초에 20번을 넘게 깨어나면(예상 못 한 되풀이) 그 사이엔 그냥 둬요 — 점검 화면이 페이지를 멈추게 하면 안 되니까요
+      guard = new MutationObserver(function () { var t = NOW(); if (t - gt > 1000) { gt = t; gn = 0; } if (++gn > 20 || !live) return; try { update(true); } catch (e) {} });
+      guard.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] }); guard.observe(document.body, { childList: true }); guard.observe(scr, { attributes: true });
     }
     function hideScreen() {
       if (scr) scr.hidden = true; document.documentElement.classList.remove('mt-on');
@@ -215,6 +234,7 @@
       try {
         var c = cfg(), mode = opt('maint'); if (!c) return;
         var nowW = clock(), st = mode === 'off' ? { k: 'none' } : mode === 'preview' || mode === 'alert' ? fake(mode, nowW, c) : state(nowW, c);
+        live = st.k === 'on' && !st.fake;
         if (st.k === 'on') { showScreen(st, c); hideBar(); } else { hideScreen(); if (st.k === 'alert') showBar(st, c); else hideBar(); }
         if (!quiet) notify(st, c, nowW);
       } catch (e) { try { hideScreen(); } catch (err) {} }
@@ -263,7 +283,7 @@
         adk = mk('div', 'mt-key', 'mt-key', '<form class="mt-key-c" autocomplete="off"><p class="mt-adm-h">관리자 열쇠</p><input type="password" id="mt-key-i" name="mt-key" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-label="관리자 열쇠" placeholder="열쇠를 넣어 주세요"><p class="mt-key-m" id="mt-key-m" role="status"></p><div class="mt-adm-r"><button type="submit">확인</button><button type="button" data-a="x">취소</button></div></form>');
         adk.addEventListener('submit', function (e) {
           e.preventDefault(); var i = adk.querySelector('#mt-key-i'), v = i.value; i.value = '';
-          if (keyOk(v)) { adk.hidden = true; unlock(); admBuild(); admOpen(true); } else adk.querySelector('#mt-key-m').textContent = '열쇠가 맞지 않아요.';
+          if (unlockWith(v)) { adk.hidden = true; admBuild(); admOpen(true); } else adk.querySelector('#mt-key-m').textContent = '열쇠가 맞지 않아요.';
         });
         adk.addEventListener('click', function (e) { var t = e.target; if (t === adk || (t && t.getAttribute && t.getAttribute('data-a') === 'x')) adk.hidden = true; });
         document.body.appendChild(adk);
