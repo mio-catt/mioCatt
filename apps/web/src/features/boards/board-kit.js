@@ -103,7 +103,7 @@
     var it = x.r.it, id = it.i, mine = CM.uid && x.r.u === CM.uid, up = it.up || [], dn = it.dn || [], vid = CM.uid ? CM.uid.slice(0, 12) : '', S = B.S;
     var my = up.indexOf(vid) >= 0, myd = dn.indexOf(vid) >= 0, canW = bdCanWrite(), gh = CM.be === 'gh';
     var ds = x.p.ds, long = ds.length > 180 || ds.split('\n').length > 5, ex = S.more[id];
-    var ks = kids.filter(function (k) { return !k.it.g; }), o = S.open[id];
+    var ks = kids.filter(function (k) { return k.it.g !== 1; }), nk = kids.filter(function (k) { return !k.it.g; }).length, o = S.open[id]; // 관리자가 지운 댓글(g:2)은 '수감된 댓글입니다.'로 남기고, 개수에는 세지 않음
     if (dn.length >= 10 && !S.jail[id]) return '<li class="pt-post pt-jailed" data-i="' + esc(id) + '"><button type="button" class="pt-jail" data-act="jail" data-i="' + esc(id) + '">' + esc(B.jail) + '</button></li>';
     var h = '<li class="pt-post' + (mine ? ' mine' : '') + (dn.length >= 10 ? ' pt-opened' : '') + '" data-i="' + esc(id) + '"><div class="pt-hd"><h3>' + (rank ? '<span class="pt-top">추천 TOP ' + rank + '</span>' : '') + esc(x.p.ti) + '</h3>' + (B.badge ? B.badge(x.p) : '') + '</div>' +
       '<p class="pt-by"><b>' + esc(cmNick(x.r.u)) + '</b>' + (mine ? '<em>나</em>' : '') + '<time>' + esc(cmTime(it)) + '</time></p>' +
@@ -113,13 +113,14 @@
         var on = d === 'up' ? my : myd, n = d === 'up' ? up.length : dn.length;
         return '<button type="button" class="pt-vt' + (d === 'down' ? ' dn' : '') + (on ? ' on' : '') + '" data-act="vote" data-v="' + d + '" data-i="' + esc(id) + '" data-why="' + (mine ? 'mine' : canW ? '' : 'off') + '"' + (mine || !canW ? ' aria-disabled="true"' : '') + ' aria-pressed="' + on + '">' + vtIc(d) + ' ' + (d === 'up' ? '추천' : '비추천') + ' ' + n + '</button>';
       }).join('') : '') +
-      (dn.length >= 10 ? '<button type="button" class="pt-lk" data-act="jail" data-i="' + esc(id) + '">다시 가리기</button>' : '') + '<button type="button" class="pt-ct' + (o ? ' on' : '') + '" data-act="rp" data-i="' + esc(id) + '">댓글 ' + ks.length + '</button>' +
+      (dn.length >= 10 ? '<button type="button" class="pt-lk" data-act="jail" data-i="' + esc(id) + '">다시 가리기</button>' : '') + '<button type="button" class="pt-ct' + (o ? ' on' : '') + '" data-act="rp" data-i="' + esc(id) + '">댓글 ' + nk + '</button>' +
       '<a class="pt-lk bd-perm" href="' + esc(rtHash(B.hash, id)) + '">링크</a>' +
       (mine ? '<button type="button" class="pt-lk" data-act="edit" data-i="' + esc(id) + '">수정</button><button type="button" class="pt-lk pt-del" data-act="del" data-u="' + esc(x.r.u) + '" data-i="' + esc(id) + '">삭제</button>' : '') + '</div>';
     if (o) {
       h += '<div class="pt-rpw"><ul class="pt-rps">' + ks.map(function (k) {
         var km = CM.uid && k.u === CM.uid;
-        return '<li class="pt-rp"><div class="pt-rh"><b>' + esc(cmNick(k.u)) + '</b>' + (km ? '<em>나</em>' : '') + '<time>' + esc(cmTime(k.it)) + '</time>' + (km ? '<button type="button" class="pt-lk pt-del" data-act="rdel" data-u="' + esc(k.u) + '" data-i="' + esc(k.it.i) + '">삭제</button>' : '') + '</div><p>' + esc(T[k.it.i] == null ? '(읽을 수 없는 댓글)' : T[k.it.i]) + '</p></li>';
+        if (k.it.g) return '<li class="pt-rp pt-gone"><p class="pt-prison">' + CM_PRISON + '</p></li>';
+        return '<li class="pt-rp"><div class="pt-rh"><b>' + esc(cmNick(k.u)) + '</b>' + (km ? '<em>나</em>' : '') + '<time>' + esc(cmTime(k.it)) + '</time>' + (km ? '<button type="button" class="pt-lk pt-del" data-act="rdel" data-u="' + esc(k.u) + '" data-i="' + esc(k.it.i) + '">삭제</button>' : cmAdm() ? '<button type="button" class="pt-lk pt-del pt-adm" data-act="rdel" data-adm="1" data-t="관리자 삭제" data-u="' + esc(k.u) + '" data-i="' + esc(k.it.i) + '" title="관리자 전용">관리자 삭제</button>' : '') + '</div><p>' + esc(T[k.it.i] == null ? '(읽을 수 없는 댓글)' : T[k.it.i]) + '</p></li>';
       }).join('') + '</ul>' + (canW ? '<textarea class="pt-ta pt-rta" data-i="' + esc(id) + '" maxlength="' + BD_RP + '" rows="2" placeholder="댓글을 남겨 보세요" aria-label="댓글 내용"' + (S.rb[id] ? ' disabled' : '') + '>' + esc(S.rd[id] || '') + '</textarea><div class="pt-bar"><span></span><button type="button" class="cm-go" data-act="rsub" data-i="' + esc(id) + '"' + (S.rb[id] ? ' disabled' : '') + '>댓글 남기기</button></div><p class="cm-msg" role="status"></p>' : '<p class="pt-sum">지금은 댓글을 남길 수 없어요.</p>') + '</div>';
     }
     return h + '</li>';
@@ -283,9 +284,10 @@
           cmVote(B.id, id, cur === vd ? 'none' : vd).then(function () { delete S.vb[id]; bdList(B); }, function (er) { delete S.vb[id]; Array.prototype.forEach.call(vbs, function (b) { b.classList.remove('busy'); b.removeAttribute('aria-busy'); }); cmFlash(a, cmVoteMsg(er)); });
           return;
         case 'del': case 'rdel':
-          if (!a.classList.contains('ask')) { a.classList.add('ask'); a.textContent = '정말 삭제?'; setTimeout(function () { if (a.isConnected) { a.classList.remove('ask'); a.textContent = '삭제'; } }, 3000); return; }
+          var adm = a.hasAttribute('data-adm'), lbl = a.getAttribute('data-t') || '삭제';
+          if (!a.classList.contains('ask')) { a.classList.add('ask'); a.textContent = adm ? '정말 수감?' : '정말 삭제?'; setTimeout(function () { if (a.isConnected) { a.classList.remove('ask'); a.textContent = lbl; } }, 3000); return; }
           a.disabled = true;
-          cmRemove(B.id, a.getAttribute('data-u'), id).then(function () { bdList(B); }, function (er) { a.disabled = false; cmFlash(a, er && er.code === 'http' && er.err === 'not_yours' ? '내가 쓴 글만 지울 수 있어요.' : '삭제하지 못했어요. 잠시 뒤 다시 시도해 주세요.'); });
+          cmRemove(B.id, a.getAttribute('data-u'), id).then(function () { bdList(B); }, function (er) { a.disabled = false; cmFlash(a, adm ? cmAdmMsg(er) : er && er.code === 'http' && er.err === 'not_yours' ? '내가 쓴 글만 지울 수 있어요.' : '삭제하지 못했어요. 잠시 뒤 다시 시도해 주세요.'); });
           return;
         case 'rsub':
           var wrap = a.closest('.pt-rpw'), ta = wrap.querySelector('.pt-rta'), mm = wrap.querySelector('.cm-msg'), tx = ta.value.replace(/\r\n/g, '\n').trim();

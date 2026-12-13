@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { createHash } from 'node:crypto';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { keyLines } from '../../tools/deploy/maint_key.mjs';
 
 const rd = p => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
@@ -237,4 +237,28 @@ test('실제 점검 시간엔 누구에게나 점검 화면이 떠요(관리자 
   assert.ok(js.includes('isOwner') && js.includes('adminHash') && js.includes('adminTok') && js.includes("'nte-mt-adm'"));
   assert.ok(js.includes('MutationObserver') && js.includes('guardWatch') && js.includes('NOW()'), '점검 화면을 지우거나 숨기면 되돌리는 장치 · 불러올 때의 시계 함수를 써요');
   assert.ok(!/[0-9a-f]{64}/.test(js + rd('apps/web/src/features/maintenance/maint.css')), '해시는 설정 파일에만');
+});
+
+test('관리자 표식(adminToken): 열쇠로 연 브라우저만 내보내고, 방문자·위조값·열쇠를 바꾼 뒤엔 빈 값이에요(소유자는 표식 없이 아티팩트 경로로 처리)', () => {
+  const key = 'NTE-TEST', a = loadAdm({ key }), K = keyLines(key);
+  assert.equal(a.API.adminToken(), '', '방문자는 표식이 없어요'); assert.equal(a.T.adminToken(), '');
+  a.T.unlockWith(key); assert.equal(a.API.adminToken(), K.tok); assert.equal(a.API.adminToken(), a.ls['nte-mt-adm']);
+  assert.equal(hashOf('nte-adm-srv:' + a.API.adminToken()), K.workerHash, '서버(Worker)가 확인하는 값과 같은 규칙이에요');
+  assert.equal(loadAdm({ key, store: a.ls }).API.adminToken(), K.tok, '다음에 와도 유지');
+  assert.equal(loadAdm({ key: 'NTE-NEW', store: a.ls }).API.adminToken(), '', '열쇠를 바꾸면 예전 표식은 내보내지 않아요');
+  for (const bad of ['x'.repeat(64), K.adminTok, K.adminHash, 'a', '']) assert.equal(loadAdm({ key, store: { 'nte-mt-adm': bad } }).API.adminToken(), '', '위조값 ' + bad.slice(0, 8));
+  a.T.lock(); assert.equal(a.API.adminToken(), '');
+  const blocked = { getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); }, removeItem() { throw new Error('blocked'); } };
+  const ctx = vm.createContext({ window: {}, location: { search: '' }, localStorage: blocked, sessionStorage: blocked, Date, Math, String, Array, RegExp, isNaN, decodeURIComponent });
+  vm.runInContext(rd('content/maintenance/schedule.js'), ctx); ctx.window.NTE_MAINT.adminHash = K.adminHash; ctx.window.NTE_MAINT.adminTok = K.adminTok;
+  vm.runInContext(rd('apps/web/src/features/maintenance/maint.js'), ctx);
+  assert.equal(ctx.window.NTE_MAINT_API.adminToken(), ''); ctx.window.MT_TEST.unlockWith(key); assert.equal(ctx.window.NTE_MAINT_API.adminToken(), K.tok, '저장소가 막혀도 이 페이지 동안은 메모리에 있어요');
+});
+
+test('열쇠 도구 --worker: Cloudflare 의 ADMIN_HASH 값 한 줄만 찍고, 화면의 표식과 같은 규칙이며 열쇠·표식은 찍지 않아요', () => {
+  const key = 'abcd-1234 efgh', K = keyLines(key);
+  const r = spawnSync(process.execPath, [new URL('../../tools/deploy/maint_key.mjs', import.meta.url).pathname, '--worker'], { input: key + '\n', encoding: 'utf8' });
+  assert.equal(r.status, 0); assert.equal(r.stdout.trim(), K.workerHash); assert.match(r.stdout.trim(), /^[0-9a-f]{64}$/);
+  assert.ok(!r.stdout.includes(K.tok) && !/abcd/i.test(r.stdout + r.stderr)); assert.match(r.stderr, /ADMIN_HASH/);
+  assert.notEqual(K.workerHash, K.adminHash); assert.notEqual(K.workerHash, K.adminTok);
 });

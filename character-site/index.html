@@ -2133,6 +2133,13 @@ body.has-player .mt-adm { bottom: calc(58px + env(safe-area-inset-bottom, 0px) +
 :root[data-theme="dark"] .cm-vt, :root[data-theme="dark"] .cm-rp, :root[data-theme="dark"] .cm-jail.re { color: #c5cad6; }
 :root[data-theme="dark"] .cm-vt.on[data-v="up"] { color: #5fd4e0; } :root[data-theme="dark"] .cm-vt.on[data-v="down"] { color: #ff9b94; }
 :root[data-theme="dark"] .cm-rps { border-left-color: #3a4256; } :root[data-theme="dark"] .cm-jail { color: #f0b867; }
+.cm-tx.cm-prison, .pt-rp p.pt-prison { font-style: normal; font-weight: 700; color: #7a2f2a; }
+.cm-del.cm-adm { border-style: dashed; border-color: #b3261e; color: #b3261e; }
+:root[data-theme="dark"] .cm-tx.cm-prison, :root[data-theme="dark"] .pt-rp p.pt-prison { color: #f0a29b; }
+:root[data-theme="dark"] .cm-del.cm-adm { border-color: #ff9b94; color: #ff9b94; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cm-tx.cm-prison, :root:not([data-theme="light"]) .pt-rp p.pt-prison { color: #f0a29b; } :root:not([data-theme="light"]) .cm-del.cm-adm { border-color: #ff9b94; color: #ff9b94; } }
+.pt-del.pt-adm { color: #b3261e; }
+:root[data-theme="dark"] .pt-del.pt-adm { color: #ff9b94; }
 /* 라이트 모드 글자 대비 보정 (다크 모드는 위의 :root[data-theme="dark"] 규칙이 우선) */
 .em-light .em-lb:not(.on) { color: #626877; }
 .em-light .em-lb.on { color: color-mix(in srgb, var(--emc) 62%, #000); }
@@ -4412,8 +4419,11 @@ function statIcHtml(label) {
   function cmArr(a) { return a === undefined || (Array.isArray(a) && a.length <= 5000 && a.every(function (x) { return typeof x === 'string' && x.length <= 24; })); }
   function cmValid(it) {
     return it && typeof it === 'object' && typeof it.i === 'string' && it.i.length <= 40 && typeof it.k === 'string' && it.k.length <= 40 &&
-      typeof it.t === 'number' && typeof it.v === 'string' && it.v.length <= 40 && typeof it.d === 'string' && it.d.length <= 4000 && (it.e === undefined || typeof it.e === 'number') && (it.u === undefined || (typeof it.u === 'string' && it.u.length <= 64)) && (it.p === undefined || (typeof it.p === 'string' && it.p.length <= 40)) && (it.g === undefined || it.g === 1) && cmArr(it.up) && cmArr(it.dn);
+      typeof it.t === 'number' && typeof it.v === 'string' && it.v.length <= 40 && typeof it.d === 'string' && it.d.length <= 4000 && (it.e === undefined || typeof it.e === 'number') && (it.u === undefined || (typeof it.u === 'string' && it.u.length <= 64)) && (it.p === undefined || (typeof it.p === 'string' && it.p.length <= 40)) && (it.g === undefined || it.g === 1 || it.g === 2) && cmArr(it.up) && cmArr(it.dn);
   }
+  // 관리자 여부: 아티팩트에선 소유자(CM.admin), 사이트에선 이 브라우저가 관리자 열쇠로 열렸는지(점검 관리와 같은 열쇠). 서버는 따로 한 번 더 확인해요.
+  function cmAdmTok() { var a = window.NTE_MAINT_API; try { return a && a.adminToken ? a.adminToken() : ''; } catch (e) { return ''; } }
+  function cmAdm() { return CM.be === 'gh' ? !!cmAdmTok() : CM.admin === true; }
   function cmStart() {
     if (CM.started) return; CM.started = true;
     var gen = ++CM.gen, cl = window.claude;
@@ -4423,9 +4433,9 @@ function statIcHtml(label) {
       var db = r[0], user = r[1];
       if (!db) { CM.failed = true; cmList(); return; }
       CM.db = db;
-      return (user ? Promise.all([user.id(), user.canEdit(), user.can('data.write')]) : Promise.resolve([null, false, null])).then(function (u) {
+      return (user ? Promise.all([user.id(), user.canEdit(), user.can('data.write'), user.isOwner ? Promise.resolve(user.isOwner()).catch(function () { return false; }) : false]) : Promise.resolve([null, false, null, false])).then(function (u) {
         if (gen !== CM.gen) return;
-        CM.uid = u[0]; CM.admin = false; CM.can = u[2];
+        CM.uid = u[0]; CM.admin = u[3] === true; CM.can = u[2]; // 관리자 = 아티팩트 소유자(소유자 확인은 아티팩트 서버가 해 줘요). 소유자만 DB 규칙상 남의 코멘트 문서도 쓸 수 있어요
         var tm = setTimeout(function () { if (gen === CM.gen) { CM.slow = true; cmList(); } }, 10000);
         CM.unsub = db.collection('comments').onSnapshot(function (snap) {
           if (gen !== CM.gen) return;
@@ -4549,8 +4559,16 @@ function statIcHtml(label) {
       return cur;
     });
   }
-  function cmRemove(cid, u, id) {
-    if (CM.be === 'gh') return ghDo(cid, 'DELETE', '/c/' + encodeURIComponent(cid) + '/' + encodeURIComponent(id), { k: CM.okey });
+  function cmRemove(cid, u, id) { // 내 코멘트면 지우기. 남의 것이고 내가 관리자면 '수감된 댓글입니다.'(g:2)로 바꿔 둠(본문·작성자 표시는 지우고, 답글 자리는 그대로)
+    var adm = u !== CM.uid && cmAdm();
+    if (CM.be === 'gh') return ghDo(cid, 'DELETE', '/c/' + encodeURIComponent(cid) + '/' + encodeURIComponent(id), adm ? { k: CM.okey, adm: cmAdmTok() } : { k: CM.okey });
+    if (adm) return cmMutate(u, function (cur) {
+      var ix = -1; cur.forEach(function (x, j) { if (x.i === id) ix = j; });
+      if (ix < 0 || cur[ix].g === 2) throw { code: 'gone' };
+      var o = cur[ix], t = { i: o.i, k: o.k, t: o.t, v: '', d: '', u: o.u, g: 2 };
+      if (o.p) t.p = o.p;
+      cur[ix] = t; return cur;
+    });
     return cmMutate(u, function (cur) {
       var next = cur.filter(function (x) { return x.i !== id; });
       if (next.length === cur.length) throw { code: 'gone' };
@@ -4594,10 +4612,11 @@ function statIcHtml(label) {
   function cmOne(r, t, root) {
     var it = r.it, id = it.i, mine = CM.uid && r.u === CM.uid, vid = CM.uid ? CM.uid.slice(0, 12) : '', up = it.up || [], dn = it.dn || [];
     var ed = mine && CM.editing === id && t != null, jailed = dn.length >= 10 && !CM.open[id], canW = CM.can !== false && !CM.noWrite && CM.uid;
-    if (it.g) return '<p class="cm-tx bad">삭제된 코멘트입니다.</p>';
+    if (it.g) return '<p class="cm-tx bad' + (it.g === 2 ? ' cm-prison' : '') + '">' + (it.g === 2 ? CM_PRISON : '삭제된 코멘트입니다.') + '</p>';   // g:1 = 쓴 사람이 지움 · g:2 = 관리자가 지움(수감)
     var h = '<div class="cm-h"><b>' + esc(cmNick(r.u)) + '</b>' + (mine ? '<em>나</em>' : '') +
       (mine && !ed && t != null && canW ? '<button type="button" class="cm-edit" data-i="' + esc(id) + '">수정</button>' : '') +
       (mine && !ed ? '<button type="button" class="cm-del" data-u="' + esc(r.u) + '" data-i="' + esc(id) + '">삭제</button>' : '') +
+      (!mine && !ed && cmAdm() ? '<button type="button" class="cm-del cm-adm" data-u="' + esc(r.u) + '" data-i="' + esc(id) + '" data-t="관리자 삭제" title="관리자 전용: 이 코멘트를 &quot;수감된 댓글&quot;로 바꿔요">관리자 삭제</button>' : '') +
       '<time>' + esc(cmTime(it)) + '</time></div>';
     if (jailed) return h + '<button type="button" class="cm-jail" data-i="' + esc(id) + '">' + CM_JAIL + '</button>';
     if (ed) return h + '<textarea class="cm-ta" id="cm-ed" maxlength="' + CM_MAX + '" rows="3" aria-label="코멘트 수정">' + esc(CM.draft != null ? CM.draft : t) + '</textarea>' +
@@ -4670,6 +4689,16 @@ function statIcHtml(label) {
       return er === 'self_vote' ? '내 코멘트에는 투표할 수 없어요.' : er === 'gone' ? '이미 삭제된 코멘트예요.' : (er === 'not_found' || e.status === 404) ? '코멘트 서버가 아직 새 버전이 아니에요. (Cloudflare worker.js를 다시 배포해야 해요)' : e.status === 429 ? '요청이 너무 많아요. 잠시 뒤 다시 눌러 주세요.' : '투표하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
     }
     return e && (e.code === 'timeout' || e.code === 'bad_body') ? '서버 응답을 확인하지 못했어요. 새로고침해서 확인해 주세요.' : '코멘트 서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+  }
+  var CM_PRISON = '수감된 댓글입니다.'; // 관리자가 지운 코멘트(g:2)가 보이는 문구
+  function cmAdmMsg(e) { // 관리자 삭제가 실패했을 때 그 자리에서 알리는 말
+    var c = e && e.code, er = e && e.err;
+    if (c === 'gone' || (c === 'http' && er === 'gone')) return '이미 삭제된 코멘트예요.';
+    if (c === 'http' && er === 'admin_off') return '서버에 관리자 삭제가 아직 켜져 있지 않아요(Worker 설정 필요).';
+    if (c === 'http' && er === 'not_admin') return '관리자 열쇠가 맞지 않아요. 관리자 화면에서 열쇠를 다시 넣어 주세요.';
+    if (c === 'http' && er === 'not_yours') return '서버가 아직 관리자 삭제를 몰라요(Worker 새로 배포 필요).';
+    if (c === 'timeout' || c === 'net' || c === 'bad_body') return '처리됐는지 확인하지 못했어요. 새로고침해서 확인해 주세요.';
+    return '관리자 삭제에 실패했어요. 잠시 뒤 다시 시도해 주세요.';
   }
   function cmErr(e, mid) {
     var m = $(mid || 'cm-msg'), code = e && e.code;
@@ -4781,11 +4810,15 @@ function statIcHtml(label) {
       return;
     }
     var del = t.closest('.cm-del'); if (!del) return;
-    if (!del.classList.contains('ask')) { del.classList.add('ask'); del.textContent = '정말 삭제?'; setTimeout(function () { if (del.isConnected) { del.classList.remove('ask'); del.textContent = '삭제'; } }, 3000); return; }
+    var lbl = del.getAttribute('data-t') || '삭제', adm = del.classList.contains('cm-adm');
+    if (!del.classList.contains('ask')) { del.classList.add('ask'); del.textContent = adm ? '정말 수감?' : '정말 삭제?'; setTimeout(function () { if (del.isConnected) { del.classList.remove('ask'); del.textContent = lbl; } }, 3000); return; }
     var u = del.getAttribute('data-u'), i = del.getAttribute('data-i'); if (!CM.db) return;
     del.disabled = true;
-    cmRemove(cid, u, i).then(function () { cmList(); }, function (er) { del.disabled = false; cmErr(er); if (er && (er.code === 'gone' || (er.code === 'http' && er.err === 'gone'))) { (CM.be === 'gh' ? ghSync(cid) : Promise.resolve()).then(function () { cmList(true); }); } });
+    cmRemove(cid, u, i).then(function () { cmList(); }, function (er) { del.disabled = false; if (adm) { cmFlash(del, cmAdmMsg(er)); } else cmErr(er); if (er && (er.code === 'gone' || (er.code === 'http' && er.err === 'gone'))) { (CM.be === 'gh' ? ghSync(cid) : Promise.resolve()).then(function () { cmList(true); }); } });
   });
+
+  // 관리자 상태가 바뀌면(열쇠를 넣거나 소유자 확인이 끝나면) '관리자 삭제' 버튼이 나오거나 사라지게 다시 그림
+  if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('nte-maint-change', function () { try { cmList(); ptList(); bdAllList(); } catch (e) {} });
   // ── 파티 매칭(계산만) ── DOM·저장소·서버를 모르는 순수 함수예요. 입력 = 슬롯 목록 + 보유 자료, 출력 = 배치 결과.
   // slots: [ { o: [ [캐릭터id, 최소돌파0~6], … ] }, … ]   owned: { 캐릭터id: 보유 돌파(0~6) }   → { n: 채운 슬롯 수, as: [슬롯별 배치된 캐릭터id 또는 null] }
   // 규칙: 보유 돌파가 후보의 최소 돌파 이상일 때만 채우고, 같은 캐릭터는 한 파티 안에서 한 슬롯만 채워요. 가능한 모든 배치를 따져 가장 많이 채우는 것을 골라요.
@@ -4895,7 +4928,7 @@ function statIcHtml(label) {
     var it = x.r.it, id = it.i, mine = CM.uid && x.r.u === CM.uid, st = ptStat(x.p, x.mt), hasOwn = st.k !== 'none', up = it.up || [], dn = it.dn || [], vid = CM.uid ? CM.uid.slice(0, 12) : '';
     var my = up.indexOf(vid) >= 0, myd = dn.indexOf(vid) >= 0, canW = CM.can !== false && !CM.noWrite && CM.uid, gh = CM.be === 'gh';
     var ds = x.p.ds, long = ds.length > 180 || ds.split('\n').length > 5, ex = PT.more[id];
-    var ks = kids.filter(function (k) { return !k.it.g; }), o = PT.open[id];
+    var ks = kids.filter(function (k) { return k.it.g !== 1; }), nk = kids.filter(function (k) { return !k.it.g; }).length, o = PT.open[id]; // 관리자가 지운 댓글(g:2)은 '수감된 댓글입니다.'로 남기고, 개수에는 세지 않음
     if (dn.length >= 10 && !PT.jail[id]) return '<li class="pt-post pt-jailed" data-i="' + esc(id) + '"><button type="button" class="pt-jail" data-act="jail" data-i="' + esc(id) + '">왕나비에 의해 와해된 파티입니다.</button></li>';
     var h = '<li class="pt-post' + (mine ? ' mine' : '') + (dn.length >= 10 ? ' pt-opened' : '') + '" data-i="' + esc(id) + '"><div class="pt-hd"><h3>' + (rank ? '<span class="pt-top">추천 TOP ' + rank + '</span>' : '') + esc(x.p.ti) + '</h3><span class="pt-st ' + st.k + '">' + esc(st.t) + '</span></div>' +
       '<p class="pt-by"><b>' + esc(cmNick(x.r.u)) + '</b>' + (mine ? '<em>나</em>' : '') + '<time>' + esc(cmTime(it)) + '</time></p>' +
@@ -4903,12 +4936,13 @@ function statIcHtml(label) {
       (ds ? '<p class="pt-ds' + (long && !ex ? ' clamp' : '') + '">' + esc(ds) + '</p>' + (long ? '<button type="button" class="pt-lk" data-act="mo" data-i="' + esc(id) + '">' + (ex ? '접기' : '더 보기') + '</button>' : '') : '') +
       '<div class="pt-ft">' + (gh ? ['up', 'down'].map(function (d) { var on = d === 'up' ? my : myd, n = d === 'up' ? up.length : dn.length;
         return '<button type="button" class="pt-vt' + (d === 'down' ? ' dn' : '') + (on ? ' on' : '') + '" data-act="vote" data-v="' + d + '" data-i="' + esc(id) + '" data-why="' + (mine ? 'mine' : canW ? '' : 'off') + '"' + (mine || !canW ? ' aria-disabled="true"' : '') + ' aria-pressed="' + on + '">' + vtIc(d) + ' ' + (d === 'up' ? '추천' : '비추천') + ' <b>' + n + '</b></button>'; }).join('') : '') +
-      (dn.length >= 10 ? '<button type="button" class="pt-lk" data-act="jail" data-i="' + esc(id) + '">다시 가리기</button>' : '') + '<button type="button" class="pt-ct' + (o ? ' on' : '') + '" data-act="rp" data-i="' + esc(id) + '">댓글 ' + ks.length + '</button>' +
+      (dn.length >= 10 ? '<button type="button" class="pt-lk" data-act="jail" data-i="' + esc(id) + '">다시 가리기</button>' : '') + '<button type="button" class="pt-ct' + (o ? ' on' : '') + '" data-act="rp" data-i="' + esc(id) + '">댓글 ' + nk + '</button>' +
       (mine ? '<button type="button" class="pt-lk" data-act="edit" data-i="' + esc(id) + '">수정</button><button type="button" class="pt-lk pt-del" data-act="del" data-u="' + esc(x.r.u) + '" data-i="' + esc(id) + '">삭제</button>' : '') + '</div>';
     if (o) {
       h += '<div class="pt-rpw"><ul class="pt-rps">' + ks.map(function (k) {
         var km = CM.uid && k.u === CM.uid;
-        return '<li class="pt-rp"><div class="pt-rh"><b>' + esc(cmNick(k.u)) + '</b>' + (km ? '<em>나</em>' : '') + '<time>' + esc(cmTime(k.it)) + '</time>' + (km ? '<button type="button" class="pt-lk pt-del" data-act="rdel" data-u="' + esc(k.u) + '" data-i="' + esc(k.it.i) + '">삭제</button>' : '') + '</div><p>' + esc(T[k.it.i] == null ? '복호화할 수 없는 댓글이에요.' : T[k.it.i]) + '</p></li>';
+        if (k.it.g) return '<li class="pt-rp pt-gone"><p class="pt-prison">' + CM_PRISON + '</p></li>';
+        return '<li class="pt-rp"><div class="pt-rh"><b>' + esc(cmNick(k.u)) + '</b>' + (km ? '<em>나</em>' : '') + '<time>' + esc(cmTime(k.it)) + '</time>' + (km ? '<button type="button" class="pt-lk pt-del" data-act="rdel" data-u="' + esc(k.u) + '" data-i="' + esc(k.it.i) + '">삭제</button>' : cmAdm() ? '<button type="button" class="pt-lk pt-del pt-adm" data-act="rdel" data-adm="1" data-t="관리자 삭제" data-u="' + esc(k.u) + '" data-i="' + esc(k.it.i) + '" title="관리자 전용">관리자 삭제</button>' : '') + '</div><p>' + esc(T[k.it.i] == null ? '복호화할 수 없는 댓글이에요.' : T[k.it.i]) + '</p></li>';
       }).join('') + '</ul>' + (canW ? '<textarea class="pt-ta pt-rta" data-i="' + esc(id) + '" maxlength="' + PT_RP + '" rows="2" placeholder="댓글을 남겨 보세요" aria-label="댓글 내용"' + (PT.rb[id] ? ' disabled' : '') + '>' + esc(PT.rd[id] || '') + '</textarea><div class="pt-bar"><span></span><button type="button" class="cm-go" data-act="rsub" data-i="' + esc(id) + '"' + (PT.rb[id] ? ' disabled' : '') + '>댓글 등록</button></div><p class="cm-msg" data-m="' + esc(id) + '" role="status"></p>' : '') + '</div>';
     }
     return h + '</li>';
@@ -5080,9 +5114,10 @@ function statIcHtml(label) {
         cmVote(PTID, id, cur === vd ? 'none' : vd).then(function () { delete PT.vb[id]; ptList(); }, function (er) { delete PT.vb[id]; Array.prototype.forEach.call(vbs, function (b) { b.classList.remove('busy'); b.removeAttribute('aria-busy'); }); cmFlash(a, cmVoteMsg(er)); });
         return;
       case 'del': case 'rdel':
-        if (!a.classList.contains('ask')) { a.classList.add('ask'); a.textContent = '정말 삭제?'; setTimeout(function () { if (a.isConnected) { a.classList.remove('ask'); a.textContent = '삭제'; } }, 3000); return; }
+        var adm = a.hasAttribute('data-adm'), lbl = a.getAttribute('data-t') || '삭제';
+        if (!a.classList.contains('ask')) { a.classList.add('ask'); a.textContent = adm ? '정말 수감?' : '정말 삭제?'; setTimeout(function () { if (a.isConnected) { a.classList.remove('ask'); a.textContent = lbl; } }, 3000); return; }
         a.disabled = true;
-        cmRemove(PTID, a.getAttribute('data-u'), id).then(function () { ptList(); }, function (er) { a.disabled = false; cmFlash(a, er && er.code === 'http' && er.err === 'not_yours' ? '내가 쓴 글만 지울 수 있어요.' : '삭제하지 못했어요. 잠시 뒤 다시 시도해 주세요.'); });
+        cmRemove(PTID, a.getAttribute('data-u'), id).then(function () { ptList(); }, function (er) { a.disabled = false; cmFlash(a, adm ? cmAdmMsg(er) : er && er.code === 'http' && er.err === 'not_yours' ? '내가 쓴 글만 지울 수 있어요.' : '삭제하지 못했어요. 잠시 뒤 다시 시도해 주세요.'); });
         return;
       case 'rsub':
         var wrap = a.closest('.pt-rpw'), ta = wrap.querySelector('.pt-rta'), mm = wrap.querySelector('.cm-msg'), tx = ta.value.replace(/\r\n/g, '\n').trim();
@@ -5240,7 +5275,7 @@ function statIcHtml(label) {
     var it = x.r.it, id = it.i, mine = CM.uid && x.r.u === CM.uid, up = it.up || [], dn = it.dn || [], vid = CM.uid ? CM.uid.slice(0, 12) : '', S = B.S;
     var my = up.indexOf(vid) >= 0, myd = dn.indexOf(vid) >= 0, canW = bdCanWrite(), gh = CM.be === 'gh';
     var ds = x.p.ds, long = ds.length > 180 || ds.split('\n').length > 5, ex = S.more[id];
-    var ks = kids.filter(function (k) { return !k.it.g; }), o = S.open[id];
+    var ks = kids.filter(function (k) { return k.it.g !== 1; }), nk = kids.filter(function (k) { return !k.it.g; }).length, o = S.open[id]; // 관리자가 지운 댓글(g:2)은 '수감된 댓글입니다.'로 남기고, 개수에는 세지 않음
     if (dn.length >= 10 && !S.jail[id]) return '<li class="pt-post pt-jailed" data-i="' + esc(id) + '"><button type="button" class="pt-jail" data-act="jail" data-i="' + esc(id) + '">' + esc(B.jail) + '</button></li>';
     var h = '<li class="pt-post' + (mine ? ' mine' : '') + (dn.length >= 10 ? ' pt-opened' : '') + '" data-i="' + esc(id) + '"><div class="pt-hd"><h3>' + (rank ? '<span class="pt-top">추천 TOP ' + rank + '</span>' : '') + esc(x.p.ti) + '</h3>' + (B.badge ? B.badge(x.p) : '') + '</div>' +
       '<p class="pt-by"><b>' + esc(cmNick(x.r.u)) + '</b>' + (mine ? '<em>나</em>' : '') + '<time>' + esc(cmTime(it)) + '</time></p>' +
@@ -5250,13 +5285,14 @@ function statIcHtml(label) {
         var on = d === 'up' ? my : myd, n = d === 'up' ? up.length : dn.length;
         return '<button type="button" class="pt-vt' + (d === 'down' ? ' dn' : '') + (on ? ' on' : '') + '" data-act="vote" data-v="' + d + '" data-i="' + esc(id) + '" data-why="' + (mine ? 'mine' : canW ? '' : 'off') + '"' + (mine || !canW ? ' aria-disabled="true"' : '') + ' aria-pressed="' + on + '">' + vtIc(d) + ' ' + (d === 'up' ? '추천' : '비추천') + ' ' + n + '</button>';
       }).join('') : '') +
-      (dn.length >= 10 ? '<button type="button" class="pt-lk" data-act="jail" data-i="' + esc(id) + '">다시 가리기</button>' : '') + '<button type="button" class="pt-ct' + (o ? ' on' : '') + '" data-act="rp" data-i="' + esc(id) + '">댓글 ' + ks.length + '</button>' +
+      (dn.length >= 10 ? '<button type="button" class="pt-lk" data-act="jail" data-i="' + esc(id) + '">다시 가리기</button>' : '') + '<button type="button" class="pt-ct' + (o ? ' on' : '') + '" data-act="rp" data-i="' + esc(id) + '">댓글 ' + nk + '</button>' +
       '<a class="pt-lk bd-perm" href="' + esc(rtHash(B.hash, id)) + '">링크</a>' +
       (mine ? '<button type="button" class="pt-lk" data-act="edit" data-i="' + esc(id) + '">수정</button><button type="button" class="pt-lk pt-del" data-act="del" data-u="' + esc(x.r.u) + '" data-i="' + esc(id) + '">삭제</button>' : '') + '</div>';
     if (o) {
       h += '<div class="pt-rpw"><ul class="pt-rps">' + ks.map(function (k) {
         var km = CM.uid && k.u === CM.uid;
-        return '<li class="pt-rp"><div class="pt-rh"><b>' + esc(cmNick(k.u)) + '</b>' + (km ? '<em>나</em>' : '') + '<time>' + esc(cmTime(k.it)) + '</time>' + (km ? '<button type="button" class="pt-lk pt-del" data-act="rdel" data-u="' + esc(k.u) + '" data-i="' + esc(k.it.i) + '">삭제</button>' : '') + '</div><p>' + esc(T[k.it.i] == null ? '(읽을 수 없는 댓글)' : T[k.it.i]) + '</p></li>';
+        if (k.it.g) return '<li class="pt-rp pt-gone"><p class="pt-prison">' + CM_PRISON + '</p></li>';
+        return '<li class="pt-rp"><div class="pt-rh"><b>' + esc(cmNick(k.u)) + '</b>' + (km ? '<em>나</em>' : '') + '<time>' + esc(cmTime(k.it)) + '</time>' + (km ? '<button type="button" class="pt-lk pt-del" data-act="rdel" data-u="' + esc(k.u) + '" data-i="' + esc(k.it.i) + '">삭제</button>' : cmAdm() ? '<button type="button" class="pt-lk pt-del pt-adm" data-act="rdel" data-adm="1" data-t="관리자 삭제" data-u="' + esc(k.u) + '" data-i="' + esc(k.it.i) + '" title="관리자 전용">관리자 삭제</button>' : '') + '</div><p>' + esc(T[k.it.i] == null ? '(읽을 수 없는 댓글)' : T[k.it.i]) + '</p></li>';
       }).join('') + '</ul>' + (canW ? '<textarea class="pt-ta pt-rta" data-i="' + esc(id) + '" maxlength="' + BD_RP + '" rows="2" placeholder="댓글을 남겨 보세요" aria-label="댓글 내용"' + (S.rb[id] ? ' disabled' : '') + '>' + esc(S.rd[id] || '') + '</textarea><div class="pt-bar"><span></span><button type="button" class="cm-go" data-act="rsub" data-i="' + esc(id) + '"' + (S.rb[id] ? ' disabled' : '') + '>댓글 남기기</button></div><p class="cm-msg" role="status"></p>' : '<p class="pt-sum">지금은 댓글을 남길 수 없어요.</p>') + '</div>';
     }
     return h + '</li>';
@@ -5420,9 +5456,10 @@ function statIcHtml(label) {
           cmVote(B.id, id, cur === vd ? 'none' : vd).then(function () { delete S.vb[id]; bdList(B); }, function (er) { delete S.vb[id]; Array.prototype.forEach.call(vbs, function (b) { b.classList.remove('busy'); b.removeAttribute('aria-busy'); }); cmFlash(a, cmVoteMsg(er)); });
           return;
         case 'del': case 'rdel':
-          if (!a.classList.contains('ask')) { a.classList.add('ask'); a.textContent = '정말 삭제?'; setTimeout(function () { if (a.isConnected) { a.classList.remove('ask'); a.textContent = '삭제'; } }, 3000); return; }
+          var adm = a.hasAttribute('data-adm'), lbl = a.getAttribute('data-t') || '삭제';
+          if (!a.classList.contains('ask')) { a.classList.add('ask'); a.textContent = adm ? '정말 수감?' : '정말 삭제?'; setTimeout(function () { if (a.isConnected) { a.classList.remove('ask'); a.textContent = lbl; } }, 3000); return; }
           a.disabled = true;
-          cmRemove(B.id, a.getAttribute('data-u'), id).then(function () { bdList(B); }, function (er) { a.disabled = false; cmFlash(a, er && er.code === 'http' && er.err === 'not_yours' ? '내가 쓴 글만 지울 수 있어요.' : '삭제하지 못했어요. 잠시 뒤 다시 시도해 주세요.'); });
+          cmRemove(B.id, a.getAttribute('data-u'), id).then(function () { bdList(B); }, function (er) { a.disabled = false; cmFlash(a, adm ? cmAdmMsg(er) : er && er.code === 'http' && er.err === 'not_yours' ? '내가 쓴 글만 지울 수 있어요.' : '삭제하지 못했어요. 잠시 뒤 다시 시도해 주세요.'); });
           return;
         case 'rsub':
           var wrap = a.closest('.pt-rpw'), ta = wrap.querySelector('.pt-rta'), mm = wrap.querySelector('.cm-msg'), tx = ta.value.replace(/\r\n/g, '\n').trim();
@@ -7487,7 +7524,7 @@ window.NTE_MAINT = {
     }
     // ---------- 관리자(나만): 미리보기·점검 화면 끄기·시각 바꿔 보기 ----------
     // 정적 사이트라 이건 보안 장치가 아니라 「화면을 가리는 장치」를 누가 만질 수 있는지 정하는 거예요(개발자 도구로는 누구나 화면을 치울 수 있어요).
-    var LS_ADM = 'nte-mt-adm', owner = false, memAdm = false, memo = {}, subs = [];
+    var LS_ADM = 'nte-mt-adm', owner = false, memAdm = false, memTok = '', memo = {}, subs = [];
     function qs(k) { var m = typeof location !== 'undefined' && new RegExp('[?&]' + k + '=([^&#]*)').exec(location.search || ''); try { return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return ''; } }
     function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
     function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
@@ -7527,9 +7564,10 @@ window.NTE_MAINT = {
     function tokOf(txt) { return sha256('nte-mt-tok:' + norm(txt)); }   // 열쇠에서만 나오는 표식(열쇠 자체는 저장하지 않아요)
     function unlockWith(txt) {   // 열쇠가 맞을 때만 관리자로. 콘솔에서 열쇠 없이 부르는 지름길은 없어요
       if (!keyOk(txt)) return false;
-      memAdm = true; try { localStorage.setItem(LS_ADM, tokOf(txt)); } catch (e) {} fire(); return true;
+      memAdm = true; memTok = tokOf(txt); try { localStorage.setItem(LS_ADM, memTok); } catch (e) {} fire(); return true;
     }
-    function lock() { memAdm = false; memo = {}; try { localStorage.removeItem(LS_ADM); } catch (e) {} try { ['maint', 'mnow'].forEach(function (k) { sessionStorage.removeItem('nte-mt-adm-' + k); }); } catch (e) {} fire(); }
+    function adminToken() { var v = memTok || lsGet(LS_ADM); return tokOk(v) ? v : ''; }   // 댓글 지우기 같은 관리자 요청에 붙이는 표식(열쇠를 아는 브라우저에만 있어요). 틀린 값은 내보내지 않아요
+    function lock() { memAdm = false; memTok = ''; memo = {}; try { localStorage.removeItem(LS_ADM); } catch (e) {} try { ['maint', 'mnow'].forEach(function (k) { sessionStorage.removeItem('nte-mt-adm-' + k); }); } catch (e) {} fire(); }
     try {   // 아티팩트 소유자면 관리자(소유자 확인은 아티팩트 서버가 해 줘요). 다른 곳에선 window.claude 가 없어요
       var cl = typeof window !== 'undefined' && window.claude;
       if (cl && cl.use) cl.use('user').then(function (u) { return u && u.isOwner ? u.isOwner() : false; }).then(function (yes) { if (yes === true && !owner) { owner = true; fire(); } }, function () {});
@@ -7538,8 +7576,8 @@ window.NTE_MAINT = {
       var m = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?$/.exec(opt('mnow'));
       return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0)) : NOW() + KST;
     }
-    window.NTE_MAINT_API = { nthDay: nthDay, occ: occ, listOcc: listOcc, state: state, notices: notices, clock: clock, span: span, admin: isAdmin };
-    window.MT_TEST = { nthDay: nthDay, occ: occ, state: state, notices: notices, span: span, kor: kor, howLong: howLong, wstr: wstr, rowEnd: rowEnd, sha256: sha256, keyOk: keyOk, tokOf: tokOf, tokOk: tokOk, isAdmin: isAdmin, unlockWith: unlockWith, lock: lock, opt: opt, setO: setO };   // 시험용
+    window.NTE_MAINT_API = { nthDay: nthDay, occ: occ, listOcc: listOcc, state: state, notices: notices, clock: clock, span: span, admin: isAdmin, adminToken: adminToken };
+    window.MT_TEST = { nthDay: nthDay, occ: occ, state: state, notices: notices, span: span, kor: kor, howLong: howLong, wstr: wstr, rowEnd: rowEnd, sha256: sha256, keyOk: keyOk, tokOf: tokOf, tokOk: tokOk, isAdmin: isAdmin, unlockWith: unlockWith, adminToken: adminToken, lock: lock, opt: opt, setO: setO };   // 시험용
 
     // ---------- 화면(방문자 브라우저에서만) ----------
     if (typeof document === 'undefined' || !document.body || !document.createElement) return;

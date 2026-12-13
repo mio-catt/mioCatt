@@ -7,6 +7,7 @@
 //   GITHUB_TOKEN     (Secret) 코멘트 저장소 하나에만 Contents 읽기·쓰기 권한을 준 토큰
 //   REPO             (Text)   예: mio-catt/nte-comments
 //   ALLOWED_ORIGINS  (Text)   예: https://nteworld.cloud   (쉼표로 여러 개)
+//   ADMIN_HASH       (Secret, 선택) 관리자 삭제용. 설정하면 관리자 표식을 가진 사이트가 남의 코멘트를 지울 수 있어요(지운 자리는 g:2 '수감'으로 남음). 값 만드는 법: apps/worker/README.md · tools/deploy/maint_key.mjs
 //   BOARD_PATTERN    (Text, 선택) 허용할 게시판 ID 정규식. 예: ^(party|p\d{2,3}|play|pinkpus)$ (설정하면 play·pinkpus 포함 필수) — 비우면 형식(영문·숫자·_-, 40자)만 검사
 //
 // 저장 파일 처리 원칙: 파일이 없으면(404) 새로 만들고, 있는데 읽거나 해석할 수 없으면 쓰지 않고 503(corrupt)으로 멈춥니다.
@@ -34,8 +35,8 @@ function throttle(env, kind, who, now = Date.now()) { // 0 = 통과, 양수 = �
   return 0;
 }
 // 배포 확인용: 지금 돌고 있는 Worker 가 어느 규칙 묶음인지 알려 줘요(저장소의 코드와 대조해 '배포를 깜빡했는지' 확인). 규칙을 바꿀 때 이 값도 같이 올립니다.
-const WORKER_VERSION = '2026-12-06.1';
-const FEATURES = ['corrupt-guard', 'work-id-replay', 'rev-check', 'duplicate-candidate-check', 'rate-limit', 'body-limit', 'github-timeout'];
+const WORKER_VERSION = '2026-12-13.1';
+const FEATURES = ['corrupt-guard', 'work-id-replay', 'rev-check', 'duplicate-candidate-check', 'rate-limit', 'body-limit', 'github-timeout', 'admin-delete'];
 const metaInfo = env => ({ service: 'nte-comments', version: WORKER_VERSION, features: FEATURES, limits: { maxItems: MAX_ITEMS, maxBodyBytes: MAX_BODY, minGapMs: MIN_GAP_MS, readPerMin: Number(env.RATE_READ) || RATE_DEFAULT.read, writePerMin: Number(env.RATE_WRITE) || RATE_DEFAULT.write }, boardAllowList: !!env.BOARD_PATTERN });
 const clientIp = req => req.headers.get('CF-Connecting-IP') || 'unknown';
 const fail = (code, status) => { const e = new Error(code); e.code = code; e.status = status; return e; };
@@ -50,6 +51,14 @@ const json = (o, status, h) => new Response(JSON.stringify(o), { status, headers
 async function pub(k) { // 글쓴이 공개 번호(= 브라우저가 계산하는 값과 같아야 함)
   const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('nte-cm:' + k));
   return Array.from(new Uint8Array(b).slice(0, 12)).map(x => ('0' + x.toString(16)).slice(-2)).join('');
+}
+const ADM = /^[0-9a-f]{64}$/;
+async function isAdmin(env, tok) { // 관리자 확인: 요청이 보낸 표식 tok 의 sha256('nte-adm-srv:' + tok) 이 비밀 변수 ADMIN_HASH 와 같아야 해요(같은 길이 비교, 값은 저장·기록하지 않음)
+  const want = String(env.ADMIN_HASH || '').toLowerCase();
+  if (typeof tok !== 'string' || !ADM.test(tok) || !ADM.test(want)) return false;
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('nte-adm-srv:' + tok)), got = Array.from(new Uint8Array(b)).map(x => ('0' + x.toString(16)).slice(-2)).join('');
+  let d = 0; for (let i = 0; i < 64; i++) d |= got.charCodeAt(i) ^ want.charCodeAt(i);
+  return d === 0;
 }
 function gh(env, method, path, body) {
   return fetch('https://api.github.com/repos/' + env.REPO + path, { method, body, signal: AbortSignal.timeout(GH_TIMEOUT_MS), headers: { Authorization: 'Bearer ' + env.GITHUB_TOKEN, Accept: 'application/vnd.github+json', 'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'nte-comments-worker', 'Content-Type': 'application/json' } });
@@ -126,15 +135,22 @@ function applyEdit(list, cid, id, u, v, d, rev, pm) { // rev: 보던 시점의 �
   if (pm) o.pm = pm; else delete o.pm; // 본문이 바뀌었는데 슬롯 정보를 안 주면 검색에서 빼서 낡은 정보가 남지 않게 함
   list[ix] = o; return { items: list, item: o };
 }
-function applyDelete(list, cid, id, u) {
+// 관리자 삭제(admin=true 이고 남의 글일 때): 내용만 비우고 자리는 남겨요(g:2, 화면에는 '수감된 댓글입니다.'). 답글이면 부모 아래 자리(p)도 그대로.
+// g:1 은 작성자가 직접 지운 자리('삭제된 코멘트입니다.', 답글이 모두 사라지면 같이 사라져요), g:2 는 관리자가 지운 자리(답글과 상관없이 남아요).
+function applyDelete(list, cid, id, u, admin) {
   const ix = list.findIndex(x => x.i === id);
   if (ix < 0) return { error: 'gone', status: 404 };
+  if (admin && list[ix].u !== u) {
+    if (list[ix].g) return { error: 'gone', status: 404 };
+    const o = list[ix], tomb = list[ix] = { i: o.i, k: cid, t: o.t, v: '', d: '', u: o.u, g: 2, r: REV(o) + 1 }; if (o.p) tomb.p = o.p;
+    return { items: list, item: tomb };
+  }
   if (list[ix].u !== u) return { error: 'not_yours', status: 403 };
   if (list[ix].g) return { error: 'gone', status: 404 };
   const par = list[ix].p, hasKids = list.some(x => x.p === id); let tomb = null;
   if (hasKids) tomb = list[ix] = { i: list[ix].i, k: cid, t: list[ix].t, v: '', d: '', u: list[ix].u, g: 1, r: REV(list[ix]) + 1 }; // 답글이 달려 있으면 '삭제된 코멘트'로 남김
   else list.splice(ix, 1);
-  if (par) { const pi = list.findIndex(x => x.i === par); if (pi >= 0 && list[pi].g && !list.some(x => x.p === par)) list.splice(pi, 1); }
+  if (par) { const pi = list.findIndex(x => x.i === par); if (pi >= 0 && list[pi].g === 1 && !list.some(x => x.p === par)) list.splice(pi, 1); } // 작성자가 지운 빈 자리만 정리(관리자가 지운 자리 g:2 는 남겨요)
   return { items: list, item: tomb };
 }
 function applyVote(list, id, u, value) { // value: 'up' | 'down' | 'none'
@@ -362,6 +378,12 @@ export default {
       let b; try { const txt = await req.text(); if (txt.length > MAX_BODY) return json({ error: 'too_large' }, 413, h); b = JSON.parse(txt); } catch (e) { return json({ error: 'bad_json' }, 400, h); }
       if (!b || typeof b !== 'object' || Array.isArray(b) || typeof b.k !== 'string' || !KEY.test(b.k)) return json({ error: 'bad_key' }, 400, h);
       const u = await pub(b.k);
+      let adm = false; // 관리자 삭제 요청(DELETE + adm 표식). 표식이 틀렸거나 서버에 관리자 설정이 없으면 거절 — 작성자 삭제로 바꿔 처리하지 않아요
+      if (b.adm !== undefined) {
+        if (req.method !== 'DELETE' || p.length !== 3) return json({ error: 'bad_item' }, 400, h);
+        if (!ADM.test(String(env.ADMIN_HASH || '').toLowerCase())) return json({ error: 'admin_off' }, 403, h);
+        adm = await isAdmin(env, b.adm); if (!adm) return json({ error: 'not_admin' }, 403, h);
+      }
       { const w = throttle(env, 'write', u); if (w) return json({ error: 'rate_limited', retryAfterMs: w }, 429, { ...h, 'Retry-After': String(Math.ceil(w / 1000)) }); }
       if (req.method === 'POST' && p.length === 2) {
         const it = b.item;
@@ -375,7 +397,7 @@ export default {
         const id = p[2];
         if (req.method === 'PUT' && (!str(b.v, IV) || typeof b.d !== 'string' || b.d.length < 24 || b.d.length > 4000 || !B64.test(b.d))) return json({ error: 'bad_item' }, 400, h);
         if (req.method === 'PUT' && b.rev !== undefined && !(Number.isInteger(b.rev) && b.rev >= 1)) return json({ error: 'bad_item' }, 400, h);
-        const r = await mutate(env, cid, list => req.method === 'DELETE' ? applyDelete(list, cid, id, u) : applyEdit(list, cid, id, u, b.v, b.d, b.rev, cid === PARTY && b.pm !== undefined ? checkMeta(b.pm) : null));
+        const r = await mutate(env, cid, list => req.method === 'DELETE' ? applyDelete(list, cid, id, u, adm) : applyEdit(list, cid, id, u, b.v, b.d, b.rev, cid === PARTY && b.pm !== undefined ? checkMeta(b.pm) : null));
         return r.error ? json(r.currentRev ? { error: r.error, currentRev: r.currentRev } : { error: r.error }, r.status, h) : json({ items: r.items.map(clean) }, 200, h);
       }
       if (req.method === 'POST' && p.length === 4 && p[3] === 'vote' && ID.test(p[2])) { // 좋아요·싫어요: v = 'up' | 'down' | 'none'

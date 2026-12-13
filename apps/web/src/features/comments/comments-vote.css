@@ -23,3 +23,10 @@
 :root[data-theme="dark"] .cm-vt, :root[data-theme="dark"] .cm-rp, :root[data-theme="dark"] .cm-jail.re { color: #c5cad6; }
 :root[data-theme="dark"] .cm-vt.on[data-v="up"] { color: #5fd4e0; } :root[data-theme="dark"] .cm-vt.on[data-v="down"] { color: #ff9b94; }
 :root[data-theme="dark"] .cm-rps { border-left-color: #3a4256; } :root[data-theme="dark"] .cm-jail { color: #f0b867; }
+.cm-tx.cm-prison, .pt-rp p.pt-prison { font-style: normal; font-weight: 700; color: #7a2f2a; }
+.cm-del.cm-adm { border-style: dashed; border-color: #b3261e; color: #b3261e; }
+:root[data-theme="dark"] .cm-tx.cm-prison, :root[data-theme="dark"] .pt-rp p.pt-prison { color: #f0a29b; }
+:root[data-theme="dark"] .cm-del.cm-adm { border-color: #ff9b94; color: #ff9b94; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .cm-tx.cm-prison, :root:not([data-theme="light"]) .pt-rp p.pt-prison { color: #f0a29b; } :root:not([data-theme="light"]) .cm-del.cm-adm { border-color: #ff9b94; color: #ff9b94; } }
+.pt-del.pt-adm { color: #b3261e; }
+:root[data-theme="dark"] .pt-del.pt-adm { color: #ff9b94; }

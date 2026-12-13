@@ -110,8 +110,16 @@
       return cur;
     });
   }
-  function cmRemove(cid, u, id) {
-    if (CM.be === 'gh') return ghDo(cid, 'DELETE', '/c/' + encodeURIComponent(cid) + '/' + encodeURIComponent(id), { k: CM.okey });
+  function cmRemove(cid, u, id) { // 내 코멘트면 지우기. 남의 것이고 내가 관리자면 '수감된 댓글입니다.'(g:2)로 바꿔 둠(본문·작성자 표시는 지우고, 답글 자리는 그대로)
+    var adm = u !== CM.uid && cmAdm();
+    if (CM.be === 'gh') return ghDo(cid, 'DELETE', '/c/' + encodeURIComponent(cid) + '/' + encodeURIComponent(id), adm ? { k: CM.okey, adm: cmAdmTok() } : { k: CM.okey });
+    if (adm) return cmMutate(u, function (cur) {
+      var ix = -1; cur.forEach(function (x, j) { if (x.i === id) ix = j; });
+      if (ix < 0 || cur[ix].g === 2) throw { code: 'gone' };
+      var o = cur[ix], t = { i: o.i, k: o.k, t: o.t, v: '', d: '', u: o.u, g: 2 };
+      if (o.p) t.p = o.p;
+      cur[ix] = t; return cur;
+    });
     return cmMutate(u, function (cur) {
       var next = cur.filter(function (x) { return x.i !== id; });
       if (next.length === cur.length) throw { code: 'gone' };

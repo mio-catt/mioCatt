@@ -35,10 +35,11 @@
   function cmOne(r, t, root) {
     var it = r.it, id = it.i, mine = CM.uid && r.u === CM.uid, vid = CM.uid ? CM.uid.slice(0, 12) : '', up = it.up || [], dn = it.dn || [];
     var ed = mine && CM.editing === id && t != null, jailed = dn.length >= 10 && !CM.open[id], canW = CM.can !== false && !CM.noWrite && CM.uid;
-    if (it.g) return '<p class="cm-tx bad">삭제된 코멘트입니다.</p>';
+    if (it.g) return '<p class="cm-tx bad' + (it.g === 2 ? ' cm-prison' : '') + '">' + (it.g === 2 ? CM_PRISON : '삭제된 코멘트입니다.') + '</p>';   // g:1 = 쓴 사람이 지움 · g:2 = 관리자가 지움(수감)
     var h = '<div class="cm-h"><b>' + esc(cmNick(r.u)) + '</b>' + (mine ? '<em>나</em>' : '') +
       (mine && !ed && t != null && canW ? '<button type="button" class="cm-edit" data-i="' + esc(id) + '">수정</button>' : '') +
       (mine && !ed ? '<button type="button" class="cm-del" data-u="' + esc(r.u) + '" data-i="' + esc(id) + '">삭제</button>' : '') +
+      (!mine && !ed && cmAdm() ? '<button type="button" class="cm-del cm-adm" data-u="' + esc(r.u) + '" data-i="' + esc(id) + '" data-t="관리자 삭제" title="관리자 전용: 이 코멘트를 &quot;수감된 댓글&quot;로 바꿔요">관리자 삭제</button>' : '') +
       '<time>' + esc(cmTime(it)) + '</time></div>';
     if (jailed) return h + '<button type="button" class="cm-jail" data-i="' + esc(id) + '">' + CM_JAIL + '</button>';
     if (ed) return h + '<textarea class="cm-ta" id="cm-ed" maxlength="' + CM_MAX + '" rows="3" aria-label="코멘트 수정">' + esc(CM.draft != null ? CM.draft : t) + '</textarea>' +
@@ -111,6 +112,16 @@
       return er === 'self_vote' ? '내 코멘트에는 투표할 수 없어요.' : er === 'gone' ? '이미 삭제된 코멘트예요.' : (er === 'not_found' || e.status === 404) ? '코멘트 서버가 아직 새 버전이 아니에요. (Cloudflare worker.js를 다시 배포해야 해요)' : e.status === 429 ? '요청이 너무 많아요. 잠시 뒤 다시 눌러 주세요.' : '투표하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
     }
     return e && (e.code === 'timeout' || e.code === 'bad_body') ? '서버 응답을 확인하지 못했어요. 새로고침해서 확인해 주세요.' : '코멘트 서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.';
+  }
+  var CM_PRISON = '수감된 댓글입니다.'; // 관리자가 지운 코멘트(g:2)가 보이는 문구
+  function cmAdmMsg(e) { // 관리자 삭제가 실패했을 때 그 자리에서 알리는 말
+    var c = e && e.code, er = e && e.err;
+    if (c === 'gone' || (c === 'http' && er === 'gone')) return '이미 삭제된 코멘트예요.';
+    if (c === 'http' && er === 'admin_off') return '서버에 관리자 삭제가 아직 켜져 있지 않아요(Worker 설정 필요).';
+    if (c === 'http' && er === 'not_admin') return '관리자 열쇠가 맞지 않아요. 관리자 화면에서 열쇠를 다시 넣어 주세요.';
+    if (c === 'http' && er === 'not_yours') return '서버가 아직 관리자 삭제를 몰라요(Worker 새로 배포 필요).';
+    if (c === 'timeout' || c === 'net' || c === 'bad_body') return '처리됐는지 확인하지 못했어요. 새로고침해서 확인해 주세요.';
+    return '관리자 삭제에 실패했어요. 잠시 뒤 다시 시도해 주세요.';
   }
   function cmErr(e, mid) {
     var m = $(mid || 'cm-msg'), code = e && e.code;
@@ -222,8 +233,12 @@
       return;
     }
     var del = t.closest('.cm-del'); if (!del) return;
-    if (!del.classList.contains('ask')) { del.classList.add('ask'); del.textContent = '정말 삭제?'; setTimeout(function () { if (del.isConnected) { del.classList.remove('ask'); del.textContent = '삭제'; } }, 3000); return; }
+    var lbl = del.getAttribute('data-t') || '삭제', adm = del.classList.contains('cm-adm');
+    if (!del.classList.contains('ask')) { del.classList.add('ask'); del.textContent = adm ? '정말 수감?' : '정말 삭제?'; setTimeout(function () { if (del.isConnected) { del.classList.remove('ask'); del.textContent = lbl; } }, 3000); return; }
     var u = del.getAttribute('data-u'), i = del.getAttribute('data-i'); if (!CM.db) return;
     del.disabled = true;
-    cmRemove(cid, u, i).then(function () { cmList(); }, function (er) { del.disabled = false; cmErr(er); if (er && (er.code === 'gone' || (er.code === 'http' && er.err === 'gone'))) { (CM.be === 'gh' ? ghSync(cid) : Promise.resolve()).then(function () { cmList(true); }); } });
+    cmRemove(cid, u, i).then(function () { cmList(); }, function (er) { del.disabled = false; if (adm) { cmFlash(del, cmAdmMsg(er)); } else cmErr(er); if (er && (er.code === 'gone' || (er.code === 'http' && er.err === 'gone'))) { (CM.be === 'gh' ? ghSync(cid) : Promise.resolve()).then(function () { cmList(true); }); } });
   });
+
+  // 관리자 상태가 바뀌면(열쇠를 넣거나 소유자 확인이 끝나면) '관리자 삭제' 버튼이 나오거나 사라지게 다시 그림
+  if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('nte-maint-change', function () { try { cmList(); ptList(); bdAllList(); } catch (e) {} });

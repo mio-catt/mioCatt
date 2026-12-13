@@ -93,7 +93,7 @@
     }
     // ---------- 관리자(나만): 미리보기·점검 화면 끄기·시각 바꿔 보기 ----------
     // 정적 사이트라 이건 보안 장치가 아니라 「화면을 가리는 장치」를 누가 만질 수 있는지 정하는 거예요(개발자 도구로는 누구나 화면을 치울 수 있어요).
-    var LS_ADM = 'nte-mt-adm', owner = false, memAdm = false, memo = {}, subs = [];
+    var LS_ADM = 'nte-mt-adm', owner = false, memAdm = false, memTok = '', memo = {}, subs = [];
     function qs(k) { var m = typeof location !== 'undefined' && new RegExp('[?&]' + k + '=([^&#]*)').exec(location.search || ''); try { return m ? decodeURIComponent(m[1]) : ''; } catch (e) { return ''; } }
     function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
     function ssGet(k) { try { return sessionStorage.getItem(k); } catch (e) { return null; } }
@@ -133,9 +133,10 @@
     function tokOf(txt) { return sha256('nte-mt-tok:' + norm(txt)); }   // 열쇠에서만 나오는 표식(열쇠 자체는 저장하지 않아요)
     function unlockWith(txt) {   // 열쇠가 맞을 때만 관리자로. 콘솔에서 열쇠 없이 부르는 지름길은 없어요
       if (!keyOk(txt)) return false;
-      memAdm = true; try { localStorage.setItem(LS_ADM, tokOf(txt)); } catch (e) {} fire(); return true;
+      memAdm = true; memTok = tokOf(txt); try { localStorage.setItem(LS_ADM, memTok); } catch (e) {} fire(); return true;
     }
-    function lock() { memAdm = false; memo = {}; try { localStorage.removeItem(LS_ADM); } catch (e) {} try { ['maint', 'mnow'].forEach(function (k) { sessionStorage.removeItem('nte-mt-adm-' + k); }); } catch (e) {} fire(); }
+    function adminToken() { var v = memTok || lsGet(LS_ADM); return tokOk(v) ? v : ''; }   // 댓글 지우기 같은 관리자 요청에 붙이는 표식(열쇠를 아는 브라우저에만 있어요). 틀린 값은 내보내지 않아요
+    function lock() { memAdm = false; memTok = ''; memo = {}; try { localStorage.removeItem(LS_ADM); } catch (e) {} try { ['maint', 'mnow'].forEach(function (k) { sessionStorage.removeItem('nte-mt-adm-' + k); }); } catch (e) {} fire(); }
     try {   // 아티팩트 소유자면 관리자(소유자 확인은 아티팩트 서버가 해 줘요). 다른 곳에선 window.claude 가 없어요
       var cl = typeof window !== 'undefined' && window.claude;
       if (cl && cl.use) cl.use('user').then(function (u) { return u && u.isOwner ? u.isOwner() : false; }).then(function (yes) { if (yes === true && !owner) { owner = true; fire(); } }, function () {});
@@ -144,8 +145,8 @@
       var m = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?$/.exec(opt('mnow'));
       return m ? Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0)) : NOW() + KST;
     }
-    window.NTE_MAINT_API = { nthDay: nthDay, occ: occ, listOcc: listOcc, state: state, notices: notices, clock: clock, span: span, admin: isAdmin };
-    window.MT_TEST = { nthDay: nthDay, occ: occ, state: state, notices: notices, span: span, kor: kor, howLong: howLong, wstr: wstr, rowEnd: rowEnd, sha256: sha256, keyOk: keyOk, tokOf: tokOf, tokOk: tokOk, isAdmin: isAdmin, unlockWith: unlockWith, lock: lock, opt: opt, setO: setO };   // 시험용
+    window.NTE_MAINT_API = { nthDay: nthDay, occ: occ, listOcc: listOcc, state: state, notices: notices, clock: clock, span: span, admin: isAdmin, adminToken: adminToken };
+    window.MT_TEST = { nthDay: nthDay, occ: occ, state: state, notices: notices, span: span, kor: kor, howLong: howLong, wstr: wstr, rowEnd: rowEnd, sha256: sha256, keyOk: keyOk, tokOf: tokOf, tokOk: tokOk, isAdmin: isAdmin, unlockWith: unlockWith, adminToken: adminToken, lock: lock, opt: opt, setO: setO };   // 시험용
 
     // ---------- 화면(방문자 브라우저에서만) ----------
     if (typeof document === 'undefined' || !document.body || !document.createElement) return;

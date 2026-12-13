@@ -278,3 +278,71 @@ test('wrangler.toml 의 BOARD_PATTERN 은 사이트가 쓰는 모든 게시판(�
   for (const cid of ['play', 'pinkpus', 'party', 'p01', 'p28', 'p100']) assert.equal((await worker.fetch(req('GET', '/c/' + cid), e)).status, 200, cid + ' 열림');
   for (const cid of ['guitar', 'admin', 'play2', 'p1']) assert.equal((await worker.fetch(req('GET', '/c/' + cid), e)).status, 404, cid + ' 막힘');
 });
+
+// ── 관리자 삭제: 남의 코멘트를 지우면 내용만 비우고 자리는 남겨요(g:2, 화면에는 '수감된 댓글입니다.') ──
+import { createHash } from 'node:crypto';
+const sha = s => createHash('sha256').update(s).digest('hex');
+const ADMTOK = sha('nte-mt-tok:ADMIN-TEST'), ADMHASH = sha('nte-adm-srv:' + ADMTOK), KEY3 = 'c'.repeat(32);   // 표식(브라우저에 저장) → 서버 비밀 변수는 그 해시
+const U = k => sha('nte-cm:' + k).slice(0, 24);   // 서버가 글에 붙이는 글쓴이 번호(= 열쇠 해시 앞 12바이트)
+const aenv = { ...env, ADMIN_HASH: ADMHASH };
+const acall = (method, path, body, e = aenv) => worker.fetch(req(method, path, body), e);
+function seed(st, cid, items) { st.files['comments/' + cid + '.json'] = { sha: 's0', content: enc({ items }) }; }
+const mkIt = (cid, i, k, over = {}) => ({ i, k: cid, t: 1700000000000 + seq, v: 'AAAAAAAAAAAAAAAA', d: 'A'.repeat(32), u: U(k), ...over });
+
+test('관리자 삭제: 남의 최상위 글은 내용만 비우고 g:2 로 남고, 답글은 그대로이며 글쓴이 번호는 유지된다', async () => {
+  const st = mockGitHub(), cid = nid(); seed(st, cid, [mkIt(cid, 'top', KEY), mkIt(cid, 'rp1', KEY2, { p: 'top' })]);
+  const r = await acall('DELETE', `/c/${cid}/top`, { k: KEY3, adm: ADMTOK }); assert.equal(r.status, 200);
+  const top = stored(st, cid).find(x => x.i === 'top');
+  assert.deepEqual({ g: top.g, v: top.v, d: top.d, u: top.u, p: top.p }, { g: 2, v: '', d: '', u: U(KEY), p: undefined });
+  assert.equal(stored(st, cid).find(x => x.i === 'rp1').d, 'A'.repeat(32), '답글은 그대로');
+  assert.equal((await (await call('GET', '/c/' + cid)).json()).items.find(x => x.i === 'top').g, 2, '읽기 응답에도 g:2');
+});
+
+test('관리자 삭제: 답글도 부모 아래 자리(p)를 유지한 채 g:2 로 남는다. 부모가 작성자 삭제(g:1)여도 관리자가 지운 자리(g:2)가 남아 있으면 부모도 남는다', async () => {
+  const st = mockGitHub(), cid = nid(); seed(st, cid, [mkIt(cid, 'top', KEY), mkIt(cid, 'rp1', KEY2, { p: 'top' })]);
+  assert.equal((await acall('DELETE', `/c/${cid}/rp1`, { k: KEY3, adm: ADMTOK })).status, 200);
+  const rp = stored(st, cid).find(x => x.i === 'rp1'); assert.equal(rp.g, 2); assert.equal(rp.p, 'top'); assert.equal(rp.d, '');
+  assert.equal((await call('DELETE', `/c/${cid}/top`, { k: KEY })).status, 200);   // 작성자가 부모를 지움 → 답글(g:2)이 있으니 g:1 로 남음
+  assert.deepEqual(stored(st, cid).map(x => [x.i, x.g]), [['top', 1], ['rp1', 2]]);
+  assert.equal((await call('DELETE', `/c/${cid}/rp1`, { k: KEY2 })).status, 404, '이미 지워진 자리는 작성자도 지울 수 없어요(gone)');
+});
+
+test('관리자 삭제: g:2 부모는 마지막 답글이 지워져도 자동 정리되지 않고(g:1 만 정리), 관리자가 지운 자리는 수정·투표·답글·재삭제가 모두 막힌다', async () => {
+  const st = mockGitHub(), cid = nid(); seed(st, cid, [mkIt(cid, 'top', KEY), mkIt(cid, 'rp1', KEY2, { p: 'top' }), mkIt(cid, 'solo', KEY2)]);
+  await acall('DELETE', `/c/${cid}/top`, { k: KEY3, adm: ADMTOK });
+  assert.equal((await call('DELETE', `/c/${cid}/rp1`, { k: KEY2 })).status, 200);   // 마지막 답글을 작성자가 지움
+  assert.deepEqual(stored(st, cid).map(x => [x.i, x.g]), [['top', 2], ['solo', undefined]], 'g:2 는 남고 답글만 사라져요');
+  assert.equal((await call('PUT', `/c/${cid}/top`, { k: KEY, v: 'AAAAAAAAAAAAAAAA', d: 'C'.repeat(32) })).status, 404, '수정 불가');
+  assert.equal((await call('POST', `/c/${cid}/top/vote`, { k: KEY2, v: 'up' })).status, 404, '투표 불가');
+  assert.equal((await call('POST', '/c/' + cid, { k: KEY2, item: item('rp9', { p: 'top' }) })).status, 404, '답글 불가');
+  assert.equal((await acall('DELETE', `/c/${cid}/top`, { k: KEY3, adm: ADMTOK })).status, 404, '관리자도 다시 지울 수 없어요(gone)');
+});
+
+test('관리자 삭제 거절: 표식이 틀리거나(403 not_admin) 서버에 ADMIN_HASH 가 없거나(403 admin_off) DELETE 가 아니면 아무것도 바뀌지 않고, 작성자 삭제로 둔갑하지 않는다', async () => {
+  const st = mockGitHub(), cid = nid(); seed(st, cid, [mkIt(cid, 'top', KEY)]); const before = st.files['comments/' + cid + '.json'].content;
+  for (const adm of ['0'.repeat(64), sha('nte-mt-tok:WRONG'), ADMHASH, 'x', 123, null]) { const r = await acall('DELETE', `/c/${cid}/top`, { k: KEY3, adm }); assert.equal(r.status, 403, String(adm).slice(0, 10)); assert.ok(['not_admin', 'admin_off'].includes((await r.json()).error)); }
+  assert.equal((await acall('DELETE', `/c/${cid}/top`, { k: KEY3, adm: ADMTOK }, env)).status, 403, '서버에 ADMIN_HASH 없음'); assert.equal((await (await acall('DELETE', `/c/${cid}/top`, { k: KEY3, adm: ADMTOK }, env)).json()).error, 'admin_off');
+  assert.equal((await acall('DELETE', `/c/${cid}/top`, { k: KEY3, adm: ADMTOK }, { ...env, ADMIN_HASH: 'zz' })).status, 403, '잘못된 설정값도 거절');
+  assert.equal((await acall('PUT', `/c/${cid}/top`, { k: KEY, adm: ADMTOK, v: 'AAAAAAAAAAAAAAAA', d: 'C'.repeat(32) })).status, 400, 'DELETE 외에는 adm 불가');
+  assert.equal((await acall('POST', '/c/' + cid, { k: KEY3, adm: ADMTOK, item: item('x1') })).status, 400);
+  assert.equal((await call('DELETE', `/c/${cid}/top`, { k: KEY3 })).status, 403, 'adm 없는 남의 글 삭제는 그대로 not_yours');
+  assert.equal(puts(st), 0, 'PUT 없음'); assert.equal(st.files['comments/' + cid + '.json'].content, before, '저장 파일 그대로');
+});
+
+test('관리자가 자기 글을 지우면 작성자 삭제와 같고(답글이 없으면 사라짐), 허용되지 않은 출처의 관리자 삭제는 403 이다', async () => {
+  const st = mockGitHub(), cid = nid(); seed(st, cid, [mkIt(cid, 'mine', KEY3)]);
+  assert.equal((await acall('DELETE', `/c/${cid}/mine`, { k: KEY3, adm: ADMTOK })).status, 200); assert.equal(stored(st, cid).length, 0);
+  seed(st, cid, [mkIt(cid, 'top', KEY)]);
+  const bad = await worker.fetch(new Request('http://w/c/' + cid + '/top', { method: 'DELETE', headers: { Origin: 'https://evil.example', 'Content-Type': 'application/json' }, body: JSON.stringify({ k: KEY3, adm: ADMTOK }) }), aenv);
+  assert.equal(bad.status, 403); assert.equal(stored(st, cid).length, 1);
+});
+
+test('관리자 삭제 로그·응답에 표식·ADMIN_HASH 가 나오지 않고, /meta 는 기능만 알린다', async () => {
+  const st = mockGitHub(), cid = nid(); seed(st, cid, [mkIt(cid, 'top', KEY)]); const logs = [];
+  const orig = { log: console.log, error: console.error, warn: console.warn }; console.log = console.error = console.warn = (...a) => logs.push(a.join(' '));
+  let bodies = [];
+  try { for (const adm of [ADMTOK, '1'.repeat(64)]) bodies.push(await (await acall('DELETE', `/c/${cid}/top`, { k: KEY3, adm })).text()); bodies.push(await (await acall('GET', '/meta', undefined)).text()); } finally { Object.assign(console, orig); }
+  const all = logs.join('\n') + bodies.join('\n');
+  assert.ok(!all.includes(ADMTOK) && !all.includes(ADMHASH) && !all.includes(KEY3), '표식·해시·열쇠가 응답·로그에 없어요');
+  assert.ok(JSON.parse(bodies[2]).features.includes('admin-delete'));
+});
