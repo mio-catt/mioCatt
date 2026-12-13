@@ -18,7 +18,7 @@ test('푸터 내용: 만든 사람 표시 · 비공식 안내 · 바로가기 ·
   assert.match(footer, /Made with[\s\S]*by <a class="sf-me"[^>]*>mioCatt<\/a>/);
   assert.match(footer, /비공식 사이트/);
   assert.match(footer, /id="sf-up"/);
-  for (const h of ['#home', '#캐릭터-목록', '#버전-캘린더-일정', '#갤러리', '#파티-구성']) assert.ok(footer.includes('href="' + h + '"'), h);
+  for (const h of ['#home', '#캐릭터-목록', '#버전-캘린더-일정', '#갤러리', '#파티-편성']) assert.ok(footer.includes('href="' + h + '"'), h);
   // 바깥 링크는 새 창 + noopener
   for (const m of footer.matchAll(/<a [^>]*href="https:[^>]*>/g)) assert.match(m[0], /target="_blank"[^>]*rel="noopener noreferrer"|rel="noopener noreferrer"[^>]*target="_blank"/, m[0]);
 });
