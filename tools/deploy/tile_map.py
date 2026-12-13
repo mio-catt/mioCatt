@@ -48,13 +48,11 @@ MIME = {'jpg': 'image/jpeg', 'jpeg': 'image/jpeg', 'png': 'image/png', 'webp': '
 
 def load_all(tile_dir):
     """{(단계, 가로, 세로): 파일 경로} — 단계 2 이상(범위 안)만.
-    평평하게(바로 안에) 두거나, 단계별 하위 폴더(예: tile_dir/6/6_1_2.jpg)로 나눠 둬도 둘 다 읽어요 —
-    하위 폴더 이름은 보지 않고 파일 이름(<단계>_<가로>_<세로>.ext)만 보고, 하위 폴더는 한 단계까지만 봐요."""
+    평평하게(바로 안에) 두거나, 아무리 깊이 하위 폴더(예: tile_dir/6/0-7/6_1_2.jpg)로 나눠 둬도 다 읽어요 —
+    하위 폴더 이름·깊이는 보지 않고 파일 이름(<단계>_<가로>_<세로>.ext)만 봐요."""
     out = {}
     if tile_dir and os.path.isdir(tile_dir):
         for root, dirs, files in os.walk(tile_dir):
-            if os.path.relpath(root, tile_dir) != '.':
-                dirs[:] = []   # 하위 폴더는 한 단계까지만 봐요(그 안의 또 다른 폴더는 안 내려감)
             for name in sorted(files):
                 m = TILE_RE.match(name)
                 if m and int(m.group(1)) >= BASE_LEVEL:

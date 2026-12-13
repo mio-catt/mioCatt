@@ -37,13 +37,13 @@ class TileMap(unittest.TestCase):
         self.assertEqual(sorted(M.load_all(self.td)), [(2, 1, 1), (3, 1, 1), (5, 3, 4), (6, 20, 29)], '단계 2~6 · 범위 안 · 이름이 맞는 것만')
         self.assertEqual(M.load_all(os.path.join(self.d, 'none')), {}); self.assertEqual(M.load_all(''), {})
 
-    def test_load_all_also_reads_one_level_of_subfolders(self):
-        for n in ['2_0_0.jpg', '2/2_1_1.jpg', '3/3_2_2.jpg', '6/6_1_1.jpg', '6/deeper/6_9_9.jpg']:
+    def test_load_all_also_reads_nested_subfolders_any_depth(self):
+        for n in ['2_0_0.jpg', '2/2_1_1.jpg', '3/3_2_2.jpg', '6/6_1_1.jpg', '6/0-7/6_9_9.jpg', '6/0-7/more/6_5_5.jpg']:
             p = os.path.join(self.td, n); os.makedirs(os.path.dirname(p), exist_ok=True)
             with open(p, 'wb') as fh:
                 fh.write(b'x')
-        self.assertEqual(sorted(M.load_all(self.td)), [(2, 0, 0), (2, 1, 1), (3, 2, 2), (6, 1, 1)],
-                          '바로 안의 파일과 한 단계 하위 폴더(이름은 안 봄)는 읽고, 그보다 더 깊은 건 안 읽어요')
+        self.assertEqual(sorted(M.load_all(self.td)), [(2, 0, 0), (2, 1, 1), (3, 2, 2), (6, 1, 1), (6, 5, 5), (6, 9, 9)],
+                          '바로 안이든 몇 단계 하위 폴더든(이름은 안 봄) 다 읽어요')
 
     def test_originals_are_embedded_byte_for_byte(self):
         p = os.path.join(self.td, '3_2_3.jpg'); road_tile(p)

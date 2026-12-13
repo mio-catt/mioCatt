@@ -51,11 +51,12 @@ class CleanTiles(unittest.TestCase):
         self.assertAlmostEqual(float(big[P + 256 + 4, P + 50].mean()), 150, delta=3, msg='아래 이웃이 이어 붙어요')
         self.assertAlmostEqual(float(big[P + 50, 4].mean()), 40, delta=3, msg='이웃이 없는 쪽은 자기 그림을 거울처럼 이어요')
 
-    def test_load_tiles_also_reads_one_level_of_subfolders(self):
-        os.makedirs(os.path.join(self.d, '6'))
+    def test_load_tiles_also_reads_nested_subfolders_any_depth(self):
+        os.makedirs(os.path.join(self.d, '6', '0-7'))
         Image.fromarray(np.full((256, 256, 3), 10, np.uint8)).save(os.path.join(self.d, '2_0_0.jpg'))
         Image.fromarray(np.full((256, 256, 3), 20, np.uint8)).save(os.path.join(self.d, '6', '6_1_2.jpg'))
-        self.assertEqual(sorted(C.load_tiles(self.d)), [(2, 0, 0), (6, 1, 2)])
+        Image.fromarray(np.full((256, 256, 3), 30, np.uint8)).save(os.path.join(self.d, '6', '0-7', '6_3_3.jpg'))
+        self.assertEqual(sorted(C.load_tiles(self.d)), [(2, 0, 0), (6, 1, 2), (6, 3, 3)])
 
     def test_clean_tile_is_512_webp_and_small(self):
         p = os.path.join(self.d, '6_3_3.jpg'); noisy_road(p)
