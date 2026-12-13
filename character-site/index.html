@@ -4423,9 +4423,9 @@ function statIcHtml(label) {
     return it && typeof it === 'object' && typeof it.i === 'string' && it.i.length <= 40 && typeof it.k === 'string' && it.k.length <= 40 &&
       typeof it.t === 'number' && typeof it.v === 'string' && it.v.length <= 40 && typeof it.d === 'string' && it.d.length <= 4000 && (it.e === undefined || typeof it.e === 'number') && (it.u === undefined || (typeof it.u === 'string' && it.u.length <= 64)) && (it.p === undefined || (typeof it.p === 'string' && it.p.length <= 40)) && (it.g === undefined || it.g === 1 || it.g === 2) && cmArr(it.up) && cmArr(it.dn);
   }
-  // 관리자 여부: 아티팩트에선 소유자(CM.admin), 사이트에선 이 브라우저가 관리자 열쇠로 열렸는지(점검 관리와 같은 열쇠). 서버는 따로 한 번 더 확인해요.
+  // 관리자 삭제는 사이트(중계 서버 연결)에서 ?admin 으로 열쇠를 넣어 연 브라우저만 쓸 수 있어요(점검 관리와 같은 열쇠). 아티팩트(DB 연결)에서는 소유자여도 쓰지 않고, 서버(Worker)가 표식을 한 번 더 확인해요.
   function cmAdmTok() { var a = window.NTE_MAINT_API; try { return a && a.adminToken ? a.adminToken() : ''; } catch (e) { return ''; } }
-  function cmAdm() { return CM.be === 'gh' ? !!cmAdmTok() : CM.admin === true; }
+  function cmAdm() { return CM.be === 'gh' && !!cmAdmTok(); }
   function cmStart() {
     if (CM.started) return; CM.started = true;
     var gen = ++CM.gen, cl = window.claude;
@@ -4435,9 +4435,9 @@ function statIcHtml(label) {
       var db = r[0], user = r[1];
       if (!db) { CM.failed = true; cmList(); return; }
       CM.db = db;
-      return (user ? Promise.all([user.id(), user.canEdit(), user.can('data.write'), user.isOwner ? Promise.resolve(user.isOwner()).catch(function () { return false; }) : false]) : Promise.resolve([null, false, null, false])).then(function (u) {
+      return (user ? Promise.all([user.id(), user.canEdit(), user.can('data.write')]) : Promise.resolve([null, false, null])).then(function (u) {
         if (gen !== CM.gen) return;
-        CM.uid = u[0]; CM.admin = u[3] === true; CM.can = u[2]; // 관리자 = 아티팩트 소유자(소유자 확인은 아티팩트 서버가 해 줘요). 소유자만 DB 규칙상 남의 코멘트 문서도 쓸 수 있어요
+        CM.uid = u[0]; CM.admin = false; CM.can = u[2]; // 관리자 삭제는 사이트(?admin 으로 연 브라우저)에서만 — 아티팩트에서는 소유자여도 쓰지 않아요
         var tm = setTimeout(function () { if (gen === CM.gen) { CM.slow = true; cmList(); } }, 10000);
         CM.unsub = db.collection('comments').onSnapshot(function (snap) {
           if (gen !== CM.gen) return;
@@ -4561,16 +4561,8 @@ function statIcHtml(label) {
       return cur;
     });
   }
-  function cmRemove(cid, u, id) { // 내 코멘트면 지우기. 남의 것이고 내가 관리자면 '수감된 댓글입니다.'(g:2)로 바꿔 둠(본문·작성자 표시는 지우고, 답글 자리는 그대로)
-    var adm = u !== CM.uid && cmAdm();
-    if (CM.be === 'gh') return ghDo(cid, 'DELETE', '/c/' + encodeURIComponent(cid) + '/' + encodeURIComponent(id), adm ? { k: CM.okey, adm: cmAdmTok() } : { k: CM.okey });
-    if (adm) return cmMutate(u, function (cur) {
-      var ix = -1; cur.forEach(function (x, j) { if (x.i === id) ix = j; });
-      if (ix < 0 || cur[ix].g === 2) throw { code: 'gone' };
-      var o = cur[ix], t = { i: o.i, k: o.k, t: o.t, v: '', d: '', u: o.u, g: 2 };
-      if (o.p) t.p = o.p;
-      cur[ix] = t; return cur;
-    });
+  function cmRemove(cid, u, id) { // 내 코멘트면 지우기. 남의 것이고 이 브라우저가 관리자(?admin 으로 연 사이트)면 '수감된 댓글입니다.'(g:2)로 바꿔 둠 — 아티팩트(DB 연결)에는 관리자 삭제가 없어요
+    if (CM.be === 'gh') return ghDo(cid, 'DELETE', '/c/' + encodeURIComponent(cid) + '/' + encodeURIComponent(id), u !== CM.uid && cmAdm() ? { k: CM.okey, adm: cmAdmTok() } : { k: CM.okey });
     return cmMutate(u, function (cur) {
       var next = cur.filter(function (x) { return x.i !== id; });
       if (next.length === cur.length) throw { code: 'gone' };

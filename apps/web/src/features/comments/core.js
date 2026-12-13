@@ -37,9 +37,9 @@
     return it && typeof it === 'object' && typeof it.i === 'string' && it.i.length <= 40 && typeof it.k === 'string' && it.k.length <= 40 &&
       typeof it.t === 'number' && typeof it.v === 'string' && it.v.length <= 40 && typeof it.d === 'string' && it.d.length <= 4000 && (it.e === undefined || typeof it.e === 'number') && (it.u === undefined || (typeof it.u === 'string' && it.u.length <= 64)) && (it.p === undefined || (typeof it.p === 'string' && it.p.length <= 40)) && (it.g === undefined || it.g === 1 || it.g === 2) && cmArr(it.up) && cmArr(it.dn);
   }
-  // 관리자 여부: 아티팩트에선 소유자(CM.admin), 사이트에선 이 브라우저가 관리자 열쇠로 열렸는지(점검 관리와 같은 열쇠). 서버는 따로 한 번 더 확인해요.
+  // 관리자 삭제는 사이트(중계 서버 연결)에서 ?admin 으로 열쇠를 넣어 연 브라우저만 쓸 수 있어요(점검 관리와 같은 열쇠). 아티팩트(DB 연결)에서는 소유자여도 쓰지 않고, 서버(Worker)가 표식을 한 번 더 확인해요.
   function cmAdmTok() { var a = window.NTE_MAINT_API; try { return a && a.adminToken ? a.adminToken() : ''; } catch (e) { return ''; } }
-  function cmAdm() { return CM.be === 'gh' ? !!cmAdmTok() : CM.admin === true; }
+  function cmAdm() { return CM.be === 'gh' && !!cmAdmTok(); }
   function cmStart() {
     if (CM.started) return; CM.started = true;
     var gen = ++CM.gen, cl = window.claude;
@@ -49,9 +49,9 @@
       var db = r[0], user = r[1];
       if (!db) { CM.failed = true; cmList(); return; }
       CM.db = db;
-      return (user ? Promise.all([user.id(), user.canEdit(), user.can('data.write'), user.isOwner ? Promise.resolve(user.isOwner()).catch(function () { return false; }) : false]) : Promise.resolve([null, false, null, false])).then(function (u) {
+      return (user ? Promise.all([user.id(), user.canEdit(), user.can('data.write')]) : Promise.resolve([null, false, null])).then(function (u) {
         if (gen !== CM.gen) return;
-        CM.uid = u[0]; CM.admin = u[3] === true; CM.can = u[2]; // 관리자 = 아티팩트 소유자(소유자 확인은 아티팩트 서버가 해 줘요). 소유자만 DB 규칙상 남의 코멘트 문서도 쓸 수 있어요
+        CM.uid = u[0]; CM.admin = false; CM.can = u[2]; // 관리자 삭제는 사이트(?admin 으로 연 브라우저)에서만 — 아티팩트에서는 소유자여도 쓰지 않아요
         var tm = setTimeout(function () { if (gen === CM.gen) { CM.slow = true; cmList(); } }, 10000);
         CM.unsub = db.collection('comments').onSnapshot(function (snap) {
           if (gen !== CM.gen) return;

@@ -163,31 +163,6 @@ test('ADM: g:2(관리자 삭제) 표식은 유효하고, 그 밖의 값은 거�
   assert.equal(c.cmValid(item('x', 'A', { g: true })), false);
 });
 
-test('ADM: 아티팩트 DB — 소유자가 남의 코멘트를 지우면 본문·암호문을 비우고 g:2 로 바꾼다(작성자·시각·부모는 그대로)', async () => {
-  const sets = [];
-  const c = load(); c.CM.db = { doc: p => ({ set: v => { sets.push({ p, items: plain(v).items }); return Promise.resolve(); } }) };
-  c.CM.uid = 'me'; c.CM.admin = true;
-  c.CM.docs.other = [item('top', 'A', { u: 'other', t: 7, v: 'iv', d: 'cipher', up: ['z'] }), item('rep', 'A', { u: 'other', t: 8, p: 'top', v: 'iv', d: 'cipher2' }), item('keep', 'A', { u: 'other' })];
-  await c.cmRemove('A', 'other', 'rep');
-  assert.equal(sets.length, 1); assert.equal(sets[0].p, 'comments/other');
-  assert.deepEqual(sets[0].items[1], { i: 'rep', k: 'A', t: 8, v: '', d: '', u: 'other', g: 2, p: 'top' }, '답글은 부모에 붙은 채 수감');
-  assert.equal(sets[0].items.length, 3, '목록에서 빠지지 않음'); assert.equal(sets[0].items[0].d, 'cipher'); assert.equal(sets[0].items[2].d, 'd');
-  await c.cmRemove('A', 'other', 'top');
-  assert.deepEqual(plain(c.CM.docs.other[0]), { i: 'top', k: 'A', t: 7, v: '', d: '', u: 'other', g: 2 }, '추천·비추천 기록도 함께 비움');
-  assert.equal(c.cmValid(c.CM.docs.other[0]), true, '수감된 항목도 다시 읽을 때 유효');
-  await assert.rejects(c.cmRemove('A', 'other', 'top'), e => e.code === 'gone', '이미 수감된 건 gone');
-  await assert.rejects(c.cmRemove('A', 'other', 'nope'), e => e.code === 'gone');
-});
-
-test('ADM: 아티팩트 DB — 관리자가 아니면 예전처럼 목록에서 빼고, 관리자가 자기 글을 지우면 g:2 가 아니라 보통 삭제', async () => {
-  const c = load(); c.CM.db = { doc: () => ({ set: () => Promise.resolve() }) }; c.CM.uid = 'me';
-  c.CM.docs.me = [item('mine', 'A', { u: 'me' })]; c.CM.docs.other = [item('o1', 'A', { u: 'other' })];
-  assert.equal(c.cmAdm(), false);
-  await c.cmRemove('A', 'other', 'o1'); assert.equal(c.CM.docs.other.length, 0, '일반 경로 그대로');
-  c.CM.admin = true; assert.equal(c.cmAdm(), true);
-  await c.cmRemove('A', 'me', 'mine'); assert.equal(c.CM.docs.me.length, 0, '내 글은 관리자여도 보통 삭제');
-});
-
 test('ADM: 중계 서버 — 관리자 표식이 있고 남의 코멘트일 때만 adm 을 보내고, 내 코멘트·일반 방문자는 보내지 않는다', async () => {
   const calls = [];
   const f = async (url, o) => { calls.push({ url, method: o.method, body: o.body ? JSON.parse(o.body) : null }); return resp(200, { items: [] }); };
@@ -204,13 +179,18 @@ test('ADM: 중계 서버 — 관리자 표식이 있고 남의 코멘트일 때�
   const bad = load(f, { window: { crypto: webcrypto, NTE_MAINT_API: { adminToken() { throw new Error('boom'); } } } }); bad.CM.be = 'gh'; assert.equal(bad.cmAdm(), false);
 });
 
-test('ADM: 아티팩트 연결에서는 소유자 확인(isOwner)이 관리자 여부가 되고, 확인할 수 없으면 관리자가 아니다', async () => {
-  const mk = isOwner => load(async () => resp(200, { items: [] }), { window: { crypto: webcrypto, AbortController, claude: { use: n => Promise.resolve(n === 'db' ? { collection: () => ({ onSnapshot() { return () => {}; } }) } : { id: async () => 'u1', canEdit: async () => true, can: async () => true, ...(isOwner === undefined ? {} : { isOwner }) }) } } });
-  const a = mk(async () => true); a.cmStart(); await new Promise(r => setTimeout(r, 20)); assert.equal(a.CM.admin, true); assert.equal(a.cmAdm(), true);
-  const b = mk(async () => false); b.cmStart(); await new Promise(r => setTimeout(r, 20)); assert.equal(b.CM.admin, false);
-  const c = mk(async () => { throw new Error('x'); }); c.cmStart(); await new Promise(r => setTimeout(r, 20)); assert.equal(c.CM.admin, false);
-  const d = mk(undefined); d.cmStart(); await new Promise(r => setTimeout(r, 20)); assert.equal(d.CM.admin, false);
-  const e = mk(async () => 'yes'); e.cmStart(); await new Promise(r => setTimeout(r, 20)); assert.equal(e.CM.admin, false, '정확히 true 일 때만');
+test('ADM: 아티팩트(DB 연결)에는 관리자 삭제가 없다 — 소유자·관리자 표식이 있어도 cmAdm 은 거짓이고, 지우기는 예전 동작 그대로', async () => {
+  const sets = [];
+  const c = load(null, { window: admWin(TOK) }); c.CM.db = { doc: p => ({ set: v => { sets.push({ p, items: plain(v).items.map(x => x.i) }); return Promise.resolve(); } }) };
+  c.CM.uid = 'me'; c.CM.admin = true; assert.equal(c.CM.be, 'db'); assert.equal(c.cmAdm(), false, '관리자 표식이 있어도 DB 연결에서는 관리자 아님');
+  c.CM.docs.other = [item('o1', 'A', { u: 'other' }), item('o2', 'A', { u: 'other' })];
+  await c.cmRemove('A', 'other', 'o1'); assert.deepEqual(sets, [{ p: 'comments/other', items: ['o2'] }], '수감(g:2)으로 바꾸지 않고 예전처럼 목록에서 뺌');
+  assert.equal(c.cmValid(item('x', 'A', { g: 2 })), true, '중계 서버가 준 g:2 항목은 읽을 수 있음');
+});
+
+test('ADM: 아티팩트 연결에서는 소유자(isOwner)여도 관리자가 되지 않는다', async () => {
+  const mk = isOwner => load(async () => resp(200, { items: [] }), { window: { crypto: webcrypto, AbortController, NTE_MAINT_API: { adminToken: () => TOK }, claude: { use: n => Promise.resolve(n === 'db' ? { collection: () => ({ onSnapshot() { return () => {}; } }) } : { id: async () => 'u1', canEdit: async () => true, can: async () => true, isOwner }) } } });
+  for (const o of [async () => true, async () => false, undefined]) { const c = mk(o); c.cmStart(); await new Promise(r => setTimeout(r, 20)); assert.equal(c.CM.admin, false); assert.equal(c.cmAdm(), false); }
 });
 
 test('ADM: 화면 코드 — 수감 문구·관리자 삭제 버튼·답글 자리 유지가 세 곳(캐릭터 코멘트·파티·게시판)에 모두 있다', () => {
