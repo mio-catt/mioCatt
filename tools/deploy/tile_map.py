@@ -165,14 +165,34 @@ def underlying(shown, z, x, y):
     return None, 0.0
 
 
-def build(tile_dir, base_path='', dir512=''):
+def prune_hidden(items, step=4):
+    """위에 깔린 타일에 통째로 가려진 타일을 빼요(맨 위 칸부터 거꾸로 보며, 지도 `step` 단위를 한 칸으로 한 판에 덮인 자리를 적어요).
+    가려진 그림은 화면에 안 보이는데 용량만 차지하니까요. 가장자리는 안쪽으로 줄여서 세므로, 조금이라도 비치면 남겨요."""
+    n = WORLD // step
+    cov = np.zeros((n, n), dtype=bool)
+    keep = []
+    for it in reversed(items):
+        _, x0, y0, size = it[:4]
+        i0, i1 = int(np.ceil(x0 / step - 1e-9)), int(np.floor((x0 + size) / step + 1e-9))
+        j0, j1 = int(np.ceil(y0 / step - 1e-9)), int(np.floor((y0 + size) / step + 1e-9))
+        i1, j1 = min(i1, n), min(j1, n)
+        if i1 > i0 and j1 > j0 and cov[j0:j1, i0:i1].all():
+            continue
+        if i1 > i0 and j1 > j0:
+            cov[j0:j1, i0:i1] = True
+        keep.append(it)
+    keep.reverse()
+    return keep
+
+
+def build(tile_dir, base_path='', dir512='', prune=True):
     """타일 폴더(+ 512px 타일 폴더) → (SVG 글자, 요약)."""
     tiles = load_all(tile_dir)
     t512 = load_512(dir512)
     base = None
     if base_path and os.path.exists(base_path):
         base = Image.open(base_path).convert('RGB')
-    parts = []
+    items = []   # (묶음('' | 'w'), x0, y0, 크기, SVG 요소, 그림 바이트 수) — 깐 순서대로
     stats = {'rect': 0, 'img': 0, 'img_bytes': 0, 'levels': {}, 'base_crop': 0, 'skipped': 0, 'w512': {}, 'w512_bytes': 0}
     shown = {}   # (단계, 가로, 세로) → 지금 보이는 그림(RGB 배열, 한 가지 색이면 색 하나)
     canvas = Canvas()
@@ -182,7 +202,6 @@ def build(tile_dir, base_path='', dir512=''):
             n = GRID512[z]
             tu = WORLD / n
             cnt = 0
-            parts.append('<g filter="url(#wfix)">')
             for (zz, x, y) in sorted((k for k in t512 if k[0] == z), key=lambda c: (c[2], c[1])):
                 with open(t512[(zz, x, y)], 'rb') as fh:
                     raw = fh.read()
@@ -194,14 +213,13 @@ def build(tile_dir, base_path='', dir512=''):
                         stats['skipped'] += 1
                         continue
                     canvas.paint(x * tu, y * tu, tu, np.asarray(im, dtype=float).mean(axis=(0, 1)))
-                    parts.append(tile512_el(z, x, y, 'rect', flat)); stats['rect'] += 1
+                    items.append(('w', x * tu, y * tu, tu, tile512_el(z, x, y, 'rect', flat), 0)); stats['rect'] += 1
                 else:
                     canvas.paint(x * tu, y * tu, tu, im)
-                    parts.append(tile512_el(z, x, y, 'img', ('image/webp', raw))); stats['img'] += 1
+                    items.append(('w', x * tu, y * tu, tu, tile512_el(z, x, y, 'img', ('image/webp', raw)), len(raw))); stats['img'] += 1
                     stats['img_bytes'] += len(raw); stats['w512_bytes'] += len(raw)
                 cnt += 1
             stats['w512'][z] = cnt
-            parts.append('</g>')
             continue
         cells = []
         if z == BASE_LEVEL:
@@ -236,20 +254,33 @@ def build(tile_dir, base_path='', dir512=''):
                     continue
                 shown[(z, x, y)] = np.asarray(im, dtype=float).mean(axis=(0, 1))
                 canvas.paint(x * tu, y * tu, tu, shown[(z, x, y)])
-                parts.append(tile_el(z, x, y, 'rect', flat)); stats['rect'] += 1
+                items.append(('', x * tu, y * tu, tu, tile_el(z, x, y, 'rect', flat), 0)); stats['rect'] += 1
             else:
                 shown[(z, x, y)] = np.asarray(im, dtype=np.uint8)
                 canvas.paint(x * tu, y * tu, tu, im)
                 if raw is None:
                     buf = io.BytesIO(); im.save(buf, 'WEBP', lossless=True, quality=100, method=6); raw = buf.getvalue()
-                parts.append(tile_el(z, x, y, 'img', (mime, raw))); stats['img'] += 1; stats['img_bytes'] += len(raw)
+                items.append(('', x * tu, y * tu, tu, tile_el(z, x, y, 'img', (mime, raw)), len(raw))); stats['img'] += 1; stats['img_bytes'] += len(raw)
             cnt += 1
         stats['levels'][z] = cnt
+    stats['pruned'] = stats['pruned_bytes'] = 0
+    if prune:
+        kept = prune_hidden(items)
+        stats['pruned'] = len(items) - len(kept)
+        stats['pruned_bytes'] = sum(i[5] for i in items) - sum(i[5] for i in kept)
+        items = kept
+    parts, ingroup = [], False
+    for it in items:
+        if (it[0] == 'w') != ingroup:
+            parts.append('<g filter="url(#wfix)">' if it[0] == 'w' else '</g>'); ingroup = it[0] == 'w'
+        parts.append(it[4])
+    if ingroup:
+        parts.append('</g>')
     fw = round(WORLD * FEATHER)
     grad = ''.join('<linearGradient id="%s" x1="%d" y1="%d" x2="%d" y2="%d"><stop offset="0" stop-color="%s"/><stop offset="1" stop-color="%s" stop-opacity="0"/></linearGradient>' % (i, *xy, SEA, SEA)
                    for i, xy in (('fl', (0, 0, 1, 0)), ('fr', (1, 0, 0, 0)), ('ft', (0, 0, 0, 1)), ('fb', (0, 1, 0, 0))))
     wfix = ('<filter id="wfix" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" x="0" y="0" width="%d" height="%d"><feColorMatrix type="matrix" values="%s"/></filter>'
-            % (WORLD, WORLD, '%s 0 0 0 0  0 %s 0 0 0  0 0 %s 0 0  0 0 0 1 0' % tuple('%g' % g for g in WEBP_GAIN))) if t512 else ''
+            % (WORLD, WORLD, '%s 0 0 0 0  0 %s 0 0 0  0 0 %s 0 0  0 0 0 1 0' % tuple('%g' % g for g in WEBP_GAIN))) if any(it[0] == 'w' for it in items) else ''
     feather = ('<defs>' + grad + wfix + '</defs>'
                '<rect width="%d" height="%d" fill="url(#fl)"/><rect x="%d" width="%d" height="%d" fill="url(#fr)"/><rect width="%d" height="%d" fill="url(#ft)"/><rect y="%d" width="%d" height="%d" fill="url(#fb)"/>'
                % (fw, WORLD, WORLD - fw, fw, WORLD, WORLD, fw, WORLD - fw, WORLD, fw))
@@ -264,6 +295,7 @@ def main(argv=None):
     ap.add_argument('output', nargs='?', default='')
     ap.add_argument('--tiles512', default=None, help='512px 타일 폴더(z3/·z4/ 안에 <가로>_<세로>.webp). 안 주면 타일 폴더 옆의 main-512 가 있으면 그걸 써요')
     ap.add_argument('--base', default='content/map/source/main-1024.webp', help='단계 2 의 빠진 칸을 채울 기본 그림(무손실)')
+    ap.add_argument('--keep-hidden', action='store_true', help='위 타일에 통째로 가려진 타일도 그대로 둬요(기본은 용량을 아끼려고 빼요)')
     ap.add_argument('--embed', default='', help='만든 SVG 를 map-art.js 에 이 지도 id 의 그림으로 넣어요')
     a = ap.parse_args(argv)
     if not a.output and not a.embed:
@@ -272,7 +304,7 @@ def main(argv=None):
     if d512 is None:
         cand = os.path.join(os.path.dirname(os.path.normpath(a.tiles)), os.path.basename(os.path.normpath(a.tiles)) + '-512')
         d512 = cand if os.path.isdir(cand) else ''
-    svg, stats = build(a.tiles, a.base, d512)
+    svg, stats = build(a.tiles, a.base, d512, prune=not a.keep_hidden)
     kb = len(svg.encode('utf-8')) / 1024
     if a.output:
         with open(a.output, 'w', encoding='utf-8') as f:
@@ -281,7 +313,7 @@ def main(argv=None):
     if a.embed:
         T.embed(svg, a.embed)
         print('넣음: %s [%s] (SVG %.0f KB)' % (T.ART_JS, a.embed, kb))
-    print('단계별 타일', stats['levels'], '· 그림 %d장(%.0f KB) · 한 가지 색 %d칸(아래와 같아서 뺀 칸 %d) · 기본 그림에서 자른 칸 %d · 512px 타일 %s(%.0f KB)' % (stats['img'], stats['img_bytes'] / 1024, stats['rect'], stats['skipped'], stats['base_crop'], stats['w512'], stats['w512_bytes'] / 1024))
+    print('단계별 타일', stats['levels'], '· 그림 %d장(%.0f KB) · 한 가지 색 %d칸(아래와 같아서 뺀 칸 %d) · 기본 그림에서 자른 칸 %d · 512px 타일 %s(%.0f KB) · 가려져서 뺀 타일 %d장(%.0f KB)' % (stats['img'], stats['img_bytes'] / 1024, stats['rect'], stats['skipped'], stats['base_crop'], stats['w512'], stats['w512_bytes'] / 1024, stats['pruned'], stats['pruned_bytes'] / 1024))
 
 
 if __name__ == '__main__':

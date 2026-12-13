@@ -167,6 +167,34 @@ class TileMap(unittest.TestCase):
         # 2048px 그림: 1단위 = 0.2px → 길 x = (5019.6 + 0.39*200.8)*0.2 ~ (5019.6 + 0.453*200.8)*0.2 = 1019.6 ~ 1022
         self.assertGreater(r[1030, 1021], 120, '길이 제자리에'); self.assertLess(r[1030, 1000], 60, '길 옆은 땅')
 
+    # ---- 가려진 타일 빼기 ----
+    def test_hidden_tiles_are_pruned_but_partly_visible_ones_stay(self):
+        road_tile(os.path.join(self.td, '5_2_2.jpg'))
+        for x, y in [(4, 4), (5, 4), (4, 5), (5, 5)]:
+            road_tile(os.path.join(self.td, '6_%d_%d.jpg' % (x, y)))                  # 단계 5 (2,2) 를 네 칸이 통째로 덮어요
+        road_tile(os.path.join(self.td, '5_7_7.jpg'))
+        for x, y in [(14, 14), (15, 14), (14, 15)]:
+            road_tile(os.path.join(self.td, '6_%d_%d.jpg' % (x, y)))                  # 단계 5 (7,7) 은 세 칸만 덮여서 한 귀퉁이가 비쳐요
+        z5 = lambda c: r'<image x="%s" y="%s" width="32\d' % (M.T._f(c * 320), M.T._f(c * 320))   # 단계 5 는 폭 320대, 단계 6 은 160대 — 좌표가 같아도 구분해요
+        svg, st = M.build(self.td, self.base)
+        self.assertNotRegex(svg, z5(2), '가려진 타일은 빠져요')
+        self.assertRegex(svg, z5(7), '조금이라도 비치면 남아요')
+        self.assertEqual(st['pruned'], 1); self.assertGreater(st['pruned_bytes'], 0)
+        svg2, st2 = M.build(self.td, self.base, prune=False)
+        self.assertEqual(st2['pruned'], 0); self.assertRegex(svg2, z5(2))
+        self.assertGreater(len(svg2), len(svg))
+
+    def test_512_tile_hides_the_small_tile_under_it(self):
+        u = 10240 / 51
+        pick = lambda: next((x, k) for x in range(51) for k in range(64) if 160 * k >= u * x + 1 and 160 * (k + 1) <= u * (x + 1) - 1)
+        x, k = pick()
+        road_tile(os.path.join(self.td, '6_%d_%d.jpg' % (k, k)))
+        self._w512(4, x, x, road=True)
+        # 같은 자리: x 가 같은 한 칸(정사각) — 대각선에서 단계 6 칸 (k,k) 이 512px 칸 (x,x) 안에 통째로 들어가요
+        svg, st = M.build(self.td, self.base, os.path.join(self.d, 'w512'))
+        self.assertNotRegex(svg, r'<image x="%s" y="%s" width="160\.' % (M.T._f(k * 160), M.T._f(k * 160)))
+        self.assertEqual(st['pruned'], 1)
+
     def test_feather_edges_present(self):
         svg, _ = M.build(self.td, self.base)
         for i in ('fl', 'fr', 'ft', 'fb'):
