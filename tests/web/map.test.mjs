@@ -94,9 +94,12 @@ test('그림 주소: 페이지 안 data 이미지와 사이트에서 빼낸 asse
   const ok = s => load({ maps: [{ id: 'm', art: 'm', pins: [] }] }, { m: s }).T.artOf({ art: 'm' });
   assert.equal(ok('data:image/webp;base64,AAAA'), 'data:image/webp;base64,AAAA'); assert.equal(ok('data:image/png;base64,AAAA'), 'data:image/png;base64,AAAA');
   assert.equal(ok('data:image/svg+xml;base64,AAAA'), 'data:image/svg+xml;base64,AAAA', '벡터(svg) data 주소');
+  const compact = 'data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%3E%3C/svg%3E';
+  assert.equal(ok(compact), compact, '아티팩트용: base64 대신 %XX 글자로 적은 벡터(svg) data 주소');
+  assert.equal(load().T.isVec(compact), true);
   assert.equal(ok('assets/inline/NTE_img_MapArt_main.svg'), 'assets/inline/NTE_img_MapArt_main.svg');
   assert.equal(ok('assets/inline/NTE_img_MapArt_main.webp'), 'assets/inline/NTE_img_MapArt_main.webp');
-  for (const bad of ['javascript:alert(1)', 'https://example.com/a.webp', 'data:text/html;base64,AAAA', 'data:image/svg+xml;utf8,<svg onload=alert(1)>', 'data:image/svg+xml,<svg/>', '', null, 5, '//x/y.png', '../a.png']) assert.equal(ok(bad), '', String(bad));
+  for (const bad of ['javascript:alert(1)', 'https://example.com/a.webp', 'data:text/html;base64,AAAA', 'data:image/svg+xml;utf8,<svg onload=alert(1)>', 'data:image/svg+xml,<svg/>', 'data:image/svg+xml;charset=utf-8,<svg onload=alert(1)>', 'data:image/svg+xml;charset=utf-8,%3Csvg%3E"', 'data:image/svg+xml;charset=utf-8,', 'data:image/webp;charset=utf-8,AAAA', '', null, 5, '//x/y.png', '../a.png']) assert.equal(ok(bad), '', String(bad));
   assert.equal(load().T.artOf({ art: 'none' }), '', '그림이 없으면 빈 값(= 준비 중 화면)'); assert.equal(load().T.artOf(null), '');
 });
 

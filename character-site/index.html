@@ -8132,7 +8132,8 @@ window.NTE_MAP = {
     function catOf(id) { var a = catsAll(); for (var i = 0; i < a.length; i++) if (a[i].id === id) return a[i]; return null; }
     function artOf(m) {   // 그림 주소(페이지 안 data 주소, 또는 사이트에서 빼낸 assets/inline/ 파일). 그 밖의 값은 쓰지 않아요
       var a = (typeof NM_ART !== 'undefined' && NM_ART) || {}, s = m ? a[m.art] : '';
-      return typeof s === 'string' && /^(data:image\/(webp|png|jpeg|svg\+xml);base64,|assets\/inline\/)/.test(s) ? s : '';
+      // 아티팩트(한 파일)는 용량을 아끼려고 큰 SVG 를 base64 대신 %XX 로 적은 글자로 넣어요(tools/deploy/compact_artifact.mjs). < " # 같은 글자는 %XX 로만 있어야 해요.
+      return typeof s === 'string' && /^(data:image\/(webp|png|jpeg|svg\+xml);base64,|data:image\/svg\+xml;charset=utf-8,[A-Za-z0-9\-_.~!*()+\/=:;,%]+$|assets\/inline\/)/.test(s) ? s : '';
     }
 
     // ---------- 화면 ----------
@@ -8193,7 +8194,7 @@ window.NTE_MAP = {
 
     // ---------- 보기 적용 ----------
     function size() { var s = $n('nm-stage'); return s ? { W: s.clientWidth, H: s.clientHeight } : { W: 0, H: 0 }; }
-    function isVec(a) { return /^data:image\/svg\+xml;base64,|^assets\/inline\/.*\.svg$/.test(a || ''); }
+    function isVec(a) { return /^data:image\/svg\+xml;(base64|charset=utf-8),|^assets\/inline\/.*\.svg$/.test(a || ''); }
     // 벡터(svg) 그림: 큰 svg 를 끌 때마다 그리면 버벅여서, 전체를 작게 한 번 그려 둔 그림(nm-base)을 움직이고,
     // 멈추면 보이는 자리만 화면 해상도로 다시 그려(nm-hi) 얼마나 확대해도 또렷하게 해요.
     function drawBase() {

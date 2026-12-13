@@ -9,6 +9,7 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync
 import { dirname, join, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { splitAssets } from './split_assets.mjs';
+import { compactSvgUris } from './compact_artifact.mjs';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const webDir = join(root, 'apps', 'web');
@@ -60,7 +61,9 @@ if (check) {
   console.log('만듦: ' + manifest.output + ' ← ' + parts.length + '개 조각 (' + pages.html.length + '자, 이미지 파일 ' + pages.files.size + '개를 ' + (sp ? sp.dir : '-') + ' 로 분리)');
   if (manifest.singleOutput) {
     const so = join(root, manifest.singleOutput);
-    mkdirSync(dirname(so), { recursive: true }); writeFileSync(so, single);
-    console.log('만듦: ' + manifest.singleOutput + ' (아티팩트용 한 파일, ' + single.length + '자)');
+    // 아티팩트(한 파일)는 16MB 한도가 있어서, 큰 지도 SVG 는 base64 로 한 번 더 감싸지 않고 글자 그대로 넣어요(그림은 그대로, 약 1/4 가벼워짐).
+    const art = compactSvgUris(single);
+    mkdirSync(dirname(so), { recursive: true }); writeFileSync(so, art.html);
+    console.log('만듦: ' + manifest.singleOutput + ' (아티팩트용 한 파일, ' + art.html.length + '자' + (art.count ? ', 지도 SVG ' + art.count + '개를 글자로 넣어 ' + art.saved + '자 줄임' : '') + ')');
   }
 }
