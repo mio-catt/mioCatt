@@ -2357,14 +2357,7 @@ body > #site-main { flex: 1 0 auto; }
     <a href="#갤러리">갤러리</a>
     <a href="#파티-편성">파티 편성</a>
     <a href="#공지">공지</a>
-    <div class="has-menu">
-      <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false" aria-controls="utility-menu">유틸리티<svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-      <ul class="sitemap-menu" id="utility-menu">
-        <li><a href="#NAPS">NAPS</a></li>
-        <li><a href="#연주">연주</a></li>
-        <li><a href="#핑크퍼스">핑크퍼스</a></li>
-      </ul>
-    </div>
+    <a href="#유틸리티">유틸리티</a>
     <div class="has-menu">
       <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false" aria-controls="sitemap-menu">사이트맵<svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <ul class="sitemap-menu" id="sitemap-menu">
@@ -2381,7 +2374,7 @@ body > #site-main { flex: 1 0 auto; }
           </ul>
         </li>
         <li><a href="#공지">공지</a></li>
-        <li>유틸리티
+        <li><a href="#유틸리티">유틸리티</a>
           <ul>
             <li><a href="#NAPS">NAPS</a></li>
             <li><a href="#연주">연주</a></li>
@@ -2451,6 +2444,16 @@ body > #site-main { flex: 1 0 auto; }
     <div id="ja-box"></div>
   </section>
 
+  <section id="utilhub-view" class="pt-view ph-view" aria-labelledby="uh-title" hidden>
+    <h2 id="uh-title">유틸리티</h2>
+    <p class="count">무엇을 보러 갈까요?</p>
+    <div class="ph-row">
+      <a class="ph-card" href="#NAPS"><b>NAPS</b><small>게임 속 지도 메뉴예요</small></a>
+      <a class="ph-card" href="#연주"><b>연주</b><small>기타·피아노·드럼 연주 악보와 영상을 공유해요</small></a>
+      <a class="ph-card" href="#핑크퍼스"><b>핑크퍼스</b><small>「핑크퍼스를 털어라」 파밍 루트를 공유해요</small></a>
+    </div>
+  </section>
+
   <section id="naps-view" class="pt-view" aria-labelledby="naps-title" hidden>
     <h2 id="naps-title">NAPS</h2>
     <p class="count">게임 속 지도 메뉴예요.</p>
@@ -2516,7 +2519,7 @@ body > #site-main { flex: 1 0 auto; }
     <p class="sf-note">NTE World 는 팬이 만든 비공식 사이트예요. 게임 속 이미지·이름·세계관의 저작권은 각 권리자에게 있어요. <br>게임 업데이트에 따라 정보가 달라질 수 있어요.</p>
     <div class="sf-bar">
       <div class="sf-links" role="navigation" aria-label="바로가기">
-        <a href="#home">홈</a><a href="#캐릭터-목록">캐릭터 목록</a><a href="#버전-캘린더-일정">버전 캘린더 일정</a><a href="#갤러리">갤러리</a><a href="#파티-편성">파티 편성</a><a href="https://github.com/mio-catt/mioCatt" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#home">홈</a><a href="#캐릭터-목록">캐릭터 목록</a><a href="#버전-캘린더-일정">버전 캘린더 일정</a><a href="#갤러리">갤러리</a><a href="#파티-편성">파티 편성</a><a href="#유틸리티">유틸리티</a><a href="https://github.com/mio-catt/mioCatt" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
       <p class="sf-copy">사이트 제작 © 2026 mioCatt</p>
     </div>
@@ -3535,7 +3538,7 @@ body > #site-main { flex: 1 0 auto; }
   // 화면 주소: #캐릭터-목록 · #버전-캘린더-일정 · #갤러리 · #파티-구성 · #NAPS · #연주 · #핑크퍼스 · #업데이트 · #공지 (이름의 공백은 -, 홈은 #home 이나 주소 없음).
   // 코드 안쪽에서는 예전 이름(list · calendar · gallery · party · naps · play · pinkpus · updates · notice)을 그대로 써요.
   // 예전 영문 주소(#list · #party-12 · #play-3 …)도 그대로 열리고, 열리면 주소창은 한국어로 바로잡혀요.
-  var RT_NAME = { list: '캐릭터-목록', calendar: '버전-캘린더-일정', gallery: '갤러리', party: '파티-구성', partyhub: '파티-편성', gori: '궤도너머-침묵의고리', jansang: '과거의-잔상', naps: 'NAPS', play: '연주', pinkpus: '핑크퍼스', updates: '업데이트', notice: '공지' };
+  var RT_NAME = { list: '캐릭터-목록', calendar: '버전-캘린더-일정', gallery: '갤러리', party: '파티-구성', partyhub: '파티-편성', gori: '궤도너머-침묵의고리', jansang: '과거의-잔상', utilhub: '유틸리티', naps: 'NAPS', play: '연주', pinkpus: '핑크퍼스', updates: '업데이트', notice: '공지' };
   var RT_SUB = { party: 1, gori: 1, jansang: 1, play: 1, pinkpus: 1, updates: 1, notice: 1 };   // 끝에 -<글 번호>(업데이트는 -1-6 처럼 버전)를 붙여 그 글로 바로 갈 수 있는 화면
   function rtDecode(h) { var s = String(h == null ? '' : h).replace(/^#/, ''); try { s = decodeURIComponent(s); } catch (e) {} return s.normalize('NFC'); }
   // 주소(#…)를 안쪽 이름으로: '#버전-캘린더-일정' → 'calendar', '#파티-구성-12' → 'party-12', '#연주-3' → 'play-3'. 화면 이름이 아니면 풀어 쓴 글자 그대로(예: 캐릭터 이름·예전 영문 주소).
@@ -3547,7 +3550,7 @@ body > #site-main { flex: 1 0 auto; }
   // 안쪽 이름 → 주소: rtHash('calendar') = '#버전-캘린더-일정', rtHash('party', 'abc') = '#파티-구성-abc'
   function rtHash(name, id) { return '#' + (RT_NAME[name] || name) + (id ? '-' + id : ''); }
   // 안쪽 이름 주소('list' · 'party-12')를 한국어 주소로. 화면 주소가 아니면 ''.
-  function rtOuter(inner) { var m = /^(list|calendar|gallery|party|partyhub|gori|jansang|naps|play|pinkpus|updates|notice)(?:-(.+))?$/.exec(String(inner == null ? '' : inner)); return !m || (m[2] && !RT_SUB[m[1]]) ? '' : rtHash(m[1], m[2] || ''); }
+  function rtOuter(inner) { var m = /^(list|calendar|gallery|party|partyhub|gori|jansang|utilhub|naps|play|pinkpus|updates|notice)(?:-(.+))?$/.exec(String(inner == null ? '' : inner)); return !m || (m[2] && !RT_SUB[m[1]]) ? '' : rtHash(m[1], m[2] || ''); }
   // 캐릭터 상세 주소: #<한국어 이름> (예: #잔홍 · 이름에 공백이 있으면 -로 이어요: #아카네-린).
   // 예전 주소(#character-p23 · #character-잔홍)와 번호(#p23)·영문 이름(#Zankou)도 그대로 열리고, 열리면 주소창은 #잔홍 으로 바로잡혀요.
   // 다른 화면 주소(#캐릭터-목록 · #갤러리 · #파티-구성-12 · 예전 #list · #calendar …)와 플랫폼이 쓰는 주소(#settings · #comment-… 등)는 캐릭터 이름으로 보지 않아요.
@@ -8670,7 +8673,7 @@ window.NTE_MAP = {
   // 지금 상세 화면에 그려 둔 캐릭터(데이터가 갱신돼도 같으면 모달·재생 위치·입력을 건드리지 않기 위한 표시)
   var DET = { id: '', key: '', sig: '' };
   function detSig(c) { try { return JSON.stringify(c); } catch (e) { return String(Math.random()); } }
-  var TITLES = { list: '캐릭터 목록', calendar: '캘린더', gallery: '갤러리', party: '파티 구성', partyhub: '파티 편성', gori: '궤도 너머 - 침묵의 고리', jansang: '과거의 잔상', naps: 'NAPS', play: '연주', pinkpus: '핑크퍼스', updates: '업데이트', notice: '공지' };
+  var TITLES = { list: '캐릭터 목록', calendar: '캘린더', gallery: '갤러리', party: '파티 구성', partyhub: '파티 편성', gori: '궤도 너머 - 침묵의 고리', jansang: '과거의 잔상', utilhub: '유틸리티', naps: 'NAPS', play: '연주', pinkpus: '핑크퍼스', updates: '업데이트', notice: '공지' };
   // route: 주소가 바뀌었을 때(hashchange·직접 호출). dataOnly: 카탈로그가 갱신됐을 때 — 주소는 그대로라서 보던 모달·전환·펼친 분류를 닫지 않고,
   // 상세는 보던 캐릭터가 실제로 바뀌었을 때만 다시 그려요
   function route(noScroll, dataOnly) {
@@ -8689,12 +8692,13 @@ window.NTE_MAP = {
     var pm = /^party-([A-Za-z0-9_-]{1,40})$/.exec(h), gal = (h === 'gallery'), pty = (h === 'party') || !!pm;   // #파티-구성-<글 번호>(예전 #party-<글 번호>): 파티 게시판에서 그 글로 바로 이동(새 탭·새로고침·뒤로 가기에서도 같은 글)
     PT.focus = pm ? pm[1] : ''; if (!pm) PT.fdone = '';
     var ph = (h === 'partyhub');   // 파티 편성: 파티 구성 · 궤도 너머(침묵의 고리) · 과거의 잔상 중 고르는 들머리 화면
+    var uh = (h === 'utilhub');   // 유틸리티: NAPS · 연주 · 핑크퍼스 중 고르는 들머리 화면
     var nps = (h === 'naps');   // NAPS: 게임 속 지도(features/map/map.js)
     var bdm = /^(play|pinkpus|gori|jansang)(?:-([A-Za-z0-9_-]{1,40}))?$/.exec(h), bdk = bdm ? bdm[1] : '';   // 유틸리티·파티 편성 게시판: #연주 · #핑크퍼스 · #궤도너머-침묵의고리 · #과거의-잔상 (끝에 -<글 번호>를 붙이면 그 글로 바로 이동)
     bdFocus(bdk, bdm && bdm[2] || '');
     var um = /^(updates|notice)(?:-([A-Za-z0-9_-]{1,40}))?$/.exec(h), ubd = um ? um[1] : '';   // #업데이트(-1-6 = 그 버전) · #공지(-9 = 그 공지)
-    $('list-view').hidden = !!m || cal || gal || pty || nps || !!bdk || !!ubd || ph;
-    $('party-view').hidden = !pty; $('naps-view').hidden = !nps; $('partyhub-view').hidden = !ph;
+    $('list-view').hidden = !!m || cal || gal || pty || nps || !!bdk || !!ubd || ph || uh;
+    $('party-view').hidden = !pty; $('naps-view').hidden = !nps; $('partyhub-view').hidden = !ph; $('utilhub-view').hidden = !uh;
     $('play-view').hidden = bdk !== 'play'; $('pinkpus-view').hidden = bdk !== 'pinkpus';
     $('gori-view').hidden = bdk !== 'gori'; $('jansang-view').hidden = bdk !== 'jansang';
     $('updates-view').hidden = ubd !== 'updates'; $('notice-view').hidden = ubd !== 'notice';
@@ -8721,7 +8725,7 @@ window.NTE_MAP = {
     if (!(dataOnly && (!m || keep))) { closeVideo(true); mediaUpdate(c); themeUpdate(c); }   // 데이터 갱신 때 상세가 아닌 화면(갤러리 등)의 모달은 닫지 않음
     if (!m) { DET.id = ''; DET.key = ''; DET.sig = ''; }
     try { document.title = (m ? (c && c.name ? c.name : '캐릭터') : home ? '' : (TITLES[pm ? 'party' : bdk || ubd || h] || TITLES.list)) + (m || !home ? ' · ' : '') + 'NTE World'; } catch (e) {}
-    if (!noScroll && !dataOnly && (m || home || cal || gal || pty || nps || bdk || ph || h === 'list' || (ubd === 'updates' || (ubd === 'notice' && !um[2])))) window.scrollTo(0, 0);
+    if (!noScroll && !dataOnly && (m || home || cal || gal || pty || nps || bdk || ph || uh || h === 'list' || (ubd === 'updates' || (ubd === 'notice' && !um[2])))) window.scrollTo(0, 0);
   }
   // 캐릭터 상세 주소로 바로 들어와도 뒤로가기를 누르면 캐릭터 목록으로 가도록, 기록에 목록을 한 칸 끼워 둡니다.
   try {
