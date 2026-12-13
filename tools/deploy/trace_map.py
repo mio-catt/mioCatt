@@ -2,7 +2,7 @@
 """지도 비트맵(webp·png)을 벡터(SVG)로 바꿔요 — 확대해도 깨지지 않는 NAPS 지도용.
 
   python3 tools/deploy/trace_map.py content/map/source/main-1024.webp --embed main
-  python3 tools/deploy/trace_map.py <입력 그림> <출력 .svg> [--thresholds …] [--tol 0.3] [--bright 1.5] [--size 4096] [--blur 0.5] [--sharpen 2.5] [--min-area 1.0]
+  python3 tools/deploy/trace_map.py <입력 그림> <출력 .svg> [--thresholds …] [--tol 0.3] [--bright 1.5] [--size 4096] [--blur 0.6] [--sharpen 3] [--denoise 3] [--csmooth 1.5] [--min-area 1.0]
 
   --embed <지도 id> : 만든 SVG 를 apps/web/src/shared/assets/map-art.js 에 그 id 의 그림으로 넣어요(다른 지도 그림은 그대로 둬요). 출력 .svg 는 안 줘도 돼요.
 
@@ -19,7 +19,7 @@ import sys
 
 import numpy as np
 from PIL import Image
-from scipy.ndimage import gaussian_filter, maximum_filter, minimum_filter
+from scipy.ndimage import gaussian_filter, gaussian_filter1d, maximum_filter, median_filter, minimum_filter
 from skimage.measure import find_contours, approximate_polygon
 
 
@@ -112,11 +112,17 @@ def area(p):
     return 0.5 * abs(np.dot(x, np.roll(y, -1)) - np.dot(y, np.roll(x, -1)))
 
 
-def trace(path_in, levels=10, tol=0.3, bright=1.5, size=4096, blur=0.7, min_area=1.2, corner=48.0, thresholds=None, blur_low=1.0, soft_below=14.0, tol_soft=0.55, sharpen=0.0, feather=0.0):
+def trace(path_in, levels=10, tol=0.3, bright=1.5, size=4096, blur=0.7, min_area=1.2, corner=48.0, thresholds=None, blur_low=1.0, soft_below=14.0, tol_soft=0.55, sharpen=0.0, feather=0.0, denoise=0.0, median=0, csmooth=0.0, denoise_from=22.0, hi_gain=0.0):
     im = Image.open(path_in).convert('RGB')
     rgb = np.asarray(im).astype(float)
     h, w = rgb.shape[:2]
     gray = rgb.mean(axis=2)
+    gray_raw = gray
+    if denoise > 0:   # JPEG 잡티(8×8 블록 얼룩)가 건물 안의 얼룩 무늬로 따라오지 않게, 가장자리는 지키는 잡티 제거
+        import cv2
+        gray = cv2.fastNlMeansDenoising(np.clip(gray.round(), 0, 255).astype(np.uint8), None, denoise, 5, 21).astype(float)
+    if median > 1:
+        gray = median_filter(gray, size=int(median), mode='nearest')
     hist = np.bincount(np.clip(gray.round().astype(int), 0, 255).ravel(), minlength=256)
     vals = np.arange(256)[hist > 0]
     if thresholds:
@@ -126,19 +132,24 @@ def trace(path_in, levels=10, tol=0.3, bright=1.5, size=4096, blur=0.7, min_area
         cent = kmeans_1d(vals, hist[hist > 0], levels)
         thr = (cent[:-1] + cent[1:]) / 2.0
     # 단계별 색: 그 단계에 속한 픽셀의 평균 색
-    band = np.digitize(gray, thr)
+    band = np.digitize(gray_raw, thr)   # 잡티 제거 전 밝기로 나눠야 길(얇고 밝은 선)의 진짜 밝기가 색에 담겨요
     colors = []
     for j in range(len(cent)):
         m = band == j
         colors.append(rgb[m].mean(axis=0) if m.any() else np.array([cent[j]] * 3))
+    # 얇고 밝은 길은 흐림·잡티 제거에서 꼭대기가 깎여 원본보다 어두워져요 → 밝은 단계(40 → 78)일수록 색을 hi_gain 비율까지 올려 맞춰요
+    for j in range(1, len(cent)):
+        colors[j] = np.clip(colors[j] * (1.0 + hi_gain * float(np.clip((thr[j - 1] - 40.0) / 38.0, 0, 1))), 0, 255 / max(bright, 1e-9))
     pad = 3
-    sgray = steepen(gray, sharpen) if sharpen else gray
-    def padded(sig):
-        g = np.pad(gaussian_filter(sgray, sig), pad, mode='edge')
+    sg = lambda a: steepen(a, sharpen) if sharpen else a
+    sgray, sgray_raw = sg(gray), sg(gray_raw)
+    def padded(sig, src):
+        g = np.pad(gaussian_filter(src, sig), pad, mode='edge')
         g[:pad, :] = g[-pad:, :] = cent[0]   # 그림 밖은 가장 어두운 단계로 둬서 윤곽이 닫혀요
         g[:, :pad] = g[:, -pad:] = cent[0]
         return g
-    g_fine, g_soft = padded(blur), padded(blur_low)
+    # 잡티 제거본은 건물·길 단계(denoise_from 이상)에만 써요 — 아주 흐린 지형선·건물 윤곽(그 아래 단계)은 잡티 제거가 지워 버려서 원래 밝기로 따요
+    g_fine, g_fine_raw, g_soft = padded(blur, sgray), padded(blur, sgray_raw), padded(blur_low, sgray_raw)
     k = 10   # 좌표를 10 배 해서 정수로 적어요(0.1 픽셀 단위) — 글자 수가 크게 줄어요
     hexc = lambda c: '#%02x%02x%02x' % tuple(int(min(255, round(x * bright))) for x in c)
     parts = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" shape-rendering="geometricPrecision">' % (w * k, h * k, size, round(size * h / w)),
@@ -147,9 +158,11 @@ def trace(path_in, levels=10, tol=0.3, bright=1.5, size=4096, blur=0.7, min_area
     for j in range(1, len(cent)):
         soft = thr[j - 1] < soft_below   # 어두운 바다·땅 빛번짐은 흐림을 더 줘서 윤곽이 울퉁불퉁하지 않게
         d = []
-        for c in find_contours(g_soft if soft else g_fine, thr[j - 1]):
+        for c in find_contours(g_soft if soft else (g_fine if thr[j - 1] >= denoise_from else g_fine_raw), thr[j - 1]):
             if len(c) < 4 or not np.allclose(c[0], c[-1]):
                 continue
+            if csmooth > 0 and len(c) > 12:   # 윤곽선 자체의 픽셀 단위 울퉁불퉁함을 눌러요(닫힌 곡선이라 끝을 이어서)
+                c = gaussian_filter1d(c[:-1], csmooth, axis=0, mode='wrap'); c = np.vstack([c, c[:1]])
             c = approximate_polygon(c, tol_soft if soft and len(c) > 120 else tol)[:-1]
             if len(c) < 3:
                 continue
@@ -211,15 +224,20 @@ def main(argv=None):
     ap.add_argument('--tol', type=float, default=0.3, help='윤곽 단순화 허용 오차(픽셀)')
     ap.add_argument('--bright', type=float, default=1.5, help='색을 밝게 구워 넣는 배수(1 = 원본)')
     ap.add_argument('--size', type=int, default=4096, help='SVG 가로 크기(px) — 화면에서 확대 한계를 정해요(세로는 비율대로)')
-    ap.add_argument('--blur', type=float, default=0.5, help='JPEG 잡티를 누르는 흐림(픽셀)')
+    ap.add_argument('--blur', type=float, default=0.6, help='JPEG 잡티를 누르는 흐림(픽셀)')
     ap.add_argument('--blur-low', type=float, default=1.0, help='어두운 구간(--soft-below 미만)의 흐림 — 바다·땅 경계의 빛번짐을 매끈하게')
     ap.add_argument('--soft-below', type=float, default=14.0, help='이 밝기 경계보다 어두운 쪽은 흐림 · 허용 오차를 크게')
-    ap.add_argument('--sharpen', type=float, default=2.5, help='굵은 가장자리를 또렷하게(S자 곡선 세기, 0 = 안 함, 보통 2~3)')
+    ap.add_argument('--sharpen', type=float, default=3.0, help='굵은 가장자리를 또렷하게(S자 곡선 세기, 0 = 안 함, 보통 2~3)')
     ap.add_argument('--feather', type=float, default=0.04, help='네 가장자리를 바다색으로 번지게 할 폭(그림 너비의 비율, 0 = 안 함)')
+    ap.add_argument('--denoise', type=float, default=3.0, help='잡티 제거 세기(0 = 안 함, 보통 2~5)')
+    ap.add_argument('--median', type=int, default=0, help='메디안 필터 크기(0 = 안 함, 3 이면 3×3)')
+    ap.add_argument('--csmooth', type=float, default=1.5, help='윤곽선 매끈하게(점 몇 개 폭으로 흐리기, 0 = 안 함, 보통 1~2)')
+    ap.add_argument('--denoise-from', type=float, default=22.0, help='잡티 제거본을 쓰기 시작하는 밝기 경계(그보다 어두운 흐린 선은 원래 밝기로)')
+    ap.add_argument('--hi-gain', type=float, default=0.18, help='밝은 단계(길) 색을 더 밝게 맞추는 비율(0 = 안 함)')
     ap.add_argument('--min-area', type=float, default=1.0, help='이보다 작은 얼룩은 버려요(제곱 픽셀)')
     a = ap.parse_args(argv)
     th = [float(x) for x in a.thresholds.split(',') if x.strip()]
-    svg, cent, stats = trace(a.input, a.levels, a.tol, a.bright, a.size, a.blur, a.min_area, thresholds=th or None, blur_low=a.blur_low, soft_below=a.soft_below, sharpen=a.sharpen, feather=a.feather)
+    svg, cent, stats = trace(a.input, a.levels, a.tol, a.bright, a.size, a.blur, a.min_area, thresholds=th or None, blur_low=a.blur_low, soft_below=a.soft_below, sharpen=a.sharpen, feather=a.feather, denoise=a.denoise, median=a.median, csmooth=a.csmooth, denoise_from=a.denoise_from, hi_gain=a.hi_gain)
     if not a.output and not a.embed:
         ap.error('출력 .svg 나 --embed 중 하나는 있어야 해요')
     if a.output:
