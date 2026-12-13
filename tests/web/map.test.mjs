@@ -125,14 +125,17 @@ test('자료 파일(content/map/map.js): 지도 id 가 겹치지 않고 핀 좌�
   }
 });
 
-test('그림 자료(map-art.js): 지도마다 벡터(svg)·webp 그림이에요', () => {
+test('그림 자료(map-art.js): 지도마다 svg·webp 그림이에요', () => {
   const ctx = { }; vm.createContext(ctx); vm.runInContext(ART, ctx); const a = vm.runInContext('NM_ART', ctx);
   for (const [k, v] of Object.entries(a)) assert.match(v, /^data:image\/(svg\+xml|webp);base64,[A-Za-z0-9+/=]+$/, k + ' 은 svg·webp data 주소');
-  if (/^data:image\/svg/.test(a.main || '')) {   // 벡터 지도는 스크립트·바깥 주소가 없는 순수 도형이어야 해요
+  if (/^data:image\/svg/.test(a.main || '')) {   // svg 지도는 스크립트·바깥 주소가 없어야 해요(타일 그림은 안에 박힌 data 주소만)
     const svg = Buffer.from(a.main.split(',')[1], 'base64').toString('utf8');
     assert.match(svg, /^<svg xmlns="http:\/\/www\.w3\.org\/2000\/svg" viewBox="0 0 \d+ \d+" width="\d+" height="\d+"/);
-    assert.doesNotMatch(svg, /<script|<foreignObject|<image|<use|href=|onload|@import|javascript:/i, 'svg 안에 도형 말고는 없어요');
-    assert.ok((svg.match(/<path /g) || []).length >= 10, '단계별 윤곽 path');
+    assert.doesNotMatch(svg, /<script|<foreignObject|<use|onload|@import|javascript:/i, 'svg 안에 스크립트·바깥 참조가 없어요');
+    const hrefs = [...svg.matchAll(/(?:xlink:)?href="([^"]*)"/g)].map(m => m[1]);
+    for (const h of hrefs) assert.match(h, /^data:image\/(jpeg|webp|png);base64,[A-Za-z0-9+/=]+$/, '그림 주소는 안에 박힌 data 주소만 써요');
+    assert.equal(hrefs.length, (svg.match(/<image /g) || []).length, '<image> 마다 그림 주소 하나');
+    assert.ok((svg.match(/<(?:path|image|rect) /g) || []).length >= 10, '도형·타일 그림이 충분히 있어요');
     for (const m of svg.matchAll(/url\(#([A-Za-z0-9_-]+)\)/g)) assert.ok(svg.includes('id="' + m[1] + '"'), 'svg 안 참조 #' + m[1] + ' 가 정의돼 있어요');   // 가장자리 번짐·조각 가림막
   }
   const { win } = load();
