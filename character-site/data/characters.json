@@ -35370,6 +35370,35 @@
       "source": "민트용 이환 가이드 「한 눈에 보는 모든 캐릭터 육성(1.5)」 (silly1034, 2026-12-01 수정) 기준"
     },
     "element": "암",
+    "hangout": {
+      "memories": [
+        {
+          "text": "한밤중의 편의점 안, 핏기 없는 손님이 스르르 들어와 보통 사람은 먹을 수 없는「음식」을 산다. 저건... Exe의 기계손?",
+          "title": "오늘 저녁엔 뭐 먹지"
+        },
+        {
+          "text": "길가에서 누군가 부르는 소리가 들린다. 그쪽을 확인하자 눈에 들어온 것은... 청소 로봇?",
+          "title": "의문을 쫓아서"
+        }
+      ],
+      "missions": [
+        {
+          "extra": "인연 Lv.3",
+          "text": "",
+          "title": "서버 log: 네트워크 공간"
+        },
+        {
+          "extra": "인연 Lv.4",
+          "text": "",
+          "title": "서버 log: 반복 업무의 의미"
+        },
+        {
+          "extra": "인연 Lv.5",
+          "text": "",
+          "title": "서버 log: 결과론의 세계"
+        }
+      ]
+    },
     "image": "/_blob/78eea0f183670820fc4b03b44f47e6a0",
     "imageFile": "NTE_img_CharacterArt_Exe.webp",
     "name": "Exe",
