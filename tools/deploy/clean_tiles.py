@@ -84,11 +84,15 @@ def clean_tile(tiles, z, x, y, quality=QUALITY):
 
 
 def load_tiles(tile_dir):
+    """바로 안이나, 한 단계 하위 폴더(이름은 안 봄 — 예: tile_dir/6/6_1_2.jpg)까지 봐요."""
     out = {}
-    for name in sorted(os.listdir(tile_dir)):
-        m = TILE_RE.match(name)
-        if m:
-            out[tuple(int(v) for v in m.groups())] = os.path.join(tile_dir, name)
+    for root, dirs, files in os.walk(tile_dir):
+        if os.path.relpath(root, tile_dir) != '.':
+            dirs[:] = []   # 그보다 더 깊은 폴더는 안 봐요
+        for name in sorted(files):
+            m = TILE_RE.match(name)
+            if m:
+                out[tuple(int(v) for v in m.groups())] = os.path.join(root, name)
     return out
 
 
