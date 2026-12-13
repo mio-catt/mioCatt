@@ -1,4 +1,4 @@
-// 상단 메뉴 · 사이트맵의 짜임새: NAPS 는 「유틸리티」 안에, 파티 구성·침묵의 고리·과거의 잔상은 「파티 편성」 안에 있고, 사이트맵이 모든 화면을 빠짐없이 가리켜요.
+// 상단 메뉴 · 사이트맵의 짜임새: NAPS 는 「유틸리티」 안에 있고, 파티 편성은 상단 메뉴에서 바로 눌러 들어가는 바로가기(선택 화면)이고, 사이트맵이 모든 화면을 빠짐없이 가리켜요.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -16,11 +16,10 @@ const block = (html, open) => {
 };
 const hrefs = s => [...s.matchAll(/href="(#[^"]+)"/g)].map(m => m[1]);
 
-test('파티 편성·NAPS 는 상단 메뉴 바로 밑이 아니라 각각의 드롭다운 메뉴 안에 있어요', () => {
+test('파티 편성은 상단 메뉴에서 바로 눌리는 바로가기이고, NAPS 는 상단 메뉴 바로 밑이 아니라 유틸리티 드롭다운 메뉴 안에 있어요', () => {
   const nav = header.slice(header.indexOf('<nav'), header.indexOf('</nav>'));
   const topLevel = nav.replace(/<div class="has-menu">[\s\S]*?<\/div>/g, '');
-  assert.deepEqual(hrefs(topLevel), ['#캐릭터-목록', '#버전-캘린더-일정', '#업데이트', '#갤러리', '#공지'], '드롭다운을 뺀 바로 가기');
-  assert.deepEqual(hrefs(block(header, 'id="partyhub-menu"')), ['#파티-구성', '#궤도너머-침묵의고리', '#과거의-잔상']);
+  assert.deepEqual(hrefs(topLevel), ['#캐릭터-목록', '#버전-캘린더-일정', '#업데이트', '#갤러리', '#파티-편성', '#공지'], '드롭다운을 뺀 바로 가기');
   assert.deepEqual(hrefs(block(header, 'id="utility-menu"')), ['#NAPS', '#연주', '#핑크퍼스']);
 });
 
