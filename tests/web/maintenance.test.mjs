@@ -3,6 +3,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
+import { createHash } from 'node:crypto';
 
 const rd = p => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -121,4 +122,92 @@ test('배선: 설정·로직이 updates.js 보다 먼저 올라가고, 화면·�
   assert.ok(css.includes('html.mt-on') && css.includes('.mt-screen') && css.includes('.mt-bar') && css.includes('.mt-art'));
   assert.ok(js.includes('MT_ART') && js.includes('class="mt-art"') && js.includes('alt=""'), '점검 화면에 마스코트(꾸밈 그림이라 alt 비움)');
   assert.ok(!/https?:\/\//.test(js + css), '바깥 주소 없음');
+});
+
+// ---- 관리자(나만): 미리보기·점검 화면 끄기·시각 바꿔 보기는 관리자만. 다른 방문자는 실제 점검 시간에만 점검 화면·알림 ----
+function loadAdm({ search = '', store = {}, session = {}, claude, hash } = {}) {
+  const win = {}, ls = { ...store }, ss = { ...session };
+  const mk = o => ({ getItem: k => (k in o ? o[k] : null), setItem: (k, v) => { o[k] = String(v); }, removeItem: k => { delete o[k]; } });
+  if (claude) win.claude = claude;
+  const ctx = { window: win, location: { search }, localStorage: mk(ls), sessionStorage: mk(ss), Date, Math, String, Array, RegExp, isNaN, decodeURIComponent, esc };
+  vm.createContext(ctx);
+  vm.runInContext(rd('content/maintenance/schedule.js'), ctx);
+  if (hash !== undefined) win.NTE_MAINT.adminHash = hash;
+  vm.runInContext(rd('apps/web/src/features/maintenance/maint.js'), ctx);
+  return { win, T: win.MT_TEST, API: win.NTE_MAINT_API, ls, ss };
+}
+const hashOf = k => createHash('sha256').update('nte-mt:' + k).digest('hex');
+const tick = () => new Promise(r => setTimeout(r, 0));
+const REAL = w(2027, 1, 10, 4, 30), TAG = hashOf('NTE-TEST').slice(0, 16);
+
+test('열쇠 확인용 SHA-256 은 node crypto 와 같은 값을 내요(빈 글자·한글·블록 경계 길이)', () => {
+  const { T } = load();
+  for (const t of ['', 'abc', 'nte-mt:ABCD', '관리자 열쇠', 'a'.repeat(55), 'a'.repeat(56), 'a'.repeat(63), 'a'.repeat(64), 'a'.repeat(65), 'x'.repeat(300), '가'.repeat(40)])
+    assert.equal(T.sha256(t), createHash('sha256').update(t).digest('hex'), JSON.stringify(t).slice(0, 30));
+});
+
+test('열쇠: 해시만 설정에 있고, 하이픈·공백·소문자는 무시하며, 틀리거나 비면 안 열려요', () => {
+  const C = load().C;
+  assert.match(C.adminHash, /^[0-9a-f]{64}$/, '설정엔 열쇠의 해시만');
+  const { T } = loadAdm({ hash: hashOf('ABCDEFGHJKMNPQRS') });
+  for (const ok of ['ABCD-EFGH-JKMN-PQRS', 'abcd efgh jkmn pqrs', ' abcdefghjkmnpqrs ']) assert.equal(T.keyOk(ok), true, ok);
+  for (const bad of ['', '   ', 'ABCD-EFGH-JKMN-PQRT', 'ABCD-EFGH-JKMN', null, undefined, 'nte-mt:ABCDEFGHJKMNPQRS']) assert.equal(T.keyOk(bad), false, String(bad));
+  assert.equal(loadAdm({ hash: '' }).T.keyOk('ABCD-EFGH-JKMN-PQRS'), false, '해시가 없으면 열쇠로는 못 열어요');
+});
+
+test('방문자(관리자 아님): 주소에 ?maint= · ?mnow= 를 붙여도 소용없고 실제 시계를 써요', () => {
+  const { T, API } = loadAdm({ search: '?maint=preview&mnow=2027-01-10T04:30' });
+  assert.equal(API.admin(), false); assert.equal(T.opt('maint'), ''); assert.equal(T.opt('mnow'), '');
+  const t = API.clock(), real = Date.now() + 9 * 3600000;
+  assert.ok(Math.abs(t - real) < 5000, '가짜 시각이 먹히지 않아요');
+  for (const q of ['?maint=off', '?maint=alert', '?mnow=2030-01-01']) assert.equal(loadAdm({ search: q }).T.opt(q.slice(1).split('=')[0]), '', q);
+  assert.equal(loadAdm({ search: '?maint=preview', store: { 'nte-mt-adm': '1' } }).API.admin(), false, '엉뚱한 표식(\'1\')은 관리자가 아니에요');
+});
+
+test('관리자(열쇠로 연 브라우저): 주소의 ?maint= · ?mnow= 가 먹히고, 패널에서 고른 값이 주소보다 앞서고, 해제하면 바로 잠겨요', () => {
+  const { T, API, ls } = loadAdm({ search: '?maint=preview&mnow=2027-01-10T04:30', hash: hashOf('NTE-TEST'), store: { 'nte-mt-adm': TAG } });
+  assert.equal(API.admin(), true); assert.equal(T.opt('maint'), 'preview'); assert.equal(API.clock(), REAL);
+  T.setO('maint', 'none'); T.setO('mnow', 'none');
+  assert.equal(T.opt('maint'), 'none', '패널의 「실제 시간대로」가 주소보다 앞서요'); assert.ok(Math.abs(API.clock() - (Date.now() + 9 * 3600000)) < 5000);
+  T.setO('mnow', '2027-02-14T03:30'); assert.equal(API.clock(), w(2027, 2, 14, 3, 30)); T.setO('mnow', '2027-02-14'); assert.equal(API.clock(), w(2027, 2, 14));
+  const re = loadAdm({ search: '?maint=preview', hash: hashOf('NTE-TEST'), store: { 'nte-mt-adm': TAG }, session: { 'nte-mt-adm-maint': 'off', 'nte-mt-adm-mnow': '2027-02-14T03:30' } });
+  assert.equal(re.T.opt('maint'), 'preview', '주소로 새로 준 값이 이 탭에서 전에 고른 값보다 앞서요'); assert.equal(re.T.opt('mnow'), '2027-02-14T03:30', '주소에 없으면 전에 고른 값(새로고침해도 유지)');
+  re.T.setO('maint', 'alert'); assert.equal(re.T.opt('maint'), 'alert', '패널에서 방금 고른 값이 주소보다 앞서요'); assert.equal(re.ss['nte-mt-adm-maint'], 'alert');
+  T.lock(); assert.equal(API.admin(), false); assert.equal(ls['nte-mt-adm'], undefined); assert.equal(T.opt('maint'), ''); assert.ok(Math.abs(API.clock() - (Date.now() + 9 * 3600000)) < 5000);
+});
+
+test('열쇠를 넣어 열면(unlock) 이 브라우저에 표식이 남고, 저장소를 못 써도 이 페이지 동안은 열려 있어요', () => {
+  const a = loadAdm({ search: '?maint=preview', hash: hashOf('NTE-TEST') }); assert.equal(a.API.admin(), false);
+  a.T.unlock(); assert.equal(a.API.admin(), true); assert.equal(a.ls['nte-mt-adm'], TAG); assert.equal(a.T.opt('maint'), 'preview');
+  const same = loadAdm({ search: '?maint=alert', hash: hashOf('NTE-TEST'), store: a.ls }); assert.equal(same.API.admin(), true, '같은 열쇠면 다음에 와도 열려 있어요');
+  const rot = loadAdm({ search: '?maint=alert', hash: hashOf('NTE-NEW'), store: a.ls }); assert.equal(rot.API.admin(), false, '열쇠(해시)를 바꾸면 예전에 열어 둔 브라우저도 잠겨요');
+  // 저장소가 막힌 브라우저를 흉내: getItem/setItem/removeItem 이 던져요
+  const ctx = vm.createContext({ window: {}, location: { search: '?maint=alert' }, localStorage: { getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); }, removeItem() { throw new Error('blocked'); } }, sessionStorage: { getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); }, removeItem() { throw new Error('blocked'); } }, Date, Math, String, Array, RegExp, isNaN, decodeURIComponent });
+  vm.runInContext(rd('content/maintenance/schedule.js'), ctx); vm.runInContext(rd('apps/web/src/features/maintenance/maint.js'), ctx);
+  const T = ctx.window.MT_TEST; assert.equal(T.isAdmin(), false); assert.equal(T.opt('maint'), '');
+  T.unlock(); assert.equal(T.isAdmin(), true); assert.equal(T.opt('maint'), 'alert'); T.setO('maint', 'off'); assert.equal(T.opt('maint'), 'off', '세션 저장소가 막혀도 메모리에 담겨요');
+  T.lock(); assert.equal(T.isAdmin(), false);
+});
+
+test('아티팩트 소유자는 관리자로 열리고, 소유자가 아니거나 확인이 안 되면 열리지 않아요(실패해도 조용히)', async () => {
+  const claude = r => ({ use: name => name === 'user' ? (r instanceof Error ? Promise.reject(r) : Promise.resolve(r)) : Promise.resolve(null) });
+  const own = loadAdm({ search: '?maint=preview', claude: claude({ isOwner: () => Promise.resolve(true) }) });
+  assert.equal(own.API.admin(), false, '확인이 오기 전엔 방문자와 같아요'); await tick(); await tick();
+  assert.equal(own.API.admin(), true); assert.equal(own.T.opt('maint'), 'preview');
+  for (const r of [{ isOwner: () => Promise.resolve(false) }, { isOwner: () => Promise.resolve('true') }, {}, null, new Error('x'), { isOwner: () => Promise.reject(new Error('y')) }]) {
+    const v = loadAdm({ search: '?maint=preview&mnow=2027-01-10T04:30', claude: claude(r) }); await tick(); await tick(); await tick();
+    assert.equal(v.API.admin(), false, String(r)); assert.equal(v.T.opt('maint'), ''); assert.ok(Math.abs(v.API.clock() - (Date.now() + 9 * 3600000)) < 5000);
+  }
+  const bare = loadAdm({ claude: { use: () => { throw new Error('sync'); } } }); assert.equal(bare.API.admin(), false);
+});
+
+test('실제 점검 시간엔 누구에게나 점검 화면이 떠요(관리자 값과 무관) · 주소 값은 opt() 로만 읽어요', () => {
+  const { T } = loadAdm({ search: '?maint=off&mnow=2020-01-01T00:00' });
+  assert.equal(T.state(REAL).k, 'on', '방문자가 ?maint=off 를 붙여도 점검 시간엔 점검 중');
+  assert.equal(T.state(w(2027, 1, 10, 2, 30)).k, 'alert'); assert.equal(T.state(w(2027, 1, 10, 7, 30)).k, 'none');
+  const js = rd('apps/web/src/features/maintenance/maint.js');
+  assert.ok(!/qs\('(maint|mnow)'\)/.test(js), 'qs(maint)·qs(mnow) 를 바로 읽으면 방문자에게도 먹혀요');
+  assert.ok(js.includes("opt('maint')") && js.includes("opt('mnow')"));
+  assert.ok(js.includes('isOwner') && js.includes('adminHash') && js.includes("'nte-mt-adm'"));
+  assert.ok(!/[0-9a-f]{64}/.test(js + rd('apps/web/src/features/maintenance/maint.css')), '해시는 설정 파일에만');
 });

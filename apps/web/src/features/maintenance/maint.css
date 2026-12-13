@@ -1,6 +1,6 @@
-/* 정기 점검: 「점검 중」 화면(#mt-screen) · 점검 전 알림(#mt-bar). 동작은 maint.js */
+/* 정기 점검: 「점검 중」 화면(#mt-screen) · 점검 전 알림(#mt-bar) · 관리자만 보이는 「점검 관리」 패널(#mt-adm)과 열쇠 입력창(#mt-key). 동작은 maint.js */
 html.mt-on { overflow: hidden; }
-html.mt-on body > *:not(#mt-screen):not(#mt-bar):not(script):not(style) { visibility: hidden !important; }
+html.mt-on body > *:not(#mt-screen):not(#mt-bar):not(#mt-adm):not(#mt-key):not(script):not(style) { visibility: hidden !important; }
 .mt-screen { position: fixed; inset: 0; z-index: 100000; display: flex; overflow-y: auto; box-sizing: border-box; text-align: center; color: var(--ink);
   padding: max(20px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(20px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
   background: radial-gradient(ellipse 80% 60% at 50% 0%, color-mix(in srgb, var(--accent) 20%, var(--bg)), var(--bg) 70%); }
@@ -34,6 +34,33 @@ html.mt-on body > *:not(#mt-screen):not(#mt-bar):not(script):not(style) { visibi
 .mt-bar-on { flex: none; font-size: .72rem; font-weight: 700; color: var(--muted); white-space: nowrap; }
 .mt-bar-x { flex: none; font: inherit; font-size: .9rem; line-height: 1; padding: 5px 7px; border: 0; border-radius: 8px; cursor: pointer; color: var(--muted); background: transparent; }
 .mt-bar-x:hover, .mt-bar-x:focus-visible { color: var(--ink); background: var(--surface2); }
+/* 관리자(나)만 보여요: 왼쪽 아래 「점검 관리」 패널 · 주소 뒤 ?admin 으로 여는 열쇠 입력창. 점검 화면(z-index 100000)보다 위에 떠서 점검 화면 위에서도 쓸 수 있어요 */
+.mt-adm { position: fixed; z-index: 100010; left: max(10px, env(safe-area-inset-left, 0px)); bottom: calc(max(10px, env(safe-area-inset-bottom, 0px)) + var(--mt-bar-h, 0px)); display: flex; flex-direction: column-reverse; align-items: flex-start; gap: 8px; font-size: .84rem; color: var(--ink); }
+body.has-player .mt-adm { bottom: calc(58px + env(safe-area-inset-bottom, 0px) + var(--mt-bar-h, 0px)); }
+.mt-adm[hidden], .mt-adm-c[hidden], .mt-key[hidden] { display: none; }
+.mt-adm-b { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-size: .76rem; font-weight: 800; padding: 6px 11px; border-radius: 999px; cursor: pointer; color: var(--muted); background: color-mix(in srgb, var(--surface) 92%, transparent); border: 1px solid var(--line); box-shadow: 0 4px 16px rgba(0, 0, 0, .35); opacity: .8; }
+.mt-adm-b:hover, .mt-adm-b:focus-visible, .mt-adm-b[aria-expanded="true"] { opacity: 1; color: var(--accent); border-color: var(--accent); }
+.mt-adm-c, .mt-key-c { box-sizing: border-box; width: min(330px, calc(100vw - 20px)); padding: 14px; border-radius: 14px; background: var(--surface); border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--line)); box-shadow: 0 12px 38px rgba(0, 0, 0, .5); }
+.mt-adm-h { margin: 0 0 6px; font-size: .92rem; font-weight: 800; }
+.mt-adm-h small { margin-left: 4px; font-size: .72rem; font-weight: 700; color: var(--muted); }
+.mt-adm-st { margin: 0 0 10px; font-size: .8rem; font-weight: 700; line-height: 1.5; color: var(--accent); word-break: keep-all; }
+.mt-adm-g { display: grid; gap: 6px; }
+.mt-adm-l { display: block; margin: 12px 0 0; font-size: .78rem; font-weight: 800; }
+.mt-adm-l small { font-weight: 600; color: var(--muted); }
+.mt-adm-r { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; }
+.mt-adm-f { justify-content: space-between; margin-top: 12px; }
+.mt-adm-f small { color: var(--muted); font-size: .74rem; }
+.mt-adm-n { margin: 10px 0 0; font-size: .74rem; line-height: 1.5; color: var(--muted); word-break: keep-all; }
+.mt-adm-g button, .mt-adm-r button { font: inherit; font-size: .78rem; font-weight: 800; padding: 6px 12px; border-radius: 10px; cursor: pointer; text-align: left; color: var(--ink); background: var(--surface2); border: 1px solid var(--line); }
+.mt-adm-r button { text-align: center; }
+.mt-adm-g button.on { color: var(--bg); background: var(--accent); border-color: var(--accent); }
+.mt-adm-g button:hover, .mt-adm-g button:focus-visible, .mt-adm-r button:hover, .mt-adm-r button:focus-visible { border-color: var(--accent); outline: none; }
+.mt-adm-g button.on:hover, .mt-adm-g button.on:focus-visible { filter: brightness(1.1); }
+.mt-adm-r input, .mt-key-c input { box-sizing: border-box; flex: 1 1 150px; min-width: 0; font: inherit; font-size: .84rem; padding: 6px 9px; border-radius: 10px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); }
+.mt-key-c input { display: block; width: 100%; margin-top: 4px; letter-spacing: .08em; }
+.mt-adm-r input:focus-visible, .mt-key-c input:focus-visible { outline: 2px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 1px; }
+.mt-key { position: fixed; inset: 0; z-index: 100020; display: grid; place-items: center; padding: 16px; background: rgba(2, 5, 12, .72); }
+.mt-key-m { min-height: 1.3em; margin: 6px 0 0; font-size: .8rem; font-weight: 700; color: #ff8a3d; }
 @media (max-height: 700px) { .mt-art { width: min(180px, 50vw); margin-bottom: 8px; } }
 @media (max-width: 520px) {
   .mt-card { padding: 24px 18px 22px; border-radius: 18px; }

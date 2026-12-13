@@ -183,6 +183,7 @@
       b.innerHTML = ntHtml(id, ntCat);
       if (want) { var el = document.getElementById('nt-' + want.id); if (el && el.scrollIntoView) { try { el.scrollIntoView({ block: 'start' }); } catch (e) {} } }
     };
+    if (typeof document !== 'undefined' && document.addEventListener) document.addEventListener('nte-maint-change', function () { if ($('nt-box') && $('nt-box').innerHTML) window.ntRender(); });   // 관리자가 점검 관리에서 시각·미리보기를 바꾸면 공지(자동 점검 글)도 다시 그려요
     if ($('nt-box')) $('nt-box').addEventListener('click', function (e) {
       var b = e.target && e.target.closest ? e.target.closest('[data-nc]') : null; if (!b) return;
       ntCat = b.getAttribute('data-nc') || ''; var box = $('nt-box'); if (box) box.innerHTML = ntHtml('', ntCat);
