@@ -5,6 +5,8 @@
 이 도구는 타일 그림을 손대지 않고(JPEG 바이트 그대로) 단계 낮은 것부터 차례로 깔아요 — 단계 2(전체 4×4칸) → 3 → 4 → 5 → 6.
 그래서 어느 자리든 **그 자리에 있는 가장 자세한 원본 타일**이 보여요(타일이 없는 칸은 한 단계 낮은 타일이 늘어나 보여요).
 
+- 칸 크기가 다른 **512px 타일**(`--tiles512` 폴더의 `z3/<가로>_<세로>.webp`, `z4/…` — 세상을 z3 은 25×25칸, z4 는 51×51칸으로 나눈 것)도 같은 방식으로 얹어요.
+  해상도(지도 한 칸당 픽셀 수)가 낮은 것부터 차례로 깔아서(… 단계 5 → 512px z3 → 단계 6 → 512px z4) 어느 자리든 가장 자세한 원본이 위에 와요.
 - 한 칸이 모두 같은 색이면(바다 · 빈 칸) 그림 대신 사각형 하나로 적어서 용량을 아껴요.
 - 단계 2 의 빠진 칸은 기본 그림(`--base`, 무손실 webp)에서 그대로 잘라 와요.
 - 이웃한 타일 사이에 가는 줄이 비치지 않게 오른쪽·아래로 타일 픽셀 0.6칸쯤 겹쳐 그려요(다음 타일이 위에 덮어요).
@@ -35,6 +37,10 @@ FLAT = 2             # 한 칸의 밝기 최댓값 − 최솟값이 이 이하�
 SAME = 4             # 한 가지 색 칸이 바로 아래 단계 그림의 같은 자리와 이만큼(밝기)보다 덜 다르면 그 칸은 안 깔아요(밝게 보일 때 네모 얼룩이 비치지 않게)
 SEA = '#020202'      # 그림 네 가장자리를 번지게 할 색(trace_map.py 와 같아요)
 FEATHER = 0.04
+GRID512 = {3: 25, 4: 51}   # 512px 타일 묶음: 이름(z3·z4) → 세상 한 변의 칸 수(위치를 겹쳐 맞춰 보고 확인한 값)
+PX512 = 512
+WEBP_GAIN = (0.978, 0.960, 1.018)   # 512px 타일의 색 치우침(회색 길이 살짝 초록빛)을 단계 6 jpg 와 맞추는 채널별 곱 — 겹친 자리 500만 픽셀로 맞춰 본 값. 그림 바이트는 그대로 두고 화면에서만 보정해요
+CANVAS = 1024              # 지금까지 깔린 그림을 거칠게 적어 두는 판(한 변 칸 수) — 한 가지 색 칸을 뺄지 정할 때 써요
 TILE_RE = re.compile(r'^(\d+)_(\d+)_(\d+)\.(jpe?g|png|webp)$', re.I)
 MIME = {'jpg': 'image/jpeg', 'jpeg': 'image/jpeg', 'png': 'image/png', 'webp': 'image/webp'}
 
@@ -50,6 +56,74 @@ def load_all(tile_dir):
                 if z <= MAX_LEVEL and x < 2 ** z and y < 2 ** z:
                     out[(z, x, y)] = os.path.join(tile_dir, name)
     return out
+
+
+def load_512(dir512):
+    """{(z, 가로, 세로): 파일 경로} — `<폴더>/z3/<가로>_<세로>.webp` 꼴, 범위 안이고 진짜 webp 인 것만."""
+    out = {}
+    for z, n in GRID512.items():
+        d = os.path.join(dir512 or '', 'z%d' % z)
+        if not os.path.isdir(d):
+            continue
+        for name in sorted(os.listdir(d)):
+            m = re.match(r'^(\d+)_(\d+)\.webp$', name)
+            if not m:
+                continue
+            x, y = int(m.group(1)), int(m.group(2))
+            if x >= n or y >= n:
+                continue
+            path = os.path.join(d, name)
+            with open(path, 'rb') as fh:
+                head = fh.read(12)
+            if head[:4] == b'RIFF' and head[8:12] == b'WEBP':   # 내려받다 만 "No Content" 같은 글자 파일은 건너뛰어요
+                out[(z, x, y)] = path
+    return out
+
+
+def layer_order(has512):
+    """깔 순서: [('j', 단계) | ('w', 이름)] — 한 칸(지도 한 단위)당 픽셀 수가 낮은 것부터."""
+    layers = [(TILE_PX * 2 ** z / WORLD, 'j', z) for z in range(BASE_LEVEL, MAX_LEVEL + 1)]
+    layers += [(PX512 * n / WORLD, 'w', z) for z, n in GRID512.items() if z in has512]
+    return [(k, z) for _, k, z in sorted(layers)]
+
+
+def tile512_el(z, x, y, kind, payload):
+    """512px 타일 하나의 SVG 요소(tile_el 과 같은 꼴)."""
+    tu = WORLD / GRID512[z]
+    e = OVERLAP * tu / PX512
+    f = T._f
+    if kind == 'rect':
+        return '<rect x="%s" y="%s" width="%s" height="%s" fill="%s"/>' % (f(x * tu), f(y * tu), f(tu + e), f(tu + e), payload)
+    mime, raw = payload
+    return '<image x="%s" y="%s" width="%s" height="%s" preserveAspectRatio="none" href="data:%s;base64,%s"/>' % (f(x * tu), f(y * tu), f(tu + e), f(tu + e), mime, base64.b64encode(raw).decode('ascii'))
+
+
+class Canvas:
+    """지금까지 깔린 그림을 한 칸 = 지도 10단위쯤으로 거칠게 적어 두는 판. 한 가지 색 칸이 아래 그림과 같은지 볼 때 써요."""
+
+    def __init__(self):
+        self.a = np.zeros((CANVAS, CANVAS, 3), dtype=np.float32)
+        self.k = CANVAS / WORLD
+
+    def box(self, x0, y0, size):
+        x1, y1 = int(round(x0 * self.k)), int(round(y0 * self.k))
+        x2, y2 = max(x1 + 1, int(round((x0 + size) * self.k))), max(y1 + 1, int(round((y0 + size) * self.k)))
+        return x1, y1, min(x2, CANVAS), min(y2, CANVAS)
+
+    def paint(self, x0, y0, size, im):
+        x1, y1, x2, y2 = self.box(x0, y0, size)
+        if x2 <= x1 or y2 <= y1:
+            return
+        if isinstance(im, Image.Image):
+            im = im.resize((x2 - x1, y2 - y1), Image.BOX)
+            self.a[y1:y2, x1:x2] = np.asarray(im, dtype=np.float32)
+        else:
+            self.a[y1:y2, x1:x2] = np.asarray(im, dtype=np.float32)
+
+    def look(self, x0, y0, size):
+        x1, y1, x2, y2 = self.box(x0, y0, size)
+        c = self.a[y1:y2, x1:x2].reshape(-1, 3)
+        return c.mean(axis=0), float(c.std(axis=0).max())
 
 
 def hexc(rgb):
@@ -91,21 +165,50 @@ def underlying(shown, z, x, y):
     return None, 0.0
 
 
-def build(tile_dir, base_path=''):
-    """타일 폴더 → (SVG 글자, 요약)."""
+def build(tile_dir, base_path='', dir512=''):
+    """타일 폴더(+ 512px 타일 폴더) → (SVG 글자, 요약)."""
     tiles = load_all(tile_dir)
+    t512 = load_512(dir512)
     base = None
     if base_path and os.path.exists(base_path):
         base = Image.open(base_path).convert('RGB')
-    parts, stats = [], {'rect': 0, 'img': 0, 'img_bytes': 0, 'levels': {}, 'base_crop': 0, 'skipped': 0}
+    parts = []
+    stats = {'rect': 0, 'img': 0, 'img_bytes': 0, 'levels': {}, 'base_crop': 0, 'skipped': 0, 'w512': {}, 'w512_bytes': 0}
     shown = {}   # (단계, 가로, 세로) → 지금 보이는 그림(RGB 배열, 한 가지 색이면 색 하나)
+    canvas = Canvas()
     n2 = 2 ** BASE_LEVEL
-    for z in range(BASE_LEVEL, MAX_LEVEL + 1):
+    for kind, z in layer_order({k[0] for k in t512}):
+        if kind == 'w':   # 512px 타일 묶음 — 한 묶음씩 <g filter> 로 감싸 색을 맞춰요
+            n = GRID512[z]
+            tu = WORLD / n
+            cnt = 0
+            parts.append('<g filter="url(#wfix)">')
+            for (zz, x, y) in sorted((k for k in t512 if k[0] == z), key=lambda c: (c[2], c[1])):
+                with open(t512[(zz, x, y)], 'rb') as fh:
+                    raw = fh.read()
+                im = Image.open(io.BytesIO(raw)).convert('RGB')
+                flat = classify(im)
+                if flat:
+                    under, sd = canvas.look(x * tu, y * tu, tu)
+                    if sd <= FLAT + 1 and np.abs(under - np.asarray(im, dtype=float).mean(axis=(0, 1))).max() <= SAME:
+                        stats['skipped'] += 1
+                        continue
+                    canvas.paint(x * tu, y * tu, tu, np.asarray(im, dtype=float).mean(axis=(0, 1)))
+                    parts.append(tile512_el(z, x, y, 'rect', flat)); stats['rect'] += 1
+                else:
+                    canvas.paint(x * tu, y * tu, tu, im)
+                    parts.append(tile512_el(z, x, y, 'img', ('image/webp', raw))); stats['img'] += 1
+                    stats['img_bytes'] += len(raw); stats['w512_bytes'] += len(raw)
+                cnt += 1
+            stats['w512'][z] = cnt
+            parts.append('</g>')
+            continue
         cells = []
         if z == BASE_LEVEL:
             cells = [(x, y) for y in range(n2) for x in range(n2)]
         else:
             cells = sorted({(x, y) for (zz, x, y) in tiles if zz == z}, key=lambda c: (c[1], c[0]))
+        tu = WORLD / 2 ** z
         cnt = 0
         for (x, y) in cells:
             path = tiles.get((z, x, y))
@@ -132,9 +235,11 @@ def build(tile_dir, base_path=''):
                     cnt += 1
                     continue
                 shown[(z, x, y)] = np.asarray(im, dtype=float).mean(axis=(0, 1))
+                canvas.paint(x * tu, y * tu, tu, shown[(z, x, y)])
                 parts.append(tile_el(z, x, y, 'rect', flat)); stats['rect'] += 1
             else:
                 shown[(z, x, y)] = np.asarray(im, dtype=np.uint8)
+                canvas.paint(x * tu, y * tu, tu, im)
                 if raw is None:
                     buf = io.BytesIO(); im.save(buf, 'WEBP', lossless=True, quality=100, method=6); raw = buf.getvalue()
                 parts.append(tile_el(z, x, y, 'img', (mime, raw))); stats['img'] += 1; stats['img_bytes'] += len(raw)
@@ -143,7 +248,9 @@ def build(tile_dir, base_path=''):
     fw = round(WORLD * FEATHER)
     grad = ''.join('<linearGradient id="%s" x1="%d" y1="%d" x2="%d" y2="%d"><stop offset="0" stop-color="%s"/><stop offset="1" stop-color="%s" stop-opacity="0"/></linearGradient>' % (i, *xy, SEA, SEA)
                    for i, xy in (('fl', (0, 0, 1, 0)), ('fr', (1, 0, 0, 0)), ('ft', (0, 0, 0, 1)), ('fb', (0, 1, 0, 0))))
-    feather = ('<defs>' + grad + '</defs>'
+    wfix = ('<filter id="wfix" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" x="0" y="0" width="%d" height="%d"><feColorMatrix type="matrix" values="%s"/></filter>'
+            % (WORLD, WORLD, '%s 0 0 0 0  0 %s 0 0 0  0 0 %s 0 0  0 0 0 1 0' % tuple('%g' % g for g in WEBP_GAIN))) if t512 else ''
+    feather = ('<defs>' + grad + wfix + '</defs>'
                '<rect width="%d" height="%d" fill="url(#fl)"/><rect x="%d" width="%d" height="%d" fill="url(#fr)"/><rect width="%d" height="%d" fill="url(#ft)"/><rect y="%d" width="%d" height="%d" fill="url(#fb)"/>'
                % (fw, WORLD, WORLD - fw, fw, WORLD, WORLD, fw, WORLD - fw, WORLD, fw))
     svg = ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" shape-rendering="geometricPrecision">\n' % (WORLD, WORLD, SIZE, SIZE)
@@ -155,12 +262,17 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description='지도 타일 → 원본 그대로 쌓은 SVG')
     ap.add_argument('tiles', help='타일 폴더(<단계>_<가로>_<세로>.jpg)')
     ap.add_argument('output', nargs='?', default='')
+    ap.add_argument('--tiles512', default=None, help='512px 타일 폴더(z3/·z4/ 안에 <가로>_<세로>.webp). 안 주면 타일 폴더 옆의 main-512 가 있으면 그걸 써요')
     ap.add_argument('--base', default='content/map/source/main-1024.webp', help='단계 2 의 빠진 칸을 채울 기본 그림(무손실)')
     ap.add_argument('--embed', default='', help='만든 SVG 를 map-art.js 에 이 지도 id 의 그림으로 넣어요')
     a = ap.parse_args(argv)
     if not a.output and not a.embed:
         ap.error('출력 .svg 나 --embed 중 하나는 있어야 해요')
-    svg, stats = build(a.tiles, a.base)
+    d512 = a.tiles512
+    if d512 is None:
+        cand = os.path.join(os.path.dirname(os.path.normpath(a.tiles)), os.path.basename(os.path.normpath(a.tiles)) + '-512')
+        d512 = cand if os.path.isdir(cand) else ''
+    svg, stats = build(a.tiles, a.base, d512)
     kb = len(svg.encode('utf-8')) / 1024
     if a.output:
         with open(a.output, 'w', encoding='utf-8') as f:
@@ -169,7 +281,7 @@ def main(argv=None):
     if a.embed:
         T.embed(svg, a.embed)
         print('넣음: %s [%s] (SVG %.0f KB)' % (T.ART_JS, a.embed, kb))
-    print('단계별 타일', stats['levels'], '· 그림 %d장(%.0f KB) · 한 가지 색 %d칸(아래와 같아서 뺀 칸 %d) · 기본 그림에서 자른 칸 %d' % (stats['img'], stats['img_bytes'] / 1024, stats['rect'], stats['skipped'], stats['base_crop']))
+    print('단계별 타일', stats['levels'], '· 그림 %d장(%.0f KB) · 한 가지 색 %d칸(아래와 같아서 뺀 칸 %d) · 기본 그림에서 자른 칸 %d · 512px 타일 %s(%.0f KB)' % (stats['img'], stats['img_bytes'] / 1024, stats['rect'], stats['skipped'], stats['base_crop'], stats['w512'], stats['w512_bytes'] / 1024))
 
 
 if __name__ == '__main__':

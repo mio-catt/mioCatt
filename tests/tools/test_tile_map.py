@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """tile_map.py(타일 원본을 그대로 쌓은 지도 SVG) 자동 검증. 실행: python3 -m unittest discover -s tests/tools -p "test_tile_map.py" -v
 작은 합성 타일로, 원본 바이트가 그대로 들어가는지 · 단계 순서(낮은 것 먼저) · 위치 · 한 가지 색 칸이 사각형이 되는지 · 단계 2 빈 칸이 기본 그림에서 채워지는지 확인해요."""
+from pathlib import Path
 import base64, os, re, shutil, subprocess, sys, tempfile, unittest, warnings
 warnings.simplefilter("ignore", ResourceWarning)
 import numpy as np
@@ -31,7 +32,8 @@ class TileMap(unittest.TestCase):
 
     def test_load_all_filters_names_and_levels(self):
         for n in ['2_1_1.jpg', '3_1_1.jpg', '6_20_29.JPG', '1_0_0.jpg', '4_99_0.jpg', '7_0_0.jpg', 'x_1_1.jpg', '3_1.jpg', 'note.txt', '5_3_4.png']:
-            open(os.path.join(self.td, n), 'wb').write(b'x')
+            with open(os.path.join(self.td, n), 'wb') as fh:
+                fh.write(b'x')
         self.assertEqual(sorted(M.load_all(self.td)), [(2, 1, 1), (3, 1, 1), (5, 3, 4), (6, 20, 29)], '단계 2~6 · 범위 안 · 이름이 맞는 것만')
         self.assertEqual(M.load_all(os.path.join(self.d, 'none')), {}); self.assertEqual(M.load_all(''), {})
 
@@ -83,7 +85,7 @@ class TileMap(unittest.TestCase):
         # (0,1)칸(색이 달라요)이 기본 그림 값(30,60,90)으로 들어갔는지 — 그려서 확인
         if not shutil.which('rsvg-convert'):
             self.skipTest('rsvg-convert 없음')
-        out = os.path.join(self.d, 'a.svg'); open(out, 'w', encoding='utf-8').write(svg)
+        out = os.path.join(self.d, 'a.svg'); Path(out).write_text(svg, encoding='utf-8')
         png = os.path.join(self.d, 'a.png'); subprocess.run(['rsvg-convert', '-w', '1024', '-h', '1024', out, '-o', png], check=True)
         r = np.asarray(Image.open(png).convert('RGB')).astype(int)
         self.assertLess(abs(r[256 + 100, 100, 2] - 90), 8, '(0,1)칸 파랑이 제자리에')
@@ -94,11 +96,76 @@ class TileMap(unittest.TestCase):
             self.skipTest('rsvg-convert 없음')
         road_tile(os.path.join(self.td, '3_2_3.jpg'), base=15, road=200)   # 단계 3 의 (2,3)칸 = x 2560~3840, y 3840~5120 → 1024px 그림에서 x 256~384, y 384~512
         svg, _ = M.build(self.td, self.base)
-        out = os.path.join(self.d, 'b.svg'); open(out, 'w', encoding='utf-8').write(svg)
+        out = os.path.join(self.d, 'b.svg'); Path(out).write_text(svg, encoding='utf-8')
         png = os.path.join(self.d, 'b.png'); subprocess.run(['rsvg-convert', '-w', '1024', '-h', '1024', out, '-o', png], check=True)
         r = np.asarray(Image.open(png).convert('L')).astype(int)
         # 세로 길: 타일 x 100~116 → 1024px 그림에서 x = 256 + 100/2 ~ 256 + 116/2 = 306~314
         self.assertGreater(r[450, 310], 150, '길이 제자리에'); self.assertLess(r[450, 285], 60, '길 옆은 땅')
+
+    # ---- 512px 타일 묶음(z3 = 25×25칸, z4 = 51×51칸, webp) ----
+    def _w512(self, z, x, y, color=None, road=False, ok=True):
+        d = os.path.join(self.d, 'w512', 'z%d' % z); os.makedirs(d, exist_ok=True)
+        p = os.path.join(d, '%d_%d.webp' % (x, y))
+        if not ok:
+            with open(p, 'wb') as fh:
+                fh.write(b'No Content: x')
+            return p
+        a = np.full((512, 512, 3), color if color is not None else 15, np.uint8)
+        if road:
+            a[:, 200:232] = 200
+        Image.fromarray(a).save(p, 'WEBP', lossless=True)
+        return p
+
+    def test_load_512_skips_broken_and_out_of_range(self):
+        self._w512(3, 10, 10, road=True); self._w512(4, 50, 50, road=True)
+        self._w512(3, 11, 11, ok=False)            # 내려받다 만 글자 파일
+        self._w512(3, 25, 0, road=True); self._w512(4, 51, 3, road=True)   # 범위 밖
+        with open(os.path.join(self.d, 'w512', 'z3', 'readme.txt'), 'w') as fh:
+            fh.write('x')
+        self.assertEqual(sorted(M.load_512(os.path.join(self.d, 'w512'))), [(3, 10, 10), (4, 50, 50)])
+        self.assertEqual(M.load_512(''), {}); self.assertEqual(M.load_512(os.path.join(self.d, 'none')), {})
+
+    def test_layer_order_is_by_detail(self):
+        self.assertEqual(M.layer_order(set()), [('j', 2), ('j', 3), ('j', 4), ('j', 5), ('j', 6)])
+        self.assertEqual(M.layer_order({3, 4}), [('j', 2), ('j', 3), ('j', 4), ('j', 5), ('w', 3), ('j', 6), ('w', 4)], '자세한 정도(칸당 픽셀 수) 순서')
+
+    def test_512_tiles_embed_original_bytes_position_and_draw_order(self):
+        road_tile(os.path.join(self.td, '6_20_20.jpg'))
+        p3 = self._w512(3, 10, 10, road=True); p4 = self._w512(4, 20, 20, road=True)
+        svg, st = M.build(self.td, self.base, os.path.join(self.d, 'w512'))
+        for p in (p3, p4):
+            with open(p, 'rb') as f:
+                self.assertIn(base64.b64encode(f.read()).decode(), svg, '512px 타일 webp 바이트도 그대로 들어가요')
+        u3, u4 = 10240 / 25, 10240 / 51
+        self.assertRegex(svg, r'<image x="%s" y="%s" width="([\d.]+)"' % (M.T._f(10 * u3), M.T._f(10 * u3)))
+        self.assertRegex(svg, r'<image x="%s" y="%s" width="([\d.]+)"' % (M.T._f(20 * u4), M.T._f(20 * u4)))
+        i3, i4, i6 = svg.index('x="%s"' % M.T._f(10 * u3)), svg.index('x="%s"' % M.T._f(20 * u4)), svg.index('x="%s"' % M.T._f(20 * 10240 / 64))
+        self.assertLess(i3, i6, '512px z3 는 단계 6 보다 아래'); self.assertLess(i6, i4, '512px z4 는 단계 6 위')
+        self.assertEqual(st['w512'], {3: 1, 4: 1})
+        self.assertIn('<filter id="wfix"', svg); self.assertEqual(svg.count('<g filter="url(#wfix)">'), 2); self.assertEqual(svg.count('</g>'), 2)
+
+    def test_no_512_dir_means_no_filter(self):
+        svg, st = M.build(self.td, self.base)
+        self.assertNotIn('wfix', svg); self.assertEqual(st['w512'], {})
+
+    def test_flat_512_tile_like_what_is_underneath_is_skipped(self):
+        self._w512(4, 5, 5, color=20)     # 아래(기본 그림 = 20)와 같은 한 가지 색
+        self._w512(4, 6, 6, color=90)     # 다른 색 → 사각형
+        svg, st = M.build(self.td, self.base, os.path.join(self.d, 'w512'))
+        u4 = 10240 / 51
+        self.assertNotIn('x="%s" y="%s"' % (M.T._f(5 * u4), M.T._f(5 * u4)), svg)
+        self.assertRegex(svg, r'<rect x="%s" y="%s" width="[\d.]+" height="[\d.]+" fill="#5a5a5a"/>' % (M.T._f(6 * u4), M.T._f(6 * u4)))
+
+    def test_512_tile_renders_in_the_right_place(self):
+        if not shutil.which('rsvg-convert'):
+            self.skipTest('rsvg-convert 없음')
+        self._w512(4, 25, 25, road=True)     # z4 (25,25) = x 5019.6~5220.4 → 1024px 그림에서 x 502~522, 길(타일 x 200~232 = 칸의 39~45%)은 x 510~512
+        svg, _ = M.build(self.td, self.base, os.path.join(self.d, 'w512'))
+        out = os.path.join(self.d, 'c.svg'); Path(out).write_text(svg, encoding='utf-8')
+        png = os.path.join(self.d, 'c.png'); subprocess.run(['rsvg-convert', '-w', '2048', '-h', '2048', out, '-o', png], check=True)
+        r = np.asarray(Image.open(png).convert('L')).astype(int)
+        # 2048px 그림: 1단위 = 0.2px → 길 x = (5019.6 + 0.39*200.8)*0.2 ~ (5019.6 + 0.453*200.8)*0.2 = 1019.6 ~ 1022
+        self.assertGreater(r[1030, 1021], 120, '길이 제자리에'); self.assertLess(r[1030, 1000], 60, '길 옆은 땅')
 
     def test_feather_edges_present(self):
         svg, _ = M.build(self.td, self.base)
