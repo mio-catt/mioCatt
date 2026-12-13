@@ -18,7 +18,7 @@ window.NTE_MAINT = {
   announceDays: 4,
   alertHours: 2,
   keep: 6,
-  adminHash: '8fe872686627199bd6024bb5de1da801288245b6f0c6357892f63eaafa4e82b9',
+  adminHash: '0e3192853e5fc0eda5e3a4f897c87e21c0ee4112e7f69c0001ccb3fe4df5d495',
   areas: [
     { h: '기능·콘텐츠 및 기본 점검', s: '기능·콘텐츠', l: [
       '핵심 동선 테스트: 캐릭터 목록·상세, 파티 구성, 계산기, 영상 재생, 후기(코멘트) 남기기가 잘 되는지 직접 눌러 확인해요.',
