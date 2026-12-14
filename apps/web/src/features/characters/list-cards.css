@@ -20,14 +20,14 @@
 .mini .art.pair .w.r { clip-path: inset(0 0 0 45%); }
 .mini .art.pair .w.r img { transform-origin: 22% 0; }
 .mini-head { display: flex; align-items: center; gap: 8px; padding: 8px 10px; min-height: 52px; }
-/* 속성 아이콘 뱃지: 사선 패턴 배경 + 민트-마젠타 그러데이션 링(목록 카드 .mini·상세 .infobox 와 같은 테두리 그러데이션) + 바깥쪽 무채색(회색) 여백 링 */
-.avatar { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid transparent; padding: 2px;
-  background: repeating-linear-gradient(135deg, #232326 0 6px, #1b1b1d 6px 12px) content-box,
-    linear-gradient(115deg, #5cfffe 0 50%, #fb5692 50% 100%) padding-box,
-    #c9c9c9 border-box;
+/* 속성 아이콘 뱃지: 사선 패턴 배경 + 시안-무채색-마젠타-무채색 순으로 도는 원형(conic) 그러데이션 링
+   (참고 디자인을 확대해 보면 링 자체가 단색 2분할이 아니라, 위/아래는 무채색(회색)을 지나며 시안↔마젠타가 부드럽게 넘어가는 구조) */
+.avatar { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid transparent;
+  background: repeating-linear-gradient(135deg, #232326 0 6px, #1b1b1d 6px 12px) padding-box,
+    conic-gradient(from 0deg, #c9c9c9 0%, #5cfffe 25%, #c9c9c9 50%, #fb5692 75%, #c9c9c9 100%) border-box;
   display: flex; align-items: center; justify-content: center; }
-.avatar img { width: 70%; height: 70%; display: block; object-fit: contain; }
-.avatar svg { width: 70%; height: 70%; display: block; }
+.avatar img { width: 72%; height: 72%; display: block; object-fit: contain; }
+.avatar svg { width: 72%; height: 72%; display: block; }
 .mini-txt { min-width: 0; flex: 1; }
 .nm { font-weight: 700; font-size: .95rem; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sub { color: #247a9e; font-size: .72rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

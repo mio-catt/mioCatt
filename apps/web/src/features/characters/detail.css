@@ -12,14 +12,13 @@
 .infobox .art img { object-fit: contain; transform: scale(var(--dz, 1)); transform-origin: var(--dx, 50%) var(--dy, 50%);
   filter: drop-shadow(0 10px 20px rgba(0, 0, 0, .55)); }
 .ib-head { display: flex; align-items: center; gap: 14px; padding: 16px 18px; border-bottom: 1px solid #dadde4; }
-/* 속성 아이콘 뱃지: 사선 패턴 배경 + 민트-마젠타 그러데이션 링(목록 카드 .avatar 와 같은 스타일, 상세 페이지용으로 조금 더 두껍게) + 바깥쪽 무채색(회색) 여백 링 */
-.ib-avatar { flex: none; width: 72px; height: 72px; border-radius: 50%; border: 2.5px solid transparent; padding: 3px;
-  background: repeating-linear-gradient(135deg, #232326 0 8px, #1b1b1d 8px 16px) content-box,
-    linear-gradient(115deg, #5cfffe 0 50%, #fb5692 50% 100%) padding-box,
-    #c9c9c9 border-box;
+/* 속성 아이콘 뱃지: 사선 패턴 배경 + 시안-무채색-마젠타-무채색 순으로 도는 원형(conic) 그러데이션 링(목록 카드 .avatar 와 같은 스타일, 상세 페이지용으로 조금 더 두껍게) */
+.ib-avatar { flex: none; width: 72px; height: 72px; border-radius: 50%; border: 3px solid transparent;
+  background: repeating-linear-gradient(135deg, #232326 0 8px, #1b1b1d 8px 16px) padding-box,
+    conic-gradient(from 0deg, #c9c9c9 0%, #5cfffe 25%, #c9c9c9 50%, #fb5692 75%, #c9c9c9 100%) border-box;
   display: flex; align-items: center; justify-content: center; }
-.ib-avatar img { width: 66%; height: 66%; display: block; object-fit: contain; }
-.ib-avatar svg { width: 66%; height: 66%; display: block; }
+.ib-avatar img { width: 70%; height: 70%; display: block; object-fit: contain; }
+.ib-avatar svg { width: 70%; height: 70%; display: block; }
 .infobox .ib-name { font-size: 1.6rem; font-weight: 700; margin: 0; padding: 0; border: 0; letter-spacing: 0; line-height: 1.25; }
 .ib-sub { margin: 2px 0 0; color: #0a8a95; font-weight: 700; }
 .ib-body { padding: 16px 18px 18px; }
