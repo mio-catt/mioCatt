@@ -12,7 +12,6 @@
 :root[data-theme="dark"] .pill, :root[data-theme="dark"] .voice { background: #22252c; }
 :root[data-theme="dark"] .pill { border-color: #383c47; }
 :root[data-theme="dark"] .pill::before { background: #565b68; }
-:root[data-theme="dark"] .ib-avatar { border-color: #565b68; }
 :root[data-theme="dark"] .lang { color: #c5cad6; background: rgba(200, 215, 255, .1); }
 :root[data-theme="dark"] .pill span, :root[data-theme="dark"] .voice-grid div { color: #dfe2ea; }
 
