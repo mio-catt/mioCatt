@@ -1,4 +1,4 @@
-  // ── 멀티 파티 게시판 공용 틀 (궤도 너머 - 침묵의 고리 · 과거의 잔상) ──
+  // ── 멀티 파티 게시판 공용 틀 (궤도 너머 - 침묵의 고리(karma) · 과거의 잔상(illusion)) ──
   // 유틸리티 게시판 틀(boards/board-kit.js)을 그대로 쓰되, '파티 구성'(parties/board.js)과 같은 역할 슬롯·대체 구조를 가진
   // 파티를 글 하나에 여러 개(침묵의 고리 3개 · 과거의 잔상 4개) 한꺼번에 담아요.
   // 글 JSON: { v:1, ti, ds, y, pr:[ [ {r:'역할', o:[['캐릭터id', 최소돌파0~6], …최대 4] }, …최대 PT_SLOTS ], … (파티 수만큼, 고정) ] }
@@ -138,22 +138,22 @@
     };
   }
 
-  var GORI_LABELS = ['상행선', '중행선', '하행선'];
-  var GORI = bdDefine({
-    id: 'gori', key: 'gr', hash: 'gori', view: 'gori-view', box: 'gr-box', title: '궤도 너머 - 침묵의 고리', ds: MP_DS, catDep: true,
+  var KARMA_LABELS = ['상행선', '중행선', '하행선'];
+  var KARMA = bdDefine({
+    id: 'karma', key: 'ka', hash: 'karma', view: 'karma-view', box: 'ka-box', title: '궤도 너머 - 침묵의 고리', ds: MP_DS, catDep: true,
     lead: '「궤도 너머 - 침묵의 고리」의 <b>상행선·중행선·하행선 3개 파티</b>를 한 글에 모두 올려 공략을 공유해요. 파티마다 역할 슬롯과 대체 캐릭터를 자유롭게 짤 수 있고, 같은 캐릭터(기본·대체 모두 포함)는 글 하나 안에서 <b>최대 2개 파티</b>까지만 쓸 수 있어요. 닉네임은 <b>감정사#0000000</b>로 자동 정해지고, <b>추천</b>을 많이 받은 글이 위로 올라가요.',
     newBtn: '공략 올리기', newTitle: '침묵의 고리 공략 올리기', editTitle: '침묵의 고리 공략 수정', tiPh: '예: 상중하 안정 클리어 조합', dsLabel: '설명 · 공략', dsPh: '파티별 운용법, 진행 순서, 주의할 점을 적어 주세요.',
     jail: '추천이 낮아 가려진 글이에요. 눌러서 보기', empty: '아직 올라온 공략이 없어요. 첫 공략을 올려 보세요!', emptyFilter: '조건에 맞는 글이 없어요. 분류를 바꿔 보세요.',
     flt: [{ k: 'all', t: '전체' }, { k: 'vid', t: '영상 있음', x: true, f: function (p) { return p.y.length > 0; } }],
-    parse: mpParse(3), pack: mpPack(3), check: mpCheck(3, GORI_LABELS), blank: mpBlank(3), form: mpForm(3, GORI_LABELS), input: mpInput, act: mpAct, badge: mpBadge(GORI_LABELS), body: mpBody(GORI_LABELS)
+    parse: mpParse(3), pack: mpPack(3), check: mpCheck(3, KARMA_LABELS), blank: mpBlank(3), form: mpForm(3, KARMA_LABELS), input: mpInput, act: mpAct, badge: mpBadge(KARMA_LABELS), body: mpBody(KARMA_LABELS)
   });
 
-  var JANSANG_LABELS = ['1파티', '2파티', '3파티', '4파티'];   // 공식 명칭을 확인하지 못해 번호로 두었어요(정확한 이름이 확인되면 바꿀 수 있어요)
-  var JANSANG = bdDefine({
-    id: 'jansang', key: 'ja', hash: 'jansang', view: 'jansang-view', box: 'ja-box', title: '과거의 잔상', ds: MP_DS, catDep: true,
+  var ILLUSION_LABELS = ['1파티', '2파티', '3파티', '4파티'];   // 공식 명칭을 확인하지 못해 번호로 두었어요(정확한 이름이 확인되면 바꿀 수 있어요)
+  var ILLUSION = bdDefine({
+    id: 'illusion', key: 'il', hash: 'illusion', view: 'illusion-view', box: 'il-box', title: '과거의 잔상', ds: MP_DS, catDep: true,
     lead: '「과거의 잔상」의 <b>4개 파티</b>를 한 글에 모두 올려 공략을 공유해요. 파티마다 역할 슬롯과 대체 캐릭터를 자유롭게 짤 수 있고, 같은 캐릭터(기본·대체 모두 포함)는 글 하나 안에서 <b>최대 2개 파티</b>까지만 쓸 수 있어요. 닉네임은 <b>감정사#0000000</b>로 자동 정해지고, <b>추천</b>을 많이 받은 글이 위로 올라가요.',
     newBtn: '공략 올리기', newTitle: '과거의 잔상 공략 올리기', editTitle: '과거의 잔상 공략 수정', tiPh: '예: 4파티 안정 클리어 조합', dsLabel: '설명 · 공략', dsPh: '파티별 운용법, 진행 순서, 주의할 점을 적어 주세요.',
     jail: '추천이 낮아 가려진 글이에요. 눌러서 보기', empty: '아직 올라온 공략이 없어요. 첫 공략을 올려 보세요!', emptyFilter: '조건에 맞는 글이 없어요. 분류를 바꿔 보세요.',
     flt: [{ k: 'all', t: '전체' }, { k: 'vid', t: '영상 있음', x: true, f: function (p) { return p.y.length > 0; } }],
-    parse: mpParse(4), pack: mpPack(4), check: mpCheck(4, JANSANG_LABELS), blank: mpBlank(4), form: mpForm(4, JANSANG_LABELS), input: mpInput, act: mpAct, badge: mpBadge(JANSANG_LABELS), body: mpBody(JANSANG_LABELS)
+    parse: mpParse(4), pack: mpPack(4), check: mpCheck(4, ILLUSION_LABELS), blank: mpBlank(4), form: mpForm(4, ILLUSION_LABELS), input: mpInput, act: mpAct, badge: mpBadge(ILLUSION_LABELS), body: mpBody(ILLUSION_LABELS)
   });

@@ -270,16 +270,16 @@ test('wrangler.toml 의 BOARD_PATTERN 은 사이트가 쓰는 모든 게시판(�
   const toml = readFileSync(new URL('../../apps/worker/wrangler.toml', import.meta.url), 'utf8');
   const line = toml.split('\n').find(l => /^BOARD_PATTERN\s*=/.test(l)); assert.ok(line, 'wrangler.toml 에 BOARD_PATTERN 이 켜져 있어야 함(주석 아님)');
   const pat = JSON.parse(/=\s*(".*?")\s*(#|$)/.exec(line)[1]); // TOML 기본 문자열 → 실제 정규식
-  assert.equal(pat, '^(party|p\\d{2,3}|play|pinkpus|gori|jansang|najo)$', 'README·worker.js 주석의 예시와 같은 값');
-  for (const b of ['play', 'pinkpus', 'gori', 'jansang', 'najo']) assert.ok(pat.includes(b), b + ' 포함');
+  assert.equal(pat, '^(party|p\\d{2,3}|play|pinkpus|karma|illusion|customParty)$', 'README·worker.js 주석의 예시와 같은 값');
+  for (const b of ['play', 'pinkpus', 'karma', 'illusion', 'customParty']) assert.ok(pat.includes(b), b + ' 포함');
   const e = { ...env, BOARD_PATTERN: pat }; mockGitHub();
   // 사이트 코드에 적힌 게시판 이름과 같은지(이름이 바뀌면 이 시험이 알려 줌)
   const play = readFileSync(new URL('../../apps/web/src/features/boards/play.js', import.meta.url), 'utf8'), pink = readFileSync(new URL('../../apps/web/src/features/boards/pinkpus.js', import.meta.url), 'utf8');
-  const najo = readFileSync(new URL('../../apps/web/src/features/boards/najo.js', import.meta.url), 'utf8');
+  const customParty = readFileSync(new URL('../../apps/web/src/features/boards/customParty.js', import.meta.url), 'utf8');
   const multi = readFileSync(new URL('../../apps/web/src/features/parties/multi-board.js', import.meta.url), 'utf8');
-  assert.match(play, /\bid: 'play'/); assert.match(pink, /\bid: 'pinkpus'/); assert.match(najo, /\bid: 'najo'/);
-  assert.match(multi, /\bid: 'gori'/); assert.match(multi, /\bid: 'jansang'/);
-  for (const cid of ['play', 'pinkpus', 'gori', 'jansang', 'najo', 'party', 'p01', 'p28', 'p100']) assert.equal((await worker.fetch(req('GET', '/c/' + cid), e)).status, 200, cid + ' 열림');
+  assert.match(play, /\bid: 'play'/); assert.match(pink, /\bid: 'pinkpus'/); assert.match(customParty, /\bid: 'customParty'/);
+  assert.match(multi, /\bid: 'karma'/); assert.match(multi, /\bid: 'illusion'/);
+  for (const cid of ['play', 'pinkpus', 'karma', 'illusion', 'customParty', 'party', 'p01', 'p28', 'p100']) assert.equal((await worker.fetch(req('GET', '/c/' + cid), e)).status, 200, cid + ' 열림');
   for (const cid of ['guitar', 'admin', 'play2', 'p1']) assert.equal((await worker.fetch(req('GET', '/c/' + cid), e)).status, 404, cid + ' 막힘');
 });
 

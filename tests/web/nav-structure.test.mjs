@@ -32,6 +32,6 @@ test('사이트맵: 모든 화면이 한 번씩 나오고 NAPS·연주·핑크�
   const pcontest = sm.slice(sm.indexOf('<li><a href="#대회"'));
   assert.deepEqual(hrefs(pcontest), ['#대회', '#나만의-조합']);
   // 화면 틀(main.html)에 있는 화면은 사이트맵에서 모두 닿을 수 있어요(캐릭터 상세는 목록에서 고르는 화면이라 제외)
-  const views = [...main.matchAll(/id="([a-z]+)-view"/g)].map(m => m[1]).filter(v => v !== 'detail').sort();
-  assert.deepEqual(views, ['calendar', 'gallery', 'gori', 'jansang', 'list', 'najo', 'naps', 'notice', 'party', 'partyhub', 'pcontest', 'pinkpus', 'play', 'updates', 'utilhub']);
+  const views = [...main.matchAll(/id="([A-Za-z]+)-view"/g)].map(m => m[1]).filter(v => v !== 'detail').sort();
+  assert.deepEqual(views, ['calendar', 'customParty', 'gallery', 'illusion', 'karma', 'list', 'naps', 'notice', 'party', 'partyhub', 'pcontest', 'pinkpus', 'play', 'updates', 'utilhub']);
 });
