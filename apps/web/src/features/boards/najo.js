@@ -2,7 +2,7 @@
   // 글 JSON: { v:1, ti, ds, m:[ ['캐릭터id','역할(선택)'], … 정확히 4개, 중복 캐릭터 불가 }
   // 공용 엔진(board-kit.js) 위에 설정 하나로 만든 게시판이에요(연주·핑크퍼스와 같은 방식). 파티 구성 게시판과 달리 대체 캐릭터·보유 캐릭터 매칭은 없고,
   // 「지금 쓰는 조합 그대로」 정확히 4명을 보여 주는 게 목적이라 칸을 늘리거나 줄일 수 없어요.
-  // "대회" 메뉴는 들머리(daehoe, 파티 편성·유틸리티와 같은 방식)이고, 이 게시판은 그 아래 첫 카드예요. 나중에 대회가 늘어나면 들머리에 카드를 더 추가해요.
+  // "대회" 메뉴는 들머리(pcontest, 파티 편성·유틸리티와 같은 방식)이고, 이 게시판은 그 아래 첫 카드예요. 나중에 대회가 늘어나면 들머리에 카드를 더 추가해요.
   var NJ_SLOTS = 4, NJ_RN = 12, NJ_DS = 600;
   function njCopt(sel) { return '<option value="">캐릭터 선택</option>' + store.map(function (c) { return '<option value="' + esc(c.id) + '"' + (c.id === sel ? ' selected' : '') + '>' + esc(c.name || c.id) + '</option>'; }).join(''); }
   function njParse(o) {

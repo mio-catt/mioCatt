@@ -29,9 +29,9 @@ test('사이트맵: 모든 화면이 한 번씩 나오고 NAPS·연주·핑크�
   assert.deepEqual(hrefs(util), ['#유틸리티', '#NAPS', '#연주', '#핑크퍼스']);
   const partyhub = sm.slice(sm.indexOf('<li><a href="#파티-편성"'), sm.indexOf('<li><a href="#공지"'));
   assert.deepEqual(hrefs(partyhub), ['#파티-편성', '#파티-구성', '#궤도너머-침묵의고리', '#과거의-잔상']);
-  const daehoe = sm.slice(sm.indexOf('<li><a href="#대회"'));
-  assert.deepEqual(hrefs(daehoe), ['#대회', '#나만의-조합']);
+  const pcontest = sm.slice(sm.indexOf('<li><a href="#대회"'));
+  assert.deepEqual(hrefs(pcontest), ['#대회', '#나만의-조합']);
   // 화면 틀(main.html)에 있는 화면은 사이트맵에서 모두 닿을 수 있어요(캐릭터 상세는 목록에서 고르는 화면이라 제외)
   const views = [...main.matchAll(/id="([a-z]+)-view"/g)].map(m => m[1]).filter(v => v !== 'detail').sort();
-  assert.deepEqual(views, ['calendar', 'daehoe', 'gallery', 'gori', 'jansang', 'list', 'najo', 'naps', 'notice', 'party', 'partyhub', 'pinkpus', 'play', 'updates', 'utilhub']);
+  assert.deepEqual(views, ['calendar', 'gallery', 'gori', 'jansang', 'list', 'najo', 'naps', 'notice', 'party', 'partyhub', 'pcontest', 'pinkpus', 'play', 'updates', 'utilhub']);
 });

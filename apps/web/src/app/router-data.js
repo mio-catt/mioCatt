@@ -9,7 +9,7 @@
   // 지금 상세 화면에 그려 둔 캐릭터(데이터가 갱신돼도 같으면 모달·재생 위치·입력을 건드리지 않기 위한 표시)
   var DET = { id: '', key: '', sig: '' };
   function detSig(c) { try { return JSON.stringify(c); } catch (e) { return String(Math.random()); } }
-  var TITLES = { list: '캐릭터 목록', calendar: '캘린더', gallery: '갤러리', party: '파티 구성', partyhub: '파티 편성', gori: '궤도 너머 - 침묵의 고리', jansang: '과거의 잔상', utilhub: '유틸리티', naps: 'NAPS', play: '연주', pinkpus: '핑크퍼스', daehoe: '대회', najo: '나만의 조합', updates: '업데이트', notice: '공지' };
+  var TITLES = { list: '캐릭터 목록', calendar: '캘린더', gallery: '갤러리', party: '파티 구성', partyhub: '파티 편성', gori: '궤도 너머 - 침묵의 고리', jansang: '과거의 잔상', utilhub: '유틸리티', naps: 'NAPS', play: '연주', pinkpus: '핑크퍼스', pcontest: '대회', najo: '나만의 조합', updates: '업데이트', notice: '공지' };
   // route: 주소가 바뀌었을 때(hashchange·직접 호출). dataOnly: 카탈로그가 갱신됐을 때 — 주소는 그대로라서 보던 모달·전환·펼친 분류를 닫지 않고,
   // 상세는 보던 캐릭터가 실제로 바뀌었을 때만 다시 그려요
   function route(noScroll, dataOnly) {
@@ -29,13 +29,13 @@
     PT.focus = pm ? pm[1] : ''; if (!pm) PT.fdone = '';
     var ph = (h === 'partyhub');   // 파티 편성: 파티 구성 · 궤도 너머(침묵의 고리) · 과거의 잔상 중 고르는 들머리 화면
     var uh = (h === 'utilhub');   // 유틸리티: NAPS · 연주 · 핑크퍼스 중 고르는 들머리 화면
-    var dh = (h === 'daehoe');   // 대회: 나만의 조합 중 고르는 들머리 화면(앞으로 더 늘어날 수 있어요)
+    var pc = (h === 'pcontest');   // 대회: 나만의 조합 중 고르는 들머리 화면(앞으로 더 늘어날 수 있어요)
     var nps = (h === 'naps');   // NAPS: 게임 속 지도(features/map/map.js)
     var bdm = /^(play|pinkpus|gori|jansang|najo)(?:-([A-Za-z0-9_-]{1,40}))?$/.exec(h), bdk = bdm ? bdm[1] : '';   // 유틸리티·파티 편성·대회 게시판: #연주 · #핑크퍼스 · #궤도너머-침묵의고리 · #과거의-잔상 · #나만의-조합 (끝에 -<글 번호>를 붙이면 그 글로 바로 이동)
     bdFocus(bdk, bdm && bdm[2] || '');
     var um = /^(updates|notice)(?:-([A-Za-z0-9_-]{1,40}))?$/.exec(h), ubd = um ? um[1] : '';   // #업데이트(-1-6 = 그 버전) · #공지(-9 = 그 공지)
-    $('list-view').hidden = !!m || cal || gal || pty || nps || !!bdk || !!ubd || ph || uh || dh;
-    $('party-view').hidden = !pty; $('naps-view').hidden = !nps; $('partyhub-view').hidden = !ph; $('utilhub-view').hidden = !uh; $('daehoe-view').hidden = !dh;
+    $('list-view').hidden = !!m || cal || gal || pty || nps || !!bdk || !!ubd || ph || uh || pc;
+    $('party-view').hidden = !pty; $('naps-view').hidden = !nps; $('partyhub-view').hidden = !ph; $('utilhub-view').hidden = !uh; $('pcontest-view').hidden = !pc;
     $('play-view').hidden = bdk !== 'play'; $('pinkpus-view').hidden = bdk !== 'pinkpus';
     $('gori-view').hidden = bdk !== 'gori'; $('jansang-view').hidden = bdk !== 'jansang';
     $('najo-view').hidden = bdk !== 'najo';
@@ -63,7 +63,7 @@
     if (!(dataOnly && (!m || keep))) { closeVideo(true); mediaUpdate(c); themeUpdate(c); }   // 데이터 갱신 때 상세가 아닌 화면(갤러리 등)의 모달은 닫지 않음
     if (!m) { DET.id = ''; DET.key = ''; DET.sig = ''; }
     try { document.title = (m ? (c && c.name ? c.name : '캐릭터') : home ? '' : (TITLES[pm ? 'party' : bdk || ubd || h] || TITLES.list)) + (m || !home ? ' · ' : '') + 'NTE World'; } catch (e) {}
-    if (!noScroll && !dataOnly && (m || home || cal || gal || pty || nps || bdk || ph || uh || dh || h === 'list' || (ubd === 'updates' || (ubd === 'notice' && !um[2])))) window.scrollTo(0, 0);
+    if (!noScroll && !dataOnly && (m || home || cal || gal || pty || nps || bdk || ph || uh || pc || h === 'list' || (ubd === 'updates' || (ubd === 'notice' && !um[2])))) window.scrollTo(0, 0);
   }
   // 캐릭터 상세 주소로 바로 들어와도 뒤로가기를 누르면 캐릭터 목록으로 가도록, 기록에 목록을 한 칸 끼워 둡니다.
   try {
