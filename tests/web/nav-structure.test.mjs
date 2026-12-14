@@ -19,17 +19,17 @@ const hrefs = s => [...s.matchAll(/href="(#[^"]+)"/g)].map(m => m[1]);
 test('파티 편성·유틸리티는 둘 다 상단 메뉴에서 바로 눌리는 바로가기예요(드롭다운이 아니라 각각 선택 화면으로 이동)', () => {
   const nav = header.slice(header.indexOf('<nav'), header.indexOf('</nav>'));
   const topLevel = nav.replace(/<div class="has-menu">[\s\S]*?<\/div>/g, '');
-  assert.deepEqual(hrefs(topLevel), ['#캐릭터-목록', '#버전-캘린더-일정', '#업데이트', '#갤러리', '#파티-편성', '#공지', '#유틸리티'], '드롭다운을 뺀 바로 가기');
+  assert.deepEqual(hrefs(topLevel), ['#캐릭터-목록', '#버전-캘린더-일정', '#업데이트', '#갤러리', '#파티-편성', '#공지', '#유틸리티', '#대회'], '드롭다운을 뺀 바로 가기');
 });
 
 test('사이트맵: 모든 화면이 한 번씩 나오고 NAPS·연주·핑크퍼스는 유틸리티 아래, 파티 구성·침묵의 고리·과거의 잔상은 파티 편성 아래에 있어요', () => {
   const sm = block(header, 'id="sitemap-menu"');
-  assert.deepEqual(hrefs(sm), ['#home', '#캐릭터-목록', '#버전-캘린더-일정', '#업데이트', '#갤러리', '#파티-편성', '#파티-구성', '#궤도너머-침묵의고리', '#과거의-잔상', '#공지', '#유틸리티', '#NAPS', '#연주', '#핑크퍼스']);
-  const util = sm.slice(sm.indexOf('<li><a href="#유틸리티"'));
+  assert.deepEqual(hrefs(sm), ['#home', '#캐릭터-목록', '#버전-캘린더-일정', '#업데이트', '#갤러리', '#파티-편성', '#파티-구성', '#궤도너머-침묵의고리', '#과거의-잔상', '#공지', '#유틸리티', '#NAPS', '#연주', '#핑크퍼스', '#대회']);
+  const util = sm.slice(sm.indexOf('<li><a href="#유틸리티"'), sm.indexOf('<li><a href="#대회"'));
   assert.deepEqual(hrefs(util), ['#유틸리티', '#NAPS', '#연주', '#핑크퍼스']);
   const partyhub = sm.slice(sm.indexOf('<li><a href="#파티-편성"'), sm.indexOf('<li><a href="#공지"'));
   assert.deepEqual(hrefs(partyhub), ['#파티-편성', '#파티-구성', '#궤도너머-침묵의고리', '#과거의-잔상']);
   // 화면 틀(main.html)에 있는 화면은 사이트맵에서 모두 닿을 수 있어요(캐릭터 상세는 목록에서 고르는 화면이라 제외)
   const views = [...main.matchAll(/id="([a-z]+)-view"/g)].map(m => m[1]).filter(v => v !== 'detail').sort();
-  assert.deepEqual(views, ['calendar', 'gallery', 'gori', 'jansang', 'list', 'naps', 'notice', 'party', 'partyhub', 'pinkpus', 'play', 'updates', 'utilhub']);
+  assert.deepEqual(views, ['calendar', 'daehoe', 'gallery', 'gori', 'jansang', 'list', 'naps', 'notice', 'party', 'partyhub', 'pinkpus', 'play', 'updates', 'utilhub']);
 });

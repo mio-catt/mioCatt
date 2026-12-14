@@ -8,7 +8,7 @@ import vm from 'node:vm';
 
 const read = f => readFileSync(new URL('../../apps/web/src/features/' + f, import.meta.url), 'utf8');
 const uiSrc = read('comments/ui.js'), TOMB_HELPERS = uiSrc.slice(uiSrc.indexOf('  var CM_PRISON = '), uiSrc.indexOf('  function cmAdmMsg(e)'));   // 수감된 댓글·글 문구와 끼워 넣기 도우미는 실제 코드를 그대로 씀
-const SRC = ['media/helpers.js', '../shared/route-names.js', 'boards/board-kit.js', 'boards/play.js', 'boards/pinkpus.js'].map(read).join('\n') + '\n' + TOMB_HELPERS;
+const SRC = ['media/helpers.js', '../shared/route-names.js', 'boards/board-kit.js', 'boards/play.js', 'boards/pinkpus.js', 'boards/daehoe.js'].map(read).join('\n') + '\n' + TOMB_HELPERS;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => '&#' + ch.charCodeAt(0) + ';');
 const plain = x => JSON.parse(JSON.stringify(x));
 function el() { const e = { value: '', textContent: '', innerHTML: '', className: '', hidden: false, disabled: false, children: [], classList: { toggle() {}, add() {}, remove() {}, contains: () => false }, addEventListener() {}, querySelector: () => null, querySelectorAll: () => [], contains: () => false, setAttribute() {}, getAttribute: () => null, focus() {}, scrollIntoView() {} }; return e; }
@@ -196,6 +196,60 @@ test('핑크퍼스 입력·분류별 보기: 칸마다 캐릭터·역할이 들�
   assert.deepEqual([0, 1, 3, 4].map(n => by('full')(m(n))), [false, false, false, true]); assert.deepEqual([0, 1, 3, 4].map(n => by('few')(m(n))), [false, true, true, false]);
   assert.equal(by('vid')({ y: [['a']] }), true); assert.equal(by('vid')({ y: [] }), false); assert.deepEqual([0, 5, 10, 11].map(mn => by('fast')({ mn })), [false, true, true, false]);
   assert.deepEqual(plain(B.flt.map(f => !!f.x)), [false, false, false, true, true], '영상 있음·10분 이내는 함께 고를 수 있는 추가 조건');
+});
+
+test('대회 글: 저장·복원·입력 확인(정확히 4명, 중복·미입력·없는 캐릭터는 거부)', () => {
+  const store4 = [1, 2, 3, 4].map(n => ({ id: 'p0' + n, name: '캐릭터' + n }));
+  const CAT4 = { byId: Object.fromEntries(store4.map(c => [c.id, c])) };
+  const c = load({ store: store4, CAT: CAT4 }), B = c.DAEHOE, o = c.bdBlank(B, null);
+  assert.equal(o.m.length, 4, '캐릭터 칸은 4개');
+  assert.match(B.check(o), /1번째 칸/, '아무것도 안 고르면 1번째 칸부터 안내');
+  o.ti = '전속성 조합'; o.m = [['p01', ' 메인 딜러 '], ['p02', ''], ['p03', ''], ['p04', '']];
+  assert.equal(B.check(o), '');
+  const x = c.bdPack(B, o);
+  assert.deepEqual(plain(x.m), [['p01', '메인 딜러'], ['p02'], ['p03'], ['p04']], '역할이 없으면 칸 자체(두 번째 자리)를 저장하지 않음');
+  const p = c.bdParse(B, JSON.stringify(x));
+  assert.deepEqual(plain(p.m), [['p01', '메인 딜러'], ['p02', ''], ['p03', ''], ['p04', '']]);
+  const back = c.bdBlank(B, p); back.id = 'x';
+  assert.equal(JSON.stringify(c.bdPack(B, back)), JSON.stringify(x), '수정: 읽어 온 글 → 입력 상태 → 다시 저장해도 같다');
+  // 입력 확인: 중복 · 빈 칸 · 없는 캐릭터
+  o.m = [['p01', ''], ['p01', ''], ['p02', ''], ['p03', '']]; assert.match(B.check(o), /두 번/);
+  o.m = [['p01', ''], ['zzz', ''], ['p02', ''], ['p03', '']]; assert.match(B.check(o), /고를 수 없는/);
+  o.m = [['p01', ''], ['', ''], ['p02', ''], ['p03', '']]; assert.match(B.check(o), /2번째 칸/);
+  // 용량 계산(bdPack)은 입력 중간에도 중복·빈 칸을 조용히 빼고 셈(제출은 여전히 check 가 막음)
+  const mid = c.bdBlank(B, null); mid.m = [['p01', ''], ['p01', ''], ['', ''], ['p02', '']];
+  assert.deepEqual(plain(c.bdPack(B, mid).m), [['p01'], ['p02']]);
+});
+
+test('대회 글: 저장본은 정확히 4명, 중복 없는 캐릭터 배열이어야 한다(parse)', () => {
+  const c = load(), B = c.DAEHOE, good = { v: 1, ti: 't', ds: '', m: [['a'], ['b'], ['c'], ['d']] };
+  assert.ok(parseTxt(c, B, good));
+  const bad = [
+    { m: [] }, { m: 'x' }, { m: [['a'], ['b'], ['c']] }, { m: [['a'], ['b'], ['c'], ['d'], ['e']] },
+    { m: [['a'], ['b'], ['c'], ['a']] }, { m: [[''], ['b'], ['c'], ['d']] }, { m: [[5], ['b'], ['c'], ['d']] },
+    { m: [['x'.repeat(41)], ['b'], ['c'], ['d']] }, { m: [['a', 5], ['b'], ['c'], ['d']] },
+  ];
+  for (const b of bad) assert.equal(parseTxt(c, B, { ...good, ...b }), null, JSON.stringify(b).slice(0, 60));
+  const withRole = parseTxt(c, B, { v: 1, ti: 't', ds: '', m: [['a', '탱'], ['b', ''], ['c', ''], ['d', '']] });
+  assert.deepEqual(plain(withRole.m), [['a', '탱'], ['b', ''], ['c', ''], ['d', '']]);
+  const longRole = parseTxt(c, B, { v: 1, ti: 't', ds: '', m: [['a', 'x'.repeat(20)], ['b'], ['c'], ['d']] });
+  assert.equal(longRole.m[0][1].length, 12, '역할은 12자까지만 읽음');
+});
+
+test('대회 글: 화면 표시는 글자를 이스케이프하고 4명의 캐릭터·역할을 보여준다', () => {
+  const evil = '<img src=x onerror=alert(1)>';
+  const c = load({ ptNm: id => (id === 'p01' ? evil : id) });
+  const B = c.DAEHOE, p = { m: [['p01', evil], ['p02', ''], ['p03', ''], ['p04', '']] };
+  const html = B.body(p);
+  assert.ok(!html.includes('<img'), '이스케이프되지 않은 <img> 가 없어야 함');
+  assert.ok(html.includes('&#60;img src=x'), '글자 그대로(이스케이프) 보임');
+  assert.match(html, /dh-team/); assert.equal((html.match(/<small class="pt-lv">/g) || []).length, 1, '역할이 있는 칸(1명)만 역할을 그림');
+});
+
+test('대회 입력: 칸마다 캐릭터·역할이 따로 들어가고, 범위 밖 칸은 무시한다', () => {
+  const c = load(), B = c.DAEHOE, o = c.bdBlank(B, null), el = (f, i, v) => ({ getAttribute: k => (k === 'data-f' ? f : k === 'data-o' ? null : k === 'data-s' ? String(i) : null), value: v });
+  assert.equal(B.input(o, el('c', 1, 'p02')), 1); assert.equal(B.input(o, el('r', 1, '서포터')), 1); assert.deepEqual(plain(o.m[1]), ['p02', '서포터']);
+  assert.equal(B.input(o, el('c', 9, 'p01')), 0, '범위 밖 칸은 무시'); assert.equal(o.m.length, 4);
 });
 
 test('용량: 글자·악보를 가득 채워도 UTF-8 2900바이트 안에 들어오는지 미리 알려 준다(넘으면 meter 가 over)', () => {

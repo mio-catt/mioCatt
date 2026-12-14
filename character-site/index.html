@@ -2364,6 +2364,7 @@ body > #site-main { flex: 1 0 auto; }
     <a href="#파티-편성">파티 편성</a>
     <a href="#공지">공지</a>
     <a href="#유틸리티">유틸리티</a>
+    <a href="#대회">대회</a>
     <div class="has-menu">
       <button type="button" class="menu-btn" aria-haspopup="true" aria-expanded="false" aria-controls="sitemap-menu">사이트맵<svg class="chev" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
       <ul class="sitemap-menu" id="sitemap-menu">
@@ -2387,6 +2388,7 @@ body > #site-main { flex: 1 0 auto; }
             <li><a href="#핑크퍼스">핑크퍼스</a></li>
           </ul>
         </li>
+        <li><a href="#대회">대회</a></li>
       </ul>
     </div>
     <button type="button" class="theme-btn" id="dark-toggle" aria-pressed="false">
@@ -2478,6 +2480,11 @@ body > #site-main { flex: 1 0 auto; }
     <div id="nt-box"></div>
   </section>
 
+  <section id="daehoe-view" class="pt-view bd-view" aria-labelledby="dh-title" hidden>
+    <h2 id="dh-title">대회</h2>
+    <div id="dh-box"></div>
+  </section>
+
   <section id="play-view" class="pt-view bd-view" aria-labelledby="pf-title" hidden>
     <h2 id="pf-title">연주</h2>
     <div id="pf-box"></div>
@@ -2525,7 +2532,7 @@ body > #site-main { flex: 1 0 auto; }
     <p class="sf-note">NTE World 는 팬이 만든 비공식 사이트예요. 게임 속 이미지·이름·세계관의 저작권은 각 권리자에게 있어요. <br>게임 업데이트에 따라 정보가 달라질 수 있어요.</p>
     <div class="sf-bar">
       <div class="sf-links" role="navigation" aria-label="바로가기">
-        <a href="#home">홈</a><a href="#캐릭터-목록">캐릭터 목록</a><a href="#버전-캘린더-일정">버전 캘린더 일정</a><a href="#갤러리">갤러리</a><a href="#파티-편성">파티 편성</a><a href="#유틸리티">유틸리티</a><a href="https://github.com/mio-catt/mioCatt" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#home">홈</a><a href="#캐릭터-목록">캐릭터 목록</a><a href="#버전-캘린더-일정">버전 캘린더 일정</a><a href="#갤러리">갤러리</a><a href="#파티-편성">파티 편성</a><a href="#유틸리티">유틸리티</a><a href="#대회">대회</a><a href="https://github.com/mio-catt/mioCatt" target="_blank" rel="noopener noreferrer">GitHub</a>
       </div>
       <p class="sf-copy">사이트 제작 © 2026 mioCatt</p>
     </div>
@@ -3544,8 +3551,8 @@ body > #site-main { flex: 1 0 auto; }
   // 화면 주소: #캐릭터-목록 · #버전-캘린더-일정 · #갤러리 · #파티-구성 · #NAPS · #연주 · #핑크퍼스 · #업데이트 · #공지 (이름의 공백은 -, 홈은 #home 이나 주소 없음).
   // 코드 안쪽에서는 예전 이름(list · calendar · gallery · party · naps · play · pinkpus · updates · notice)을 그대로 써요.
   // 예전 영문 주소(#list · #party-12 · #play-3 …)도 그대로 열리고, 열리면 주소창은 한국어로 바로잡혀요.
-  var RT_NAME = { list: '캐릭터-목록', calendar: '버전-캘린더-일정', gallery: '갤러리', party: '파티-구성', partyhub: '파티-편성', gori: '궤도너머-침묵의고리', jansang: '과거의-잔상', utilhub: '유틸리티', naps: 'NAPS', play: '연주', pinkpus: '핑크퍼스', updates: '업데이트', notice: '공지' };
-  var RT_SUB = { party: 1, gori: 1, jansang: 1, play: 1, pinkpus: 1, updates: 1, notice: 1 };   // 끝에 -<글 번호>(업데이트는 -1-6 처럼 버전)를 붙여 그 글로 바로 갈 수 있는 화면
+  var RT_NAME = { list: '캐릭터-목록', calendar: '버전-캘린더-일정', gallery: '갤러리', party: '파티-구성', partyhub: '파티-편성', gori: '궤도너머-침묵의고리', jansang: '과거의-잔상', utilhub: '유틸리티', naps: 'NAPS', play: '연주', pinkpus: '핑크퍼스', daehoe: '대회', updates: '업데이트', notice: '공지' };
+  var RT_SUB = { party: 1, gori: 1, jansang: 1, play: 1, pinkpus: 1, daehoe: 1, updates: 1, notice: 1 };   // 끝에 -<글 번호>(업데이트는 -1-6 처럼 버전)를 붙여 그 글로 바로 갈 수 있는 화면
   function rtDecode(h) { var s = String(h == null ? '' : h).replace(/^#/, ''); try { s = decodeURIComponent(s); } catch (e) {} return s.normalize('NFC'); }
   // 주소(#…)를 안쪽 이름으로: '#버전-캘린더-일정' → 'calendar', '#파티-구성-12' → 'party-12', '#연주-3' → 'play-3'. 화면 이름이 아니면 풀어 쓴 글자 그대로(예: 캐릭터 이름·예전 영문 주소).
   function rtInner(h) {
@@ -3556,7 +3563,7 @@ body > #site-main { flex: 1 0 auto; }
   // 안쪽 이름 → 주소: rtHash('calendar') = '#버전-캘린더-일정', rtHash('party', 'abc') = '#파티-구성-abc'
   function rtHash(name, id) { return '#' + (RT_NAME[name] || name) + (id ? '-' + id : ''); }
   // 안쪽 이름 주소('list' · 'party-12')를 한국어 주소로. 화면 주소가 아니면 ''.
-  function rtOuter(inner) { var m = /^(list|calendar|gallery|party|partyhub|gori|jansang|utilhub|naps|play|pinkpus|updates|notice)(?:-(.+))?$/.exec(String(inner == null ? '' : inner)); return !m || (m[2] && !RT_SUB[m[1]]) ? '' : rtHash(m[1], m[2] || ''); }
+  function rtOuter(inner) { var m = /^(list|calendar|gallery|party|partyhub|gori|jansang|utilhub|naps|play|pinkpus|daehoe|updates|notice)(?:-(.+))?$/.exec(String(inner == null ? '' : inner)); return !m || (m[2] && !RT_SUB[m[1]]) ? '' : rtHash(m[1], m[2] || ''); }
   // 캐릭터 상세 주소: #<한국어 이름> (예: #잔홍 · 이름에 공백이 있으면 -로 이어요: #아카네-린).
   // 예전 주소(#character-p23 · #character-잔홍)와 번호(#p23)·영문 이름(#Zankou)도 그대로 열리고, 열리면 주소창은 #잔홍 으로 바로잡혀요.
   // 다른 화면 주소(#캐릭터-목록 · #갤러리 · #파티-구성-12 · 예전 #list · #calendar …)와 플랫폼이 쓰는 주소(#settings · #comment-… 등)는 캐릭터 이름으로 보지 않아요.
@@ -6073,6 +6080,75 @@ function statIcHtml(label) {
     flt: [{ k: 'all', t: '전체' }, { k: 'full', t: '4인 파티', f: function (p) { return p.pt.length === 4; } }, { k: 'few', t: '1~3인', f: function (p) { return p.pt.length > 0 && p.pt.length < 4; } }, { k: 'vid', t: '영상 있음', x: true, f: function (p) { return p.y.length > 0; } }, { k: 'fast', t: '10분 이내', x: true, f: function (p) { return p.mn > 0 && p.mn <= 10; } }],
     xs: [{ k: 'fz', t: '수익순', cmp: function (a, b) { return b.fz - a.fz; } }, { k: 'rate', t: '분당 수익순', cmp: function (a, b) { return ppRate(b) - ppRate(a); } }, { k: 'mn', t: '빠른순', cmp: function (a, b) { return (a.mn || 9999) - (b.mn || 9999); } }],
     parse: ppParse, pack: ppPack, check: ppCheck, blank: ppBlank, form: ppForm, input: ppInput, act: ppAct, badge: ppBadge, body: ppBody
+  });
+  // ── 대회 게시판 (#대회) — 대회에서 쓰는 나만의 조합(캐릭터 4명) 공유 ──
+  // 글 JSON: { v:1, ti, ds, m:[ ['캐릭터id','역할(선택)'], … 정확히 4개, 중복 캐릭터 불가 }
+  // 공용 엔진(board-kit.js) 위에 설정 하나로 만든 게시판이에요(연주·핑크퍼스와 같은 방식). 파티 구성 게시판과 달리 대체 캐릭터·보유 캐릭터 매칭은 없고,
+  // 「지금 쓰는 조합 그대로」 정확히 4명을 보여 주는 게 목적이라 칸을 늘리거나 줄일 수 없어요.
+  var DH_SLOTS = 4, DH_RN = 12, DH_DS = 600;
+  function dhCopt(sel) { return '<option value="">캐릭터 선택</option>' + store.map(function (c) { return '<option value="' + esc(c.id) + '"' + (c.id === sel ? ' selected' : '') + '>' + esc(c.name || c.id) + '</option>'; }).join(''); }
+  function dhParse(o) {
+    if (!Array.isArray(o.m) || o.m.length !== DH_SLOTS) return null;
+    var m = [], used = {}, i, s;
+    for (i = 0; i < o.m.length; i++) {
+      s = o.m[i]; if (!Array.isArray(s) || typeof s[0] !== 'string' || !s[0] || s[0].length > 40) return null;
+      if (used[s[0]]) return null; used[s[0]] = 1;
+      if (s[1] !== undefined && typeof s[1] !== 'string') return null;
+      m.push([s[0], typeof s[1] === 'string' ? s[1].slice(0, DH_RN) : '']);
+    }
+    return { m: m };
+  }
+  // 입력하는 동안(아직 다 채우지 않았거나 중복이 있어도) 용량 표시가 깨지지 않도록 빈 칸·중복 캐릭터는 조용히 빼고 계산해요(실제 저장은 check 가 막음).
+  function dhPack(o) {
+    var used = {}, m = [];
+    o.m.forEach(function (s) {
+      if (!s[0] || used[s[0]]) return; used[s[0]] = 1;
+      var r = s[1].trim(); m.push(r ? [s[0], r.slice(0, DH_RN)] : [s[0]]);
+    });
+    return { m: m };
+  }
+  function dhBlank(p) {
+    var m = [], i;
+    if (p) p.m.forEach(function (s) { m.push([s[0], s[1]]); });
+    else for (i = 0; i < DH_SLOTS; i++) m.push(['', '']);
+    return { m: m };
+  }
+  function dhCheck(o) {
+    var used = {}, i, c;
+    for (i = 0; i < o.m.length; i++) {
+      c = o.m[i][0];
+      if (!c) return (i + 1) + '번째 칸의 캐릭터를 골라 주세요.';
+      if (!CAT.byId[c]) return '지금 고를 수 없는 캐릭터가 들어 있어요. 캐릭터 목록을 다시 불러온 뒤 시도해 주세요.';
+      if (used[c]) return '같은 캐릭터를 두 번 넣을 수 없어요.';
+      used[c] = 1;
+    }
+    return '';
+  }
+  function dhForm(o) {
+    return '<div class="pt-fs">' + o.m.map(function (s, i) {
+      return '<fieldset class="pt-sl"><legend>' + (i + 1) + '번째 캐릭터</legend>' +
+        '<select class="pt-sel" data-f="c" data-s="' + i + '" aria-label="' + (i + 1) + '번째 캐릭터">' + dhCopt(s[0]) + '</select>' +
+        '<input class="pt-in" data-f="r" data-s="' + i + '" maxlength="' + DH_RN + '" placeholder="역할 (선택, 예: 메인 딜러)" value="' + esc(s[1]) + '" aria-label="' + (i + 1) + '번째 역할"></fieldset>';
+    }).join('') + '</div>';
+  }
+  function dhInput(o, t) {
+    var f = t.getAttribute('data-f'), s = o.m[+t.getAttribute('data-s')]; if (!s) return 0;
+    if (f === 'c') { s[0] = t.value; return 1; }
+    if (f === 'r') { s[1] = t.value; return 1; }
+    return 0;
+  }
+  function dhBody(p) {
+    return '<ul class="pt-slots dh-team">' + p.m.map(function (s) {
+      return '<li class="pt-s"><div class="pt-s1">' + ptAv(s[0]) + '<b>' + esc(ptNm(s[0])) + '</b></div>' + (s[1] ? '<small class="pt-lv">' + esc(s[1]) + '</small>' : '') + '</li>';
+    }).join('') + '</ul>';
+  }
+  var DAEHOE = bdDefine({
+    id: 'daehoe', key: 'dh', hash: 'daehoe', view: 'daehoe-view', box: 'dh-box', title: '대회', ds: DH_DS, catDep: true,
+    lead: '대회에서 쓰는 <b>나만의 조합</b>(캐릭터 4명)을 공유해 보세요. <b>추천</b>을 많이 받은 글이 위로 올라가요.',
+    newBtn: '조합 올리기', newTitle: '내 조합 올리기', editTitle: '내 조합 수정', tiPh: '예: 전속성 밸런스 조합', dsLabel: '설명 · 운용법', dsPh: '어떤 상황에 쓰는 조합인지, 운용 순서나 콤보, 주의할 점을 적어 주세요.',
+    jail: '추천이 낮아 가려진 조합이에요. 눌러서 보기', empty: '아직 올라온 조합이 없어요. 첫 조합을 올려 보세요!', emptyFilter: '조건에 맞는 조합이 없어요.',
+    flt: [{ k: 'all', t: '전체' }],
+    parse: dhParse, pack: dhPack, check: dhCheck, blank: dhBlank, form: dhForm, input: dhInput, body: dhBody
   });
   // ── 멀티 파티 게시판 공용 틀 (궤도 너머 - 침묵의 고리 · 과거의 잔상) ──
   // 유틸리티 게시판 틀(boards/board-kit.js)을 그대로 쓰되, '파티 구성'(parties/board.js)과 같은 역할 슬롯·대체 구조를 가진
@@ -8679,7 +8755,7 @@ window.NTE_MAP = {
   // 지금 상세 화면에 그려 둔 캐릭터(데이터가 갱신돼도 같으면 모달·재생 위치·입력을 건드리지 않기 위한 표시)
   var DET = { id: '', key: '', sig: '' };
   function detSig(c) { try { return JSON.stringify(c); } catch (e) { return String(Math.random()); } }
-  var TITLES = { list: '캐릭터 목록', calendar: '캘린더', gallery: '갤러리', party: '파티 구성', partyhub: '파티 편성', gori: '궤도 너머 - 침묵의 고리', jansang: '과거의 잔상', utilhub: '유틸리티', naps: 'NAPS', play: '연주', pinkpus: '핑크퍼스', updates: '업데이트', notice: '공지' };
+  var TITLES = { list: '캐릭터 목록', calendar: '캘린더', gallery: '갤러리', party: '파티 구성', partyhub: '파티 편성', gori: '궤도 너머 - 침묵의 고리', jansang: '과거의 잔상', utilhub: '유틸리티', naps: 'NAPS', play: '연주', pinkpus: '핑크퍼스', daehoe: '대회', updates: '업데이트', notice: '공지' };
   // route: 주소가 바뀌었을 때(hashchange·직접 호출). dataOnly: 카탈로그가 갱신됐을 때 — 주소는 그대로라서 보던 모달·전환·펼친 분류를 닫지 않고,
   // 상세는 보던 캐릭터가 실제로 바뀌었을 때만 다시 그려요
   function route(noScroll, dataOnly) {
@@ -8700,13 +8776,14 @@ window.NTE_MAP = {
     var ph = (h === 'partyhub');   // 파티 편성: 파티 구성 · 궤도 너머(침묵의 고리) · 과거의 잔상 중 고르는 들머리 화면
     var uh = (h === 'utilhub');   // 유틸리티: NAPS · 연주 · 핑크퍼스 중 고르는 들머리 화면
     var nps = (h === 'naps');   // NAPS: 게임 속 지도(features/map/map.js)
-    var bdm = /^(play|pinkpus|gori|jansang)(?:-([A-Za-z0-9_-]{1,40}))?$/.exec(h), bdk = bdm ? bdm[1] : '';   // 유틸리티·파티 편성 게시판: #연주 · #핑크퍼스 · #궤도너머-침묵의고리 · #과거의-잔상 (끝에 -<글 번호>를 붙이면 그 글로 바로 이동)
+    var bdm = /^(play|pinkpus|gori|jansang|daehoe)(?:-([A-Za-z0-9_-]{1,40}))?$/.exec(h), bdk = bdm ? bdm[1] : '';   // 유틸리티·파티 편성 게시판 + 대회: #연주 · #핑크퍼스 · #궤도너머-침묵의고리 · #과거의-잔상 · #대회 (끝에 -<글 번호>를 붙이면 그 글로 바로 이동)
     bdFocus(bdk, bdm && bdm[2] || '');
     var um = /^(updates|notice)(?:-([A-Za-z0-9_-]{1,40}))?$/.exec(h), ubd = um ? um[1] : '';   // #업데이트(-1-6 = 그 버전) · #공지(-9 = 그 공지)
     $('list-view').hidden = !!m || cal || gal || pty || nps || !!bdk || !!ubd || ph || uh;
     $('party-view').hidden = !pty; $('naps-view').hidden = !nps; $('partyhub-view').hidden = !ph; $('utilhub-view').hidden = !uh;
     $('play-view').hidden = bdk !== 'play'; $('pinkpus-view').hidden = bdk !== 'pinkpus';
     $('gori-view').hidden = bdk !== 'gori'; $('jansang-view').hidden = bdk !== 'jansang';
+    $('daehoe-view').hidden = bdk !== 'daehoe';
     $('updates-view').hidden = ubd !== 'updates'; $('notice-view').hidden = ubd !== 'notice';
     $('calendar-view').hidden = !cal;
     $('gallery-view').hidden = !gal;

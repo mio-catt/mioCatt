@@ -9,7 +9,7 @@
   // 지금 상세 화면에 그려 둔 캐릭터(데이터가 갱신돼도 같으면 모달·재생 위치·입력을 건드리지 않기 위한 표시)
   var DET = { id: '', key: '', sig: '' };
   function detSig(c) { try { return JSON.stringify(c); } catch (e) { return String(Math.random()); } }
-  var TITLES = { list: '캐릭터 목록', calendar: '캘린더', gallery: '갤러리', party: '파티 구성', partyhub: '파티 편성', gori: '궤도 너머 - 침묵의 고리', jansang: '과거의 잔상', utilhub: '유틸리티', naps: 'NAPS', play: '연주', pinkpus: '핑크퍼스', updates: '업데이트', notice: '공지' };
+  var TITLES = { list: '캐릭터 목록', calendar: '캘린더', gallery: '갤러리', party: '파티 구성', partyhub: '파티 편성', gori: '궤도 너머 - 침묵의 고리', jansang: '과거의 잔상', utilhub: '유틸리티', naps: 'NAPS', play: '연주', pinkpus: '핑크퍼스', daehoe: '대회', updates: '업데이트', notice: '공지' };
   // route: 주소가 바뀌었을 때(hashchange·직접 호출). dataOnly: 카탈로그가 갱신됐을 때 — 주소는 그대로라서 보던 모달·전환·펼친 분류를 닫지 않고,
   // 상세는 보던 캐릭터가 실제로 바뀌었을 때만 다시 그려요
   function route(noScroll, dataOnly) {
@@ -30,13 +30,14 @@
     var ph = (h === 'partyhub');   // 파티 편성: 파티 구성 · 궤도 너머(침묵의 고리) · 과거의 잔상 중 고르는 들머리 화면
     var uh = (h === 'utilhub');   // 유틸리티: NAPS · 연주 · 핑크퍼스 중 고르는 들머리 화면
     var nps = (h === 'naps');   // NAPS: 게임 속 지도(features/map/map.js)
-    var bdm = /^(play|pinkpus|gori|jansang)(?:-([A-Za-z0-9_-]{1,40}))?$/.exec(h), bdk = bdm ? bdm[1] : '';   // 유틸리티·파티 편성 게시판: #연주 · #핑크퍼스 · #궤도너머-침묵의고리 · #과거의-잔상 (끝에 -<글 번호>를 붙이면 그 글로 바로 이동)
+    var bdm = /^(play|pinkpus|gori|jansang|daehoe)(?:-([A-Za-z0-9_-]{1,40}))?$/.exec(h), bdk = bdm ? bdm[1] : '';   // 유틸리티·파티 편성 게시판 + 대회: #연주 · #핑크퍼스 · #궤도너머-침묵의고리 · #과거의-잔상 · #대회 (끝에 -<글 번호>를 붙이면 그 글로 바로 이동)
     bdFocus(bdk, bdm && bdm[2] || '');
     var um = /^(updates|notice)(?:-([A-Za-z0-9_-]{1,40}))?$/.exec(h), ubd = um ? um[1] : '';   // #업데이트(-1-6 = 그 버전) · #공지(-9 = 그 공지)
     $('list-view').hidden = !!m || cal || gal || pty || nps || !!bdk || !!ubd || ph || uh;
     $('party-view').hidden = !pty; $('naps-view').hidden = !nps; $('partyhub-view').hidden = !ph; $('utilhub-view').hidden = !uh;
     $('play-view').hidden = bdk !== 'play'; $('pinkpus-view').hidden = bdk !== 'pinkpus';
     $('gori-view').hidden = bdk !== 'gori'; $('jansang-view').hidden = bdk !== 'jansang';
+    $('daehoe-view').hidden = bdk !== 'daehoe';
     $('updates-view').hidden = ubd !== 'updates'; $('notice-view').hidden = ubd !== 'notice';
     $('calendar-view').hidden = !cal;
     $('gallery-view').hidden = !gal;
