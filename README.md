@@ -32,19 +32,21 @@ GitHub Pages는 처음 한 번만 저장소 **Settings → Pages → Build and d
 콘솔 칸의 **추천 콘솔 배치**(`apps/web/src/features/characters/console-layouts.js`)는 사진·계산으로 만든 표라서 손으로 고치지 않고 `python3 tools/deploy/make_console_layouts.py` 로 다시 만들어요(자세히는 docs/data-model.md 「추천 콘솔 배치」). 캐릭터 문서(`consoleInfo.sets[].layouts`)에 직접 적은 배치가 있으면 그게 우선이에요.
 
 ## 게시판(커뮤니티)
-메뉴의 **파티 구성**, **유틸리티**(연주 · 핑크퍼스), **대회**는 같은 방식의 글·댓글·추천 게시판이에요. 글은 브라우저에서 암호화돼 댓글 Worker(`apps/worker`)를 거쳐 비공개 저장소에 저장돼요.
+메뉴의 **파티 구성**, **유틸리티**(연주 · 핑크퍼스), **나만의 조합**(대회 들머리 아래)은 같은 방식의 글·댓글·추천 게시판이에요. 글은 브라우저에서 암호화돼 댓글 Worker(`apps/worker`)를 거쳐 비공개 저장소에 저장돼요.
 
 **유틸리티** 메뉴 맨 위의 **NAPS**는 게임 속 지도 메뉴예요(`#NAPS`, 사이트맵에서도 유틸리티 아래에 있어요). 끌어서 이동 · 휠/두 손가락 확대·축소 · 핀(분류 단추 · 검색 · 목록) · 크게 보기를 지원하는 지도 뷰어(`apps/web/src/features/map/`)예요. 지도 그림은 게임 타일 원본(`content/map/source/tiles/main/<단계>_<가로>_<세로>.jpg`)을 손대지 않고 한 장의 SVG 로 깔아 만들어요(`python3 tools/deploy/tile_map.py content/map/source/tiles/main --embed main` → `apps/web/src/shared/assets/map-art.js`; 자리마다 가장 자세한 타일이 보여요; 칸 크기가 다른 512px webp 타일 묶음 `content/map/source/tiles/main-512` 도 같이 깔아요. 비트맵 한 장뿐일 땐 `tools/deploy/trace_map.py` 로 벡터를 만들 수도 있어요), 핀·분류는 `content/map/map.js` 에 넣고(자세히는 `content/README.md` 의 '지도'), 그림이 없으면 "이미지 준비 중" 화면이 나와요.
+
+**대회** 메뉴는 **파티 편성·유틸리티와 같은 들머리(선택 화면)**예요. 지금은 카드가 하나(**나만의 조합**)뿐이지만, 앞으로 대회가 늘어나면 들머리에 카드를 더 추가하는 구조예요(`apps/web/src/app/main.html` 의 `daehoe-view`, `ph-row`/`ph-card`).
 
 | 게시판 | 해시 | 코드 | 올리는 것 |
 |---|---|---|---|
 | 파티 구성 | `#파티-구성` | `apps/web/src/features/parties/` | 파티 편성·슬롯 정보 |
 | 연주 | `#연주` | `apps/web/src/features/boards/play.js` | 악기(기타·피아노·드럼)별 악보. 기타는 게임의 건반 모드(3줄×12칸, 키보드 1~= · Q~] · A~Enter)와 프렛 모드(코드 휠 I~XXX), 피아노는 3줄×7음(Q~U · A~J · Z~M, ♯·♭), 드럼은 자유 입력. 악기별 분류 보기(영상 있음은 악기와 겹쳐 선택), 공유 코드(영문 알파벳+숫자 32자리), 유튜브 링크. 악보 입력은 **버튼(패드·코드 휠)·키보드로 바로 치기(게임 키 그대로, 한글 입력 상태 가능)·악보 칸에 글자로 쓰기** 세 가지 |
 | 핑크퍼스 | `#핑크퍼스` | `apps/web/src/features/boards/pinkpus.js` | 최대 4명의 파티 구성(캐릭터·역할) + 파밍 루트(단계별 장소·소요 시간·예상 수익·주의점), 4인 파티·1~3인 분류 보기(영상 있음·10분 이내는 겹쳐 선택), 유튜브 링크 |
-| 대회 | `#대회` | `apps/web/src/features/boards/daehoe.js` | 대회에서 쓰는 **나만의 조합**(정확히 4명, 중복 캐릭터 불가) + 역할(선택) + 운용법 설명. 파티 구성·핑크퍼스와 달리 대체 캐릭터·보유 캐릭터 매칭은 없어요 |
+| 나만의 조합 | `#나만의-조합`(대회 들머리 아래) | `apps/web/src/features/boards/najo.js` | 대회에서 쓰는 **나만의 조합**(정확히 4명, 중복 캐릭터 불가) + 역할(선택) + 운용법 설명. 파티 구성·핑크퍼스와 달리 대체 캐릭터·보유 캐릭터 매칭은 없어요 |
 
-- 연주·핑크퍼스·대회는 공용 엔진 `boards/board-kit.js` 위에 **게시판 설정 하나**(`PLAY`, `PINKPUS`, `DAEHOE`)로 만들어졌어요. 새 게시판은 설정을 하나 더 정의해 같은 규칙(쓰기 줄·수정 충돌 검사·추천·딥링크)을 그대로 받아요.
-- 게시판 ID 는 Worker 의 `/c/<게시판>` 경로를 그대로 써서 **Worker 코드를 바꾸지 않아도 돼요**. 다만 `BOARD_PATTERN` 을 설정했다면 `play`, `pinkpus`, `daehoe` 도 허용해야 해요(예: `^(party|p\d{2,3}|play|pinkpus|daehoe)$`).
+- 연주·핑크퍼스·나만의 조합은 공용 엔진 `boards/board-kit.js` 위에 **게시판 설정 하나**(`PLAY`, `PINKPUS`, `NAJO`)로 만들어졌어요. 새 게시판은 설정을 하나 더 정의해 같은 규칙(쓰기 줄·수정 충돌 검사·추천·딥링크)을 그대로 받아요.
+- 게시판 ID 는 Worker 의 `/c/<게시판>` 경로를 그대로 써서 **Worker 코드를 바꾸지 않아도 돼요**. 다만 `BOARD_PATTERN` 을 설정했다면 `play`, `pinkpus`, `najo` 도 허용해야 해요(예: `^(party|p\d{2,3}|play|pinkpus|najo)$`). `daehoe`(대회 들머리)·`partyhub`·`utilhub` 는 글이 없는 선택 화면이라 넣지 않아도 돼요.
 - 예전 주소 `#guitar` 는 `#play` 로 이어져요. 옛 기타 게시판(`guitar`)에는 저장된 글이 한 번도 없었어요(글 저장소의 전체 기록 확인, 2026-12-07) — 그래서 옮길 글이 없어요.
 - 영상은 **유튜브 링크만** 받아요(파일 업로드 저장소가 없어요). 글 하나는 암호화 전 JSON 이 약 2.9KB(한글 약 950자) 까지이고, 게시판 파일 하나는 1000개/900KB 상한이에요.
 

@@ -8,7 +8,7 @@
 //   REPO             (Text)   예: mio-catt/nte-comments
 //   ALLOWED_ORIGINS  (Text)   예: https://nteworld.cloud   (끝에 / 없이, 쉼표로 여러 개)
 //   ADMIN_HASH       (Secret, 선택) 관리자 삭제용. 설정하면 관리자 표식을 가진 사이트가 남의 코멘트를 지울 수 있어요(지운 자리는 g:2 '수감'으로 남음). 값 만드는 법: apps/worker/README.md · tools/deploy/maint_key.mjs
-//   BOARD_PATTERN    (Text, 선택) 허용할 게시판 ID 정규식. 예: ^(party|p\d{2,3}|play|pinkpus|gori|jansang|daehoe)$ (설정하면 play·pinkpus·gori·jansang·daehoe 포함 필수) — 비우면 형식(영문·숫자·_-, 40자)만 검사
+//   BOARD_PATTERN    (Text, 선택) 허용할 게시판 ID 정규식. 예: ^(party|p\d{2,3}|play|pinkpus|gori|jansang|najo)$ (설정하면 play·pinkpus·gori·jansang·najo 포함 필수) — 비우면 형식(영문·숫자·_-, 40자)만 검사
 //
 // 저장 파일 처리 원칙: 파일이 없으면(404) 새로 만들고, 있는데 읽거나 해석할 수 없으면 쓰지 않고 503(corrupt)으로 멈춥니다.
 //   (손상된 파일 위에 새 글만 덮어써서 기존 글이 사라지는 일을 막기 위해서예요. 복구는 저장소의 해당 파일 이력에서 하면 됩니다.)

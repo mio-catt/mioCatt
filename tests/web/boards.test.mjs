@@ -8,7 +8,7 @@ import vm from 'node:vm';
 
 const read = f => readFileSync(new URL('../../apps/web/src/features/' + f, import.meta.url), 'utf8');
 const uiSrc = read('comments/ui.js'), TOMB_HELPERS = uiSrc.slice(uiSrc.indexOf('  var CM_PRISON = '), uiSrc.indexOf('  function cmAdmMsg(e)'));   // 수감된 댓글·글 문구와 끼워 넣기 도우미는 실제 코드를 그대로 씀
-const SRC = ['media/helpers.js', '../shared/route-names.js', 'boards/board-kit.js', 'boards/play.js', 'boards/pinkpus.js', 'boards/daehoe.js'].map(read).join('\n') + '\n' + TOMB_HELPERS;
+const SRC = ['media/helpers.js', '../shared/route-names.js', 'boards/board-kit.js', 'boards/play.js', 'boards/pinkpus.js', 'boards/najo.js'].map(read).join('\n') + '\n' + TOMB_HELPERS;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => '&#' + ch.charCodeAt(0) + ';');
 const plain = x => JSON.parse(JSON.stringify(x));
 function el() { const e = { value: '', textContent: '', innerHTML: '', className: '', hidden: false, disabled: false, children: [], classList: { toggle() {}, add() {}, remove() {}, contains: () => false }, addEventListener() {}, querySelector: () => null, querySelectorAll: () => [], contains: () => false, setAttribute() {}, getAttribute: () => null, focus() {}, scrollIntoView() {} }; return e; }
@@ -198,10 +198,10 @@ test('핑크퍼스 입력·분류별 보기: 칸마다 캐릭터·역할이 들�
   assert.deepEqual(plain(B.flt.map(f => !!f.x)), [false, false, false, true, true], '영상 있음·10분 이내는 함께 고를 수 있는 추가 조건');
 });
 
-test('대회 글: 저장·복원·입력 확인(정확히 4명, 중복·미입력·없는 캐릭터는 거부)', () => {
+test('나만의 조합 글: 저장·복원·입력 확인(정확히 4명, 중복·미입력·없는 캐릭터는 거부)', () => {
   const store4 = [1, 2, 3, 4].map(n => ({ id: 'p0' + n, name: '캐릭터' + n }));
   const CAT4 = { byId: Object.fromEntries(store4.map(c => [c.id, c])) };
-  const c = load({ store: store4, CAT: CAT4 }), B = c.DAEHOE, o = c.bdBlank(B, null);
+  const c = load({ store: store4, CAT: CAT4 }), B = c.NAJO, o = c.bdBlank(B, null);
   assert.equal(o.m.length, 4, '캐릭터 칸은 4개');
   assert.match(B.check(o), /1번째 칸/, '아무것도 안 고르면 1번째 칸부터 안내');
   o.ti = '전속성 조합'; o.m = [['p01', ' 메인 딜러 '], ['p02', ''], ['p03', ''], ['p04', '']];
@@ -221,8 +221,8 @@ test('대회 글: 저장·복원·입력 확인(정확히 4명, 중복·미입�
   assert.deepEqual(plain(c.bdPack(B, mid).m), [['p01'], ['p02']]);
 });
 
-test('대회 글: 저장본은 정확히 4명, 중복 없는 캐릭터 배열이어야 한다(parse)', () => {
-  const c = load(), B = c.DAEHOE, good = { v: 1, ti: 't', ds: '', m: [['a'], ['b'], ['c'], ['d']] };
+test('나만의 조합 글: 저장본은 정확히 4명, 중복 없는 캐릭터 배열이어야 한다(parse)', () => {
+  const c = load(), B = c.NAJO, good = { v: 1, ti: 't', ds: '', m: [['a'], ['b'], ['c'], ['d']] };
   assert.ok(parseTxt(c, B, good));
   const bad = [
     { m: [] }, { m: 'x' }, { m: [['a'], ['b'], ['c']] }, { m: [['a'], ['b'], ['c'], ['d'], ['e']] },
@@ -236,18 +236,18 @@ test('대회 글: 저장본은 정확히 4명, 중복 없는 캐릭터 배열이
   assert.equal(longRole.m[0][1].length, 12, '역할은 12자까지만 읽음');
 });
 
-test('대회 글: 화면 표시는 글자를 이스케이프하고 4명의 캐릭터·역할을 보여준다', () => {
+test('나만의 조합 글: 화면 표시는 글자를 이스케이프하고 4명의 캐릭터·역할을 보여준다', () => {
   const evil = '<img src=x onerror=alert(1)>';
   const c = load({ ptNm: id => (id === 'p01' ? evil : id) });
-  const B = c.DAEHOE, p = { m: [['p01', evil], ['p02', ''], ['p03', ''], ['p04', '']] };
+  const B = c.NAJO, p = { m: [['p01', evil], ['p02', ''], ['p03', ''], ['p04', '']] };
   const html = B.body(p);
   assert.ok(!html.includes('<img'), '이스케이프되지 않은 <img> 가 없어야 함');
   assert.ok(html.includes('&#60;img src=x'), '글자 그대로(이스케이프) 보임');
-  assert.match(html, /dh-team/); assert.equal((html.match(/<small class="pt-lv">/g) || []).length, 1, '역할이 있는 칸(1명)만 역할을 그림');
+  assert.match(html, /nj-team/); assert.equal((html.match(/<small class="pt-lv">/g) || []).length, 1, '역할이 있는 칸(1명)만 역할을 그림');
 });
 
-test('대회 입력: 칸마다 캐릭터·역할이 따로 들어가고, 범위 밖 칸은 무시한다', () => {
-  const c = load(), B = c.DAEHOE, o = c.bdBlank(B, null), el = (f, i, v) => ({ getAttribute: k => (k === 'data-f' ? f : k === 'data-o' ? null : k === 'data-s' ? String(i) : null), value: v });
+test('나만의 조합 입력: 칸마다 캐릭터·역할이 따로 들어가고, 범위 밖 칸은 무시한다', () => {
+  const c = load(), B = c.NAJO, o = c.bdBlank(B, null), el = (f, i, v) => ({ getAttribute: k => (k === 'data-f' ? f : k === 'data-o' ? null : k === 'data-s' ? String(i) : null), value: v });
   assert.equal(B.input(o, el('c', 1, 'p02')), 1); assert.equal(B.input(o, el('r', 1, '서포터')), 1); assert.deepEqual(plain(o.m[1]), ['p02', '서포터']);
   assert.equal(B.input(o, el('c', 9, 'p01')), 0, '범위 밖 칸은 무시'); assert.equal(o.m.length, 4);
 });
