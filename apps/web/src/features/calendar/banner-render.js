@@ -112,7 +112,11 @@
   function bnMark() {
     document.querySelectorAll('#banner .bn-dot').forEach(function (d, j) { d.classList.toggle('on', j === bnIdx); d.setAttribute('aria-current', j === bnIdx ? 'true' : 'false'); });
     var bx = $('banner'); bx.style.setProperty('--bn-ms', (bnIdx === 0 && bnSpot() ? BN_MS * 2 : BN_MS) + 'ms');
-    bx.classList.remove('run'); void bx.offsetWidth; if (!bnHold && !document.hidden && !bnUserPause) bx.classList.add('run');
+    var run = !bnHold && !document.hidden && !bnUserPause, bar = bx.querySelector('.bn-prog i');
+    // 마우스를 올려 멈출 때는 진행 막대가 0으로 튀지 않고 지금 채워진 자리에서 멈춰요(호버 중 "다시 처음부터"로 보이는 문제 방지)
+    if (!run && bar && bx.classList.contains('run')) bar.style.width = getComputedStyle(bar).width;
+    bx.classList.remove('run'); void bx.offsetWidth;
+    if (run) { if (bar) bar.style.width = ''; bx.classList.add('run'); }
   }
   function bnPlay() {
     clearInterval(bnTimer); bnDwell = false;
