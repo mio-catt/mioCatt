@@ -55,8 +55,9 @@ test('숫자(필수 드라이브)는 4개이고 그 모양 묶음이 키와 같�
   }
 });
 
-test('특화 칸 수 드라이브가 최대다 — 3칸이면 필수 3칸 개수 + 2, 2칸이면 필수 2칸 개수 + 4', () => {
+test('특화 칸 수 드라이브가 최대다 — 3칸이면 필수 3칸 개수 + 2, 2칸이면 필수 2칸 개수 + 4(단, "실제 배치" 표시가 있으면 실제 게임 배치라 예외)', () => {
   for (const { key, i, l, size } of entries) {
+    if (l.t === '실제 배치') continue;
     const L = g.layParse(l.r), n = L.pcs.filter(p => p.cells.length === size).length, req = L.pcs.filter(p => p.req && p.cells.length === size).length;
     assert.equal(n, req + (size === 3 ? 2 : 4), `${key}#${i} 특화 ${size}칸 드라이브 수`);
   }
