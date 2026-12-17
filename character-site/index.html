@@ -9200,7 +9200,12 @@ window.NTE_MAP = {
     bx.addEventListener('scrollend', function (e) { var tr = e.target; if (tr.classList && tr.classList.contains('bn-track') && !bnAnim) { clearTimeout(st); bnSettle(tr); } }, { capture: true, passive: true });
     // 손가락/트랙패드로 직접 넘기면 내 애니메이션은 멈춰요(브라우저 스냅이 이어받음)
     bx.addEventListener('touchstart', function (e) { var tr = e.target.closest && e.target.closest('.bn-track'); if (tr) bnStop(tr); }, { passive: true });
-    bx.addEventListener('wheel', function (e) { var tr = e.target.closest && e.target.closest('.bn-track'); if (tr && bnAnim && Math.abs(e.deltaX) > Math.abs(e.deltaY)) bnStop(tr); }, { passive: true });
+    // 가로 스크롤 전용 칸이라, 마우스 휠처럼 세로로만 돌리는 입력을 브라우저가 옆으로 바꿔치기할 수 있어요 → 세로 휠은 막고 페이지를 그대로 스크롤해요(옆으로 트랙패드로 미는 건 그대로 둠)
+    bx.addEventListener('wheel', function (e) {
+      var tr = e.target.closest && e.target.closest('.bn-track'); if (!tr) return;
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { if (bnAnim) bnStop(tr); return; }
+      e.preventDefault(); window.scrollBy(0, e.deltaY);
+    }, { passive: false });
     bx.addEventListener('keydown', function (e) {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
       var tr = bx.querySelector('.bn-track'); if (!tr || bnReal(tr) < 2) return;
