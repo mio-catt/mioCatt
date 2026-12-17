@@ -55,9 +55,12 @@ test('숫자(필수 드라이브)는 4개이고 그 모양 묶음이 키와 같�
   }
 });
 
-test('특화 칸 수 드라이브가 최대다 — 3칸이면 필수 3칸 개수 + 2, 2칸이면 필수 2칸 개수 + 4(단, "실제 배치" 표시가 있으면 실제 게임 배치라 예외)', () => {
+// 니샤가 실제 게임에서 쓰는 배치(화면에는 꼬리표 없이 조용히 끼워 넣음) — 필수 4개는 다 들어가지만
+// 그 외 칸이 3칸으로 안 뭉쳐서 아래 "최대" 검증을 통과 못 해요. 운영자가 직접 짚어 준 실제 배치라 예외로 둬요.
+const ACTUAL_PLACEMENT_ROWS = ['.aa33', 'aa432', '144.2', '14..2', 'bbcc.'].join('/');
+test('특화 칸 수 드라이브가 최대다 — 3칸이면 필수 3칸 개수 + 2, 2칸이면 필수 2칸 개수 + 4(단, 니샤의 실제 게임 배치 한 종류는 예외)', () => {
   for (const { key, i, l, size } of entries) {
-    if (l.t === '실제 배치') continue;
+    if (l.r.join('/') === ACTUAL_PLACEMENT_ROWS) continue;
     const L = g.layParse(l.r), n = L.pcs.filter(p => p.cells.length === size).length, req = L.pcs.filter(p => p.req && p.cells.length === size).length;
     assert.equal(n, req + (size === 3 ? 2 : 4), `${key}#${i} 특화 ${size}칸 드라이브 수`);
   }
