@@ -34897,6 +34897,20 @@
         }
       ]
     },
+    "consoleType": 4,
+    "consoleInfo": {
+      "trait": "Ⅲ형 특화",
+      "traitText": "Ⅲ형 드라이브를 1개 장착할 때마다 HP+10%"
+    },
+    "skillIcons": {
+      "normal": "/_blob/90e2b65a4fda45cbb620df95de3eb41b",
+      "bile": "/_blob/19eaca1c6309c24f2a1d4fbc010559aa",
+      "ult": "/_blob/1461a86891b05b24c88ab327f2aaa624",
+      "support": "/_blob/e807e8b2c2fb79cf6f7697bfb0ae953a",
+      "ps0": "/_blob/f514c239cd56157c36d3eccaff1632fa",
+      "ps1": "/_blob/6160c37aafde0aa70dc300bac6cf6d59",
+      "ps2": "/_blob/d35bd8db1fc9e4299b090bbf5238a007"
+    },
     "name": "앨리",
     "nameAlt": "Ellie",
     "nameCn": "绘莉",
@@ -35097,6 +35111,22 @@
       ]
     },
     "consoleType": 2,
+    "consoleInfo": {
+      "rows": [
+        {
+          "label": "카트리지",
+          "value": "악마의 피: 저주"
+        },
+        {
+          "label": "메인 옵션",
+          "value": "치명 확률 / 치명 피해"
+        },
+        {
+          "label": "부옵션",
+          "value": "치명 피해 / 치명 확률 / 피해 증가 / 공격력 % / 기타"
+        }
+      ]
+    },
     "element": "혼",
     "name": "니샤",
     "nameAlt": "Nitsa",

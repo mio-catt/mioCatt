@@ -593,6 +593,13 @@
     "0184b0aadeb32c0677ea7c79a1743266": "NTE_img_Skill_호토리-특성-빙설의-의식.webp",
     "5c051142e90200c16ccea7e86d833b96": "NTE_img_Skill_호토리-패시브1-유령난초-문장.webp",
     "0b2fc9b3ab0c73724a5b887433fafd72": "NTE_img_Skill_호토리-패시브2-세상의-모든-진귀한-것.webp",
+    "90e2b65a4fda45cbb620df95de3eb41b": "NTE_img_Skill_앨리-일반.webp",
+    "19eaca1c6309c24f2a1d4fbc010559aa": "NTE_img_Skill_앨리-바이레일.webp",
+    "1461a86891b05b24c88ab327f2aaa624": "NTE_img_Skill_앨리-울티메이트.webp",
+    "e807e8b2c2fb79cf6f7697bfb0ae953a": "NTE_img_Skill_앨리-지원.webp",
+    "f514c239cd56157c36d3eccaff1632fa": "NTE_img_Skill_앨리-패시브1.webp",
+    "6160c37aafde0aa70dc300bac6cf6d59": "NTE_img_Skill_앨리-패시브2.webp",
+    "d35bd8db1fc9e4299b090bbf5238a007": "NTE_img_Skill_앨리-패시브3.webp",
     // Skin
     "479eedea223a5258243bff3a0486d2de": "NTE_img_Skin_Exe-X.webp",
     "e8ab982c18e3a0cb4e7a3548a600971d": "NTE_img_Skin_Exe-빛속의-영원.webp",
