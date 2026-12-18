@@ -34893,7 +34893,13 @@
       "items": [
         {
           "name": "꽃피움 극장",
-          "own": true
+          "own": true,
+          "rank": 1,
+          "tier": "S급",
+          "stats": [
+            "공격력 570",
+            "HP 30.00%"
+          ]
         }
       ]
     },
@@ -35068,6 +35074,72 @@
           ]
         ],
         "basis": "이능력 4종 1 → 10레벨"
+      },
+      "ark": {
+        "mats": [
+          [
+            {
+              "name": "연한 염료",
+              "img": "/_blob/d3ec0dbe3d214304f800abfc4522ab4e",
+              "count": 0
+            },
+            {
+              "name": "무채색 염료",
+              "img": "/_blob/3dd314964c171633a77c877ae8c294ef",
+              "count": 0
+            },
+            {
+              "name": "혼돈 염료",
+              "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
+              "count": 369
+            }
+          ],
+          [
+            {
+              "name": "입문자 드라마 코어",
+              "img": "/_blob/e650f135a56cfbe57bf4cf196116ec16",
+              "count": 14
+            },
+            {
+              "name": "마스터 드라마 코어",
+              "img": "/_blob/a93669335b44860a8a9804e64686c9b6",
+              "count": 18
+            },
+            {
+              "name": "콜렉터 드라마 코어",
+              "img": "/_blob/6ae7e4155825e97e284c93239c690a62",
+              "count": 18
+            }
+          ],
+          [
+            {
+              "name": "흐릿한 숫자 부호",
+              "img": "/_blob/436ca12322af574283b21bf0839b5ec8",
+              "count": 14
+            },
+            {
+              "name": "미해독 숫자 부호",
+              "img": "/_blob/8462748c16fdcc2689eca7cdd92c6331",
+              "count": 18
+            },
+            {
+              "name": "뒤틀린 숫자 부호",
+              "img": "/_blob/4ed48b828ade291384ebf05a187dbe01",
+              "count": 18
+            }
+          ],
+          [
+            {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
+              "count": 1527000
+            }
+          ]
+        ],
+        "basis": "꽃피움 극장 Lv.1 → 80",
+        "min": 1,
+        "max": 80,
+        "calc": "ark-s"
       }
     },
     "skins": [
@@ -35097,7 +35169,13 @@
       "items": [
         {
           "name": "E8=Q#",
-          "own": true
+          "own": true,
+          "rank": 1,
+          "tier": "S급",
+          "stats": [
+            "공격력 570",
+            "치명 확률 24.00%"
+          ]
         },
         {
           "name": "시간 밖으로의 행진",
@@ -35360,6 +35438,72 @@
           ]
         ],
         "basis": "이능력 4종 1 → 10레벨"
+      },
+      "ark": {
+        "mats": [
+          [
+            {
+              "name": "연한 염료",
+              "img": "/_blob/d3ec0dbe3d214304f800abfc4522ab4e",
+              "count": 0
+            },
+            {
+              "name": "무채색 염료",
+              "img": "/_blob/3dd314964c171633a77c877ae8c294ef",
+              "count": 0
+            },
+            {
+              "name": "혼돈 염료",
+              "img": "/_blob/4b19001bf429507942b943d8ca76c9b1",
+              "count": 369
+            }
+          ],
+          [
+            {
+              "name": "무미 냉디저트",
+              "img": "/_blob/cbed47dce8227acec2e252f95f329e46",
+              "count": 14
+            },
+            {
+              "name": "오리지널 냉디저트",
+              "img": "/_blob/e28dd3d3586d0e4465b6fef4bfb6c99a",
+              "count": 18
+            },
+            {
+              "name": "스페셜 냉디저트",
+              "img": "/_blob/52e83e59fc5a6152d08737d9e1ed1d0f",
+              "count": 18
+            }
+          ],
+          [
+            {
+              "name": "허황된 망상",
+              "img": "/_blob/f08d37fd064bb5c1e3708f3dd6343921",
+              "count": 14
+            },
+            {
+              "name": "간절한 망상",
+              "img": "/_blob/e8ba49dc92247cd68ebe5aaf1222a561",
+              "count": 18
+            },
+            {
+              "name": "초월적 망상",
+              "img": "/_blob/4e9d9691ba2e840d07ab6c16178a147e",
+              "count": 18
+            }
+          ],
+          [
+            {
+              "name": "비틀 코인",
+              "img": "/_blob/5d1e3483c663b84c72dd11a20f6b09fa",
+              "count": 1527000
+            }
+          ]
+        ],
+        "basis": "E8=Q# Lv.1 → 80",
+        "min": 1,
+        "max": 80,
+        "calc": "ark-s"
       }
     },
     "skins": [
