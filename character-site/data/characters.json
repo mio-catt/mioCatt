@@ -35158,6 +35158,7 @@
     ]
   },
   "p27": {
+    "ability": "유연한 자아",
     "affiliationPath": [
       "써클",
       "이상 관리국",
@@ -35192,6 +35193,7 @@
       ]
     },
     "awakenAnim": "assets/awakening/1078-Nitsa-awaken.webm",
+    "birthday": "4월 2일",
     "consoleType": 2,
     "consoleInfo": {
       "rows": [
