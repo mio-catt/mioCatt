@@ -116,7 +116,7 @@
 .lay-bd .lp { stroke: none; }
 .lay-bd .lp.r { fill: #f6c453; }
 .lay-bd .lp.o { fill: #7d8699; }
-.lay-bd .lp-x { fill: rgba(255, 255, 255, .06); }
+.lay-bd .lp-x { fill: rgba(255, 255, 255, .08); stroke: rgba(255, 255, 255, .2); stroke-width: 1; }
 .lay-bn { margin: 6px 0 0; display: grid; gap: 1px; font-size: .78rem; line-height: 1.35; }
 .lay-bn b { font-weight: 800; color: #f6c453; word-break: keep-all; overflow-wrap: anywhere; }
 .lay-bn small { font-size: .68rem; color: #aab2c4; }
