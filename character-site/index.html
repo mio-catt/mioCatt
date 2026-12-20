@@ -1571,6 +1571,7 @@ header.site { border-bottom: 3px solid #0ee4ea; }
 
 /* 섹션 제목("분류"/"캐릭터 목록"): 디자인 시스템의 SectionTitle — 핑크 속도선(speed-line) + 굵게 스큐 */
 #filters > h2, #list-view #list-title { display: flex; align-items: center; gap: 10px; margin: 0 0 14px;
+  padding-left: 0; border-left: 0; /* 기본 h2 의 시안 세로줄은 빼고 핑크 속도선만 남겨요 */
   font-size: 1.3rem; font-weight: 950; letter-spacing: -.04em; transform: skew(-7deg); }
 #filters > h2::before, #list-view #list-title::before { content: ""; display: inline-block; flex: none;
   width: 16px; height: 14px; transform: skewX(-24deg);
