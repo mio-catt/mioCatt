@@ -160,7 +160,7 @@ header.site { border-bottom: 3px solid #0ee4ea; }
   font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pu-row:hover .pu-title { color: #ff6ca0; }
 
-/* 파티 편성: 무채색 처리는 투명한 그림에만 적용한다. */
+/* 파티 편성: 캐릭터 그림은 원래 색 그대로(회색/무채색 처리 없음) */
 .side-panel .pt-cta { margin: 0; flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px;
   border: 0; border-radius: 14px; min-height: 150px; padding: 19px 18px; background: #0ee4ea; color: #15151a;
   position: relative; overflow: hidden; isolation: isolate; box-shadow: 0 4px 0 #07080b; }
@@ -169,7 +169,7 @@ header.site { border-bottom: 3px solid #0ee4ea; }
   -webkit-mask-image: linear-gradient(90deg, transparent, #000); mask-image: linear-gradient(90deg, transparent, #000); }
 .side-panel .pt-cta-art { position: absolute; z-index: -1; top: -7%; left: 70%; transform: translateX(-42%);
   height: 100%; aspect-ratio: 2.1; max-width: 94%; pointer-events: none; }
-.side-panel .pt-cta-art img { display: block; width: 100%; height: auto; filter: grayscale(100%) contrast(1.06); }
+.side-panel .pt-cta-art img { display: block; width: 100%; height: auto; }
 .side-panel .pt-cta-label { font: 900 10px/1.2 "Courier New", monospace; letter-spacing: .09em;
   background: #15151a; color: #fff; padding: 4px 8px; transform: skewX(-10deg); box-shadow: 3px 3px 0 #ff508b; }
 .side-panel .pt-cta-t { font-size: 26px; line-height: 1.35; font-weight: 950; letter-spacing: -.05em; transform: skewX(-8deg); }
