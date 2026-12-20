@@ -1499,43 +1499,62 @@ input, select, textarea { font-size: max(16px, 1em); }
 @media (min-width: 768px) { .bn-evbg { --k: .62; --xt: .72; } }
 @media (min-width: 768px) { .bn-evbg { --xtm: .72; } }
 
-/* ===== 홈(캐릭터 목록) 네온 리프레시 — 시안(NTE-World-Dark.html)의 색·타이포·장식을 실제 구조(소식 배너·분류·목록)에 맞춰 입혀요 =====
-   색은 기존 토큰을 그대로 써요(--accent #2fe6ff·--accent2 #ff3d9a 가 이미 시안의 네온 시안/핑크와 거의 같아요).
-   참고: base.css 의 바탕(:root, data-theme 없음)이 이미 짙은 남색이고 "Dark" 토글은 거기에 효과만 더하는 구조라서(
-   card-transition.js 의 applyTheme — dark=false 면 data-theme 속성 자체를 지워요), 두 모드 모두 배경 톤이 원래도 비슷해요. */
+/* ===== 홈(캐릭터 목록) 네온 리프레시 =====
+   사용자가 직접 만든 디자인 시스템 아티팩트("NTE WORLD" tokens.json/bundle.css)의 값을 그대로 옮겨요.
+   핵심은 흐린 네온 글로우가 아니라 또렷한 원색 + 블러 없는 "단단한" 오프셋 그림자예요(디자인 시스템 README:
+   "흐린 그림자는 쓰지 않습니다"). 그래서 이전에 넣었던 rgba 블러 box-shadow들을 걷어내고, 시안 #0ee4ea·
+   핑크 #ff508b·잉크 #15151a 원색 + 0 4px 0 #07080b(패널) / 3px 3px 0 #ff508b(코드 라벨) 하드 섀도로 바꿨어요.
+   참고: base.css 의 바탕(:root, data-theme 없음)이 이미 짙은 남색이고 "Dark" 토글은 거기에 효과만 더하는
+   구조라서(card-transition.js 의 applyTheme — dark=false 면 data-theme 속성 자체를 지워요), 두 모드 모두
+   배경 톤이 원래도 비슷해요. */
 
-/* 로고 엠블럼(NTE 조각은 사선 배경 박스, World 는 글자만) — 헤더(.site-name)와 홈 스플래시(.home-name) 둘 다 공용 */
-.nte-mark { display: inline-block; margin-right: 9px; padding: 3px 10px 4px; background: var(--accent); color: #04121a;
-  font-weight: 900; font-size: .92em; letter-spacing: .06em; transform: skewX(-12deg); box-shadow: 0 0 0 1px rgba(47,230,255,.6), 0 0 22px rgba(47,230,255,.65); }
+/* 상단 바: 디자인 시스템의 nte-bar — 바닥에 3px 시안 밑줄(하드 엣지, 블러 없음) */
+header.site { border-bottom: 3px solid #0ee4ea; }
+
+/* 로고 엠블럼(NTE 조각은 사선 배경 박스, World 는 글자만) — 헤더(.site-name)와 홈 스플래시(.home-name) 둘 다 공용.
+   디자인 시스템의 logo 타입(Impact/Arial Narrow, skewX(-10deg))을 따르고, 엠블럼 자체엔 그림자를 넣지 않아요(원본도 없음). */
+.nte-mark { display: inline-block; margin-right: 9px; padding: 3px 10px 4px; background: #0ee4ea; color: #15151a;
+  font-family: Impact, "Arial Narrow", sans-serif; font-weight: 400; font-size: 1.05em; letter-spacing: .02em;
+  transform: skewX(-12deg); text-transform: uppercase; }
 .nte-mark > span { display: inline-block; transform: skewX(12deg); }
-.nte-sub { color: var(--muted); font-weight: 700; }
+.nte-sub { font-family: Impact, "Arial Narrow", sans-serif; font-weight: 400; color: var(--muted); letter-spacing: .01em; }
 
 .site-name { font-weight: 800; letter-spacing: .02em; display: flex; align-items: center; }
 .site-name::before { display: none; } /* 기존 작은 회전 사각 점은 엠블럼으로 대체 */
 
 /* 홈 스플래시("NTE World" + 방문하기): 같은 엠블럼을 더 크게, 배경에 옅은 하프톤 점 질감 */
 .home-name { display: flex; align-items: center; justify-content: center; gap: 2px; }
-.home-name .nte-mark { margin-right: 4px; box-shadow: 0 0 0 1px rgba(47,230,255,.65), 0 0 40px rgba(47,230,255,.75); }
-.home-name .nte-sub { color: #eef3ff; text-shadow: 0 2px 22px rgba(0,0,0,.5); }
+.home-name .nte-mark { margin-right: 4px; font-size: 1.5em; }
+.home-name .nte-sub { color: #eef3ff; text-shadow: 0 2px 22px rgba(0,0,0,.5); font-size: 1.5em; }
 .home::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .5;
   background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.6px); background-size: 15px 15px; }
-.enter { font-weight: 800; box-shadow: 0 0 0 1px rgba(47,230,255,.45), 0 10px 32px rgba(47,230,255,.4); }
-.enter:hover { box-shadow: 0 0 0 1px rgba(47,230,255,.7), 0 10px 36px rgba(47,230,255,.6); }
+.enter { font-weight: 800; box-shadow: 4px 4px 0 #15151a; }
+.enter:hover { box-shadow: 6px 6px 0 #15151a; transform: translate(-2px, -2px); }
 
-/* 분류 칩: 각진 스큐 모양 대신 둥근 알약 모양으로. 선택된 칩은 이미 시안 색으로 꽉 차는데(filters.css), 그 위에 네온 글로우를 더해 더 또렷하게 */
-.chip { clip-path: none !important; border-radius: 999px !important; padding: 8px 20px !important; font-weight: 600; transition: background .15s, color .15s, box-shadow .15s; }
-.chip[aria-pressed="true"], .chip[aria-expanded="true"] { box-shadow: 0 0 0 1px rgba(47,230,255,.75), 0 0 20px rgba(47,230,255,.6); }
+/* 분류 칩: 디자인 시스템의 FilterChip 그대로 — 각진 radius-sm, 선택 시 테두리까지 꽉 찬 시안(그림자 없음) */
+.chip { clip-path: none !important; border-radius: 5px !important; padding: 7px 15px !important; font-weight: 800;
+  transition: background .15s, color .15s, border-color .15s; }
+.chip[aria-pressed="true"], .chip[aria-expanded="true"] { background: #0ee4ea !important; color: #15151a !important;
+  border-color: #0ee4ea !important; font-weight: 900; box-shadow: none !important; }
 .group-row > .col > .chip::before { display: none !important; }
-.group-row > .col > .chip { padding-left: 20px !important; }
-.sort-row .chip, .reset-row .chip { padding: 6px 16px !important; }
+.group-row > .col > .chip { padding-left: 15px !important; }
+.sort-row .chip, .reset-row .chip { padding: 6px 14px !important; }
 
-/* 분류 드롭다운 안의 값 칩들(예: 속성 눌렀을 때 나오는 불/물 등)이 브랜드 색과 안 어울리는 탁한 남색이었던 걸 네온 톤으로 맞춰요 */
-.col .level .chip { background: #10263f; color: #8fd9ff; }
-.col .level .chip:hover { color: #fff; }
-.col .level .chip[aria-pressed="true"] { background: var(--accent); color: #04121a; box-shadow: 0 0 14px rgba(47,230,255,.5); }
-.col .level .level .chip { background: #241229; color: #ffb3da; }
-.col .level .level .chip:hover { color: #fff; }
-.col .level .level .chip[aria-pressed="true"] { background: var(--accent2); color: #2a0414; box-shadow: 0 0 14px rgba(255,61,154,.5); }
+/* 분류 드롭다운 안의 값 칩들(예: 속성 눌렀을 때 나오는 빛/암 등)이 브랜드와 안 어울리는 탁한 남색이었던 걸
+   패널 보조 면 톤으로 맞추고, 선택 시엔 (칩 전체와 똑같이) 꽉 찬 시안으로 */
+.col .level .chip { background: var(--surface2); color: var(--ink); border: 1px solid var(--line); }
+.col .level .chip:hover { border-color: #0ee4ea; color: #0ee4ea; }
+.col .level .chip[aria-pressed="true"], .col .level .level .chip[aria-pressed="true"] {
+  background: #0ee4ea; color: #15151a; border-color: #0ee4ea; }
+.col .level .level .chip { background: var(--surface2); color: var(--ink); border: 1px solid var(--line); }
+.col .level .level .chip:hover { border-color: #0ee4ea; color: #0ee4ea; }
+
+/* 섹션 제목("분류"/"캐릭터 목록"): 디자인 시스템의 SectionTitle — 핑크 속도선(speed-line) + 굵게 스큐 */
+#filters > h2, #list-view #list-title { display: flex; align-items: center; gap: 10px; margin: 0 0 14px;
+  font-size: 1.3rem; font-weight: 950; letter-spacing: -.04em; transform: skew(-7deg); }
+#filters > h2::before, #list-view #list-title::before { content: ""; display: inline-block; flex: none;
+  width: 16px; height: 14px; transform: skewX(-24deg);
+  background: repeating-linear-gradient(90deg, #ff508b 0 4px, transparent 4px 7px); }
 
 /* 홈 허브 2단 레이아웃: 본문(배너·분류·목록) + 사이드 패널(픽업 일정·파티 편성·바로가기) */
 .hub { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 316px); gap: 26px; align-items: start; }
@@ -1543,47 +1562,57 @@ input, select, textarea { font-size: max(16px, 1em); }
 .side-panel { display: grid; gap: 18px; position: sticky; top: 16px; }
 @media (max-width: 880px) { .hub { grid-template-columns: minmax(0, 1fr); } .side-panel { position: static; } }
 
-/* 픽업 일정 패널 */
-.pickup { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 10px; }
+/* 픽업 일정 패널: 디자인 시스템의 패널(line-300 외곽선 + 0 4px 0 하드 섀도) */
+.pickup { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px 10px;
+  box-shadow: 0 4px 0 #07080b; }
 .pu-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
-.pu-head h3 { margin: 0; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
-.pu-mark { width: 10px; height: 10px; border-radius: 2px; background: linear-gradient(135deg, var(--accent), var(--accent2)); transform: rotate(45deg); box-shadow: 0 0 14px rgba(47,230,255,.8); }
-.pu-ver { font-size: .72rem; font-weight: 700; color: #04121a; background: var(--accent); border-radius: 999px; padding: 2px 9px; margin-left: 2px; box-shadow: 0 0 12px rgba(47,230,255,.55); }
+.pu-head h3 { margin: 0; font-size: 1.05rem; font-weight: 950; letter-spacing: -.03em; transform: skew(-7deg);
+  display: flex; align-items: center; gap: 8px; }
+/* 기존 다이아몬드(.pu-mark)를 SectionTitle과 같은 핑크 속도선으로 교체 */
+.pu-mark { width: 16px; height: 14px; border-radius: 0; background: repeating-linear-gradient(90deg, #ff508b 0 4px, transparent 4px 7px);
+  transform: skewX(-24deg); box-shadow: none; }
+.pu-ver { font-size: .72rem; font-weight: 800; color: #15151a; background: #0ee4ea; border-radius: 999px; padding: 2px 9px;
+  margin-left: 2px; box-shadow: none; }
 .pu-all { font-size: .78rem; color: var(--muted); text-decoration: none; white-space: nowrap; }
-.pu-all:hover { color: var(--accent); }
+.pu-all:hover { color: #ff6ca0; }
 .pu-list { display: grid; }
-.pu-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink); }
-.pu-list .pu-row:first-child { border-top: 0; }
-.pu-art { flex: none; width: 40px; height: 40px; border-radius: 10px; overflow: hidden; background: repeating-linear-gradient(135deg, #232326 0 8px, #1b1b1d 8px 16px); }
+.pu-row { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-top: 1px solid var(--line);
+  text-decoration: none; color: var(--ink); }
+.pu-list .pu-row:first-child { border-top: 2px solid var(--ink); }
+.pu-art { flex: none; width: 40px; height: 40px; border-radius: 7px; overflow: hidden;
+  background: repeating-linear-gradient(135deg, #232326 0 8px, #1b1b1d 8px 16px); }
 .pu-art img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
 .pu-txt { min-width: 0; flex: 1; display: grid; gap: 1px; }
-.pu-title { font-size: .86rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pu-name { font-size: .74rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pu-when { flex: none; font-size: .72rem; color: var(--muted); text-align: right; }
-.pu-when b { display: inline-block; background: var(--accent); color: #04121a; font-weight: 800; border-radius: 999px;
-  padding: 1px 8px; font-variant-numeric: tabular-nums; box-shadow: 0 0 10px rgba(47,230,255,.5); }
-.pu-row:hover .pu-title { color: var(--accent); }
+.pu-title { font-size: .95rem; font-weight: 950; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pu-name { font-size: .76rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pu-when { flex: none; font: 700 .72rem/1.2 "Courier New", monospace; letter-spacing: .02em; color: var(--muted); text-align: right; }
+.pu-when b { display: inline-block; background: #0ee4ea; color: #15151a; font-weight: 800; border-radius: 999px;
+  padding: 1px 8px; font-variant-numeric: tabular-nums; box-shadow: none; }
+.pu-row:hover .pu-title { color: #ff6ca0; }
 
-/* 파티 편성 프로모 카드: 시안의 "pass" 카드처럼 옅은 그라데이션 대신 꽉 찬 원색 + 점무늬 질감 + 대각선 핑크 반사광으로 더 쨍하게 */
-.side-panel .pt-cta { margin: 0; flex-direction: column; align-items: flex-start; gap: 10px; border: 0; border-radius: 14px;
-  padding: 18px 20px; background: var(--accent); color: #04121a; position: relative; overflow: hidden;
-  box-shadow: 0 0 0 1px rgba(47,230,255,.6), 0 14px 34px rgba(47,230,255,.4); }
-.side-panel .pt-cta::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .55;
-  background-image: radial-gradient(rgba(4,18,26,.22) 1.2px, transparent 1.8px); background-size: 8px 8px;
-  mask-image: linear-gradient(100deg, transparent, #000 55%); -webkit-mask-image: linear-gradient(100deg, transparent, #000 55%); }
-.side-panel .pt-cta::after { content: ""; position: absolute; top: -35%; right: -12%; width: 60%; height: 170%; z-index: 0;
-  background: linear-gradient(135deg, var(--accent2), rgba(255,61,154,0) 72%); opacity: .65; transform: skewX(-18deg); pointer-events: none; }
+/* 파티 편성 프로모 카드: 디자인 시스템의 PassCard 그대로 — 꽉 찬 시안 + 하프톤 점 질감(왼쪽은 투명해지게 마스킹) +
+   "PARTY BUILDER" 코드 라벨(잉크 바탕 + 핑크 오프셋 그림자) + 굵게 스큐한 제목 */
+.side-panel .pt-cta { margin: 0; flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px;
+  border: 0; border-radius: 14px; min-height: 150px; padding: 22px; background: #0ee4ea; color: #15151a;
+  position: relative; overflow: hidden; isolation: isolate; box-shadow: 0 4px 0 #07080b; }
+.side-panel .pt-cta::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background-image: radial-gradient(#08081730 1px, transparent 1.4px); background-size: 6px 6px;
+  mask-image: linear-gradient(90deg, transparent, #000); -webkit-mask-image: linear-gradient(90deg, transparent, #000); }
+.side-panel .pt-cta::after { content: "Party Builder"; position: absolute; top: 16px; right: 18px; z-index: 1;
+  font: 700 10px/1.2 "Courier New", monospace; letter-spacing: .09em; text-transform: uppercase;
+  background: #15151a; color: #fff; padding: 4px 8px; transform: skewX(-10deg); box-shadow: 3px 3px 0 #ff508b; }
 .side-panel .pt-cta-t, .side-panel .pt-cta-go { position: relative; z-index: 1; }
-.side-panel .pt-cta-t b { font-size: 1.08rem; font-weight: 900; letter-spacing: .01em; }
-.side-panel .pt-cta-t small { color: rgba(4,18,26,.78); font-weight: 600; }
-.side-panel .pt-cta-go { color: #04121a; font-weight: 900; }
-.side-panel .pt-cta:hover { filter: brightness(1.08); }
+.side-panel .pt-cta-t b { display: block; font-size: 1.65rem; font-weight: 950; letter-spacing: -.045em; transform: skewX(-8deg); }
+.side-panel .pt-cta-t small { display: block; margin-top: 4px; color: rgba(21,21,26,.78); font-weight: 700; }
+.side-panel .pt-cta-go { color: #15151a; font-weight: 900; }
+.side-panel .pt-cta:hover { filter: brightness(1.06); }
 
-/* 바로가기(갤러리·유틸리티·업데이트·대회): 사이드 패널 하단 퀵 링크 */
+/* 바로가기(갤러리·유틸리티·업데이트·대회): 디자인 시스템의 MiniLink — line-300 외곽선 + 하드 섀도, 굵게 스큐한 라벨 */
 .quick-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.quick-links a { display: flex; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 12px 8px; border-radius: 12px;
-  background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: .84rem; font-weight: 600; }
-.quick-links a:hover { border-color: var(--accent); color: var(--accent); }
+.quick-links a { display: flex; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 14px 8px;
+  border-radius: 7px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none;
+  font-size: .86rem; font-weight: 950; transform: skew(-4deg); box-shadow: 0 4px 0 #07080b; }
+.quick-links a:hover { border-color: #0ee4ea; color: #0ee4ea; }
 /* ===== 다크 모드 글자 대비 보정 (WCAG 4.5:1 기준) ===== */
 :root[data-theme="dark"] .aw-detail p { color: #e3e7f0; }
 :root[data-theme="dark"] .aw-detail .aw-none { color: #9ba4b8; }
