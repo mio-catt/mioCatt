@@ -145,16 +145,13 @@
     var r = l && l.rows; if (!Array.isArray(r) || !r.length || r.length > 9 || typeof r[0] !== 'string') return false;
     var w = r[0].length; return w >= 1 && w <= 9 && r.every(function (x) { return typeof x === 'string' && x.length === w && /^[.g0-9a-z]+$/.test(x); });
   }
-  // 모양 이름(돌려서 같으면 같은 이름): II·I3·L3·I4·S4·Z4 …
-  var LAY_SH = { II: ['11'], I3: ['111'], L3: ['11', '1.'], I4: ['1111'], S4: ['.11', '11.'], Z4: ['11.', '.11'], L4: ['1.', '1.', '11'], J4: ['.1', '.1', '11'], T4: ['111', '.1.'], O4: ['11', '11'] }, LAY_NM = null;
   function layCells(rows) { var o = []; rows.forEach(function (rw, r) { for (var q = 0; q < rw.length; q++) if (rw.charAt(q) === '1') o.push([r, q]); }); return o; }
   function layNorm(cs) { var mr = 99, mc = 99; cs.forEach(function (x) { mr = Math.min(mr, x[0]); mc = Math.min(mc, x[1]); }); return cs.map(function (x) { return [x[0] - mr, x[1] - mc]; }).sort(function (a, b) { return a[0] - b[0] || a[1] - b[1]; }); }
-  function layKey(cs) { var cur = layNorm(cs), best = '', i, k; for (i = 0; i < 4; i++) { k = cur.map(function (x) { return x[0] + ',' + x[1]; }).join(' '); if (!best || k < best) best = k; cur = layNorm(cur.map(function (x) { return [x[1], -x[0]]; })); } return best; }
-  function layName(rows) { if (!LAY_NM) { LAY_NM = {}; Object.keys(LAY_SH).forEach(function (n) { LAY_NM[layKey(layCells(LAY_SH[n]))] = n; }); } return LAY_NM[layKey(layCells(rows))] || '?'; }
-  function laySize(n) { return n === 'II' ? 2 : n === 'I3' || n === 'L3' ? 3 : 4; }
-  function layFam(shapes) { // 필수 드라이브 4개의 모양 묶음 이름. 예) 'II+I3+L3+Z4'
-    var names = shapes.map(layName); if (!names.length || names.indexOf('?') >= 0) return '';
-    return names.sort(function (a, b) { return laySize(a) - laySize(b) || (a < b ? -1 : a > b ? 1 : 0); }).join('+');
+  // 같은 모양이어도 방향이 다르면 다른 블록이에요. 좌표를 정렬한 뒤 중복을 포함해 묶어요.
+  function layFam(shapes) {
+    return shapes.map(function (rows) {
+      return layNorm(layCells(rows)).map(function (rc) { return rc.join(''); }).join('');
+    }).sort().join('+');
   }
   // 콘솔 특성("Ⅲ형 드라이브를 1개 장착할 때마다 공격력+10%")에서 특화 칸 수·능력치·1개당 수치
   function traitInfo(d) {
