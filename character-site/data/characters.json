@@ -35230,6 +35230,14 @@
       ]
     },
     "awakenAnim": "assets/awakening/1078-Nitsa-awaken.webm",
+    "awakenIcons": [
+      "/_blob/6e0c759cafd56059cb13d5c7d0c96a36",
+      "/_blob/b2cdf39476f9e12280246785703a873c",
+      "/_blob/0721487b984fa5e8f136119afa8f10f6",
+      "/_blob/bdb6f250851bb2fa9768468cd9f94a9d",
+      "/_blob/f77c47862819e611b9100e94e3332573",
+      "/_blob/8294a5db97d2088549616242973b79a7"
+    ],
     "birthday": "4월 2일",
     "consoleType": 2,
     "consoleInfo": {
@@ -35292,6 +35300,15 @@
       ],
       "trait": "Ⅱ형 특화",
       "traitText": "Ⅱ형 드라이브를 1개 장착할 때마다 공격력+7.5%"
+    },
+    "skillIcons": {
+      "normal": "/_blob/2f383b3adcc537820dbe6ab6c52def67",
+      "bile": "/_blob/0bb373e438669c4a3385d42235d6e839",
+      "ult": "/_blob/14540b612da24901dff617f7e7b8775d",
+      "support": "/_blob/f12902c83319ae9125de30e84ae9d8d4",
+      "ps0": "/_blob/c4c7c0130058a6a4c5cc2c796d50f1c2",
+      "ps1": "/_blob/abc776d00a8a184751fe9219ae70b123",
+      "ps2": "/_blob/c3a74cb1e8c2a407683ed0089a5602fb"
     },
     "element": "혼",
     "cardX": 35,
