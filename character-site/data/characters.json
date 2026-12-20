@@ -34927,6 +34927,25 @@
       "city": "/_blob/b07a8e500ae2854214ea49153a344f42",
       "city2": "/_blob/050b0696e26429cd4a53498ea8ae69d3"
     },
+    "skills": {
+      "city2": {
+        "name": "도시 스킬 2"
+      }
+    },
+    "passives": [
+      {
+        "name": "패시브 스킬 1",
+        "text": "아직 공개되지 않았어요."
+      },
+      {
+        "name": "패시브 스킬 2",
+        "text": "아직 공개되지 않았어요."
+      },
+      {
+        "name": "패시브 스킬 3",
+        "text": "아직 공개되지 않았어요."
+      }
+    ],
     "cardX": 45,
     "image": "/_blob/8e5fa08562ef7d76127edc0225d284d9",
     "imageFile": "NTE_img_CharacterArt_앨리.webp",
