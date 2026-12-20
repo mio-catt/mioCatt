@@ -40,6 +40,7 @@
   "src/features/comments/comments-vote.css",
   "src/shared/styles/light-contrast.css",
   "src/shared/styles/stat-icons.css",
+  "src/shared/styles/neon-detail.css",
   "src/app/footer.css",
   "src/app/head-close.html",
   "src/app/body-top.html",

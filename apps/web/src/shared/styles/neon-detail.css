@@ -1,0 +1,48 @@
+/* ===== 캐릭터 상세 페이지 네온 톤 =====
+   구조·마크업은 그대로 두고, 이미 쓰이던 색 토큰(--accent/--accent2)으로 포인트만 더해요.
+   .media/.voice/.banner 같은 공용 헤더 바, 성장 재료 묶음 h4 앞의 작은 색 바, 그냥 회색(#2a2b30)이던
+   활성 탭만 골라 입혔고, 속성(em-*)·각성(aw-node/aw-btn)처럼 이미 캐릭터·각성별 전용 색(--emc·--awc)으로
+   세심하게 짜인 곳은 건드리지 않았어요(건드리면 오히려 의미가 사라져요).
+   이 파일은 모든 상세 페이지 CSS·다크 모드 보정 뒤에 와야, 다크 모드에서도 포인트 색이 그대로 보여요. */
+
+/* 섹션 헤더 바에 작은 네온 포인트 마크(다이아몬드) */
+.media h3, .voice h3, .banner {
+  position: relative; display: flex; align-items: center; gap: 10px; padding-left: 32px;
+}
+.media h3::before, .voice h3::before, .banner::before {
+  content: ""; position: absolute; left: 14px; width: 9px; height: 9px; border-radius: 2px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  box-shadow: 0 0 8px rgba(47, 230, 255, .6); transform: rotate(45deg);
+}
+
+/* 성장 재료 묶음 제목 앞 작은 색 바를 네온 그라데이션으로 */
+.sk-group h4::before, .mats .gw-card h4::before, .mats .mt-g h4::before {
+  background: linear-gradient(180deg, var(--accent), var(--accent2));
+}
+:root[data-theme="dark"] .sk-group h4::before { background: linear-gradient(180deg, var(--accent), var(--accent2)); }
+:root[data-theme="dark"] .mats .gw-card h4::before { background: linear-gradient(180deg, var(--accent), var(--accent2)); }
+
+/* 그냥 회색이던 활성 탭만 브랜드 시안으로(속성·각성처럼 이미 전용 색이 있는 곳은 그대로 둬요) */
+.aw-tabs button.on,
+.mv-tabs button.on, .sk-tabs button.on,
+.bd-tabs button.on,
+.bd-line.on,
+.sy-chip.on {
+  background: var(--accent); color: #04121a; border-color: var(--accent);
+}
+:root[data-theme="dark"] .aw-tabs button.on, :root[data-theme="dark"] .bd-tabs button.on,
+:root[data-theme="dark"] .mv-tabs button.on, :root[data-theme="dark"] .sk-tabs button.on {
+  background: var(--accent); color: #04121a;
+}
+
+/* 인포박스처럼, 다른 카드들도 아주 옅은 네온 링 + 그림자로 */
+.media, .voice { box-shadow: 0 0 0 1px rgba(47, 230, 255, .15), 0 10px 26px rgba(0, 0, 0, .22); }
+
+/* 정보 pill 왼쪽 띠를 네온 그라데이션으로 */
+.pill::before { background: linear-gradient(180deg, var(--accent), var(--accent2)); }
+:root[data-theme="dark"] .pill::before { background: linear-gradient(180deg, var(--accent), var(--accent2)); }
+
+/* 버튼 호버에 살짝 시안 글로우 */
+.cm-jump:hover, .cm-go:hover, .sk-ctl button:hover {
+  box-shadow: 0 0 0 1px rgba(47, 230, 255, .4), 0 0 14px rgba(47, 230, 255, .35);
+}
