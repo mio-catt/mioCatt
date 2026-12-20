@@ -167,7 +167,8 @@ header.site { border-bottom: 3px solid #0ee4ea; }
 .side-panel .pt-cta::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background: radial-gradient(#08081730 1px, transparent 1.4px) 0 0 / 6px 6px;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000); mask-image: linear-gradient(90deg, transparent, #000); }
-.side-panel .pt-cta-art { position: absolute; z-index: -1; top: -5%; right: -1%; width: 57%; max-width: 240px; pointer-events: none; }
+.side-panel .pt-cta-art { position: absolute; z-index: -1; top: -7%; left: 70%; transform: translateX(-42%);
+  height: 100%; aspect-ratio: 2.1; max-width: 94%; pointer-events: none; }
 .side-panel .pt-cta-art img { display: block; width: 100%; height: auto; filter: grayscale(100%) contrast(1.06); }
 .side-panel .pt-cta-label { font: 900 10px/1.2 "Courier New", monospace; letter-spacing: .09em;
   background: #15151a; color: #fff; padding: 4px 8px; transform: skewX(-10deg); box-shadow: 3px 3px 0 #ff508b; }
@@ -178,7 +179,6 @@ header.site { border-bottom: 3px solid #0ee4ea; }
 @media (max-width: 880px) {
   .list-main > .pickup { margin-bottom: 22px; }
   .side-panel .pt-cta { padding-left: 5%; min-height: clamp(144px, 36vw, 178px); }
-  .side-panel .pt-cta-art { right: 3%; }
   .side-panel .pt-cta-t { font-size: clamp(24px, 7vw, 32px); }
   .pu-head h3, .pu-title, .side-panel .pt-cta-t, .side-panel .pt-cta-go, .side-panel .quick-links span,
   #filters > h2, #list-view #list-title, #list-view .nm, #list-view .chip, .bn-title, .home-name { font-weight: 900; -webkit-text-stroke: .025em currentColor; }
@@ -189,6 +189,7 @@ header.site { border-bottom: 3px solid #0ee4ea; }
 @media (max-width: 380px) {
   .pickup { padding: 13px 12px 8px; }
   .pu-row { gap: 7px; }
+  .side-panel .pt-cta-go { gap: 5px; font-size: 13px; }
   .pu-head h3 { font-size: 15px; gap: 5px; }
   .pu-ver { font-size: 10px; padding: 2px 6px; }
   .pu-when { font-size: 11px; }
