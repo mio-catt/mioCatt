@@ -1,0 +1,61 @@
+/* ===== 홈(캐릭터 목록) 네온 리프레시 — 시안(NTE-World-Dark.html)의 색·타이포·장식을 실제 구조(소식 배너·분류·목록)에 맞춰 입혀요 =====
+   색은 기존 토큰을 그대로 써요(--accent #2fe6ff·--accent2 #ff3d9a 가 이미 시안의 네온 시안/핑크와 거의 같아요).
+   참고: base.css 의 바탕(:root, data-theme 없음)이 이미 짙은 남색이고 "Dark" 토글은 거기에 효과만 더하는 구조라서(
+   card-transition.js 의 applyTheme — dark=false 면 data-theme 속성 자체를 지워요), 두 모드 모두 배경 톤이 원래도 비슷해요. */
+
+/* 로고: 굵은 두 조각 엠블럼(NTE 조각은 사선 배경 박스, World 는 글자만) */
+.site-name { font-weight: 800; letter-spacing: .02em; display: flex; align-items: center; }
+.site-name::before { display: none; } /* 기존 작은 회전 사각 점은 엠블럼으로 대체 */
+.site-name .nte-mark { display: inline-block; margin-right: 9px; padding: 3px 10px 4px; background: var(--accent); color: #04121a;
+  font-weight: 900; font-size: .92em; letter-spacing: .06em; transform: skewX(-12deg); box-shadow: 0 0 0 1px rgba(47,230,255,.35), 0 0 16px rgba(47,230,255,.45); }
+.site-name .nte-mark > span { display: inline-block; transform: skewX(12deg); }
+.site-name .nte-sub { color: var(--muted); font-weight: 700; }
+
+/* 분류 칩: 각진 스큐 모양 대신 둥근 알약 모양으로 */
+.chip { clip-path: none !important; border-radius: 999px !important; padding: 8px 20px !important; font-weight: 600; transition: background .15s, color .15s, box-shadow .15s; }
+.chip[aria-pressed="true"], .chip[aria-expanded="true"] { box-shadow: 0 0 0 1px rgba(47,230,255,.4), 0 0 14px rgba(47,230,255,.35); }
+.group-row > .col > .chip::before { display: none !important; }
+.group-row > .col > .chip { padding-left: 20px !important; }
+.sort-row .chip, .reset-row .chip { padding: 6px 16px !important; }
+
+/* 홈 허브 2단 레이아웃: 본문(배너·분류·목록) + 사이드 패널(픽업 일정·파티 편성·바로가기) */
+.hub { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 316px); gap: 26px; align-items: start; }
+.hub .list-main { min-width: 0; }
+.side-panel { display: grid; gap: 18px; position: sticky; top: 16px; }
+@media (max-width: 880px) { .hub { grid-template-columns: minmax(0, 1fr); } .side-panel { position: static; } }
+
+/* 픽업 일정 패널 */
+.pickup { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 10px; }
+.pu-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.pu-head h3 { margin: 0; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+.pu-mark { width: 10px; height: 10px; border-radius: 2px; background: linear-gradient(135deg, var(--accent), var(--accent2)); transform: rotate(45deg); box-shadow: 0 0 10px rgba(47,230,255,.6); }
+.pu-ver { font-size: .72rem; font-weight: 700; color: #04121a; background: var(--accent); border-radius: 999px; padding: 2px 9px; margin-left: 2px; }
+.pu-all { font-size: .78rem; color: var(--muted); text-decoration: none; white-space: nowrap; }
+.pu-all:hover { color: var(--accent); }
+.pu-list { display: grid; }
+.pu-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.pu-list .pu-row:first-child { border-top: 0; }
+.pu-art { flex: none; width: 40px; height: 40px; border-radius: 10px; overflow: hidden; background: repeating-linear-gradient(135deg, #232326 0 8px, #1b1b1d 8px 16px); }
+.pu-art img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.pu-txt { min-width: 0; flex: 1; display: grid; gap: 1px; }
+.pu-title { font-size: .86rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pu-name { font-size: .74rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pu-when { flex: none; font-size: .72rem; color: var(--muted); text-align: right; }
+.pu-when b { color: var(--accent); font-variant-numeric: tabular-nums; }
+.pu-row:hover .pu-title { color: var(--accent); }
+
+/* 파티 편성 프로모 카드: 사이드 패널 안에서는 더 굵고 선명하게 */
+.side-panel .pt-cta { margin: 0; flex-direction: column; align-items: flex-start; gap: 10px; border: 0; border-radius: 14px;
+  padding: 18px 20px; background: linear-gradient(120deg, var(--accent) 0%, #17b6c8 100%); color: #04121a; position: relative; overflow: hidden; }
+.side-panel .pt-cta::after { content: ""; position: absolute; top: -30%; right: -10%; width: 60%; height: 160%;
+  background: rgba(255,255,255,.14); transform: skewX(-18deg); pointer-events: none; }
+.side-panel .pt-cta-t b { font-size: 1.05rem; font-weight: 900; letter-spacing: .01em; }
+.side-panel .pt-cta-t small { color: rgba(4,18,26,.72); }
+.side-panel .pt-cta-go { color: #04121a; font-weight: 900; }
+.side-panel .pt-cta:hover { background: linear-gradient(120deg, #58f1f5 0%, #1fcfe0 100%); }
+
+/* 바로가기(갤러리·유틸리티·업데이트·대회): 사이드 패널 하단 퀵 링크 */
+.quick-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.quick-links a { display: flex; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 12px 8px; border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: .84rem; font-weight: 600; }
+.quick-links a:hover { border-color: var(--accent); color: var(--accent); }

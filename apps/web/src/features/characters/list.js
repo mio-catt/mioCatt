@@ -128,6 +128,7 @@
     $('reset-row').innerHTML = any ? '<button type="button" class="chip reset" data-reset="1">분류 초기화</button>' : '';
     document.body.classList.toggle('dim', open.some(Boolean));
     if (window.__bn) window.__bn();
+    if (window.__pickup) window.__pickup();
     if (rtInner(location.hash) === 'gallery' && typeof galRender === 'function') { galSig = ''; galRender(); }
   }
 

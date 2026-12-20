@@ -1499,6 +1499,67 @@ input, select, textarea { font-size: max(16px, 1em); }
 @media (min-width: 768px) { .bn-evbg { --k: .62; --xt: .72; } }
 @media (min-width: 768px) { .bn-evbg { --xtm: .72; } }
 
+/* ===== 홈(캐릭터 목록) 네온 리프레시 — 시안(NTE-World-Dark.html)의 색·타이포·장식을 실제 구조(소식 배너·분류·목록)에 맞춰 입혀요 =====
+   색은 기존 토큰을 그대로 써요(--accent #2fe6ff·--accent2 #ff3d9a 가 이미 시안의 네온 시안/핑크와 거의 같아요).
+   참고: base.css 의 바탕(:root, data-theme 없음)이 이미 짙은 남색이고 "Dark" 토글은 거기에 효과만 더하는 구조라서(
+   card-transition.js 의 applyTheme — dark=false 면 data-theme 속성 자체를 지워요), 두 모드 모두 배경 톤이 원래도 비슷해요. */
+
+/* 로고: 굵은 두 조각 엠블럼(NTE 조각은 사선 배경 박스, World 는 글자만) */
+.site-name { font-weight: 800; letter-spacing: .02em; display: flex; align-items: center; }
+.site-name::before { display: none; } /* 기존 작은 회전 사각 점은 엠블럼으로 대체 */
+.site-name .nte-mark { display: inline-block; margin-right: 9px; padding: 3px 10px 4px; background: var(--accent); color: #04121a;
+  font-weight: 900; font-size: .92em; letter-spacing: .06em; transform: skewX(-12deg); box-shadow: 0 0 0 1px rgba(47,230,255,.35), 0 0 16px rgba(47,230,255,.45); }
+.site-name .nte-mark > span { display: inline-block; transform: skewX(12deg); }
+.site-name .nte-sub { color: var(--muted); font-weight: 700; }
+
+/* 분류 칩: 각진 스큐 모양 대신 둥근 알약 모양으로 */
+.chip { clip-path: none !important; border-radius: 999px !important; padding: 8px 20px !important; font-weight: 600; transition: background .15s, color .15s, box-shadow .15s; }
+.chip[aria-pressed="true"], .chip[aria-expanded="true"] { box-shadow: 0 0 0 1px rgba(47,230,255,.4), 0 0 14px rgba(47,230,255,.35); }
+.group-row > .col > .chip::before { display: none !important; }
+.group-row > .col > .chip { padding-left: 20px !important; }
+.sort-row .chip, .reset-row .chip { padding: 6px 16px !important; }
+
+/* 홈 허브 2단 레이아웃: 본문(배너·분류·목록) + 사이드 패널(픽업 일정·파티 편성·바로가기) */
+.hub { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 316px); gap: 26px; align-items: start; }
+.hub .list-main { min-width: 0; }
+.side-panel { display: grid; gap: 18px; position: sticky; top: 16px; }
+@media (max-width: 880px) { .hub { grid-template-columns: minmax(0, 1fr); } .side-panel { position: static; } }
+
+/* 픽업 일정 패널 */
+.pickup { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px 10px; }
+.pu-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.pu-head h3 { margin: 0; font-size: 1rem; display: flex; align-items: center; gap: 8px; }
+.pu-mark { width: 10px; height: 10px; border-radius: 2px; background: linear-gradient(135deg, var(--accent), var(--accent2)); transform: rotate(45deg); box-shadow: 0 0 10px rgba(47,230,255,.6); }
+.pu-ver { font-size: .72rem; font-weight: 700; color: #04121a; background: var(--accent); border-radius: 999px; padding: 2px 9px; margin-left: 2px; }
+.pu-all { font-size: .78rem; color: var(--muted); text-decoration: none; white-space: nowrap; }
+.pu-all:hover { color: var(--accent); }
+.pu-list { display: grid; }
+.pu-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-top: 1px solid var(--line); text-decoration: none; color: var(--ink); }
+.pu-list .pu-row:first-child { border-top: 0; }
+.pu-art { flex: none; width: 40px; height: 40px; border-radius: 10px; overflow: hidden; background: repeating-linear-gradient(135deg, #232326 0 8px, #1b1b1d 8px 16px); }
+.pu-art img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.pu-txt { min-width: 0; flex: 1; display: grid; gap: 1px; }
+.pu-title { font-size: .86rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pu-name { font-size: .74rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pu-when { flex: none; font-size: .72rem; color: var(--muted); text-align: right; }
+.pu-when b { color: var(--accent); font-variant-numeric: tabular-nums; }
+.pu-row:hover .pu-title { color: var(--accent); }
+
+/* 파티 편성 프로모 카드: 사이드 패널 안에서는 더 굵고 선명하게 */
+.side-panel .pt-cta { margin: 0; flex-direction: column; align-items: flex-start; gap: 10px; border: 0; border-radius: 14px;
+  padding: 18px 20px; background: linear-gradient(120deg, var(--accent) 0%, #17b6c8 100%); color: #04121a; position: relative; overflow: hidden; }
+.side-panel .pt-cta::after { content: ""; position: absolute; top: -30%; right: -10%; width: 60%; height: 160%;
+  background: rgba(255,255,255,.14); transform: skewX(-18deg); pointer-events: none; }
+.side-panel .pt-cta-t b { font-size: 1.05rem; font-weight: 900; letter-spacing: .01em; }
+.side-panel .pt-cta-t small { color: rgba(4,18,26,.72); }
+.side-panel .pt-cta-go { color: #04121a; font-weight: 900; }
+.side-panel .pt-cta:hover { background: linear-gradient(120deg, #58f1f5 0%, #1fcfe0 100%); }
+
+/* 바로가기(갤러리·유틸리티·업데이트·대회): 사이드 패널 하단 퀵 링크 */
+.quick-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+.quick-links a { display: flex; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 12px 8px; border-radius: 12px;
+  background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: .84rem; font-weight: 600; }
+.quick-links a:hover { border-color: var(--accent); color: var(--accent); }
 /* ===== 다크 모드 글자 대비 보정 (WCAG 4.5:1 기준) ===== */
 :root[data-theme="dark"] .aw-detail p { color: #e3e7f0; }
 :root[data-theme="dark"] .aw-detail .aw-none { color: #9ba4b8; }
@@ -2353,7 +2414,7 @@ body > #site-main { flex: 1 0 auto; }
 </section>
 
 <header class="site" id="site-header">
-  <p class="site-name"><a href="#home" style="color: inherit; text-decoration: none;">NTE World</a></p>
+  <p class="site-name"><a href="#home" style="color: inherit; text-decoration: none;"><span class="nte-mark"><span>NTE</span></span><span class="nte-sub">World</span></a></p>
   <button type="button" class="burger" id="nav-open" aria-label="메뉴 열기" aria-expanded="false"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   <div class="nav-scrim" id="nav-scrim"></div>
   <nav aria-label="메뉴" id="site-nav">
@@ -2406,20 +2467,33 @@ body > #site-main { flex: 1 0 auto; }
 
 <main id="site-main">
   <section id="list-view" aria-labelledby="list-title">
-    <a class="pt-cta" href="#파티-구성"><span class="pt-cta-t"><b>파티 구성 게시판</b><small>내 보유 캐릭터·돌파로 지금 짤 수 있는 추천 조합을 모아 보세요</small></span><span class="pt-cta-go" aria-hidden="true">바로가기 →</span></a>
-    <div id="banner" class="bn" role="region" aria-roledescription="carousel" aria-label="소식 배너" hidden></div>
-    <div id="filters">
-      <h2>분류</h2>
-      <div class="group-row" id="groups"></div>
-      <div class="reset-row" id="reset-row"></div>
-    </div>
+    <div class="hub">
+      <div class="list-main">
+        <div id="banner" class="bn" role="region" aria-roledescription="carousel" aria-label="소식 배너" hidden></div>
+        <div id="filters">
+          <h2>분류</h2>
+          <div class="group-row" id="groups"></div>
+          <div class="reset-row" id="reset-row"></div>
+        </div>
 
-    <h2 id="list-title">캐릭터 목록</h2>
-    <div class="count-row">
-      <p class="count" id="count"></p>
-      <div class="sort-row" id="list-sort" role="group" aria-label="정렬"><span class="sort-lb">정렬</span><button type="button" class="chip" data-rev="0" aria-pressed="true">출시순</button><button type="button" class="chip" data-rev="1" aria-pressed="false">출시 역순</button></div>
+        <h2 id="list-title">캐릭터 목록</h2>
+        <div class="count-row">
+          <p class="count" id="count"></p>
+          <div class="sort-row" id="list-sort" role="group" aria-label="정렬"><span class="sort-lb">정렬</span><button type="button" class="chip" data-rev="0" aria-pressed="true">출시순</button><button type="button" class="chip" data-rev="1" aria-pressed="false">출시 역순</button></div>
+        </div>
+        <div class="grid" id="grid"></div>
+      </div>
+      <aside class="side-panel" aria-label="픽업 일정·바로가기">
+        <div class="pickup" id="pickup-panel" hidden></div>
+        <a class="pt-cta" href="#파티-구성"><span class="pt-cta-t"><b>파티 구성 게시판</b><small>내 보유 캐릭터·돌파로 지금 짤 수 있는 추천 조합을 모아 보세요</small></span><span class="pt-cta-go" aria-hidden="true">바로가기 →</span></a>
+        <div class="quick-links" role="navigation" aria-label="바로가기">
+          <a href="#갤러리">갤러리</a>
+          <a href="#유틸리티">유틸리티</a>
+          <a href="#업데이트">업데이트</a>
+          <a href="#대회">대회</a>
+        </div>
+      </aside>
     </div>
-    <div class="grid" id="grid"></div>
   </section>
 
   <section id="calendar-view" class="cal-view" aria-labelledby="cal-title" hidden>
@@ -3776,6 +3850,7 @@ body > #site-main { flex: 1 0 auto; }
     $('reset-row').innerHTML = any ? '<button type="button" class="chip reset" data-reset="1">분류 초기화</button>' : '';
     document.body.classList.toggle('dim', open.some(Boolean));
     if (window.__bn) window.__bn();
+    if (window.__pickup) window.__pickup();
     if (rtInner(location.hash) === 'gallery' && typeof galRender === 'function') { galSig = ''; galRender(); }
   }
 
@@ -9267,6 +9342,42 @@ window.NTE_MAP = {
     document.addEventListener('visibilitychange', function () { if (!document.hidden) { var d = bnToday(); if (d !== day) { day = d; try { render(); return; } catch (e) {} } bnRender(); } });
   })();
 
+  // ===== 픽업 일정 (홈 사이드 패널): 캘린더 데이터(CALD)에서 "아직 끝나지 않은" 캐릭터 픽업만 모아 시작일순으로 보여줘요 =====
+  // 캐릭터를 못 찾아도(예고만 있고 아직 등록 전) 제목·이름은 그대로 보여 줘요. bnFind/bnWhen/bnD/bnToday 는 banner-render.js·banner-today.js 의 전역 함수를 그대로 써요.
+  function pickupItems(max) {
+    var t = bnToday(), out = [];
+    Object.keys(CALD).sort().forEach(function (v) {
+      (CALD[v].ev || []).forEach(function (x) {
+        if (x[0] !== 'c') return;
+        var st = x[2], en = x[3];
+        if (bnD(en) < t) return; // 이미 끝난 픽업은 빼요
+        var ch = typeof bnFind === 'function' ? bnFind(x[1]) : null;
+        var m = /\(([^)]+)\)\s*$/.exec(x[1]);
+        out.push({ ver: v, startDay: bnD(st), title: x[1].replace(/\s*\(.*$/, ''), name: ch ? ch.name : (m ? m[1] : x[1]), ch: ch, when: bnWhen(st, en, t) });
+      });
+    });
+    out.sort(function (a, b) { return a.startDay - b.startDay; });
+    return out.slice(0, max || 4);
+  }
+  function pickupRow(it) {
+    var src = it.ch ? (it.ch.listImage || it.ch.image) : '', ok = /^(\/_blob\/|assets\/|data:image\/)/.test(src || '');
+    var art = ok ? '<span class="pu-art"><img loading="lazy" decoding="async" src="' + esc(src) + '" alt=""></span>' : '<span class="pu-art pu-art-ph" aria-hidden="true"></span>';
+    var href = it.ch ? charHash(it.ch) : rtHash('calendar');
+    return '<a class="pu-row" href="' + esc(href) + '">' + art +
+      '<span class="pu-txt"><b class="pu-title">' + esc(it.title) + '</b><span class="pu-name">' + esc(it.name) + '</span></span>' +
+      '<span class="pu-when">' + it.when + '</span></a>';
+  }
+  function renderPickup() {
+    var box = document.getElementById('pickup-panel'); if (!box) return;
+    var items = pickupItems(4);
+    if (!items.length) { box.hidden = true; return; }
+    var ver = items[items.length - 1].ver;
+    box.hidden = false;
+    box.innerHTML = '<div class="pu-head"><h3><i class="pu-mark" aria-hidden="true"></i>픽업 일정<em class="pu-ver">VER. ' + esc(ver) + '</em></h3>' +
+      '<a class="pu-all" href="' + rtHash('calendar') + '">전체보기 →</a></div>' +
+      '<div class="pu-list">' + items.map(pickupRow).join('') + '</div>';
+  }
+  window.__pickup = renderPickup;
   // ===== 카드 클릭: 카드가 점점 확대되며 상세 페이지로 =====
   $('grid').addEventListener('click', function (e) {
     var a = e.target.closest('a.mini'); if (!a || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
