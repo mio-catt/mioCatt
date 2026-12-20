@@ -80,6 +80,8 @@
   }
   function levelHtml(g, nodes, parent, s) {
     var out = '<div class="level">';
+    // 맨 위 단계에는 FilterChip처럼 '전체' 칩을 먼저 두어, 이 분류의 선택만 따로 지울 수 있게 해요(아무 것도 안 골랐으면 전체가 켜진 걸로 표시).
+    if (!parent) out += '<button type="button" class="chip" data-allclear="' + g + '" aria-pressed="' + (!s.length) + '">전체</button>';
     nodes.forEach(function (nd) {
       if (nd.hidden) return;
       var key = parent ? parent + '>' + nd.n : nd.n;

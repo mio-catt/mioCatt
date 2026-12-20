@@ -1538,29 +1538,36 @@ header.site { border-bottom: 3px solid #0ee4ea; }
   border-color: #0ee4ea !important; font-weight: 900; box-shadow: none !important; }
 .sort-row .chip, .reset-row .chip { padding: 6px 14px !important; }
 
-/* 분류 토글(GroupToggle): 디자인 시스템이 새로 정식화한 컴포넌트 그대로 — 접힌 알약은 group-chip 톤,
+/* 분류 토글(GroupToggle): 디자인 시스템 컴포넌트 그대로 — 접힌 알약은 group-chip 톤,
    펼치면 꽉 찬 시안 + 빛 번짐(이 컴포넌트만 예외적으로 흐린 그림자 허용 — shadow-glow-cyan),
-   왼쪽 핑크 사선(기존에 있던 마커를 다시 보이고 브랜드 핑크로), 선택만 있고 접혀 있으면 오른쪽 핑크 점(.has-sel) */
-.group-row > .col > .chip { padding-left: 24px !important; text-align: center; }
+   사선 장식은 넣지 않고(디자인 시스템 쪽 지침), 선택만 있고 접혀 있으면 오른쪽 핑크 점(.has-sel) */
+.group-row > .col > .chip { text-align: center; }
 .group-row > .col > .chip:not([aria-expanded="true"]) { background: #1a1f36 !important; color: #a3abc6 !important; }
 .group-row > .col > .chip[aria-expanded="true"] { box-shadow: 0 0 0 1px #2fe6ffbf, 0 0 20px #2fe6ff99 !important; }
-.group-row > .col > .chip::before { background: #ff508b !important; }
+.group-row > .col > .chip::before { display: none !important; }
 .group-row > .col > .chip.has-sel:not([aria-expanded="true"])::after { content: ""; position: absolute; right: 14px; top: 50%;
   width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: #ff508b; }
 .chip.reset { color: #ff508b !important; }
 
-/* 분류 드롭다운 안의 값 칩: 디자인 시스템의 1단계(시안 톤) · 2단계(핑크 톤) 색 배정, 선택 시 꽉 찬 색 + 빛 번짐 */
-.col .level .chip { background: #10263f; color: #8fd9ff; border: 0; }
-.col .level .chip:hover { filter: brightness(1.25); }
-.col .level .chip[aria-pressed="true"] { background: #0ee4ea; color: #15151a; box-shadow: 0 0 14px #2fe6ff80; }
-.col .level .level .chip { background: #241229; color: #ffb3da; }
-.col .level .level .chip[aria-pressed="true"] { background: #ff508b; color: #15151a; box-shadow: 0 0 14px #ff508b80; }
+/* 분류 드롭다운: 펼치고 접는 동작은 그대로 두고, 안의 칩 색상·모양은 디자인 시스템의 FilterChip 그대로 —
+   레벨(1단계/하위)로 색을 나누지 않고 전부 같은 모양(둥근 모서리, 그라데이션 없는 단색),
+   비선택은 어두운 surface 톤, 선택은 꽉 찬 시안. 패널 배경도 FilterChip의 surface-100/line-300로. */
+.col.open > .level { background: #202127; border-color: #393c48; border-radius: 12px; }
+.level, .level .level { border-left-color: #393c48; }
+.col .level .chip, .col .level .level .chip {
+  clip-path: none; border-radius: 5px; padding: 7px 15px; font-size: .85rem;
+  background: #2c2e37; color: #f6f7fa; border: 1px solid #42454f; box-shadow: none;
+}
+.col .level .chip:hover, .col .level .level .chip:hover { filter: none; border-color: #0ee4ea; color: #f6f7fa; }
+.col .level .chip[aria-pressed="true"], .col .level .level .chip[aria-pressed="true"] {
+  background: #0ee4ea; color: #15151a; border-color: #0ee4ea; box-shadow: none;
+}
 
 /* 속성·아크 분류 칩의 공식 아이콘(FilterChip): 속성은 밝은 그라데이션이라 bg-000 원판 위에, 아크는 자체 원판 PNG라 그대로 */
 .chip .ic { width: 24px; height: 24px; flex: none; border-radius: 50%; display: inline-block; vertical-align: middle;
   margin-right: 6px; object-fit: contain; }
 .chip .ic.el { background: #0e0f14; padding: 3px; box-shadow: 0 0 0 1px #42454f; }
-.chip:has(.ic) { display: flex; align-items: center; }
+.chip:has(.ic) { display: flex; align-items: center; padding: 5px 13px 5px 6px !important; }
 
 /* 섹션 제목("분류"/"캐릭터 목록"): 디자인 시스템의 SectionTitle — 핑크 속도선(speed-line) + 굵게 스큐 */
 #filters > h2, #list-view #list-title { display: flex; align-items: center; gap: 10px; margin: 0 0 14px;
@@ -2488,9 +2495,9 @@ body.has-player .mt-adm { bottom: calc(58px + env(safe-area-inset-bottom, 0px) +
 /* 인포박스처럼, 다른 카드들도 아주 옅은 네온 링 + 그림자로 */
 .media, .voice { box-shadow: 0 0 0 1px rgba(47, 230, 255, .15), 0 10px 26px rgba(0, 0, 0, .22); }
 
-/* 정보 pill 왼쪽 띠를 네온 그라데이션으로 */
-.pill::before { background: linear-gradient(180deg, var(--accent), var(--accent2)); }
-:root[data-theme="dark"] .pill::before { background: linear-gradient(180deg, var(--accent), var(--accent2)); }
+/* 정보 pill(소속·생일 등) 왼쪽 띠: 그라데이션 대신 단일 회색으로 */
+.pill::before { background: #9aa0ae; }
+:root[data-theme="dark"] .pill::before { background: #9aa0ae; }
 
 /* 버튼 호버에 살짝 시안 글로우 */
 .cm-jump:hover, .cm-go:hover, .sk-ctl button:hover {
@@ -3779,6 +3786,8 @@ body > #site-main { flex: 1 0 auto; }
   }
   function levelHtml(g, nodes, parent, s) {
     var out = '<div class="level">';
+    // 맨 위 단계에는 FilterChip처럼 '전체' 칩을 먼저 두어, 이 분류의 선택만 따로 지울 수 있게 해요(아무 것도 안 골랐으면 전체가 켜진 걸로 표시).
+    if (!parent) out += '<button type="button" class="chip" data-allclear="' + g + '" aria-pressed="' + (!s.length) + '">전체</button>';
     nodes.forEach(function (nd) {
       if (nd.hidden) return;
       var key = parent ? parent + '>' + nd.n : nd.n;
@@ -4013,7 +4022,7 @@ body > #site-main { flex: 1 0 auto; }
     var els = document.querySelectorAll('#filters button'), i;
     for (i = 0; i < els.length; i++) {
       var d = els[i].dataset;
-      if ((d.toggle !== undefined ? 't' + d.toggle : d.reset ? 'r' : 'k' + d.g + '|' + d.key) === sig) { els[i].focus(); return; }
+      if ((d.toggle !== undefined ? 't' + d.toggle : d.reset ? 'r' : d.allclear !== undefined ? 'a' + d.allclear : 'k' + d.g + '|' + d.key) === sig) { els[i].focus(); return; }
     }
     var first = document.querySelector('#filters button'); if (first) first.focus();   // 눌렀던 버튼이 사라졌다면(초기화 등) 첫 버튼
   }
@@ -4026,9 +4035,12 @@ body > #site-main { flex: 1 0 auto; }
   $('filters').addEventListener('click', function (e) {
     var b = e.target.closest('button');
     if (!b) return;
-    var d = b.dataset, sig = d.toggle !== undefined ? 't' + d.toggle : d.reset ? 'r' : 'k' + d.g + '|' + d.key;
+    var d = b.dataset, sig = d.toggle !== undefined ? 't' + d.toggle : d.reset ? 'r' : d.allclear !== undefined ? 'a' + d.allclear : 'k' + d.g + '|' + d.key;
     if (d.reset) {
       sel = GROUPS.map(function () { return []; });
+    } else if (d.allclear !== undefined) {
+      // 이 분류(그룹)만 골라둔 걸 지워요(다른 분류의 선택은 그대로)
+      sel[+d.allclear] = [];
     } else if (d.toggle !== undefined) {
       // 펼침과 선택은 따로 둬요: 분류를 펼치고 접는 것은 선택을 바꾸지 않아서 속성+포지션처럼 여러 분류를 함께 고를 수 있어요(분류끼리는 모두 맞아야 표시)
       var t = +d.toggle, was = open[t];

@@ -138,7 +138,7 @@
     var els = document.querySelectorAll('#filters button'), i;
     for (i = 0; i < els.length; i++) {
       var d = els[i].dataset;
-      if ((d.toggle !== undefined ? 't' + d.toggle : d.reset ? 'r' : 'k' + d.g + '|' + d.key) === sig) { els[i].focus(); return; }
+      if ((d.toggle !== undefined ? 't' + d.toggle : d.reset ? 'r' : d.allclear !== undefined ? 'a' + d.allclear : 'k' + d.g + '|' + d.key) === sig) { els[i].focus(); return; }
     }
     var first = document.querySelector('#filters button'); if (first) first.focus();   // 눌렀던 버튼이 사라졌다면(초기화 등) 첫 버튼
   }
@@ -151,9 +151,12 @@
   $('filters').addEventListener('click', function (e) {
     var b = e.target.closest('button');
     if (!b) return;
-    var d = b.dataset, sig = d.toggle !== undefined ? 't' + d.toggle : d.reset ? 'r' : 'k' + d.g + '|' + d.key;
+    var d = b.dataset, sig = d.toggle !== undefined ? 't' + d.toggle : d.reset ? 'r' : d.allclear !== undefined ? 'a' + d.allclear : 'k' + d.g + '|' + d.key;
     if (d.reset) {
       sel = GROUPS.map(function () { return []; });
+    } else if (d.allclear !== undefined) {
+      // 이 분류(그룹)만 골라둔 걸 지워요(다른 분류의 선택은 그대로)
+      sel[+d.allclear] = [];
     } else if (d.toggle !== undefined) {
       // 펼침과 선택은 따로 둬요: 분류를 펼치고 접는 것은 선택을 바꾸지 않아서 속성+포지션처럼 여러 분류를 함께 고를 수 있어요(분류끼리는 모두 맞아야 표시)
       var t = +d.toggle, was = open[t];

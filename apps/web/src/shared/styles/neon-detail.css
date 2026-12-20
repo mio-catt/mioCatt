@@ -38,9 +38,9 @@
 /* 인포박스처럼, 다른 카드들도 아주 옅은 네온 링 + 그림자로 */
 .media, .voice { box-shadow: 0 0 0 1px rgba(47, 230, 255, .15), 0 10px 26px rgba(0, 0, 0, .22); }
 
-/* 정보 pill 왼쪽 띠를 네온 그라데이션으로 */
-.pill::before { background: linear-gradient(180deg, var(--accent), var(--accent2)); }
-:root[data-theme="dark"] .pill::before { background: linear-gradient(180deg, var(--accent), var(--accent2)); }
+/* 정보 pill(소속·생일 등) 왼쪽 띠: 그라데이션 대신 단일 회색으로 */
+.pill::before { background: #9aa0ae; }
+:root[data-theme="dark"] .pill::before { background: #9aa0ae; }
 
 /* 버튼 호버에 살짝 시안 글로우 */
 .cm-jump:hover, .cm-go:hover, .sk-ctl button:hover {
