@@ -1562,6 +1562,9 @@ header.site { border-bottom: 3px solid #0ee4ea; }
 .side-panel { display: grid; gap: 18px; position: sticky; top: 16px; }
 @media (max-width: 880px) { .hub { grid-template-columns: minmax(0, 1fr); } .side-panel { position: static; } }
 
+/* 캐릭터 목록 카드 그리드: 사이드 패널이 생기면서 폭이 줄어 6열은 너무 좁아 보여서 5열로 (모바일 3열은 그대로) */
+@media (min-width: 801px) { .grid { grid-template-columns: repeat(5, 1fr); } }
+
 /* 픽업 일정 패널: 디자인 시스템의 패널(line-300 외곽선 + 0 4px 0 하드 섀도) */
 .pickup { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px 10px;
   box-shadow: 0 4px 0 #07080b; }
