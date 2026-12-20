@@ -1239,15 +1239,33 @@
           "layouts": [
             {
               "name": "배치 1",
-              "rows": [".....", "1123a", "b223a", "b243c", "dd44c"]
+              "rows": [
+                ".....",
+                "1123a",
+                "b223a",
+                "b243c",
+                "dd44c"
+              ]
             },
             {
               "name": "배치 2",
-              "rows": [".....", "12334", "12244", "1aa4b", "ccddb"]
+              "rows": [
+                ".....",
+                "12334",
+                "12244",
+                "1aa4b",
+                "ccddb"
+              ]
             },
             {
               "name": "배치 3",
-              "rows": [".....", "aabb1", "23341", "22441", "cc4dd"]
+              "rows": [
+                ".....",
+                "aabb1",
+                "23341",
+                "22441",
+                "cc4dd"
+              ]
             }
           ],
           "main": "령속성 이능력 피해 증강",
@@ -35508,6 +35526,18 @@
         "date": "2026-12-20",
         "title": "「이환」 니샤 캐릭터 PV丨노력",
         "url": "https://www.youtube.com/watch?v=AaElGTa9j2c"
+      },
+      {
+        "date": "2026-12-20",
+        "title": "「이환」 니샤 캐릭터 PV (Short Ver.1)",
+        "type": "short",
+        "url": "https://www.youtube.com/shorts/rjm0nZz0mj4"
+      },
+      {
+        "date": "2026-12-20",
+        "title": "「이환」 니샤 캐릭터 PV (Short Ver.2)",
+        "type": "short",
+        "url": "https://www.youtube.com/shorts/q00SfiScJIA"
       }
     ],
     "illusts": [
