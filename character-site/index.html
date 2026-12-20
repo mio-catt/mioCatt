@@ -1524,7 +1524,7 @@ header.site { border-bottom: 3px solid #0ee4ea; }
 
 /* 홈 스플래시("NTE World" + 방문하기): 같은 엠블럼을 더 크게, 배경에 옅은 하프톤 점 질감 */
 .home-name { display: flex; align-items: center; justify-content: center; gap: 2px; }
-.home-name .nte-mark { margin-right: 4px; font-size: 1.5em; }
+.home-name .nte-mark { margin-right: 20px; font-size: 1.5em; }
 .home-name .nte-sub { color: #eef3ff; text-shadow: 0 2px 22px rgba(0,0,0,.5); font-size: 1.5em; }
 .home::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .5;
   background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.6px); background-size: 15px 15px; }
@@ -1626,9 +1626,10 @@ header.site { border-bottom: 3px solid #0ee4ea; }
 .pu-row { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-top: 1px solid var(--line);
   text-decoration: none; color: var(--ink); }
 .pu-list .pu-row:first-child { border-top: 2px solid var(--ink); }
-.pu-art { flex: none; width: 40px; height: 40px; border-radius: 7px; overflow: hidden;
-  background: repeating-linear-gradient(135deg, #232326 0 8px, #1b1b1d 8px 16px); }
-.pu-art img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+/* 디자인 시스템의 ScheduleRow: 사각형 전신 썸네일 대신 원형 아바타 — 속성 색 바탕 위에 얼굴 그림만 작게(72%, 꽉 채우지 않음) */
+.pu-art { flex: none; width: 43px; height: 43px; border-radius: 50%; overflow: hidden;
+  background: var(--tone, #6a7080); display: flex; align-items: center; justify-content: center; }
+.pu-art img { width: 72%; height: 72%; object-fit: contain; display: block; }
 .pu-txt { min-width: 0; flex: 1; display: grid; gap: 1px; }
 .pu-title { font-size: .95rem; font-weight: 950; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pu-name { font-size: .76rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -1645,6 +1646,11 @@ header.site { border-bottom: 3px solid #0ee4ea; }
 .side-panel .pt-cta::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background-image: radial-gradient(#08081730 1px, transparent 1.4px); background-size: 6px 6px;
   mask-image: linear-gradient(90deg, transparent, #000); -webkit-mask-image: linear-gradient(90deg, transparent, #000); }
+/* 나나리 일러스트를 모노톤으로 옅게 — 글자·점 질감 위에 오지 않게 z-index 0(점 질감보다 위, 글자보다 아래), 왼쪽은 배경에 녹아들게 마스킹 */
+.side-panel .pt-cta-art { position: absolute; z-index: 0; right: -10px; bottom: -10px; width: 170px; height: 200px;
+  object-fit: cover; object-position: 50% 8%; filter: grayscale(1) contrast(1.05); opacity: .24; pointer-events: none;
+  mask-image: linear-gradient(100deg, transparent, transparent 30%, #000 65%);
+  -webkit-mask-image: linear-gradient(100deg, transparent, transparent 30%, #000 65%); }
 .side-panel .pt-cta::after { content: "Party Builder"; position: absolute; top: 16px; right: 18px; z-index: 1;
   font: 700 10px/1.2 "Courier New", monospace; letter-spacing: .09em; text-transform: uppercase;
   background: #15151a; color: #fff; padding: 4px 8px; transform: skewX(-10deg); box-shadow: 3px 3px 0 #ff508b; }
@@ -2679,7 +2685,7 @@ body.sheet-open { overflow: hidden; }
       </div>
       <aside class="side-panel" aria-label="픽업 일정·바로가기">
         <div class="pickup" id="pickup-panel" hidden></div>
-        <a class="pt-cta" href="#파티-구성"><span class="pt-cta-t"><b>파티 구성 게시판</b><small>내 보유 캐릭터·돌파로 지금 짤 수 있는 추천 조합을 모아 보세요</small></span><span class="pt-cta-go" aria-hidden="true">바로가기 →</span></a>
+        <a class="pt-cta" href="#파티-구성"><img class="pt-cta-art" src="/_blob/86a4f8c22ef6c4f13da00615badae937" alt="" aria-hidden="true" loading="lazy" decoding="async"><span class="pt-cta-t"><b>파티 구성 게시판</b><small>내 보유 캐릭터·돌파로 지금 짤 수 있는 추천 조합을 모아 보세요</small></span><span class="pt-cta-go" aria-hidden="true">바로가기 →</span></a>
         <div class="quick-links" role="navigation" aria-label="바로가기">
           <a href="#갤러리">갤러리</a>
           <a href="#유틸리티">유틸리티</a>
@@ -9572,8 +9578,12 @@ window.NTE_MAP = {
     return out.slice(0, max || 4);
   }
   function pickupRow(it) {
-    var src = it.ch ? (it.ch.listImage || it.ch.image) : '', ok = /^(\/_blob\/|assets\/|data:image\/)/.test(src || '');
-    var art = ok ? '<span class="pu-art"><img loading="lazy" decoding="async" src="' + esc(src) + '" alt=""></span>' : '<span class="pu-art pu-art-ph" aria-hidden="true"></span>';
+    // 디자인 시스템의 ScheduleRow: 원형 아바타, 속성 색(--tone) 바탕 위에 얼굴만 자른 작은 그림(없으면 전체 그림이라도, 그것도 없으면 색만).
+    // 얼굴 그림은 목록 카드와 같은 FACE_TH 미리 자른 파일을 그대로 써요(characters/list.js 의 faceThumb).
+    var c = it.ch, el = c && c.element, tone = (typeof EMV !== 'undefined' && el && EMV[el]) || '#6a7080';
+    var src = c ? (c.listImage || c.image) : '', ok = /^(\/_blob\/|assets\/|data:image\/)/.test(src || '');
+    var face = ok && typeof faceThumb === 'function' ? faceThumb(src) : '', img = face || (ok ? src : '');
+    var art = '<span class="pu-art" style="--tone:' + esc(tone) + '">' + (img ? '<img loading="lazy" decoding="async" src="' + esc(img) + '" alt="">' : '') + '</span>';
     var href = it.ch ? charHash(it.ch) : rtHash('calendar');
     return '<a class="pu-row" href="' + esc(href) + '">' + art +
       '<span class="pu-txt"><b class="pu-title">' + esc(it.title) + '</b><span class="pu-name">' + esc(it.name) + '</span></span>' +
