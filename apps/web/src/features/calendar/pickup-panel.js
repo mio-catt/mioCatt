@@ -16,8 +16,11 @@
     return out.slice(0, max || 4);
   }
   function pickupRow(it) {
-    var src = it.ch ? (it.ch.listImage || it.ch.image) : '', ok = /^(\/_blob\/|assets\/|data:image\/)/.test(src || '');
-    var art = '<span class="pu-art">' + (ok ? '<img loading="lazy" decoding="async" src="' + esc(src) + '" alt="">' : '') + '</span>';
+    var c = it.ch, el = c && c.element, tone = (typeof EMV !== 'undefined' && el && EMV[el]) || '';
+    var src = c ? (c.listImage || c.image) : '', ok = /^(\/_blob\/|assets\/|data:image\/)/.test(src || '');
+    // 얼굴 부분만 자른 작은 그림이 있으면 그걸로(characters/list.js 의 faceThumb, 파티 편성 아바타와 같은 자료)
+    var face = ok && typeof faceThumb === 'function' ? faceThumb(src) : '', img = face || (ok ? src : '');
+    var art = '<span class="pu-art"' + (tone ? ' style="--tone:' + esc(tone) + '"' : '') + '>' + (img ? '<img loading="lazy" decoding="async" src="' + esc(img) + '" alt="">' : '') + '</span>';
     var href = it.ch ? charHash(it.ch) : rtHash('calendar');
     return '<a class="pu-row" href="' + esc(href) + '">' + art +
       '<span class="pu-txt"><b class="pu-title">' + esc(it.title) + '</b><span class="pu-name">' + esc(it.name) + '</span></span>' +
