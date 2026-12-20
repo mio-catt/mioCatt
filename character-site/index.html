@@ -1533,21 +1533,34 @@ header.site { border-bottom: 3px solid #0ee4ea; }
 
 /* 분류 칩: 디자인 시스템의 FilterChip 그대로 — 각진 radius-sm, 선택 시 테두리까지 꽉 찬 시안(그림자 없음) */
 .chip { clip-path: none !important; border-radius: 5px !important; padding: 7px 15px !important; font-weight: 800;
-  transition: background .15s, color .15s, border-color .15s; }
+  transition: background .15s, color .15s, border-color .15s, box-shadow .15s; }
 .chip[aria-pressed="true"], .chip[aria-expanded="true"] { background: #0ee4ea !important; color: #15151a !important;
   border-color: #0ee4ea !important; font-weight: 900; box-shadow: none !important; }
-.group-row > .col > .chip::before { display: none !important; }
-.group-row > .col > .chip { padding-left: 15px !important; }
 .sort-row .chip, .reset-row .chip { padding: 6px 14px !important; }
 
-/* 분류 드롭다운 안의 값 칩들(예: 속성 눌렀을 때 나오는 빛/암 등)이 브랜드와 안 어울리는 탁한 남색이었던 걸
-   패널 보조 면 톤으로 맞추고, 선택 시엔 (칩 전체와 똑같이) 꽉 찬 시안으로 */
-.col .level .chip { background: var(--surface2); color: var(--ink); border: 1px solid var(--line); }
-.col .level .chip:hover { border-color: #0ee4ea; color: #0ee4ea; }
-.col .level .chip[aria-pressed="true"], .col .level .level .chip[aria-pressed="true"] {
-  background: #0ee4ea; color: #15151a; border-color: #0ee4ea; }
-.col .level .level .chip { background: var(--surface2); color: var(--ink); border: 1px solid var(--line); }
-.col .level .level .chip:hover { border-color: #0ee4ea; color: #0ee4ea; }
+/* 분류 토글(GroupToggle): 디자인 시스템이 새로 정식화한 컴포넌트 그대로 — 접힌 알약은 group-chip 톤,
+   펼치면 꽉 찬 시안 + 빛 번짐(이 컴포넌트만 예외적으로 흐린 그림자 허용 — shadow-glow-cyan),
+   왼쪽 핑크 사선(기존에 있던 마커를 다시 보이고 브랜드 핑크로), 선택만 있고 접혀 있으면 오른쪽 핑크 점(.has-sel) */
+.group-row > .col > .chip { padding-left: 24px !important; text-align: center; }
+.group-row > .col > .chip:not([aria-expanded="true"]) { background: #1a1f36 !important; color: #a3abc6 !important; }
+.group-row > .col > .chip[aria-expanded="true"] { box-shadow: 0 0 0 1px #2fe6ffbf, 0 0 20px #2fe6ff99 !important; }
+.group-row > .col > .chip::before { background: #ff508b !important; }
+.group-row > .col > .chip.has-sel:not([aria-expanded="true"])::after { content: ""; position: absolute; right: 14px; top: 50%;
+  width: 7px; height: 7px; margin-top: -3.5px; border-radius: 50%; background: #ff508b; }
+.chip.reset { color: #ff508b !important; }
+
+/* 분류 드롭다운 안의 값 칩: 디자인 시스템의 1단계(시안 톤) · 2단계(핑크 톤) 색 배정, 선택 시 꽉 찬 색 + 빛 번짐 */
+.col .level .chip { background: #10263f; color: #8fd9ff; border: 0; }
+.col .level .chip:hover { filter: brightness(1.25); }
+.col .level .chip[aria-pressed="true"] { background: #0ee4ea; color: #15151a; box-shadow: 0 0 14px #2fe6ff80; }
+.col .level .level .chip { background: #241229; color: #ffb3da; }
+.col .level .level .chip[aria-pressed="true"] { background: #ff508b; color: #15151a; box-shadow: 0 0 14px #ff508b80; }
+
+/* 속성·아크 분류 칩의 공식 아이콘(FilterChip): 속성은 밝은 그라데이션이라 bg-000 원판 위에, 아크는 자체 원판 PNG라 그대로 */
+.chip .ic { width: 24px; height: 24px; flex: none; border-radius: 50%; display: inline-block; vertical-align: middle;
+  margin-right: 6px; object-fit: contain; }
+.chip .ic.el { background: #0e0f14; padding: 3px; box-shadow: 0 0 0 1px #42454f; }
+.chip:has(.ic) { display: flex; align-items: center; }
 
 /* 섹션 제목("분류"/"캐릭터 목록"): 디자인 시스템의 SectionTitle — 핑크 속도선(speed-line) + 굵게 스큐 */
 #filters > h2, #list-view #list-title { display: flex; align-items: center; gap: 10px; margin: 0 0 14px;
@@ -1564,6 +1577,29 @@ header.site { border-bottom: 3px solid #0ee4ea; }
 
 /* 캐릭터 목록 카드 그리드: 사이드 패널이 생기면서 폭이 줄어 6열은 너무 좁아 보여서 5열로 (모바일 3열은 그대로) */
 @media (min-width: 801px) { .grid { grid-template-columns: repeat(5, 1fr); } }
+.grid { gap: 24px; }
+
+/* 캐릭터 카드: 디자인 시스템의 CharacterCard — 그라데이션 테두리·호버 링·빛 번짐은 일러스트(.art)에만 두고,
+   이름 영역(.mini-head)은 배경·테두리 없이 그라운드 위에 바로 놓여요(기존엔 카드 전체에 옅은 밝은 배경이 깔려 있었어요).
+   테두리·링 색(#5cfffe/#fb5692)은 원래 값 그대로라 안 바꿨고, 호버 글로우만 시안 원색(#0ee4ea)으로. */
+.mini { background: none; border: 0; }
+.mini:hover { transform: none; box-shadow: none; }
+.mini .art { border-radius: 14px; transition: box-shadow .15s; }
+.mini:hover .art { box-shadow: 0 0 0 1px #0ee4ea, 0 10px 24px #2fe6ff40; }
+.mini-head { padding: 12px 2px 0; min-height: 0; }
+.mini, .nm { color: #f6f7fa; }
+.avatar { width: 40px; height: 40px; }
+.nm { font-size: 1.0625rem; font-weight: 800; }
+.sub { color: #7cc9e8; font-weight: 700; }
+/* New!/복각 태그: 일러스트 오른쪽 위 둥근 배지였던 걸 왼쪽 위 핑크 기울임 라벨로(새 캐릭터·복각 모두 같은 톤) */
+.new-tag, .rerun-tag { left: 10px; right: auto; top: 10px; border-radius: 0; padding: 2px 9px;
+  background: #ff508b; color: #15151a; font: 900 .75rem "Noto Sans KR", sans-serif; letter-spacing: 0;
+  transform: skewX(-10deg); border: 0; box-shadow: none; text-shadow: none; }
+@media (max-width: 760px) {
+  .grid { gap: 14px 10px; }
+  .avatar { width: 24px; height: 24px; }
+  .nm { font-size: .82rem; } .sub { font-size: .625rem; }
+}
 
 /* 픽업 일정 패널: 디자인 시스템의 패널(line-300 외곽선 + 0 4px 0 하드 섀도) */
 .pickup { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px 10px;
@@ -3728,13 +3764,26 @@ body > #site-main { flex: 1 0 auto; }
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
     });
   }
+  // 속성·아크 칩 앞에 붙는 공식 아이콘(홈페이지 저장소 element-icons.js·ark-icons.js 그대로). 두 분류 모두 하위 분류가 없는
+  // 1단계뿐이라 parent로 가릴 필요는 없지만, 혹시 몰라 1단계에서만 붙여요.
+  function chipIcon(g, name, parent) {
+    if (parent) return '';
+    var field = GROUPS[g].field;
+    if (field === 'element' && typeof EMIMG !== 'undefined' && EMIMG[name]) {
+      return '<img class="ic el" src="' + EMIMG[name] + '" alt="" loading="lazy" decoding="async">';
+    }
+    if (field === 'ark' && typeof ARKTY !== 'undefined' && ARKTY[name]) {
+      return '<img class="ic ark" src="' + ARKTY[name] + '" alt="" loading="lazy" decoding="async">';
+    }
+    return '';
+  }
   function levelHtml(g, nodes, parent, s) {
     var out = '<div class="level">';
     nodes.forEach(function (nd) {
       if (nd.hidden) return;
       var key = parent ? parent + '>' + nd.n : nd.n;
       var on = s.indexOf(key) >= 0;
-      out += '<button type="button" class="chip" data-g="' + g + '" data-key="' + esc(key) + '" aria-pressed="' + on + '">' + esc(nd.n).replace(/\//g, ' / ') + '</button>';
+      out += '<button type="button" class="chip" data-g="' + g + '" data-key="' + esc(key) + '" aria-pressed="' + on + '">' + chipIcon(g, nd.n, parent) + esc(nd.n).replace(/\//g, ' / ') + '</button>';
       if (on && nd.c) out += levelHtml(g, nd.c, key, s);
     });
     return out + '</div>';

@@ -65,13 +65,26 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch];
     });
   }
+  // 속성·아크 칩 앞에 붙는 공식 아이콘(홈페이지 저장소 element-icons.js·ark-icons.js 그대로). 두 분류 모두 하위 분류가 없는
+  // 1단계뿐이라 parent로 가릴 필요는 없지만, 혹시 몰라 1단계에서만 붙여요.
+  function chipIcon(g, name, parent) {
+    if (parent) return '';
+    var field = GROUPS[g].field;
+    if (field === 'element' && typeof EMIMG !== 'undefined' && EMIMG[name]) {
+      return '<img class="ic el" src="' + EMIMG[name] + '" alt="" loading="lazy" decoding="async">';
+    }
+    if (field === 'ark' && typeof ARKTY !== 'undefined' && ARKTY[name]) {
+      return '<img class="ic ark" src="' + ARKTY[name] + '" alt="" loading="lazy" decoding="async">';
+    }
+    return '';
+  }
   function levelHtml(g, nodes, parent, s) {
     var out = '<div class="level">';
     nodes.forEach(function (nd) {
       if (nd.hidden) return;
       var key = parent ? parent + '>' + nd.n : nd.n;
       var on = s.indexOf(key) >= 0;
-      out += '<button type="button" class="chip" data-g="' + g + '" data-key="' + esc(key) + '" aria-pressed="' + on + '">' + esc(nd.n).replace(/\//g, ' / ') + '</button>';
+      out += '<button type="button" class="chip" data-g="' + g + '" data-key="' + esc(key) + '" aria-pressed="' + on + '">' + chipIcon(g, nd.n, parent) + esc(nd.n).replace(/\//g, ' / ') + '</button>';
       if (on && nd.c) out += levelHtml(g, nd.c, key, s);
     });
     return out + '</div>';
