@@ -35308,7 +35308,9 @@
       "support": "/_blob/f12902c83319ae9125de30e84ae9d8d4",
       "ps0": "/_blob/c4c7c0130058a6a4c5cc2c796d50f1c2",
       "ps1": "/_blob/abc776d00a8a184751fe9219ae70b123",
-      "ps2": "/_blob/c3a74cb1e8c2a407683ed0089a5602fb"
+      "trait": "/_blob/c3a74cb1e8c2a407683ed0089a5602fb",
+      "city": "/_blob/0d83a69a2be375c2ca6b364737f1678f",
+      "city2": "/_blob/86c27ab51a0fd13450cc796885eafb34"
     },
     "element": "혼",
     "cardX": 35,

@@ -621,7 +621,9 @@
     "f12902c83319ae9125de30e84ae9d8d4": "NTE_img_Skill_니샤-지원.webp",
     "c4c7c0130058a6a4c5cc2c796d50f1c2": "NTE_img_Skill_니샤-패시브1.webp",
     "abc776d00a8a184751fe9219ae70b123": "NTE_img_Skill_니샤-패시브2.webp",
-    "c3a74cb1e8c2a407683ed0089a5602fb": "NTE_img_Skill_니샤-패시브3.webp",
+    "c3a74cb1e8c2a407683ed0089a5602fb": "NTE_img_Skill_니샤-특성.webp",
+    "0d83a69a2be375c2ca6b364737f1678f": "NTE_img_Skill_니샤-도시.webp",
+    "86c27ab51a0fd13450cc796885eafb34": "NTE_img_Skill_니샤-도시2.webp",
     // Skin
     "479eedea223a5258243bff3a0486d2de": "NTE_img_Skin_Exe-X.webp",
     "e8ab982c18e3a0cb4e7a3548a600971d": "NTE_img_Skin_Exe-빛속의-영원.webp",
