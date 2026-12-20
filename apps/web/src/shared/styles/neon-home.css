@@ -143,37 +143,57 @@ header.site { border-bottom: 3px solid #0ee4ea; }
 .pu-art { flex: none; width: 44px; height: 44px; border-radius: 50%; overflow: hidden; box-sizing: border-box;
   border: 3px solid var(--tone, #42454f); background: #1b2430; }
 .pu-art img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+/* 얼굴 썸네일에서 눈과 턱 사이의 기준점을 원의 중앙에 맞춘다. 원본 일러스트에는 적용하지 않는다. */
+.pu-art[data-face] img { transform-origin: 0 0;
+  transform: translate(50%, 50%) scale(var(--pu-zoom, 1)) translate(var(--pu-x, -50%), var(--pu-y, -50%)); }
+.pu-art[data-face="Exe"] { --pu-x: -38%; --pu-y: -31%; --pu-zoom: 2.08; }
+.pu-art[data-face="카오스"] { --pu-x: -42%; --pu-y: -29%; --pu-zoom: 1.95; }
+.pu-art[data-face="니샤"] { --pu-x: -39%; --pu-y: -43%; --pu-zoom: 1.94; }
+.pu-art[data-face="일로이"] { --pu-x: -58%; --pu-y: -46%; --pu-zoom: 2.08; }
+.pu-art[data-face="앨리"] { --pu-x: -46%; --pu-y: -40%; --pu-zoom: 1.98; }
+.pu-art[data-face="잔홍"] { --pu-x: -46%; --pu-y: -35%; --pu-zoom: 2.05; }
 .pu-txt { min-width: 0; flex: 1; display: grid; gap: 1px; }
-.pu-title { font-size: .95rem; font-weight: 950; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pu-title { font-size: .95rem; font-weight: 950; line-height: 1.3; word-break: keep-all; overflow-wrap: anywhere; }
 .pu-name { font-size: .76rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.pu-when { flex: none; font: 700 .72rem/1.2 "Courier New", monospace; letter-spacing: .02em; color: var(--muted); text-align: right; }
-.pu-when b { display: inline-block; background: #0ee4ea; color: #15151a; font-weight: 800; border-radius: 4px;
-  padding: 1px 8px; font-variant-numeric: tabular-nums; box-shadow: none; }
+.pu-when { flex: none; display: grid; justify-items: end; gap: 5px; font: 700 12px/1.25 Arial, sans-serif; font-variant-numeric: tabular-nums; color: var(--muted); text-align: right; }
+.pu-when b { color: #0ee4ea; font: 900 13px/1.25 "Noto Sans KR", system-ui, sans-serif;
+  font-variant-numeric: tabular-nums; white-space: nowrap; }
 .pu-row:hover .pu-title { color: #ff6ca0; }
 
-/* 파티 편성 프로모 카드: 디자인 시스템의 PassCard 그대로 — 꽉 찬 시안 + 하프톤 점 질감(왼쪽은 투명해지게 마스킹) +
-   "PARTY BUILDER" 코드 라벨(잉크 바탕 + 핑크 오프셋 그림자) + 굵게 스큐한 제목 */
+/* 파티 편성: 무채색 처리는 투명한 그림에만 적용한다. */
 .side-panel .pt-cta { margin: 0; flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px;
-  border: 0; border-radius: 14px; min-height: 150px; padding: 22px; background: #0ee4ea; color: #15151a;
+  border: 0; border-radius: 14px; min-height: 150px; padding: 19px 18px; background: #0ee4ea; color: #15151a;
   position: relative; overflow: hidden; isolation: isolate; box-shadow: 0 4px 0 #07080b; }
 .side-panel .pt-cta::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
-  background-image: radial-gradient(#08081730 1px, transparent 1.4px); background-size: 6px 6px;
-  mask-image: linear-gradient(90deg, transparent, #000); -webkit-mask-image: linear-gradient(90deg, transparent, #000); }
-/* 나나리 일러스트: 상반신이 크게 보이도록 키운 둥근 사각형에 꽉 채우고, 무채색의 옅은 푸른 톤으로(grayscale + color-blend 오버레이) —
-   글자·점 질감 위에 오지 않게 z-index 0(점 질감보다 위, 글자보다 아래) */
-.side-panel .pt-cta-art { position: absolute; z-index: 0; right: -15px; bottom: -15px; width: 280px; height: 180px;
-  border-radius: 16px; overflow: hidden; pointer-events: none; }
-.side-panel .pt-cta-art img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block;
-  filter: grayscale(1) brightness(1.25); }
-.side-panel .pt-cta-art::after { content: ""; position: absolute; inset: 0; background: #5b7c94; mix-blend-mode: color; opacity: .55; }
-.side-panel .pt-cta::after { content: "Party Builder"; position: absolute; top: 16px; right: 18px; z-index: 1;
-  font: 700 10px/1.2 "Courier New", monospace; letter-spacing: .09em; text-transform: uppercase;
+  background: radial-gradient(#08081730 1px, transparent 1.4px) 0 0 / 6px 6px;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000); mask-image: linear-gradient(90deg, transparent, #000); }
+.side-panel .pt-cta-art { position: absolute; z-index: -1; top: -5%; right: -1%; width: 57%; max-width: 240px; pointer-events: none; }
+.side-panel .pt-cta-art img { display: block; width: 100%; height: auto; filter: grayscale(100%) contrast(1.06); }
+.side-panel .pt-cta-label { font: 900 10px/1.2 "Courier New", monospace; letter-spacing: .09em;
   background: #15151a; color: #fff; padding: 4px 8px; transform: skewX(-10deg); box-shadow: 3px 3px 0 #ff508b; }
-.side-panel .pt-cta-t, .side-panel .pt-cta-go { position: relative; z-index: 1; }
-.side-panel .pt-cta-t b { display: block; font-size: 1.65rem; font-weight: 950; letter-spacing: -.045em; transform: skewX(-8deg); }
-.side-panel .pt-cta-t small { display: block; margin-top: 4px; color: rgba(21,21,26,.78); font-weight: 700; }
-.side-panel .pt-cta-go { color: #15151a; font-weight: 900; }
-.side-panel .pt-cta:hover { background: #0ee4ea; filter: brightness(1.08); }
+.side-panel .pt-cta-t { font-size: 26px; line-height: 1.35; font-weight: 950; letter-spacing: -.05em; transform: skewX(-8deg); }
+.side-panel .pt-cta-go { display: inline-flex; align-items: center; gap: 9px; color: #15151a; font-size: 14px; font-weight: 900; }
+.side-panel .pt-cta-go svg { width: 18px; height: 18px; }
+.side-panel .pt-cta:hover { background: #0ee4ea; filter: brightness(1.06); }
+@media (max-width: 880px) {
+  .list-main > .pickup { margin-bottom: 22px; }
+  .side-panel .pt-cta { padding-left: 5%; min-height: clamp(144px, 36vw, 178px); }
+  .side-panel .pt-cta-art { right: 3%; }
+  .side-panel .pt-cta-t { font-size: clamp(24px, 7vw, 32px); }
+  .pu-head h3, .pu-title, .side-panel .pt-cta-t, .side-panel .pt-cta-go, .side-panel .quick-links span,
+  #filters > h2, #list-view #list-title, #list-view .nm, #list-view .chip, .bn-title, .home-name { font-weight: 900; -webkit-text-stroke: .025em currentColor; }
+  .pu-title { font-size: 15px; }
+  .pu-name { font-size: 13px; font-weight: 700; }
+  .home-name .nte-mark, .home-name .nte-sub { font-weight: 900; }
+}
+@media (max-width: 380px) {
+  .pickup { padding: 13px 12px 8px; }
+  .pu-row { gap: 7px; }
+  .pu-head h3 { font-size: 15px; gap: 5px; }
+  .pu-ver { font-size: 10px; padding: 2px 6px; }
+  .pu-when { font-size: 11px; }
+  .side-panel .quick-links a { padding: 12px 9px; gap: 6px; }
+}
 
 /* 바로가기(갤러리·유틸리티·업데이트·대회): 디자인 시스템의 MiniLink — line-300 외곽선 + 하드 섀도, 굵게 스큐한 라벨 */
 /* 바로가기 4개: 어두운 카드 + 왼쪽 아이콘 + 오른쪽 화살표(기본 시안, 호버 시 핑크) */

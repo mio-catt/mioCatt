@@ -20,11 +20,11 @@
     var src = c ? (c.listImage || c.image) : '', ok = /^(\/_blob\/|assets\/|data:image\/)/.test(src || '');
     // 얼굴 부분만 자른 작은 그림이 있으면 그걸로(characters/list.js 의 faceThumb, 파티 편성 아바타와 같은 자료)
     var face = ok && typeof faceThumb === 'function' ? faceThumb(src) : '', img = face || (ok ? src : '');
-    var art = '<span class="pu-art"' + (tone ? ' style="--tone:' + esc(tone) + '"' : '') + '>' + (img ? '<img loading="lazy" decoding="async" src="' + esc(img) + '" alt="">' : '') + '</span>';
+    var art = '<span class="pu-art"' + (face ? ' data-face="' + esc(it.name) + '"' : '') + (tone ? ' style="--tone:' + esc(tone) + '"' : '') + '>' + (img ? '<img loading="lazy" decoding="async" src="' + esc(img) + '" alt="">' : '') + '</span>';
     var href = it.ch ? charHash(it.ch) : rtHash('calendar');
     return '<a class="pu-row" href="' + esc(href) + '">' + art +
       '<span class="pu-txt"><b class="pu-title">' + esc(it.title) + '</b><span class="pu-name">' + esc(it.name) + '</span></span>' +
-      '<span class="pu-when">' + it.when + '</span></a>';
+      '<span class="pu-when">' + it.when.replace(/\s*·\s*(?=<b>)/, '') + '</span></a>';
   }
   function renderPickup() {
     var box = document.getElementById('pickup-panel'); if (!box) return;
@@ -37,3 +37,16 @@
       '<div class="pu-list">' + items.map(pickupRow).join('') + '</div>';
   }
   window.__pickup = renderPickup;
+  // 같은 패널을 옮겨 화면 크기가 바뀌어도 읽기 순서와 탭 순서를 맞춘다.
+  (function () {
+    var panel = document.getElementById('pickup-panel'), filters = document.getElementById('filters');
+    if (!panel || !filters || !window.matchMedia) return;
+    var side = panel.parentNode, narrow = window.matchMedia('(max-width: 880px)');
+    function positionPickup() {
+      if (narrow.matches) filters.parentNode.insertBefore(panel, filters);
+      else side.insertBefore(panel, side.firstChild);
+    }
+    positionPickup();
+    if (narrow.addEventListener) narrow.addEventListener('change', positionPickup);
+    else narrow.addListener(positionPickup);
+  })();

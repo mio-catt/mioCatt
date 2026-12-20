@@ -11,7 +11,9 @@
     var dim = document.createElement('div'); dim.className = 'zoom-dim'; dim.setAttribute('aria-hidden', 'true'); document.body.appendChild(dim);
     var cl = a.cloneNode(true); cl.removeAttribute('href'); cl.tabIndex = -1; g.appendChild(cl); document.body.appendChild(g);
     __nav.els = [g, dim];
-    var vw = document.documentElement.clientWidth, sc = Math.min(1.9, vw * .8 / r.width, innerHeight * .72 / r.height), tx = vw / 2 - (r.left + r.width / 2), ty = innerHeight / 2 - (r.top + r.height / 2);
+    var vw = document.documentElement.clientWidth, desktop = vw > 880;
+    var sc = Math.min(desktop ? 4 : 1.9, vw * .8 / r.width, innerHeight * (desktop ? .8 : .72) / r.height);
+    var tx = vw / 2 - (r.left + r.width / 2), ty = innerHeight / 2 - (r.top + r.height / 2);
     g.style.transition = 'transform .4s cubic-bezier(.22,.7,.2,1), box-shadow .4s ease, opacity .3s ease';
     requestAnimationFrame(function () { requestAnimationFrame(function () { g.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + sc + ')'; g.style.boxShadow = '0 18px 50px rgba(0,0,0,.55)'; dim.style.opacity = '1'; }); });
     __nav.t = setTimeout(function () {

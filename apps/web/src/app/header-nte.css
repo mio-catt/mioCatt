@@ -52,11 +52,19 @@ body.sheet-open { overflow: hidden; }
 @keyframes ntSheetIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 1050px) { #site-header .nt-tools { gap: 14px; } #site-header .nt-nav { gap: 16px; } #site-header .nt-nav a { font-size: 14px; } }
-@media (max-width: 900px) { #site-header .nt-nav { display: none; } }
+/* 모바일에서는 기기별 대체 글꼴에 영향을 받지 않도록 로고를 도형으로 표시한다. */
+#site-header .nt-mobile-logo { display: none; }
+@media (max-width: 900px) {
+  #site-header .nt-nav, #site-header .nt-emblem, #site-header .nt-word { display: none; }
+  #site-header .nt-mobile-logo { display: block; width: clamp(100px, 30vw, 126px); height: auto; }
+}
 @media (max-width: 760px) {
   #site-header .nt-inner { height: 58px; width: 92%; }
-  #site-header .nt-emblem { font-size: 26px; } #site-header .nt-word { font-size: 20px; } #site-header .nt-word small { font-size: 5px; letter-spacing: .94px; }
   #site-header .nt-tools { gap: 14px; } #site-header .nt-ic svg { width: 21px; height: 21px; } #site-header .nt-round { width: 32px; height: 32px; }
   .nt-sheet { padding: 22px 22px 24px; gap: 12px; } .nt-sheet a { font-size: 19px; }
+}
+@media (max-width: 360px) {
+  #site-header .nt-inner { gap: 10px; }
+  #site-header .nt-tools { gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .nt-sheet { animation: none; } #site-header .nt-nav a, #site-header .nt-round, .nt-sheet a { transition: none; } }
