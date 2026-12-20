@@ -35312,6 +35312,25 @@
       "city": "/_blob/0d83a69a2be375c2ca6b364737f1678f",
       "city2": "/_blob/86c27ab51a0fd13450cc796885eafb34"
     },
+    "skills": {
+      "city2": {
+        "name": "도시 스킬 2"
+      }
+    },
+    "passives": [
+      {
+        "name": "패시브 스킬 1",
+        "text": "아직 공개되지 않았어요."
+      },
+      {
+        "name": "패시브 스킬 2",
+        "text": "아직 공개되지 않았어요."
+      }
+    ],
+    "trait": {
+      "name": "캐릭터 특성",
+      "text": "아직 공개되지 않았어요."
+    },
     "element": "혼",
     "cardX": 35,
     "image": "/_blob/4a1aa0fd25ac9914e49b3313150bacb4",

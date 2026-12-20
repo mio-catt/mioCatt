@@ -342,7 +342,8 @@ def check_growth_guide(data, out):
     for cid, c in data.items():  # 출시 여부는 스킬 자료 유무로 가늠해요(출시 전 캐릭터는 스킬이 비어 있어요)
         g = c.get('growthGuide')
         if not isinstance(g, dict): continue
-        has_skills = bool(c.get('skills'))
+        sk = c.get('skills')
+        has_skills = isinstance(sk, dict) and any(isinstance(d, dict) and (d.get('text') or d.get('coef') or d.get('vals')) for d in sk.values())  # 이름만 있는 자리표시 슬롯은 제외해요
         if g.get('status') == 'unreleased' and has_skills: out['err'].append('%s: 스킬이 있는 캐릭터인데 growthGuide.status 가 unreleased 예요' % cid)
         elif g.get('status') != 'unreleased' and not has_skills: out['warn'].append('%s: 스킬이 없는 캐릭터(출시 전?)는 growthGuide.status 를 unreleased 로 두세요' % cid)
     out['stat']['growthGuide'] = st

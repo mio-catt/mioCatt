@@ -233,7 +233,8 @@ class GrowthGuide(unittest.TestCase):
 
     def go(self, g, skills=True, **extra):
         out = {'err': [], 'warn': [], 'info': [], 'stat': {}}
-        mc.check_growth_guide({'a': dict({'name': 'A', 'skills': [1] if skills else [], 'growthGuide': g}, **extra)}, out); return out
+        sk = {'normal': {'text': '설명'}} if skills else {}
+        mc.check_growth_guide({'a': dict({'name': 'A', 'skills': sk, 'growthGuide': g}, **extra)}, out); return out
 
     def test_good_passes_and_states_are_counted(self):
         r = self.go(self.good()); self.assertEqual((r['err'], r['warn']), ([], [])); self.assertEqual(r['stat']['growthGuide']['ok'], 1)
@@ -268,6 +269,12 @@ class GrowthGuide(unittest.TestCase):
         self.assertIn('pending/unreleased', errs(self.go({'status': 'done'})))
         self.assertIn('unreleased 예요', errs(self.go({'status': 'unreleased'}, skills=True)))
         self.assertTrue(any('unreleased 로 두세요' in m for m in self.go({'status': 'pending'}, skills=False)['warn']))
+
+    def test_name_only_placeholder_skill_does_not_count_as_released(self):
+        # 이름만 있고 text/vals/coef 가 없는 자리표시용 스킬(공개 전 슬롯 구분용)은 '스킬 자료'로 보지 않아요
+        out = {'err': [], 'warn': [], 'info': [], 'stat': {}}
+        mc.check_growth_guide({'a': {'name': 'A', 'skills': {'city2': {'name': '도시 스킬 2'}}, 'growthGuide': {'status': 'unreleased'}}}, out)
+        self.assertEqual(out['err'], [])
 
     def test_table_must_line_up(self):
         g = self.good(); g['stats']['rows'][0]['cells'] = ['1', '2']; self.assertIn('cols 칸 수', errs(self.go(g)))
