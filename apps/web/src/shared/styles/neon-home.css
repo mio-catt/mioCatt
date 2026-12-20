@@ -3,13 +3,23 @@
    참고: base.css 의 바탕(:root, data-theme 없음)이 이미 짙은 남색이고 "Dark" 토글은 거기에 효과만 더하는 구조라서(
    card-transition.js 의 applyTheme — dark=false 면 data-theme 속성 자체를 지워요), 두 모드 모두 배경 톤이 원래도 비슷해요. */
 
-/* 로고: 굵은 두 조각 엠블럼(NTE 조각은 사선 배경 박스, World 는 글자만) */
+/* 로고 엠블럼(NTE 조각은 사선 배경 박스, World 는 글자만) — 헤더(.site-name)와 홈 스플래시(.home-name) 둘 다 공용 */
+.nte-mark { display: inline-block; margin-right: 9px; padding: 3px 10px 4px; background: var(--accent); color: #04121a;
+  font-weight: 900; font-size: .92em; letter-spacing: .06em; transform: skewX(-12deg); box-shadow: 0 0 0 1px rgba(47,230,255,.35), 0 0 16px rgba(47,230,255,.45); }
+.nte-mark > span { display: inline-block; transform: skewX(12deg); }
+.nte-sub { color: var(--muted); font-weight: 700; }
+
 .site-name { font-weight: 800; letter-spacing: .02em; display: flex; align-items: center; }
 .site-name::before { display: none; } /* 기존 작은 회전 사각 점은 엠블럼으로 대체 */
-.site-name .nte-mark { display: inline-block; margin-right: 9px; padding: 3px 10px 4px; background: var(--accent); color: #04121a;
-  font-weight: 900; font-size: .92em; letter-spacing: .06em; transform: skewX(-12deg); box-shadow: 0 0 0 1px rgba(47,230,255,.35), 0 0 16px rgba(47,230,255,.45); }
-.site-name .nte-mark > span { display: inline-block; transform: skewX(12deg); }
-.site-name .nte-sub { color: var(--muted); font-weight: 700; }
+
+/* 홈 스플래시("NTE World" + 방문하기): 같은 엠블럼을 더 크게, 배경에 옅은 하프톤 점 질감 */
+.home-name { display: flex; align-items: center; justify-content: center; gap: 2px; }
+.home-name .nte-mark { margin-right: 4px; box-shadow: 0 0 0 1px rgba(47,230,255,.4), 0 0 32px rgba(47,230,255,.55); }
+.home-name .nte-sub { color: #eef3ff; text-shadow: 0 2px 22px rgba(0,0,0,.5); }
+.home::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .5;
+  background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.6px); background-size: 15px 15px; }
+.enter { font-weight: 800; box-shadow: 0 0 0 1px rgba(47,230,255,.3), 0 10px 30px rgba(47,230,255,.2); }
+.enter:hover { box-shadow: 0 0 0 1px rgba(47,230,255,.5), 0 10px 34px rgba(47,230,255,.4); }
 
 /* 분류 칩: 각진 스큐 모양 대신 둥근 알약 모양으로 */
 .chip { clip-path: none !important; border-radius: 999px !important; padding: 8px 20px !important; font-weight: 600; transition: background .15s, color .15s, box-shadow .15s; }

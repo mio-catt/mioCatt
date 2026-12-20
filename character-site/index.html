@@ -1504,13 +1504,23 @@ input, select, textarea { font-size: max(16px, 1em); }
    참고: base.css 의 바탕(:root, data-theme 없음)이 이미 짙은 남색이고 "Dark" 토글은 거기에 효과만 더하는 구조라서(
    card-transition.js 의 applyTheme — dark=false 면 data-theme 속성 자체를 지워요), 두 모드 모두 배경 톤이 원래도 비슷해요. */
 
-/* 로고: 굵은 두 조각 엠블럼(NTE 조각은 사선 배경 박스, World 는 글자만) */
+/* 로고 엠블럼(NTE 조각은 사선 배경 박스, World 는 글자만) — 헤더(.site-name)와 홈 스플래시(.home-name) 둘 다 공용 */
+.nte-mark { display: inline-block; margin-right: 9px; padding: 3px 10px 4px; background: var(--accent); color: #04121a;
+  font-weight: 900; font-size: .92em; letter-spacing: .06em; transform: skewX(-12deg); box-shadow: 0 0 0 1px rgba(47,230,255,.35), 0 0 16px rgba(47,230,255,.45); }
+.nte-mark > span { display: inline-block; transform: skewX(12deg); }
+.nte-sub { color: var(--muted); font-weight: 700; }
+
 .site-name { font-weight: 800; letter-spacing: .02em; display: flex; align-items: center; }
 .site-name::before { display: none; } /* 기존 작은 회전 사각 점은 엠블럼으로 대체 */
-.site-name .nte-mark { display: inline-block; margin-right: 9px; padding: 3px 10px 4px; background: var(--accent); color: #04121a;
-  font-weight: 900; font-size: .92em; letter-spacing: .06em; transform: skewX(-12deg); box-shadow: 0 0 0 1px rgba(47,230,255,.35), 0 0 16px rgba(47,230,255,.45); }
-.site-name .nte-mark > span { display: inline-block; transform: skewX(12deg); }
-.site-name .nte-sub { color: var(--muted); font-weight: 700; }
+
+/* 홈 스플래시("NTE World" + 방문하기): 같은 엠블럼을 더 크게, 배경에 옅은 하프톤 점 질감 */
+.home-name { display: flex; align-items: center; justify-content: center; gap: 2px; }
+.home-name .nte-mark { margin-right: 4px; box-shadow: 0 0 0 1px rgba(47,230,255,.4), 0 0 32px rgba(47,230,255,.55); }
+.home-name .nte-sub { color: #eef3ff; text-shadow: 0 2px 22px rgba(0,0,0,.5); }
+.home::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .5;
+  background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.6px); background-size: 15px 15px; }
+.enter { font-weight: 800; box-shadow: 0 0 0 1px rgba(47,230,255,.3), 0 10px 30px rgba(47,230,255,.2); }
+.enter:hover { box-shadow: 0 0 0 1px rgba(47,230,255,.5), 0 10px 34px rgba(47,230,255,.4); }
 
 /* 분류 칩: 각진 스큐 모양 대신 둥근 알약 모양으로 */
 .chip { clip-path: none !important; border-radius: 999px !important; padding: 8px 20px !important; font-weight: 600; transition: background .15s, color .15s, box-shadow .15s; }
@@ -2408,7 +2418,7 @@ body > #site-main { flex: 1 0 auto; }
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="awYellow" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .973  0 0 0 0 .91  0 0 0 0 .22  0 0 0 1 0"/></filter></svg>
 <section id="home-view" class="home" aria-label="홈">
   <div class="home-bg" aria-hidden="true"></div>
-  <p class="home-name">NTE World</p>
+  <p class="home-name"><span class="nte-mark"><span>NTE</span></span><span class="nte-sub">World</span></p>
   <a class="enter" href="#캐릭터-목록">방문하기</a>
   <p class="home-credit">Made with <svg class="sf-heart" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" role="img" aria-label="사랑"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> by <b>mioCatt</b></p>
 </section>
