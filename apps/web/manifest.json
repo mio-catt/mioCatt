@@ -42,6 +42,7 @@
   "src/shared/styles/stat-icons.css",
   "src/shared/styles/neon-detail.css",
   "src/app/footer.css",
+  "src/app/header-nte.css",
   "src/app/head-close.html",
   "src/app/body-top.html",
   "src/app/home.html",
