@@ -19,6 +19,21 @@
     var a = e.target.closest && e.target.closest('a'); if (a) set(false, false);
   });
   window.addEventListener('hashchange', function () { if (!sheet.hidden) set(false, false); });
+
+  // 돋보기(검색) 아이콘: 캐릭터 목록 화면으로 이동한 뒤(이미 그 화면이면 바로) 이름 검색창으로 스크롤 + 초점
+  var searchIcon = document.getElementById('nav-search');
+  if (searchIcon) {
+    function focusCharSearch() {
+      var inp = document.getElementById('char-search-input');
+      if (!inp) return;
+      inp.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      inp.focus({ preventScroll: true });
+    }
+    searchIcon.addEventListener('click', function (e) {
+      if (typeof rtInner === 'function' && rtInner(location.hash) === 'list') { e.preventDefault(); focusCharSearch(); }
+      else setTimeout(focusCharSearch, 80);
+    });
+  }
   document.addEventListener('keydown', function (e) {
     if (sheet.hidden) return;
     if (e.key === 'Escape') { set(false); return; }

@@ -16,12 +16,8 @@
     return out.slice(0, max || 4);
   }
   function pickupRow(it) {
-    // 디자인 시스템의 ScheduleRow: 원형 아바타, 속성 색(--tone) 바탕 위에 얼굴만 자른 작은 그림(없으면 전체 그림이라도, 그것도 없으면 색만).
-    // 얼굴 그림은 목록 카드와 같은 FACE_TH 미리 자른 파일을 그대로 써요(characters/list.js 의 faceThumb).
-    var c = it.ch, el = c && c.element, tone = (typeof EMV !== 'undefined' && el && EMV[el]) || '#6a7080';
-    var src = c ? (c.listImage || c.image) : '', ok = /^(\/_blob\/|assets\/|data:image\/)/.test(src || '');
-    var face = ok && typeof faceThumb === 'function' ? faceThumb(src) : '', img = face || (ok ? src : '');
-    var art = '<span class="pu-art" style="--tone:' + esc(tone) + '">' + (img ? '<img loading="lazy" decoding="async" src="' + esc(img) + '" alt="">' : '') + '</span>';
+    var src = it.ch ? (it.ch.listImage || it.ch.image) : '', ok = /^(\/_blob\/|assets\/|data:image\/)/.test(src || '');
+    var art = '<span class="pu-art">' + (ok ? '<img loading="lazy" decoding="async" src="' + esc(src) + '" alt="">' : '') + '</span>';
     var href = it.ch ? charHash(it.ch) : rtHash('calendar');
     return '<a class="pu-row" href="' + esc(href) + '">' + art +
       '<span class="pu-txt"><b class="pu-title">' + esc(it.title) + '</b><span class="pu-name">' + esc(it.name) + '</span></span>' +

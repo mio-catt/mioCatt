@@ -76,6 +76,20 @@ header.site { border-bottom: 3px solid #0ee4ea; }
   width: 16px; height: 14px; transform: skewX(-24deg);
   background: repeating-linear-gradient(90deg, #ff508b 0 4px, transparent 4px 7px); }
 
+/* 캐릭터 이름 검색(디자인 시스템 SearchField): surface-input 바탕 + line-200 외곽선 + 오른쪽 시안 정사각 버튼, 초점은 2px 링 */
+.char-search { position: relative; display: flex; align-items: center; margin: 0 0 16px; border-radius: 10px;
+  background: #202127; border: 1px solid #42454f; overflow: hidden; }
+.char-search input { flex: 1; min-width: 0; border: 0; background: none; color: #f6f7fa; font: inherit; font-size: .95rem;
+  padding: 12px 6px 12px 16px; outline: none; }
+.char-search input::placeholder { color: #989daa; }
+.char-search:focus-within { box-shadow: 0 0 0 2px #0ee4ea; }
+.char-search #char-search-clear { flex: none; width: 30px; height: 30px; margin-right: 2px; border: 0; border-radius: 50%;
+  background: none; color: #989daa; font-size: 1.1rem; line-height: 1; cursor: pointer; }
+.char-search #char-search-clear:hover { color: #f6f7fa; }
+.char-search button[aria-label="검색"] { flex: none; width: 42px; height: 42px; display: grid; place-items: center;
+  border: 0; background: #0ee4ea; color: #15151a; cursor: pointer; }
+.char-search button[aria-label="검색"] svg { width: 18px; height: 18px; }
+
 /* 홈 허브 2단 레이아웃: 본문(배너·분류·목록) + 사이드 패널(픽업 일정·파티 편성·바로가기) */
 .hub { display: grid; grid-template-columns: minmax(0, 1fr) minmax(260px, 316px); gap: 26px; align-items: start; }
 .hub .list-main { min-width: 0; }
@@ -125,15 +139,15 @@ header.site { border-bottom: 3px solid #0ee4ea; }
 .pu-row { display: flex; align-items: center; gap: 10px; padding: 11px 0; border-top: 1px solid var(--line);
   text-decoration: none; color: var(--ink); }
 .pu-list .pu-row:first-child { border-top: 2px solid var(--ink); }
-/* 디자인 시스템의 ScheduleRow: 사각형 전신 썸네일 대신 원형 아바타 — 속성 색 바탕 위에 얼굴 그림만 작게(72%, 꽉 채우지 않음) */
-.pu-art { flex: none; width: 43px; height: 43px; border-radius: 50%; overflow: hidden;
-  background: var(--tone, #6a7080); display: flex; align-items: center; justify-content: center; }
-.pu-art img { width: 72%; height: 72%; object-fit: contain; display: block; }
+/* 픽업 일정 썸네일: 둥근 사각형에 그림을 꽉 채우고, 무채색의 옅은 푸른 톤으로(grayscale + color-blend 오버레이) */
+.pu-art { position: relative; flex: none; width: 44px; height: 44px; border-radius: 10px; overflow: hidden; background: #1b2430; }
+.pu-art img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; filter: grayscale(1) brightness(1.25); }
+.pu-art::after { content: ""; position: absolute; inset: 0; background: #5b7c94; mix-blend-mode: color; opacity: .55; pointer-events: none; }
 .pu-txt { min-width: 0; flex: 1; display: grid; gap: 1px; }
 .pu-title { font-size: .95rem; font-weight: 950; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pu-name { font-size: .76rem; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pu-when { flex: none; font: 700 .72rem/1.2 "Courier New", monospace; letter-spacing: .02em; color: var(--muted); text-align: right; }
-.pu-when b { display: inline-block; background: #0ee4ea; color: #15151a; font-weight: 800; border-radius: 999px;
+.pu-when b { display: inline-block; background: #0ee4ea; color: #15151a; font-weight: 800; border-radius: 4px;
   padding: 1px 8px; font-variant-numeric: tabular-nums; box-shadow: none; }
 .pu-row:hover .pu-title { color: #ff6ca0; }
 
@@ -145,11 +159,13 @@ header.site { border-bottom: 3px solid #0ee4ea; }
 .side-panel .pt-cta::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
   background-image: radial-gradient(#08081730 1px, transparent 1.4px); background-size: 6px 6px;
   mask-image: linear-gradient(90deg, transparent, #000); -webkit-mask-image: linear-gradient(90deg, transparent, #000); }
-/* 나나리 일러스트를 모노톤으로 옅게 — 글자·점 질감 위에 오지 않게 z-index 0(점 질감보다 위, 글자보다 아래), 왼쪽은 배경에 녹아들게 마스킹 */
-.side-panel .pt-cta-art { position: absolute; z-index: 0; right: -10px; bottom: -10px; width: 170px; height: 200px;
-  object-fit: cover; object-position: 50% 8%; filter: grayscale(1) contrast(1.05); opacity: .24; pointer-events: none;
-  mask-image: linear-gradient(100deg, transparent, transparent 30%, #000 65%);
-  -webkit-mask-image: linear-gradient(100deg, transparent, transparent 30%, #000 65%); }
+/* 나나리 일러스트: 상반신이 크게 보이도록 키운 둥근 사각형에 꽉 채우고, 무채색의 옅은 푸른 톤으로(grayscale + color-blend 오버레이) —
+   글자·점 질감 위에 오지 않게 z-index 0(점 질감보다 위, 글자보다 아래) */
+.side-panel .pt-cta-art { position: absolute; z-index: 0; right: -15px; bottom: -15px; width: 280px; height: 180px;
+  border-radius: 16px; overflow: hidden; pointer-events: none; }
+.side-panel .pt-cta-art img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block;
+  filter: grayscale(1) brightness(1.25); }
+.side-panel .pt-cta-art::after { content: ""; position: absolute; inset: 0; background: #5b7c94; mix-blend-mode: color; opacity: .55; }
 .side-panel .pt-cta::after { content: "Party Builder"; position: absolute; top: 16px; right: 18px; z-index: 1;
   font: 700 10px/1.2 "Courier New", monospace; letter-spacing: .09em; text-transform: uppercase;
   background: #15151a; color: #fff; padding: 4px 8px; transform: skewX(-10deg); box-shadow: 3px 3px 0 #ff508b; }
@@ -160,8 +176,13 @@ header.site { border-bottom: 3px solid #0ee4ea; }
 .side-panel .pt-cta:hover { background: #0ee4ea; filter: brightness(1.08); }
 
 /* 바로가기(갤러리·유틸리티·업데이트·대회): 디자인 시스템의 MiniLink — line-300 외곽선 + 하드 섀도, 굵게 스큐한 라벨 */
+/* 바로가기 4개: 어두운 카드 + 왼쪽 아이콘 + 오른쪽 화살표(기본 시안, 호버 시 핑크) */
 .quick-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.quick-links a { display: flex; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 14px 8px;
-  border-radius: 7px; background: var(--surface); border: 1px solid var(--line); color: var(--ink); text-decoration: none;
-  font-size: .86rem; font-weight: 950; transform: skew(-4deg); box-shadow: 0 4px 0 #07080b; }
-.quick-links a:hover { border-color: #0ee4ea; color: #0ee4ea; }
+.quick-links a { display: flex; align-items: center; gap: 10px; padding: 14px 16px;
+  border-radius: 10px; background: #202127; border: 1px solid #393c48; color: #f6f7fa; text-decoration: none;
+  font-size: .92rem; font-weight: 800; transform: none; box-shadow: none; }
+.quick-links a .ic { flex: none; width: 20px; height: 20px; }
+.quick-links a span { flex: 1; }
+.quick-links a .go { flex: none; width: 16px; height: 16px; color: #0ee4ea; }
+.quick-links a:hover { border-color: #0ee4ea; color: #f6f7fa; }
+.quick-links a:hover .go { color: #ff508b; }

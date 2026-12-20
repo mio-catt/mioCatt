@@ -10,6 +10,11 @@
         </div>
 
         <h2 id="list-title">캐릭터 목록</h2>
+        <label class="char-search" for="char-search-input">
+          <input type="text" id="char-search-input" placeholder="어떤 캐릭터를 찾고 있나요?" aria-label="캐릭터 검색" autocomplete="off">
+          <button type="button" id="char-search-clear" aria-label="검색어 지우기" hidden>×</button>
+          <button type="button" aria-label="검색" tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="6"/><path d="m16 16 4 4"/></svg></button>
+        </label>
         <div class="count-row">
           <p class="count" id="count"></p>
           <div class="sort-row" id="list-sort" role="group" aria-label="정렬"><span class="sort-lb">정렬</span><button type="button" class="chip" data-rev="0" aria-pressed="true">출시순</button><button type="button" class="chip" data-rev="1" aria-pressed="false">출시 역순</button></div>
@@ -18,12 +23,12 @@
       </div>
       <aside class="side-panel" aria-label="픽업 일정·바로가기">
         <div class="pickup" id="pickup-panel" hidden></div>
-        <a class="pt-cta" href="#파티-구성"><img class="pt-cta-art" src="/_blob/86a4f8c22ef6c4f13da00615badae937" alt="" aria-hidden="true" loading="lazy" decoding="async"><span class="pt-cta-t"><b>파티 구성 게시판</b><small>내 보유 캐릭터·돌파로 지금 짤 수 있는 추천 조합을 모아 보세요</small></span><span class="pt-cta-go" aria-hidden="true">바로가기 →</span></a>
+        <a class="pt-cta" href="#파티-구성"><span class="pt-cta-art" aria-hidden="true"><img src="/_blob/86a4f8c22ef6c4f13da00615badae937" alt="" loading="lazy" decoding="async"></span><span class="pt-cta-t"><b>파티 구성 게시판</b><small>내 보유 캐릭터·돌파로 지금 짤 수 있는 추천 조합을 모아 보세요</small></span><span class="pt-cta-go" aria-hidden="true">바로가기 →</span></a>
         <div class="quick-links" role="navigation" aria-label="바로가기">
-          <a href="#갤러리">갤러리</a>
-          <a href="#유틸리티">유틸리티</a>
-          <a href="#업데이트">업데이트</a>
-          <a href="#대회">대회</a>
+          <a href="#갤러리"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>갤러리</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a href="#유틸리티"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>유틸리티</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a href="#업데이트"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10v4h3l6 4V6L6 10H3zM16 9.5l3-2M16 14.5l3 2M17 12h3.5"/></svg><span>업데이트</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+          <a href="#대회"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 21h8M12 17v4M7 4h10v4a5 5 0 0 1-10 0V4zM7 5H4a3 3 0 0 0 3 3M17 5h3a3 3 0 0 1-3 3"/></svg><span>대회</span><svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
         </div>
       </aside>
     </div>

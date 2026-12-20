@@ -47,7 +47,12 @@
   var store = [], loaded = false, failed = false, seen = {}, fresh = {};
   var sel = GROUPS.map(function () { return []; });
   var open = GROUPS.map(function () { return false; });
+  var query = ''; // 캐릭터 이름 검색어(SearchField) — 분류 선택과 함께 모두 맞아야 표시
   var $ = function (id) { return document.getElementById(id); };
+  function nameMatches(c, q) {
+    q = q.toLowerCase();
+    return (c.name && String(c.name).toLowerCase().indexOf(q) >= 0) || (c.nameAlt && String(c.nameAlt).toLowerCase().indexOf(q) >= 0);
+  }
 
   // 한국어 조사 자동 선택: josa('감정사', '이/가') → '가', josa('엘림', '은/는') → '은' (받침 있으면 앞, 없으면 뒤; '으로/로'는 ㄹ받침 예외)
   function josa(word, pair) {
@@ -110,6 +115,7 @@
   // 한 분류 안에서는 여러 항목을 동시에 선택할 수 있습니다. 상위와 하위를 함께 고르면 가장 깊은 선택만 기준이 되고,
   // 분류끼리는 모두 맞아야 표시합니다.
   function matches(c) {
+    if (query && !nameMatches(c, query)) return false;
     for (var g = 0; g < GROUPS.length; g++) {
       var s = sel[g];
       if (!s.length) continue;

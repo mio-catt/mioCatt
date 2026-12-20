@@ -173,6 +173,15 @@
     render(); refocus(sig);
   });
 
+  // 캐릭터 이름 검색(SearchField): 입력할 때마다 바로 걸러요. X 는 입력이 있을 때만 보여요.
+  (function () {
+    var input = $('char-search-input'), clearBtn = $('char-search-clear');
+    if (!input) return;
+    function sync() { query = input.value; if (clearBtn) clearBtn.hidden = !query; render(); }
+    input.addEventListener('input', sync);
+    if (clearBtn) clearBtn.addEventListener('click', function () { input.value = ''; sync(); input.focus(); });
+  })();
+
   // 분류 영역 밖을 누르거나 Esc를 누르면 열려 있는 분류를 닫아요(선택은 그대로 유지)
   function closeGroups(toFocus) { if (open.some(Boolean)) { var t = open.indexOf(true); open = GROUPS.map(function () { return false; }); render(); if (toFocus) refocus('t' + t); } }
   document.addEventListener('click', function (e) { if (document.body.classList.contains('dim') && e.composedPath().indexOf($('filters')) < 0) closeGroups(); });
