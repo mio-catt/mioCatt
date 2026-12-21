@@ -48,7 +48,7 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
 #infobox .pill>span{padding:0;color:#eef4ff;word-break:keep-all;overflow-wrap:anywhere}
 #infobox .pill b{color:#a3b3ce;font-size:12px;padding-right:6px}
 #infobox .voice{background:none;box-shadow:none;border:0;border-radius:0;border-top:1px solid var(--line);margin-top:16px}
-#infobox .voice h3{padding:13px 0 10px;border:0;font-size:17px;background:#1a2034;border-radius:7px}
+#infobox .voice h3{padding:13px 14px 10px;border:0;font-size:17px;background:#1a2034;border-radius:7px}
 #infobox .voice-grid{padding:10px 0 0;grid-template-columns:1fr 1fr;gap:12px 14px}
 #infobox .voice-grid>div{font-size:13px;line-height:1.65;min-width:0;word-break:keep-all;overflow-wrap:anywhere;color:#e2e8f5}
 #infobox .voice-grid .lang{background:#222d43;color:#a8dbe7;font-size:11px;padding:3px 6px}
