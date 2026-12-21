@@ -474,7 +474,7 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
 }
 :root:not([data-theme=dark]) #detail-view #infobox :is(.banner,.pill>span,.voice-grid>div) { color:var(--arc-ink) }
 :root:not([data-theme=dark]) #detail-view #infobox :is(.tags,.pill b) { color:var(--arc-soft) }
-:root:not([data-theme=dark]) #detail-view #infobox .voice h3 { padding:10px 14px; border-radius:7px }
+:root:not([data-theme=dark]) #detail-view #infobox .voice h3 { border-radius:7px }
 :root:not([data-theme=dark]) #detail-view .b-layout :is(
   .pill, .gw-card, .gr-card, .gr-set, .cg-wrap, .aw-panel, .aw-tabs, .bd-tabs, .mv-tabs, .sk-tabs,
   .bd-list li, .bd-card, .cm-it, #skillbox .sk-row
