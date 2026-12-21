@@ -3,6 +3,7 @@
     $('awaken').hidden = !c; $('awaken').innerHTML = c ? awakenHtml(c) : ''; if (c) awSync();
     $('media').hidden = !c; $('media').innerHTML = c ? mediaHtml(c) : '';
     $('skins').hidden = !c; $('skins').innerHTML = c ? skinsHtml(c) : '';
+    detailSections(c);
   }
   // 모달을 열기 직전에 초점이 있던 요소. 닫으면 그 요소로, 사라졌다면 같은 화면의 알맞은 위치로 돌려줘요(키보드 사용자가 위치를 잃지 않도록)
   var vmOpener = null;
@@ -77,8 +78,10 @@
   // 스킨 크게 보기: 작은 이미지를 먼저 보여 주고 원본(2160px)은 불러오는 대로 바꿔 끼워 클릭 지연을 없앱니다
   function openSkin(btn, title) {
     var full = btn.getAttribute('data-skin'), sm = btn.getAttribute('data-th') || '';
-    if (!sm || sm === full) { openVideo('img', full, title, null, skinInfoHtml(btn)); return; }
-    openVideo('img', sm, title, null, skinInfoHtml(btn));
+    openVideo('img', sm || full, title, null, skinInfoHtml(btn) || '<span></span>');
+    skinControls(btn, title);
+    $('vm-wrap').scrollTop = $('vm-info').scrollTop = 0;
+    if (!sm || sm === full) return;
     var im = $('vm-stage').querySelector('img'); if (!im) return;
     im.style.height = '60vh'; im.style.width = 'auto'; im.style.objectFit = 'contain';
     var pre = new Image(); pre.decoding = 'async'; pre.referrerPolicy = 'no-referrer';

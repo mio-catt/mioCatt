@@ -62,6 +62,9 @@
     var shown = galSortItems(galFilter === '__etc' ? items.filter(function (x) { return !x.id; }) : galFilter ? items.filter(function (x) { return x.id === galFilter; }) : allItems);
     var chips = '<div class="gal-chips" role="group" aria-label="캐릭터 선택"><button type="button" class="gal-chip' + (galFilter ? '' : ' on') + '" data-gf="">전체 <i>' + allItems.length + '</i></button>' +
       chars.map(function (c) { return '<button type="button" class="gal-chip' + (galFilter === c.id ? ' on' : '') + (cnt[c.id] ? '' : ' zero') + '" data-gf="' + esc(c.id) + '">' + esc(c.name) + ' <i>' + cnt[c.id] + '</i></button>'; }).join('') + (etcN ? '<button type="button" class="gal-chip' + (galFilter === '__etc' ? ' on' : '') + '" data-gf="__etc">기타 <i>' + etcN + '</i></button>' : '') + '</div>';
+    var selected = chars.find(function (c) { return c.id === galFilter; });
+    var label = selected ? selected.name : galFilter === '__etc' ? '기타' : '전체';
+    chips = '<details class="arc-picker"><summary>캐릭터 필터 <b>' + esc(label) + '</b></summary>' + chips + '</details>';
     var bar = '<div class="gal-bar"><span class="gal-cnt">' + shown.length + '개</span><label class="gal-sort"><span>정렬</span><select id="gal-sort" aria-label="정렬 방식"><option value="new"' + (galSort === 'new' ? ' selected' : '') + '>최신순</option><option value="old"' + (galSort === 'old' ? ' selected' : '') + '>오래된 순</option><option value="rand"' + (galSort === 'rand' ? ' selected' : '') + '>랜덤</option></select></label>' + (galSort === 'rand' ? '<button type="button" class="gal-shuf" aria-label="다시 섞기" title="다시 섞기">다시 섞기</button>' : '') + '</div>';
     if (!shown.length) { box.innerHTML = tabs + chips + bar + '<p class="gal-empty">이 캐릭터의 ' + (galTab === 'ill' ? '일러스트' : '스킨') + josa(galTab === 'ill' ? '일러스트' : '스킨', '이/가') + ' 아직 없어요.</p>'; return; }
     var cards;

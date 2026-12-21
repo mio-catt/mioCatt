@@ -26,7 +26,7 @@
   var darkToggle = $('dark-toggle');
   function applyTheme(dark) {
     if (dark) document.documentElement.setAttribute('data-theme', 'dark');
-    else document.documentElement.removeAttribute('data-theme');
+    else document.documentElement.setAttribute('data-theme', 'light');
     darkToggle.setAttribute('aria-pressed', dark ? 'true' : 'false');
     darkToggle.querySelector('.theme-label').textContent = dark ? 'Light' : 'Dark';
   }
