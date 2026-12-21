@@ -24,7 +24,7 @@ header.site { border-bottom: 3px solid #0ee4ea; }
 /* 홈 스플래시("NTE World" + 방문하기): 같은 엠블럼을 더 크게, 배경에 옅은 하프톤 점 질감 */
 .home-name { display: flex; align-items: center; justify-content: center; gap: 2px; }
 .home-name .nte-mark { margin-right: 20px; font-size: 1.5em; }
-.home-name .nte-sub { color: #eef3ff; text-shadow: 0 2px 22px rgba(0,0,0,.5); font-size: 1.5em; }
+.home-name .nte-sub { color: #eef3ff; font-size: 1.5em; } /* 그림자는 부모(.home-name/.home.vid .home-name)에서 물려받아요 — 여기서 검은 블러를 따로 더 얹지 않아요 */
 .home::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .5;
   background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.6px); background-size: 15px 15px; }
 .enter { font-weight: 800; box-shadow: 4px 4px 0 #15151a; }
