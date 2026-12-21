@@ -93,9 +93,9 @@
   function detailHtml(c) {
     return artHtml(c) +
       '<div class="ib-head"><span class="ib-avatar">' + iconSvg(c.element) + '</span><div><h2 class="ib-name">' + nameHtml(c) + '</h2>' +
-      (altNames(c) ? '<p class="ib-sub">' + altNamesHtml(c) + '</p>' : '') + '</div></div>' +
-      '<div class="ib-body"><div class="banner">이능력: ' + (c.ability ? '「' + esc(c.ability) + '」' : '—') + '</div>' +
-      '<p class="tags">' + val(c.summary) + '</p>' +
+      (altNames(c) ? '<p class="ib-sub">' + altNamesHtml(c) + '</p>' : '') + '</div>' + (Array.isArray(c.positions) && c.positions.length ? '<span class="b-role">'+esc(c.positions.join(' · '))+'</span>' : '') + '</div>' +
+      '<div class="ib-body"><div class="b-about"><div class="banner">이능력: ' + (c.ability ? '「' + esc(c.ability) + '」' : '—') + '</div>' +
+      '<p class="tags">' + val(c.summary) + '</p></div>' +
       '<div class="pills">' + pill('소속', c.affiliation || ((c.affiliationPath || []).slice(-1)[0] || '').replace(/\//g, ' / '), true) + pill('생일', c.birthday) + pill('이능력 속성', c.element) +
       pill('아크', c.ark) + pill('전투 포지션', c.positionText || c.positions, true) + (c.realName ? realPill(c) : '') + '</div>' +
       '<div class="voice"><h3>성우 정보</h3><div class="voice-grid">' +
