@@ -25,8 +25,6 @@
     $('site-main').hidden = home;
     $('site-footer').hidden = home;   // 하단 제작자 표시: 홈에서는 홈 화면 안의 한 줄 크레딧으로 대신해요
     var cal = (h === 'calendar');
-    // 파티 편성의 첫 화면은 실제 파티 구성 게시판으로 열고 기존 글 주소도 유지한다.
-    if (h === 'partyhub') h = 'party';
     var pm = /^party-([A-Za-z0-9_-]{1,40})$/.exec(h), gal = (h === 'gallery'), pty = (h === 'party') || !!pm;   // #파티-구성-<글 번호>(예전 #party-<글 번호>): 파티 게시판에서 그 글로 바로 이동(새 탭·새로고침·뒤로 가기에서도 같은 글)
     PT.focus = pm ? pm[1] : ''; if (!pm) PT.fdone = '';
     var ph = (h === 'partyhub');   // 파티 편성: 파티 구성 · 궤도 너머(침묵의 고리) · 과거의 잔상 중 고르는 들머리 화면
