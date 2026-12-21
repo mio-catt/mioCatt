@@ -1,5 +1,5 @@
   function setupArchive(){
-    var titles={calendar:'CALENDAR',gallery:'GALLERY',partyhub:'PARTY BUILDER',party:'PARTY BUILDER',karma:'KARMA',illusion:'ILLUSION',utilhub:'TOOLS',naps:'MAP',play:'MUSIC',pinkpus:'PINKPUS',updates:'UPDATES',notice:'NOTICE',pcontest:'CONTEST',customParty:'MY PARTY'};
+    var titles={calendar:'CALENDAR',gallery:'GALLERY',partyhub:'PARTY BUILDER',party:'PARTY BOARD',karma:'KARMA',illusion:'ILLUSION',utilhub:'TOOLS',naps:'MAP',play:'MUSIC',pinkpus:'PINKPUS',updates:'UPDATES',notice:'NOTICE',pcontest:'CONTEST',customParty:'MY PARTY'};
     var groups={partyhub:['party','karma','illusion'],utilhub:['naps','play','pinkpus'],pcontest:['customParty']};
     var icons=[
       '<path d="M12 3l10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/>',

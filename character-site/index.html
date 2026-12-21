@@ -3092,7 +3092,6 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
 #site-main .archive :is(.up-body,.up-toc,.up-blk) { overflow-wrap:anywhere }
 
 /* 파티 편성 */
-#site-main #party-view .arc-back { display:none }
 .party-layout { display:grid; grid-template-columns:258px minmax(0,1fr); gap:22px; align-items:start }
 .party-filters {
   position:sticky; top:84px; max-height:calc(100dvh - 100px); overflow:auto;
@@ -3285,7 +3284,7 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
   </section>
 
   <section id="party-view" class="pt-view" aria-labelledby="pt-title" hidden>
-    <h2 id="pt-title">파티 편성</h2>
+    <h2 id="pt-title">파티 구성</h2>
     <div id="pt-box"></div>
   </section>
 
@@ -9738,8 +9737,6 @@ window.NTE_MAP = {
     $('site-main').hidden = home;
     $('site-footer').hidden = home;   // 하단 제작자 표시: 홈에서는 홈 화면 안의 한 줄 크레딧으로 대신해요
     var cal = (h === 'calendar');
-    // 파티 편성의 첫 화면은 실제 파티 구성 게시판으로 열고 기존 글 주소도 유지한다.
-    if (h === 'partyhub') h = 'party';
     var pm = /^party-([A-Za-z0-9_-]{1,40})$/.exec(h), gal = (h === 'gallery'), pty = (h === 'party') || !!pm;   // #파티-구성-<글 번호>(예전 #party-<글 번호>): 파티 게시판에서 그 글로 바로 이동(새 탭·새로고침·뒤로 가기에서도 같은 글)
     PT.focus = pm ? pm[1] : ''; if (!pm) PT.fdone = '';
     var ph = (h === 'partyhub');   // 파티 편성: 파티 구성 · 궤도 너머(침묵의 고리) · 과거의 잔상 중 고르는 들머리 화면
@@ -10262,7 +10259,7 @@ window.NTE_MAP = {
     setDetailView(layout.dataset.view);
   }
   function setupArchive(){
-    var titles={calendar:'CALENDAR',gallery:'GALLERY',partyhub:'PARTY BUILDER',party:'PARTY BUILDER',karma:'KARMA',illusion:'ILLUSION',utilhub:'TOOLS',naps:'MAP',play:'MUSIC',pinkpus:'PINKPUS',updates:'UPDATES',notice:'NOTICE',pcontest:'CONTEST',customParty:'MY PARTY'};
+    var titles={calendar:'CALENDAR',gallery:'GALLERY',partyhub:'PARTY BUILDER',party:'PARTY BOARD',karma:'KARMA',illusion:'ILLUSION',utilhub:'TOOLS',naps:'MAP',play:'MUSIC',pinkpus:'PINKPUS',updates:'UPDATES',notice:'NOTICE',pcontest:'CONTEST',customParty:'MY PARTY'};
     var groups={partyhub:['party','karma','illusion'],utilhub:['naps','play','pinkpus'],pcontest:['customParty']};
     var icons=[
       '<path d="M12 3l10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/>',
