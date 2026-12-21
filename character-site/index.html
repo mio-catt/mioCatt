@@ -7822,7 +7822,7 @@ function statIcHtml(label) {
       var pj = b.getAttribute('data-prices'), pl = [];
       try { pl = pj ? JSON.parse(pj) : []; } catch (e) { pl = []; }
       if (!pl.length && pr) pl = [{ cur: skCur(acq, pr), text: pr }];
-      if (pl.length) h += '<div class="vi-row' + (pl.length > 1 ? ' vi-multi' : '') + '"><span class="vi-k">가격</span><span class="vi-v">' + pl.map(function (p) { return '<span class="vi-line"><span class="vi-ico">' + (!p.cur && /주사위/.test(p.text || '') ? '<img class="pr-ic" src="'+DICE_URI+'" alt="">' : skIc(p.cur)) + '</span><span>' + esc(p.text) + '</span></span>'; }).join('') + '</span></div>';
+      if (pl.length) h += '<div class="vi-row' + (pl.length > 1 ? ' vi-multi' : '') + '"><span class="vi-k">가격</span><span class="vi-v">' + pl.map(function (p) { var ic = !p.cur && /주사위/.test(p.text || '') ? '<img class="pr-ic" src="'+DICE_URI+'" alt="">' : skIc(p.cur); return '<span class="vi-line">' + (ic ? '<span class="vi-ico">' + ic + '</span>' : '') + '<span>' + esc(p.text) + '</span></span>'; }).join('') + '</span></div>';
     }
     if (ds) h += '<p class="vi-d">' + esc(ds) + '</p>';
     if (!h) h = '<p class="vi-d vi-none">획득 방법·가격·설명은 아직 정리 중이에요.</p>';
