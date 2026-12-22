@@ -493,7 +493,27 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
 }
 :root:not([data-theme=dark]) #detail-view .b-layout :is(.sk-det-btn:not(.on),.sk-cl.on b,.ps-more,.cm-sb.on,.gd-credit a,.gr-fx .sk-row b.gr-t) { color:var(--arc-focus) }
 :root:not([data-theme=dark]) #detail-view .b-layout :is(.gr-card .ark-nm,.gr-card .ark-name,.sk-nm b,.sk-lv,.bd-say p,.bd-say .bd-role,.gr-note,.aw-hint,.aw-hint span,.cm-note,.cm-sb:not(.on)) { color:var(--arc-ink) }
-:root:not([data-theme=dark]) #detail-view .cycle { --line:#2c354c; --muted:#abbad4 }
+/* 에스퍼 사이클 카드: 다크 전용이던 색을 상세 페이지 라이트 톤(--arc-*)에 맞춰 전환 */
+:root:not([data-theme=dark]) #detail-view .cycle {
+  --line:var(--arc-stroke); --muted:var(--arc-soft);
+  background:var(--arc-panel); color:var(--arc-ink); box-shadow:0 4px 0 #30466140; color-scheme:light;
+}
+:root:not([data-theme=dark]) #detail-view .cycle .em-title { color:var(--arc-ink) }
+:root:not([data-theme=dark]) #detail-view #elemap .em-title span { color:color-mix(in srgb,var(--vc) 55%,#000) }
+:root:not([data-theme=dark]) #detail-view #elemap .em-bar { background:var(--arc-raised); border-color:var(--arc-stroke); color:var(--arc-ink) }
+:root:not([data-theme=dark]) #detail-view .cycle .em-light .em-ic:not(.on):not(.lk) { background:#dde2ec; border-color:var(--arc-stroke) }
+:root:not([data-theme=dark]) #detail-view .cycle .em-light .em-ic:not(.on):not(.lk) img { opacity:.65; filter:grayscale(1) brightness(.55) }
+:root:not([data-theme=dark]) #detail-view .cycle .em-light .em-edge:not(.on),
+:root:not([data-theme=dark]) #detail-view .cycle .em-light .em-arc:not(.on) { stroke:#a9b6cc }
+:root:not([data-theme=dark]) #detail-view .cycle .em-light .em-lb:not(.on) { color:var(--arc-soft) }
+:root:not([data-theme=dark]) #detail-view .cycle .em-light .em-lb.on { color:color-mix(in srgb,var(--emc) 60%,#000) }
+:root:not([data-theme=dark]) #detail-view .cycle .em-light .em-elb.dim { background:#dde2ec; border-color:var(--arc-stroke); color:var(--arc-soft) }
+:root:not([data-theme=dark]) #detail-view .cycle .em-light .em-elb:not(.dim):not(.up),
+:root:not([data-theme=dark]) #detail-view .cycle .em-chip:not(.up) {
+  color:color-mix(in srgb,var(--pc) 55%,#000) !important; border-color:color-mix(in srgb,var(--pc) 55%,#fff) !important;
+  background:color-mix(in srgb,var(--pc) 16%,#fff) !important;
+}
+:root:not([data-theme=dark]) #detail-view .cycle .sy-list p { color:var(--arc-soft) }
 :root:not([data-theme=dark]) #site-main .archive :is(.pt-sel,.nm-zb) { background-color:var(--arc-raised); color:var(--arc-ink) }
 :root:not([data-theme=dark]) #site-main .archive :is(.cal-dow,.cal-day.sat .cal-n,.cg-grp span,.nt-cat) { color:var(--arc-focus) }
 :root:not([data-theme=dark]) #site-main .archive :is(.cal-day.sun .cal-n,.up-tg.rr) { color:var(--arc-hot) }
