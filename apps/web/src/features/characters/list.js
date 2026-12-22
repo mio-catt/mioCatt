@@ -186,4 +186,6 @@
   function closeGroups(toFocus) { if (open.some(Boolean)) { var t = open.indexOf(true); open = GROUPS.map(function () { return false; }); render(); if (toFocus) refocus('t' + t); } }
   document.addEventListener('click', function (e) { if (document.body.classList.contains('dim') && e.composedPath().indexOf($('filters')) < 0) closeGroups(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeGroups(true); });
+  // 관리자가 「점검 관리」에서 "그 시각이라고 치기"를 바꾸면, New!/Comeback! 태그·배너·픽업 일정도 그 시각 기준으로 다시 그려요
+  document.addEventListener('nte-maint-change', function () { if (loaded) render(); });
 
