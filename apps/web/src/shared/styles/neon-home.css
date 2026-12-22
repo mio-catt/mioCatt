@@ -10,21 +10,12 @@
 /* 상단 바: 디자인 시스템의 nte-bar — 바닥에 3px 시안 밑줄(하드 엣지, 블러 없음) */
 header.site { border-bottom: 3px solid #0ee4ea; }
 
-/* 로고 엠블럼(NTE 조각은 사선 배경 박스, World 는 글자만) — 헤더(.site-name)와 홈 스플래시(.home-name) 둘 다 공용.
-   디자인 시스템의 logo 타입(Impact/Arial Narrow, skewX(-10deg))을 따르고, 엠블럼 자체엔 그림자를 넣지 않아요(원본도 없음). */
-.nte-mark { display: inline-block; margin-right: 9px; padding: 3px 10px 4px; background: #0ee4ea; color: #15151a;
-  font-family: Impact, "Arial Narrow", sans-serif; font-weight: 400; font-size: 1.05em; letter-spacing: .02em;
-  transform: skewX(-12deg); text-transform: uppercase; }
-.nte-mark > span { display: inline-block; transform: skewX(12deg); }
-.nte-sub { font-family: Impact, "Arial Narrow", sans-serif; font-weight: 400; color: var(--muted); letter-spacing: .01em; }
-
 .site-name { font-weight: 800; letter-spacing: .02em; display: flex; align-items: center; }
 .site-name::before { display: none; } /* 기존 작은 회전 사각 점은 엠블럼으로 대체 */
 
-/* 홈 스플래시("NTE World" + 방문하기): 같은 엠블럼을 더 크게, 배경에 옅은 하프톤 점 질감 */
-.home-name { display: flex; align-items: center; justify-content: center; gap: 2px; }
-.home-name .nte-mark { margin-right: 20px; font-size: 1.5em; }
-.home-name .nte-sub { color: #eef3ff; font-size: 1.5em; } /* 그림자는 부모(.home-name/.home.vid .home-name)에서 물려받아요 — 여기서 검은 블러를 따로 더 얹지 않아요 */
+/* 상단 로고와 같은 원본. 영상 위에서 로고의 가로세로 비율을 고정한다. */
+.home-name { width: min(390px, 78vw, 85svh); max-width: 100%; line-height: 0; }
+.home-name svg { display: block; width: 100%; height: auto; }
 .home::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .5;
   background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.6px); background-size: 15px 15px; }
 .enter { font-weight: 800; box-shadow: 4px 4px 0 #15151a; }
@@ -187,7 +178,6 @@ header.site { border-bottom: 3px solid #0ee4ea; }
   #filters > h2, #list-view #list-title, #list-view .nm, #list-view .chip, .bn-title, .home-name { font-weight: 900; -webkit-text-stroke: .025em currentColor; }
   .pu-title { font-size: 15px; }
   .pu-name { font-size: 13px; font-weight: 700; }
-  .home-name .nte-mark, .home-name .nte-sub { font-weight: 900; }
 }
 @media (max-width: 380px) {
   .pickup { padding: 13px 12px 8px; }

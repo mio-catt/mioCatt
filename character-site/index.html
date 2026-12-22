@@ -1511,21 +1511,12 @@ input, select, textarea { font-size: max(16px, 1em); }
 /* 상단 바: 디자인 시스템의 nte-bar — 바닥에 3px 시안 밑줄(하드 엣지, 블러 없음) */
 header.site { border-bottom: 3px solid #0ee4ea; }
 
-/* 로고 엠블럼(NTE 조각은 사선 배경 박스, World 는 글자만) — 헤더(.site-name)와 홈 스플래시(.home-name) 둘 다 공용.
-   디자인 시스템의 logo 타입(Impact/Arial Narrow, skewX(-10deg))을 따르고, 엠블럼 자체엔 그림자를 넣지 않아요(원본도 없음). */
-.nte-mark { display: inline-block; margin-right: 9px; padding: 3px 10px 4px; background: #0ee4ea; color: #15151a;
-  font-family: Impact, "Arial Narrow", sans-serif; font-weight: 400; font-size: 1.05em; letter-spacing: .02em;
-  transform: skewX(-12deg); text-transform: uppercase; }
-.nte-mark > span { display: inline-block; transform: skewX(12deg); }
-.nte-sub { font-family: Impact, "Arial Narrow", sans-serif; font-weight: 400; color: var(--muted); letter-spacing: .01em; }
-
 .site-name { font-weight: 800; letter-spacing: .02em; display: flex; align-items: center; }
 .site-name::before { display: none; } /* 기존 작은 회전 사각 점은 엠블럼으로 대체 */
 
-/* 홈 스플래시("NTE World" + 방문하기): 같은 엠블럼을 더 크게, 배경에 옅은 하프톤 점 질감 */
-.home-name { display: flex; align-items: center; justify-content: center; gap: 2px; }
-.home-name .nte-mark { margin-right: 20px; font-size: 1.5em; }
-.home-name .nte-sub { color: #eef3ff; font-size: 1.5em; } /* 그림자는 부모(.home-name/.home.vid .home-name)에서 물려받아요 — 여기서 검은 블러를 따로 더 얹지 않아요 */
+/* 상단 로고와 같은 원본. 영상 위에서 로고의 가로세로 비율을 고정한다. */
+.home-name { width: min(390px, 78vw, 85svh); max-width: 100%; line-height: 0; }
+.home-name svg { display: block; width: 100%; height: auto; }
 .home::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: .5;
   background-image: radial-gradient(rgba(255,255,255,.07) 1px, transparent 1.6px); background-size: 15px 15px; }
 .enter { font-weight: 800; box-shadow: 4px 4px 0 #15151a; }
@@ -1688,7 +1679,6 @@ header.site { border-bottom: 3px solid #0ee4ea; }
   #filters > h2, #list-view #list-title, #list-view .nm, #list-view .chip, .bn-title, .home-name { font-weight: 900; -webkit-text-stroke: .025em currentColor; }
   .pu-title { font-size: 15px; }
   .pu-name { font-size: 13px; font-weight: 700; }
-  .home-name .nte-mark, .home-name .nte-sub { font-weight: 900; }
 }
 @media (max-width: 380px) {
   .pickup { padding: 13px 12px 8px; }
@@ -2614,20 +2604,15 @@ body > #site-main { flex: 1 0 auto; }
 /* ===== 상단 바 + 전체 메뉴 시트 =====
    사용자가 만든 디자인 시스템 아티팩트("NTE WORLD")의 Header 컴포넌트와 홈 시안(NTE_WORLD 홈 시안 · 소식 배너)의 상단 바를 옮겨요.
    - 바: 어두운 bg-000(#0e0f14) 바탕 + 바닥 3px 시안 밑줄, 두 테마 모두 같은 어두운 바탕(디자인 시스템: "배경은 언제나 다크 기준").
-   - 로고: 시안 엠블럼 "NTE"(Impact, skewX -10deg) + WORLD / FAN ARCHIVE.
+   - 로고: PC와 모바일에서 같은 원본을 사용하고 viewBox로 바깥 여백만 정리해요.
    - 가운데 메뉴 6개, 오른쪽 밝기·검색·공지 아이콘 + 둥근 시안 버튼(전체 메뉴).
    - 전체 메뉴: 흐린 어두운 막 위에 시안 시트(3px 잉크 테두리 + 6px 핑크 오프셋 그림자), 링크마다 ↗.
    예전 헤더 규칙(header.site, nav, .theme-btn …)이 여러 파일에 있어 #site-header 로 묶어 덮어써요. 글자 크기는 px(데스크톱 html 112.5% 영향 없음). */
 #site-header.nt-top { display: block; max-width: none; margin: 0; padding: 0; gap: 0; position: relative; z-index: 30;
   background: #0e0f14; color: #fff; border-bottom: 3px solid #0ee4ea; }
 #site-header .nt-inner { width: min(92%, 1220px); margin: 0 auto; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-#site-header .nt-logo { display: flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; transform: skewX(-10deg);
-  font-family: Impact, "Arial Narrow", sans-serif; font-weight: 400; text-transform: uppercase; line-height: 1; white-space: nowrap; }
-#site-header .nt-emblem { position: relative; font-style: normal; background: #0ee4ea; color: #15151a; font-size: 32px; letter-spacing: -1px; padding: 2px 6px 4px; line-height: .95; }
-#site-header .nt-emblem::after { content: ""; position: absolute; left: 0; right: 0; bottom: 3px; height: 5px;
-  background: linear-gradient(transparent 30%, #0ee4ea 30% 48%, transparent 48% 70%, #0ee4ea 70% 90%, transparent 90%); }
-#site-header .nt-word { display: grid; gap: 1px; font-size: 24px; letter-spacing: .015em; }
-#site-header .nt-word small { font: 900 6px Arial, sans-serif; letter-spacing: 1.28px; }
+#site-header .nt-logo { display: block; flex: none; width: 152px; }
+#site-header .nt-logo svg { display: block; width: 100%; height: auto; overflow: hidden; }
 #site-header .nt-nav { display: flex; align-items: center; gap: clamp(18px, 2.7vw, 42px); position: static; transform: none; visibility: visible;
   background: none; padding: 0; margin: 0; box-shadow: none; border: 0; width: auto; height: auto; flex-direction: row; }
 #site-header .nt-nav a { display: inline-block; width: auto; height: auto; padding: 4px 0; color: #fff; font-size: 15px; font-weight: 800; letter-spacing: -.035em;
@@ -2665,11 +2650,9 @@ body.sheet-open { overflow: hidden; }
 @keyframes ntSheetIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 1050px) { #site-header .nt-tools { gap: 14px; } #site-header .nt-nav { gap: 16px; } #site-header .nt-nav a { font-size: 14px; } }
-/* 모바일에서는 기기별 대체 글꼴에 영향을 받지 않도록 로고를 도형으로 표시한다. */
-#site-header .nt-mobile-logo { display: none; }
 @media (max-width: 900px) {
-  #site-header .nt-nav, #site-header .nt-emblem, #site-header .nt-word { display: none; }
-  #site-header .nt-mobile-logo { display: block; width: clamp(100px, 30vw, 126px); height: auto; }
+  #site-header .nt-nav { display: none; }
+  #site-header .nt-logo { width: clamp(108px, 32vw, 132px); }
 }
 @media (max-width: 760px) {
   #site-header .nt-inner { height: 58px; width: 92%; }
@@ -3227,20 +3210,30 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="awYellow" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 .973  0 0 0 0 .91  0 0 0 0 .22  0 0 0 1 0"/></filter></svg>
 <section id="home-view" class="home" aria-label="홈">
   <div class="home-bg" aria-hidden="true"></div>
-  <p class="home-name"><span class="nte-mark"><span>NTE</span></span><span class="nte-sub">World</span></p>
+  <p class="home-name">
+    <svg viewBox="20 5 197 56" width="197" height="56" role="img" aria-label="NTE World Fan Archive" focusable="false">
+      <defs>
+        <image id="home-brand" href="assets/inline/NTE_img_Logo_NTE-World.png" width="261" height="70"/>
+        <clipPath id="home-emblem"><path d="M29.5 9H110.5L102 57H21Z"/></clipPath>
+        <clipPath id="home-word"><rect x="111" y="5" width="106" height="56"/></clipPath>
+        <!-- 영상 위에서는 흰 글자의 밝기를 투명도로 써서 상단 바 색상만 걷어낸다. -->
+        <filter id="home-lettering" color-interpolation-filters="sRGB">
+          <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  .225 .765 .075 0 -.065"/>
+        </filter>
+      </defs>
+      <use href="#home-brand" clip-path="url(#home-emblem)"/>
+      <use href="#home-brand" clip-path="url(#home-word)" filter="url(#home-lettering)"/>
+    </svg>
+  </p>
   <a class="enter" href="#캐릭터-목록">방문하기</a>
   <p class="home-credit">Made with <svg class="sf-heart" viewBox="0 0 24 24" width="14" height="14" fill="currentColor" role="img" aria-label="사랑"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg> by <b>mioCatt</b></p>
 </section>
 
 <header class="site nt-top" id="site-header">
   <div class="nt-inner">
-    <a class="nt-logo" href="#home" aria-label="NTE World 홈"><i class="nt-emblem">NTE</i><span class="nt-word">WORLD<small>FAN ARCHIVE</small></span>
-      <svg class="nt-mobile-logo" viewBox="0 0 126 32" aria-hidden="true" focusable="false">
-        <path fill="#0ee4ea" d="M0 0H54V32H0Z"/>
-        <path fill="#15151a" d="M5 28V4h5l4 12V4h5v24h-5l-4-12v12zm16-24h13v5h-4v19h-5V9h-4zm15 0h13v5h-7v4h6v5h-6v5h7v5H36z"/>
-        <path stroke="#0ee4ea" stroke-width=".65" d="M4 25h46M4 27h46"/>
-        <path fill="#fff" fill-rule="evenodd" d="M60 2h4.6l.9 12 1-12h4l1 12 .9-12H77l-2.5 20h-5l-1-10-1 10h-5zM78 6q0-4 4-4h3q4 0 4 4v12q0 4-4 4h-3q-4 0-4-4zm4.5 0v12h2V6zM91 2h7q4 0 4 4v3q0 2.5-2.5 3 2.5.5 2.5 3v7h-4.5v-8h-2v8H91zm4.5 4v4h2V6zM104 2h4.5v16h4.5v4h-9zM114.5 2h6q5 0 5 5v10q0 5-5 5h-6zm4.5 4v12h2V6z"/>
-        <text x="60" y="30" fill="#fff" font-family="Arial,sans-serif" font-size="6" font-weight="900" textLength="65" lengthAdjust="spacingAndGlyphs">FAN ARCHIVE</text>
+    <a class="nt-logo" href="#home" aria-label="NTE World 홈">
+      <svg viewBox="20 5 197 56" width="197" height="56" aria-hidden="true" focusable="false">
+        <image href="assets/inline/NTE_img_Logo_NTE-World.png" width="261" height="70"/>
       </svg>
     </a>
     <nav class="nt-nav" id="site-nav" aria-label="메뉴">
