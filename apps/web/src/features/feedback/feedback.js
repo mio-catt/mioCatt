@@ -10,15 +10,44 @@
   var sendBtn = document.getElementById('feedback-send'), msg = document.getElementById('fb-msg');
   var tiInput = document.getElementById('fb-ti'), dsInput = document.getElementById('fb-ds'), cnt = document.getElementById('fb-cnt');
   var catGroup = document.getElementById('fb-cat'), cat = '오류 제보';
+  var form = document.getElementById('fb-form'), received = document.getElementById('fb-received');
+  var thanks = document.getElementById('fb-thanks'), closeTimer;
   var b = document.body, sending = false;
   var behind = [document.getElementById('site-header'), document.getElementById('site-main'), document.getElementById('site-footer'), document.getElementById('home-view')];
-  function setMsg(t, ok) { if (!msg) return; msg.className = 'cm-msg' + (ok ? ' ok' : ''); msg.textContent = t || ''; }
+  function setMsg(t) { if (msg) msg.textContent = t || ''; }
+  function setSending(on) {
+    sending = on;
+    sendBtn.disabled = tiInput.readOnly = dsInput.readOnly = on;
+    catGroup.closest('fieldset').disabled = on;
+    setMsg(on ? '보내는 중…' : '');
+  }
+  function showReceipt() {
+    tiInput.value = dsInput.value = '';
+    cnt.textContent = '0 / 300';
+    cnt.classList.remove('over');
+    catGroup.querySelector('button').click();
+    if (sheet.hidden) return;
+    form.hidden = true;
+    received.hidden = false;
+    sheet.setAttribute('aria-describedby', 'fb-thanks');
+    thanks.focus();
+    closeTimer = window.setTimeout(function () { set(false); }, 2500);
+  }
   function set(on, back) {
     var was = !sheet.hidden;
     sheet.hidden = !on; b.classList.toggle('sheet-open', on);
     openBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
     behind.forEach(function (el) { if (el) el.inert = on; });
-    if (on && !was) { setMsg(''); if (tiInput) tiInput.focus(); }
+    if (!on) {
+      window.clearTimeout(closeTimer);
+      form.hidden = false;
+      received.hidden = true;
+      sheet.setAttribute('aria-describedby', 'fb-lead');
+    } else if (!was) {
+      if (!sending) setMsg('');
+      form.scrollTop = 0;
+      tiInput.focus();
+    }
     if (!on && was && back !== false) openBtn.focus();
   }
   openBtn.addEventListener('click', function (ev) { ev.preventDefault(); set(true); });
@@ -30,9 +59,10 @@
     if (sheet.hidden) return;
     if (e.key === 'Escape') { set(false); return; }
     if (e.key === 'Tab') {
-      var f = Array.prototype.slice.call(sheet.querySelectorAll('button, input, textarea')).filter(function (el) { return !el.disabled; });
+      var f = Array.prototype.slice.call(sheet.querySelectorAll('button, input, textarea')).filter(function (el) { return !el.matches(':disabled') && !el.closest('[hidden]'); });
       if (!f.length) return;
       var i = f.indexOf(document.activeElement);
+      if (f.length === 1) { f[0].focus(); e.preventDefault(); return; }
       if (e.shiftKey && i <= 0) { f[f.length - 1].focus(); e.preventDefault(); }
       else if (!e.shiftKey && i === f.length - 1) { f[0].focus(); e.preventDefault(); }
     }
@@ -46,11 +76,11 @@
     var n = dsInput.value.length; cnt.textContent = n + ' / 300'; cnt.classList.toggle('over', n >= 300);
   });
   if (sendBtn) sendBtn.addEventListener('click', function () {
-    if (sending) return;
+    if (sending || form.hidden || sheet.hidden) return;
     var ti = (tiInput.value || '').trim(), ds = (dsInput.value || '').trim();
     if (!ti) { setMsg('제목을 입력해 주세요.'); tiInput.focus(); return; }
     if (!ds) { setMsg('내용을 입력해 주세요.'); dsInput.focus(); return; }
-    sending = true; sendBtn.disabled = true; setMsg('보내는 중…');
+    setSending(true);
     fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -64,15 +94,14 @@
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, json: j }; });
     }).then(function (res) {
-      sending = false; sendBtn.disabled = false;
-      if (res.ok && res.json && res.json.success) {
-        setMsg('보냈어요! 소중한 의견 감사합니다.', true);
-        tiInput.value = ''; dsInput.value = ''; if (cnt) { cnt.textContent = '0 / 300'; cnt.classList.remove('over'); }
+      setSending(false);
+      if (res.ok && res.json && res.json.success === true) {
+        showReceipt();
       } else {
         setMsg('전송에 실패했어요. 잠시 후 다시 시도해 주세요.');
       }
     }, function () {
-      sending = false; sendBtn.disabled = false;
+      setSending(false);
       setMsg('전송에 실패했어요(네트워크 문제일 수 있어요). 잠시 후 다시 시도해 주세요.');
     });
   });
