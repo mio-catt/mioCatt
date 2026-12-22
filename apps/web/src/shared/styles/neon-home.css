@@ -189,7 +189,7 @@ header.site { border-bottom: 3px solid #0ee4ea; }
   .side-panel .quick-links a { padding: 12px 9px; gap: 6px; }
 }
 
-/* 바로가기(갤러리·유틸리티·업데이트·대회): 디자인 시스템의 MiniLink — line-300 외곽선 + 하드 섀도, 굵게 스큐한 라벨 */
+/* 바로가기(갤러리·유틸리티·업데이트·대회·건의사항): 디자인 시스템의 MiniLink — line-300 외곽선 + 하드 섀도, 굵게 스큐한 라벨 */
 /* 바로가기 4개: 어두운 카드 + 왼쪽 아이콘 + 오른쪽 화살표(기본 시안, 호버 시 핑크) */
 .quick-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 .quick-links a { display: flex; align-items: center; gap: 10px; padding: 14px 16px;
@@ -200,3 +200,4 @@ header.site { border-bottom: 3px solid #0ee4ea; }
 .quick-links a .go { flex: none; width: 16px; height: 16px; color: #0ee4ea; }
 .quick-links a:hover { border-color: #0ee4ea; color: #f6f7fa; }
 .quick-links a:hover .go { color: #ff508b; }
+.quick-links a.ql-wide { grid-column: 1 / -1; }   /* 건의사항처럼 짝이 없는 마지막 한 칸은 줄 전체를 차지해요 */

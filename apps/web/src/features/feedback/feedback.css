@@ -1,0 +1,10 @@
+/* 건의사항: 홈 옆 바로가기 맨 아래 칸에서 여는 작은 모달. 배경은 전체 메뉴 시트(.nt-overlay)와 같은 다크 바탕을 그대로 쓰고,
+   안쪽 입력칸은 파티 게시판 글쓰기 폼(.pt-form · .pt-fl · .pt-sl · .pt-chips · .cm-go)을 그대로 재사용해요. */
+#feedback-sheet.nt-overlay { padding-top: 10vh; }
+.fb-box { position: relative; width: min(460px, 92vw); max-height: 84vh; overflow-y: auto; animation: ntSheetIn .18s ease-out; }
+.fb-box .pt-form { margin: 0; }
+.fb-box .nt-close { position: absolute; top: -14px; right: -14px; width: 34px; height: 34px; font-size: 22px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 50%; color: var(--ink); line-height: 1; }
+.fb-box #fb-cnt { font-weight: 400; }
+.fb-box #fb-cnt.over { color: #ff9b94; }
+@media (max-width: 760px) { .fb-box { width: min(94vw, 460px); } }
