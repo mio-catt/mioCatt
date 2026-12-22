@@ -171,13 +171,18 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
  --arc-panel:#121726;--arc-deep:#0c111e;--arc-raised:#1b2236;--arc-stroke:#303b55;
  --arc-soft:#a8b6d1;--arc-ink:#eff3ff;--arc-focus:#82e3ea;--arc-hot:#ff5c92;
 }
-:root:not([data-theme=dark]) #site-main :is(.archive, #detail-view){
+:root:not([data-theme=dark]) #site-main :is(.archive, #detail-view, #list-view){
  --arc-panel:#c7d4e0;--arc-deep:#aabdcf;--arc-raised:#b6c8d8;--arc-stroke:#899fb4;
  --arc-soft:#30465b;--arc-ink:#112039;--arc-focus:#0c5061;--arc-hot:#a51c50;--arc-on:#e3eff5;
 }
 #site-main .archive{
  --bg:var(--arc-deep);--surface:var(--arc-panel);--surface2:var(--arc-raised);--line:var(--arc-stroke);--ink:var(--arc-ink);--muted:var(--arc-soft);--accent:var(--arc-focus);
  color:var(--arc-ink);width:100%;max-width:1160px;margin:0 auto;padding:0 0 50px;min-width:0;
+}
+/* 캐릭터 목록 페이지는 레이아웃은 그대로 두고, 라이트 모드에서만 카드 색상을 상세페이지와 맞춘다 */
+:root:not([data-theme=dark]) #site-main #list-view{
+ --bg:var(--arc-deep);--surface:var(--arc-panel);--surface2:var(--arc-raised);--line:var(--arc-stroke);--ink:var(--arc-ink);--muted:var(--arc-soft);
+ color:var(--arc-ink);color-scheme:light;
 }
 #site-main:has(.archive:not([hidden])) {max-width:1220px;padding:32px 26px 105px;box-sizing:border-box}
 #site-header :is(.nt-nav a,.nt-ic,.nt-sheet a)[aria-current=page]{color:var(--arc-focus)}
@@ -404,10 +409,10 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
 
 
 /* 라이트 모드에서 카드와 바탕의 밝기를 맞추고 원본 이미지에는 효과를 적용하지 않는다. */
-:root:not([data-theme=dark]) body:has(#site-main :is(.archive, #detail-view):not([hidden])) {
+:root:not([data-theme=dark]) body:has(#site-main :is(.archive, #detail-view, #list-view):not([hidden])) {
   background: #a4b6c8;
 }
-:root:not([data-theme=dark]) body:has(#site-main :is(.archive, #detail-view):not([hidden]))::before {
+:root:not([data-theme=dark]) body:has(#site-main :is(.archive, #detail-view, #list-view):not([hidden]))::before {
   background: linear-gradient(115deg,#6974a318,transparent 50%,#276d8014);
 }
 :root:not([data-theme=dark]) #site-main .archive {
