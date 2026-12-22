@@ -113,3 +113,31 @@
   #feedback-send svg { display: none; }
   #feedback-sheet .fb-actions button { font-size: 13px; }
 }
+
+
+/* 접수 후에는 작성 영역만 교체하고 닫기 버튼은 그대로 둔다. */
+#fb-form[hidden], #fb-received[hidden] { display: none; }
+.fb-box:has(#fb-received:not([hidden])) { width: min(420px, 100%); }
+#fb-received {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: clamp(12px, 4dvh, 32px) 10px;
+  overflow-y: auto;
+}
+#fb-received img {
+  height: min(180px, 35dvh);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+#fb-thanks {
+  margin: 0;
+  font-size: clamp(17px, 4.8vw, 22px);
+  font-weight: 900;
+  letter-spacing: -.04em;
+  word-break: keep-all;
+  text-align: center;
+  color: var(--arc-ink);
+  outline: none;
+}

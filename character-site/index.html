@@ -3333,6 +3333,34 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
   #feedback-send svg { display: none; }
   #feedback-sheet .fb-actions button { font-size: 13px; }
 }
+
+
+/* 접수 후에는 작성 영역만 교체하고 닫기 버튼은 그대로 둔다. */
+#fb-form[hidden], #fb-received[hidden] { display: none; }
+.fb-box:has(#fb-received:not([hidden])) { width: min(420px, 100%); }
+#fb-received {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: clamp(12px, 4dvh, 32px) 10px;
+  overflow-y: auto;
+}
+#fb-received img {
+  height: min(180px, 35dvh);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+#fb-thanks {
+  margin: 0;
+  font-size: clamp(17px, 4.8vw, 22px);
+  font-weight: 900;
+  letter-spacing: -.04em;
+  word-break: keep-all;
+  text-align: center;
+  color: var(--arc-ink);
+  outline: none;
+}
 </style>
 </head>
 <body>
@@ -3665,7 +3693,7 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
       </button>
     </div>
-    <div class="fb-body">
+    <div class="fb-body" id="fb-form">
       <p id="fb-lead">사이트에 바라는 점이나 발견한 오류를 알려 주세요. <b>보내기</b>를 누르면 제작자에게 바로 전달돼요.</p>
       <label class="fb-field">제목<input id="fb-ti" maxlength="40" placeholder="예: 다크 모드에서 글자가 잘 안 보여요" autocomplete="off"></label>
       <fieldset>
@@ -3691,9 +3719,12 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
         </button>
       </div>
     </div>
+    <div id="fb-received" hidden>
+      <img src="assets/inline/NTE_img_Avatar_건의사항-접수.webp" width="360" height="402" alt="">
+      <p id="fb-thanks" tabindex="-1">건의사항이 접수되셨습니다.</p>
+    </div>
   </div>
-</div>
-<div class="player" id="player" role="region" aria-label="테마곡 플레이어" hidden>
+</div><div class="player" id="player" role="region" aria-label="테마곡 플레이어" hidden>
   <audio id="bgm" preload="none"></audio>
   <input type="range" class="pl-seek" id="pl-seek" min="0" max="1000" value="0" aria-label="재생 위치">
   <div class="pl-left">
@@ -10803,15 +10834,44 @@ window.NTE_MAP = {
   var sendBtn = document.getElementById('feedback-send'), msg = document.getElementById('fb-msg');
   var tiInput = document.getElementById('fb-ti'), dsInput = document.getElementById('fb-ds'), cnt = document.getElementById('fb-cnt');
   var catGroup = document.getElementById('fb-cat'), cat = '오류 제보';
+  var form = document.getElementById('fb-form'), received = document.getElementById('fb-received');
+  var thanks = document.getElementById('fb-thanks'), closeTimer;
   var b = document.body, sending = false;
   var behind = [document.getElementById('site-header'), document.getElementById('site-main'), document.getElementById('site-footer'), document.getElementById('home-view')];
-  function setMsg(t, ok) { if (!msg) return; msg.className = 'cm-msg' + (ok ? ' ok' : ''); msg.textContent = t || ''; }
+  function setMsg(t) { if (msg) msg.textContent = t || ''; }
+  function setSending(on) {
+    sending = on;
+    sendBtn.disabled = tiInput.readOnly = dsInput.readOnly = on;
+    catGroup.closest('fieldset').disabled = on;
+    setMsg(on ? '보내는 중…' : '');
+  }
+  function showReceipt() {
+    tiInput.value = dsInput.value = '';
+    cnt.textContent = '0 / 300';
+    cnt.classList.remove('over');
+    catGroup.querySelector('button').click();
+    if (sheet.hidden) return;
+    form.hidden = true;
+    received.hidden = false;
+    sheet.setAttribute('aria-describedby', 'fb-thanks');
+    thanks.focus();
+    closeTimer = window.setTimeout(function () { set(false); }, 2500);
+  }
   function set(on, back) {
     var was = !sheet.hidden;
     sheet.hidden = !on; b.classList.toggle('sheet-open', on);
     openBtn.setAttribute('aria-expanded', on ? 'true' : 'false');
     behind.forEach(function (el) { if (el) el.inert = on; });
-    if (on && !was) { setMsg(''); if (tiInput) tiInput.focus(); }
+    if (!on) {
+      window.clearTimeout(closeTimer);
+      form.hidden = false;
+      received.hidden = true;
+      sheet.setAttribute('aria-describedby', 'fb-lead');
+    } else if (!was) {
+      if (!sending) setMsg('');
+      form.scrollTop = 0;
+      tiInput.focus();
+    }
     if (!on && was && back !== false) openBtn.focus();
   }
   openBtn.addEventListener('click', function (ev) { ev.preventDefault(); set(true); });
@@ -10823,9 +10883,10 @@ window.NTE_MAP = {
     if (sheet.hidden) return;
     if (e.key === 'Escape') { set(false); return; }
     if (e.key === 'Tab') {
-      var f = Array.prototype.slice.call(sheet.querySelectorAll('button, input, textarea')).filter(function (el) { return !el.disabled; });
+      var f = Array.prototype.slice.call(sheet.querySelectorAll('button, input, textarea')).filter(function (el) { return !el.matches(':disabled') && !el.closest('[hidden]'); });
       if (!f.length) return;
       var i = f.indexOf(document.activeElement);
+      if (f.length === 1) { f[0].focus(); e.preventDefault(); return; }
       if (e.shiftKey && i <= 0) { f[f.length - 1].focus(); e.preventDefault(); }
       else if (!e.shiftKey && i === f.length - 1) { f[0].focus(); e.preventDefault(); }
     }
@@ -10839,11 +10900,11 @@ window.NTE_MAP = {
     var n = dsInput.value.length; cnt.textContent = n + ' / 300'; cnt.classList.toggle('over', n >= 300);
   });
   if (sendBtn) sendBtn.addEventListener('click', function () {
-    if (sending) return;
+    if (sending || form.hidden || sheet.hidden) return;
     var ti = (tiInput.value || '').trim(), ds = (dsInput.value || '').trim();
     if (!ti) { setMsg('제목을 입력해 주세요.'); tiInput.focus(); return; }
     if (!ds) { setMsg('내용을 입력해 주세요.'); dsInput.focus(); return; }
-    sending = true; sendBtn.disabled = true; setMsg('보내는 중…');
+    setSending(true);
     fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -10857,15 +10918,14 @@ window.NTE_MAP = {
     }).then(function (r) {
       return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, json: j }; });
     }).then(function (res) {
-      sending = false; sendBtn.disabled = false;
-      if (res.ok && res.json && res.json.success) {
-        setMsg('보냈어요! 소중한 의견 감사합니다.', true);
-        tiInput.value = ''; dsInput.value = ''; if (cnt) { cnt.textContent = '0 / 300'; cnt.classList.remove('over'); }
+      setSending(false);
+      if (res.ok && res.json && res.json.success === true) {
+        showReceipt();
       } else {
         setMsg('전송에 실패했어요. 잠시 후 다시 시도해 주세요.');
       }
     }, function () {
-      sending = false; sendBtn.disabled = false;
+      setSending(false);
       setMsg('전송에 실패했어요(네트워크 문제일 수 있어요). 잠시 후 다시 시도해 주세요.');
     });
   });
