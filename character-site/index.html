@@ -1691,7 +1691,7 @@ header.site { border-bottom: 3px solid #0ee4ea; }
 }
 
 /* 바로가기(갤러리·유틸리티·업데이트·대회·건의사항): 디자인 시스템의 MiniLink — line-300 외곽선 + 하드 섀도, 굵게 스큐한 라벨 */
-/* 바로가기 4개: 어두운 카드 + 왼쪽 아이콘 + 오른쪽 화살표(기본 시안, 호버 시 핑크) */
+/* 바로가기: 어두운 카드 + 왼쪽 아이콘 + 오른쪽 화살표(기본 시안, 호버 시 핑크) */
 .quick-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 .quick-links a { display: flex; align-items: center; gap: 10px; padding: 14px 16px;
   border-radius: 10px; background: #202127; border: 1px solid #393c48; color: #f6f7fa; text-decoration: none;
@@ -1702,6 +1702,19 @@ header.site { border-bottom: 3px solid #0ee4ea; }
 .quick-links a:hover { border-color: #0ee4ea; color: #f6f7fa; }
 .quick-links a:hover .go { color: #ff508b; }
 .quick-links a.ql-wide { grid-column: 1 / -1; }   /* 건의사항처럼 짝이 없는 마지막 한 칸은 줄 전체를 차지해요 */
+
+/* 건의사항은 나머지 바로가기와 같은 크기, 별도의 강조색 */
+#feedback-open {
+  background: color-mix(in srgb, var(--arc-hot) 16%, var(--arc-panel));
+  border-color: color-mix(in srgb, var(--arc-hot) 52%, var(--arc-stroke));
+  color: var(--arc-ink);
+}
+:root:not([data-theme=dark]) #feedback-open { background: #dfbfcd; }
+#feedback-open :is(.ic, .go) { color: var(--arc-hot); }
+#feedback-open:is(:hover, :focus-visible) {
+  border-color: var(--arc-hot);
+  box-shadow: inset 0 0 0 1px var(--arc-hot);
+}
 /* ===== 다크 모드 글자 대비 보정 (WCAG 4.5:1 기준) ===== */
 :root[data-theme="dark"] .aw-detail p { color: #e3e7f0; }
 :root[data-theme="dark"] .aw-detail .aw-none { color: #9ba4b8; }
@@ -2838,7 +2851,7 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
  --arc-panel:#121726;--arc-deep:#0c111e;--arc-raised:#1b2236;--arc-stroke:#303b55;
  --arc-soft:#a8b6d1;--arc-ink:#eff3ff;--arc-focus:#82e3ea;--arc-hot:#ff5c92;
 }
-:root:not([data-theme=dark]) :is(#site-main :is(.archive, #detail-view, #list-view), #site-footer){
+:root:not([data-theme=dark]) :is(#site-main :is(.archive, #detail-view, #list-view), #site-footer, #feedback-sheet){
  --arc-panel:#c7d4e0;--arc-deep:#aabdcf;--arc-raised:#b6c8d8;--arc-stroke:#899fb4;
  --arc-soft:#30465b;--arc-ink:#112039;--arc-focus:#0c5061;--arc-hot:#a51c50;--arc-on:#e3eff5;
 }
@@ -2855,11 +2868,11 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
 #site-header :is(.nt-nav a,.nt-ic,.nt-sheet a)[aria-current=page]{color:var(--arc-focus)}
 #site-header .nt-nav a[aria-current=page] {box-shadow:inset 0 -3px var(--arc-focus)}
 #site-main .arc-head {display:flex;align-items:center;gap:18px;margin:2px 0 20px;padding-bottom:17px;border-bottom:2px solid var(--arc-stroke)}
-#site-main .arc-head h2,#vmodal #vm-title{
+#site-main .arc-head h2,#vmodal #vm-title,#feedback-sheet #fb-h{
  display:flex;align-items:center;gap:15px;padding:0;border:0;margin:0;letter-spacing:-.05em;font-style:italic;
  font-size:clamp(24px,2.2vw,34px);font-weight:950;line-height:1.3;color:var(--arc-ink);word-break:keep-all
 }
-#site-main .arc-head h2:before,#vmodal #vm-title::before{
+#site-main .arc-head h2:before,#vmodal #vm-title::before,#feedback-sheet #fb-h::before{
  content:"";display:block;position:static;flex:none;width:25px;height:.95em;margin:0 1px 0 8px;
  background:repeating-linear-gradient(90deg,var(--arc-hot) 0 5px,transparent 5px 9px);transform:skewX(-29deg);box-shadow:none;border-radius:0
 }
@@ -3205,17 +3218,140 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
   #detail-view .cm-jump { white-space:nowrap; gap:4px; font-size:12px; padding-inline:7px }
   #detail-view .cm-jump svg { display:none }
 }
-/* 건의사항: 홈 옆 바로가기 맨 아래 칸에서 여는 작은 모달. 배경은 전체 메뉴 시트(.nt-overlay)와 같은 다크 바탕을 그대로 쓰고,
-   안쪽 입력칸은 파티 게시판 글쓰기 폼(.pt-form · .pt-fl · .pt-sl · .pt-chips · .cm-go)을 그대로 재사용해요. */
-#feedback-sheet.nt-overlay { padding-top: 10vh; }
-.fb-box { position: relative; width: min(460px, 92vw); max-height: 84vh; overflow-y: auto; animation: ntSheetIn .18s ease-out; }
-.fb-box .pt-form { margin: 0; }
-.fb-box .nt-close { position: absolute; top: -14px; right: -14px; width: 34px; height: 34px; font-size: 22px;
-  background: var(--surface); border: 1px solid var(--line); border-radius: 50%; color: var(--ink); line-height: 1; }
-.fb-box #fb-cnt { font-weight: 400; }
-.fb-box #fb-cnt.over { color: #ff9b94; }
-.fb-fallback { font-size: .82rem; }   /* 클립보드 복사가 막혔을 때만 나타나 직접 선택해 복사하도록 보여줘요 */
-@media (max-width: 760px) { .fb-box { width: min(94vw, 460px); } }
+/* 건의사항도 공통 아카이브 테마를 사용한다. */
+#feedback-sheet {
+  --fb-pad: clamp(16px, 4vw, 24px);
+  align-items: center;
+  padding: 12px;
+  color: var(--arc-ink);
+}
+.fb-box {
+  width: min(550px, 100%);
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  background: var(--arc-panel);
+  border: 1px solid var(--arc-stroke);
+  border-radius: 16px;
+  box-shadow: 0 5px 0 #06091140, 0 20px 60px #06091133;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .fb-box { animation: ntSheetIn .18s ease-out; }
+}
+.fb-head, .fb-caption, .fb-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.fb-head {
+  padding: 14px var(--fb-pad);
+  border-bottom: 2px solid var(--arc-stroke);
+}
+#feedback-sheet #fb-h { font-size: clamp(22px, 5vw, 26px); gap: 11px; }
+#feedback-sheet #fb-h::before { width: 19px; margin-left: 5px; background-image: repeating-linear-gradient(90deg, var(--arc-hot) 0 4px, transparent 4px 7px); }
+.fb-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  padding: 18px var(--fb-pad) var(--fb-pad);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.5;
+}
+#fb-lead {
+  margin: 0;
+  color: var(--arc-soft);
+  font-weight: 500;
+  line-height: 1.65;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+#fb-lead b { color: var(--arc-focus); font-weight: 850; }
+.fb-field { display: grid; gap: 7px; min-width: 0; }
+.fb-box :is(input, textarea) {
+  width: 100%;
+  min-width: 0;
+  padding: 11px 13px;
+  border: 1px solid var(--arc-stroke);
+  border-radius: 9px;
+  color: var(--arc-ink);
+  background: var(--arc-on, var(--arc-deep));
+  font: inherit;
+  font-size: 16px;
+  font-weight: 500;
+}
+.fb-box textarea { resize: vertical; min-height: 100px; }
+.fb-box :is(input, textarea)::placeholder { color: var(--arc-soft); font-size: 14px; opacity: 1; }
+.fb-box fieldset, .fb-box legend { min-width: 0; border: 0; margin: 0; padding: 0; }
+#fb-cat { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 7px; }
+#feedback-sheet button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font: inherit;
+  line-height: 1.35;
+  border-radius: 9px;
+  border: 1px solid var(--arc-stroke);
+  background: var(--arc-raised);
+  color: var(--arc-ink);
+  cursor: pointer;
+  padding: 9px 10px;
+}
+#feedback-sheet #feedback-close { width: 40px; height: 40px; padding: 0; }
+#feedback-sheet .gal-chip { flex: 1 0 auto; font-size: 13px; min-height: 38px; white-space: nowrap; }
+#feedback-sheet button:hover { border-color: var(--arc-focus); color: var(--arc-focus); }
+#feedback-sheet :is(button, input, textarea):focus-visible { outline: 2px solid var(--arc-focus); outline-offset: 2px; }
+#feedback-sheet :is(.gal-chip.on, #feedback-send) {
+  background: var(--arc-focus);
+  border-color: transparent;
+  color: var(--arc-on, var(--arc-deep));
+  font-weight: 900;
+}
+#fb-cnt { color: var(--arc-soft); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; }
+#fb-cnt.over, #fb-msg { color: var(--arc-hot); }
+#fb-msg.ok { color: var(--arc-focus); }
+#fb-msg { overflow-wrap: anywhere; }
+.fb-address {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  margin-top: 10px;
+  padding: 5px 6px 5px 12px;
+  background: var(--arc-raised);
+  border-radius: 9px;
+}
+#fb-email { overflow-wrap: anywhere; }
+#feedback-sheet #feedback-copy-email {
+  font-size: 13px;
+  padding: 8px;
+  flex: none;
+  color: var(--arc-focus);
+  background: var(--arc-panel);
+}
+#fb-msg:empty { display: none; }
+.fb-actions { justify-content: flex-end; padding-top: 16px; border-top: 1px solid var(--arc-stroke); }
+#feedback-sheet .fb-actions button { padding: 10px 22px; min-height: 44px; font-size: 15px; }
+#feedback-sheet #feedback-send:hover { box-shadow: inset 0 0 0 2px var(--arc-ink); }
+@media (max-width: 500px) {
+  .fb-head { padding-block: 10px; }
+  .fb-body { gap: 14px; padding-block: 14px; }
+  #feedback-sheet .gal-chip { flex-basis: 28%; min-height: 42px; padding-inline: 3px; }
+  .fb-actions { padding-top: 12px; gap: 6px; }
+  #fb-email { font-size: 13px; }
+  #feedback-sheet .fb-actions button { flex: 1 0 auto; padding-inline: 6px; font-size: 14px; }
+  .fb-box textarea { height: 120px; }
+}
+@media (max-width: 360px) {
+  #feedback-send svg { display: none; }
+  #feedback-sheet .fb-actions button { font-size: 13px; }
+}
 </style>
 </head>
 <body>
@@ -3539,16 +3675,27 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
   <button type="button" class="vm-nav vm-prev" id="vm-prev" aria-label="더 최근 사진" hidden><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4l-8 8 8 8"/></svg></button>
   <button type="button" class="vm-nav vm-next" id="vm-next" aria-label="더 오래된 사진" hidden><svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4l8 8-8 8"/></svg></button>
 </div>
-<div class="nt-overlay" id="feedback-sheet" role="dialog" aria-modal="true" aria-label="건의사항 보내기" hidden>
+<div class="nt-overlay" id="feedback-sheet" role="dialog" aria-modal="true" aria-labelledby="fb-h" aria-describedby="fb-lead" hidden>
   <div class="fb-box">
-    <button type="button" class="nt-close" id="feedback-close" aria-label="닫기">×</button>
-    <div class="pt-form" role="group" aria-labelledby="fb-h">
-      <h3 id="fb-h">건의사항</h3>
-      <p class="pt-lead">사이트에 바라는 점이나 발견한 오류를 알려 주세요. <b>복사하기</b>를 누르면 아래 내용이 복사돼요. 이메일 앱을 열어 <b id="fb-email">swips0621@gmail.com</b> <button type="button" class="pt-lk" id="feedback-copy-email">(주소 복사)</button> 앞으로 붙여넣어 보내 주세요.</p>
-      <label class="pt-fl">제목<input class="pt-in" id="fb-ti" maxlength="40" placeholder="예: 다크 모드에서 글자가 잘 안 보여요" autocomplete="off"></label>
-      <fieldset class="pt-sl">
+    <div class="fb-head">
+      <h2 id="fb-h">건의사항</h2>
+      <span class="arc-en" aria-hidden="true">FEEDBACK</span>
+      <button type="button" id="feedback-close" aria-label="닫기">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <div class="fb-body">
+      <div class="fb-intro">
+        <p id="fb-lead">오류나 개선 의견을 적고 <b>복사하기</b>를 눌러 아래 주소로 메일을 보내 주세요.</p>
+        <div class="fb-address">
+          <b id="fb-email">swips0621@gmail.com</b>
+          <button type="button" id="feedback-copy-email">주소 복사</button>
+        </div>
+      </div>
+      <label class="fb-field">제목<input id="fb-ti" maxlength="40" placeholder="예: 다크 모드에서 글자가 잘 안 보여요" autocomplete="off"></label>
+      <fieldset>
         <legend>분류</legend>
-        <div class="pt-chips" id="fb-cat" role="group" aria-label="분류">
+        <div id="fb-cat">
           <button type="button" class="gal-chip on" data-cat="오류 제보" aria-pressed="true">오류 제보</button>
           <button type="button" class="gal-chip" data-cat="기능 제안" aria-pressed="false">기능 제안</button>
           <button type="button" class="gal-chip" data-cat="데이터 수정" aria-pressed="false">데이터 수정</button>
@@ -3556,14 +3703,23 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
           <button type="button" class="gal-chip" data-cat="기타" aria-pressed="false">기타</button>
         </div>
       </fieldset>
-      <label class="pt-fl">내용 <small id="fb-cnt">0 / 300</small><textarea class="pt-ta" id="fb-ds" rows="6" maxlength="300" placeholder="언제·어디서·무엇을 겪으셨는지 적어 주시면 도움이 돼요."></textarea></label>
-      <textarea class="pt-ta fb-fallback" id="fb-fallback" rows="4" readonly hidden aria-label="자동 복사에 실패했을 때 직접 선택해 복사할 내용"></textarea>
-      <div class="pt-bar"><span></span><span><button type="button" class="pt-lk" id="feedback-cancel">취소</button> <button type="button" class="pt-lk" id="feedback-mailto">메일 앱 열기</button> <button type="button" class="cm-go" id="feedback-send">복사하기</button></span></div>
+      <div class="fb-field">
+        <div class="fb-caption"><label for="fb-ds">내용</label><small id="fb-cnt">0 / 300</small></div>
+        <textarea id="fb-ds" aria-describedby="fb-cnt" rows="4" maxlength="300" placeholder="언제, 어디서 어떤 일이 있었는지 알려 주세요."></textarea>
+      </div>
       <p class="cm-msg" id="fb-msg" role="status"></p>
+      <textarea id="fb-fallback" rows="4" readonly hidden aria-label="직접 복사할 내용"></textarea>
+      <div class="fb-actions">
+        <button type="button" id="feedback-cancel">취소</button>
+        <button type="button" id="feedback-mailto">메일 앱 열기</button>
+        <button type="button" id="feedback-send">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h1"/></svg>
+          복사하기
+        </button>
+      </div>
     </div>
   </div>
-</div>
-<div class="player" id="player" role="region" aria-label="테마곡 플레이어" hidden>
+</div><div class="player" id="player" role="region" aria-label="테마곡 플레이어" hidden>
   <audio id="bgm" preload="none"></audio>
   <input type="range" class="pl-seek" id="pl-seek" min="0" max="1000" value="0" aria-label="재생 위치">
   <div class="pl-left">

@@ -190,7 +190,7 @@ header.site { border-bottom: 3px solid #0ee4ea; }
 }
 
 /* 바로가기(갤러리·유틸리티·업데이트·대회·건의사항): 디자인 시스템의 MiniLink — line-300 외곽선 + 하드 섀도, 굵게 스큐한 라벨 */
-/* 바로가기 4개: 어두운 카드 + 왼쪽 아이콘 + 오른쪽 화살표(기본 시안, 호버 시 핑크) */
+/* 바로가기: 어두운 카드 + 왼쪽 아이콘 + 오른쪽 화살표(기본 시안, 호버 시 핑크) */
 .quick-links { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
 .quick-links a { display: flex; align-items: center; gap: 10px; padding: 14px 16px;
   border-radius: 10px; background: #202127; border: 1px solid #393c48; color: #f6f7fa; text-decoration: none;
@@ -201,3 +201,16 @@ header.site { border-bottom: 3px solid #0ee4ea; }
 .quick-links a:hover { border-color: #0ee4ea; color: #f6f7fa; }
 .quick-links a:hover .go { color: #ff508b; }
 .quick-links a.ql-wide { grid-column: 1 / -1; }   /* 건의사항처럼 짝이 없는 마지막 한 칸은 줄 전체를 차지해요 */
+
+/* 건의사항은 나머지 바로가기와 같은 크기, 별도의 강조색 */
+#feedback-open {
+  background: color-mix(in srgb, var(--arc-hot) 16%, var(--arc-panel));
+  border-color: color-mix(in srgb, var(--arc-hot) 52%, var(--arc-stroke));
+  color: var(--arc-ink);
+}
+:root:not([data-theme=dark]) #feedback-open { background: #dfbfcd; }
+#feedback-open :is(.ic, .go) { color: var(--arc-hot); }
+#feedback-open:is(:hover, :focus-visible) {
+  border-color: var(--arc-hot);
+  box-shadow: inset 0 0 0 1px var(--arc-hot);
+}
