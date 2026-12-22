@@ -3211,18 +3211,50 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
 <section id="home-view" class="home" aria-label="홈">
   <div class="home-bg" aria-hidden="true"></div>
   <p class="home-name">
-    <svg viewBox="20 5 197 56" width="197" height="56" role="img" aria-label="NTE World Fan Archive" focusable="false">
-      <defs>
-        <image id="home-brand" href="assets/inline/NTE_img_Logo_NTE-World.png" width="261" height="70"/>
-        <clipPath id="home-emblem"><path d="M29.5 9H110.5L102 57H21Z"/></clipPath>
-        <clipPath id="home-word"><rect x="111" y="5" width="106" height="56"/></clipPath>
-        <!-- 영상 위에서는 흰 글자의 밝기를 투명도로 써서 상단 바 색상만 걷어낸다. -->
-        <filter id="home-lettering" color-interpolation-filters="sRGB">
-          <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  .225 .765 .075 0 -.065"/>
-        </filter>
-      </defs>
-      <use href="#home-brand" clip-path="url(#home-emblem)"/>
-      <use href="#home-brand" clip-path="url(#home-word)" filter="url(#home-lettering)"/>
+    <svg viewBox="0 0 1700 450" role="img" aria-label="NTE World Fan Archive" focusable="false">
+        <defs>
+
+          <clipPath id="nte-stripes">
+            <rect x="140" y="71" width="590" height="266" />
+            <rect x="140" y="346" width="590" height="16" />
+            <rect x="140" y="371" width="590" height="8" />
+          </clipPath>
+        </defs>
+
+        <g transform="skewX(-10)">
+
+          <rect x="96" y="20" width="686" height="410" fill="#A5DFE6" />
+
+
+          <g fill="#15151A" clip-path="url(#nte-stripes)">
+            <path d="M156,71 H224 L275,245 V71 H335 V379 H261 L216,225 V379 H156 Z" />
+            <path d="M361,71 H528 V135 H478 V379 H411 V135 H361 Z" />
+            <path d="M554,71 H720 V135 H621 V179 H702 V239 H621 V310 H720 V379 H554 Z" />
+          </g>
+
+
+          <g fill="#FFFFFF" fill-rule="evenodd">
+            <path d="M858,43 H908 L929.5,200 L943,43 H993 L1006.5,200 L1028,43 H1078 L1042,302 H986 L968,180 L950,302 H894 Z" />
+            <path d="M1158.5,40 C1199,40 1227,68 1227,110 V235 C1227,277 1199,305 1158.5,305 C1118,305 1090,277 1090,235 V110 C1090,68 1118,40 1158.5,40 Z M1158.5,92 C1149,92 1144,98 1144,108 V237 C1144,247 1149,253 1158.5,253 C1168,253 1173,247 1173,237 V108 C1173,98 1168,92 1158.5,92 Z" />
+            <path d="M1254,43 H1326 C1368,43 1388,68 1388,108 V132 C1388,158 1378,175 1360,183 C1378,190 1387,207 1387,234 V302 H1332 V224 C1332,212 1324,206 1314,206 H1309 V302 H1254 Z M1309,92 V158 H1320 C1331,158 1336,152 1336,140 V110 C1336,98 1331,92 1320,92 Z" />
+            <path d="M1420,43 H1475 V248 H1528 V302 H1420 Z" />
+            <path d="M1553,43 H1622 C1663,43 1691,71 1691,113 V232 C1691,274 1663,302 1622,302 H1553 Z M1608,93 V252 H1620 C1631,252 1636,246 1636,236 V109 C1636,99 1631,93 1620,93 Z" />
+          </g>
+
+
+          <g fill="#FFFFFF" fill-rule="evenodd">
+            <path d="M869,343 H932 V354 H896 V370 H924 V376 H896 V405 H869 Z" />
+            <path d="M954,343 H982 L1012,405 H985 L980,391 H956 L951,405 H924 Z M968,356 L960,381 H976 Z" />
+            <path d="M1018,343 H1044 L1076,383 V343 H1100 V405 H1075 L1043,365 V405 H1018 Z" />
+            <path d="M1168,343 H1196 L1226,405 H1199 L1194,391 H1170 L1165,405 H1138 Z M1182,356 L1174,381 H1190 Z" />
+            <path d="M1229,343 H1274 C1292,343 1300,349 1300,359 V363 C1300,370 1295,374 1286,375 C1295,377 1300,381 1300,388 V405 H1274 V387 C1274,382 1271,380 1265,380 H1255 V405 H1229 Z M1255,354 V369 H1266 C1272,369 1275,367 1275,363 V360 C1275,356 1272,354 1266,354 Z" />
+            <path d="M1326,343 H1378 C1382,343 1384,345 1384,349 V354 H1341 C1337,354 1335,356 1335,360 V388 C1335,392 1337,394 1341,394 H1384 V399 C1384,403 1382,405 1378,405 H1326 C1315,405 1309,399 1309,388 V360 C1309,349 1315,343 1326,343 Z" />
+            <path d="M1398,343 H1426 V369 H1453 V343 H1481 V405 H1453 V379 H1426 V405 H1398 Z" />
+            <path d="M1490,343 H1518 V405 H1490 Z" />
+            <path d="M1522,343 H1550 L1567,390 L1584,343 H1612 L1580,405 H1554 Z" />
+            <path d="M1616,343 H1691 V354 H1643 V370 H1684 V376 H1643 V394 H1691 V405 H1616 Z" />
+          </g>
+        </g>
     </svg>
   </p>
   <a class="enter" href="#캐릭터-목록">방문하기</a>
@@ -3232,8 +3264,50 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
 <header class="site nt-top" id="site-header">
   <div class="nt-inner">
     <a class="nt-logo" href="#home" aria-label="NTE World 홈">
-      <svg viewBox="20 5 197 56" width="197" height="56" aria-hidden="true" focusable="false">
-        <image href="assets/inline/NTE_img_Logo_NTE-World.png" width="261" height="70"/>
+      <svg viewBox="0 0 1700 450" aria-hidden="true" focusable="false">
+        <defs>
+
+          <clipPath id="nte-stripes">
+            <rect x="140" y="71" width="590" height="266" />
+            <rect x="140" y="346" width="590" height="16" />
+            <rect x="140" y="371" width="590" height="8" />
+          </clipPath>
+        </defs>
+
+        <g transform="skewX(-10)">
+
+          <rect x="96" y="20" width="686" height="410" fill="#A5DFE6" />
+
+
+          <g fill="#15151A" clip-path="url(#nte-stripes)">
+            <path d="M156,71 H224 L275,245 V71 H335 V379 H261 L216,225 V379 H156 Z" />
+            <path d="M361,71 H528 V135 H478 V379 H411 V135 H361 Z" />
+            <path d="M554,71 H720 V135 H621 V179 H702 V239 H621 V310 H720 V379 H554 Z" />
+          </g>
+
+
+          <g fill="#FFFFFF" fill-rule="evenodd">
+            <path d="M858,43 H908 L929.5,200 L943,43 H993 L1006.5,200 L1028,43 H1078 L1042,302 H986 L968,180 L950,302 H894 Z" />
+            <path d="M1158.5,40 C1199,40 1227,68 1227,110 V235 C1227,277 1199,305 1158.5,305 C1118,305 1090,277 1090,235 V110 C1090,68 1118,40 1158.5,40 Z M1158.5,92 C1149,92 1144,98 1144,108 V237 C1144,247 1149,253 1158.5,253 C1168,253 1173,247 1173,237 V108 C1173,98 1168,92 1158.5,92 Z" />
+            <path d="M1254,43 H1326 C1368,43 1388,68 1388,108 V132 C1388,158 1378,175 1360,183 C1378,190 1387,207 1387,234 V302 H1332 V224 C1332,212 1324,206 1314,206 H1309 V302 H1254 Z M1309,92 V158 H1320 C1331,158 1336,152 1336,140 V110 C1336,98 1331,92 1320,92 Z" />
+            <path d="M1420,43 H1475 V248 H1528 V302 H1420 Z" />
+            <path d="M1553,43 H1622 C1663,43 1691,71 1691,113 V232 C1691,274 1663,302 1622,302 H1553 Z M1608,93 V252 H1620 C1631,252 1636,246 1636,236 V109 C1636,99 1631,93 1620,93 Z" />
+          </g>
+
+
+          <g fill="#FFFFFF" fill-rule="evenodd">
+            <path d="M869,343 H932 V354 H896 V370 H924 V376 H896 V405 H869 Z" />
+            <path d="M954,343 H982 L1012,405 H985 L980,391 H956 L951,405 H924 Z M968,356 L960,381 H976 Z" />
+            <path d="M1018,343 H1044 L1076,383 V343 H1100 V405 H1075 L1043,365 V405 H1018 Z" />
+            <path d="M1168,343 H1196 L1226,405 H1199 L1194,391 H1170 L1165,405 H1138 Z M1182,356 L1174,381 H1190 Z" />
+            <path d="M1229,343 H1274 C1292,343 1300,349 1300,359 V363 C1300,370 1295,374 1286,375 C1295,377 1300,381 1300,388 V405 H1274 V387 C1274,382 1271,380 1265,380 H1255 V405 H1229 Z M1255,354 V369 H1266 C1272,369 1275,367 1275,363 V360 C1275,356 1272,354 1266,354 Z" />
+            <path d="M1326,343 H1378 C1382,343 1384,345 1384,349 V354 H1341 C1337,354 1335,356 1335,360 V388 C1335,392 1337,394 1341,394 H1384 V399 C1384,403 1382,405 1378,405 H1326 C1315,405 1309,399 1309,388 V360 C1309,349 1315,343 1326,343 Z" />
+            <path d="M1398,343 H1426 V369 H1453 V343 H1481 V405 H1453 V379 H1426 V405 H1398 Z" />
+            <path d="M1490,343 H1518 V405 H1490 Z" />
+            <path d="M1522,343 H1550 L1567,390 L1584,343 H1612 L1580,405 H1554 Z" />
+            <path d="M1616,343 H1691 V354 H1643 V370 H1684 V376 H1643 V394 H1691 V405 H1616 Z" />
+          </g>
+        </g>
       </svg>
     </a>
     <nav class="nt-nav" id="site-nav" aria-label="메뉴">
