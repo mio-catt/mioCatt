@@ -3,7 +3,7 @@
     <button type="button" class="nt-close" id="feedback-close" aria-label="닫기">×</button>
     <div class="pt-form" role="group" aria-labelledby="fb-h">
       <h3 id="fb-h">건의사항</h3>
-      <p class="pt-lead">사이트에 바라는 점이나 발견한 오류를 알려 주세요. <b>복사하기</b>를 누르면 아래 내용이 복사돼요. 이메일 앱을 열어 <b id="fb-email">swips0621@gmail.com</b> <button type="button" class="pt-lk" id="feedback-copy-email">(주소 복사)</button> 앞으로 붙여넣어 보내 주세요.</p>
+      <p class="pt-lead">사이트에 바라는 점이나 발견한 오류를 알려 주세요. <b>보내기</b>를 누르면 제작자에게 바로 전달돼요.</p>
       <label class="pt-fl">제목<input class="pt-in" id="fb-ti" maxlength="40" placeholder="예: 다크 모드에서 글자가 잘 안 보여요" autocomplete="off"></label>
       <fieldset class="pt-sl">
         <legend>분류</legend>
@@ -16,8 +16,7 @@
         </div>
       </fieldset>
       <label class="pt-fl">내용 <small id="fb-cnt">0 / 300</small><textarea class="pt-ta" id="fb-ds" rows="6" maxlength="300" placeholder="언제·어디서·무엇을 겪으셨는지 적어 주시면 도움이 돼요."></textarea></label>
-      <textarea class="pt-ta fb-fallback" id="fb-fallback" rows="4" readonly hidden aria-label="자동 복사에 실패했을 때 직접 선택해 복사할 내용"></textarea>
-      <div class="pt-bar"><span></span><span><button type="button" class="pt-lk" id="feedback-cancel">취소</button> <button type="button" class="pt-lk" id="feedback-mailto">메일 앱 열기</button> <button type="button" class="cm-go" id="feedback-send">복사하기</button></span></div>
+      <div class="pt-bar"><span></span><span><button type="button" class="pt-lk" id="feedback-cancel">취소</button> <button type="button" class="cm-go" id="feedback-send">보내기</button></span></div>
       <p class="cm-msg" id="fb-msg" role="status"></p>
     </div>
   </div>

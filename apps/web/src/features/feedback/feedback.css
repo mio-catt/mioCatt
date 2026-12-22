@@ -7,5 +7,4 @@
   background: var(--surface); border: 1px solid var(--line); border-radius: 50%; color: var(--ink); line-height: 1; }
 .fb-box #fb-cnt { font-weight: 400; }
 .fb-box #fb-cnt.over { color: #ff9b94; }
-.fb-fallback { font-size: .82rem; }   /* 클립보드 복사가 막혔을 때만 나타나 직접 선택해 복사하도록 보여줘요 */
 @media (max-width: 760px) { .fb-box { width: min(94vw, 460px); } }
