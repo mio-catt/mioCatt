@@ -112,6 +112,9 @@ header.site { border-bottom: 3px solid #0ee4ea; }
 .avatar { width: 40px; height: 40px; }
 .nm { font-size: 1.0625rem; font-weight: 800; }
 .sub { color: #7cc9e8; font-weight: 700; }
+/* 라이트 모드 목록 페이지: 밝은 바탕 위에서는 흰색/하늘색이 잘 안 보여서 한글 이름은 반전(어두운 잉크색), 영어명은 구분되는 진한 톤으로 */
+:root:not([data-theme=dark]) #list-view .nm{ color: var(--arc-ink); }
+:root:not([data-theme=dark]) #list-view .sub{ color: var(--arc-focus); }
 /* New!/복각 태그: 일러스트 오른쪽 위 둥근 배지였던 걸 왼쪽 위 핑크 기울임 라벨로(새 캐릭터·복각 모두 같은 톤) */
 .new-tag, .rerun-tag { left: 10px; right: auto; top: 10px; border-radius: 0; padding: 2px 9px;
   background: #ff508b; color: #15151a; font: 900 .75rem "Noto Sans KR", sans-serif; letter-spacing: 0;

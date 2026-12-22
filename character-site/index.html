@@ -1613,6 +1613,9 @@ header.site { border-bottom: 3px solid #0ee4ea; }
 .avatar { width: 40px; height: 40px; }
 .nm { font-size: 1.0625rem; font-weight: 800; }
 .sub { color: #7cc9e8; font-weight: 700; }
+/* 라이트 모드 목록 페이지: 밝은 바탕 위에서는 흰색/하늘색이 잘 안 보여서 한글 이름은 반전(어두운 잉크색), 영어명은 구분되는 진한 톤으로 */
+:root:not([data-theme=dark]) #list-view .nm{ color: var(--arc-ink); }
+:root:not([data-theme=dark]) #list-view .sub{ color: var(--arc-focus); }
 /* New!/복각 태그: 일러스트 오른쪽 위 둥근 배지였던 걸 왼쪽 위 핑크 기울임 라벨로(새 캐릭터·복각 모두 같은 톤) */
 .new-tag, .rerun-tag { left: 10px; right: auto; top: 10px; border-radius: 0; padding: 2px 9px;
   background: #ff508b; color: #15151a; font: 900 .75rem "Noto Sans KR", sans-serif; letter-spacing: 0;
@@ -2561,6 +2564,11 @@ body > #site-main { flex: 1 0 auto; }
 
 .site-foot { flex: none; position: relative; margin-top: 8px; color: var(--muted); font-size: .84rem; line-height: 1.7;
   border-top: 1px solid var(--line); background: linear-gradient(180deg, rgba(15, 22, 38, 0), rgba(15, 22, 38, .78)); }
+/* 라이트 모드에서는 바탕과 구분되는 별도 영역 색(상세/목록 페이지의 밝은 패널 톤)으로 */
+:root:not([data-theme=dark]) #site-footer{
+  --ink: var(--arc-ink); --muted: var(--arc-soft); --line: var(--arc-stroke); --accent: var(--arc-focus); --accent2: var(--arc-hot);
+  background: var(--arc-panel); color-scheme: light;
+}
 .site-foot::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; pointer-events: none;
   background: linear-gradient(90deg, transparent, var(--accent) 24%, var(--accent2) 76%, transparent); opacity: .5; }
 .sf-in { max-width: 1100px; margin: 0 auto; padding: 28px 24px 32px; display: flex; flex-direction: column; gap: 10px; }
@@ -2841,7 +2849,7 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
  --arc-panel:#121726;--arc-deep:#0c111e;--arc-raised:#1b2236;--arc-stroke:#303b55;
  --arc-soft:#a8b6d1;--arc-ink:#eff3ff;--arc-focus:#82e3ea;--arc-hot:#ff5c92;
 }
-:root:not([data-theme=dark]) #site-main :is(.archive, #detail-view, #list-view){
+:root:not([data-theme=dark]) :is(#site-main :is(.archive, #detail-view, #list-view), #site-footer){
  --arc-panel:#c7d4e0;--arc-deep:#aabdcf;--arc-raised:#b6c8d8;--arc-stroke:#899fb4;
  --arc-soft:#30465b;--arc-ink:#112039;--arc-focus:#0c5061;--arc-hot:#a51c50;--arc-on:#e3eff5;
 }

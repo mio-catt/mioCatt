@@ -7,6 +7,11 @@ body > #site-main { flex: 1 0 auto; }
 
 .site-foot { flex: none; position: relative; margin-top: 8px; color: var(--muted); font-size: .84rem; line-height: 1.7;
   border-top: 1px solid var(--line); background: linear-gradient(180deg, rgba(15, 22, 38, 0), rgba(15, 22, 38, .78)); }
+/* 라이트 모드에서는 바탕과 구분되는 별도 영역 색(상세/목록 페이지의 밝은 패널 톤)으로 */
+:root:not([data-theme=dark]) #site-footer{
+  --ink: var(--arc-ink); --muted: var(--arc-soft); --line: var(--arc-stroke); --accent: var(--arc-focus); --accent2: var(--arc-hot);
+  background: var(--arc-panel); color-scheme: light;
+}
 .site-foot::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 1px; pointer-events: none;
   background: linear-gradient(90deg, transparent, var(--accent) 24%, var(--accent2) 76%, transparent); opacity: .5; }
 .sf-in { max-width: 1100px; margin: 0 auto; padding: 28px 24px 32px; display: flex; flex-direction: column; gap: 10px; }
