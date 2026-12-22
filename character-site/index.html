@@ -10597,7 +10597,7 @@ window.NTE_MAP = {
   function hvSet(p, n) {
     if ((n === 1 || n === 3) && p.ps !== 1 && p.ps !== 3) p.t0 = Date.now();   // 멈춤·끝·처음 상태에서 재생이 시작됨: 이때부터 플레이어 표시가 사라질 때까지 기다림
     p.ps = n;
-    if (n === 1) { p.ok = true; clearTimeout(p.tm); p.tm = 0; hvCmd(p, 'mute'); hvNoCc(p); }
+    if (n === 1) { p.ok = true; clearTimeout(p.tm); p.tm = 0; hvCmd(p, 'mute'); hvNoCc(p); hvCmd(p, 'setPlaybackQuality', ['hd1080']); }
     if (n === 0 && p === HV.m) hvLoop();
   }
   function hvLoop() { // (대기 플레이어가 없을 때의 예비 방법) 구간 끝에서 숨기고 처음부터 다시: 끝 로고·시작 때 표시가 보이지 않게 하고, 다시 재생되면 같은 조건으로 보여 줘요
@@ -10631,7 +10631,7 @@ window.NTE_MAP = {
     var d; try { d = typeof e.data === 'string' ? JSON.parse(e.data) : e.data; } catch (x) { return; }
     if (!d || typeof d !== 'object') return;
     if (p.tl) { clearInterval(p.tl); p.tl = 0; }              // 플레이어가 답했으니 더 부르지 않음
-    if (d.event === 'onReady') { hvCmd(p, 'mute'); hvNoCc(p); hvCmd(p, 'playVideo'); return; }
+    if (d.event === 'onReady') { hvCmd(p, 'mute'); hvNoCc(p); hvCmd(p, 'setPlaybackQuality', ['hd1080']); hvCmd(p, 'playVideo'); return; }
     if (d.event === 'onError') { if (p === HV.m) hvStop(); else { hvKill(p); HV.s = null; HV.sx = true; } return; }   // 이 영상은 삽입할 수 없어요(비공개·삽입 금지 등) / 대기 플레이어면 이번 주기는 포기
     if (d.event === 'onStateChange') { if (typeof d.info !== 'number') return; hvSet(p, d.info); }
     else if (d.event === 'infoDelivery' && d.info && typeof d.info === 'object') {
@@ -10647,6 +10647,7 @@ window.NTE_MAP = {
     try { if (/^https?:/.test(location.origin)) q += '&origin=' + encodeURIComponent(location.origin); } catch (e) {}
     var fr = document.createElement('iframe'), p = { fr: fr, ps: -1, ct: -1, cts: 0, dur: 0, t0: 0, ok: false, tm: 0, tl: 0 };
     fr.title = '배경 영상(소리 없음)'; fr.tabIndex = -1; fr.setAttribute('aria-hidden', 'true'); fr.setAttribute('inert', ''); fr.setAttribute('allow', 'autoplay; encrypted-media'); fr.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin'); fr.setAttribute('loading', 'eager');
+    fr.width = 1920; fr.height = 1080;   // CSS 가 화면 전체로 늘려 그리는 것과 별개로, 유튜브가 처음 품질을 고를 때 보는 실제 크기 속성도 크게 줘서 작은 해상도로 붙잡히지 않게(화면 가득 늘리면 또렷하지 않고 흐려 보이던 문제)
     fr.src = HV.host + '/embed/' + HV.id + '?' + q; if (main) hvOn(p, true);   // 맨 앞 영상만 보이는 쪽(.on), 대기 중인 영상은 투명
     bg.appendChild(fr);
     var ping = function () { try { fr.contentWindow.postMessage(JSON.stringify({ event: 'listening', id: 1, channel: 'widget' }), HV.host); } catch (e) {} };

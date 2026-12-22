@@ -63,6 +63,7 @@ test('홈 배경 영상: 소리 끄고 직접 반복하는 주소로 삽입하�
   assert.equal(u.origin, ORIGIN); assert.equal(u.pathname, '/embed/sAkOKhmkwww'); const q = u.searchParams;
   assert.equal(q.get('mute'), '1'); assert.equal(q.get('autoplay'), '1'); assert.equal(q.get('controls'), '0'); assert.equal(q.get('loop'), null, 'loop·playlist 를 쓰면 플레이어에 이전/다음 버튼이 떠서 직접 반복해요'); assert.equal(q.get('playlist'), null); assert.equal(q.get('enablejsapi'), '1');
   assert.match(f.attrs.allow, /autoplay/); assert.equal(f.attrs.inert, '', '포커스·조작을 받지 않음'); assert.equal(f.attrs['aria-hidden'], 'true'); assert.equal(f.tabIndex, -1); assert.equal(String(f.title).includes('소리 없음'), true);
+  assert.ok(f.width >= 1280 && f.height >= 720, '처음 품질을 고를 때 보는 실제 크기 속성도 크게 둬서 화면 가득 늘려도 흐려 보이지 않게');
   assert.equal(t.on(), false, '재생이 확인되기 전에는 보이지 않음'); assert.equal(f.classList.contains('on'), true, '맨 앞 영상이 보이는 쪽');
   for (const o of [{ reduced: true }, { protocol: 'file:' }, { conn: { saveData: true } }, { hidden: true }]) { const x = setup(o); x.ctx.hvStart(); assert.equal(x.frames.length, 0, JSON.stringify(o)); }
   t.ctx.hvStart(); assert.equal(t.frames.length, 1, '이미 있으면 또 만들지 않음');
@@ -71,7 +72,7 @@ test('홈 배경 영상: 소리 끄고 직접 반복하는 주소로 삽입하�
 test('홈 배경 영상: 재생 중이고 시작 직후(재생·일시정지 표시)가 지나야 보이고, 이때 보내는 명령에는 소리 켜기가 없다', () => {
   const t = setup(); t.ctx.hvStart(); const f = t.frames[0];
   f.on.load(); assert.equal(t.posts.at(-1)[0].event, 'listening'); assert.equal(t.posts.at(-1)[1], ORIGIN, '대상 주소를 지정해서만 보냄');
-  t.msg({ event: 'onReady' }); assert.deepEqual(t.cmds(0), ['mute', 'unloadModule', 'unloadModule', 'playVideo']); assert.deepEqual(t.posts.filter(p => p[0].func === 'unloadModule').map(p => p[0].args[0]), ['captions', 'cc'], '유튜브 자막 끄기'); assert.equal(t.on(), false, 'ready 만으로는 보이지 않음');
+  t.msg({ event: 'onReady' }); assert.deepEqual(t.cmds(0), ['mute', 'unloadModule', 'unloadModule', 'setPlaybackQuality', 'playVideo']); assert.deepEqual(t.posts.filter(p => p[0].func === 'unloadModule').map(p => p[0].args[0]), ['captions', 'cc'], '유튜브 자막 끄기'); assert.deepEqual(t.posts.find(p => p[0].func === 'setPlaybackQuality')[0].args, ['hd1080'], '화질을 최대한 높게 요청'); assert.equal(t.on(), false, 'ready 만으로는 보이지 않음');
   t.msg({ event: 'onStateChange', info: 3 }); assert.equal(t.on(), false, '버퍼링 중에는 보이지 않음');
   t.msg({ event: 'onStateChange', info: 1 }); assert.equal(t.on(), false, '재생이 시작돼도 바로 보이지 않음');
   t.adv(1000); t.msg(info(1, { playerState: 1 })); assert.equal(t.on(), false, '시작 1초: 아직(맨 앞 로고·플레이어 표시)');
@@ -125,7 +126,7 @@ test('끊김 없이 이어지기: 끝 구간 전에 같은 영상을 처음부�
   t.msg(info(138.5)); assert.equal(t.frames.length, 2, '끝 구간(2분 32초) 14초 전에 같은 영상을 하나 더 만듦'); const s = t.frames[1];
   assert.equal(new URL(s.src).pathname, '/embed/sAkOKhmkwww'); assert.equal(new URL(s.src).searchParams.get('mute'), '1'); assert.equal(s.classList.contains('on'), false, '대기 영상은 투명(보이지 않음)'); assert.equal(t.frames[0].classList.contains('on'), true); assert.equal(t.on(), true, '보이는 영상은 그대로');
   t.msg(info(139)); assert.equal(t.frames.length, 2, '중복해서 만들지 않음');
-  t.msgN(1, { event: 'onReady' }); assert.deepEqual(t.cmds(0, 1), ['mute', 'unloadModule', 'unloadModule', 'playVideo'], '대기 영상도 소리 끄고 자막 끄고 재생');
+  t.msgN(1, { event: 'onReady' }); assert.deepEqual(t.cmds(0, 1), ['mute', 'unloadModule', 'unloadModule', 'setPlaybackQuality', 'playVideo'], '대기 영상도 소리 끄고 자막 끄고 재생');
   t.msgN(1, { event: 'onStateChange', info: 1 }); t.adv(1000); t.msgN(1, info(1.2, { playerState: 1 })); t.msg(info(145)); assert.equal(t.frames[0].classList.contains('on'), true, '대기 영상이 준비되기 전에는 바꾸지 않음');
   t.adv(3700); t.msgN(1, info(13.0)); t.msg(info(148.5)); assert.equal(t.cmds(0, 1).includes('seekTo'), false, '바꾸기 3초 전(2분 29초)이 되기 전에는 대기 영상을 건드리지 않음');
   const k = t.posts.length; t.msg(info(150)); assert.equal(t.frames[0].classList.contains('on'), true, '준비됐어도 보이는 영상이 2분 32초에 닿기 전에는 그대로 둠');
