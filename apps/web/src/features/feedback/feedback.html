@@ -1,13 +1,18 @@
-<div class="nt-overlay" id="feedback-sheet" role="dialog" aria-modal="true" aria-label="건의사항 보내기" hidden>
+<div class="nt-overlay" id="feedback-sheet" role="dialog" aria-modal="true" aria-labelledby="fb-h" aria-describedby="fb-lead" hidden>
   <div class="fb-box">
-    <button type="button" class="nt-close" id="feedback-close" aria-label="닫기">×</button>
-    <div class="pt-form" role="group" aria-labelledby="fb-h">
-      <h3 id="fb-h">건의사항</h3>
-      <p class="pt-lead">사이트에 바라는 점이나 발견한 오류를 알려 주세요. <b>보내기</b>를 누르면 제작자에게 바로 전달돼요.</p>
-      <label class="pt-fl">제목<input class="pt-in" id="fb-ti" maxlength="40" placeholder="예: 다크 모드에서 글자가 잘 안 보여요" autocomplete="off"></label>
-      <fieldset class="pt-sl">
+    <div class="fb-head">
+      <h2 id="fb-h">건의사항</h2>
+      <span class="arc-en" aria-hidden="true">FEEDBACK</span>
+      <button type="button" id="feedback-close" aria-label="닫기">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+      </button>
+    </div>
+    <div class="fb-body">
+      <p id="fb-lead">사이트에 바라는 점이나 발견한 오류를 알려 주세요. <b>보내기</b>를 누르면 제작자에게 바로 전달돼요.</p>
+      <label class="fb-field">제목<input id="fb-ti" maxlength="40" placeholder="예: 다크 모드에서 글자가 잘 안 보여요" autocomplete="off"></label>
+      <fieldset>
         <legend>분류</legend>
-        <div class="pt-chips" id="fb-cat" role="group" aria-label="분류">
+        <div id="fb-cat">
           <button type="button" class="gal-chip on" data-cat="오류 제보" aria-pressed="true">오류 제보</button>
           <button type="button" class="gal-chip" data-cat="기능 제안" aria-pressed="false">기능 제안</button>
           <button type="button" class="gal-chip" data-cat="데이터 수정" aria-pressed="false">데이터 수정</button>
@@ -15,9 +20,18 @@
           <button type="button" class="gal-chip" data-cat="기타" aria-pressed="false">기타</button>
         </div>
       </fieldset>
-      <label class="pt-fl">내용 <small id="fb-cnt">0 / 300</small><textarea class="pt-ta" id="fb-ds" rows="6" maxlength="300" placeholder="언제·어디서·무엇을 겪으셨는지 적어 주시면 도움이 돼요."></textarea></label>
-      <div class="pt-bar"><span></span><span><button type="button" class="pt-lk" id="feedback-cancel">취소</button> <button type="button" class="cm-go" id="feedback-send">보내기</button></span></div>
+      <div class="fb-field">
+        <div class="fb-caption"><label for="fb-ds">내용</label><small id="fb-cnt">0 / 300</small></div>
+        <textarea id="fb-ds" aria-describedby="fb-cnt" rows="4" maxlength="300" placeholder="언제, 어디서 어떤 일이 있었는지 알려 주세요."></textarea>
+      </div>
       <p class="cm-msg" id="fb-msg" role="status"></p>
+      <div class="fb-actions">
+        <button type="button" id="feedback-cancel">취소</button>
+        <button type="button" id="feedback-send">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7Z"/></svg>
+          보내기
+        </button>
+      </div>
     </div>
   </div>
 </div>
