@@ -504,7 +504,10 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
 :root:not([data-theme=dark]) #detail-view .cycle .em-light .em-ic:not(.on):not(.lk) { background:#dde2ec; border-color:var(--arc-stroke) }
 :root:not([data-theme=dark]) #detail-view .cycle .em-light .em-ic:not(.on):not(.lk) img { opacity:.65; filter:grayscale(1) brightness(.55) }
 :root:not([data-theme=dark]) #detail-view .cycle .em-light .em-edge:not(.on),
-:root:not([data-theme=dark]) #detail-view .cycle .em-light .em-arc:not(.on) { stroke:#a9b6cc }
+:root:not([data-theme=dark]) #detail-view .cycle .em-light .em-arc:not(.on) { stroke:#bcc7da }
+/* 강화되는 사이클(굵은 선)은 또렷한 원색으로, 나머지(얇은 선)와 뚜렷이 구분되도록 — 인라인 색을 !important 로 덮어씀 */
+:root:not([data-theme=dark]) #detail-view .cycle .em-light .em-edge.on,
+:root:not([data-theme=dark]) #detail-view .cycle .em-light .em-arc.on { stroke:var(--pc) !important; filter:none }
 :root:not([data-theme=dark]) #detail-view .cycle .em-light .em-lb:not(.on) { color:var(--arc-soft) }
 :root:not([data-theme=dark]) #detail-view .cycle .em-light .em-lb.on { color:color-mix(in srgb,var(--emc) 60%,#000) }
 :root:not([data-theme=dark]) #detail-view .cycle .em-light .em-elb.dim { background:#dde2ec; border-color:var(--arc-stroke); color:var(--arc-soft) }
@@ -514,7 +517,7 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
   background:color-mix(in srgb,var(--pc) 16%,#fff) !important;
 }
 :root:not([data-theme=dark]) #detail-view .cycle .sy-list p { color:var(--arc-soft) }
-:root:not([data-theme=dark]) #detail-view .cycle .sy-list b.sy-t { color:var(--arc-focus) }
+:root:not([data-theme=dark]) #detail-view .cycle .sy-list b.sy-t { color:#0a5f73 }
 :root:not([data-theme=dark]) #site-main .archive :is(.pt-sel,.nm-zb) { background-color:var(--arc-raised); color:var(--arc-ink) }
 :root:not([data-theme=dark]) #site-main .archive :is(.cal-dow,.cal-day.sat .cal-n,.cg-grp span,.nt-cat) { color:var(--arc-focus) }
 :root:not([data-theme=dark]) #site-main .archive :is(.cal-day.sun .cal-n,.up-tg.rr) { color:var(--arc-hot) }
