@@ -18,3 +18,8 @@
 
 :root[data-theme="dark"] .cg-cap b small, :root[data-theme="dark"] .cg-cap small { color: #bcc3d3; }
 :root[data-theme="dark"] .gal-chip.zero i { color: #a9b8d6; }
+
+/* 홈 화면 "방문하기" 버튼: dark-mode-effects.css 가 테마 구분 없이 투명 배경 + 네온 테두리로 적용되어
+   라이트 모드 배경(밝은 회청색)과 글자색(--accent, 밝은 시안)의 대비가 부족해 잘 안 보였다. 라이트 모드에서만
+   원래 의도(home.css)대로 꽉 찬 배경으로 되돌려 또렷하게 보이게 한다. */
+:root:not([data-theme="dark"]) .enter { background: var(--accent); color: #04121a; border-color: var(--accent); }
