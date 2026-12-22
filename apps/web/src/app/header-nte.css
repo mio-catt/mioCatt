@@ -1,20 +1,15 @@
 /* ===== 상단 바 + 전체 메뉴 시트 =====
    사용자가 만든 디자인 시스템 아티팩트("NTE WORLD")의 Header 컴포넌트와 홈 시안(NTE_WORLD 홈 시안 · 소식 배너)의 상단 바를 옮겨요.
    - 바: 어두운 bg-000(#0e0f14) 바탕 + 바닥 3px 시안 밑줄, 두 테마 모두 같은 어두운 바탕(디자인 시스템: "배경은 언제나 다크 기준").
-   - 로고: 시안 엠블럼 "NTE"(Impact, skewX -10deg) + WORLD / FAN ARCHIVE.
+   - 로고: PC와 모바일에서 같은 원본을 사용하고 viewBox로 바깥 여백만 정리해요.
    - 가운데 메뉴 6개, 오른쪽 밝기·검색·공지 아이콘 + 둥근 시안 버튼(전체 메뉴).
    - 전체 메뉴: 흐린 어두운 막 위에 시안 시트(3px 잉크 테두리 + 6px 핑크 오프셋 그림자), 링크마다 ↗.
    예전 헤더 규칙(header.site, nav, .theme-btn …)이 여러 파일에 있어 #site-header 로 묶어 덮어써요. 글자 크기는 px(데스크톱 html 112.5% 영향 없음). */
 #site-header.nt-top { display: block; max-width: none; margin: 0; padding: 0; gap: 0; position: relative; z-index: 30;
   background: #0e0f14; color: #fff; border-bottom: 3px solid #0ee4ea; }
 #site-header .nt-inner { width: min(92%, 1220px); margin: 0 auto; height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-#site-header .nt-logo { display: flex; align-items: center; gap: 8px; color: #fff; text-decoration: none; transform: skewX(-10deg);
-  font-family: Impact, "Arial Narrow", sans-serif; font-weight: 400; text-transform: uppercase; line-height: 1; white-space: nowrap; }
-#site-header .nt-emblem { position: relative; font-style: normal; background: #0ee4ea; color: #15151a; font-size: 32px; letter-spacing: -1px; padding: 2px 6px 4px; line-height: .95; }
-#site-header .nt-emblem::after { content: ""; position: absolute; left: 0; right: 0; bottom: 3px; height: 5px;
-  background: linear-gradient(transparent 30%, #0ee4ea 30% 48%, transparent 48% 70%, #0ee4ea 70% 90%, transparent 90%); }
-#site-header .nt-word { display: grid; gap: 1px; font-size: 24px; letter-spacing: .015em; }
-#site-header .nt-word small { font: 900 6px Arial, sans-serif; letter-spacing: 1.28px; }
+#site-header .nt-logo { display: block; flex: none; width: 152px; }
+#site-header .nt-logo svg { display: block; width: 100%; height: auto; overflow: hidden; }
 #site-header .nt-nav { display: flex; align-items: center; gap: clamp(18px, 2.7vw, 42px); position: static; transform: none; visibility: visible;
   background: none; padding: 0; margin: 0; box-shadow: none; border: 0; width: auto; height: auto; flex-direction: row; }
 #site-header .nt-nav a { display: inline-block; width: auto; height: auto; padding: 4px 0; color: #fff; font-size: 15px; font-weight: 800; letter-spacing: -.035em;
@@ -52,11 +47,9 @@ body.sheet-open { overflow: hidden; }
 @keyframes ntSheetIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
 @media (max-width: 1050px) { #site-header .nt-tools { gap: 14px; } #site-header .nt-nav { gap: 16px; } #site-header .nt-nav a { font-size: 14px; } }
-/* 모바일에서는 기기별 대체 글꼴에 영향을 받지 않도록 로고를 도형으로 표시한다. */
-#site-header .nt-mobile-logo { display: none; }
 @media (max-width: 900px) {
-  #site-header .nt-nav, #site-header .nt-emblem, #site-header .nt-word { display: none; }
-  #site-header .nt-mobile-logo { display: block; width: clamp(100px, 30vw, 126px); height: auto; }
+  #site-header .nt-nav { display: none; }
+  #site-header .nt-logo { width: clamp(108px, 32vw, 132px); }
 }
 @media (max-width: 760px) {
   #site-header .nt-inner { height: 58px; width: 92%; }
