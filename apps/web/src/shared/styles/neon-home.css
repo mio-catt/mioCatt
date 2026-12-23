@@ -98,11 +98,11 @@ header.site { border-bottom: 3px solid #0ee4ea; }
 .mini:hover { transform: none; box-shadow: none; }
 .mini .art { border-radius: 14px 14px 0 0; transition: box-shadow .15s; }
 .mini:hover .art { box-shadow: 0 0 0 1px #0ee4ea, 0 10px 24px #2fe6ff40; }
-.mini-head { padding: 5px 2px 0; min-height: 0; gap: 4px; }
+.mini-head { padding: 12px 2px 0; min-height: 0; gap: 8px; }
 .mini, .nm { color: #f6f7fa; }
-.avatar { width: 20px; height: 20px; }
-.nm { font-size: .68rem; font-weight: 800; }
-.sub { color: #7cc9e8; font-weight: 700; font-size: .52rem; }
+.avatar { width: 42px; height: 42px; }
+.nm { font-size: 1.1rem; font-weight: 800; }
+.sub { color: #7cc9e8; font-weight: 700; font-size: .8rem; }
 /* 라이트 모드 목록 페이지: 밝은 바탕 위에서는 흰색/하늘색이 잘 안 보여서 한글 이름은 반전(어두운 잉크색), 영어명은 구분되는 진한 톤으로 */
 :root:not([data-theme=dark]) #list-view .nm{ color: var(--arc-ink); }
 :root:not([data-theme=dark]) #list-view .sub{ color: var(--arc-focus); }
@@ -112,9 +112,14 @@ header.site { border-bottom: 3px solid #0ee4ea; }
   transform: skewX(-10deg); border: 0; box-shadow: none; text-shadow: none; }
 @media (max-width: 760px) {
   .grid { gap: 14px 10px; }
-  .avatar { width: 16px; height: 16px; }
-  .nm { font-size: .6rem; } .sub { font-size: .46rem; }
+  .avatar { width: 26px; height: 26px; }
+  .nm { font-size: .88rem; } .sub { font-size: .66rem; }
 }
+/* 카드 눌림(확대) 효과: 복제된 카드가 .zoom-ghost 안에 들어가므로 여기서만 따로 작게, 좌우 여백은 넉넉하게 */
+.zoom-ghost .mini-head { padding: 4px 16px 0; gap: 3px; }
+.zoom-ghost .avatar { width: 10px; height: 10px; }
+.zoom-ghost .nm { font-size: .4rem; }
+.zoom-ghost .sub { font-size: .3rem; }
 
 /* 픽업 일정 패널: 디자인 시스템의 패널(line-300 외곽선 + 0 4px 0 하드 섀도) */
 .pickup { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px 10px;
