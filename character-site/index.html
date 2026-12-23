@@ -10937,6 +10937,9 @@ window.NTE_MAP = {
   // 코드에 있어도 안전하고(받는 이메일은 Web3Forms 쪽 설정에만 있어서 이 코드에는 전혀 나오지 않아요), 누가 보내든
   // 받는 주소는 Web3Forms 대시보드에 설정해 둔 이메일 하나로만 가요.
   var ACCESS_KEY = '00affc36-0864-4a50-aa24-9438f01b4270';
+  // 백업 저장: Web3Forms 가 스팸으로 조용히 거르는 경우(2026-12-23~)를 대비해, 같은 내용을 중계 Worker 에도
+  // 동시에 보내 둬요(실패해도 화면엔 영향 없음 — Web3Forms 결과만으로 성공/실패를 판단해요). 댓글 시스템과 같은 주소.
+  var CM_API = 'https://nte-comments.sinjehin.workers.dev';
   var sheet = document.getElementById('feedback-sheet'), openBtn = document.getElementById('feedback-open');
   if (!sheet || !openBtn) return;
   var closeBtn = document.getElementById('feedback-close'), cancelBtn = document.getElementById('feedback-cancel');
@@ -11018,6 +11021,15 @@ window.NTE_MAP = {
     if (!ti) { setMsg('제목을 입력해 주세요.'); tiInput.focus(); return; }
     if (!ds) { setMsg('내용을 입력해 주세요.'); dsInput.focus(); return; }
     setSending(true);
+    if (CM_API) {
+      try {
+        fetch(CM_API + '/feedback', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ti: ti, cat: cat, ds: ds })
+        }).catch(function () {});
+      } catch (e) {}
+    }
     fetch('https://api.web3forms.com/submit', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
