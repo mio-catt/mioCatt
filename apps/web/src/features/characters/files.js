@@ -8,10 +8,6 @@
     var st = flGet(c.id), out = '<h3>파일</h3><div class="media-body"><div class="bd-cards">' +
       '<button type="button" class="bd-card' + (st.tab === 'profile' ? ' on' : '') + '" data-bd="profile"><span class="sk-ic">' + FLI.profile + '</span>프로필 정보</button>' +
       '<button type="button" class="bd-card' + (st.tab === 'voice' ? ' on' : '') + '" data-bd="voice"><span class="sk-ic">' + FLI.voice + '</span>음성 기록</button></div>';
-    if (c.infoSource && safeUrl(c.infoSource)) {
-      out += '<p class="file-ref">' + (st.tab === 'profile' ? '프로필 요약' : '한국어 음성 · 항목을 누르면 재생됩니다') +
-        ' · <a href="' + esc(safeUrl(c.infoSource)) + '" target="_blank" rel="noopener noreferrer">에버니스 원문 ↗</a></p>';
-    }
     if (st.tab === 'profile') {
       var pi = Array.isArray(c.profileInfo) ? c.profileInfo : [], li = '', pn = 0;
       var paras = function (t) { return '<p style="white-space:pre-line">' + esc(String(t || '').trim()) + '</p>'; };

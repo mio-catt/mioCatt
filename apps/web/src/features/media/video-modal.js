@@ -1,5 +1,5 @@
   function mediaUpdate(c) {
-    synUpdate(c); elemapUpdate(c); gearUpdate(c); skUpdate(c); fileUpdate(c); bondUpdate(c); matsUpdate(c); cmUpdate(c); ptsumUpdate(c);
+    synUpdate(c); elemapUpdate(c); gearUpdate(c); infoSrcUpdate(c); skUpdate(c); fileUpdate(c); bondUpdate(c); matsUpdate(c); cmUpdate(c); ptsumUpdate(c);
     $('awaken').hidden = !c; $('awaken').innerHTML = c ? awakenHtml(c) : ''; if (c) awSync();
     $('media').hidden = !c; $('media').innerHTML = c ? mediaHtml(c) : '';
     $('skins').hidden = !c; $('skins').innerHTML = c ? skinsHtml(c) : '';

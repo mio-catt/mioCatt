@@ -583,8 +583,6 @@ button.sk-cl:focus-visible { outline: 2px solid #1f8fb0; outline-offset: 2px; }
 :root:not([data-theme=dark]) #sk-tip { background: #c7d4e0; border-color: #0c5061; color: #112039; }
 .sk-base-level { display: flex; align-items: center; gap: 12px; padding: 12px; font-weight: 800; }
 .sk-base-level input { min-width: 0; flex: 1; accent-color: var(--arc-focus); }
-#filebox .file-ref { font-size: .87rem; margin: 12px 0; color: var(--arc-soft); }
-#filebox .file-ref a { color: var(--arc-focus); font-weight: 750; }
 #skillbox .sk-cr b { max-width: 65%; overflow-wrap: anywhere; }
 @media (max-width: 500px) {
   #skillbox .sk-cr { flex-wrap: wrap; gap: 4px 10px; }
@@ -640,15 +638,15 @@ button.sk-cl:focus-visible { outline: 2px solid #1f8fb0; outline-offset: 2px; }
   #elemap { display: flex; flex-direction: column; }
   #elemap > :last-child { flex: 1; }
   #infobox { order: 1; } #elemap { order: 2; } #mats { order: 3; grid-column: 1 / -1; } #ptsum { order: 3; grid-column: 1 / -1; } #media { order: 4; } #skins { order: 5; }
-  #arkbox { order: 6; } #consolebox { order: 7; }
-  #awaken { order: 8; grid-column: 1 / -1; }
-  #skillbox { order: 9; grid-column: 1 / -1; }
+  #arkbox { order: 6; } #consolebox { order: 7; } #infosrc { order: 8; }
+  #awaken { order: 9; grid-column: 1 / -1; }
+  #skillbox { order: 10; grid-column: 1 / -1; }
   /* 스킬: 내부 분류(전투·도시·패시브·특성)를 2열로 나란히 */
   #skillbox .media-body { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; align-items: start; }
   #skillbox .sk-col { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
   #skillbox .sk-group + .sk-group { margin-top: 0; }
-  #synbox { order: 10; grid-column: 1 / -1; }
-  #filebox { order: 11; } #bond { order: 12; } #cmtbox { order: 13; grid-column: 1 / -1; }
+  #synbox { order: 11; grid-column: 1 / -1; }
+  #filebox { order: 12; } #bond { order: 13; } #cmtbox { order: 14; grid-column: 1 / -1; }
   /* 각성: 아무것도 누르지 않았을 땐 가로를 꽉 채우되 양쪽 여백을 둡니다 */
   .awaken .media-body:not(:has(.aw-panel:not([hidden]))) .aw-stage { max-width: none; width: calc(100% - 72px); }
   /* 각성: 활성화하면 효과 패널(각성 효과·공명 효과 탭)이 이미지 오른쪽에 나란히 표시됩니다 */
@@ -743,6 +741,10 @@ button.sk-cl:focus-visible { outline: 2px solid #1f8fb0; outline-offset: 2px; }
 .syn-plus { flex: none; font-size: 1.35rem; font-weight: 900; line-height: 1; color: #e0991f; }
 :root[data-theme="dark"] .fx-ln dt { background: #3a4156; color: #e8ecf5; }
 :root[data-theme="dark"] .fx-ln dd { color: #d6dbe7; }
+/* 자료 홈페이지(에버니스: 캐릭터별 상세 자료가 있는 외부 사이트) */
+#infosrc .is-desc { margin: 0 0 12px; font-size: .9rem; line-height: 1.6; color: var(--arc-soft); }
+#infosrc .is-link { color: var(--arc-focus); font-weight: 750; font-size: .92rem; text-decoration: none; }
+#infosrc .is-link:hover { text-decoration: underline; }
 /* 속성 도표 */
 .em-map { position: relative; width: 100%; max-width: 340px; aspect-ratio: 1 / 1.02; margin: 10px auto; border-radius: 18px; background: #2a2b30 repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 14px, transparent 14px 28px); }
 .em-ic { z-index: 2; position: absolute; width: 18%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; background: #2b2d33; border: 3px solid #6b7080; display: grid; place-items: center; filter: grayscale(1) brightness(.62); }
@@ -3674,6 +3676,7 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
         <section class="media gear" id="arkbox" aria-label="아크" hidden></section>
         <section class="media gear" id="consolebox" aria-label="콘솔" hidden></section>
       </div>
+      <section class="media" id="infosrc" aria-label="자료 홈페이지" hidden></section>
       <section class="media mats" id="mats" aria-label="육성 재료" hidden></section>
       <section class="media ptsum" id="ptsum" aria-label="추천 조합" hidden></section>
       <section class="media" id="media" aria-label="영상 모음" hidden></section>
@@ -5524,10 +5527,6 @@ function statIcHtml(label) {
     var st = flGet(c.id), out = '<h3>파일</h3><div class="media-body"><div class="bd-cards">' +
       '<button type="button" class="bd-card' + (st.tab === 'profile' ? ' on' : '') + '" data-bd="profile"><span class="sk-ic">' + FLI.profile + '</span>프로필 정보</button>' +
       '<button type="button" class="bd-card' + (st.tab === 'voice' ? ' on' : '') + '" data-bd="voice"><span class="sk-ic">' + FLI.voice + '</span>음성 기록</button></div>';
-    if (c.infoSource && safeUrl(c.infoSource)) {
-      out += '<p class="file-ref">' + (st.tab === 'profile' ? '프로필 요약' : '한국어 음성 · 항목을 누르면 재생됩니다') +
-        ' · <a href="' + esc(safeUrl(c.infoSource)) + '" target="_blank" rel="noopener noreferrer">에버니스 원문 ↗</a></p>';
-    }
     if (st.tab === 'profile') {
       var pi = Array.isArray(c.profileInfo) ? c.profileInfo : [], li = '', pn = 0;
       var paras = function (t) { return '<p style="white-space:pre-line">' + esc(String(t || '').trim()) + '</p>'; };
@@ -8200,8 +8199,19 @@ function statIcHtml(label) {
       (rows ? '<ul class="sy-list">' + rows + '</ul>' : '<p class="sy-note">이 캐릭터가 있어야만 가능한 시너지는 아직 공개되지 않았어요.</p>') + '</div>';
   }
   function synUpdate(c) { $('synbox').hidden = true; $('synbox').innerHTML = ''; }
+  // ── 캐릭터 상세 · 자료 홈페이지(에버니스: 레벨별 기본 능력치·스킬 계수 등 상세 자료가 있는 외부 사이트) ──
+  // 콘솔 영역 바로 아래, 별도 영역으로 표시해요. c.infoSource 가 있는 캐릭터에서만 보여요(아직은 일부 캐릭터만 있어요).
+  function infoSrcUpdate(c) {
+    var b = $('infosrc'); if (!b) return;
+    var url = c && safeUrl(c.infoSource);
+    b.hidden = !url;
+    if (!url) { b.innerHTML = ''; return; }
+    b.innerHTML = '<h3>자료 홈페이지</h3><div class="media-body">' +
+      '<p class="is-desc">레벨별 기본 능력치, 스킬 계수 등 더 자세한 자료는 에버니스에서 확인할 수 있어요.</p>' +
+      '<a class="is-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">에버니스에서 보기 ↗</a></div>';
+  }
   function mediaUpdate(c) {
-    synUpdate(c); elemapUpdate(c); gearUpdate(c); skUpdate(c); fileUpdate(c); bondUpdate(c); matsUpdate(c); cmUpdate(c); ptsumUpdate(c);
+    synUpdate(c); elemapUpdate(c); gearUpdate(c); infoSrcUpdate(c); skUpdate(c); fileUpdate(c); bondUpdate(c); matsUpdate(c); cmUpdate(c); ptsumUpdate(c);
     $('awaken').hidden = !c; $('awaken').innerHTML = c ? awakenHtml(c) : ''; if (c) awSync();
     $('media').hidden = !c; $('media').innerHTML = c ? mediaHtml(c) : '';
     $('skins').hidden = !c; $('skins').innerHTML = c ? skinsHtml(c) : '';
@@ -10723,7 +10733,7 @@ window.NTE_MAP = {
   })();
   // Keep the original panels mounted so that the character's level controls and forms survive view changes.
   var bSections = [
-    ['infobox','프로필'], ['elemap','에스퍼 사이클'], ['arkbox','아크'], ['consolebox','콘솔'],
+    ['infobox','프로필'], ['elemap','에스퍼 사이클'], ['arkbox','아크'], ['consolebox','콘솔'], ['infosrc','자료'],
     ['mats','육성 재료'], ['ptsum','추천 조합'], ['media','영상'], ['skins','스킨'],
     ['awaken','각성'], ['skillbox','스킬'], ['filebox','파일·음성'], ['bond','인연'], ['cmtbox','코멘트']
   ];

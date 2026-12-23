@@ -1,6 +1,6 @@
   // Keep the original panels mounted so that the character's level controls and forms survive view changes.
   var bSections = [
-    ['infobox','프로필'], ['elemap','에스퍼 사이클'], ['arkbox','아크'], ['consolebox','콘솔'],
+    ['infobox','프로필'], ['elemap','에스퍼 사이클'], ['arkbox','아크'], ['consolebox','콘솔'], ['infosrc','자료'],
     ['mats','육성 재료'], ['ptsum','추천 조합'], ['media','영상'], ['skins','스킨'],
     ['awaken','각성'], ['skillbox','스킬'], ['filebox','파일·음성'], ['bond','인연'], ['cmtbox','코멘트']
   ];
