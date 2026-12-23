@@ -65,7 +65,13 @@ if (check) {
     // --compact-artifact: 큰 지도 SVG 를 base64 로 한 번 더 감싸지 않고 글자 그대로 넣어요(그림은 그대로, 약 2.3MB 가벼워짐).
     // 기본으로는 끄고 있어요: 글자로 넣으면 SVG 안의 타일 그림 주소 1400여 개가 겉으로 드러나서, 아티팩트 게시 때 "data: 주소가 너무 많아 조직 밖 사람은 못 연다"는 경고가 떠요.
     const art = process.argv.includes('--compact-artifact') ? compactSvgUris(single) : { html: single, count: 0, saved: 0 };
-    mkdirSync(dirname(so), { recursive: true }); writeFileSync(so, art.html);
-    console.log('만듦: ' + manifest.singleOutput + ' (아티팩트용 한 파일, ' + art.html.length + '자' + (art.count ? ', 지도 SVG ' + art.count + '개를 글자로 넣어 ' + art.saved + '자 줄임' : '') + ')');
+    // 실시간 새로고침(src/features/live-reload)용 빌드 버전표: 아티팩트용 한 파일에만 심어요(저장소에 올라가는 character-site/index.html 은
+    // --check 때마다 그대로여야 해서 시각이 매번 바뀌는 값을 넣을 수 없어요 — 거긴 __BUILD_REV__ 자리표시자가 그대로 남고, window.claude 가 없어 상관없어요).
+    const buildRev = String(Date.now());
+    const marked = art.html.split('__BUILD_REV__');
+    if (marked.length !== 2) throw new Error('빌드 버전 자리표시자(__BUILD_REV__)를 아티팩트 한 파일에서 정확히 1개 찾아야 해요(실제로 ' + (marked.length - 1) + '개).');
+    const artHtml = marked.join(buildRev);
+    mkdirSync(dirname(so), { recursive: true }); writeFileSync(so, artHtml);
+    console.log('만듦: ' + manifest.singleOutput + ' (아티팩트용 한 파일, ' + artHtml.length + '자' + (art.count ? ', 지도 SVG ' + art.count + '개를 글자로 넣어 ' + art.saved + '자 줄임' : '') + ', 빌드 버전 ' + buildRev + ')');
   }
 }
