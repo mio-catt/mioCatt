@@ -567,6 +567,29 @@ body.vm-open { overflow: hidden; }
 
 button.sk-cl { appearance: none; -webkit-appearance: none; width: 100%; margin: 0; border: 0; border-left: 3px solid transparent; background: none; color: inherit; font: inherit; text-align: left; }
 button.sk-cl:focus-visible { outline: 2px solid #1f8fb0; outline-offset: 2px; }
+
+.sk-term {
+  border: 0; padding: 0; background: transparent; color: var(--arc-focus);
+  font: inherit; font-weight: 800; text-decoration: underline dotted; text-underline-offset: 4px;
+  cursor: help; word-break: keep-all;
+}
+.sk-term:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+#sk-tip:not([hidden]) {
+  position: fixed; z-index: 1200; pointer-events: none; width: min(320px, calc(100vw - 24px));
+  padding: 12px 15px; background: #121726; color: #eff3ff; border: 1px solid #82e3ea;
+  box-shadow: 0 5px 18px #0005; border-radius: 11px;
+  font-size: 14px; line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere;
+}
+:root:not([data-theme=dark]) #sk-tip { background: #c7d4e0; border-color: #0c5061; color: #112039; }
+.sk-base-level { display: flex; align-items: center; gap: 12px; padding: 12px; font-weight: 800; }
+.sk-base-level input { min-width: 0; flex: 1; accent-color: var(--arc-focus); }
+#filebox .file-ref { font-size: .87rem; margin: 12px 0; color: var(--arc-soft); }
+#filebox .file-ref a { color: var(--arc-focus); font-weight: 750; }
+#skillbox .sk-cr b { max-width: 65%; overflow-wrap: anywhere; }
+@media (max-width: 500px) {
+  #skillbox .sk-cr { flex-wrap: wrap; gap: 4px 10px; }
+  #skillbox .sk-cr b { margin-left: auto; max-width: 100%; }
+}
 /* 인연 대사 */
 .bd-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .bd-card { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid #cdd1d9; background: #f4f5f8; color: #292d36; font: inherit; font-weight: 700; cursor: pointer; text-align: left; }
@@ -5141,7 +5164,7 @@ function statIcHtml(label) {
   // 각성 데이터 항목: awakenImage = '이미지 주소', awakenAnim = '6돌 영상 주소' (감정사는 { male, female }), resonance1 / resonance2 = 공명 효과 설명
   // 자물쇠 6개를 눌러 해금합니다: 3개 해금 → 첫 번째 공명 효과, 6개 모두 해금 → 두 번째 공명 효과 (해금 상태는 이 화면에서만 유지)
   var LOCK = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z"/></svg>';
-  var awState = {}, awEffects = [], awRes = [], awTimer = null, awVariant = {};
+  var awTips, awState = {}, awEffects = [], awRes = [], awTimer = null, awVariant = {};
   // 각성 데이터 항목(모두 선택): awakenImage = 일러스트 주소,
   //   awakenEffects = [ '1번 아이콘 효과 설명' 또는 { title: '효과 이름', text: '설명' }, ... 최대 6개 ] (3×2 아이콘 순서),
   //   resonance1 / resonance2 = 첫 번째 / 두 번째 공명 효과 설명
@@ -5169,6 +5192,7 @@ function statIcHtml(label) {
     var animAttrs = isZero && c.awakenAnim && typeof c.awakenAnim === 'object' ?
       ' data-src-male="' + esc(safeUrl(c.awakenAnim.male)) + '" data-src-female="' + esc(safeUrl(c.awakenAnim.female)) + '"' :
       ' data-sources="' + esc(anims.join('|')) + '"';
+    awTips = c.skillTips;
     awEffects = Array.isArray(c.awakenEffects) ? c.awakenEffects : [];
     awRes = [c.resonance1, c.resonance2];
     awIcons = (Array.isArray(c.awakenIcons) ? c.awakenIcons : []).slice(0, 6);
@@ -5216,7 +5240,7 @@ function statIcHtml(label) {
       h += '<div class="aw-pbody">';
       for (j = 0; j < 2; j++) {
         var open = n >= need[j], rr = String(awRes[j] || ''), k = rr.indexOf(' — '), rn = k > 0 ? rr.slice(0, k) : (j ? '두 번째 공명 효과' : '첫 번째 공명 효과'), rt = k > 0 ? rr.slice(k + 3) : rr;
-        h += '<div class="aw-r' + (open ? '' : ' lock') + '"><span class="aw-rn' + (safeUrl(awIcons[6 + j]) ? ' img' : '') + '">' + (safeUrl(awIcons[6 + j]) ? awIco(6 + j) : (j + 1)) + '</span><div><b>' + esc(rn) + '<small class="aw-need">' + (open ? '활성화' : need[j] + '단계 활성화 시 (' + n + ' / ' + need[j] + ')') + '</small></b><p>' + (rt ? esc(rt) : '아직 공개되지 않았어요.') + '</p></div></div>';
+        h += '<div class="aw-r' + (open ? '' : ' lock') + '"><span class="aw-rn' + (safeUrl(awIcons[6 + j]) ? ' img' : '') + '">' + (safeUrl(awIcons[6 + j]) ? awIco(6 + j) : (j + 1)) + '</span><div><b>' + esc(rn) + '<small class="aw-need">' + (open ? '활성화' : need[j] + '단계 활성화 시 (' + n + ' / ' + need[j] + ')') + '</small></b><p>' + (rt ? skExplain(rt, awTips) : '아직 공개되지 않았어요.') + '</p></div></div>';
       }
       return h + '</div>';
     }
@@ -5228,7 +5252,7 @@ function statIcHtml(label) {
     h += '</div><p class="aw-note">활성화 후 다른 효과로 자유롭게 변경할 수 있어요</p>';
     if (c !== null) {
       var e = awEff(c);
-      h += '<div class="aw-detail"><h5><span class="aw-ei">' + awIco(c) + '</span>' + esc(e.t) + (cur === c ? '<em class="aw-curtag">현재</em>' : '') + '</h5><p>' + (e.x ? esc(e.x) : '아직 공개되지 않았어요.') + '</p></div>';
+      h += '<div class="aw-detail"><h5><span class="aw-ei">' + awIco(c) + '</span>' + esc(e.t) + (cur === c ? '<em class="aw-curtag">현재</em>' : '') + '</h5><p>' + (e.x ? skExplain(e.x, awTips) : '아직 공개되지 않았어요.') + '</p></div>';
     } else h += '<div class="aw-detail"><p class="aw-none">효과를 선택해 주세요.</p></div>';
     var label = !on ? '활성화' : (c === cur ? '해제' : (ic.indexOf(c) >= 0 ? '교체' : '변경'));
     h += '<button type="button" class="aw-act' + (label === '변경' || label === '교체' ? ' pink' : '') + '" data-act="1"' + (c === null ? ' disabled' : '') + '>' + label + '</button></div>';
@@ -5350,8 +5374,60 @@ function statIcHtml(label) {
   var skState = {}, skLast = '', skOpen = {};
   function skBonus(id) { return awN(awGet(id)) >= 3 ? 1 : 0; } // 공명 효과 1(각성 3개) → 전투·서포트 스킬 +1레벨, 최대 11
   function skGet(id) { return skState[id] || (skState[id] = {}); }
-  function skFmt(t) {
-    var K = function (x) { return esc(x).replace(/「([^」]+)」/g, '<span class="sk-kw">「$1」</span>'); };
+  // 용어가 등록된 캐릭터만 도움말을 표시한다.
+  function skExplain(text, tips, highlight) {
+    if (!tips && !highlight) return esc(text);
+    return esc(text).replace(/「([^」]+)」/g, function (label, name) {
+      if (tips && Object.prototype.hasOwnProperty.call(tips, name)) {
+        return '<button type="button" class="sk-term" data-tip="' + esc(tips[name]) + '">' + label + '</button>';
+      }
+      return highlight ? '<span class="sk-kw">' + label + '</span>' : label;
+    });
+  }
+  (function () {
+    var tip = document.createElement('div'), active;
+    tip.id = 'sk-tip';
+    tip.setAttribute('role', 'tooltip');
+    tip.hidden = true;
+    document.body.appendChild(tip);
+    function hide() {
+      if (!active) return;
+      active.removeAttribute('aria-describedby');
+      active = null;
+      tip.hidden = true;
+    }
+    function show(el) {
+      if (el === active) return;
+      hide();
+      active = el;
+      tip.textContent = el.getAttribute('data-tip');
+      tip.hidden = false;
+      el.setAttribute('aria-describedby', tip.id);
+      var rect = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+      tip.style.left = Math.max(12, Math.min(document.documentElement.clientWidth - w - 12, rect.left + (rect.width - w) / 2)) + 'px';
+      tip.style.top = Math.max(8, rect.bottom + h + 18 <= innerHeight ? rect.bottom + 8 : rect.top - h - 8) + 'px';
+    }
+    document.addEventListener('pointerover', function (e) {
+      if (e.pointerType === 'mouse' && e.target.matches('.sk-term')) show(e.target);
+    });
+    document.addEventListener('pointerout', function (e) {
+      if (e.pointerType === 'mouse' && active === e.target && e.target !== document.activeElement) hide();
+    });
+    document.addEventListener('focusin', function (e) {
+      if (e.target.matches('.sk-term')) show(e.target);
+      else hide();
+    });
+    document.addEventListener('click', function (e) {
+      if (e.target.matches('.sk-term')) show(e.target);
+      else hide();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+    document.addEventListener('scroll', hide, true);
+    window.addEventListener('resize', hide);
+    window.addEventListener('hashchange', hide);
+  })();
+  function skFmt(t, tips) {
+    var K = function (x) { return skExplain(x, tips, true); };
     return String(t).split(/\n{2,}/).map(function (blk, bi) {
       var ls = blk.split('\n').filter(function (x) { return x.trim(); });
       if (!ls.length) return '';
@@ -5376,8 +5452,8 @@ function statIcHtml(label) {
         if ((key === 'support2' || key === 'support3' || key === 'city2') && !(d.name || d.text || (d.vals && d.vals.length))) return; // 없는 슬롯은 숨김
         var isCity = key === 'city' || key === 'city2';
         var bn = isCity ? 0 : skBonus(c.id), cur = Math.min(max, Math.max(1, lv[key] || +d.def || 1)), eff = cur + bn, vals = Array.isArray(d.vals) ? d.vals : [];
-        var coefH = Array.isArray(d.coef) && d.coef.length ? '<div class="sk-coef"><h6>스킬 수치 · Lv.' + eff + '</h6>' + d.coef.map(function (r) { var a = r && r[1] || [], v = a[Math.min(eff, a.length) - 1]; return '<div class="sk-cr"><span>' + esc(String(r[0])) + '</span><b>' + esc(v == null ? '' : v) + '</b></div>'; }).join('') + '</div>' : '';
-        var txt = d.text ? skFmt(d.text).replace(/\{(\d+)\}/g, function (m, n) { var v = skVal(vals[+n - 1], eff); return v === '' ? m : '<b class="sk-v">' + esc(v) + '</b>'; }) : '';
+        var coefH = Array.isArray(d.coef) && d.coef.length ? '<div class="sk-coef"><h6>스킬 수치 · Lv.' + eff + '</h6>' + d.coef.map(function (r) { var a = r && r[1] || [], v = a[Math.min(eff, a.length) - 1]; return '<div class="sk-cr"><span>' + skExplain(String(r[0]), c.skillTips) + '</span><b>' + esc(v == null ? '' : v) + '</b></div>'; }).join('') + '</div>' : '';
+        var txt = d.text ? skFmt(d.text, c.skillTips).replace(/\{(\d+)\}/g, function (m, n) { var v = skVal(vals[+n - 1], eff); return v === '' ? m : '<b class="sk-v">' + esc(v) + '</b>'; }) : '';
         var cityL = isCity && vals[0] && Array.isArray(vals[0]) ? '<div class="sk-cl-list">' + vals[0].map(function (t, i) { return { t: t, l: i + 1 }; }).filter(function (x) { return String(x.t).trim(); }).map(function (x) { return '<button type="button" class="sk-cl ' + (x.l <= cur ? 'on' : 'off') + '" data-cl="' + x.l + '" aria-pressed="' + (x.l === cur) + '"><b>Lv.' + x.l + '</b><span>' + esc(x.t) + '</span></button>'; }).join('') + '</div>' : '';
         var dk = c.id + ':' + key, open = !!skOpen[dk];
         var body = cityL || (coefH + (txt ? '<button type="button" class="sk-det-btn' + (open ? ' on' : '') + '" data-det="' + dk + '" aria-expanded="' + open + '">' + (open ? '상세 설명 접기' : '상세 설명 보기') + '</button>' + (open ? '<div class="sk-det">' + txt + (d.flavor ? '<p class="sk-flv">' + esc(d.flavor) + '</p>' : '') + '</div>' : '') : (coefH ? '' : '<div class="none">아직 공개되지 않았어요.</div>')));
@@ -5391,13 +5467,33 @@ function statIcHtml(label) {
       if (rows) { var gi = g.t === '서포트' ? 2 : g.t === '도시 스킬' ? 4 : 1; var gh = '<div class="sk-group" style="order:' + gi + '"><h4>' + g["t"] + '</h4>' + rows + '</div>'; if (g.t === '서포트' || g.t === '도시 스킬') colR += gh; else colL += gh; }
     });
     var ps = Array.isArray(c.passives) ? c.passives : [];
-    var detRow = function (dk, nm, sub, tx, ik, fl) { return '<div class="sk-row"><div class="sk-top"><span class="sk-ic">' + (ik && safeUrl(ski[ik]) ? skIco(ik) : SKI.support) + '</span><div class="sk-nm"><b>' + esc(nm) + '</b><em>' + sub + '</em></div></div>' + (tx ? '<div class="sk-tx"><div class="sk-det always">' + skFmt(tx) + (fl ? '<p class="sk-flv">' + esc(fl) + '</p>' : '') + '</div></div>' : '') + '</div>'; };
+    var detRow = function (dk, nm, sub, tx, ik, fl) { return '<div class="sk-row"><div class="sk-top"><span class="sk-ic">' + (ik && safeUrl(ski[ik]) ? skIco(ik) : SKI.support) + '</span><div class="sk-nm"><b>' + esc(nm) + '</b><em>' + sub + '</em></div></div>' + (tx ? '<div class="sk-tx"><div class="sk-det always">' + skFmt(tx, c.skillTips) + (fl ? '<p class="sk-flv">' + esc(fl) + '</p>' : '') + '</div></div>' : '') + '</div>'; };
     if (ps.length) { var pg = '<div class="sk-group" style="order:3"><h4>패시브</h4>'; ps.forEach(function (p, i) { if (!p) return; pg += detRow(c.id + ':ps' + i, p.name || '패시브', '패시브 스킬', p.text, 'ps' + i, p.flavor); }); colR += pg + '</div>'; }
     var tr = c.trait, tn = '', tt = '';
     if (typeof tr === 'string') tt = tr.trim(); else if (tr && typeof tr === 'object') { tn = String(tr.name || '').trim(); tt = String(tr.text || '').trim(); }
     if (tn || tt) colL += '<div class="sk-group" style="order:5"><h4>캐릭터 특성</h4>' + detRow(c.id + ':trait', tn || '캐릭터 특성', '특성', tt, 'trait', (tr && typeof tr === 'object' ? tr.flavor : '') || c.traitFlavor) + '</div>';
+    if (Array.isArray(c.baseStats)) {
+      var level = lv.baseLevel || 80;
+      colR += '<div class="sk-group" style="order:6"><h4>기본 능력치</h4><div class="sk-coef">' +
+        '<label class="sk-base-level">레벨 <input type="range" min="1" max="80" value="' + level + '" aria-label="기본 능력치 레벨"><output>Lv.' + level + '</output></label>' +
+        c.baseStats.map(function (r) {
+          return '<div class="sk-cr"><span>' + esc(r[0]) + '</span><b>' + esc(String(r[1][level - 1])) + (r[0].indexOf('치명') === 0 ? '%' : '') + '</b></div>';
+        }).join('') + '</div></div>';
+    }
     return '<h3>스킬</h3><div class="media-body"><div class="sk-col">' + colL + '</div><div class="sk-col">' + colR + '</div></div>';
   }
+  $('skillbox').addEventListener('input', function (e) {
+    if (!e.target.matches('.sk-base-level input')) return;
+    var id = awCur(), c = store.find(function (item) { return item.id === id; });
+    if (!c || !c.baseStats) return;
+    var box = e.target.closest('.sk-coef'), level = Number(e.target.value);
+    skGet(id).baseLevel = level;
+    box.querySelector('output').textContent = 'Lv.' + level;
+    box.querySelectorAll('.sk-cr b').forEach(function (el, i) {
+      var r = c.baseStats[i];
+      el.textContent = r[1][level - 1] + (r[0].indexOf('치명') === 0 ? '%' : '');
+    });
+  });
   function skUpdate(c) { $('skillbox').hidden = !c; $('skillbox').innerHTML = c ? skillsHtml(c) : ''; }
   $('skillbox').addEventListener('click', function (e) {
     var dt = e.target.closest && e.target.closest('[data-det]');
@@ -5421,6 +5517,10 @@ function statIcHtml(label) {
     var st = flGet(c.id), out = '<h3>파일</h3><div class="media-body"><div class="bd-cards">' +
       '<button type="button" class="bd-card' + (st.tab === 'profile' ? ' on' : '') + '" data-bd="profile"><span class="sk-ic">' + FLI.profile + '</span>프로필 정보</button>' +
       '<button type="button" class="bd-card' + (st.tab === 'voice' ? ' on' : '') + '" data-bd="voice"><span class="sk-ic">' + FLI.voice + '</span>음성 기록</button></div>';
+    if (c.infoSource && safeUrl(c.infoSource)) {
+      out += '<p class="file-ref">' + (st.tab === 'profile' ? '프로필 요약' : '한국어 음성 · 항목을 누르면 재생됩니다') +
+        ' · <a href="' + esc(safeUrl(c.infoSource)) + '" target="_blank" rel="noopener noreferrer">에버니스 원문 ↗</a></p>';
+    }
     if (st.tab === 'profile') {
       var pi = Array.isArray(c.profileInfo) ? c.profileInfo : [], li = '', pn = 0;
       var paras = function (t) { return '<p style="white-space:pre-line">' + esc(String(t || '').trim()) + '</p>'; };
@@ -5437,7 +5537,7 @@ function statIcHtml(label) {
       out += '<div class="bd-tabs" role="tablist"><button type="button" data-bdv="daily" class="' + (st.vt === 'daily' ? 'on' : '') + '">일상</button><button type="button" data-bdv="battle" class="' + (st.vt === 'battle' ? 'on' : '') + '">전투</button></div>';
       if (arr.length) {
         out += '<ul class="bd-list">' + arr.map(function (l, i) {
-          return '<li style="padding:0;border:0;background:none"><button type="button" class="bd-line' + (st.sel === i ? ' on' : '') + '" data-bdl="' + i + '"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>' + esc((l && l.title) || '대사 ' + (i + 1)) + '</button>' + (st.err === i ? '<p class="bd-none" role="alert">음성을 재생하지 못했어요. 다시 눌러 보세요.</p>' : '') + (st.sel === i && l && l.text ? '<div class="bd-say" style="margin-top:6px"><p>' + esc(l.text) + '</p></div>' : '') + '</li>';
+          return '<li style="padding:0;border:0;background:none"><button type="button" class="bd-line' + (st.sel === i ? ' on' : '') + '" data-bdl="' + i + '"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>' + esc((l && l.title) || '대사 ' + (i + 1)) + '</button>' + (st.err === i ? '<p class="bd-none" role="alert">음성을 재생하지 못했어요. 다시 눌러 보세요.</p>' : '') + (st.sel === i && l && l.text ? '<div class="bd-say" style="margin-top:6px"><p>' + (l.audio && c.infoSource ? '내용 요약 · ' : '') + esc(l.text) + '</p></div>' : '') + '</li>';
         }).join('') + '</ul>';
       } else out += '<p class="bd-none">아직 공개되지 않았어요.</p>';
       var cv = (c.voiceKr || '').trim();

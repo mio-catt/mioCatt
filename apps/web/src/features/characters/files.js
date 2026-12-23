@@ -8,6 +8,10 @@
     var st = flGet(c.id), out = '<h3>파일</h3><div class="media-body"><div class="bd-cards">' +
       '<button type="button" class="bd-card' + (st.tab === 'profile' ? ' on' : '') + '" data-bd="profile"><span class="sk-ic">' + FLI.profile + '</span>프로필 정보</button>' +
       '<button type="button" class="bd-card' + (st.tab === 'voice' ? ' on' : '') + '" data-bd="voice"><span class="sk-ic">' + FLI.voice + '</span>음성 기록</button></div>';
+    if (c.infoSource && safeUrl(c.infoSource)) {
+      out += '<p class="file-ref">' + (st.tab === 'profile' ? '프로필 요약' : '한국어 음성 · 항목을 누르면 재생됩니다') +
+        ' · <a href="' + esc(safeUrl(c.infoSource)) + '" target="_blank" rel="noopener noreferrer">에버니스 원문 ↗</a></p>';
+    }
     if (st.tab === 'profile') {
       var pi = Array.isArray(c.profileInfo) ? c.profileInfo : [], li = '', pn = 0;
       var paras = function (t) { return '<p style="white-space:pre-line">' + esc(String(t || '').trim()) + '</p>'; };
@@ -24,7 +28,7 @@
       out += '<div class="bd-tabs" role="tablist"><button type="button" data-bdv="daily" class="' + (st.vt === 'daily' ? 'on' : '') + '">일상</button><button type="button" data-bdv="battle" class="' + (st.vt === 'battle' ? 'on' : '') + '">전투</button></div>';
       if (arr.length) {
         out += '<ul class="bd-list">' + arr.map(function (l, i) {
-          return '<li style="padding:0;border:0;background:none"><button type="button" class="bd-line' + (st.sel === i ? ' on' : '') + '" data-bdl="' + i + '"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>' + esc((l && l.title) || '대사 ' + (i + 1)) + '</button>' + (st.err === i ? '<p class="bd-none" role="alert">음성을 재생하지 못했어요. 다시 눌러 보세요.</p>' : '') + (st.sel === i && l && l.text ? '<div class="bd-say" style="margin-top:6px"><p>' + esc(l.text) + '</p></div>' : '') + '</li>';
+          return '<li style="padding:0;border:0;background:none"><button type="button" class="bd-line' + (st.sel === i ? ' on' : '') + '" data-bdl="' + i + '"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>' + esc((l && l.title) || '대사 ' + (i + 1)) + '</button>' + (st.err === i ? '<p class="bd-none" role="alert">음성을 재생하지 못했어요. 다시 눌러 보세요.</p>' : '') + (st.sel === i && l && l.text ? '<div class="bd-say" style="margin-top:6px"><p>' + (l.audio && c.infoSource ? '내용 요약 · ' : '') + esc(l.text) + '</p></div>' : '') + '</li>';
         }).join('') + '</ul>';
       } else out += '<p class="bd-none">아직 공개되지 않았어요.</p>';
       var cv = (c.voiceKr || '').trim();

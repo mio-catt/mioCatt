@@ -135,3 +135,26 @@ body.vm-open { overflow: hidden; }
 
 button.sk-cl { appearance: none; -webkit-appearance: none; width: 100%; margin: 0; border: 0; border-left: 3px solid transparent; background: none; color: inherit; font: inherit; text-align: left; }
 button.sk-cl:focus-visible { outline: 2px solid #1f8fb0; outline-offset: 2px; }
+
+.sk-term {
+  border: 0; padding: 0; background: transparent; color: var(--arc-focus);
+  font: inherit; font-weight: 800; text-decoration: underline dotted; text-underline-offset: 4px;
+  cursor: help; word-break: keep-all;
+}
+.sk-term:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+#sk-tip:not([hidden]) {
+  position: fixed; z-index: 1200; pointer-events: none; width: min(320px, calc(100vw - 24px));
+  padding: 12px 15px; background: #121726; color: #eff3ff; border: 1px solid #82e3ea;
+  box-shadow: 0 5px 18px #0005; border-radius: 11px;
+  font-size: 14px; line-height: 1.65; word-break: keep-all; overflow-wrap: anywhere;
+}
+:root:not([data-theme=dark]) #sk-tip { background: #c7d4e0; border-color: #0c5061; color: #112039; }
+.sk-base-level { display: flex; align-items: center; gap: 12px; padding: 12px; font-weight: 800; }
+.sk-base-level input { min-width: 0; flex: 1; accent-color: var(--arc-focus); }
+#filebox .file-ref { font-size: .87rem; margin: 12px 0; color: var(--arc-soft); }
+#filebox .file-ref a { color: var(--arc-focus); font-weight: 750; }
+#skillbox .sk-cr b { max-width: 65%; overflow-wrap: anywhere; }
+@media (max-width: 500px) {
+  #skillbox .sk-cr { flex-wrap: wrap; gap: 4px 10px; }
+  #skillbox .sk-cr b { margin-left: auto; max-width: 100%; }
+}
