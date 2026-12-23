@@ -19,18 +19,18 @@
 .mini .art.pair .w.l img { transform-origin: 87.9% 0; }
 .mini .art.pair .w.r { clip-path: inset(0 0 0 45%); }
 .mini .art.pair .w.r img { transform-origin: 22% 0; }
-.mini-head { display: flex; align-items: center; gap: 8px; padding: 8px 10px; min-height: 52px; }
+.mini-head { display: flex; align-items: center; gap: 6px; padding: 5px 8px; min-height: 40px; }
 /* 속성 아이콘 뱃지: 사선 패턴 배경 + 시안-무채색-마젠타-무채색 순으로 도는 원형(conic) 그러데이션 링
    (참고 디자인을 확대해 보면 링 자체가 단색 2분할이 아니라, 위/아래는 무채색(회색)을 지나며 시안↔마젠타가 부드럽게 넘어가는 구조) */
-.avatar { flex: none; width: 34px; height: 34px; border-radius: 50%; border: 2px solid transparent;
+.avatar { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent;
   background: repeating-linear-gradient(135deg, #232326 0 6px, #1b1b1d 6px 12px) padding-box,
     conic-gradient(from 0deg, #c9c9c9 0%, #5cfffe 25%, #c9c9c9 50%, #fb5692 75%, #c9c9c9 100%) border-box;
   display: flex; align-items: center; justify-content: center; }
 .avatar img { width: 72%; height: 72%; display: block; object-fit: contain; }
 .avatar svg { width: 72%; height: 72%; display: block; }
 .mini-txt { min-width: 0; flex: 1; }
-.nm { font-weight: 700; font-size: .95rem; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.sub { color: #247a9e; font-size: .72rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.ph { display: inline-block; height: 12px; width: 70%; background: #dfe3e8; border-radius: 3px; }
+.nm { font-weight: 700; font-size: .8rem; line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sub { color: #247a9e; font-size: .62rem; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ph { display: inline-block; height: 10px; width: 70%; background: #dfe3e8; border-radius: 3px; }
 .empty { grid-column: 1 / -1; color: var(--muted); padding: 32px 0; text-align: center; margin: 0; }
 

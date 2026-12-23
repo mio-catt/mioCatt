@@ -45940,13 +45940,13 @@
       "traitText": "Ⅲ형 드라이브를 1개 장착할 때마다 HP+10%"
     },
     "skillIcons": {
-      "normal": "/_blob/90e2b65a4fda45cbb620df95de3eb41b",
-      "bile": "/_blob/19eaca1c6309c24f2a1d4fbc010559aa",
-      "ult": "/_blob/1461a86891b05b24c88ab327f2aaa624",
-      "support": "/_blob/e807e8b2c2fb79cf6f7697bfb0ae953a",
-      "ps0": "/_blob/f514c239cd56157c36d3eccaff1632fa",
-      "ps1": "/_blob/6160c37aafde0aa70dc300bac6cf6d59",
-      "trait": "/_blob/d35bd8db1fc9e4299b090bbf5238a007",
+      "normal": "/_blob/a1570e01eb3c37913704aec198f0f687",
+      "bile": "/_blob/be8f7f86d3a4b7cfe93afd47d9c2616c",
+      "ult": "/_blob/1efd1fadc042c2ccd764a124cb74a6c0",
+      "support": "/_blob/b0088b7c87865e9e48865dd21d59cdc4",
+      "ps0": "/_blob/ee57e6634e830f294b1a6436dc97efe2",
+      "ps1": "/_blob/a7bcf01fb90e2e655a838cb084af1242",
+      "trait": "/_blob/c23b8a22b780dd5dd0d8475a25ac42a4",
       "city": "/_blob/b07a8e500ae2854214ea49153a344f42",
       "city2": "/_blob/050b0696e26429cd4a53498ea8ae69d3"
     },
@@ -45970,7 +45970,7 @@
       "text": "아직 공개되지 않았어요."
     },
     "cardX": 45,
-    "image": "/_blob/8e5fa08562ef7d76127edc0225d284d9",
+    "image": "/_blob/27ef214ff1d0ff4a319dce7bbc223a09",
     "imageFile": "NTE_img_CharacterArt_앨리.webp",
     "name": "앨리",
     "nameAlt": "Ellie",
@@ -47647,7 +47647,7 @@
     },
     "element": "혼",
     "cardX": 35,
-    "image": "/_blob/4a1aa0fd25ac9914e49b3313150bacb4",
+    "image": "/_blob/ae938c4eda226ad2f0ce49200e7e26ba",
     "imageFile": "NTE_img_CharacterArt_니샤.webp",
     "name": "니샤",
     "nameAlt": "Nitsa",

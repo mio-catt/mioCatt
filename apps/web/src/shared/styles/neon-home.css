@@ -98,11 +98,11 @@ header.site { border-bottom: 3px solid #0ee4ea; }
 .mini:hover { transform: none; box-shadow: none; }
 .mini .art { border-radius: 14px; transition: box-shadow .15s; }
 .mini:hover .art { box-shadow: 0 0 0 1px #0ee4ea, 0 10px 24px #2fe6ff40; }
-.mini-head { padding: 12px 2px 0; min-height: 0; }
+.mini-head { padding: 8px 2px 0; min-height: 0; gap: 6px; }
 .mini, .nm { color: #f6f7fa; }
-.avatar { width: 40px; height: 40px; }
-.nm { font-size: 1.0625rem; font-weight: 800; }
-.sub { color: #7cc9e8; font-weight: 700; }
+.avatar { width: 30px; height: 30px; }
+.nm { font-size: .88rem; font-weight: 800; }
+.sub { color: #7cc9e8; font-weight: 700; font-size: .66rem; }
 /* 라이트 모드 목록 페이지: 밝은 바탕 위에서는 흰색/하늘색이 잘 안 보여서 한글 이름은 반전(어두운 잉크색), 영어명은 구분되는 진한 톤으로 */
 :root:not([data-theme=dark]) #list-view .nm{ color: var(--arc-ink); }
 :root:not([data-theme=dark]) #list-view .sub{ color: var(--arc-focus); }
@@ -112,8 +112,8 @@ header.site { border-bottom: 3px solid #0ee4ea; }
   transform: skewX(-10deg); border: 0; box-shadow: none; text-shadow: none; }
 @media (max-width: 760px) {
   .grid { gap: 14px 10px; }
-  .avatar { width: 24px; height: 24px; }
-  .nm { font-size: .82rem; } .sub { font-size: .625rem; }
+  .avatar { width: 22px; height: 22px; }
+  .nm { font-size: .74rem; } .sub { font-size: .58rem; }
 }
 
 /* 픽업 일정 패널: 디자인 시스템의 패널(line-300 외곽선 + 0 4px 0 하드 섀도) */
