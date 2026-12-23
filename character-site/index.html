@@ -1486,6 +1486,8 @@ input, select, textarea { font-size: max(16px, 1em); }
 .bn-arkb.bn-th-chaos { background: linear-gradient(115deg, #1a2a6c 0%, #6a1f55 56%, #170d2e 100%); }
 .bn-arkb.bn-th-iroi { background: linear-gradient(115deg, #0b3b34 0%, #1f6b59 46%, #4d1634 100%); }
 .bn-arkb.bn-th-nisha { background: linear-gradient(115deg, #101a4f 0%, #3a2a8a 52%, #1a0d3a 100%); }
+.bn-arkb.bn-th-zankou { background: linear-gradient(115deg, #7a0f2e 0%, #c81f4a 48%, #1a0a14 100%); }
+.bn-arkb.bn-th-ellie { background: linear-gradient(115deg, #6a1f45 0%, #d1477a 50%, #241030 100%); }
 .bn-arkw { position: absolute; right: 16px; top: 50%; width: 112px; height: 112px; margin-top: -60px; display: grid; place-items: center; z-index: -1; }
 .bn-arkw::before { content: ""; position: absolute; inset: -14%; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.34), rgba(160,200,255,.12) 55%, transparent 72%); }
 .bn-arkw::after { content: ""; position: absolute; inset: 6%; border-radius: 26px; border: 1px solid rgba(255,255,255,.28); transform: rotate(8deg); }
@@ -10498,7 +10500,9 @@ window.NTE_MAP = {
     'Exe': { src: 'assets/inline/NTE_img_BannerBg_Exe.webp', pos: '50% 22%', arc: '암호키 특간', theme: 'bn-th-exe' },
     '카오스': { src: 'assets/inline/NTE_img_BannerBg_카오스.webp', pos: '50% 17%', arc: '사냥꾼 특간', theme: 'bn-th-chaos' },
     '일로이': { src: 'assets/inline/NTE_img_BannerBg_일로이.webp', pos: '50% 22%', arc: '꿈의 문 특간', theme: 'bn-th-iroi' },
-    '니샤': { src: 'assets/inline/NTE_img_BannerBg_니샤.webp', pos: '50% 20%', arc: '종반 특간', theme: 'bn-th-nisha' }
+    '니샤': { src: 'assets/inline/NTE_img_BannerBg_니샤.webp', pos: '50% 20%', arc: '종반 특간', theme: 'bn-th-nisha' },
+    '잔홍': { src: 'assets/inline/NTE_img_BannerBg_잔홍.webp', pos: '68% 18%', arc: '미혹 특간', theme: 'bn-th-zankou' },
+    '앨리': { arc: '꽃잎 특간', theme: 'bn-th-ellie' }
   };
   // 소식 배너의 칸 이동 계산(DOM 없음: 입력 → 출력만).
   // 트랙은 [끝 복제][1..n][처음 복제] 라서 화면 위치(q)는 0=끝 복제, 1..n=진짜 칸, n+1=처음 복제예요.
