@@ -741,8 +741,10 @@ button.sk-cl:focus-visible { outline: 2px solid #1f8fb0; outline-offset: 2px; }
 .syn-plus { flex: none; font-size: 1.35rem; font-weight: 900; line-height: 1; color: #e0991f; }
 :root[data-theme="dark"] .fx-ln dt { background: #3a4156; color: #e8ecf5; }
 :root[data-theme="dark"] .fx-ln dd { color: #d6dbe7; }
-/* 자료 홈페이지(에버니스: 캐릭터별 상세 자료가 있는 외부 사이트) */
-#infosrc .is-desc { margin: 0 0 12px; font-size: .9rem; line-height: 1.6; color: var(--arc-soft); }
+/* 자료 홈페이지(에버니스: 캐릭터별 상세 자료 · 기본 능력치가 있는 외부 사이트) */
+#infosrc .sk-coef:first-child { margin-top: 0; }
+#infosrc .is-desc { margin: 12px 0 0; font-size: .9rem; line-height: 1.6; color: var(--arc-soft); }
+#infosrc .is-desc:first-child { margin-top: 0; }
 #infosrc .is-link { color: var(--arc-focus); font-weight: 750; font-size: .92rem; text-decoration: none; }
 #infosrc .is-link:hover { text-decoration: underline; }
 /* 속성 도표 */
@@ -5482,28 +5484,8 @@ function statIcHtml(label) {
     var tr = c.trait, tn = '', tt = '';
     if (typeof tr === 'string') tt = tr.trim(); else if (tr && typeof tr === 'object') { tn = String(tr.name || '').trim(); tt = String(tr.text || '').trim(); }
     if (tn || tt) colL += '<div class="sk-group" style="order:5"><h4>캐릭터 특성</h4>' + detRow(c.id + ':trait', tn || '캐릭터 특성', '특성', tt, 'trait', (tr && typeof tr === 'object' ? tr.flavor : '') || c.traitFlavor) + '</div>';
-    if (Array.isArray(c.baseStats)) {
-      var level = lv.baseLevel || 80;
-      colR += '<div class="sk-group" style="order:6"><h4>기본 능력치</h4><div class="sk-coef">' +
-        '<label class="sk-base-level">레벨 <input type="range" min="1" max="80" value="' + level + '" aria-label="기본 능력치 레벨"><output>Lv.' + level + '</output></label>' +
-        c.baseStats.map(function (r) {
-          return '<div class="sk-cr"><span>' + esc(r[0]) + '</span><b>' + esc(String(r[1][level - 1])) + (r[0].indexOf('치명') === 0 ? '%' : '') + '</b></div>';
-        }).join('') + '</div></div>';
-    }
     return '<h3>스킬</h3><div class="media-body"><div class="sk-col">' + colL + '</div><div class="sk-col">' + colR + '</div></div>';
   }
-  $('skillbox').addEventListener('input', function (e) {
-    if (!e.target.matches('.sk-base-level input')) return;
-    var id = awCur(), c = store.find(function (item) { return item.id === id; });
-    if (!c || !c.baseStats) return;
-    var box = e.target.closest('.sk-coef'), level = Number(e.target.value);
-    skGet(id).baseLevel = level;
-    box.querySelector('output').textContent = 'Lv.' + level;
-    box.querySelectorAll('.sk-cr b').forEach(function (el, i) {
-      var r = c.baseStats[i];
-      el.textContent = r[1][level - 1] + (r[0].indexOf('치명') === 0 ? '%' : '');
-    });
-  });
   function skUpdate(c) { $('skillbox').hidden = !c; $('skillbox').innerHTML = c ? skillsHtml(c) : ''; }
   $('skillbox').addEventListener('click', function (e) {
     var dt = e.target.closest && e.target.closest('[data-det]');
@@ -8200,16 +8182,40 @@ function statIcHtml(label) {
   }
   function synUpdate(c) { $('synbox').hidden = true; $('synbox').innerHTML = ''; }
   // ── 캐릭터 상세 · 자료 홈페이지(에버니스: 레벨별 기본 능력치·스킬 계수 등 상세 자료가 있는 외부 사이트) ──
-  // 콘솔 영역 바로 아래, 별도 영역으로 표시해요. c.infoSource 가 있는 캐릭터에서만 보여요(아직은 일부 캐릭터만 있어요).
+  // 콘솔 영역 바로 아래, 별도 영역으로 표시해요. c.baseStats 가 있으면 레벨 슬라이더로 기본 능력치를 바로 보여주고,
+  // c.infoSource 가 있으면 원문 링크도 함께 보여줘요(둘 다 아직은 일부 캐릭터만 있어요).
+  function infoSrcHtml(c) {
+    var body = '';
+    if (Array.isArray(c.baseStats) && c.baseStats.length) {
+      var level = skGet(c.id).baseLevel || 80;
+      body += '<div class="sk-coef"><h6>기본 능력치</h6>' +
+        '<label class="sk-base-level">레벨 <input type="range" min="1" max="80" value="' + level + '" aria-label="기본 능력치 레벨"><output>Lv.' + level + '</output></label>' +
+        c.baseStats.map(function (r) {
+          return '<div class="sk-cr"><span>' + esc(r[0]) + '</span><b>' + esc(String(r[1][level - 1])) + (r[0].indexOf('치명') === 0 ? '%' : '') + '</b></div>';
+        }).join('') + '</div>';
+    }
+    var url = safeUrl(c.infoSource);
+    if (url) body += '<p class="is-desc">레벨별 기본 능력치, 스킬 계수 등 더 자세한 자료는 <a class="is-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">에버니스에서 ↗</a> 확인할 수 있어요.</p>';
+    return body;
+  }
   function infoSrcUpdate(c) {
     var b = $('infosrc'); if (!b) return;
-    var url = c && safeUrl(c.infoSource);
-    b.hidden = !url;
-    if (!url) { b.innerHTML = ''; return; }
-    b.innerHTML = '<h3>자료 홈페이지</h3><div class="media-body">' +
-      '<p class="is-desc">레벨별 기본 능력치, 스킬 계수 등 더 자세한 자료는 에버니스에서 확인할 수 있어요.</p>' +
-      '<a class="is-link" href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">에버니스에서 보기 ↗</a></div>';
+    var has = c && (Array.isArray(c.baseStats) && c.baseStats.length || safeUrl(c.infoSource));
+    b.hidden = !has;
+    b.innerHTML = has ? '<h3>자료 홈페이지</h3><div class="media-body">' + infoSrcHtml(c) + '</div>' : '';
   }
+  $('infosrc').addEventListener('input', function (e) {
+    if (!e.target.matches('.sk-base-level input')) return;
+    var id = awCur(), c = store.find(function (item) { return item.id === id; });
+    if (!c || !Array.isArray(c.baseStats)) return;
+    var box = e.target.closest('.sk-coef'), level = Number(e.target.value);
+    skGet(id).baseLevel = level;
+    box.querySelector('output').textContent = 'Lv.' + level;
+    box.querySelectorAll('.sk-cr b').forEach(function (el, i) {
+      var r = c.baseStats[i];
+      el.textContent = r[1][level - 1] + (r[0].indexOf('치명') === 0 ? '%' : '');
+    });
+  });
   function mediaUpdate(c) {
     synUpdate(c); elemapUpdate(c); gearUpdate(c); infoSrcUpdate(c); skUpdate(c); fileUpdate(c); bondUpdate(c); matsUpdate(c); cmUpdate(c); ptsumUpdate(c);
     $('awaken').hidden = !c; $('awaken').innerHTML = c ? awakenHtml(c) : ''; if (c) awSync();

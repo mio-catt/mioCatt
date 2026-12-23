@@ -1,4 +1,6 @@
-/* 자료 홈페이지(에버니스: 캐릭터별 상세 자료가 있는 외부 사이트) */
-#infosrc .is-desc { margin: 0 0 12px; font-size: .9rem; line-height: 1.6; color: var(--arc-soft); }
+/* 자료 홈페이지(에버니스: 캐릭터별 상세 자료 · 기본 능력치가 있는 외부 사이트) */
+#infosrc .sk-coef:first-child { margin-top: 0; }
+#infosrc .is-desc { margin: 12px 0 0; font-size: .9rem; line-height: 1.6; color: var(--arc-soft); }
+#infosrc .is-desc:first-child { margin-top: 0; }
 #infosrc .is-link { color: var(--arc-focus); font-weight: 750; font-size: .92rem; text-decoration: none; }
 #infosrc .is-link:hover { text-decoration: underline; }

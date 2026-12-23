@@ -116,28 +116,8 @@
     var tr = c.trait, tn = '', tt = '';
     if (typeof tr === 'string') tt = tr.trim(); else if (tr && typeof tr === 'object') { tn = String(tr.name || '').trim(); tt = String(tr.text || '').trim(); }
     if (tn || tt) colL += '<div class="sk-group" style="order:5"><h4>캐릭터 특성</h4>' + detRow(c.id + ':trait', tn || '캐릭터 특성', '특성', tt, 'trait', (tr && typeof tr === 'object' ? tr.flavor : '') || c.traitFlavor) + '</div>';
-    if (Array.isArray(c.baseStats)) {
-      var level = lv.baseLevel || 80;
-      colR += '<div class="sk-group" style="order:6"><h4>기본 능력치</h4><div class="sk-coef">' +
-        '<label class="sk-base-level">레벨 <input type="range" min="1" max="80" value="' + level + '" aria-label="기본 능력치 레벨"><output>Lv.' + level + '</output></label>' +
-        c.baseStats.map(function (r) {
-          return '<div class="sk-cr"><span>' + esc(r[0]) + '</span><b>' + esc(String(r[1][level - 1])) + (r[0].indexOf('치명') === 0 ? '%' : '') + '</b></div>';
-        }).join('') + '</div></div>';
-    }
     return '<h3>스킬</h3><div class="media-body"><div class="sk-col">' + colL + '</div><div class="sk-col">' + colR + '</div></div>';
   }
-  $('skillbox').addEventListener('input', function (e) {
-    if (!e.target.matches('.sk-base-level input')) return;
-    var id = awCur(), c = store.find(function (item) { return item.id === id; });
-    if (!c || !c.baseStats) return;
-    var box = e.target.closest('.sk-coef'), level = Number(e.target.value);
-    skGet(id).baseLevel = level;
-    box.querySelector('output').textContent = 'Lv.' + level;
-    box.querySelectorAll('.sk-cr b').forEach(function (el, i) {
-      var r = c.baseStats[i];
-      el.textContent = r[1][level - 1] + (r[0].indexOf('치명') === 0 ? '%' : '');
-    });
-  });
   function skUpdate(c) { $('skillbox').hidden = !c; $('skillbox').innerHTML = c ? skillsHtml(c) : ''; }
   $('skillbox').addEventListener('click', function (e) {
     var dt = e.target.closest && e.target.closest('[data-det]');
