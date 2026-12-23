@@ -18,8 +18,60 @@
   var skState = {}, skLast = '', skOpen = {};
   function skBonus(id) { return awN(awGet(id)) >= 3 ? 1 : 0; } // 공명 효과 1(각성 3개) → 전투·서포트 스킬 +1레벨, 최대 11
   function skGet(id) { return skState[id] || (skState[id] = {}); }
-  function skFmt(t) {
-    var K = function (x) { return esc(x).replace(/「([^」]+)」/g, '<span class="sk-kw">「$1」</span>'); };
+  // 용어가 등록된 캐릭터만 도움말을 표시한다.
+  function skExplain(text, tips, highlight) {
+    if (!tips && !highlight) return esc(text);
+    return esc(text).replace(/「([^」]+)」/g, function (label, name) {
+      if (tips && Object.prototype.hasOwnProperty.call(tips, name)) {
+        return '<button type="button" class="sk-term" data-tip="' + esc(tips[name]) + '">' + label + '</button>';
+      }
+      return highlight ? '<span class="sk-kw">' + label + '</span>' : label;
+    });
+  }
+  (function () {
+    var tip = document.createElement('div'), active;
+    tip.id = 'sk-tip';
+    tip.setAttribute('role', 'tooltip');
+    tip.hidden = true;
+    document.body.appendChild(tip);
+    function hide() {
+      if (!active) return;
+      active.removeAttribute('aria-describedby');
+      active = null;
+      tip.hidden = true;
+    }
+    function show(el) {
+      if (el === active) return;
+      hide();
+      active = el;
+      tip.textContent = el.getAttribute('data-tip');
+      tip.hidden = false;
+      el.setAttribute('aria-describedby', tip.id);
+      var rect = el.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
+      tip.style.left = Math.max(12, Math.min(document.documentElement.clientWidth - w - 12, rect.left + (rect.width - w) / 2)) + 'px';
+      tip.style.top = Math.max(8, rect.bottom + h + 18 <= innerHeight ? rect.bottom + 8 : rect.top - h - 8) + 'px';
+    }
+    document.addEventListener('pointerover', function (e) {
+      if (e.pointerType === 'mouse' && e.target.matches('.sk-term')) show(e.target);
+    });
+    document.addEventListener('pointerout', function (e) {
+      if (e.pointerType === 'mouse' && active === e.target && e.target !== document.activeElement) hide();
+    });
+    document.addEventListener('focusin', function (e) {
+      if (e.target.matches('.sk-term')) show(e.target);
+      else hide();
+    });
+    document.addEventListener('click', function (e) {
+      if (e.target.matches('.sk-term')) show(e.target);
+      else hide();
+    });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') hide(); });
+    document.addEventListener('scroll', hide, true);
+    window.addEventListener('resize', hide);
+    window.addEventListener('hashchange', hide);
+  })();
+  function skFmt(t, tips) {
+    var K = function (x) { return skExplain(x, tips, true); };
     return String(t).split(/\n{2,}/).map(function (blk, bi) {
       var ls = blk.split('\n').filter(function (x) { return x.trim(); });
       if (!ls.length) return '';
@@ -44,8 +96,8 @@
         if ((key === 'support2' || key === 'support3' || key === 'city2') && !(d.name || d.text || (d.vals && d.vals.length))) return; // 없는 슬롯은 숨김
         var isCity = key === 'city' || key === 'city2';
         var bn = isCity ? 0 : skBonus(c.id), cur = Math.min(max, Math.max(1, lv[key] || +d.def || 1)), eff = cur + bn, vals = Array.isArray(d.vals) ? d.vals : [];
-        var coefH = Array.isArray(d.coef) && d.coef.length ? '<div class="sk-coef"><h6>스킬 수치 · Lv.' + eff + '</h6>' + d.coef.map(function (r) { var a = r && r[1] || [], v = a[Math.min(eff, a.length) - 1]; return '<div class="sk-cr"><span>' + esc(String(r[0])) + '</span><b>' + esc(v == null ? '' : v) + '</b></div>'; }).join('') + '</div>' : '';
-        var txt = d.text ? skFmt(d.text).replace(/\{(\d+)\}/g, function (m, n) { var v = skVal(vals[+n - 1], eff); return v === '' ? m : '<b class="sk-v">' + esc(v) + '</b>'; }) : '';
+        var coefH = Array.isArray(d.coef) && d.coef.length ? '<div class="sk-coef"><h6>스킬 수치 · Lv.' + eff + '</h6>' + d.coef.map(function (r) { var a = r && r[1] || [], v = a[Math.min(eff, a.length) - 1]; return '<div class="sk-cr"><span>' + skExplain(String(r[0]), c.skillTips) + '</span><b>' + esc(v == null ? '' : v) + '</b></div>'; }).join('') + '</div>' : '';
+        var txt = d.text ? skFmt(d.text, c.skillTips).replace(/\{(\d+)\}/g, function (m, n) { var v = skVal(vals[+n - 1], eff); return v === '' ? m : '<b class="sk-v">' + esc(v) + '</b>'; }) : '';
         var cityL = isCity && vals[0] && Array.isArray(vals[0]) ? '<div class="sk-cl-list">' + vals[0].map(function (t, i) { return { t: t, l: i + 1 }; }).filter(function (x) { return String(x.t).trim(); }).map(function (x) { return '<button type="button" class="sk-cl ' + (x.l <= cur ? 'on' : 'off') + '" data-cl="' + x.l + '" aria-pressed="' + (x.l === cur) + '"><b>Lv.' + x.l + '</b><span>' + esc(x.t) + '</span></button>'; }).join('') + '</div>' : '';
         var dk = c.id + ':' + key, open = !!skOpen[dk];
         var body = cityL || (coefH + (txt ? '<button type="button" class="sk-det-btn' + (open ? ' on' : '') + '" data-det="' + dk + '" aria-expanded="' + open + '">' + (open ? '상세 설명 접기' : '상세 설명 보기') + '</button>' + (open ? '<div class="sk-det">' + txt + (d.flavor ? '<p class="sk-flv">' + esc(d.flavor) + '</p>' : '') + '</div>' : '') : (coefH ? '' : '<div class="none">아직 공개되지 않았어요.</div>')));
@@ -59,13 +111,33 @@
       if (rows) { var gi = g.t === '서포트' ? 2 : g.t === '도시 스킬' ? 4 : 1; var gh = '<div class="sk-group" style="order:' + gi + '"><h4>' + g["t"] + '</h4>' + rows + '</div>'; if (g.t === '서포트' || g.t === '도시 스킬') colR += gh; else colL += gh; }
     });
     var ps = Array.isArray(c.passives) ? c.passives : [];
-    var detRow = function (dk, nm, sub, tx, ik, fl) { return '<div class="sk-row"><div class="sk-top"><span class="sk-ic">' + (ik && safeUrl(ski[ik]) ? skIco(ik) : SKI.support) + '</span><div class="sk-nm"><b>' + esc(nm) + '</b><em>' + sub + '</em></div></div>' + (tx ? '<div class="sk-tx"><div class="sk-det always">' + skFmt(tx) + (fl ? '<p class="sk-flv">' + esc(fl) + '</p>' : '') + '</div></div>' : '') + '</div>'; };
+    var detRow = function (dk, nm, sub, tx, ik, fl) { return '<div class="sk-row"><div class="sk-top"><span class="sk-ic">' + (ik && safeUrl(ski[ik]) ? skIco(ik) : SKI.support) + '</span><div class="sk-nm"><b>' + esc(nm) + '</b><em>' + sub + '</em></div></div>' + (tx ? '<div class="sk-tx"><div class="sk-det always">' + skFmt(tx, c.skillTips) + (fl ? '<p class="sk-flv">' + esc(fl) + '</p>' : '') + '</div></div>' : '') + '</div>'; };
     if (ps.length) { var pg = '<div class="sk-group" style="order:3"><h4>패시브</h4>'; ps.forEach(function (p, i) { if (!p) return; pg += detRow(c.id + ':ps' + i, p.name || '패시브', '패시브 스킬', p.text, 'ps' + i, p.flavor); }); colR += pg + '</div>'; }
     var tr = c.trait, tn = '', tt = '';
     if (typeof tr === 'string') tt = tr.trim(); else if (tr && typeof tr === 'object') { tn = String(tr.name || '').trim(); tt = String(tr.text || '').trim(); }
     if (tn || tt) colL += '<div class="sk-group" style="order:5"><h4>캐릭터 특성</h4>' + detRow(c.id + ':trait', tn || '캐릭터 특성', '특성', tt, 'trait', (tr && typeof tr === 'object' ? tr.flavor : '') || c.traitFlavor) + '</div>';
+    if (Array.isArray(c.baseStats)) {
+      var level = lv.baseLevel || 80;
+      colR += '<div class="sk-group" style="order:6"><h4>기본 능력치</h4><div class="sk-coef">' +
+        '<label class="sk-base-level">레벨 <input type="range" min="1" max="80" value="' + level + '" aria-label="기본 능력치 레벨"><output>Lv.' + level + '</output></label>' +
+        c.baseStats.map(function (r) {
+          return '<div class="sk-cr"><span>' + esc(r[0]) + '</span><b>' + esc(String(r[1][level - 1])) + (r[0].indexOf('치명') === 0 ? '%' : '') + '</b></div>';
+        }).join('') + '</div></div>';
+    }
     return '<h3>스킬</h3><div class="media-body"><div class="sk-col">' + colL + '</div><div class="sk-col">' + colR + '</div></div>';
   }
+  $('skillbox').addEventListener('input', function (e) {
+    if (!e.target.matches('.sk-base-level input')) return;
+    var id = awCur(), c = store.find(function (item) { return item.id === id; });
+    if (!c || !c.baseStats) return;
+    var box = e.target.closest('.sk-coef'), level = Number(e.target.value);
+    skGet(id).baseLevel = level;
+    box.querySelector('output').textContent = 'Lv.' + level;
+    box.querySelectorAll('.sk-cr b').forEach(function (el, i) {
+      var r = c.baseStats[i];
+      el.textContent = r[1][level - 1] + (r[0].indexOf('치명') === 0 ? '%' : '');
+    });
+  });
   function skUpdate(c) { $('skillbox').hidden = !c; $('skillbox').innerHTML = c ? skillsHtml(c) : ''; }
   $('skillbox').addEventListener('click', function (e) {
     var dt = e.target.closest && e.target.closest('[data-det]');

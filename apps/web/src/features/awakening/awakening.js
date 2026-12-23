@@ -1,7 +1,7 @@
   // 각성 데이터 항목: awakenImage = '이미지 주소', awakenAnim = '6돌 영상 주소' (감정사는 { male, female }), resonance1 / resonance2 = 공명 효과 설명
   // 자물쇠 6개를 눌러 해금합니다: 3개 해금 → 첫 번째 공명 효과, 6개 모두 해금 → 두 번째 공명 효과 (해금 상태는 이 화면에서만 유지)
   var LOCK = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10V8a5 5 0 0 1 10 0v2h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V8a3 3 0 0 0-6 0z"/></svg>';
-  var awState = {}, awEffects = [], awRes = [], awTimer = null, awVariant = {};
+  var awTips, awState = {}, awEffects = [], awRes = [], awTimer = null, awVariant = {};
   // 각성 데이터 항목(모두 선택): awakenImage = 일러스트 주소,
   //   awakenEffects = [ '1번 아이콘 효과 설명' 또는 { title: '효과 이름', text: '설명' }, ... 최대 6개 ] (3×2 아이콘 순서),
   //   resonance1 / resonance2 = 첫 번째 / 두 번째 공명 효과 설명
@@ -29,6 +29,7 @@
     var animAttrs = isZero && c.awakenAnim && typeof c.awakenAnim === 'object' ?
       ' data-src-male="' + esc(safeUrl(c.awakenAnim.male)) + '" data-src-female="' + esc(safeUrl(c.awakenAnim.female)) + '"' :
       ' data-sources="' + esc(anims.join('|')) + '"';
+    awTips = c.skillTips;
     awEffects = Array.isArray(c.awakenEffects) ? c.awakenEffects : [];
     awRes = [c.resonance1, c.resonance2];
     awIcons = (Array.isArray(c.awakenIcons) ? c.awakenIcons : []).slice(0, 6);
@@ -76,7 +77,7 @@
       h += '<div class="aw-pbody">';
       for (j = 0; j < 2; j++) {
         var open = n >= need[j], rr = String(awRes[j] || ''), k = rr.indexOf(' — '), rn = k > 0 ? rr.slice(0, k) : (j ? '두 번째 공명 효과' : '첫 번째 공명 효과'), rt = k > 0 ? rr.slice(k + 3) : rr;
-        h += '<div class="aw-r' + (open ? '' : ' lock') + '"><span class="aw-rn' + (safeUrl(awIcons[6 + j]) ? ' img' : '') + '">' + (safeUrl(awIcons[6 + j]) ? awIco(6 + j) : (j + 1)) + '</span><div><b>' + esc(rn) + '<small class="aw-need">' + (open ? '활성화' : need[j] + '단계 활성화 시 (' + n + ' / ' + need[j] + ')') + '</small></b><p>' + (rt ? esc(rt) : '아직 공개되지 않았어요.') + '</p></div></div>';
+        h += '<div class="aw-r' + (open ? '' : ' lock') + '"><span class="aw-rn' + (safeUrl(awIcons[6 + j]) ? ' img' : '') + '">' + (safeUrl(awIcons[6 + j]) ? awIco(6 + j) : (j + 1)) + '</span><div><b>' + esc(rn) + '<small class="aw-need">' + (open ? '활성화' : need[j] + '단계 활성화 시 (' + n + ' / ' + need[j] + ')') + '</small></b><p>' + (rt ? skExplain(rt, awTips) : '아직 공개되지 않았어요.') + '</p></div></div>';
       }
       return h + '</div>';
     }
@@ -88,7 +89,7 @@
     h += '</div><p class="aw-note">활성화 후 다른 효과로 자유롭게 변경할 수 있어요</p>';
     if (c !== null) {
       var e = awEff(c);
-      h += '<div class="aw-detail"><h5><span class="aw-ei">' + awIco(c) + '</span>' + esc(e.t) + (cur === c ? '<em class="aw-curtag">현재</em>' : '') + '</h5><p>' + (e.x ? esc(e.x) : '아직 공개되지 않았어요.') + '</p></div>';
+      h += '<div class="aw-detail"><h5><span class="aw-ei">' + awIco(c) + '</span>' + esc(e.t) + (cur === c ? '<em class="aw-curtag">현재</em>' : '') + '</h5><p>' + (e.x ? skExplain(e.x, awTips) : '아직 공개되지 않았어요.') + '</p></div>';
     } else h += '<div class="aw-detail"><p class="aw-none">효과를 선택해 주세요.</p></div>';
     var label = !on ? '활성화' : (c === cur ? '해제' : (ic.indexOf(c) >= 0 ? '교체' : '변경'));
     h += '<button type="button" class="aw-act' + (label === '변경' || label === '교체' ? ' pink' : '') + '" data-act="1"' + (c === null ? ' disabled' : '') + '>' + label + '</button></div>';
