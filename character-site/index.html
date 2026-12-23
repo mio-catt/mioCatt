@@ -1501,6 +1501,8 @@ input, select, textarea { font-size: max(16px, 1em); }
 .bn-ark { width: 100%; height: 100%; transform: none; filter: drop-shadow(0 6px 10px rgba(0,0,0,.45)); image-rendering: auto; }
 /* 아크 그림이 칸 위아래 끝에 그대로 닿아 있던 것을 고쳐서, 그림을 조금 줄이고 칸을 조금 늘려 위아래에 여백을 둬요 */
 @media (min-width: 768px) { .bn-arkw { width: 200px; height: 200px; margin-top: -100px; right: 110px; } .bn-arkb { min-height: 230px; } }
+/* 아크 그림을 배너 오른쪽 끝 쪽으로 더 당겨서, 오른쪽에 남는 빈 공간을 줄임 */
+@media (min-width: 768px) { .bn-arkw { right: 48px; } }
 @media (max-width: 767px) { .bn-arkw { width: 92px; height: 92px; margin-top: -46px; right: 10px; } .bn-arkb { min-height: 120px; } .bn-arkb .bn-txt { max-width: 62%; } .bn-arkb .bn-sub { font-size: .8rem; }
 }
 /* D-day 칩: 모든 배너 공통(굵기·색·모양 통일) */
@@ -1647,8 +1649,8 @@ header.site { border-bottom: 3px solid #0ee4ea; }
    이름표는 압축된 크기 그대로 맨 아래에 딱 붙게 둬서 하단 공백이 생기지 않게 함. */
 .zoom-ghost .mini { display: flex; flex-direction: column; }
 .zoom-ghost .mini .art { flex: 1 1 auto; min-height: 0; }
-.zoom-ghost .mini-head { padding: 4px 16px; gap: 3px; flex: 0 0 auto; }
-.zoom-ghost .avatar { width: 10px; height: 10px; }
+.zoom-ghost .mini-head { padding: 4px 16px; gap: 10px; flex: 0 0 auto; }
+.zoom-ghost .avatar { width: 10px; height: 10px; border-width: 1px; }
 .zoom-ghost .nm { font-size: .4rem; }
 .zoom-ghost .sub { font-size: .3rem; }
 

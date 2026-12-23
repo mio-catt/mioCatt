@@ -121,8 +121,8 @@ header.site { border-bottom: 3px solid #0ee4ea; }
    이름표는 압축된 크기 그대로 맨 아래에 딱 붙게 둬서 하단 공백이 생기지 않게 함. */
 .zoom-ghost .mini { display: flex; flex-direction: column; }
 .zoom-ghost .mini .art { flex: 1 1 auto; min-height: 0; }
-.zoom-ghost .mini-head { padding: 4px 16px; gap: 3px; flex: 0 0 auto; }
-.zoom-ghost .avatar { width: 10px; height: 10px; }
+.zoom-ghost .mini-head { padding: 4px 16px; gap: 10px; flex: 0 0 auto; }
+.zoom-ghost .avatar { width: 10px; height: 10px; border-width: 1px; }
 .zoom-ghost .nm { font-size: .4rem; }
 .zoom-ghost .sub { font-size: .3rem; }
 
