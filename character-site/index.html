@@ -1641,8 +1641,13 @@ header.site { border-bottom: 3px solid #0ee4ea; }
   .avatar { width: 26px; height: 26px; }
   .nm { font-size: .88rem; } .sub { font-size: .66rem; }
 }
-/* 카드 눌림(확대) 효과: 복제된 카드가 .zoom-ghost 안에 들어가므로 여기서만 따로 작게, 좌우 여백은 넉넉하게 */
-.zoom-ghost .mini-head { padding: 4px 16px 0; gap: 3px; }
+/* 카드 눌림(확대) 효과: 복제된 카드가 .zoom-ghost 안에 들어가므로 여기서만 따로 작게, 좌우 여백은 넉넉하게.
+   .zoom-ghost 는 원래 작은 카드의 높이로 고정되는데(card-transition.js), 이름표를 작게 줄이면 그만큼
+   아래쪽에 빈 공간이 남아요 — .mini 를 세로 flex 로 만들어 일러스트(.art)가 그 남는 공간을 흡수하게 하고,
+   이름표는 압축된 크기 그대로 맨 아래에 딱 붙게 둬서 하단 공백이 생기지 않게 함. */
+.zoom-ghost .mini { display: flex; flex-direction: column; }
+.zoom-ghost .mini .art { flex: 1 1 auto; min-height: 0; }
+.zoom-ghost .mini-head { padding: 4px 16px; gap: 3px; flex: 0 0 auto; }
 .zoom-ghost .avatar { width: 10px; height: 10px; }
 .zoom-ghost .nm { font-size: .4rem; }
 .zoom-ghost .sub { font-size: .3rem; }
