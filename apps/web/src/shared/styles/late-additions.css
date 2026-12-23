@@ -63,7 +63,9 @@
 .bn-arkw::before { content: ""; position: absolute; inset: -14%; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,.34), rgba(160,200,255,.12) 55%, transparent 72%); }
 .bn-arkw::after { content: ""; position: absolute; inset: 6%; border-radius: 26px; border: 1px solid rgba(255,255,255,.28); transform: rotate(8deg); }
 .bn-ark { position: relative; width: 92%; height: 92%; object-fit: contain; filter: drop-shadow(0 8px 16px rgba(0,0,0,.55)); transform: rotate(-4deg); }
-.bn-arkb .bn-tag { background: rgba(233,194,124,.95); border-color: #fff0cc; color: #3a1620; font-weight: 800; }
+/* 금빛 라벨은 자체 배경이 밝아서, 다른 글자들에 쓰는 검은 그림자(.bn-slide .bn-txt)를 그대로 받으면 거뭇하게 들떠 보여요.
+   그 대신 라벨 글자색(#3a1620)과 같은 계열의 옅은 그림자로 바꿔서 배경과 자연스럽게 어울리게 함 */
+.bn-arkb .bn-tag { background: rgba(233,194,124,.95); border-color: #fff0cc; color: #3a1620; font-weight: 800; text-shadow: 0 1px 2px rgba(90,48,10,.35); }
 .bn-arkb .bn-title { text-shadow: 0 2px 12px rgba(0,0,0,.55); }
 @media (min-width: 768px) { .bn-arkw { right: 90px; width: 124px; height: 124px; margin-top: -66px; } }
 @media (max-width: 767px) { .bn-art2 { right: -17%; width: 74%; -webkit-mask-image: linear-gradient(to left, #000 55%, transparent 100%); mask-image: linear-gradient(to left, #000 55%, transparent 100%); } .bn-bgart::after { background: linear-gradient(90deg, rgba(6,12,30,.9) 0%, rgba(6,12,30,.7) 42%, rgba(6,12,30,.12) 72%, rgba(6,12,30,0) 100%), linear-gradient(0deg, rgba(6,12,30,.45), transparent 32%); } }
