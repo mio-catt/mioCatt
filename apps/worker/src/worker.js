@@ -12,11 +12,16 @@
 //
 // 저장 파일 처리 원칙: 파일이 없으면(404) 새로 만들고, 있는데 읽거나 해석할 수 없으면 쓰지 않고 503(corrupt)으로 멈춥니다.
 //   (손상된 파일 위에 새 글만 덮어써서 기존 글이 사라지는 일을 막기 위해서예요. 복구는 저장소의 해당 파일 이력에서 하면 됩니다.)
+//
+// 건의사항 보관(POST /feedback, 2026-12-23~): 건의사항 모달이 Web3Forms(이메일) 와 동시에 이 주소로도 보내요.
+//   Web3Forms 가 스팸으로 오분류해 메일이 안 가도(화면엔 성공으로 떠요) 이 저장소의 feedback/*.json 파일로는 100% 남아요.
+//   GITHUB_TOKEN 의 Contents 권한만으로 동작해요(새 권한 필요 없음). 목록 화면은 없고, 저장소를 열어 직접 확인해요.
 
 const CID = /^[A-Za-z0-9_-]{1,40}$/, ID = /^[A-Za-z0-9]{1,40}$/, KEY = /^[0-9a-f]{32}$/;
 const IV = /^[A-Za-z0-9+/]{16}$/, B64 = /^[A-Za-z0-9+/]+={0,2}$/;
 const MAX_ITEMS = 1000, MAX_BYTES = 900000, MIN_GAP_MS = 6000, TTL_MS = 15000;
 const MAX_BODY = 8192, GH_TIMEOUT_MS = 8000, MAX_CACHE = 100;
+const FB_TI = 200, FB_CAT = 40, FB_DS = 2000; // 건의사항 글자수 한도(모달의 300자 제한보다 넉넉히)
 const mem = new Map(); // cid -> {at, sha, items}  (최대 MAX_CACHE 게시판)
 const gen = new Map(); // cid -> 쓰기 세대. 조회 도중 쓰기가 끝났다면 그 조회 결과는 캐시에 넣지 않음
 const bump = cid => gen.set(cid, (gen.get(cid) || 0) + 1);
@@ -35,8 +40,8 @@ function throttle(env, kind, who, now = Date.now()) { // 0 = 통과, 양수 = �
   return 0;
 }
 // 배포 확인용: 지금 돌고 있는 Worker 가 어느 규칙 묶음인지 알려 줘요(저장소의 코드와 대조해 '배포를 깜빡했는지' 확인). 규칙을 바꿀 때 이 값도 같이 올립니다.
-const WORKER_VERSION = '2026-12-13.1';
-const FEATURES = ['corrupt-guard', 'work-id-replay', 'rev-check', 'duplicate-candidate-check', 'rate-limit', 'body-limit', 'github-timeout', 'admin-delete'];
+const WORKER_VERSION = '2026-12-23.1';
+const FEATURES = ['corrupt-guard', 'work-id-replay', 'rev-check', 'duplicate-candidate-check', 'rate-limit', 'body-limit', 'github-timeout', 'admin-delete', 'feedback-relay'];
 const metaInfo = env => ({ service: 'nte-comments', version: WORKER_VERSION, features: FEATURES, limits: { maxItems: MAX_ITEMS, maxBodyBytes: MAX_BODY, minGapMs: MIN_GAP_MS, readPerMin: Number(env.RATE_READ) || RATE_DEFAULT.read, writePerMin: Number(env.RATE_WRITE) || RATE_DEFAULT.write }, boardAllowList: !!env.BOARD_PATTERN });
 const clientIp = req => req.headers.get('CF-Connecting-IP') || 'unknown';
 const fail = (code, status) => { const e = new Error(code); e.code = code; e.status = status; return e; };
@@ -359,11 +364,34 @@ async function v1(req, env, p, h, allowed) {
   }
 }
 
+// 건의사항(평문): Web3Forms 가 스팸으로 조용히 거르더라도 저장소 feedback/*.json 파일로 남겨 둬요.
+// 댓글 시스템과 달리 암호화하지 않아요(운영자가 저장소에서 바로 읽을 내용이라). 누가 썼는지 구분할 값은 전혀 보내지 않아요(IP 포함).
+async function feedback(req, env, h, allowed) {
+  if (req.method !== 'POST') return json({ error: 'not_found' }, 404, h);
+  if (!allowed) return json({ error: 'forbidden_origin' }, 403, h);
+  const w = throttle(env, 'write', clientIp(req)); if (w) return json({ error: 'rate_limited', retryAfterMs: w }, 429, { ...h, 'Retry-After': String(Math.ceil(w / 1000)) });
+  const len = Number(req.headers.get('Content-Length')); if (len > MAX_BODY) return json({ error: 'too_large' }, 413, h);
+  let b; try { const txt = await req.text(); if (txt.length > MAX_BODY) return json({ error: 'too_large' }, 413, h); b = JSON.parse(txt); } catch (e) { return json({ error: 'bad_json' }, 400, h); }
+  if (!b || typeof b !== 'object' || Array.isArray(b)) return json({ error: 'bad_body' }, 400, h);
+  const ti = typeof b.ti === 'string' ? b.ti.trim() : '', cat = typeof b.cat === 'string' ? b.cat.trim() : '', ds = typeof b.ds === 'string' ? b.ds.trim() : '';
+  if (!ti || ti.length > FB_TI || !cat || cat.length > FB_CAT || !ds || ds.length > FB_DS) return json({ error: 'bad_body' }, 400, h);
+  const now = new Date(), stamp = now.toISOString().replace(/[:.]/g, '-'), rand = Math.random().toString(36).slice(2, 8);
+  const path = 'feedback/' + stamp + '-' + rand + '.json';
+  const content = JSON.stringify({ at: now.toISOString(), cat, ti, ds }, null, 2);
+  const u8 = new TextEncoder().encode(content); let bin = ''; for (const x of u8) bin += String.fromCharCode(x);
+  try {
+    const r = await gh(env, 'PUT', '/contents/' + path, JSON.stringify({ message: 'feedback ' + stamp, content: btoa(bin) }));
+    if (!r.ok) return json({ error: 'upstream' }, 502, h);
+    return json({ ok: true }, 201, h);
+  } catch (e) { return json({ error: 'upstream' }, 502, h); }
+}
+
 export default {
   async fetch(req, env) {
     const { h, allowed } = cors(req, env), url = new URL(req.url), p = url.pathname.split('/').filter(Boolean);
     if (req.method === 'OPTIONS') return new Response(null, { status: allowed ? 204 : 403, headers: h });
     if (req.method === 'GET' && (p[0] === 'meta' || (p[0] === 'api' && p[1] === 'v1' && p[2] === 'meta')) && p.length === (p[0] === 'meta' ? 1 : 3)) return json(metaInfo(env), 200, h); // GitHub 를 부르지 않는 읽기 전용 확인용
+    if (p[0] === 'feedback' && p.length === 1) return feedback(req, env, h, allowed);
     if (p[0] === 'api' && p[1] === 'v1') return v1(req, env, p, h, allowed);
     if (p[0] !== 'c' || !p[1] || !CID.test(p[1]) || (env.BOARD_PATTERN && !new RegExp(env.BOARD_PATTERN).test(p[1]))) return json({ error: 'not_found' }, 404, h);
     const cid = p[1];

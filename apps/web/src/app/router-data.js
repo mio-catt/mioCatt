@@ -57,7 +57,7 @@
       $('infobox').hidden = !c;
       $('infobox').innerHTML = c ? detailHtml(c) : '';
       if (c) $('detail-msg').textContent = '';
-      else $('detail-msg').innerHTML = loaded ? (gone ? '보고 있던 캐릭터가 목록에서 없어졌어요(삭제되었거나 이름이 바뀌었을 수 있어요). ' : '캐릭터를 찾을 수 없어요. ') + '<a href="#캐릭터-목록">캐릭터 목록으로 돌아가기</a>' : '불러오는 중…';
+      else $('detail-msg').innerHTML = loaded ? (gone ? '보고 있던 캐릭터가 목록에서 없어졌어요(삭제되었거나 이름이 바뀌었을 수 있어요). ' : '캐릭터를 찾을 수 없어요. ') + '<a href="#홈">캐릭터 목록으로 돌아가기</a>' : '불러오는 중…';
       DET.id = c ? c.id : (gone ? '' : DET.id); DET.key = c ? ck : (gone ? '' : DET.key); DET.sig = c ? detSig(c) : '';
     }
     if (!(dataOnly && (!m || keep))) { closeVideo(true); mediaUpdate(c); themeUpdate(c); }   // 데이터 갱신 때 상세가 아닌 화면(갤러리 등)의 모달은 닫지 않음

@@ -98,6 +98,10 @@
 #fb-msg.ok { color: var(--arc-focus); }
 #fb-msg { overflow-wrap: anywhere; }
 #fb-msg:empty { display: none; }
+/* 전송이 실패했을 때만 보여요: 이메일 주소 없이, 다른 경로(디코·댓글 등)로 옮길 수 있게 복사 버튼을 내어줘요. */
+#fb-copy { align-self: flex-start; margin-top: -6px; padding: 8px 12px; font-size: 13px; font-weight: 700; background: transparent; border-style: dashed; color: var(--arc-soft); }
+#fb-copy[hidden] { display: none; }
+#fb-copy:hover { color: var(--arc-focus); border-color: var(--arc-focus); }
 .fb-actions { justify-content: flex-end; padding-top: 16px; border-top: 1px solid var(--arc-stroke); }
 #feedback-sheet .fb-actions button { padding: 10px 22px; min-height: 44px; font-size: 15px; }
 #feedback-sheet #feedback-send:hover { box-shadow: inset 0 0 0 2px var(--arc-ink); }

@@ -35,7 +35,7 @@ test('후기 남기기: 입력창이 아직 없거나(읽기 전용·불러오�
 
 test('후기 남기기: 마크업·모양 — 상세 맨 위 줄(← 캐릭터 목록 옆)에 따로 있는 버튼이고, 처음엔 숨겨져 있다가 코멘트 칸이 보일 때만 보인다', () => {
   const m = /<div class="detail-top">([\s\S]*?)<\/div>/.exec(HTML); assert.ok(m, '상세 맨 위 줄');
-  assert.match(m[1], /<a class="back" href="#캐릭터-목록">/); assert.match(m[1], /<button type="button" class="cm-jump" id="cm-jump"[^>]* hidden>/); assert.match(m[1], /후기 남기기/); assert.match(m[1], /id="cm-jump-n"/);
+  assert.match(m[1], /<a class="back" href="#홈">/); assert.match(m[1], /<button type="button" class="cm-jump" id="cm-jump"[^>]* hidden>/); assert.match(m[1], /후기 남기기/); assert.match(m[1], /id="cm-jump-n"/);
   assert.ok(HTML.indexOf('id="cm-jump"') < HTML.indexOf('id="cmtbox"'), '버튼은 위, 코멘트 칸은 맨 아래');
   assert.match(UI, /var jb = \$\('cm-jump'\); if \(jb\) jb\.hidden = !c;/); assert.match(UI, /\$\('cm-jump-n'\)/);
   assert.match(CSS, /\.cm-jump \{/); assert.match(CSS, /\.cm-jump:focus-visible/); assert.match(CSS, /\[data-theme="dark"\] \.cm-jump/);

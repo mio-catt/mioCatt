@@ -8,6 +8,7 @@
   if (!sheet || !openBtn) return;
   var closeBtn = document.getElementById('feedback-close'), cancelBtn = document.getElementById('feedback-cancel');
   var sendBtn = document.getElementById('feedback-send'), msg = document.getElementById('fb-msg');
+  var copyBtn = document.getElementById('fb-copy'), copyResetTimer;
   var tiInput = document.getElementById('fb-ti'), dsInput = document.getElementById('fb-ds'), cnt = document.getElementById('fb-cnt');
   var catGroup = document.getElementById('fb-cat'), cat = '오류 제보';
   var form = document.getElementById('fb-form'), received = document.getElementById('fb-received');
@@ -20,8 +21,10 @@
     sendBtn.disabled = tiInput.readOnly = dsInput.readOnly = on;
     catGroup.closest('fieldset').disabled = on;
     setMsg(on ? '보내는 중…' : '');
+    if (on && copyBtn) { copyBtn.hidden = true; copyBtn.textContent = '건의 내용 복사하기'; }
   }
   function showReceipt() {
+    if (copyBtn) copyBtn.hidden = true;
     tiInput.value = dsInput.value = '';
     cnt.textContent = '0 / 300';
     cnt.classList.remove('over');
@@ -45,6 +48,7 @@
       sheet.setAttribute('aria-describedby', 'fb-lead');
     } else if (!was) {
       if (!sending) setMsg('');
+      if (copyBtn) copyBtn.hidden = true;
       form.scrollTop = 0;
       tiInput.focus();
     }
@@ -99,10 +103,33 @@
         showReceipt();
       } else {
         setMsg('전송에 실패했어요. 잠시 후 다시 시도해 주세요.');
+        if (copyBtn) copyBtn.hidden = false;
       }
     }, function () {
       setSending(false);
       setMsg('전송에 실패했어요(네트워크 문제일 수 있어요). 잠시 후 다시 시도해 주세요.');
+      if (copyBtn) copyBtn.hidden = false;
     });
+  });
+  if (copyBtn) copyBtn.addEventListener('click', function () {
+    var text = '[' + cat + '] ' + (tiInput.value || '').trim() + '\n\n' + (dsInput.value || '').trim();
+    function ok() {
+      copyBtn.textContent = '복사했어요!';
+      window.clearTimeout(copyResetTimer);
+      copyResetTimer = window.setTimeout(function () { copyBtn.textContent = '건의 내용 복사하기'; }, 2000);
+    }
+    function fail() { setMsg('복사에 실패했어요. 직접 선택해서 복사해 주세요.'); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, fail);
+    } else {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta); ta.focus(); ta.select();
+        var done = document.execCommand && document.execCommand('copy');
+        document.body.removeChild(ta);
+        done ? ok() : fail();
+      } catch (e) { fail(); }
+    }
   });
 })();

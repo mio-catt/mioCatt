@@ -1,4 +1,4 @@
-// 화면 주소(shared/route-names.js): #캐릭터-목록 · #버전-캘린더-일정 · #갤러리 · #파티-구성 · #NAPS · #연주 · #핑크퍼스 — 화면 없이 해당 코드만 실행해요.
+// 화면 주소(shared/route-names.js): #홈 · #버전-캘린더-일정 · #갤러리 · #파티-구성 · #NAPS · #연주 · #핑크퍼스 — 화면 없이 해당 코드만 실행해요.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -6,7 +6,7 @@ import vm from 'node:vm';
 
 const src = readFileSync(new URL('../../apps/web/src/shared/route-names.js', import.meta.url), 'utf8');
 function load() { const ctx = {}; vm.createContext(ctx); vm.runInContext(src, ctx); return ctx; }
-const NAMES = { list: '캐릭터-목록', calendar: '버전-캘린더-일정', gallery: '갤러리', party: '파티-구성', naps: 'NAPS', play: '연주', pinkpus: '핑크퍼스', updates: '업데이트', notice: '공지' };
+const NAMES = { list: '홈', calendar: '버전-캘린더-일정', gallery: '갤러리', party: '파티-구성', naps: 'NAPS', play: '연주', pinkpus: '핑크퍼스', updates: '업데이트', notice: '공지' };
 
 test('안쪽 이름 → 한국어 주소 (글 번호는 -로 이어요)', () => {
   const g = load();
@@ -43,9 +43,16 @@ test('화면 주소가 아니면 풀어 쓴 글자 그대로 (캐릭터 이름·
   assert.equal(g.rtInner('#%E0%A4%A'), '%E0%A4%A', '깨진 인코딩은 그대로');
 });
 
+test('예전 주소(#캐릭터-목록)도 그대로 열리고, 안쪽 이름은 새 주소로 바로잡힌다', () => {
+  const g = load();
+  assert.equal(g.rtInner('#캐릭터-목록'), 'list');
+  assert.equal(g.rtInner('#' + encodeURIComponent('캐릭터-목록')), 'list', '인코딩된 예전 주소');
+  assert.equal(g.rtOuter(g.rtInner('#캐릭터-목록')), '#홈', '예전 주소로 들어와도 주소창은 새 이름으로');
+});
+
 test('안쪽 이름 주소를 한국어 주소로: 화면 주소가 아니면 빈 값', () => {
   const g = load();
-  assert.equal(g.rtOuter('list'), '#캐릭터-목록');
+  assert.equal(g.rtOuter('list'), '#홈');
   assert.equal(g.rtOuter('calendar'), '#버전-캘린더-일정');
   assert.equal(g.rtOuter('party-12'), '#파티-구성-12');
   assert.equal(g.rtOuter('play-abc'), '#연주-abc');
