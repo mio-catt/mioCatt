@@ -637,8 +637,8 @@ button.sk-cl:focus-visible { outline: 2px solid #1f8fb0; outline-offset: 2px; }
   #infobox, #elemap { align-self: stretch; }
   #elemap { display: flex; flex-direction: column; }
   #elemap > :last-child { flex: 1; }
-  #infobox { order: 1; } #elemap { order: 2; } #mats { order: 3; grid-column: 1 / -1; } #ptsum { order: 3; grid-column: 1 / -1; } #media { order: 4; } #skins { order: 5; }
-  #arkbox { order: 6; } #consolebox { order: 7; } #infosrc { order: 8; }
+  #infobox { order: 1; } #elemap { order: 2; } #infosrc { order: 3; grid-column: 1 / -1; } #mats { order: 4; grid-column: 1 / -1; } #ptsum { order: 4; grid-column: 1 / -1; } #media { order: 5; } #skins { order: 6; }
+  #arkbox { order: 7; } #consolebox { order: 8; }
   #awaken { order: 9; grid-column: 1 / -1; }
   #skillbox { order: 10; grid-column: 1 / -1; }
   /* 스킬: 내부 분류(전투·도시·패시브·특성)를 2열로 나란히 */
@@ -3670,11 +3670,11 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
       <article class="infobox" id="infobox" hidden></article>
       <div class="b-right">
       <section class="media cycle" id="elemap" aria-label="속성" hidden></section>
+      <section class="media" id="infosrc" aria-label="기본 능력치" hidden></section>
       <div class="gear-pair">
         <section class="media gear" id="arkbox" aria-label="아크" hidden></section>
         <section class="media gear" id="consolebox" aria-label="콘솔" hidden></section>
       </div>
-      <section class="media" id="infosrc" aria-label="기본 능력치" hidden></section>
       <section class="media mats" id="mats" aria-label="육성 재료" hidden></section>
       <section class="media ptsum" id="ptsum" aria-label="추천 조합" hidden></section>
       <section class="media" id="media" aria-label="영상 모음" hidden></section>
@@ -10728,7 +10728,7 @@ window.NTE_MAP = {
   })();
   // Keep the original panels mounted so that the character's level controls and forms survive view changes.
   var bSections = [
-    ['infobox','프로필'], ['elemap','에스퍼 사이클'], ['arkbox','아크'], ['consolebox','콘솔'], ['infosrc','능력치'],
+    ['infobox','프로필'], ['elemap','에스퍼 사이클'], ['infosrc','기본 능력치'], ['arkbox','아크'], ['consolebox','콘솔'],
     ['mats','육성 재료'], ['ptsum','추천 조합'], ['media','영상'], ['skins','스킨'],
     ['awaken','각성'], ['skillbox','스킬'], ['filebox','파일·음성'], ['bond','인연'], ['cmtbox','코멘트']
   ];

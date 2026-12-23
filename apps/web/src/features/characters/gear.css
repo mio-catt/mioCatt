@@ -21,8 +21,8 @@
   #infobox, #elemap { align-self: stretch; }
   #elemap { display: flex; flex-direction: column; }
   #elemap > :last-child { flex: 1; }
-  #infobox { order: 1; } #elemap { order: 2; } #mats { order: 3; grid-column: 1 / -1; } #ptsum { order: 3; grid-column: 1 / -1; } #media { order: 4; } #skins { order: 5; }
-  #arkbox { order: 6; } #consolebox { order: 7; } #infosrc { order: 8; }
+  #infobox { order: 1; } #elemap { order: 2; } #infosrc { order: 3; grid-column: 1 / -1; } #mats { order: 4; grid-column: 1 / -1; } #ptsum { order: 4; grid-column: 1 / -1; } #media { order: 5; } #skins { order: 6; }
+  #arkbox { order: 7; } #consolebox { order: 8; }
   #awaken { order: 9; grid-column: 1 / -1; }
   #skillbox { order: 10; grid-column: 1 / -1; }
   /* 스킬: 내부 분류(전투·도시·패시브·특성)를 2열로 나란히 */
