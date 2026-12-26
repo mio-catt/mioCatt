@@ -12,6 +12,31 @@ function load(store) {
 }
 const C = [{ id: 'p01', name: '감정사', positions: ['서브 딜러'] }, { id: 'p02', name: '사키리', positions: ['메인 딜러'] }, { id: 'p03', name: '하토르', positions: ['버프형'] }];
 
+test('믹싱 수치가 있는 모든 아크는 5티어까지 선택할 수 있고 기존 증가량 설명은 숨긴다', () => {
+  const g = load(C);
+  const data = JSON.parse(readFileSync(new URL('../../character-site/data/characters.json', import.meta.url), 'utf8'));
+  for (const c of Object.values(data)) {
+    for (const item of c.arkInfo?.items || []) {
+      if (!item.mixingUpgrades && !item.text?.includes('믹싱 1티어마다')) continue;
+      const html = g.arkEffect(item);
+      assert.equal((html.match(/aria-pressed=/g) || []).length, 5, item.name);
+      assert.equal((html.match(/aria-pressed="true"/g) || []).length, 1, item.name);
+      assert.doesNotMatch(html, /믹싱 1티어마다|믹싱 5티어 기준|NaN/, item.name);
+    }
+  }
+});
+
+test('아크별 고정 조건, 소수 증가량, 5티어 예외와 직접 입력한 수치를 유지한다', () => {
+  const g = load(C);
+  const text = '「수면 별자리」 피해 12.00% (믹싱 1티어마다 +2.50% 증가하되 5티어만 +1.50%, 믹싱 5티어 기준 21.00%)\n강도 36 (믹싱 1티어마다 +9 증가, 믹싱 5티어 기준 72) (15초 지속)';
+  const html = g.arkEffect({ text });
+  const values = s => Array.from(s.matchAll(/<b class="ak-v">([^<]+)<\/b>/g), m => m[1]);
+  assert.deepEqual(values(html), ['12%', '36', '14.5%', '45', '17%', '54', '19.5%', '63', '21%', '72']);
+  assert.equal(html.match(/15초 지속/g).length, 5);
+  assert.deepEqual(values(g.arkEffect({ text: 'HP+30%', mixingUpgrades: ['37.5%', '45%', '52.5%', '60%'] })), ['30%', '37.5%', '45%', '52.5%', '60%']);
+  assert.equal(g.arkEffect({ text: '고정 효과' }), g.arkRich('고정 효과'));
+});
+
 test('CAT-08: 명단에 이름이 있으면 그 유형, 없으면 포지션으로 추정(표시), ID 로 지정하면 이름·별칭과 무관하게 확정된다', () => {
   const g = load(C);
   assert.deepEqual(JSON.parse(JSON.stringify(g.consoleType(C[1]))), { t: 1, guess: false }, '명단 이름');
