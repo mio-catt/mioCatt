@@ -28,45 +28,85 @@
     (Array.isArray(window.NTE_ILLUSTS) ? window.NTE_ILLUSTS : []).forEach(function (v) { add(v && v.char ? byKey[v.char] : null, v); });
     return out;
   }
+  // 도감(아이템 도감): 2026-12 추가 — 캐릭터 데이터가 아닌 공용 자산 모음.
+  // Pages 용 페이지는 가벼워야 해서(split-assets.test.mjs) 조각으로 심지 않고, data/item-gallery.json 을 따로 불러와요
+  // (아티팩트에서도 index.html 과 함께 올려 둔 파일이라 fetch 로 그대로 읽혀요).
+  var ARC_CAT_KO = { Item: '아이템', Furniture: '가구', Decoration: '장식', Fish: '낚시', AvatarFrame: '아바타 테두리', AvatarImage: '아바타 사진', Track: '음반', Appearance: '코스튬', Minigame: '미니게임 UI' };
+  var ARC_CAT_ORDER = ['Item', 'Furniture', 'Decoration', 'Fish', 'AvatarFrame', 'AvatarImage', 'Appearance', 'Track', 'Minigame'];
+  // 도감 속 그림은 character-site/assets/archive/ 에 파일로만 있고 아티팩트 쪽 그림 저장소에는 없어서,
+  // 실제 그림이 보이는 홈페이지(정적 사이트, isStaticMode)에서만 불러와요.
+  var ARC_DATA = null, ARC_LOADING = false;
+  function galArchiveLoad() {
+    if (ARC_DATA || ARC_LOADING || !window.fetch || !isStaticMode) return;
+    ARC_LOADING = true;
+    fetch('data/item-gallery.json', { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (j) {
+      ARC_DATA = Array.isArray(j) ? j : [];
+    }).catch(function (e) {
+      if (window.console) console.warn('도감 자료를 읽지 못했어요:', e && e.message);
+      ARC_DATA = [];
+    }).then(function () {
+      ARC_LOADING = false; galSig = ''; if (galTab === 'arc') galRender();
+    });
+  }
+  function galArchive() {
+    if (!isStaticMode) return [];
+    if (!ARC_DATA) { galArchiveLoad(); return []; }
+    return ARC_DATA.map(function (v, i) {
+      return { cat: v.cat, name: v.n || '', idx: i, img: 'assets/archive/' + encodeURIComponent(v.fn) };
+    });
+  }
   function galRender() {
     var box = $('gal-box'); if (!box) return;
-    var skins = galSkins(), ills = galIllusts(), items = galTab === 'ill' ? ills : skins;
-    var sig = galTab + '|' + galFilter + '|' + galSort + '|' + galSeed + '|' + Math.floor(Date.now() / 60000) + '|' + skins.length + '|' + ills.length + '|' + (skins[0] ? skins[0].img : '');
+    var skins = galSkins(), ills = galIllusts(), arc = galArchive();
+    var items = galTab === 'ill' ? ills : galTab === 'arc' ? arc : skins;
+    var sig = galTab + '|' + galFilter + '|' + galSort + '|' + galSeed + '|' + Math.floor(Date.now() / 60000) + '|' + skins.length + '|' + ills.length + '|' + arc.length + '|' + (skins[0] ? skins[0].img : '');
     if (sig === galSig) return; galSig = sig; galPage = GAL_PAGE;
-    var tabs = '<div class="gal-tabs" role="tablist" aria-label="갤러리 분류"><button type="button" role="tab" class="gal-tab' + (galTab === 'skin' ? ' on' : '') + '" data-gt-tab="skin" aria-selected="' + (galTab === 'skin') + '">스킨 <i>' + skins.length + '</i></button><button type="button" role="tab" class="gal-tab' + (galTab === 'ill' ? ' on' : '') + '" data-gt-tab="ill" aria-selected="' + (galTab === 'ill') + '">일러스트 <i>' + ills.length + '</i></button></div>';
+    var tabs = '<div class="gal-tabs" role="tablist" aria-label="갤러리 분류"><button type="button" role="tab" class="gal-tab' + (galTab === 'skin' ? ' on' : '') + '" data-gt-tab="skin" aria-selected="' + (galTab === 'skin') + '">스킨 <i>' + skins.length + '</i></button><button type="button" role="tab" class="gal-tab' + (galTab === 'ill' ? ' on' : '') + '" data-gt-tab="ill" aria-selected="' + (galTab === 'ill') + '">일러스트 <i>' + ills.length + '</i></button><button type="button" role="tab" class="gal-tab' + (galTab === 'arc' ? ' on' : '') + '" data-gt-tab="arc" aria-selected="' + (galTab === 'arc') + '">도감 <i>' + arc.length + '</i></button></div>';
     if (!items.length) {
-      box.innerHTML = tabs + '<p class="gal-empty">' + (galTab === 'ill' ? '아직 등록된 일러스트가 없어요.' : (loaded ? '표시할 스킨이 없어요.' : '불러오는 중…')) + '</p>' + (galTab === 'ill' ? '<p class="gal-note">일러스트의 저작권은 각 작가·공식 계정에 있어요. 사진을 누르면 크게 보이고, ‘원본 게시글 보기’ 버튼으로 공식 계정 원글로 이동해요.</p>' : '');
+      box.innerHTML = tabs + '<p class="gal-empty">' + (galTab === 'ill' ? '아직 등록된 일러스트가 없어요.' : galTab === 'arc' ? (!isStaticMode ? '이 도감은 홈페이지(nteworld.cloud)에서 볼 수 있어요.' : ARC_DATA ? '아직 정리된 자료가 없어요.' : '불러오는 중…') : (loaded ? '표시할 스킨이 없어요.' : '불러오는 중…')) + '</p>' + (galTab === 'ill' ? '<p class="gal-note">일러스트의 저작권은 각 작가·공식 계정에 있어요. 사진을 누르면 크게 보이고, ‘원본 게시글 보기’ 버튼으로 공식 계정 원글로 이동해요.</p>' : '');
       return;
     }
-    // 분류: 모든 캐릭터를 가나다 순으로, 감정사는 맨 앞
-    var chars = store.filter(function (c) { return c.name; }).sort(function (a, b) {
-      var fa = a.name === '감정사' ? 0 : 1, fb = b.name === '감정사' ? 0 : 1;
-      return fa - fb || a.name.localeCompare(b.name, 'ko');
-    });
-    var rank = {}, cnt = {};
-    chars.forEach(function (c, i) { rank[c.id] = i; cnt[c.id] = 0; });
-    var etcN = 0;
-    items.forEach(function (x) { if (x.id in cnt) cnt[x.id]++; else if (!x.id) etcN++; });
-    if (galFilter && galFilter !== '__etc' && !(galFilter in rank)) galFilter = '';
-    if (galFilter === '__etc' && !etcN) galFilter = '';
-    // 한 게시글이 여러 캐릭터에 걸쳐 있으면 '전체'에서는 한 번만 보여 주고 캐릭터 이름을 함께 표시합니다
-    var allItems = items;
-    if (galTab === 'ill') {
-      var seenU = {}; allItems = [];
-      items.forEach(function (x) {
-        var m = seenU[x.url];
-        if (!m) { m = seenU[x.url] = {}; for (var k in x) m[k] = x[k]; allItems.push(m); }
-        else if (x.name && (' ' + m.name.split('·').join(' ') + ' ').indexOf(' ' + x.name + ' ') < 0) m.name = m.name ? m.name + '·' + x.name : x.name;
+    var chips, allItems = items;
+    if (galTab === 'arc') {
+      if (galFilter && ARC_CAT_ORDER.indexOf(galFilter) < 0) galFilter = '';
+      var ccnt = {}; items.forEach(function (x) { ccnt[x.cat] = (ccnt[x.cat] || 0) + 1; });
+      chips = '<div class="gal-chips" role="group" aria-label="도감 분류"><button type="button" class="gal-chip' + (galFilter ? '' : ' on') + '" data-gf="">전체 <i>' + allItems.length + '</i></button>' +
+        ARC_CAT_ORDER.map(function (c) { return '<button type="button" class="gal-chip' + (galFilter === c ? ' on' : '') + (ccnt[c] ? '' : ' zero') + '" data-gf="' + esc(c) + '">' + esc(ARC_CAT_KO[c] || c) + ' <i>' + (ccnt[c] || 0) + '</i></button>'; }).join('') + '</div>';
+      chips = '<details class="arc-picker"><summary>분류 <b>' + esc(galFilter ? (ARC_CAT_KO[galFilter] || galFilter) : '전체') + '</b></summary>' + chips + '</details>';
+    } else {
+      // 분류: 모든 캐릭터를 가나다 순으로, 감정사는 맨 앞
+      var chars = store.filter(function (c) { return c.name; }).sort(function (a, b) {
+        var fa = a.name === '감정사' ? 0 : 1, fb = b.name === '감정사' ? 0 : 1;
+        return fa - fb || a.name.localeCompare(b.name, 'ko');
       });
+      var rank = {}, cnt = {};
+      chars.forEach(function (c, i) { rank[c.id] = i; cnt[c.id] = 0; });
+      var etcN = 0;
+      items.forEach(function (x) { if (x.id in cnt) cnt[x.id]++; else if (!x.id) etcN++; });
+      if (galFilter && galFilter !== '__etc' && !(galFilter in rank)) galFilter = '';
+      if (galFilter === '__etc' && !etcN) galFilter = '';
+      // 한 게시글이 여러 캐릭터에 걸쳐 있으면 '전체'에서는 한 번만 보여 주고 캐릭터 이름을 함께 표시합니다
+      if (galTab === 'ill') {
+        var seenU = {}; allItems = [];
+        items.forEach(function (x) {
+          var m = seenU[x.url];
+          if (!m) { m = seenU[x.url] = {}; for (var k in x) m[k] = x[k]; allItems.push(m); }
+          else if (x.name && (' ' + m.name.split('·').join(' ') + ' ').indexOf(' ' + x.name + ' ') < 0) m.name = m.name ? m.name + '·' + x.name : x.name;
+        });
+      }
+      chips = '<div class="gal-chips" role="group" aria-label="캐릭터 선택"><button type="button" class="gal-chip' + (galFilter ? '' : ' on') + '" data-gf="">전체 <i>' + allItems.length + '</i></button>' +
+        chars.map(function (c) { return '<button type="button" class="gal-chip' + (galFilter === c.id ? ' on' : '') + (cnt[c.id] ? '' : ' zero') + '" data-gf="' + esc(c.id) + '">' + esc(c.name) + ' <i>' + cnt[c.id] + '</i></button>'; }).join('') + (etcN ? '<button type="button" class="gal-chip' + (galFilter === '__etc' ? ' on' : '') + '" data-gf="__etc">기타 <i>' + etcN + '</i></button>' : '') + '</div>';
+      var selected = chars.find(function (c) { return c.id === galFilter; });
+      var label = selected ? selected.name : galFilter === '__etc' ? '기타' : '전체';
+      chips = '<details class="arc-picker"><summary>캐릭터 필터 <b>' + esc(label) + '</b></summary>' + chips + '</details>';
     }
-    var shown = galSortItems(galFilter === '__etc' ? items.filter(function (x) { return !x.id; }) : galFilter ? items.filter(function (x) { return x.id === galFilter; }) : allItems);
-    var chips = '<div class="gal-chips" role="group" aria-label="캐릭터 선택"><button type="button" class="gal-chip' + (galFilter ? '' : ' on') + '" data-gf="">전체 <i>' + allItems.length + '</i></button>' +
-      chars.map(function (c) { return '<button type="button" class="gal-chip' + (galFilter === c.id ? ' on' : '') + (cnt[c.id] ? '' : ' zero') + '" data-gf="' + esc(c.id) + '">' + esc(c.name) + ' <i>' + cnt[c.id] + '</i></button>'; }).join('') + (etcN ? '<button type="button" class="gal-chip' + (galFilter === '__etc' ? ' on' : '') + '" data-gf="__etc">기타 <i>' + etcN + '</i></button>' : '') + '</div>';
-    var selected = chars.find(function (c) { return c.id === galFilter; });
-    var label = selected ? selected.name : galFilter === '__etc' ? '기타' : '전체';
-    chips = '<details class="arc-picker"><summary>캐릭터 필터 <b>' + esc(label) + '</b></summary>' + chips + '</details>';
-    var bar = '<div class="gal-bar"><span class="gal-cnt">' + shown.length + '개</span><label class="gal-sort"><span>정렬</span><select id="gal-sort" aria-label="정렬 방식"><option value="new"' + (galSort === 'new' ? ' selected' : '') + '>최신순</option><option value="old"' + (galSort === 'old' ? ' selected' : '') + '>오래된 순</option><option value="rand"' + (galSort === 'rand' ? ' selected' : '') + '>랜덤</option></select></label>' + (galSort === 'rand' ? '<button type="button" class="gal-shuf" aria-label="다시 섞기" title="다시 섞기">다시 섞기</button>' : '') + '</div>';
-    if (!shown.length) { box.innerHTML = tabs + chips + bar + '<p class="gal-empty">이 캐릭터의 ' + (galTab === 'ill' ? '일러스트' : '스킨') + josa(galTab === 'ill' ? '일러스트' : '스킨', '이/가') + ' 아직 없어요.</p>'; return; }
+    var shown = galSortItems(galTab === 'arc' ? (galFilter ? items.filter(function (x) { return x.cat === galFilter; }) : allItems) : (galFilter === '__etc' ? items.filter(function (x) { return !x.id; }) : galFilter ? items.filter(function (x) { return x.id === galFilter; }) : allItems));
+    var bar = galTab === 'arc' ? ('<div class="gal-bar"><span class="gal-cnt">' + shown.length + '개</span></div>') :
+      ('<div class="gal-bar"><span class="gal-cnt">' + shown.length + '개</span><label class="gal-sort"><span>정렬</span><select id="gal-sort" aria-label="정렬 방식"><option value="new"' + (galSort === 'new' ? ' selected' : '') + '>최신순</option><option value="old"' + (galSort === 'old' ? ' selected' : '') + '>오래된 순</option><option value="rand"' + (galSort === 'rand' ? ' selected' : '') + '>랜덤</option></select></label>' + (galSort === 'rand' ? '<button type="button" class="gal-shuf" aria-label="다시 섞기" title="다시 섞기">다시 섞기</button>' : '') + '</div>');
+    if (!shown.length) { box.innerHTML = tabs + chips + bar + '<p class="gal-empty">' + (galTab === 'arc' ? '이 분류에는 아직 자료가 없어요.' : ('이 캐릭터의 ' + (galTab === 'ill' ? '일러스트' : '스킨') + josa(galTab === 'ill' ? '일러스트' : '스킨', '이/가') + ' 아직 없어요.')) + '</p>'; return; }
     var cards;
     if (galTab === 'ill') {
       // 갤러리 형태: 미리보기(썸네일) 타일 → 누르면 크게 보기 + 원본 게시글로 이동 버튼
@@ -76,6 +116,10 @@
           (isFreshPost(x) ? '<span class="gal-new" role="img" aria-label="새 글" title="새 글 (게시 후 24시간)"></span>' : '') + '<span class="gal-ph" aria-hidden="true"><b>' + (x.site === 'X' ? '𝕏' : esc(x.site.charAt(0))) + '</b><em>' + esc(x.site) + '</em></span>' +
           (x.img ? '<img src="' + esc(thumbOf(x.img)) + '" alt="' + esc(x.title) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '</button>' +
           '<figcaption><b>' + esc(x.title) + '</b><span>' + (x.name ? '<i class="lp-ch">' + esc(x.name) + '</i> ' : '') + (x.date ? esc(x.date.replace(/-/g, '.')) + ' · ' : '') + cap + '</span></figcaption></figure>';
+      }).join('');
+    } else if (galTab === 'arc') {
+      galList = shown; cards = shown.slice(0, galPage).map(galCard = function (x) {
+        return '<figure class="gal-it"><button type="button" class="gal-th" data-arc="1" data-img="' + esc(x.img) + '" data-gt="' + esc(x.name) + '" aria-label="' + esc(x.name) + ' 크게 보기"><img src="' + esc(x.img) + '" alt="' + esc(x.name) + '" loading="lazy" decoding="async"></button><figcaption><b>' + esc(x.name) + '</b><span>' + esc(ARC_CAT_KO[x.cat] || x.cat) + '</span></figcaption></figure>';
       }).join('');
     } else {
       galList = shown; cards = shown.slice(0, galPage).map(galCard = function (x) {
@@ -131,13 +175,15 @@
     if (e.target.closest('.gal-more')) { galMore(); return; }
     if (e.target.closest('.gal-shuf')) { galSeed = (Math.random() * 4294967295) >>> 0 || 1; galSig = ''; galRender(); return; }
     var tab = e.target.closest('.gal-tab');
-    if (tab) { galTab = tab.getAttribute('data-gt-tab') === 'ill' ? 'ill' : 'skin'; galFilter = ''; galSig = ''; galRender(); return; }
+    if (tab) { var gtt = tab.getAttribute('data-gt-tab'); galTab = (gtt === 'ill' || gtt === 'arc') ? gtt : 'skin'; galFilter = ''; galSig = ''; galRender(); return; }
     var chip = e.target.closest('.gal-chip');
     if (chip) { galFilter = chip.getAttribute('data-gf') || ''; galSig = ''; galRender(); return; }
     var th = e.target.closest('.gal-th');
     if (!th) return;
     var fg = th.closest('figure'), gi = fg && fg.parentNode ? [].indexOf.call(fg.parentNode.children, fg) : -1;
-    if (th.hasAttribute('data-ill')) openIllust(th); else openSkin(th, th.getAttribute('data-gt') || '');
+    if (th.hasAttribute('data-ill')) openIllust(th);
+    else if (th.hasAttribute('data-arc')) openVideo('img', th.getAttribute('data-img') || '', th.getAttribute('data-gt') || '');
+    else openSkin(th, th.getAttribute('data-gt') || '');
     galNavSet(gi);
   });
   // 갤러리 크게 보기: 좌우 화살표/키보드(←,→)/좌우 쓸어넘기기로 목록 순서대로 이동 (처음·끝에서는 반대쪽으로 이어짐)
