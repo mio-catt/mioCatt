@@ -48,6 +48,15 @@
     if (!h) h = '<p class="vi-d vi-none">획득 방법·가격·설명은 아직 정리 중이에요.</p>';
     return h;
   }
+  // 도감(아이템 도감) 정보: 시트에서 가져온 등급·획득처·설명·소개문
+  function arcInfoHtml(v) {
+    var h = '';
+    if (v.g) h += '<div class="vi-row"><span class="vi-k">등급</span><span class="vi-v">' + esc(v.g) + '</span></div>';
+    if (v.src) h += '<div class="vi-row"><span class="vi-k">획득처</span><span class="vi-v">' + esc(v.src) + '</span></div>';
+    if (v.d) h += '<p class="vi-d">' + esc(v.d) + '</p>';
+    if (v.fl) h += '<p class="vi-d"><em>' + esc(v.fl) + '</em></p>';
+    return h;
+  }
   function openVideo(kind, ref, title, yk, info) {
     if ($('vmodal').hidden) vmOpener = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;
     bgm.pause(); galNavSet(-1);

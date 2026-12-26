@@ -55,7 +55,7 @@
     if (!isStaticMode) return [];
     if (!ARC_DATA) { galArchiveLoad(); return []; }
     return ARC_DATA.map(function (v, i) {
-      return { cat: v.cat, name: v.n || '', idx: i, img: 'assets/archive/' + encodeURIComponent(v.fn) };
+      return { cat: v.cat, name: v.n || '', idx: i, img: 'assets/archive/' + encodeURIComponent(v.fn), d: v.d || '', fl: v.fl || '', g: v.g || '', src: v.src || '' };
     });
   }
   function galRender() {
@@ -119,7 +119,7 @@
       }).join('');
     } else if (galTab === 'arc') {
       galList = shown; cards = shown.slice(0, galPage).map(galCard = function (x) {
-        return '<figure class="gal-it"><button type="button" class="gal-th" data-arc="1" data-img="' + esc(x.img) + '" data-gt="' + esc(x.name) + '" aria-label="' + esc(x.name) + ' 크게 보기"><img src="' + esc(x.img) + '" alt="' + esc(x.name) + '" loading="lazy" decoding="async"></button><figcaption><b>' + esc(x.name) + '</b><span>' + esc(ARC_CAT_KO[x.cat] || x.cat) + '</span></figcaption></figure>';
+        return '<figure class="gal-it"><button type="button" class="gal-th" data-arc="1" data-idx="' + x.idx + '" data-img="' + esc(x.img) + '" data-gt="' + esc(x.name) + '" aria-label="' + esc(x.name) + ' 크게 보기"><img src="' + esc(x.img) + '" alt="' + esc(x.name) + '" loading="lazy" decoding="async"></button><figcaption><b>' + esc(x.name) + '</b><span>' + esc(ARC_CAT_KO[x.cat] || x.cat) + '</span></figcaption></figure>';
       }).join('');
     } else {
       galList = shown; cards = shown.slice(0, galPage).map(galCard = function (x) {
@@ -182,7 +182,12 @@
     if (!th) return;
     var fg = th.closest('figure'), gi = fg && fg.parentNode ? [].indexOf.call(fg.parentNode.children, fg) : -1;
     if (th.hasAttribute('data-ill')) openIllust(th);
-    else if (th.hasAttribute('data-arc')) openVideo('img', th.getAttribute('data-img') || '', th.getAttribute('data-gt') || '');
+    else if (th.hasAttribute('data-arc')) {
+      var aidx = parseInt(th.getAttribute('data-idx'), 10), adata = (isFinite(aidx) && ARC_DATA) ? ARC_DATA[aidx] : null;
+      var ainfo = adata && (adata.d || adata.fl || adata.g || adata.src) ? arcInfoHtml(adata) : null;
+      if (ainfo) openVideo('img', th.getAttribute('data-img') || '', th.getAttribute('data-gt') || '', null, ainfo);
+      else openVideo('img', th.getAttribute('data-img') || '', th.getAttribute('data-gt') || '');
+    }
     else openSkin(th, th.getAttribute('data-gt') || '');
     galNavSet(gi);
   });
