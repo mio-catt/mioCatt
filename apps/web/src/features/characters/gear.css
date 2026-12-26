@@ -1,4 +1,10 @@
 /* 아크·콘솔 */
+.ak-mixing { display: flex; align-items: center; gap: 4px; margin: 10px 0; font-size: .83rem; font-weight: 800; color: var(--arc-soft); }
+.ak-mixing span { margin-right: 4px; }
+.ak-mixing button { flex: 1; max-width: 66px; min-height: 36px; padding: 2px 0; border: 1px solid var(--arc-stroke); border-radius: 8px; background: var(--arc-raised); color: var(--arc-ink); font: inherit; cursor: pointer; }
+.ak-mixing button:hover, .ak-mixing button:focus-visible { border-color: var(--arc-focus); }
+.ak-mixing button[aria-pressed=true] { background: var(--arc-focus); border-color: var(--arc-focus); color: var(--arc-on, #101524); }
+@media (max-width: 380px) { .ak-mixing span { display: none; } }
 .gr-top { display: flex; gap: 12px; align-items: center; }
 .gr-pic { flex: none; width: 38%; max-width: 150px; aspect-ratio: 1; border-radius: 14px; background: rgba(40,60,100,.06); border: 1px solid #cdd1d9; display: grid; place-items: center; overflow: hidden; }
 .gr-pic img { width: 100%; height: 100%; object-fit: contain; display: block; }
