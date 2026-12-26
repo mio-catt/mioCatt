@@ -50,12 +50,15 @@
   }
   // 도감(아이템 도감) 정보: 시트에서 가져온 등급·획득처·설명·소개문
   function arcInfoHtml(v) {
-    var h = '';
-    if (v.g) h += '<div class="vi-row"><span class="vi-k">등급</span><span class="vi-v">' + esc(v.g) + '</span></div>';
-    if (v.src) h += '<div class="vi-row"><span class="vi-k">획득처</span><span class="vi-v">' + esc(v.src) + '</span></div>';
-    if (v.d) h += '<p class="vi-d">' + esc(v.d) + '</p>';
-    if (v.fl) h += '<p class="vi-d vi-bubble"><em>' + esc(v.fl) + '</em></p>';
-    return h;
+    // 자료가 일부만 등록된 경우에도 같은 상세창을 사용해요.
+    function field(value, fallback) {
+      return esc(String(value || '').trim() || fallback);
+    }
+    v = v || {};
+    return '<div class="vi-row"><span class="vi-k">등급</span><span class="vi-v">' + field(v.g, '미등록') + '</span></div>' +
+      '<div class="vi-row"><span class="vi-k">획득처</span><span class="vi-v">' + field(v.src, '미등록') + '</span></div>' +
+      '<p class="vi-d">' + field(v.d, '등록된 설명이 없습니다.') + '</p>' +
+      '<p class="vi-d vi-bubble"><em>' + field(v.fl, '등록된 소개문이 없습니다.') + '</em></p>';
   }
   function openVideo(kind, ref, title, yk, info) {
     if ($('vmodal').hidden) vmOpener = document.activeElement && document.activeElement !== document.body ? document.activeElement : null;

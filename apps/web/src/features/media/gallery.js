@@ -190,9 +190,31 @@
     if (th.hasAttribute('data-ill')) { openIllust(th); return; }
     if (th.hasAttribute('data-arc')) {
       var aidx = parseInt(th.getAttribute('data-idx'), 10), adata = (isFinite(aidx) && ARC_DATA) ? ARC_DATA[aidx] : null;
-      var ainfo = adata && (adata.d || adata.fl || adata.g || adata.src) ? arcInfoHtml(adata) : null;
-      if (ainfo) openVideo('img', th.getAttribute('data-img') || '', th.getAttribute('data-gt') || '', null, ainfo);
-      else openVideo('img', th.getAttribute('data-img') || '', th.getAttribute('data-gt') || '');
+      var info = '<div class="arc-fields">' + arcInfoHtml(adata) + '</div>';
+      openVideo('img', th.getAttribute('data-img') || '', th.getAttribute('data-gt') || '', null, info);
+      $('vm-info').scrollTop = $('vm-wrap').scrollTop = 0;
+      if (adata && adata.variants && adata.variants.length) {
+        // 같은 그림을 쓰는 아이템의 정보는 섞지 않고 한 번에 하나씩 보여 줘요.
+        var choices = [adata].concat(adata.variants);
+        var label = document.createElement('label'), select = document.createElement('select');
+        label.className = 'arc-variants';
+        label.textContent = '같은 이미지를 쓰는 아이템 (' + choices.length + ')';
+        select.tabIndex = 0;
+        choices.forEach(function (item, i) {
+          select.add(new Option((i + 1) + '. ' + item.n, i));
+        });
+        label.appendChild(select);
+        var panel = $('vm-info');
+        panel.appendChild(label);
+        select.addEventListener('change', function () {
+          var item = choices[select.selectedIndex];
+          $('vm-title').textContent = item.n;
+          var img = $('vm-stage').querySelector('img');
+          if (img) img.alt = item.n;
+          panel.querySelector('.arc-fields').innerHTML = arcInfoHtml(item);
+          panel.scrollTop = 0;
+        });
+      }
       return;
     }
     openSkin(th, th.getAttribute('data-gt') || '');
@@ -222,7 +244,7 @@
   $('vm-prev').addEventListener('click', function (e) { e.stopPropagation(); galStep(-1); });
   $('vm-next').addEventListener('click', function (e) { e.stopPropagation(); galStep(1); });
   document.addEventListener('keydown', function (e) {
-    if ($('vmodal').hidden || galNavI < 0) return;
+    if ($('vmodal').hidden || galNavI < 0 || e.target.tagName === 'SELECT') return;
     if (e.key === 'ArrowLeft') { e.preventDefault(); galStep(-1); } else if (e.key === 'ArrowRight') { e.preventDefault(); galStep(1); }
   });
   (function () {

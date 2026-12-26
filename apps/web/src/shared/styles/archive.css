@@ -330,6 +330,9 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
 #vmodal .skinm .vi-row{gap:12px;font-size:15px;margin:0 0 13px}
 #vmodal .skinm .vi-k,#vmodal .skinm .vi-bond{background:#1c3441;color:var(--arc-focus);padding:6px 9px;font-size:13px;border-radius:7px;font-weight:850}
 #vmodal .skinm .vi-k{min-width:70px}
+#vmodal .arc-fields{overflow-wrap:anywhere}
+#vmodal .arc-variants{display:grid;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--arc-stroke);color:var(--arc-focus);font-size:13px;font-weight:750}
+#vmodal .arc-variants select{width:100%;min-width:0;padding:10px;border-radius:8px;border:1px solid var(--arc-stroke);background:var(--arc-card,#1d263a);color:inherit;font:inherit;text-overflow:ellipsis}
 #vmodal .vi-v{overflow-wrap:anywhere;color:#f0f4ff}
 #vmodal .skin-steps{display:flex;align-items:center;gap:14px;padding-top:24px;margin-top:auto;color:#abb9d3;font:bold 14px/1 Arial;font-variant-numeric:tabular-nums}
 #vmodal .skin-steps button,#vmodal .vm-nav{background:#1d263a;color:var(--arc-focus);border:1px solid #34425e;border-radius:10px;width:41px;height:41px;font:22px/1 Arial;cursor:pointer;display:grid;place-items:center}
