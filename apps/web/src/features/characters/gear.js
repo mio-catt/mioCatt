@@ -257,13 +257,24 @@
     }).join('') + '</div></div>';
   }
   // 아크 효과 글(「효과 이름」 설명\n…)을 읽기 좋은 조각으로: 효과 이름 머리글 · 줄마다 문단 · 믹싱 1티어 수치 강조 · 괄호(믹싱 증가량/지속 조건)는 작고 연하게 · 변형 아크 줄 · 「키워드」 강조
-  function arkRich(text, highlightValues) {
+  var arkMixRule = /(\d+(?:\.\d+)?)(%?)\s*\(믹싱 1티어마다 \+(\d+(?:\.\d+)?)\2 증가(?:하되 5티어만 \+\d+(?:\.\d+)?\2)?, 믹싱 5티어 기준 (\d+(?:\.\d+)?)\2\)/g;
+  function arkRich(text, highlightValues, tier) {
     var lines = String(text == null ? '' : text).split('\n').map(function (l) { return l.trim(); }).filter(Boolean), head = '';
     var body = lines.map(function (ln, i) {
       var h = esc(ln), m, vt = '';
       if (i === 0 && (m = /^「([^」]+)」\s*/.exec(h))) { head = '<p class="ak-hd"><span class="ak-k">효과</span><b>' + m[1] + '</b></p>'; h = h.slice(m[0].length); if (!h) return ''; }
       if ((m = /^(변형 아크·「[^」]+」)\s*[:：]\s*/.exec(h))) { vt = '<b class="ak-vt">' + m[1] + '</b> '; h = h.slice(m[0].length); }
-      if (highlightValues) h = h.replace(/\d+(?:,\d{3})*(?:\.\d+)?(?:%|P|중첩)?/g, '<b class="ak-v">$&</b>');
+      if (tier) {
+        h = h.replace(arkMixRule, function (_, base, unit, step, last) {
+          // 은하의 찰나처럼 마지막 증가량이 다른 경우도 5티어 확정값을 사용해요.
+          var value = tier === 5 ? Number(last) : Number(base) + (tier - 1) * Number(step);
+          return '<b class="ak-v">' + Number(value.toFixed(2)) + unit + '</b>';
+        });
+      } else if (highlightValues) {
+        h = h.replace(/&#\d+;|\d+(?:,\d{3})*(?:\.\d+)?(?:%|P|중첩)?/g, function (value) {
+          return value[0] === '&' ? value : '<b class="ak-v">' + value + '</b>';
+        });
+      }
       h = h.replace(/\((?!믹싱 1티어마다)([^()]+)\)/g, '<span class="ak-cd">($1)</span>')
         .replace(/(\d[\d,]*(?:\.\d+)?%?)\s*\((믹싱 1티어마다[^)]*)\)/g, '<b class="ak-v">$1</b> <span class="ak-mx">($2)</span>')
         .replace(/「([^」]+)」/g, '<span class="ak-t">「$1」</span>');
@@ -273,16 +284,21 @@
   }
   // text는 기본 효과, mixingUpgrades는 믹싱 2티어부터의 설명입니다.
   function arkEffect(item) {
-    if (!Array.isArray(item.mixingUpgrades) || !item.mixingUpgrades.length) return arkRich(item.text);
-    var title = /^「[^」]+」/.exec(item.text);
-    var levels = [title ? item.text.slice(title[0].length) : item.text].concat(item.mixingUpgrades);
+    var explicit = Array.isArray(item.mixingUpgrades) && item.mixingUpgrades.length > 0;
+    var text = String(item.text || ''), title = /^「[^」]+」/.exec(text);
+    var base = title ? text.slice(title[0].length) : text;
+    if (!explicit) {
+      var rest = base.replace(arkMixRule, '');
+      if (rest === base || rest.includes('믹싱 1티어마다')) return arkRich(text);
+    }
+    var levels = explicit ? [base].concat(item.mixingUpgrades) : Array(5).fill(base);
     return (title ? arkRich(title[0]) : '') +
       '<div class="ak-mixing" role="group" aria-label="믹싱 티어"><span>믹싱</span>' +
       levels.map(function (_, i) {
         return '<button type="button" aria-pressed="' + (i === 0) + '">' + (i + 1) + '티어</button>';
       }).join('') + '</div><div class="ak-effects" aria-live="polite">' +
       levels.map(function (text, i) {
-        return '<div' + (i ? ' hidden' : '') + '>' + arkRich(text, true) + '</div>';
+        return '<div' + (i ? ' hidden' : '') + '>' + arkRich(text, explicit, explicit ? 0 : i + 1) + '</div>';
       }).join('') + '</div>';
   }
   function selectArkMixing(event) {
