@@ -5,6 +5,25 @@
   var BNC = [['memories', '추억 상영관', ''], ['missions', '인연 임무', '해금 조건'], ['city', '도시 산책', '해금 조건']];
   var BNI = { info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1-3 9-3 10 0"/></svg>', talk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg>' };
   function bnGet(id) { return bnState[id] || (bnState[id] = { tab: 'info', cat: 'memories', sel: null }); }
+  function bondRewardsHtml(c) {
+    var gifts = Array.isArray(c.bondGifts) ? c.bondGifts : [];
+    var rewards = Array.isArray(c.bondRewards) ? c.bondRewards : [];
+    var out = '';
+    if (gifts.length) {
+      out += '<h4 class="bd-heading">선호 선물 <small>호감도</small></h4><ul class="bd-list bd-gifts">' +
+        gifts.map(function (gift) {
+          return '<li><span>' + esc(gift.name) + '</span><strong>+' + Number(gift.amount).toLocaleString('ko-KR') + '</strong></li>';
+        }).join('') + '</ul>';
+    }
+    if (rewards.length) {
+      out += '<h4 class="bd-heading">인연 레벨별 보상</h4><ol class="bd-list bd-rewards">' +
+        rewards.map(function (reward) {
+          return '<li><strong>Lv.' + esc(String(reward.level)) + '</strong><div>' + esc(reward.items.join(' · ')) +
+            (reward.unlock ? '<p>해금 · ' + esc(reward.unlock) + '</p>' : '') + '</div></li>';
+        }).join('') + '</ol>';
+    }
+    return out;
+  }
   function bondHtml(c) {
     var st = bnGet(c.id), out = '<h3>인연</h3><div class="media-body"><div class="bd-cards">' +
       '<button type="button" class="bd-card' + (st.tab === 'info' ? ' on' : '') + '" data-bn="info"><span class="sk-ic">' + BNI.info + '</span>자료</button>' +
@@ -12,7 +31,8 @@
     if (st.tab === 'info') {
       var role = (c.bondRole || '').trim(), tx = (c.bondText || '').trim();
       if (role || tx) { var pc = (typeof EMV !== 'undefined' && EMV[c.element]) || '#6a7080'; out += '<div class="bd-say bd-pc" style="margin-top:12px;--pc:' + pc + '">' + (tx ? '<p>' + esc(tx) + '</p>' : '') + (role ? '<p class="bd-role">' + esc(role) + '</p>' : '') + '</div>'; }
-      else out += '<p class="bd-none">아직 공개되지 않았어요.</p>';
+      var rewards = bondRewardsHtml(c);
+      out += rewards || (role || tx ? '' : '<p class="bd-none">아직 공개되지 않았어요.</p>');
     } else {
       var hg = c.hangout && typeof c.hangout === 'object' ? c.hangout : {}, cat = BNC.filter(function (x) { return x[0] === st.cat; })[0] || BNC[0], arr = Array.isArray(hg[cat[0]]) ? hg[cat[0]] : [];
       out += '<div class="bd-tabs bn-tabs" role="tablist">' + BNC.map(function (x) { return '<button type="button" data-bnc="' + x[0] + '" class="' + (x[0] === cat[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>';
