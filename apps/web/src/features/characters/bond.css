@@ -7,7 +7,7 @@
 .bd-gifts strong, .bd-rewards strong { flex: none; font-variant-numeric: tabular-nums; }
 .bd-rewards strong { min-width: 3em; }
 .bd-list.bd-rewards li p { margin-top: 4px; font-size: .84rem; }
-.bd-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.bd-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(0,1fr)); gap: 10px; } /* 버튼 개수(인연 3개·파일 2개)에 맞춰 균등 분할 */
 .bd-card { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid #cdd1d9; background: #f4f5f8; color: #292d36; font: inherit; font-weight: 700; cursor: pointer; text-align: left; }
 .bd-card .sk-ic { width: 34px; height: 34px; }
 .bd-card.on { border-color: #2a2b30; background: #fff; box-shadow: 0 0 0 2px #2a2b30 inset; }
