@@ -1,10 +1,9 @@
 /* 인연 대사 */
 .bd-heading { display: flex; justify-content: space-between; align-items: baseline; margin: 20px 0 8px; font-size: 1.02rem; }
 .bd-heading small, .bd-gifts strong { color: var(--arc-focus); }
-/* 선호 선물: 줄로 늘어놓지 않고 작은 칸으로 배열해요(값은 js 에서 호감도 오름차순으로 미리 정렬) */
-.bd-list.bd-gifts { grid-template-columns: repeat(auto-fit,minmax(110px,1fr)); }
-.bd-gifts li { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; font-size: .84rem; line-height: 1.4; word-break: keep-all; overflow-wrap: anywhere; }
-.bd-gifts strong { font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+/* 선호 선물: 같은 호감도(인연수치)끼리 한 영역(li)으로 묶어요(js 에서 수치별로 그룹 지어 오름차순 배열) */
+.bd-gifts li strong { display: block; margin-bottom: 4px; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.bd-gifts li p { word-break: keep-all; overflow-wrap: anywhere; }
 .bd-tabs + .bd-say { margin-top: 0; }
 .bd-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(0,1fr)); gap: 10px; } /* 버튼 개수(인연 3개·파일 2개)에 맞춰 균등 분할 */
 .bd-card { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid #cdd1d9; background: #f4f5f8; color: #292d36; font: inherit; font-weight: 700; cursor: pointer; text-align: left; }

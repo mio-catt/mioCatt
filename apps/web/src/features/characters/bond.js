@@ -5,13 +5,19 @@
   var BNC = [['memories', '추억 상영관', ''], ['missions', '인연 임무', '해금 조건'], ['city', '도시 산책', '해금 조건']];
   var BNI = { info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1-3 9-3 10 0"/></svg>', gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>', talk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg>' };
   function bnGet(id) { return bnState[id] || (bnState[id] = { tab: 'info', cat: 'memories', sel: null, rl: 1 }); }
-  function bondGiftsHtml(c) { // 선호 선물: 호감도(인연수치)가 낮은 것부터 높은 순으로, 줄이 아니라 칸(그리드)으로 배열해요
+  function bondGiftsHtml(c) { // 선호 선물: 호감도(인연수치)가 같은 선물끼리 한 영역으로 묶고, 그 영역을 낮은 수치부터 순서대로 배열해요
     var gifts = Array.isArray(c.bondGifts) ? c.bondGifts : [];
     if (!gifts.length) return '';
-    var sorted = gifts.slice().sort(function (a, b) { return Number(a.amount) - Number(b.amount); });
+    var byAmt = {}, order = [];
+    gifts.forEach(function (gift) {
+      var amt = Number(gift.amount);
+      if (!byAmt[amt]) { byAmt[amt] = []; order.push(amt); }
+      byAmt[amt].push(gift.name);
+    });
+    order.sort(function (a, b) { return a - b; });
     return '<h4 class="bd-heading">선호 선물 <small>호감도</small></h4><ul class="bd-list bd-gifts">' +
-      sorted.map(function (gift) {
-        return '<li><span>' + esc(gift.name) + '</span><strong>+' + Number(gift.amount).toLocaleString('ko-KR') + '</strong></li>';
+      order.map(function (amt) {
+        return '<li><strong>+' + amt.toLocaleString('ko-KR') + '</strong><p>' + byAmt[amt].map(esc).join(' · ') + '</p></li>';
       }).join('') + '</ul>';
   }
   function bondRewardsHtml(c, st) { // 인연 레벨별 보상: 아크 랭크 버튼처럼 Lv.1~N 버튼을 누르면 그 레벨 보상만 아래에 나와요
