@@ -181,16 +181,22 @@
     var th = e.target.closest('.gal-th');
     if (!th) return;
     var fg = th.closest('figure'), gi = fg && fg.parentNode ? [].indexOf.call(fg.parentNode.children, fg) : -1;
-    if (th.hasAttribute('data-ill')) openIllust(th);
-    else if (th.hasAttribute('data-arc')) {
+    openGalThumb(th);
+    galNavSet(gi);
+  });
+  // 썸네일 하나를 종류(일러스트/도감/스킨)에 맞게 열어요. 클릭과 이전·다음 이동(galStep) 둘 다 여기로 모아서
+  // 둘이 따로 놀다 한쪽만 도감(data-arc)을 깜빡해 스킨 모달로 잘못 열리는 일(이미지 엑박)이 없게 해요.
+  function openGalThumb(th) {
+    if (th.hasAttribute('data-ill')) { openIllust(th); return; }
+    if (th.hasAttribute('data-arc')) {
       var aidx = parseInt(th.getAttribute('data-idx'), 10), adata = (isFinite(aidx) && ARC_DATA) ? ARC_DATA[aidx] : null;
       var ainfo = adata && (adata.d || adata.fl || adata.g || adata.src) ? arcInfoHtml(adata) : null;
       if (ainfo) openVideo('img', th.getAttribute('data-img') || '', th.getAttribute('data-gt') || '', null, ainfo);
       else openVideo('img', th.getAttribute('data-img') || '', th.getAttribute('data-gt') || '');
+      return;
     }
-    else openSkin(th, th.getAttribute('data-gt') || '');
-    galNavSet(gi);
-  });
+    openSkin(th, th.getAttribute('data-gt') || '');
+  }
   // 갤러리 크게 보기: 좌우 화살표/키보드(←,→)/좌우 쓸어넘기기로 목록 순서대로 이동 (처음·끝에서는 반대쪽으로 이어짐)
   var galNavI = -1;
   function galNavSet(i) {
@@ -208,7 +214,7 @@
     var ord = galOrder(), pos = ord.indexOf(galNavI), i = ord[(pos + d + n) % n];
     while (grid.children.length <= i && $('gal-more')) galMore();
     var fg = grid.children[i], th = fg && fg.querySelector('.gal-th'); if (!th) return;
-    if (th.hasAttribute('data-ill')) openIllust(th); else openSkin(th, th.getAttribute('data-gt') || '');
+    openGalThumb(th);
     galNavSet(i);
     var nx = grid.children[ord[(ord.indexOf(i) + d + n) % n]], nb = nx && nx.querySelector('.gal-th[data-ill]'), ni = nb && nb.getAttribute('data-img');
     if (ni) { var pl = new Image(); pl.referrerPolicy = 'no-referrer'; pl.src = largeOf(ni); }

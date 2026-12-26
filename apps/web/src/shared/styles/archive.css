@@ -268,6 +268,8 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
 #site-main .archive .gal-it{transition:border-color .15s}
 #site-main .archive .gal-it:hover{border-color:var(--arc-focus)}
 #site-main .archive .gal-th{background:repeating-linear-gradient(135deg,#ffffff04 0 14px,transparent 14px 28px),var(--arc-raised)}
+#site-main .archive .gal-th[data-arc="1"]{padding:16px;box-sizing:border-box}
+#site-main .archive .gal-th[data-arc="1"] img{object-fit:contain}
 #site-main .archive .gal-it figcaption{padding:12px 13px 14px;gap:4px;border-top:1px solid var(--arc-stroke)}
 #site-main .archive .gal-it figcaption b{color:var(--arc-ink);font-weight:850;font-size:15px}
 #site-main .archive .gal-it figcaption span{color:var(--arc-soft);font-size:13px}
@@ -376,6 +378,7 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
  #site-main .archive :is(.gal-grid:not(.gal-lps)){grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
  #site-main .archive .gal-it figcaption{padding:10px}
  #site-main .archive .gal-it figcaption b{font-size:14px}
+ #site-main .archive .gal-th[data-arc="1"]{padding:10px}
  #site-main .archive .gal-chip,#site-main .archive .cal-vers button,#site-main .archive .nm-chip{font-size:12px;padding:6px 8px}
  #site-main .archive .cal-vers{padding:8px}
  #site-main .archive .cal-ev{font-size:10px}
