@@ -589,6 +589,14 @@ button.sk-cl:focus-visible { outline: 2px solid #1f8fb0; outline-offset: 2px; }
   #skillbox .sk-cr b { margin-left: auto; max-width: 100%; }
 }
 /* 인연 대사 */
+.bd-heading { display: flex; justify-content: space-between; align-items: baseline; margin: 20px 0 8px; font-size: 1.02rem; }
+.bd-heading small, .bd-gifts strong, .bd-rewards strong, .bd-rewards li p { color: var(--arc-focus); }
+.bd-list.bd-gifts { grid-template-columns: repeat(auto-fit,minmax(min(100%,250px),1fr)); }
+.bd-gifts li, .bd-rewards li { display: flex; gap: 12px; font-size: .91rem; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+.bd-gifts li { align-items: center; justify-content: space-between; }
+.bd-gifts strong, .bd-rewards strong { flex: none; font-variant-numeric: tabular-nums; }
+.bd-rewards strong { min-width: 3em; }
+.bd-list.bd-rewards li p { margin-top: 4px; font-size: .84rem; }
 .bd-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .bd-card { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid #cdd1d9; background: #f4f5f8; color: #292d36; font: inherit; font-weight: 700; cursor: pointer; text-align: left; }
 .bd-card .sk-ic { width: 34px; height: 34px; }
@@ -615,6 +623,8 @@ button.sk-cl:focus-visible { outline: 2px solid #1f8fb0; outline-offset: 2px; }
 .bd-none { margin: 12px 0 0; color: #6a7080; }
 
 /* 아크·콘솔 */
+.gr-card .ark-tx .ak-effects .ak-cd .ak-v { font-size: 1.08em; }
+.gr-card .ark-tx .ak-effects + .ark-flv { font-weight: 700; font-style: italic; }
 .ak-mixing { display: flex; align-items: center; gap: 4px; margin: 10px 0; font-size: .83rem; font-weight: 800; color: var(--arc-soft); }
 .ak-mixing span { margin-right: 4px; }
 .ak-mixing button { flex: 1; max-width: 66px; min-height: 36px; padding: 2px 0; border: 1px solid var(--arc-stroke); border-radius: 8px; background: var(--arc-raised); color: var(--arc-ink); font: inherit; cursor: pointer; }
@@ -5745,6 +5755,25 @@ function statIcHtml(label) {
   var BNC = [['memories', '추억 상영관', ''], ['missions', '인연 임무', '해금 조건'], ['city', '도시 산책', '해금 조건']];
   var BNI = { info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1-3 9-3 10 0"/></svg>', talk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg>' };
   function bnGet(id) { return bnState[id] || (bnState[id] = { tab: 'info', cat: 'memories', sel: null }); }
+  function bondRewardsHtml(c) {
+    var gifts = Array.isArray(c.bondGifts) ? c.bondGifts : [];
+    var rewards = Array.isArray(c.bondRewards) ? c.bondRewards : [];
+    var out = '';
+    if (gifts.length) {
+      out += '<h4 class="bd-heading">선호 선물 <small>호감도</small></h4><ul class="bd-list bd-gifts">' +
+        gifts.map(function (gift) {
+          return '<li><span>' + esc(gift.name) + '</span><strong>+' + Number(gift.amount).toLocaleString('ko-KR') + '</strong></li>';
+        }).join('') + '</ul>';
+    }
+    if (rewards.length) {
+      out += '<h4 class="bd-heading">인연 레벨별 보상</h4><ol class="bd-list bd-rewards">' +
+        rewards.map(function (reward) {
+          return '<li><strong>Lv.' + esc(String(reward.level)) + '</strong><div>' + esc(reward.items.join(' · ')) +
+            (reward.unlock ? '<p>해금 · ' + esc(reward.unlock) + '</p>' : '') + '</div></li>';
+        }).join('') + '</ol>';
+    }
+    return out;
+  }
   function bondHtml(c) {
     var st = bnGet(c.id), out = '<h3>인연</h3><div class="media-body"><div class="bd-cards">' +
       '<button type="button" class="bd-card' + (st.tab === 'info' ? ' on' : '') + '" data-bn="info"><span class="sk-ic">' + BNI.info + '</span>자료</button>' +
@@ -5752,7 +5781,8 @@ function statIcHtml(label) {
     if (st.tab === 'info') {
       var role = (c.bondRole || '').trim(), tx = (c.bondText || '').trim();
       if (role || tx) { var pc = (typeof EMV !== 'undefined' && EMV[c.element]) || '#6a7080'; out += '<div class="bd-say bd-pc" style="margin-top:12px;--pc:' + pc + '">' + (tx ? '<p>' + esc(tx) + '</p>' : '') + (role ? '<p class="bd-role">' + esc(role) + '</p>' : '') + '</div>'; }
-      else out += '<p class="bd-none">아직 공개되지 않았어요.</p>';
+      var rewards = bondRewardsHtml(c);
+      out += rewards || (role || tx ? '' : '<p class="bd-none">아직 공개되지 않았어요.</p>');
     } else {
       var hg = c.hangout && typeof c.hangout === 'object' ? c.hangout : {}, cat = BNC.filter(function (x) { return x[0] === st.cat; })[0] || BNC[0], arr = Array.isArray(hg[cat[0]]) ? hg[cat[0]] : [];
       out += '<div class="bd-tabs bn-tabs" role="tablist">' + BNC.map(function (x) { return '<button type="button" data-bnc="' + x[0] + '" class="' + (x[0] === cat[0] ? 'on' : '') + '">' + x[1] + '</button>'; }).join('') + '</div>';
@@ -8230,13 +8260,13 @@ function statIcHtml(label) {
     }).join('') + '</div></div>';
   }
   // 아크 효과 글(「효과 이름」 설명\n…)을 읽기 좋은 조각으로: 효과 이름 머리글 · 줄마다 문단 · 믹싱 1티어 수치 강조 · 괄호(믹싱 증가량/지속 조건)는 작고 연하게 · 변형 아크 줄 · 「키워드」 강조
-  function arkRich(text, highlightPercent) {
+  function arkRich(text, highlightValues) {
     var lines = String(text == null ? '' : text).split('\n').map(function (l) { return l.trim(); }).filter(Boolean), head = '';
     var body = lines.map(function (ln, i) {
       var h = esc(ln), m, vt = '';
       if (i === 0 && (m = /^「([^」]+)」\s*/.exec(h))) { head = '<p class="ak-hd"><span class="ak-k">효과</span><b>' + m[1] + '</b></p>'; h = h.slice(m[0].length); if (!h) return ''; }
       if ((m = /^(변형 아크·「[^」]+」)\s*[:：]\s*/.exec(h))) { vt = '<b class="ak-vt">' + m[1] + '</b> '; h = h.slice(m[0].length); }
-      if (highlightPercent) h = h.replace(/\d+(?:\.\d+)?%/g, '<b class="ak-v">$&</b>');
+      if (highlightValues) h = h.replace(/\d+(?:,\d{3})*(?:\.\d+)?(?:%|P|중첩)?/g, '<b class="ak-v">$&</b>');
       h = h.replace(/\((?!믹싱 1티어마다)([^()]+)\)/g, '<span class="ak-cd">($1)</span>')
         .replace(/(\d[\d,]*(?:\.\d+)?%?)\s*\((믹싱 1티어마다[^)]*)\)/g, '<b class="ak-v">$1</b> <span class="ak-mx">($2)</span>')
         .replace(/「([^」]+)」/g, '<span class="ak-t">「$1」</span>');

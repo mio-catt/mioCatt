@@ -257,13 +257,13 @@
     }).join('') + '</div></div>';
   }
   // 아크 효과 글(「효과 이름」 설명\n…)을 읽기 좋은 조각으로: 효과 이름 머리글 · 줄마다 문단 · 믹싱 1티어 수치 강조 · 괄호(믹싱 증가량/지속 조건)는 작고 연하게 · 변형 아크 줄 · 「키워드」 강조
-  function arkRich(text, highlightPercent) {
+  function arkRich(text, highlightValues) {
     var lines = String(text == null ? '' : text).split('\n').map(function (l) { return l.trim(); }).filter(Boolean), head = '';
     var body = lines.map(function (ln, i) {
       var h = esc(ln), m, vt = '';
       if (i === 0 && (m = /^「([^」]+)」\s*/.exec(h))) { head = '<p class="ak-hd"><span class="ak-k">효과</span><b>' + m[1] + '</b></p>'; h = h.slice(m[0].length); if (!h) return ''; }
       if ((m = /^(변형 아크·「[^」]+」)\s*[:：]\s*/.exec(h))) { vt = '<b class="ak-vt">' + m[1] + '</b> '; h = h.slice(m[0].length); }
-      if (highlightPercent) h = h.replace(/\d+(?:\.\d+)?%/g, '<b class="ak-v">$&</b>');
+      if (highlightValues) h = h.replace(/\d+(?:,\d{3})*(?:\.\d+)?(?:%|P|중첩)?/g, '<b class="ak-v">$&</b>');
       h = h.replace(/\((?!믹싱 1티어마다)([^()]+)\)/g, '<span class="ak-cd">($1)</span>')
         .replace(/(\d[\d,]*(?:\.\d+)?%?)\s*\((믹싱 1티어마다[^)]*)\)/g, '<b class="ak-v">$1</b> <span class="ak-mx">($2)</span>')
         .replace(/「([^」]+)」/g, '<span class="ak-t">「$1」</span>');

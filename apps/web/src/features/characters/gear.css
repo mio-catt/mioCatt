@@ -1,4 +1,6 @@
 /* 아크·콘솔 */
+.gr-card .ark-tx .ak-effects .ak-cd .ak-v { font-size: 1.08em; }
+.gr-card .ark-tx .ak-effects + .ark-flv { font-weight: 700; font-style: italic; }
 .ak-mixing { display: flex; align-items: center; gap: 4px; margin: 10px 0; font-size: .83rem; font-weight: 800; color: var(--arc-soft); }
 .ak-mixing span { margin-right: 4px; }
 .ak-mixing button { flex: 1; max-width: 66px; min-height: 36px; padding: 2px 0; border: 1px solid var(--arc-stroke); border-radius: 8px; background: var(--arc-raised); color: var(--arc-ink); font: inherit; cursor: pointer; }
