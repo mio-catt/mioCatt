@@ -3047,6 +3047,8 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
 #vmodal :is(#vm-close,.vm-nav,.skin-steps button):hover{background:var(--arc-focus);color:#0b1521}
 #vmodal .vm-info{background:#121726;color:#f1f4ff;line-height:1.7}
 #vmodal .vm-info .vi-d{color:#c0cce3;line-height:1.85;word-break:keep-all;overflow-wrap:anywhere;font-size:15px}
+#vmodal .vm-info .vi-bubble{position:relative;margin-top:11px;padding:11px 15px;border-radius:4px 14px 14px 14px;background:#1c3441;border:1px solid #2a4a5e}
+#vmodal .vm-info .vi-bubble::before{content:"";position:absolute;left:16px;top:-7px;width:0;height:0;border-left:7px solid transparent;border-right:7px solid transparent;border-bottom:7px solid #1c3441}
 #vmodal .vm-wrap.skinm:not(.postm){
  display:grid;grid-template-columns:minmax(0,1.45fr) minmax(310px,1fr);grid-template-rows:auto minmax(0,1fr);
  width:min(1060px,calc(100vw - 144px));height:min(800px,90dvh);overflow:hidden
@@ -3123,6 +3125,7 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
  #vmodal .skinm:not(.postm) .vm-info{padding:16px}
  #vmodal .skinm .vi-row{margin:0 0 9px;font-size:14px}
  #vmodal .vm-info .vi-d{font-size:14px;line-height:1.7}
+ #vmodal .vm-info .vi-bubble{padding:9px 12px;margin-top:9px}
  #vmodal .skin-steps{padding-top:15px}
 }
 @media(max-width:399px){.arc-en{display:none}#site-main .archive .pt-chips{gap:4px}#site-main .archive .pt-newb{padding:8px 10px;font-size:13px}}
@@ -8554,7 +8557,7 @@ function statIcHtml(label) {
     if (v.g) h += '<div class="vi-row"><span class="vi-k">등급</span><span class="vi-v">' + esc(v.g) + '</span></div>';
     if (v.src) h += '<div class="vi-row"><span class="vi-k">획득처</span><span class="vi-v">' + esc(v.src) + '</span></div>';
     if (v.d) h += '<p class="vi-d">' + esc(v.d) + '</p>';
-    if (v.fl) h += '<p class="vi-d"><em>' + esc(v.fl) + '</em></p>';
+    if (v.fl) h += '<p class="vi-d vi-bubble"><em>' + esc(v.fl) + '</em></p>';
     return h;
   }
   function openVideo(kind, ref, title, yk, info) {

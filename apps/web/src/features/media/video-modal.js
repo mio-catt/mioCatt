@@ -54,7 +54,7 @@
     if (v.g) h += '<div class="vi-row"><span class="vi-k">등급</span><span class="vi-v">' + esc(v.g) + '</span></div>';
     if (v.src) h += '<div class="vi-row"><span class="vi-k">획득처</span><span class="vi-v">' + esc(v.src) + '</span></div>';
     if (v.d) h += '<p class="vi-d">' + esc(v.d) + '</p>';
-    if (v.fl) h += '<p class="vi-d"><em>' + esc(v.fl) + '</em></p>';
+    if (v.fl) h += '<p class="vi-d vi-bubble"><em>' + esc(v.fl) + '</em></p>';
     return h;
   }
   function openVideo(kind, ref, title, yk, info) {
