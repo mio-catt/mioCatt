@@ -48193,7 +48193,7 @@
   "p34": {
     "name": "네모",
     "nameAlt": "Nemo",
-    "order": 33,
+    "order": 27.5,
     "version": "2.0",
     "element": "주",
     "summary": "세부 정보 공개 대기 중",
@@ -48252,7 +48252,7 @@
     ],
     "name": "싱클레어",
     "nameAlt": "Sinclair-Dvorak",
-    "order": 27.5,
+    "order": 36,
     "version": "2.n",
     "summary": "세부 정보 공개 대기 중",
     "growthGuide": {
