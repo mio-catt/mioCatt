@@ -2940,6 +2940,7 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
  border:1px solid var(--arc-stroke);border-radius:14px;background-color:var(--arc-panel);color:var(--arc-ink);box-shadow:0 4px 0 #02061144
 }
 #site-main .archive :is(.pt-empty,.nt-none,.gal-empty,.cal-empty,.nm-empty){padding:28px 12px;color:var(--arc-soft);text-align:center;font-weight:650}
+@media(min-width:721px){#site-main #utilhub-view .ph-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #site-main .ph-row{gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
 #site-main .ph-card{
  position:relative;display:flex;align-items:flex-start;flex-direction:column;justify-content:flex-start;gap:10px;
@@ -3079,6 +3080,7 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
  #site-main .ph-card small{font-size:13px;line-height:1.55}
  .arc-arrow{right:13px;bottom:auto;top:16px;font-size:23px}
  #site-main .archive .arc-sub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px}
+ #site-main .archive .arc-sub:has(a[href="#체크리스트"]){grid-template-columns:1fr .85fr 1fr 1.2fr}
  #site-main .archive .arc-sub a{font-size:12px;min-height:36px;padding:5px 2px;word-break:keep-all;text-align:center}
  #site-main .archive .arc-sub .arc-back{grid-column:1/-1;justify-content:flex-start;padding:3px 7px;min-height:27px}
  #site-main #customParty-view .arc-sub{display:flex}
@@ -3545,6 +3547,156 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
     <a href="#대회">대회<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
   </div>
 </div>
+<template id="checklist-template">
+<style>
+*{box-sizing:border-box}
+:host{display:block;--bg:var(--arc-deep);--panel:var(--arc-panel);--raised:var(--arc-raised);--line:var(--arc-stroke);--text:var(--arc-ink);--soft:var(--arc-soft);--cyan:var(--arc-focus);--pink:var(--arc-hot);--on:var(--arc-on,#101524);--edge:#07081033;--hover:var(--arc-raised);color:var(--text);font-size:15px;line-height:1.55;letter-spacing:-.035em;word-break:keep-all;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+button,input{font:inherit;letter-spacing:inherit;color:inherit}
+button,a,input[type=checkbox],summary{cursor:pointer}
+a{color:inherit;text-decoration:none}
+button{border:0;padding:0;background:none;font-weight:750}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+h1,h2,p{margin:0}
+.layout{display:grid;grid-template-columns:clamp(263px,25vw,304px) minmax(0,1fr);gap:26px;align-items:start}
+aside{position:sticky;top:18px}
+.progress,#periods,article,.switch,dialog,#searchBar{background:var(--panel);border-radius:15px;border:1px solid var(--line);box-shadow:0 4px 0 var(--edge)}
+.progress{isolation:isolate;position:relative;overflow:hidden;background:linear-gradient(110deg,#98e4e9,#9dd4df);color:#101827;border:none;padding:18px 21px 19px}
+.halftone{position:absolute;inset:0;z-index:-2;background:radial-gradient(#0e445b40 1.2px,transparent 1.45px) 0 0/7px 7px;mask-image:linear-gradient(115deg,transparent 18%,black 80%)}
+.progress img{width:49%;height:81%;object-fit:contain;position:absolute;top:4%;right:4%;z-index:-1;filter:drop-shadow(3px 4px 0 #f4ffffaa);transform:rotate(-6deg)}
+.ribbon{display:inline-block;transform:skew(-10deg);font-style:normal;font-size:11px;background:#15151a;color:white;box-shadow:3px 3px 0 #f2598b;padding:5px 10px;margin-left:1px}
+.total{margin-top:15px;font-size:15px;font-weight:900}
+.percentage{font:italic 1000 43px/1 Arial,sans-serif;letter-spacing:-.05em}
+.percentage i{font-size:23px;margin-left:4px}
+.meter{height:7px;margin-top:14px;border-radius:8px;background:#12253435;overflow:hidden}
+.meter div{height:100%;background:#122134;transition:width .2s}
+#periods{padding:10px;margin:17px 0 15px;display:grid;gap:4px}
+#periods button,.bar,.filters,.filters button,.switch,.toolbar,.section-title,.reset,.task-title,.ver,.tools{display:flex;align-items:center}
+#periods button{color:var(--soft);gap:12px;padding:11px 14px;font-weight:800;min-height:48px;border-radius:9px;text-align:left;font-size:16px}
+#periods button:first-child{margin-bottom:5px}
+#periods button:not([aria-pressed=true]):hover,.task:hover{background:var(--hover)}
+#periods button[aria-pressed=true],.switch button[aria-pressed=true],dialog button:last-child{background:var(--cyan);color:var(--on)}
+.ic{display:block;width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.num{font:700 13px/1.4 Arial,sans-serif;letter-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+#periods .num{margin-left:auto}
+.hint,.footnote{color:var(--soft);font-size:13px;line-height:1.75}.hint{padding:0 7px}.footnote{margin-top:20px}
+#state{font-weight:750;color:var(--cyan)}#state.error{color:var(--pink)}
+.backups{display:flex;gap:7px;margin:7px 0}
+.backups button{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--text);flex:1}
+.backups button:hover{border-color:var(--cyan);color:var(--cyan)}
+.toolbar,.bar{justify-content:space-between;gap:12px}
+.toolbar{margin-bottom:16px}
+.switch{padding:5px;gap:4px;border-radius:11px;box-shadow:none}
+.switch button{border-radius:7px;min-height:34px;padding:5px 21px;font-weight:800;font-size:14px;color:var(--soft)}
+.filters{gap:20px}
+.filters button,.reset{gap:6px;font-size:14px;min-height:36px;color:var(--soft)}
+.filters .ic,.reset .ic{width:17px;height:17px}
+.filters button[aria-pressed=true],.filters button:hover,.reset:hover,.switch button[aria-pressed=false]:hover,footer a:hover,summary:hover{color:var(--cyan)}
+#star[aria-pressed=true],#star:hover{color:var(--pink)}
+#star[aria-pressed=true] svg{fill:currentColor}
+#searchBar{display:flex;gap:8px;align-items:center;padding:5px 15px;margin-bottom:16px}
+#query{border:none;background:none;flex:1;min-width:0;height:38px;font-size:16px}
+article{overflow:hidden;margin:0 0 18px;scroll-margin-top:12px}
+.bar{padding:18px 22px 16px;border-bottom:1px solid var(--line);background:linear-gradient(110deg,#91dfe60c,transparent 73%)}
+.shut .bar{border-bottom:none}
+.section-title{gap:10px;flex-wrap:wrap}
+.section-title .ic{width:23px;height:23px;color:var(--cyan)}
+h2{font-size:21px;font-style:italic;font-weight:950;letter-spacing:-.05em;line-height:1.25;-webkit-text-stroke:.25px}
+.bar .num,.ver{color:var(--cyan);font-size:14px}
+.ver,.tag{font-size:12px;font-weight:800;line-height:20px;background:var(--raised);padding:1px 8px;border-radius:5px;gap:4px}
+.ver .ic{width:12px;height:12px}
+.bar p{margin-top:5px;color:var(--soft);font-size:13px}
+.tools{gap:14px;flex:none}.fold{color:var(--soft);padding:8px 0 8px 6px}.shut .fold{transform:rotate(180deg)}
+.reset{font-size:13px}.reset:disabled{color:var(--soft);opacity:.65;cursor:default}
+.task{display:flex;align-items:center;gap:17px;cursor:pointer;position:relative;padding:17px 23px;transition:background .15s}
+.task+.task:before{content:"";position:absolute;top:0;height:1px;left:22px;right:22px;background:var(--line);opacity:.67}
+.task input{margin:0;appearance:none;width:23px;height:23px;flex:none;border:2px solid var(--soft);border-radius:6px;display:grid;place-items:center;background:#889cce08}
+.task:hover input,.task input:checked{border-color:var(--cyan)}
+.task input:checked{background:var(--cyan)}
+.task input:checked:before{content:"";width:10px;height:5px;border:solid var(--on);border-width:0 0 3px 3px;transform:translateY(-1px) rotate(-45deg)}
+.task-title{gap:9px;flex-wrap:wrap;font-weight:850;font-size:17px;line-height:1.45}
+.task small{display:block;color:var(--soft);font-size:14px;margin-top:3px;line-height:1.6}
+.task input:checked+span .name{text-decoration:line-through;color:var(--soft)}
+.task:has(:checked){background:#80dfe90a}
+.priority{color:var(--pink);font-size:12px;font-weight:850;display:inline-flex;align-items:center;gap:3px}
+.priority svg{height:13px;width:13px;fill:currentColor}
+.tag{color:var(--cyan)}
+.empty{padding:45px 22px;text-align:center;color:var(--soft)}.empty button{display:block;margin:15px auto 0;color:var(--cyan)}
+footer a{display:inline-block;margin-right:14px}footer>a{margin-left:auto;margin-right:0;flex:none}footer details div{margin-top:10px}footer>span{line-height:20px;flex:none}
+dialog{width:min(92vw,390px);padding:27px;color:var(--text)}dialog::backdrop{background:#040611bb;backdrop-filter:blur(4px)}
+dialog p{font-size:14px;color:var(--soft);margin:12px 0 21px}
+dialog form>div{display:flex;gap:10px;justify-content:end}dialog button{padding:9px 17px;border-radius:7px}
+#presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin-bottom:21px}
+#presets button{display:grid;place-content:center;background:var(--raised);color:var(--text);border:1px solid var(--line);padding:4px 0;min-height:52px;font-size:17px;font-variant-numeric:tabular-nums}
+#presets button:last-child{font-size:13px}
+#presets small{font-size:10px;line-height:1.1;color:var(--cyan)}
+#presets button:hover{border-color:var(--cyan)}
+#presets button[aria-pressed=true]{background:var(--cyan);color:var(--on);border-color:var(--cyan)}
+#presets button[aria-pressed=true] small{color:inherit}
+#versionInput{background:var(--raised);border:1px solid var(--line);border-radius:7px;padding:10px;width:100%;margin-bottom:15px;font-size:16px}
+@media(max-height:700px){aside{position:static}}
+@media(max-width:850px){
+.layout{display:block}aside{position:static}.progress{padding:13px 18px 16px}.progress img{right:5%;width:137px;height:98%}.total{margin-top:9px;font-size:14px}.percentage{font-size:34px}.meter{width:calc(100% - 129px);margin-top:9px;height:6px}
+#periods{grid-template-columns:repeat(3,minmax(0,1fr));margin:14px 0 17px;gap:5px;padding:7px}
+#periods button:first-child{grid-column:1/-1;margin-bottom:0;flex-direction:row;gap:8px;min-height:40px}
+#periods button:first-child .num{margin-left:auto}
+#periods button{justify-content:center;font-size:14px;gap:6px;background:var(--raised);padding:7px 10px;min-height:44px}
+#periods button:first-child:not([aria-pressed=true]){background:transparent}
+#periods .ic{width:17px;height:17px}
+.hint{margin:16px 0 0;padding:0}
+}
+@media(max-width:600px){
+#periods button:not(:first-child) .ic{display:none}
+#periods button{padding:8px;gap:2px}#periods .num{font-size:12px}
+.switch{padding:4px;gap:2px}.switch button{padding:4px 10px;font-size:13px;min-height:32px}
+.toolbar{margin-bottom:13px;gap:5px}.filters{gap:11px}.filters button{font-size:13px;gap:4px}.filters svg.ic{width:15px;height:15px}
+.bar{padding:15px;align-items:flex-start;gap:4px}.section-title{gap:7px}h2{font-size:18px}
+.bar .num{font-size:12px}.bar p{font-size:12px}.section-title .ic{width:19px;height:19px}.ver .ic{height:12px;width:12px}
+.tools{gap:7px;margin-top:-5px}.reset{font-size:12px;gap:4px}.fold{padding-left:1px}.task{gap:12px;padding:14px 15px;align-items:flex-start}
+.task input{width:21px;height:21px;margin-top:2px}.task-title{font-size:15px;gap:6px}.task small{font-size:13px}.task+.task:before{left:15px;right:15px}
+}
+@media(max-width:370px){.switch button{padding:4px 7px}.filters{gap:6px}.filters button{font-size:12px}.task-title{gap:5px}.headline span{font-size:9px}#periods button{padding:7px 5px;font-size:13px}.reset span{display:none}.reset{padding:0 4px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#disk{font-size:13px;color:var(--cyan);margin:1px 0 6px} .sources{font-size:13px;color:var(--soft);margin-top:14px} .sources a{display:inline-block;margin:8px 15px 0 0;color:var(--cyan)}
+@media(max-width:380px){.filters{gap:5px}.filters button{font-size:11px}.switch button{padding:4px 6px}}
+</style>
+<div class="layout">
+<aside>
+<div class="progress">
+<div class="halftone"></div><img id="mascot" alt="">
+<div class="ribbon">PROGRESS</div>
+<div class="total">전체 진행률</div>
+<div class="percentage"><strong id="pct">0</strong><i>%</i></div>
+<div class="meter"><div></div></div>
+</div>
+<nav id="periods" aria-label="숙제 주기"></nav>
+<div class="hint" id="note">
+<p id="state" role="status">이 브라우저에 저장돼요. 초기화 전에 백업을 받아 주세요.</p>
+<div class="backups"><button id="export">백업 받기</button><button id="import">기록 불러오기</button><input type="file" accept=".json,application/json" id="backupFile" hidden></div>
+<button id="disk" hidden>파일 자동 저장 연결</button>
+<p>다음 회차에는 해당 주기의 체크를 해제해 주세요.</p>
+</div>
+</aside>
+<div class="workspace">
+<div class="toolbar">
+<div class="switch" aria-label="정렬" role="group"><button id="grouped" aria-pressed="true">주기별</button><button id="alpha" aria-pressed="false">가나다순</button></div>
+<div class="filters"><button id="find" aria-label="숙제 검색" title="숙제 검색"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button><button id="star" aria-pressed="false">우선만</button><button id="left" aria-pressed="false">미완료만</button></div>
+</div>
+<div id="searchBar" hidden><input type="search" id="query" aria-label="숙제 검색" placeholder="숙제 이름이나 설명으로 검색"><button aria-label="검색 닫기" id="cancelSearch">✕</button></div>
+<div id="board"></div>
+<p class="footnote">한국 시간 기준 · 실제 초기화 시점은 게임 내 남은 시간을 확인해 주세요.</p>
+</div>
+</div>
+<details class="sources"><summary>참고 자료</summary><a href="https://ntelife.kr/games/nte/checklist">엔티라이프 일정</a><a href="https://www.inven.co.kr/board/nte/6518/135">인벤 일일·주간</a><a href="https://m.inven.co.kr/board/nte/6518/47">마켓·인연</a><a href="https://www.gameple.co.kr/news/articleView.html?idxno=215735">시즌 마감</a></details>
+<dialog id="confirm" aria-labelledby="prompt"><form method="dialog"><h2 id="prompt"></h2><p id="explain"></p><div><button value="cancel" autofocus>취소</button><button value="ok">체크 해제</button></div></form></dialog>
+<dialog id="edit" aria-labelledby="versionLabel"><form>
+<h2 id="versionLabel">버전별 기록</h2><p>버전을 선택하면 해당 버전의 체크 기록이 열려요.</p>
+<div id="presets" role="group" aria-label="버전 선택"></div>
+<input id="versionInput" required pattern="[0-9]{1,2}[.][0-9]{1,2}" maxlength="5" inputmode="decimal" aria-label="버전 번호" placeholder="예) 1.6" list="known" hidden>
+<datalist id="known"></datalist><div><button type="button" id="stop">취소</button><button type="submit">적용</button></div>
+</form></dialog>
+</template>
 <main id="site-main">
   <section id="list-view" aria-labelledby="list-title">
     <div class="hub">
@@ -3629,7 +3781,13 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
       <a class="ph-card" href="#NAPS"><b>NAPS</b><small>게임 속 지도 메뉴예요</small></a>
       <a class="ph-card" href="#연주"><b>연주</b><small>기타·피아노·드럼 연주 악보와 영상을 공유해요</small></a>
       <a class="ph-card" href="#핑크퍼스"><b>핑크퍼스</b><small>「핑크퍼스를 털어라」 파밍 루트를 공유해요</small></a>
+      <a class="ph-card" href="#체크리스트"><b>체크리스트</b><small>일간부터 버전별 숙제까지 진행 상황을 기록해요</small></a>
     </div>
+  </section>
+
+  <section id="checklist-view" class="pt-view" aria-labelledby="checklist-title" hidden>
+    <h2 id="checklist-title">숙제 체크리스트</h2>
+    <div id="checklist-root"></div>
   </section>
 
   <section id="naps-view" class="pt-view" aria-labelledby="naps-title" hidden>
@@ -4846,7 +5004,7 @@ window.NTE_BUILD_REV = '__BUILD_REV__';
   // 화면 주소: #홈 · #버전-캘린더-일정 · #갤러리 · #파티-구성 · #NAPS · #연주 · #핑크퍼스 · #업데이트 · #공지 (이름의 공백은 -, 맨 처음 들머리 화면은 #home 이나 주소 없음).
   // 코드 안쪽에서는 예전 이름(list · calendar · gallery · party · naps · play · pinkpus · updates · notice)을 그대로 써요.
   // 예전 영문 주소(#list · #party-12 · #play-3 …)도 그대로 열리고, 열리면 주소창은 한국어로 바로잡혀요.
-  var RT_NAME = { list: '홈', calendar: '버전-캘린더-일정', gallery: '갤러리', party: '파티-구성', partyhub: '파티-편성', karma: '궤도너머-침묵의고리', illusion: '과거의-잔상', utilhub: '유틸리티', naps: 'NAPS', play: '연주', pinkpus: '핑크퍼스', pcontest: '대회', customParty: '나만의-조합', updates: '업데이트', notice: '공지' };
+  var RT_NAME = { list: '홈', calendar: '버전-캘린더-일정', gallery: '갤러리', party: '파티-구성', partyhub: '파티-편성', karma: '궤도너머-침묵의고리', illusion: '과거의-잔상', utilhub: '유틸리티', naps: 'NAPS', play: '연주', pinkpus: '핑크퍼스', checklist: '체크리스트', pcontest: '대회', customParty: '나만의-조합', updates: '업데이트', notice: '공지' };
   var RT_SUB = { party: 1, karma: 1, illusion: 1, play: 1, pinkpus: 1, customParty: 1, updates: 1, notice: 1 };   // 끝에 -<글 번호>(업데이트는 -1-6 처럼 버전)를 붙여 그 글로 바로 갈 수 있는 화면
   var RT_LEGACY = { list: ['캐릭터-목록'] };   // 주소 이름을 바꾼 화면: 예전 주소(2026-12-23 전의 #캐릭터-목록)도 그대로 열리고, 열리면 주소창은 새 이름으로 바로잡혀요
   function rtDecode(h) { var s = String(h == null ? '' : h).replace(/^#/, ''); try { s = decodeURIComponent(s); } catch (e) {} return s.normalize('NFC'); }
@@ -4860,11 +5018,11 @@ window.NTE_BUILD_REV = '__BUILD_REV__';
   // 안쪽 이름 → 주소: rtHash('calendar') = '#버전-캘린더-일정', rtHash('party', 'abc') = '#파티-구성-abc'
   function rtHash(name, id) { return '#' + (RT_NAME[name] || name) + (id ? '-' + id : ''); }
   // 안쪽 이름 주소('list' · 'party-12')를 한국어 주소로. 화면 주소가 아니면 ''.
-  function rtOuter(inner) { var m = /^(list|calendar|gallery|party|partyhub|karma|illusion|utilhub|naps|play|pinkpus|pcontest|customParty|updates|notice)(?:-(.+))?$/.exec(String(inner == null ? '' : inner)); return !m || (m[2] && !RT_SUB[m[1]]) ? '' : rtHash(m[1], m[2] || ''); }
+  function rtOuter(inner) { var m = /^(list|calendar|gallery|party|partyhub|karma|illusion|utilhub|naps|play|pinkpus|checklist|pcontest|customParty|updates|notice)(?:-(.+))?$/.exec(String(inner == null ? '' : inner)); return !m || (m[2] && !RT_SUB[m[1]]) ? '' : rtHash(m[1], m[2] || ''); }
   // 캐릭터 상세 주소: #<한국어 이름> (예: #잔홍 · 이름에 공백이 있으면 -로 이어요: #아카네-린).
   // 예전 주소(#character-p23 · #character-잔홍)와 번호(#p23)·영문 이름(#Zankou)도 그대로 열리고, 열리면 주소창은 #잔홍 으로 바로잡혀요.
   // 다른 화면 주소(#홈 · #갤러리 · #파티-구성-12 · 예전 #list · #calendar · #캐릭터-목록 …)와 플랫폼이 쓰는 주소(#settings · #comment-… 등)는 캐릭터 이름으로 보지 않아요.
-  var CH_NOT = /^(?:home|list|calendar|gallery|party|naps|play|pinkpus|updates|notice|guitar|settings|sidebar|customize|upgrade|downloads|홈|캐릭터-목록|버전-캘린더-일정|갤러리|파티-구성|연주|핑크퍼스|업데이트|공지)(?:-.*)?$|^comment-/i;
+  var CH_NOT = /^(?:home|list|calendar|gallery|party|naps|play|pinkpus|checklist|utilhub|updates|notice|guitar|settings|sidebar|customize|upgrade|downloads|홈|캐릭터-목록|버전-캘린더-일정|갤러리|파티-구성|연주|핑크퍼스|체크리스트|유틸리티|업데이트|공지)(?:-.*)?$|^comment-/i;
   function charSlug(c) { return String(c && c.name != null ? c.name : '').normalize('NFC').trim().replace(/[\s_]+/g, '-').replace(/[#?\/\\%]/g, ''); }
   function charHash(c) { return '#' + (charSlug(c) || String(c && c.id || '')); }
   // 주소(#…)에서 캐릭터 키(이름·번호)를 꺼내요. 한글은 주소에서 %EC… 로 인코딩돼 있을 수 있어서 풀어 줘요. 캐릭터 주소가 아니면 ''.
@@ -10280,6 +10438,459 @@ window.NTE_MAP = {
     return CAT.rev || '';
   }
   window.NTE_CAT = { state: function () { return CAT.state; }, source: function () { return CAT.source; }, get: function (id) { return CAT.byId[id] || null; }, revision: catRevisionNow }; // 읽기 전용 조회(점검·확장용)
+  function mountChecklist(){
+    const host=document.getElementById("checklist-root");
+    if(host.shadowRoot)return;
+    const root=host.attachShadow({mode:"open"});
+    root.append(document.getElementById("checklist-template").content.cloneNode(true));
+    // 체크 기록의 키는 원래 주기 번호와 항목 순서에 따라 정해지므로 새 항목은 각 배열 끝에 추가한다.
+    const lists=[
+  [
+    "매일",
+    "매일 오전 5시 · 자연 회복과 개별 대기시간은 별도",
+    [
+      [
+        "탐색 안내서 활약도 100",
+        "일일 과제를 골라 완료하고 단계별 환석 받기",
+        1
+      ],
+      [
+        "본성 픽셀 사용",
+        "키우는 캐릭터의 돌파·스킬·아크·드라이브 재료부터 파밍. 자연 회복분은 하루 240",
+        1
+      ],
+      [
+        "출석·우편·이벤트",
+        "접속 보상, 일일 이벤트 미션과 만료 임박 우편 확인. 월정액 이용자는 당일 보상도 받기",
+        1
+      ],
+      [
+        "시즌 패스 일일 임무",
+        "달성한 임무 경험치와 패스 레벨 보상 수령",
+        1
+      ],
+      [
+        "별미 카페",
+        "매출 회수, 재고 채우기, 운영 상태와 점장 특제 확인"
+      ],
+      [
+        "자택 이상 가구",
+        "일괄 수령 후 나무 상자 등 상호작용이 남은 가구 확인"
+      ],
+      [
+        "인연 선물",
+        "선물 가능 횟수 확인 후 인연을 올릴 캐릭터부터 주기"
+      ],
+      [
+        "도시 산책·영화관",
+        "오늘의 데이트와 영화 관람 호감도 보상 확인"
+      ],
+      [
+        "민트 사무실",
+        "민트 인연 7레벨을 달성했다면 호감도 대화 2회"
+      ],
+      [
+        "일로이·링코·치즈",
+        "보유한 경우 동물 쓰다듬기 3회, 콜라주 제작 최대 3회, 치즈 강공으로 폰즈 수집"
+      ],
+      [
+        "나쿠펜다의 연못·복나무",
+        "연못에 소원을 빌고 저녁에는 복나무 명패 확인. 복나무는 재사용 시간 확인"
+      ],
+      [
+        "마녀의 집",
+        "점술에서 일화·축복·보물찾기 확인"
+      ],
+      [
+        "999일 야화",
+        "단추 상점에서 필요한 이성질 유닛 교환 확인"
+      ],
+      [
+        "베이글",
+        "게시물 조회 5회, 좋아요 3회, 댓글 3회로 좋아요잼 챙기기"
+      ],
+      [
+        "낚시·어획물 시장",
+        "오늘의 추천 어종과 판매 조건 확인"
+      ],
+      [
+        "지도 순회",
+        "수갑 표시 단속 활동, 시민 분실물 반환, 필요한 필드 재료와 상점 재고 확인"
+      ]
+    ]
+  ],
+  [
+    "주간",
+    "매주 월요일 오전 5시 · 개별 콘텐츠의 마감 표기 우선",
+    [
+      [
+        "이상 순례 보상 3회",
+        "육성 중인 캐릭터에게 필요한 주간 보스 재료부터 받기",
+        1
+      ],
+      [
+        "도시 활력제 소진",
+        "배달·낚시·점장 특제 등 원하는 도시 일상에 나눠 쓰기",
+        1
+      ],
+      [
+        "시즌 패스 주간 임무",
+        "남은 목표와 주간 경험치, 미수령 보상 확인",
+        1
+      ],
+      [
+        "특수 시내 배송",
+        "우편함에서 활력제 없이 진행할 수 있는 특수 배송 찾기"
+      ],
+      [
+        "마몬·집사",
+        "자택 마몬의 폰즈 던전과 집사 소탕 잔여 횟수 확인"
+      ],
+      [
+        "주거지 수익",
+        "몽몽솜과 햄스터볼 보상, 들녘의 별장 수확물, 에이본 기숙사 옆 창고 확인"
+      ],
+      [
+        "에비스 경매장·주간 상점",
+        "필요한 가구와 성장 재료를 골라 입찰·교환"
+      ],
+      [
+        "배구 스타 주간 리그",
+        "주간 리그 보상 확인. 지원금은 격주 통합 한도에 포함"
+      ],
+      [
+        "필드 수집",
+        "단자부로의 장난 회수, 금고 순회, DSD 매장 보상 확인"
+      ]
+    ]
+  ],
+  [
+    "격주",
+    "타이쿤과 궤도 너머는 마감일이 다릅니다",
+    [
+      [
+        "타이쿤 프로젝트 지원금",
+        "격주 월요일 오전 6시 기준. 핑크퍼스를 털어라·배구 스타 주간 리그·땅땅땅 방치 수익의 합계 확인. 기본 100만 폰즈에 푸카 단계 보너스가 더해짐",
+        1
+      ],
+      [
+        "궤도 너머",
+        "격주 목요일 오전 6시 기준. 이번 고리의 도전 목표와 단계별 보상 수령 확인",
+        1
+      ]
+    ]
+  ],
+  [
+    "월간",
+    "매월 1일 오전 5시 · 한정 재고 우선",
+    [
+      [
+        "마켓 교환 뽑기권",
+        "방향치 기물로 교환할 수 있는 한정·상시 보드와 아크 모집권 재고 확인",
+        1
+      ],
+      [
+        "마켓 교환 나머지 재고",
+        "여유 재화로 필요한 폰즈·호감도 아이템·성장 재료 교환"
+      ]
+    ]
+  ],
+  [
+    "시즌",
+    "버전이나 이벤트마다 다릅니다. 진행 중인 항목만 확인하세요",
+    [
+      [
+        "시즌 패스 마감",
+        "시즌 임무와 레벨별 미수령 보상 확인",
+        1
+      ],
+      [
+        "기간 한정 전투",
+        "과거의 잔상·이상 결투 등 진행 중인 도전의 점수와 누적 보상 확인",
+        1
+      ],
+      [
+        "이벤트 상점·헌터 거래소",
+        "마감 시간이 표시된 재화와 교환 품목부터 확인",
+        1
+      ],
+      [
+        "기간 한정 출석·미니게임",
+        "7일 출석, 기간 임무, 도시 이벤트와 추가 보상 행사 확인"
+      ],
+      [
+        "캐릭터 체험·동행",
+        "진행 중인 체험과 동행 임무 완료 보상 확인"
+      ],
+      [
+        "웹 이벤트·교환 코드",
+        "공식 이벤트 참여 후 우편 수령, 만료 전 쿠폰 등록"
+      ]
+    ]
+  ],
+  [
+    "상시",
+    "한 번만 받거나 진행도에 따라 열리는 보상",
+    [
+      [
+        "스토리·의뢰",
+        "메인, 번외, 이상 의뢰, 조사와 숨겨진 일화"
+      ],
+      [
+        "지역 탐색",
+        "상자·퍼즐·수집물과 지역별 달성 보상"
+      ],
+      [
+        "계정 성장",
+        "탐색 안내서 누적 목표, 튜토리얼, 업적, 도감"
+      ],
+      [
+        "도시 타이쿤",
+        "도시 일상 최초 기록 및 단계 보상, 가구 컬렉션 등록"
+      ],
+      [
+        "인연·개인 콘텐츠",
+        "캐릭터별 인연 단계, 초대, 관련 스토리 보상"
+      ],
+      [
+        "미니게임 누적 보상",
+        "999일 야화 진룡의 시련과 단추 상점, 베이글 누적 우편 확인"
+      ],
+      [
+        "기타 해금 보상",
+        "푸카 멤버십·파라다이스 골드 카드 단계, 보유 차량 클럽 혜택, 공식 계정 연동 보상 확인"
+      ]
+    ]
+  ]
+];
+function validRecord(d){
+ if(!d||d.format!=='nte-checklist-v1'||!Array.isArray(d.versions)||!d.versions.length||
+ !d.versions.every(v=>typeof v==='string'&&/^[0-9]{1,2}\.[0-9]{1,2}$/.test(v))||
+ !d.marked||typeof d.marked!=='object'||Array.isArray(d.marked))return false;
+ return Object.entries(d.marked).every(([id,value])=>typeof value==='boolean'&&
+ /^(?:0-(?:[0-9]|1[0-5])|1-[0-8]|[23]-[01]|4-[0-5]|5-[0-6]|v[0-9]{1,2}\.[0-9]{1,2}-[0-5])$/.test(id));
+}
+const $=id=>root.getElementById(id);
+$('mascot').src=MT_ART;
+const paths={
+ all:'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z',
+ day:'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0 M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4M17.6 17.6 19 19M19 5l-1.4 1.4M6.4 17.6 5 19',
+ week:'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 3v4m10-4v4M3 10h18M8 15l2.5 2.5L16 13',
+ two:'M3 10a9 9 0 0 1 15-4l3 3m0-6v6h-6M21 14a9 9 0 0 1-15 4l-3-3m0 6v-6h6',
+ month:'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2ZM7 3v4m10-4v4M3 10h18M8 14h.1M12 14h.1M16 14h.1M8 17h.1M12 17h.1',
+ version:'M3 3h9l10 10-9 9L3 12ZM8.5 8a.5.5 0 1 1-1 0 .5.5 0 0 1 1 0',
+ always:'M12 12C8 5 2 6 2 12s6 7 10 0 10-6 10 0-6 7-10 0Z',
+ star:'M12 2l3 6.3 7 .9-5.1 5 1.35 7-6.25-3.4-6.25 3.4 1.35-7-5.1-5 7-.9Z',
+ left:'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2ZM7.5 12l3 3L17 9',
+ down:'M6 9l6 6 6-6',reset:'M3 11a9 9 0 1 0 2.5-5L3 9M3 3v6h6',list:'M4 6h1m4 0h11M4 12h1m4 0h11M4 18h1m4 0h11'
+};
+const icon=name=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[name]+'"/></svg>';
+const storage='nte-checklist-local-1';
+function read(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch{return fallback}}
+function statusText(message,error=false){
+ $('state').textContent=message;$('state').classList.toggle('error',error)
+}
+const marked=read(storage,{}),versions=read(storage+'-versions',['1.6']);
+function snapshot(){return {format:'nte-checklist-v1',marked,versions}}
+let diskHandle=null,writing=Promise.resolve(),pending=0;
+function save(key,value){
+ try{localStorage.setItem(key,JSON.stringify(value))}
+ catch{statusText('브라우저 저장 실패 · 백업을 받아 주세요.',true)}
+ if(diskHandle)writeBackup();
+}
+function writeBackup(){
+ const file=diskHandle;
+ const payload=JSON.stringify(snapshot(),null,2);
+ pending++;
+ statusText('파일에 저장 중…');
+ writing=writing.then(async()=>{
+  const stream=await file.createWritable();
+  await stream.write(payload);
+  await stream.close();
+  if(pending===1)statusText('파일 저장 완료 · 이 페이지를 닫으면 연결이 끝나요.');
+ }).catch(()=>{
+  diskHandle=null;
+  $('disk').textContent='파일 자동 저장 연결';
+  statusText('파일 저장 실패 · 백업을 받아 주세요.',true);
+ }).finally(()=>pending--);
+}
+if(typeof window.showSaveFilePicker==='function'&&window.isSecureContext){
+ $('disk').hidden=false;
+ $('disk').onclick=async()=>{
+  if(pending)return;
+  if(diskHandle){
+   diskHandle=null;
+   $('disk').textContent='파일 자동 저장 연결';
+   statusText('자동 저장 연결을 해제했어요. 이전 파일은 유지돼요.');
+   return;
+  }
+  try{
+   diskHandle=await window.showSaveFilePicker({suggestedName:'NTE-checklist-web.json',types:[{description:'체크리스트 백업',accept:{'application/json':['.json']}}]});
+   $('disk').textContent='파일 자동 저장 해제';
+   writeBackup();
+  }catch(e){if(e.name!=='AbortError')statusText('파일에 연결할 수 없어요. 백업 받기를 이용해 주세요.',true)}
+ };
+ window.addEventListener('beforeunload',e=>{if(pending){e.preventDefault();e.returnValue=''}});
+}
+
+let version=versions.at(-1),period=-1,alpha=false,core=false,left=false,query='';
+const names=['일간','주간','격주','월간','버전별','상시'];
+const icons=['day','week','two','month','version','always'];
+const desc=['매일 오전 5시 초기화 · 자연 회복은 별도','매주 월요일 오전 5시 초기화','타이쿤은 격주 월요일, 궤도 너머는 격주 목요일 오전 6시','매월 1일 오전 5시 초기화','진행 중인 이벤트와 버전 마감 보상을 확인하세요.','진행도에 따라 열리는 보상과 최초 보상'];
+const cmp=new Intl.Collator('ko-KR',{numeric:true,ignorePunctuation:true});
+const groups=lists.map(([, ,items],i)=>items.map(([title,info,important],j)=>({
+ title,info,important,i,get id(){return i===4&&version!=='1.6'?'v'+version+'-'+j:i+'-'+j}
+})).sort((a,b)=>cmp.compare(a.title,b.title)));
+const all=groups.flat(),done=rows=>rows.filter(r=>marked[r.id]).length;
+$('export').onclick=()=>{
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'}));
+ a.download='NTE-checklist-'+new Date().toISOString().slice(0,10)+'.json';
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+};
+$('import').onclick=()=>$('backupFile').click();
+$('backupFile').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;e.target.value='';
+ try{
+  if(file.size>65536)throw Error('size');
+  const incoming=JSON.parse(await file.text());
+  if(!validRecord(incoming))throw Error('format');
+  if(!confirm('백업의 체크 기록을 현재 기록에 추가할까요? 기존 체크는 유지돼요.'))return;
+  for(const [id,checked] of Object.entries(incoming.marked))if(checked)marked[id]=true;
+  const joined=[...new Set([...versions,...incoming.versions])];
+  version=incoming.versions.at(-1);
+  versions.splice(0,versions.length,...joined.filter(v=>v!==version),version);
+  save(storage,marked);save(storage+'-versions',versions);
+  if(!diskHandle&&!$('state').classList.contains('error'))statusText('백업을 이 브라우저에 불러왔어요.');
+  render();
+ }catch{alert('이환 체크리스트에서 받은 JSON 백업 파일을 선택해 주세요.')}
+};
+const folded=new Set();
+const btn=(id,flag)=>$(id).setAttribute('aria-pressed',flag);
+$('star').insertAdjacentHTML('afterbegin',icon('star'));
+$('left').insertAdjacentHTML('afterbegin',icon('left'));
+const nav=$('periods'),board=$('board');
+const buttons=['전체',...names].map((label,n)=>{
+ const el=document.createElement('button');
+ el.innerHTML=icon(n?icons[n-1]:'all')+label+'<span class="num"></span>';
+ el.onclick=()=>{period=n-1;alpha=false;folded.clear();render();if(innerWidth>850)window.scrollTo(0,0)};
+ nav.append(el);return el;
+});
+function update(){
+ const pct=Math.round(100*done(all)/all.length);
+ $('pct').textContent=pct;root.querySelector('.meter div').style.width=pct+'%';
+ buttons.forEach((el,n)=>{
+  const rows=n?groups[n-1]:all;
+  el.setAttribute('aria-pressed',period===n-1);
+  el.querySelector('.num').textContent=done(rows)+' / '+rows.length;
+ });
+ for(const card of board.children)if(card.rows){
+  const count=done(card.rows);
+  card.querySelector('.num').textContent=count+' / '+card.rows.length;
+  card.querySelector('.reset').disabled=!count;
+ }
+}
+function clearRows(rows,label){
+ const modal=$('confirm');
+ $('prompt').textContent=label+' 체크 해제';
+ $('explain').textContent='선택한 '+done(rows)+'개 항목의 체크를 해제할까요?';
+ modal.returnValue='';
+ modal.onclose=()=>{if(modal.returnValue!=='ok')return;rows.forEach(r=>delete marked[r.id]);save(storage,marked);render()};
+ modal.showModal();
+}
+function section(index,rows){
+ const title=index<0?'전체 가나다순':names[index];
+ const card=document.createElement('article'),hasVersion=index===4||index===-1&&rows.some(r=>r.i===4);
+ card.rows=rows;
+ card.innerHTML='<div class="bar"><div><div class="section-title">'+icon(index<0?'list':icons[index])+'<h2>'+title+'</h2><span class="num"></span>'+
+ (hasVersion?'<button class="ver" aria-label="버전 선택"><span></span>'+icon('down')+'</button>':'')+
+ '</div><p>'+(index<0?'모든 주기의 숙제를 이름순으로 표시합니다.':desc[index])+
+ '</p></div><div class="tools"><button class="reset" aria-label="'+title+' 체크 해제">'+icon('reset')+'<span>체크 해제</span></button><button class="fold">'+icon('down')+'</button></div></div><div class="tasks"></div>';
+ if(hasVersion){card.querySelector('.ver span').textContent='Ver. '+version;card.querySelector('.ver').onclick=openVersion}
+ const tasks=card.querySelector('.tasks'),fold=card.querySelector('.fold');
+ const toggle=()=>{
+  tasks.hidden=folded.has(index);card.classList.toggle('shut',tasks.hidden);
+  fold.setAttribute('aria-expanded',!tasks.hidden);fold.setAttribute('aria-label',title+(tasks.hidden?' 펼치기':' 접기'));
+ };
+ fold.onclick=()=>{if(folded.has(index))folded.delete(index);else folded.add(index);toggle()};
+ toggle();
+ card.querySelector('.reset').onclick=()=>clearRows(rows,title);
+ for(const item of rows){
+  const row=document.createElement('label');row.className='task';
+  row.innerHTML='<input type="checkbox"><span><span class="task-title">'+(index<0?'<span class="tag">'+names[item.i]+'</span>':'')+
+  '<span class="name"></span>'+(item.important?'<span class="priority">'+icon('star')+'우선</span>':'')+'</span><small></small></span>';
+  row.querySelector('.name').textContent=item.title;
+  row.querySelector('small').textContent=item.info;
+  const cb=row.firstChild;cb.checked=!!marked[item.id];
+  cb.onchange=()=>{
+   if(cb.checked)marked[item.id]=true;else delete marked[item.id];
+   save(storage,marked);
+   if(left)render();else update();
+  };
+  tasks.append(row)
+ }
+ board.append(card)
+}
+function render(){
+ board.replaceChildren();
+ btn('grouped',!alpha);btn('alpha',alpha);btn('star',core);btn('left',left);
+ const visible=r=>(!core||r.important)&&(!left||!marked[r.id])&&(!query||(r.title+' '+r.info).toLowerCase().includes(query));
+ if(alpha){
+  const rows=all.filter(visible).sort((a,b)=>cmp.compare(a.title,b.title));
+  if(rows.length)section(-1,rows);
+ }else groups.forEach((group,i)=>{
+  if(period!==-1&&period!==i)return;
+  const rows=group.filter(visible);
+  if(rows.length)section(i,rows);
+ });
+ if(!board.children.length){
+  board.innerHTML='<article class="empty">'+(left&&!query&&!core?'남은 숙제가 없어요.':'조건에 맞는 숙제가 없어요.')+'<button>필터 해제</button></article>';
+  board.querySelector('button').onclick=()=>{left=core=false;query=$('query').value='';render()};
+ }
+ update();
+}
+$('grouped').onclick=()=>{alpha=false;period=-1;folded.clear();render()};
+$('alpha').onclick=()=>{alpha=true;period=-1;folded.clear();render()};
+$('star').onclick=()=>{core=!core;folded.clear();render()};
+$('left').onclick=()=>{left=!left;folded.clear();render()};
+const releases=['1.6','1.5','1.4','1.3','1.2','1.1','1.0'];
+function selectVersion(v){
+ const custom=!releases.includes(v);
+ $('versionInput').hidden=!custom;
+ $('versionInput').value=v;
+ for(const button of $('presets').children){
+  button.setAttribute('aria-pressed',button.dataset.version===(custom?'':v));
+ }
+}
+for(const v of [...releases,'']){
+ const option=document.createElement('button');
+ option.type='button';option.dataset.version=v;
+ option.textContent=v||'직접 입력';
+ if(v===releases[0])option.insertAdjacentHTML('beforeend','<small>현재</small>');
+ option.onclick=()=>{
+  selectVersion(v||(releases.includes(version)?'':version));
+  if(!v)$('versionInput').focus();
+ };
+ $('presets').append(option);
+}
+function openVersion(){
+ $('known').replaceChildren(...versions.map(v=>new Option(v,v)));
+ selectVersion(version);$('edit').showModal();$('presets').querySelector('[aria-pressed=true]').focus();
+}
+$('stop').onclick=()=>$('edit').close();
+$('edit').querySelector('form').onsubmit=e=>{
+ e.preventDefault();version=$('versionInput').value;
+ const old=versions.indexOf(version);if(old>=0)versions.splice(old,1);versions.push(version);
+ save(storage+'-versions',versions);$('edit').close();render();
+};
+$('find').onclick=()=>{$('searchBar').hidden=false;$('query').focus()};
+$('query').oninput=e=>{query=e.target.value.trim().toLowerCase();folded.clear();render()};
+$('cancelSearch').onclick=()=>{$('searchBar').hidden=true;query=$('query').value='';render();$('find').focus()};
+const mobile=matchMedia('(max-width:850px)');
+function hint(){root.querySelector(mobile.matches?'.workspace':'aside').append($('note'))}
+mobile.addEventListener('change',hint);hint();render();
+
+  }
   // 화면 이동 전환(카드 확대·홈 입장 효과)을 한 곳에서 관리해요: 한 번에 하나만, 다른 이동이 시작되면 대기 중인 전환을 취소(늦게 주소를 바꾸지 않음)
   var NAV = window.__nav = { t: 0, els: [], undo: null };
   NAV.cancel = function () {
@@ -10291,7 +10902,7 @@ window.NTE_MAP = {
   // 지금 상세 화면에 그려 둔 캐릭터(데이터가 갱신돼도 같으면 모달·재생 위치·입력을 건드리지 않기 위한 표시)
   var DET = { id: '', key: '', sig: '' };
   function detSig(c) { try { return JSON.stringify(c); } catch (e) { return String(Math.random()); } }
-  var TITLES = { list: '캐릭터 목록', calendar: '캘린더', gallery: '갤러리', party: '파티 구성', partyhub: '파티 편성', karma: '궤도 너머 - 침묵의 고리', illusion: '과거의 잔상', utilhub: '유틸리티', naps: 'NAPS', play: '연주', pinkpus: '핑크퍼스', pcontest: '대회', customParty: '나만의 조합', updates: '업데이트', notice: '공지' };
+  var TITLES = { list: '캐릭터 목록', calendar: '캘린더', gallery: '갤러리', party: '파티 구성', partyhub: '파티 편성', karma: '궤도 너머 - 침묵의 고리', illusion: '과거의 잔상', utilhub: '유틸리티', naps: 'NAPS', play: '연주', pinkpus: '핑크퍼스', checklist: '체크리스트', pcontest: '대회', customParty: '나만의 조합', updates: '업데이트', notice: '공지' };
   // route: 주소가 바뀌었을 때(hashchange·직접 호출). dataOnly: 카탈로그가 갱신됐을 때 — 주소는 그대로라서 보던 모달·전환·펼친 분류를 닫지 않고,
   // 상세는 보던 캐릭터가 실제로 바뀌었을 때만 다시 그려요
   function route(noScroll, dataOnly) {
@@ -10310,14 +10921,17 @@ window.NTE_MAP = {
     var pm = /^party-([A-Za-z0-9_-]{1,40})$/.exec(h), gal = (h === 'gallery'), pty = (h === 'party') || !!pm;   // #파티-구성-<글 번호>(예전 #party-<글 번호>): 파티 게시판에서 그 글로 바로 이동(새 탭·새로고침·뒤로 가기에서도 같은 글)
     PT.focus = pm ? pm[1] : ''; if (!pm) PT.fdone = '';
     var ph = (h === 'partyhub');   // 파티 편성: 파티 구성 · 궤도 너머(침묵의 고리) · 과거의 잔상 중 고르는 들머리 화면
-    var uh = (h === 'utilhub');   // 유틸리티: NAPS · 연주 · 핑크퍼스 중 고르는 들머리 화면
+    var checklist = (h === 'checklist');
+    var uh = (h === 'utilhub');   // 유틸리티: NAPS · 연주 · 핑크퍼스 · 체크리스트 중 고르는 들머리 화면
     var pc = (h === 'pcontest');   // 대회: 나만의 조합 중 고르는 들머리 화면(앞으로 더 늘어날 수 있어요)
     var nps = (h === 'naps');   // NAPS: 게임 속 지도(features/map/map.js)
     var bdm = /^(play|pinkpus|karma|illusion|customParty)(?:-([A-Za-z0-9_-]{1,40}))?$/.exec(h), bdk = bdm ? bdm[1] : '';   // 유틸리티·파티 편성·대회 게시판: #연주 · #핑크퍼스 · #궤도너머-침묵의고리 · #과거의-잔상 · #나만의-조합 (끝에 -<글 번호>를 붙이면 그 글로 바로 이동)
     bdFocus(bdk, bdm && bdm[2] || '');
     var um = /^(updates|notice)(?:-([A-Za-z0-9_-]{1,40}))?$/.exec(h), ubd = um ? um[1] : '';   // #업데이트(-1-6 = 그 버전) · #공지(-9 = 그 공지)
-    $('list-view').hidden = !!m || cal || gal || pty || nps || !!bdk || !!ubd || ph || uh || pc;
+    $('list-view').hidden = !!m || cal || gal || pty || nps || !!bdk || !!ubd || ph || uh || checklist || pc;
     $('party-view').hidden = !pty; $('naps-view').hidden = !nps; $('partyhub-view').hidden = !ph; $('utilhub-view').hidden = !uh; $('pcontest-view').hidden = !pc;
+    $('checklist-view').hidden = !checklist;
+    if (checklist) mountChecklist();
     $('play-view').hidden = bdk !== 'play'; $('pinkpus-view').hidden = bdk !== 'pinkpus';
     $('karma-view').hidden = bdk !== 'karma'; $('illusion-view').hidden = bdk !== 'illusion';
     $('customParty-view').hidden = bdk !== 'customParty';
@@ -10345,7 +10959,7 @@ window.NTE_MAP = {
     if (!(dataOnly && (!m || keep))) { closeVideo(true); mediaUpdate(c); themeUpdate(c); }   // 데이터 갱신 때 상세가 아닌 화면(갤러리 등)의 모달은 닫지 않음
     if (!m) { DET.id = ''; DET.key = ''; DET.sig = ''; }
     try { document.title = (m ? (c && c.name ? c.name : '캐릭터') : home ? '' : (TITLES[pm ? 'party' : bdk || ubd || h] || TITLES.list)) + (m || !home ? ' · ' : '') + 'NTE World'; } catch (e) {}
-    if (!noScroll && !dataOnly && (m || home || cal || gal || pty || nps || bdk || ph || uh || pc || h === 'list' || (ubd === 'updates' || (ubd === 'notice' && !um[2])))) window.scrollTo(0, 0);
+    if (!noScroll && !dataOnly && (m || home || cal || gal || pty || nps || bdk || ph || uh || checklist || pc || h === 'list' || (ubd === 'updates' || (ubd === 'notice' && !um[2])))) window.scrollTo(0, 0);
   }
   // 캐릭터 상세 주소로 바로 들어와도 뒤로가기를 누르면 캐릭터 목록으로 가도록, 기록에 목록을 한 칸 끼워 둡니다.
   try {
@@ -10833,8 +11447,8 @@ window.NTE_MAP = {
     setDetailView(layout.dataset.view);
   }
   function setupArchive(){
-    var titles={calendar:'CALENDAR',gallery:'GALLERY',partyhub:'PARTY BUILDER',party:'PARTY BOARD',karma:'KARMA',illusion:'ILLUSION',utilhub:'TOOLS',naps:'MAP',play:'MUSIC',pinkpus:'PINKPUS',updates:'UPDATES',notice:'NOTICE',pcontest:'CONTEST',customParty:'MY PARTY'};
-    var groups={partyhub:['party','karma','illusion'],utilhub:['naps','play','pinkpus'],pcontest:['customParty']};
+    var titles={calendar:'CALENDAR',gallery:'GALLERY',partyhub:'PARTY BUILDER',party:'PARTY BOARD',karma:'KARMA',illusion:'ILLUSION',utilhub:'TOOLS',naps:'MAP',play:'MUSIC',pinkpus:'PINKPUS',checklist:'CHECKLIST',updates:'UPDATES',notice:'NOTICE',pcontest:'CONTEST',customParty:'MY PARTY'};
+    var groups={partyhub:['party','karma','illusion'],utilhub:['naps','play','pinkpus','checklist'],pcontest:['customParty']};
     var icons=[
       '<path d="M12 3l10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/>',
       '<circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="11" ry="5" transform="rotate(-42 12 12)"/><path d="M8 3a10 10 0 0 1 13 13M3 8a10 10 0 0 0 13 13"/>',
@@ -10842,6 +11456,7 @@ window.NTE_MAP = {
       '<path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16"/>',
       '<path d="M9 17V5l12-3v12M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/>',
       '<path d="M6 18h11a4 4 0 0 0 0-8H8a3 3 0 0 1 0-6h9"/><circle cx="4" cy="18" r="2"/><path d="M15 1l3 3-3 3"/>',
+      '<path d="M9 5H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4M9 2h6v5H9zM7 13l3 3 6-6"/>',
       '<path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3v2a5 5 0 0 0 5 5M17 5h4v2a5 5 0 0 1-5 5M12 14v6M7 21h10"/>'
     ];
     var n=0;

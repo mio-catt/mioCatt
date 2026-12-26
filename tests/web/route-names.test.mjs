@@ -6,7 +6,7 @@ import vm from 'node:vm';
 
 const src = readFileSync(new URL('../../apps/web/src/shared/route-names.js', import.meta.url), 'utf8');
 function load() { const ctx = {}; vm.createContext(ctx); vm.runInContext(src, ctx); return ctx; }
-const NAMES = { list: '홈', calendar: '버전-캘린더-일정', gallery: '갤러리', party: '파티-구성', naps: 'NAPS', play: '연주', pinkpus: '핑크퍼스', updates: '업데이트', notice: '공지' };
+const NAMES = { list: '홈', calendar: '버전-캘린더-일정', gallery: '갤러리', party: '파티-구성', naps: 'NAPS', play: '연주', pinkpus: '핑크퍼스', checklist: '체크리스트', updates: '업데이트', notice: '공지' };
 
 test('안쪽 이름 → 한국어 주소 (글 번호는 -로 이어요)', () => {
   const g = load();

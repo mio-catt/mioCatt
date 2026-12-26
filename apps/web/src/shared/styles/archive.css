@@ -219,6 +219,7 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
  border:1px solid var(--arc-stroke);border-radius:14px;background-color:var(--arc-panel);color:var(--arc-ink);box-shadow:0 4px 0 #02061144
 }
 #site-main .archive :is(.pt-empty,.nt-none,.gal-empty,.cal-empty,.nm-empty){padding:28px 12px;color:var(--arc-soft);text-align:center;font-weight:650}
+@media(min-width:721px){#site-main #utilhub-view .ph-row{grid-template-columns:repeat(2,minmax(0,1fr))}}
 #site-main .ph-row{gap:18px;grid-template-columns:repeat(3,minmax(0,1fr))}
 #site-main .ph-card{
  position:relative;display:flex;align-items:flex-start;flex-direction:column;justify-content:flex-start;gap:10px;
@@ -358,6 +359,7 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
  #site-main .ph-card small{font-size:13px;line-height:1.55}
  .arc-arrow{right:13px;bottom:auto;top:16px;font-size:23px}
  #site-main .archive .arc-sub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:5px}
+ #site-main .archive .arc-sub:has(a[href="#체크리스트"]){grid-template-columns:1fr .85fr 1fr 1.2fr}
  #site-main .archive .arc-sub a{font-size:12px;min-height:36px;padding:5px 2px;word-break:keep-all;text-align:center}
  #site-main .archive .arc-sub .arc-back{grid-column:1/-1;justify-content:flex-start;padding:3px 7px;min-height:27px}
  #site-main #customParty-view .arc-sub{display:flex}
