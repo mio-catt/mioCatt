@@ -1,6 +1,6 @@
   function setupArchive(){
-    var titles={calendar:'CALENDAR',gallery:'GALLERY',partyhub:'PARTY BUILDER',party:'PARTY BOARD',karma:'KARMA',illusion:'ILLUSION',utilhub:'TOOLS',naps:'MAP',play:'MUSIC',pinkpus:'PINKPUS',updates:'UPDATES',notice:'NOTICE',pcontest:'CONTEST',customParty:'MY PARTY'};
-    var groups={partyhub:['party','karma','illusion'],utilhub:['naps','play','pinkpus'],pcontest:['customParty']};
+    var titles={calendar:'CALENDAR',gallery:'GALLERY',partyhub:'PARTY BUILDER',party:'PARTY BOARD',karma:'KARMA',illusion:'ILLUSION',utilhub:'TOOLS',naps:'MAP',play:'MUSIC',pinkpus:'PINKPUS',checklist:'CHECKLIST',updates:'UPDATES',notice:'NOTICE',pcontest:'CONTEST',customParty:'MY PARTY'};
+    var groups={partyhub:['party','karma','illusion'],utilhub:['naps','play','pinkpus','checklist'],pcontest:['customParty']};
     var icons=[
       '<path d="M12 3l10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/>',
       '<circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="11" ry="5" transform="rotate(-42 12 12)"/><path d="M8 3a10 10 0 0 1 13 13M3 8a10 10 0 0 0 13 13"/>',
@@ -8,6 +8,7 @@
       '<path d="M3 5l6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16M15 5v16"/>',
       '<path d="M9 17V5l12-3v12M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/>',
       '<path d="M6 18h11a4 4 0 0 0 0-8H8a3 3 0 0 1 0-6h9"/><circle cx="4" cy="18" r="2"/><path d="M15 1l3 3-3 3"/>',
+      '<path d="M9 5H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4M9 2h6v5H9zM7 13l3 3 6-6"/>',
       '<path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3v2a5 5 0 0 0 5 5M17 5h4v2a5 5 0 0 1-5 5M12 14v6M7 21h10"/>'
     ];
     var n=0;

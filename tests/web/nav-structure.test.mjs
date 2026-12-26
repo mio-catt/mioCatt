@@ -27,8 +27,8 @@ test('전체 메뉴 시트: 최상위 화면 8개가 한 번씩 나오고, 하�
   assert.deepEqual(hrefs(sh), ['#홈', '#파티-편성', '#버전-캘린더-일정', '#갤러리', '#유틸리티', '#업데이트', '#공지', '#대회']);
   assert.match(header, /id="nav-open"[^>]*aria-controls="nt-sheet"/, '둥근 버튼이 시트를 열어요');
   // 하위 화면 링크는 선택 화면(main.html)에 있어요
-  for (const h of ['#파티-구성', '#궤도너머-침묵의고리', '#과거의-잔상', '#NAPS', '#연주', '#핑크퍼스', '#나만의-조합']) assert.ok(main.includes('href="' + h + '"'), h + ' 가 선택 화면에 없음');
+  for (const h of ['#파티-구성', '#궤도너머-침묵의고리', '#과거의-잔상', '#NAPS', '#연주', '#핑크퍼스', '#체크리스트', '#나만의-조합']) assert.ok(main.includes('href="' + h + '"'), h + ' 가 선택 화면에 없음');
   // 화면 틀(main.html)에 있는 화면 목록(캐릭터 상세는 목록에서 고르는 화면이라 제외)
   const views = [...main.matchAll(/id="([A-Za-z]+)-view"/g)].map(m => m[1]).filter(v => v !== 'detail').sort();
-  assert.deepEqual(views, ['calendar', 'customParty', 'gallery', 'illusion', 'karma', 'list', 'naps', 'notice', 'party', 'partyhub', 'pcontest', 'pinkpus', 'play', 'updates', 'utilhub']);
+  assert.deepEqual(views, ['calendar', 'checklist', 'customParty', 'gallery', 'illusion', 'karma', 'list', 'naps', 'notice', 'party', 'partyhub', 'pcontest', 'pinkpus', 'play', 'updates', 'utilhub']);
 });
