@@ -10692,6 +10692,10 @@ function statusText(message,error=false){
 }
 const marked=read(storage,{}),versions=read(storage+'-versions',['1.6']);
 function snapshot(){return {format:'nte-checklist-v1',marked,versions}}
+function backupFileName(){
+ const date=new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ return '체크리스트 백업본 ('+date+').json';
+}
 let diskHandle=null,writing=Promise.resolve(),pending=0;
 function save(key,value){
  try{localStorage.setItem(key,JSON.stringify(value))}
@@ -10725,7 +10729,7 @@ if(typeof window.showSaveFilePicker==='function'&&window.isSecureContext){
    return;
   }
   try{
-   diskHandle=await window.showSaveFilePicker({suggestedName:'NTE-checklist-web.json',types:[{description:'체크리스트 백업',accept:{'application/json':['.json']}}]});
+   diskHandle=await window.showSaveFilePicker({suggestedName:backupFileName(),types:[{description:'체크리스트 백업',accept:{'application/json':['.json']}}]});
    $('disk').textContent='파일 자동 저장 해제';
    writeBackup();
   }catch(e){if(e.name!=='AbortError')statusText('파일에 연결할 수 없어요. 백업 받기를 이용해 주세요.',true)}
@@ -10745,7 +10749,7 @@ const all=groups.flat(),done=rows=>rows.filter(r=>marked[r.id]).length;
 $('export').onclick=()=>{
  const a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'}));
- a.download='NTE-checklist-'+new Date().toISOString().slice(0,10)+'.json';
+ a.download=backupFileName();
  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 };
 $('import').onclick=()=>$('backupFile').click();
