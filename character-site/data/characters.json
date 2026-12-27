@@ -47491,489 +47491,489 @@
       "daily": [
         {
           "title": "첫 만남",
-          "text": "속기·퍼즐 실력과 친구가 되는 시점",
+          "text": "안녕하세요, 니샤입니다. 특기는 속기랑 퍼즐 풀기예요. 우리 친구가 될 수 있을까요? 네…? 이미 친구라고요? 언제부터…?",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_meet_001.mp3"
         },
         {
           "title": "대화·유머",
-          "text": "냉장고를 소재로 한 농담",
+          "text": "저와 냉장고의 공통점은 무엇일까요? 냉장고는 차갑고 조용한데, 저도 꽤 「냉정」하거든요. 이 농담은 「냉장」과 「냉정」의 말장난입니다. 재미없다고요? 어…",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_chat_001.mp3"
         },
         {
           "title": "대화·간식",
-          "text": "독특한 간식 권유",
+          "text": "같이 간식 드실래요? 영양가 높고 맛이 특이한 것들로 골랐습니다. 「매운 용암 물벼룩」도 있고, 「프레시 가득 곤약 젤리」도… 왜 고개를 저으시죠?",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_chat_002.mp3"
         },
         {
           "title": "대화·머리카락",
-          "text": "이능력으로 움직이는 머리카락",
+          "text": "이제 제 이능력을 잘 다룰 수 있어요. 더 이상 위험하지 않아요. 못 믿겠으면 한번 만져보시겠어요?",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_chat_003.mp3"
         },
         {
           "title": "맑은 날",
-          "text": "햇빛 아래 바깥 활동",
+          "text": "햇살이 좋네요, 야외 활동하기 딱이에요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_weather_001.mp3"
         },
         {
           "title": "비 오는 날",
-          "text": "적중한 일기예보",
+          "text": "비가 오네요, 일기예보대로예요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_weather_002.mp3"
         },
         {
           "title": "추운 날",
-          "text": "조용한 분위기",
+          "text": "저는 한적한 분위기를 좋아합니다.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_weather_003.mp3"
         },
         {
           "title": "더운 날",
-          "text": "더위를 식힐 탄산음료",
+          "text": "이런 날씨에는 차가운 탄산음료가 좋겠네요…",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_weather_004.mp3"
         },
         {
           "title": "아침 인사",
-          "text": "하루 일정 확인",
+          "text": "좋은 아침입니다. 오늘 일정은 뭔가요?",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_greet_001.mp3"
         },
         {
           "title": "점심 인사",
-          "text": "샌드위치를 나누는 점심",
+          "text": "점심시간이네요. 저는 샌드위치랑 탄산음료를 가져왔는데, 감정사님은요? 같이 드실래요?",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_greet_002.mp3"
         },
         {
           "title": "저녁 인사",
-          "text": "남은 일을 맡겠다는 제안",
+          "text": "오늘 정말 바쁘셨네요, 수고 많으셨습니다. 마무리 작업은 제게 맡겨 주세요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_greet_003.mp3"
         },
         {
           "title": "취침 인사",
-          "text": "충분한 수면을 권하는 인사",
+          "text": "밤새우지 마세요, 건강에 해로워요. 내일을 위해 제시간에 주무세요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_greet_004.mp3"
         },
         {
           "title": "취미",
-          "text": "추리와 방 탈출 퍼즐",
+          "text": "제 취미는 각종 「퍼즐 게임」이에요. 단순한 수수께끼뿐 아니라 추리, 방 탈출 그리고 다양한 「두뇌 게임」까지도요. 어렸을 때 이 놀이들은 제 분석 능력을 키우고, 다른 사람의 생각과 의도를 더 잘 이해하는 데 도움이 됐어요. 지금은 날카로운 사고를 유지하기 위한 습관이 됐고요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_hobby_001.mp3"
         },
         {
           "title": "고민",
-          "text": "솔직한 표현과 오해",
+          "text": "고민이라면… 소통을 잘 못합니다. 제 진짜 생각을 말하면 상대방이 불편해하는 경우가 많고, 상대방의 진짜 의도를 파악하려면 항상 신중하게 생각해야 하죠. 소통은 정말 복잡한 일이에요… 제 말 때문에 기분이 상했다면, 언제든 지적해 주세요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_vexation_001.mp3"
         },
         {
           "title": "주제·친구",
-          "text": "6팀 밖의 친구 관계",
+          "text": "친구가 많으세요? 부럽네요. 저는 6팀을 제외하면 친구가 거의 없거든요. 사람들이 어떤 친구를 원하는지도 알고, 그런 사람이 되려고 노력도 해 봤지만, 저는 여전히 괴상하고 위험한 능력까지 가진 사람일 뿐입니다… 그런 위험을 감수하고 친구가 되어 준 사람들에게는, 최선을 다해 보답하고 싶어요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_talk_001.mp3"
         },
         {
           "title": "주제·영화",
-          "text": "단서를 감추는 추리 영화",
+          "text": "저는 미스터리 영화를 좋아하지 않습니다. 핵심 단서를 의도적으로 숨기니 불공정한 추리 게임처럼 느껴지거든요. 하지만 공포 영화는 좋아합니다. 깜짝 놀라는 장면이 언제, 어떻게 나타날지 추측하는 게, 마치 귀신과 대결하는 것 같아 재미있거든요. 특히… 죄송합니다, 또 혼자만 말했네요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_talk_002.mp3"
         },
         {
           "title": "주제·이능력",
-          "text": "각성으로 잃은 것들",
+          "text": "이능력을 사용하려면 「대가」를 치러야 하지만, 전 이능력 때문에 「대가」보다 훨씬 더 많은 것을 잃었어요. 이능력을 통제하지 못해서 큰 사고를 일으킨 적이 있거든요. 6팀에 합류하지 않았다면 지금쯤 게흐로스 섬에 갇혀 있었을지도 몰라요. 두 번째 기회를 얻게 돼서 정말 다행이에요. 절대 이 기회를 낭비하지 않을 겁니다.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_talk_003.mp3"
         },
         {
           "title": "자신에 관해·가족",
-          "text": "헤테로를 떠나기 어려운 이유",
+          "text": "저는 헤테로를 쉽게 떠날 수 없어요. 관리국에서 제 이능력을 감시하고 폭주를 막아야 하거든요. 불만이 있는 건 아니에요. 부모님과 연락할 수는 있으니까요. 부모님은 절 위해 많은 것을 해주셨는데, 제가 실망시켜드렸죠… 다시 마주할 때, 부모님의 사랑에 보답할 수 있는 사람이 될 거예요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_self_001.mp3"
         },
         {
           "title": "자신에 관해·어둠 공포증",
-          "text": "어둠 속에서 놓칠 수 있는 위험",
+          "text": "전 어둠이 무서운 게 아니에요. 어둠은 잠재적인 위협을 은폐하고, 제 관찰 능력을 가려서 주변 환경에 대한 통제력과 판단력을 잃게 만들어요. 이게 약간의 불안을 일으키고 또… 어쨌든, 어둠이 무서운 게 아니라, 그냥… 어둠에 맞서는 데 서툴 뿐이에요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_self_002.mp3"
         },
         {
           "title": "자신에 관해·이상",
-          "text": "정식 대원이라는 목표의 변화",
+          "text": "한때는 E.T.D 정식 대원이 되고 싶었습니다. 지금은… 잘 모르겠네요. 예전처럼 E.T.D를 목표로 삼을 수도 있고, 아니면 이상 헌터가 되어 개인 신분으로 이상 관련 업무를 처리할 수도 있겠죠. 심리 상담과 관련된 직업에 도전해 보는 것도 괜찮을지도요? 한 가지 확실한 건, 다른 사람을 돕고 싶다는 거예요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_self_003.mp3"
         },
         {
           "title": "팀원에 관해·Exe",
-          "text": "6팀의 중심인 대장",
+          "text": "대장님은 똑똑하고 유능한 분이에요. 자기 생각을 드러내는 걸 좋아하진 않지만, 여전히 6팀의 중심이죠. 하지만 록시에 대한 태도는 이상해요. 여러 정황상… 「적의」를 드러내고 있어요. 둘 사이에 무슨 일이 있었던 걸까요? 추리하기엔 단서가 많이 부족하지만, 전 록시를 지킬 거예요. 설령 대장님을 상대해야 한다 해도요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_about_001.mp3"
         },
         {
           "title": "팀원에 관해·「록시」",
-          "text": "사고 이후에도 함께한 친구",
+          "text": "록시는 제 가장 친한 친구예요. 항상 저를 이해하고 포용해 주죠. 제 이능력이 사고를 일으켰을 때, E.T.D에 들어가는 선택지를 추천해 준 것도 록시였어요. 무슨 일이 있어도… 전 친구를 믿어요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_about_003.mp3"
         },
         {
           "title": "팀원에 관해·카오스",
-          "text": "카오스의 확신과 실행력",
+          "text": "카오스 선배님은 확고한 신념을 바탕으로 불가능해 보이는 일들도 척척 해내시죠. 전 카오스 선배님과 달리 즉흥적으로 대처하는 걸 좋아하지 않아요. 충분히 계획을 세우지 않으면 시도하지 않습니다… 그래서 카오스 선배님이 저를 신뢰하지 않는 걸지도 몰라요. 선배님 방식도, 제 방식도 모두 옳아요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_about_005.mp3"
         },
         {
           "title": "팀원에 관해·링코",
-          "text": "링코가 말하는 전파의 의미",
+          "text": "링코 선배님은… 좀 특이해요. 「전파」를 통해 세상을 이해하는데, 전파란 게 뭐죠? 직관 같은 건가요? 때때로 예상 밖의 행동을 해서 사람들은 장난인 줄 알지만, 결과적으론 옳은 방향으로 이끌어요. 상식과는 거리가 멀지만, 전 링코 선배님을 믿습니다. 분명 그럴 만한 이유가 있을 테니까요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_about_006.mp3"
         },
         {
           "title": "팀원에 관해·사다",
-          "text": "링코를 지켜보는 사다",
+          "text": "사다 선배는 링코 선배님의 보호자… 보호 유령? 같은 존재예요. 언제나 선배님 곁을 지켜줘요. 특히 선배님이 「전파」가 이끄는 대로 위험한 행동을 할 때면 더더욱요. 둘은 항상 다투지만, 사실 사이가 꽤 좋은 것 같아요. 이런 관계를 뭐라고 하더라… 찐친?",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_about_007.mp3"
         },
         {
           "title": "앨리에 관해",
-          "text": "앨리의 선택과 주변의 기대",
+          "text": "앨리는 늘 타인의 기대에 부응하지만, 그게 항상 자발적인 건 아니에요. 힘들겠지만 앨리가 선택한 거니까요. 용감하고 강인한 모습 때문에 앨리도 도움이 필요하다는 사실을 간과하기 쉽죠. 앨리도 제 친구니까, 그때가 되면 제가 앨리를 도울 거예요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_about_008.mp3"
         },
         {
           "title": "이상 관리국에 관해",
-          "text": "관리국의 개입과 판단",
+          "text": "개입이 없다면, 사람들은 자신의 인지적 한계에 따라 합리적으로 보이지만 끔찍한 결정을 내리곤 합니다. 반면에, 이상 관리국은 이상에 대해 공통된 규칙과 대응 체계를 마련해 최악의 상황을 막고 있죠. 이런 점에서, 관리국의 존재는 정당하고 필수적이라고 봅니다.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_about_004.mp3"
         },
         {
           "title": "E.T.D 6팀에 관해",
-          "text": "다름을 받아 주는 동료들",
+          "text": "6팀은… 집 같다고 할까요? 말로 표현하긴 어려운데, 6팀 대원들은 제 평범하지 않은 점들도 받아들여 주고, 제가 실언을 해도 참아 주고, 제가 필요할 때면 누구든 기꺼이 도와줘요. 지금까지 절 그렇게 대해준 건 부모님밖에 없었어요… 그래서 6팀 모두가 제 가족이에요. 6팀을 떠난다고 해도, 이 모든 건 변하지 않을 거예요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_about_009.mp3"
         },
         {
           "title": "캐릭터 돌파·Ⅰ",
-          "text": "풀린 의문",
+          "text": "또 하나의 의문이 풀렸어요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_ug_001.mp3"
         },
         {
           "title": "캐릭터 돌파·Ⅱ",
-          "text": "자신감의 발견",
+          "text": "자신감… 어떤 느낌인지 알아요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_ug_002.mp3"
         },
         {
           "title": "캐릭터 돌파·III",
-          "text": "실수를 반복하지 않겠다는 각오",
+          "text": "통제력, 자제력… 절대 같은 실수를 반복하지 않을 겁니다.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_ug_003.mp3"
         },
         {
           "title": "선물 수령·1",
-          "text": "보답의 약속",
+          "text": "정말 도움이 됐어요, 보답할게요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_gift_001.mp3"
         },
         {
           "title": "선물 수령·2",
-          "text": "선물을 받을 자격",
+          "text": "감사합니다… 저에게 그만한 자격이 있기를.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_gift_002.mp3"
         },
         {
           "title": "선물 수령·3",
-          "text": "뜻밖의 선물",
+          "text": "저한테 주는 건가요? 고맙습니다.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_gift_003.mp3"
         },
         {
           "title": "선물 수령·4",
-          "text": "감사의 인사",
+          "text": "고맙습니다, 감사히 받을게요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_gift_004.mp3"
         }
       ],
       "battle": [
         {
           "title": "바이레일 스킬·I",
-          "text": "제압",
+          "text": "신속 제압.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_skill_001.mp3"
         },
         {
           "title": "바이레일 스킬·II",
-          "text": "약점 발견",
+          "text": "허점 공략.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_skill_002.mp3"
         },
         {
           "title": "바이레일 스킬·III",
-          "text": "다방향 공격",
+          "text": "전방위 공격.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_skill_003.mp3"
         },
         {
           "title": "강화 상태 진입",
-          "text": "한계에 도전",
+          "text": "자, 한계까지 가는 거야…",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_skill_PSK_001.mp3"
         },
         {
           "title": "강화 스킬·IV",
-          "text": "분신 소환",
+          "text": "현현하라, 공포의 분신.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_skill_PSK_002.mp3"
         },
         {
           "title": "강화 스킬·V",
-          "text": "가면 벗기기",
+          "text": "벗겨져라, 문명의 가면이여.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_skill_PSK_003.mp3"
         },
         {
           "title": "강화 스킬·VI",
-          "text": "어둠을 드러내는 순간",
+          "text": "드러내라, 내면의 어둠을.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_skill_PSK_004.mp3"
         },
         {
           "title": "강화 상태 종료",
-          "text": "진정",
+          "text": "… 이제 진정해야겠어.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_skill_PSK_005.mp3"
         },
         {
           "title": "울티메이트·I",
-          "text": "감정의 깊이",
+          "text": "응시하라, 감정의 심연을.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_ultraskill_UI_001.mp3"
         },
         {
           "title": "울티메이트·II",
-          "text": "내면의 짐승",
+          "text": "나와라, 마음속의 짐승이여.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_ultraskill_UI_002.mp3"
         },
         {
           "title": "울티메이트·III",
-          "text": "공포와 대면",
+          "text": "공포를 직시하며 삼켜져라.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_ultraskill_UI_003.mp3"
         },
         {
           "title": "이상 수용·I",
-          "text": "보고서 준비",
+          "text": "좋아, 이제 보고서를 작성할 수 있겠어.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_containment_001.mp3"
         },
         {
           "title": "이상 수용·II",
-          "text": "이상 이송",
+          "text": "네가 가야 할 곳으로 데려갈게.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_containment_002.mp3"
         },
         {
           "title": "이상 제거·Ⅰ",
-          "text": "조치의 필요성",
+          "text": "필요한 조치였어요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_anomaly_003.mp3"
         },
         {
           "title": "이상 제거·II",
-          "text": "상황 종료 확인",
+          "text": "끝난 건가요? 음, 끝났군요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_anomaly_004.mp3"
         },
         {
           "title": "뜻밖의 수확·Ⅰ",
-          "text": "꼼꼼함의 보상",
+          "text": "꼼꼼한 사람에게 기회가 찾아오는 법.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_windfall_001.mp3"
         },
         {
           "title": "뜻밖의 수확·Ⅱ",
-          "text": "뜻밖의 발견",
+          "text": "예상 밖의 발견이네요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_windfall_002.mp3"
         },
         {
           "title": "뜻밖의 수확·III",
-          "text": "보물찾기",
+          "text": "보물찾기 중인가요?",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_windfall_003.mp3"
         },
         {
           "title": "뜻밖의 수확·IV",
-          "text": "의외의 장소",
+          "text": "이런 곳에 있을 줄이야…",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_windfall_004.mp3"
         },
         {
           "title": "뜻밖의 수확·V",
-          "text": "정답 확인",
+          "text": "이게 바로 「정답」인 모양이군요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_windfall_005.mp3"
         },
         {
           "title": "뜻밖의 수확·VI",
-          "text": "운 좋은 날",
+          "text": "이런 날을 「럭키 데이」…라고 부르던가요?",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_windfall_006.mp3"
         },
         {
           "title": "HP 낮음·I",
-          "text": "강해질 결심",
+          "text": "반드시… 강해져야 해.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_hp_001.mp3"
         },
         {
           "title": "HP 낮음·II",
-          "text": "나약함과 후회",
+          "text": "나약함은 후회만 더할 뿐.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_hp_002.mp3"
         },
         {
           "title": "HP 낮음·III",
-          "text": "임무 우선",
+          "text": "저는 신경 쓰지 마세요… 임무가 우선이에요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_hp_003.mp3"
         },
         {
           "title": "HP 회복·I",
-          "text": "지원 도착",
+          "text": "지원이 왔으니, 계속해 보죠.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_fh_001.mp3"
         },
         {
           "title": "HP 회복·II",
-          "text": "시간 만회",
+          "text": "잃어버린 시간을 만회해야 합니다.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_fh_002.mp3"
         },
         {
           "title": "탈진·I",
-          "text": "공포와 후회",
+          "text": "이건 공포일까요… 아니면 후회일까요…",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_dead_001.mp3"
         },
         {
           "title": "탈진·II",
-          "text": "두 번째 기회",
+          "text": "낭비해 버렸네요… 두 번째 기회를…",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_dead_002.mp3"
         },
         {
           "title": "탈진·III",
-          "text": "혼자 남는 두려움",
+          "text": "혼자… 있고 싶지 않아요…",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_dead_003.mp3"
         },
         {
           "title": "몬스터 처치·Ⅰ",
-          "text": "진로 확보",
+          "text": "비켜.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_kill_001.mp3"
         },
         {
           "title": "몬스터 처치·Ⅱ",
-          "text": "시간 절약",
+          "text": "시간 낭비하지 말자.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_kill_002.mp3"
         },
         {
           "title": "일반 피격·I",
-          "text": "예측 범위",
+          "text": "오차 범위 내입니다.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_struck_001.mp3"
         },
         {
           "title": "일반 피격·II",
-          "text": "예상 밖의 기술",
+          "text": "윽, 예상치 못한 기술인데…",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_struck_002.mp3"
         },
         {
           "title": "심각한 피해·Ⅰ",
-          "text": "전략 변경",
+          "text": "읏… 전략을 수정해야겠어요…",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_hstruck_001.mp3"
         },
         {
           "title": "심각한 피해·Ⅱ",
-          "text": "실수 만회",
+          "text": "윽… 내 실수를 만회해야 해…!",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_hstruck_002.mp3"
         },
         {
           "title": "출전·I",
-          "text": "지원 수락",
+          "text": "기꺼이 도와드리죠.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_deploy_001.mp3"
         },
         {
           "title": "출전·II",
-          "text": "새로운 난제",
+          "text": "이번 「수수께끼」는 뭘까요?",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_deploy_002.mp3"
         },
         {
           "title": "협동기·Ⅰ",
-          "text": "빈틈 발견",
+          "text": "빈틈, 포착.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_QTE_001.mp3"
         },
         {
           "title": "협동기·Ⅱ",
-          "text": "문제 해결",
+          "text": "수수께끼, 해결.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_QTE_002.mp3"
         },
         {
           "title": "협동기·Ⅲ",
-          "text": "효율 향상",
+          "text": "효율, 증대.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_QTE_003.mp3"
         },
         {
           "title": "글라이딩·I",
-          "text": "안정된 기류",
+          "text": "기류가 안정적이고, 시야도 깨끗해요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_Fly_001.mp3"
         },
         {
           "title": "글라이딩·II",
-          "text": "높은 고도의 시야",
+          "text": "높이 날면 먼 곳도 보이죠.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_Fly_002.mp3"
         },
         {
           "title": "전환·I",
-          "text": "효율 중시",
+          "text": "효율이 우선입니다.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_Switch_001.mp3"
         },
         {
           "title": "전환·II",
-          "text": "역할 확인",
+          "text": "무엇을 해야 할지 알고 있습니다.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_Switch_002.mp3"
         },
         {
           "title": "전환·III",
-          "text": "협력",
+          "text": "「협력」이라면 문제없어요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_Switch_003.mp3"
         },
         {
           "title": "특수 전환·제로",
-          "text": "감정사 지원",
+          "text": "감정사님, 제가 도와드리겠습니다.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_SSC_ZERO_001.mp3"
         },
         {
           "title": "특수 전환·카오스",
-          "text": "신뢰 요청",
+          "text": "카오스 선배님, 절 믿어주세요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_SSC_KES_002.mp3"
         },
         {
           "title": "특수 전환·링코I",
-          "text": "링코 엄호",
+          "text": "링코 선배님, 제 뒤에 서세요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_SSC_LK_001.mp3"
         },
         {
           "title": "특수 전환·링코II",
-          "text": "사다 칭찬",
+          "text": "사다 선배, 잘했어.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_SSC_XZ_002.mp3"
         },
         {
           "title": "특수 전환·Exe",
-          "text": "개별 전투 지시",
+          "text": "각개전투요? 확인했습니다.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_SSC_EXE_001.mp3"
         },
         {
           "title": "특수 전환·엘림",
-          "text": "부대장의 안전",
+          "text": "부대장님, 다치지 않게 조심하세요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_SSC_YEM_002.mp3"
         },
         {
           "title": "특수 전환·앨리",
-          "text": "앨리의 무리한 전투",
+          "text": "앨리, 무리하지 마세요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_SSC_HL_002.mp3"
         },
         {
           "title": "팀원 쓰러짐·엘림",
-          "text": "당혹감",
+          "text": "어떻게 이런 일이…",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_TeammateDown_001.mp3"
         },
         {
           "title": "팀원 쓰러짐·링코",
-          "text": "사다에게 보호 요청",
+          "text": "사다 선배, 선배님을 지켜!",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_TeammateDown_002.mp3"
         },
         {
           "title": "팀원 쓰러짐·카오스",
-          "text": "동료의 몫",
+          "text": "선배님 몫까지 제가 해낼게요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_TeammateDown_003.mp3"
         },
         {
           "title": "팀원 쓰러짐·Exe",
-          "text": "직접 방어",
+          "text": "이번엔 제가 막겠습니다.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_TeammateDown_004.mp3"
         },
         {
           "title": "팀원 쓰러짐·앨리",
-          "text": "전투 인계",
+          "text": "전투는 저한테 맡겨요, 앨리.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_TeammateDown_005.mp3"
         },
         {
           "title": "팀원 쓰러짐·제로",
-          "text": "안전을 약속하는 니샤",
+          "text": "안전할 거예요. 제가 장담해요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_TeammateDown_006.mp3"
         },
         {
           "title": "패링·I",
-          "text": "예측한 공격",
+          "text": "공격, 계산대로네요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_Parry_001.mp3"
         },
         {
           "title": "패링·II",
-          "text": "정확한 순간",
+          "text": "타이밍, 정확했어.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_Parry_002.mp3"
         },
         {
           "title": "연속 극한 회피 성공·Ⅰ",
-          "text": "단순한 수법",
+          "text": "단순한 생각이네요.",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_DodgeCombo_001.mp3"
         },
         {
           "title": "연속 극한 회피 성공·Ⅱ",
-          "text": "새 패턴 요구",
+          "text": "다른 패턴은 없는 건가요?",
           "audio": "https://api.everness.info/data/voice/ko/Play_Vo_Char_NPC031_DodgeCombo_002.mp3"
         }
       ]
@@ -48141,7 +48141,8 @@
         "items": [
           "비틀 코인 ×50,000",
           "명함 「만능 퍼즐」",
-          "코스튬 및 프로필 「유연한 사고」"
+          "코스튬 「유연한 사고」",
+          "프로필 「유연한 사고」"
         ]
       }
     ]

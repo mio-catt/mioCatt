@@ -12,15 +12,29 @@
   function bnGradeOrder(g) { var i = BN_GRADE.indexOf(g); return i === -1 ? BN_GRADE.length : i; }
   // 선물 아이콘: 도감 자료(ARC_DATA, gallery.js)에서 이름이 같은 항목을 찾아요(같은 그림을 쓰는 변형도 포함).
   // 그림은 홈페이지(정적 사이트)에만 파일로 있어서(isStaticMode), 그 밖(아티팩트)에서는 찾지 않고 자리만 비워 둬요.
+  // 보상 이름에는 수량("환석 ×10")이나 종류("프로필 「니싸」")가 붙어 있어서, 그대로 없으면 떼어 낸 도감 이름으로 차례로 찾아요.
+  function bnArcNames(name) {
+    var base = String(name).replace(/\s*×\s*[\d,]+$/, ''), m = /^(.+?)\s*「(.+)」$/.exec(base), out = [String(name)];
+    if (base !== out[0]) out.push(base);
+    if (m) { if (m[1] === '프로필') out.push('프로필-' + m[2]); out.push(m[2]); }
+    return out;
+  }
+  function bnArcFind(name) { // 이름이 같은 항목이 여럿이면 미니게임 전용 그림(비틀 코인 등)은 뒤로 미뤄요
+    var spare = null;
+    for (var i = 0; i < ARC_DATA.length; i++) {
+      var it = ARC_DATA[i], hit = it.n === name ? it : null, vs = it.variants;
+      if (!hit && Array.isArray(vs)) for (var j = 0; j < vs.length; j++) if (vs[j].n === name) { hit = vs[j]; break; }
+      if (!hit) continue;
+      if (it.cat !== 'Minigame') return { fn: it.fn, data: hit };
+      if (!spare) spare = { fn: it.fn, data: hit };
+    }
+    return spare;
+  }
   function bnGiftLookup(name) {
     if (typeof isStaticMode === 'undefined' || !isStaticMode) return null;
     if (typeof ARC_DATA === 'undefined' || !ARC_DATA) { if (typeof galArchiveLoad === 'function') galArchiveLoad(); return null; }
-    for (var i = 0; i < ARC_DATA.length; i++) {
-      var it = ARC_DATA[i];
-      if (it.n === name) return { fn: it.fn, data: it };
-      var vs = it.variants;
-      if (Array.isArray(vs)) for (var j = 0; j < vs.length; j++) if (vs[j].n === name) return { fn: it.fn, data: vs[j] };
-    }
+    var names = bnArcNames(name);
+    for (var i = 0; i < names.length; i++) { var m = bnArcFind(names[i]); if (m) return m; }
     return {};
   }
   function bnGiftDataReady() { // 도감 자료가 늦게 도착하면, 지금 선물 탭을 보고 있을 때만 다시 그려요
@@ -66,8 +80,8 @@
     if (!rewards.length) return '';
     var sorted = rewards.slice().sort(function (a, b) { return Number(a.level) - Number(b.level); });
     var cur = sorted.filter(function (r) { return r.level === st.rl; })[0] || sorted[0];
-    var tabs = '<div class="bd-tabs bn-tabs" role="tablist">' + sorted.map(function (r) {
-      return '<button type="button" data-bnrl="' + esc(String(r.level)) + '" class="' + (r === cur ? 'on' : '') + '">Lv.' + esc(String(r.level)) + '</button>';
+    var tabs = '<div class="bd-tabs bd-lv-tabs" role="tablist">' + sorted.map(function (r) {
+      return '<button type="button" data-bnrl="' + esc(String(r.level)) + '" class="' + (r === cur ? 'on' : '') + '" aria-pressed="' + (r === cur) + '">Lv.' + esc(String(r.level)) + '</button>';
     }).join('') + '</div>';
     var items = (Array.isArray(cur.items) ? cur.items : []).slice().sort(function (a, b) { return bnGradeOrder(bnGiftGrade(a)) - bnGradeOrder(bnGiftGrade(b)); });
     var body = '<ul class="bd-list bd-gift-tiers"><li><ul class="bd-gift-grid">' +

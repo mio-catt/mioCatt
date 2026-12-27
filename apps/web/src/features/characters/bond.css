@@ -23,7 +23,7 @@ button.bd-gift-it:hover .bd-gift-th, button.bd-gift-it:focus-visible .bd-gift-th
 .bd-tabs { display: flex; gap: 6px; margin: 12px 0 8px; padding: 4px; border-radius: 999px; background: #dfe2e8; }
 .bd-tabs button { flex: 1; border: 0; border-radius: 999px; padding: 7px 0; background: none; font: inherit; font-weight: 700; color: #484d59; cursor: pointer; }
 .bd-tabs button.on { background: #2a2b30; color: #fff; }
-/* 인연 레벨별 보상: Lv.1~N 버튼(.bd-tabs 재사용, 아크 랭크 버튼처럼)을 누르면 아래 .bd-say 에 그 레벨 보상만 나와요 */
+/* 인연 레벨별 보상: Lv.1~N 버튼(.bd-tabs 재사용, 아크 랭크 버튼처럼)을 누르면 아래 아이콘 격자에 그 레벨 보상만 나와요 */
 .bd-lv-tabs { flex-wrap: wrap; border-radius: 12px; }
 .bd-lv-tabs button { flex: none; min-width: 2.6em; padding: 7px 8px; border-radius: 8px; font-variant-numeric: tabular-nums; }
 .bd-list { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }

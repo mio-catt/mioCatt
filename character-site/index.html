@@ -613,7 +613,7 @@ button.bd-gift-it:hover .bd-gift-th, button.bd-gift-it:focus-visible .bd-gift-th
 .bd-tabs { display: flex; gap: 6px; margin: 12px 0 8px; padding: 4px; border-radius: 999px; background: #dfe2e8; }
 .bd-tabs button { flex: 1; border: 0; border-radius: 999px; padding: 7px 0; background: none; font: inherit; font-weight: 700; color: #484d59; cursor: pointer; }
 .bd-tabs button.on { background: #2a2b30; color: #fff; }
-/* 인연 레벨별 보상: Lv.1~N 버튼(.bd-tabs 재사용, 아크 랭크 버튼처럼)을 누르면 아래 .bd-say 에 그 레벨 보상만 나와요 */
+/* 인연 레벨별 보상: Lv.1~N 버튼(.bd-tabs 재사용, 아크 랭크 버튼처럼)을 누르면 아래 아이콘 격자에 그 레벨 보상만 나와요 */
 .bd-lv-tabs { flex-wrap: wrap; border-radius: 12px; }
 .bd-lv-tabs button { flex: none; min-width: 2.6em; padding: 7px 8px; border-radius: 8px; font-variant-numeric: tabular-nums; }
 .bd-list { margin: 12px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
@@ -5743,7 +5743,7 @@ function statIcHtml(label) {
       out += '<div class="bd-tabs" role="tablist"><button type="button" data-bdv="daily" class="' + (st.vt === 'daily' ? 'on' : '') + '">일상</button><button type="button" data-bdv="battle" class="' + (st.vt === 'battle' ? 'on' : '') + '">전투</button></div>';
       if (arr.length) {
         out += '<ul class="bd-list">' + arr.map(function (l, i) {
-          return '<li style="padding:0;border:0;background:none"><button type="button" class="bd-line' + (st.sel === i ? ' on' : '') + '" data-bdl="' + i + '"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>' + esc((l && l.title) || '대사 ' + (i + 1)) + '</button>' + (st.err === i ? '<p class="bd-none" role="alert">음성을 재생하지 못했어요. 다시 눌러 보세요.</p>' : '') + (st.sel === i && l && l.text ? '<div class="bd-say" style="margin-top:6px"><p>' + (l.audio && c.infoSource ? '내용 요약 · ' : '') + esc(l.text) + '</p></div>' : '') + '</li>';
+          return '<li style="padding:0;border:0;background:none"><button type="button" class="bd-line' + (st.sel === i ? ' on' : '') + '" data-bdl="' + i + '"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>' + esc((l && l.title) || '대사 ' + (i + 1)) + '</button>' + (st.err === i ? '<p class="bd-none" role="alert">음성을 재생하지 못했어요. 다시 눌러 보세요.</p>' : '') + (st.sel === i && l && l.text ? '<div class="bd-say" style="margin-top:6px"><p>' + esc(l.text) + '</p></div>' : '') + '</li>';
         }).join('') + '</ul>';
       } else out += '<p class="bd-none">아직 공개되지 않았어요.</p>';
       var cv = (c.voiceKr || '').trim();
@@ -5788,15 +5788,29 @@ function statIcHtml(label) {
   function bnGradeOrder(g) { var i = BN_GRADE.indexOf(g); return i === -1 ? BN_GRADE.length : i; }
   // 선물 아이콘: 도감 자료(ARC_DATA, gallery.js)에서 이름이 같은 항목을 찾아요(같은 그림을 쓰는 변형도 포함).
   // 그림은 홈페이지(정적 사이트)에만 파일로 있어서(isStaticMode), 그 밖(아티팩트)에서는 찾지 않고 자리만 비워 둬요.
+  // 보상 이름에는 수량("환석 ×10")이나 종류("프로필 「니싸」")가 붙어 있어서, 그대로 없으면 떼어 낸 도감 이름으로 차례로 찾아요.
+  function bnArcNames(name) {
+    var base = String(name).replace(/\s*×\s*[\d,]+$/, ''), m = /^(.+?)\s*「(.+)」$/.exec(base), out = [String(name)];
+    if (base !== out[0]) out.push(base);
+    if (m) { if (m[1] === '프로필') out.push('프로필-' + m[2]); out.push(m[2]); }
+    return out;
+  }
+  function bnArcFind(name) { // 이름이 같은 항목이 여럿이면 미니게임 전용 그림(비틀 코인 등)은 뒤로 미뤄요
+    var spare = null;
+    for (var i = 0; i < ARC_DATA.length; i++) {
+      var it = ARC_DATA[i], hit = it.n === name ? it : null, vs = it.variants;
+      if (!hit && Array.isArray(vs)) for (var j = 0; j < vs.length; j++) if (vs[j].n === name) { hit = vs[j]; break; }
+      if (!hit) continue;
+      if (it.cat !== 'Minigame') return { fn: it.fn, data: hit };
+      if (!spare) spare = { fn: it.fn, data: hit };
+    }
+    return spare;
+  }
   function bnGiftLookup(name) {
     if (typeof isStaticMode === 'undefined' || !isStaticMode) return null;
     if (typeof ARC_DATA === 'undefined' || !ARC_DATA) { if (typeof galArchiveLoad === 'function') galArchiveLoad(); return null; }
-    for (var i = 0; i < ARC_DATA.length; i++) {
-      var it = ARC_DATA[i];
-      if (it.n === name) return { fn: it.fn, data: it };
-      var vs = it.variants;
-      if (Array.isArray(vs)) for (var j = 0; j < vs.length; j++) if (vs[j].n === name) return { fn: it.fn, data: vs[j] };
-    }
+    var names = bnArcNames(name);
+    for (var i = 0; i < names.length; i++) { var m = bnArcFind(names[i]); if (m) return m; }
     return {};
   }
   function bnGiftDataReady() { // 도감 자료가 늦게 도착하면, 지금 선물 탭을 보고 있을 때만 다시 그려요
@@ -5842,8 +5856,8 @@ function statIcHtml(label) {
     if (!rewards.length) return '';
     var sorted = rewards.slice().sort(function (a, b) { return Number(a.level) - Number(b.level); });
     var cur = sorted.filter(function (r) { return r.level === st.rl; })[0] || sorted[0];
-    var tabs = '<div class="bd-tabs bn-tabs" role="tablist">' + sorted.map(function (r) {
-      return '<button type="button" data-bnrl="' + esc(String(r.level)) + '" class="' + (r === cur ? 'on' : '') + '">Lv.' + esc(String(r.level)) + '</button>';
+    var tabs = '<div class="bd-tabs bd-lv-tabs" role="tablist">' + sorted.map(function (r) {
+      return '<button type="button" data-bnrl="' + esc(String(r.level)) + '" class="' + (r === cur ? 'on' : '') + '" aria-pressed="' + (r === cur) + '">Lv.' + esc(String(r.level)) + '</button>';
     }).join('') + '</div>';
     var items = (Array.isArray(cur.items) ? cur.items : []).slice().sort(function (a, b) { return bnGradeOrder(bnGiftGrade(a)) - bnGradeOrder(bnGiftGrade(b)); });
     var body = '<ul class="bd-list bd-gift-tiers"><li><ul class="bd-gift-grid">' +
