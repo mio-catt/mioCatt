@@ -38,3 +38,12 @@ test('음성 기록은 요약이 아니라 대사로 채운다', () => { // 요�
     assert.ok(bare.length <= lines.length * 0.2, `${c.name}: 요약으로 보이는 항목 ${bare.length}/${lines.length}`);
   }
 });
+
+test('프로필 정보는 한두 줄 요약이 아니라 본문으로 채운다', () => { // 가장 짧은 캐릭터도 편당 평균 200자가 넘어요
+  for (const c of Object.values(chars)) {
+    const info = c.profileInfo || [];
+    if (!info.length) continue;
+    const avg = info.reduce((n, i) => n + i.text.length, 0) / info.length;
+    assert.ok(avg >= 200, `${c.name}: 편당 평균 ${Math.round(avg)}자`);
+  }
+});
