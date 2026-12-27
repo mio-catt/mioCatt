@@ -33,6 +33,15 @@ button.bd-gift-it:hover .bd-gift-th, button.bd-gift-it:focus-visible .bd-gift-th
 .bd-list li p { margin: 0; font-size: .9rem; line-height: 1.55; }
 .bd-list button.bd-line { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid #cdd1d9; background: #f4f5f8; color: #292d36; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
 .bd-line svg { width: 16px; height: 16px; flex: none; }
+.voice-wave { display: none; flex: none; margin-left: auto; padding-inline: 4px; align-items: center; gap: 3px; height: 18px; }
+#filebox.voice-playing .voice-wave { display: inline-flex; }
+.voice-wave i { width: 3px; height: 10px; border-radius: 3px; background: currentColor; animation: voice-pulse .64s ease-in-out infinite alternate; }
+.voice-wave i:nth-child(2) { height: 16px; animation-delay: -.42s; }
+.voice-wave i:nth-child(3) { height: 18px; animation-delay: -.8s; }
+.voice-wave i:nth-child(4) { height: 14px; animation-delay: -.2s; }
+.voice-wave i:nth-child(5) { height: 8px; animation-delay: -.65s; }
+@keyframes voice-pulse { from { transform: scaleY(.28); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .voice-wave i { animation: none; } }
 .bd-line.on { background: #2a2b30; color: #fff; border-color: #2a2b30; }
 .bd-say { margin-top: 12px; border-radius: 14px; border: 1px solid #cdd1d9; background: #fff; padding: 10px 12px 12px; }
 .bd-say b { display: inline-block; padding: 3px 12px; border-radius: 999px; background: #2a2b30; color: #fff; font-size: .82rem; margin-bottom: 8px; }
