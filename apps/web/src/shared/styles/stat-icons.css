@@ -1,5 +1,5 @@
 /* 육성 탭 콘솔 '스탯 추천' 줄 앞 라벨(shared/stat-icons.js): 검은 동그라미 안에 흰색 능력치 아이콘.
-   아이콘이 없는 이름(속성 이능력 피해 증강 · 통용 피해 증강 등)은 같은 크기 동그라미 안에 작은 마름모를 넣어 줄 모양과 글자 위치를 맞춰요. */
+   아이콘이 없는 이름(목록에 없는 스탯 등)은 같은 크기 동그라미 안에 작은 마름모를 넣어 줄 모양과 글자 위치를 맞춰요. */
 .mats .gw-st .st-b, .mats .gw-st i { flex: none; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #2a2b30; transform: none; }
 .mats .gw-st .st-ic { display: block; width: 17px; height: 17px; object-fit: contain; }
 .mats .gw-st i::before { content: ""; width: 7px; height: 7px; border-radius: 2px; background: #fff; transform: rotate(45deg); }

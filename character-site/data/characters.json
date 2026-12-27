@@ -49380,6 +49380,51 @@
         "min": 1,
         "max": 80,
         "calc": "ark-s"
+      },
+      "console": {
+        "main": [
+          "HP%",
+          "HP",
+          "방어력%",
+          "방어력"
+        ],
+        "sub": [
+          "HP%",
+          "HP",
+          "방어력%",
+          "방어력",
+          "공격력%",
+          "공격력"
+        ],
+        "mats": [
+          [
+            {
+              "name": "맨홀 갱스터",
+              "img": "/_blob/9d48c676129638de90f6f4befaa7ac9d"
+            },
+            {
+              "name": "맨홀 마스터",
+              "img": "/_blob/142ab1be6fb4ab928f9d142e85ce0912"
+            },
+            {
+              "name": "맨홀 보스",
+              "img": "/_blob/75a460764518dcaac683c16ed0c08216"
+            }
+          ]
+        ],
+        "rec": {
+          "name": "「티아의 심야 선술집」 X4",
+          "imgs": [
+            "/_blob/0163d2e6e214b8fb9f078830ff6d3b61",
+            "/_blob/3ec9c1b2bc18c6a425aa445c1494a77d",
+            "/_blob/b103645724b0de5bcabac3721001d3af",
+            "/_blob/206b25da42dc7aafbeef29039bbdff04",
+            "/_blob/41b569b22cf802cf931e83ebb7b136fb",
+            "/_blob/48a2dfc782b373b2d450db6bee701ec3",
+            "/_blob/243f94ef2c60e0189cddf1bbcc6e5c91",
+            "/_blob/41b569b22cf802cf931e83ebb7b136fb"
+          ]
+        }
       }
     },
     "skins": [
@@ -51389,6 +51434,54 @@
         "min": 1,
         "max": 80,
         "calc": "ark-s"
+      },
+      "console": {
+        "main": [
+          "정신 피해 증강",
+          "혼속성 이능력 피해 증강",
+          "치명 확률",
+          "치명 피해",
+          "공격력%"
+        ],
+        "sub": [
+          "정신 피해 증강",
+          "혼속성 이능력 피해 증강",
+          "치명 확률",
+          "치명 피해",
+          "공격력%",
+          "통용 피해 증강",
+          "공격력"
+        ],
+        "mats": [
+          [
+            {
+              "name": "맨홀 갱스터",
+              "img": "/_blob/9d48c676129638de90f6f4befaa7ac9d"
+            },
+            {
+              "name": "맨홀 마스터",
+              "img": "/_blob/142ab1be6fb4ab928f9d142e85ce0912"
+            },
+            {
+              "name": "맨홀 보스",
+              "img": "/_blob/75a460764518dcaac683c16ed0c08216"
+            }
+          ]
+        ],
+        "rec": {
+          "name": "「악마의 피: 저주」 X4",
+          "imgs": [
+            "/_blob/c831784fdad8a28040a830aba8547171",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3",
+            "/_blob/b103645724b0de5bcabac3721001d3af",
+            "/_blob/41b569b22cf802cf931e83ebb7b136fb",
+            "/_blob/a27b9854d8469d78d436e11dcc54b505",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3",
+            "/_blob/243f94ef2c60e0189cddf1bbcc6e5c91",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3",
+            "/_blob/a305cf352002377ffd17c6fc3fb066b3"
+          ]
+        }
       }
     },
     "skins": [

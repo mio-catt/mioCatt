@@ -869,9 +869,10 @@
     "92ec76b6b1e8e77d8d6186300d854466": "NTE_img_StatIcon_에너지-충전-효율.webp",
     "1a516305a0206b0be05edf358567950a": "NTE_img_StatIcon_주속성-이능력-피해-증강.webp",
     "d2f8721595b41429729b8a4e0396fc54": "NTE_img_StatIcon_치료-보너스.webp",
+    "a923afb896b063d64c6fe720e170409f": "NTE_img_StatIcon_통용-피해-증강.webp",
     "81c2bd38e880830650d2dbb0f284bf1c": "NTE_img_StatIcon_치명-피해.webp",
     "97bb26bea1421bb19d1f39b757a56edc": "NTE_img_StatIcon_치명-확률.webp",
-    "532cf56866b6b81b36f1ea7f85b2188b": "NTE_img_StatIcon_통용-피해-증강.webp",
+    "532cf56866b6b81b36f1ea7f85b2188b": "NTE_img_StatIcon_정신-피해-증강.webp",
     "a2ed9b0784408ee50d305c4c586a8b84": "NTE_img_StatIcon_혼속성-이능력-피해-증강.webp",
     // Unused
     "ffb0b90b698ce8747609066c1c063436": "NTE_img_Unused_빈-흰색-자리표시.webp"
