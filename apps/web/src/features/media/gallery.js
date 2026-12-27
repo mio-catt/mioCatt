@@ -49,6 +49,7 @@
       ARC_DATA = [];
     }).then(function () {
       ARC_LOADING = false; galSig = ''; if (galTab === 'arc') galRender();
+      if (typeof bnGiftDataReady === 'function') bnGiftDataReady(); // 인연 탭의 선물 아이콘도 이제 도감 자료를 쓸 수 있으면 다시 그려요
     });
   }
   function galArchive() {

@@ -591,9 +591,18 @@ button.sk-cl:focus-visible { outline: 2px solid #1f8fb0; outline-offset: 2px; }
 /* 인연 대사 */
 .bd-heading { display: flex; justify-content: space-between; align-items: baseline; margin: 20px 0 8px; font-size: 1.02rem; }
 .bd-heading small, .bd-gifts strong { color: var(--arc-focus); }
-/* 선호 선물: 같은 호감도(인연수치)끼리 한 영역(li)으로 묶어요(js 에서 수치별로 그룹 지어 오름차순 배열) */
-.bd-gifts li strong { display: block; margin-bottom: 4px; font-size: 1.05rem; font-variant-numeric: tabular-nums; }
-.bd-gifts li p { word-break: keep-all; overflow-wrap: anywhere; }
+/* 선호 선물: 같은 호감도(인연수치)끼리 한 영역(li)으로 묶고(js 에서 수치별로 그룹 지어 오름차순 배열), 그 안에 아이콘을 격자로 늘어놔요.
+   바깥 li 는 .bd-list 카드 모양을 그대로 쓰고, 안쪽 격자(.bd-gift-grid)만 새로 꾸며요(도감에 있는 선물은 눌러서 .bd-list 로 상세를 봐요) */
+.bd-gift-tiers li { display: flex; flex-direction: column; gap: 10px; }
+.bd-gift-amt { align-self: flex-start; display: inline-block; padding: 3px 12px; border-radius: 999px; background: #2a2b30; color: #fff; font-size: .82rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.bd-gift-tiers .bd-gift-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(66px, 1fr)); gap: 10px; }
+.bd-gift-tiers .bd-gift-grid li { margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+.bd-gift-it { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 100%; padding: 0; border: 0; background: none; font: inherit; color: inherit; text-align: center; }
+button.bd-gift-it { cursor: pointer; }
+.bd-gift-th { display: block; width: 100%; aspect-ratio: 1 / 1; border-radius: 10px; overflow: hidden; border: 1px solid #cdd1d9; background: repeating-linear-gradient(135deg, rgba(0,0,0,.035) 0 10px, transparent 10px 20px) #e4e7ed; }
+.bd-gift-th img { width: 100%; height: 100%; object-fit: contain; object-position: center; padding: 6px; box-sizing: border-box; display: block; }
+button.bd-gift-it:hover .bd-gift-th, button.bd-gift-it:focus-visible .bd-gift-th { border-color: #2a2b30; }
+.bd-gift-it small { font-size: .74rem; line-height: 1.3; color: #484d59; word-break: keep-all; overflow-wrap: anywhere; }
 .bd-tabs + .bd-say { margin-top: 0; }
 .bd-cards { display: grid; grid-template-columns: repeat(auto-fit,minmax(0,1fr)); gap: 10px; } /* 버튼 개수(인연 3개·파일 2개)에 맞춰 균등 분할 */
 .bd-card { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 12px; border: 1px solid #cdd1d9; background: #f4f5f8; color: #292d36; font: inherit; font-weight: 700; cursor: pointer; text-align: left; }
@@ -1036,6 +1045,11 @@ body.pl-multi .player #pl-prev, body.pl-multi .player #pl-next { display: grid; 
 :root[data-theme="dark"] .aw-act { background: #2f3647; color: #e3e7f0; }
 :root[data-theme="dark"] .aw-act.pink { background: #f0468f; color: #fff; }
 :root[data-theme="dark"] .bd-card.on { background: #2a3040; border-color: #7cc9e0; box-shadow: 0 0 0 2px #7cc9e0 inset; }
+/* 인연 탭 선물 아이콘 격자: 바깥 카드(.bd-list li)는 위에서 이미 어둡게 바뀌니, 안쪽 격자 칸만 투명하게 되돌려요 */
+:root[data-theme="dark"] .bd-gift-tiers .bd-gift-grid li { background: none; border-color: transparent; }
+:root[data-theme="dark"] .bd-gift-th { background-color: #2a3040; border-color: #3a4256; }
+:root[data-theme="dark"] button.bd-gift-it:hover .bd-gift-th, :root[data-theme="dark"] button.bd-gift-it:focus-visible .bd-gift-th { border-color: #7cc9e0; }
+:root[data-theme="dark"] .bd-gift-it small { color: #aab2c4; }
 :root[data-theme="dark"] .sy-chip { background: #202635; color: #7d869a; border-color: #323848; }
 :root[data-theme="dark"] .sy-chip.up { background: #f5c451; color: #3a2c00; border-color: #f5c451; }
 :root[data-theme="dark"] .em-bar { background: #1f2540; border-color: #34406b; color: #e3e7f0; }
@@ -5765,7 +5779,29 @@ function statIcHtml(label) {
   var BNC = [['memories', '추억 상영관', ''], ['missions', '인연 임무', '해금 조건'], ['city', '도시 산책', '해금 조건']];
   var BNI = { info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1-3 9-3 10 0"/></svg>', gift: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"/><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg>', talk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.600-7 10-7 10z"/></svg>' };
   function bnGet(id) { return bnState[id] || (bnState[id] = { tab: 'info', cat: 'memories', sel: null, rl: 1 }); }
-  function bondGiftsHtml(c) { // 선호 선물: 호감도(인연수치)가 같은 선물끼리 한 영역으로 묶고, 그 영역을 낮은 수치부터 순서대로 배열해요
+  // 선물 아이콘: 도감 자료(ARC_DATA, gallery.js)에서 이름이 같은 항목을 찾아요(같은 그림을 쓰는 변형도 포함).
+  // 그림은 홈페이지(정적 사이트)에만 파일로 있어서(isStaticMode), 그 밖(아티팩트)에서는 찾지 않고 자리만 비워 둬요.
+  function bnGiftLookup(name) {
+    if (typeof isStaticMode === 'undefined' || !isStaticMode) return null;
+    if (typeof ARC_DATA === 'undefined' || !ARC_DATA) { if (typeof galArchiveLoad === 'function') galArchiveLoad(); return null; }
+    for (var i = 0; i < ARC_DATA.length; i++) {
+      var it = ARC_DATA[i];
+      if (it.n === name) return { fn: it.fn, data: it };
+      var vs = it.variants;
+      if (Array.isArray(vs)) for (var j = 0; j < vs.length; j++) if (vs[j].n === name) return { fn: it.fn, data: vs[j] };
+    }
+    return {};
+  }
+  function bnGiftDataReady() { // 도감 자료가 늦게 도착하면, 지금 선물 탭을 보고 있을 때만 다시 그려요
+    var id = awCur(); if (!id) return;
+    var st = bnState[id]; if (!st || st.tab !== 'gift') return;
+    var cur = store.filter(function (x) { return x.id === id; })[0]; if (cur) bondUpdate(cur);
+  }
+  function bnOpenGift(name) { // 선물 아이콘을 누르면 도감과 같은 상세창(등급·획득처·설명·소개문)을 그대로 열어요
+    var m = bnGiftLookup(name); if (!m || !m.fn) return;
+    openVideo('img', 'assets/archive/' + encodeURIComponent(m.fn), (m.data && m.data.n) || name, null, '<div class="arc-fields">' + arcInfoHtml(m.data) + '</div>');
+  }
+  function bondGiftsHtml(c) { // 선호 선물: 호감도(인연수치)가 같은 선물끼리 한 영역으로 묶고, 그 영역을 낮은 수치부터 순서대로 배열해요. 아이콘 격자로 늘어놓고, 도감에 있는 선물은 눌러서 상세를 볼 수 있어요
     var gifts = Array.isArray(c.bondGifts) ? c.bondGifts : [];
     if (!gifts.length) return '';
     var byAmt = {}, order = [];
@@ -5775,9 +5811,16 @@ function statIcHtml(label) {
       byAmt[amt].push(gift.name);
     });
     order.sort(function (a, b) { return a - b; });
-    return '<h4 class="bd-heading">선호 선물 <small>호감도</small></h4><ul class="bd-list bd-gifts">' +
+    return '<h4 class="bd-heading">선호 선물 <small>호감도</small></h4><ul class="bd-list bd-gift-tiers">' +
       order.map(function (amt) {
-        return '<li><strong>+' + amt.toLocaleString('ko-KR') + '</strong><p>' + byAmt[amt].map(esc).join(' · ') + '</p></li>';
+        return '<li><span class="bd-gift-amt">+' + amt.toLocaleString('ko-KR') + '</span><ul class="bd-gift-grid">' +
+          byAmt[amt].map(function (name) {
+            var m = bnGiftLookup(name), fn = m && m.fn;
+            var th = '<span class="bd-gift-th">' + (fn ? '<img src="assets/archive/' + encodeURIComponent(fn) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '') + '</span>';
+            return '<li>' + (fn
+              ? '<button type="button" class="bd-gift-it" data-bn-gift="' + esc(name) + '">' + th + '<small>' + esc(name) + '</small></button>'
+              : '<div class="bd-gift-it">' + th + '<small>' + esc(name) + '</small></div>') + '</li>';
+          }).join('') + '</ul></li>';
       }).join('') + '</ul>';
   }
   function bondRewardsHtml(c, st) { // 인연 레벨별 보상: 아크 랭크 버튼처럼 Lv.1~N 버튼을 누르면 그 레벨 보상만 아래에 나와요
@@ -5794,9 +5837,10 @@ function statIcHtml(label) {
       (cur ? '<div class="bd-say"><p>' + esc(cur.items.join(' · ')) + '</p>' + (cur.unlock ? '<p class="bd-cv">해금 · ' + esc(cur.unlock) + '</p>' : '') + '</div>' : '');
   }
   function bondHtml(c) {
-    var st = bnGet(c.id), out = '<h3>인연</h3><div class="media-body"><div class="bd-cards">' +
+    var st = bnGet(c.id), isSelf = c.id === 'p01'; // 감정사(p01, 플레이어 자신)는 선물을 주고받는 대상이 아니라서 선물 탭 자체를 빼요
+    var out = '<h3>인연</h3><div class="media-body"><div class="bd-cards">' +
       '<button type="button" class="bd-card' + (st.tab === 'info' ? ' on' : '') + '" data-bn="info"><span class="sk-ic">' + BNI.info + '</span>자료</button>' +
-      '<button type="button" class="bd-card' + (st.tab === 'gift' ? ' on' : '') + '" data-bn="gift"><span class="sk-ic">' + BNI.gift + '</span>선물</button>' +
+      (isSelf ? '' : '<button type="button" class="bd-card' + (st.tab === 'gift' ? ' on' : '') + '" data-bn="gift"><span class="sk-ic">' + BNI.gift + '</span>선물</button>') +
       '<button type="button" class="bd-card' + (st.tab === 'talk' ? ' on' : '') + '" data-bn="talk"><span class="sk-ic">' + BNI.talk + '</span>교류</button></div>';
     if (st.tab === 'info') {
       var role = (c.bondRole || '').trim(), tx = (c.bondText || '').trim();
@@ -5824,11 +5868,12 @@ function statIcHtml(label) {
   $('bond').addEventListener('click', function (e) {
     var id = awCur(), t = e.target.closest ? e.target : null; if (!id || !t) return;
     var cur = store.filter(function (x) { return x.id === id; })[0]; if (!cur) return;
-    var st = bnGet(id), a = t.closest('[data-bn]'), v = t.closest('[data-bnc]'), l = t.closest('[data-bnl]'), rl = t.closest('[data-bnrl]');
+    var st = bnGet(id), a = t.closest('[data-bn]'), v = t.closest('[data-bnc]'), l = t.closest('[data-bnl]'), rl = t.closest('[data-bnrl]'), g = t.closest('[data-bn-gift]');
     if (a) { st.tab = a.getAttribute('data-bn'); st.sel = null; }
     else if (v) { st.cat = v.getAttribute('data-bnc'); st.sel = null; }
     else if (l) { var i = +l.getAttribute('data-bnl'); st.sel = st.sel === i ? null : i; }
     else if (rl) { st.rl = +rl.getAttribute('data-bnrl'); }
+    else if (g) { bnOpenGift(g.getAttribute('data-bn-gift')); return; }
     else return;
     bondUpdate(cur);
   });
@@ -9041,6 +9086,7 @@ function statIcHtml(label) {
       ARC_DATA = [];
     }).then(function () {
       ARC_LOADING = false; galSig = ''; if (galTab === 'arc') galRender();
+      if (typeof bnGiftDataReady === 'function') bnGiftDataReady(); // 인연 탭의 선물 아이콘도 이제 도감 자료를 쓸 수 있으면 다시 그려요
     });
   }
   function galArchive() {
