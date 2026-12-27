@@ -32,44 +32,44 @@
     var m = bnGiftLookup(name); if (!m || !m.fn) return;
     openVideo('img', 'assets/archive/' + encodeURIComponent(m.fn), (m.data && m.data.n) || name, null, '<div class="arc-fields">' + arcInfoHtml(m.data) + '</div>');
   }
-  // 선물/보상 아이콘 한 칸: 도감에 있으면 눌러서 상세를 보고, 등급 색으로 칸 바탕을 옅게 물들여요. amt 는 선물에만 있는 "+호감도" 배지예요.
-  function bnTileHtml(name, amt) {
+  // 선물/보상 아이콘 한 칸: 도감에 있으면 눌러서 상세를 보고, 등급 색으로 칸 바탕을 옅게 물들여요.
+  function bnTileHtml(name) {
     var m = bnGiftLookup(name), fn = m && m.fn, grade = (m && m.data && m.data.g) || '';
     var gc = bnGradeColor(grade);
     var th = '<span class="bd-gift-th" style="--gc:' + gc + '">' +
-      (fn ? '<img src="assets/archive/' + encodeURIComponent(fn) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '') +
-      (amt != null ? '<i class="bd-gift-pt">+' + Number(amt).toLocaleString('ko-KR') + '</i>' : '') + '</span>';
+      (fn ? '<img src="assets/archive/' + encodeURIComponent(fn) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '') + '</span>';
     return '<li>' + (fn
       ? '<button type="button" class="bd-gift-it" data-bn-gift="' + esc(name) + '">' + th + '<small>' + esc(name) + '</small></button>'
       : '<div class="bd-gift-it">' + th + '<small>' + esc(name) + '</small></div>') + '</li>';
   }
-  function bondGiftsHtml(c) { // 선호 선물: 도감 등급(S·A·B·C·D)이 같은 선물끼리 한 영역으로 묶고, 높은 등급부터 순서대로 배열해요. 아이콘 격자로 늘어놓고, 도감에 있는 선물은 눌러서 상세를 볼 수 있어요
+  function bnGiftGrade(name) { var m = bnGiftLookup(name); return (m && m.data && m.data.g) || '미표기'; } // 정렬용으로 등급만 뽑아요(못 찾으면 맨 뒤로)
+  function bondGiftsHtml(c) { // 선호 선물: 호감도(인연수치)가 같은 선물끼리 한 영역으로 묶어 오름차순으로 배치하고(기존 방식 그대로), 한 영역 안에서는 도감 등급이 높은 순서(S>A>B>C>D)로 늘어놔요
     var gifts = Array.isArray(c.bondGifts) ? c.bondGifts : [];
     if (!gifts.length) return '';
-    var byGrade = {}, order = [];
+    var byAmt = {}, order = [];
     gifts.forEach(function (gift) {
-      var m = bnGiftLookup(gift.name), grade = (m && m.data && m.data.g) || '미표기';
-      if (!byGrade[grade]) { byGrade[grade] = []; order.push(grade); }
-      byGrade[grade].push(gift);
+      var amt = gift.amount;
+      if (!byAmt[amt]) { byAmt[amt] = []; order.push(amt); }
+      byAmt[amt].push(gift);
     });
-    order.sort(function (a, b) { return bnGradeOrder(a) - bnGradeOrder(b); });
+    order.sort(function (a, b) { return Number(a) - Number(b); });
     var amtWord = c.id === 'p23' ? '집착도' : '호감도'; // 잔홍은 호감도 대신 집착도로 표시돼요(수치 체계는 동일)
-    return '<h4 class="bd-heading">선호 선물 <small>등급순 · ' + amtWord + '</small></h4><ul class="bd-list bd-gift-tiers">' +
-      order.map(function (grade) {
-        var items = byGrade[grade].slice().sort(function (a, b) { return Number(a.amount) - Number(b.amount); });
-        return '<li style="--gc:' + bnGradeColor(grade) + '"><span class="bd-gift-amt bd-grade-pill">' + esc(grade) + '등급</span><ul class="bd-gift-grid">' +
-          items.map(function (gift) { return bnTileHtml(gift.name, gift.amount); }).join('') + '</ul></li>';
+    return '<h4 class="bd-heading">선호 선물 <small>' + amtWord + '순</small></h4><ul class="bd-list bd-gift-tiers">' +
+      order.map(function (amt) {
+        var items = byAmt[amt].slice().sort(function (a, b) { return bnGradeOrder(bnGiftGrade(a.name)) - bnGradeOrder(bnGiftGrade(b.name)); });
+        return '<li><span class="bd-gift-amt">+' + Number(amt).toLocaleString('ko-KR') + '</span><ul class="bd-gift-grid">' +
+          items.map(function (gift) { return bnTileHtml(gift.name); }).join('') + '</ul></li>';
       }).join('') + '</ul>';
   }
-  function bondRewardsHtml(c) { // 인연 레벨별 보상: 호감도 선물과 같은 아이콘 격자 모양으로, 레벨이 낮은 순서부터 쭉 늘어놓아요
+  function bondRewardsHtml(c) { // 인연 레벨별 보상: 호감도 선물과 같은 아이콘 격자 모양으로, 레벨이 낮은 순서부터 쭉 늘어놓고, 한 레벨 안에서는 등급이 높은 순서로 배치해요
     var rewards = Array.isArray(c.bondRewards) ? c.bondRewards : [];
     if (!rewards.length) return '';
     var sorted = rewards.slice().sort(function (a, b) { return Number(a.level) - Number(b.level); });
     return '<h4 class="bd-heading">인연 레벨별 보상</h4><ul class="bd-list bd-gift-tiers">' +
       sorted.map(function (r) {
-        var items = Array.isArray(r.items) ? r.items : [];
+        var items = (Array.isArray(r.items) ? r.items : []).slice().sort(function (a, b) { return bnGradeOrder(bnGiftGrade(a)) - bnGradeOrder(bnGiftGrade(b)); });
         return '<li><span class="bd-gift-amt">Lv.' + esc(String(r.level)) + '</span><ul class="bd-gift-grid">' +
-          items.map(function (name) { return bnTileHtml(name, null); }).join('') + '</ul>' +
+          items.map(function (name) { return bnTileHtml(name); }).join('') + '</ul>' +
           (r.unlock ? '<p class="bd-cv">해금 · ' + esc(r.unlock) + '</p>' : '') + '</li>';
       }).join('') + '</ul>';
   }
