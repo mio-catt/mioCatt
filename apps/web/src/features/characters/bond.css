@@ -33,6 +33,36 @@ button.bd-gift-it:hover .bd-gift-th, button.bd-gift-it:focus-visible .bd-gift-th
 .bd-list li p { margin: 0; font-size: .9rem; line-height: 1.55; }
 .bd-list button.bd-line { display: flex; align-items: center; gap: 10px; width: 100%; padding: 10px 12px; border-radius: 12px; border: 1px solid #cdd1d9; background: #f4f5f8; color: #292d36; font: inherit; font-weight: 700; text-align: left; cursor: pointer; }
 .bd-line svg { width: 16px; height: 16px; flex: none; }
+#filebox .voice-bubble {
+  position: relative;
+  width: fit-content;
+  max-width: calc(100% - 10px);
+  box-sizing: border-box;
+  margin: 13px 0 4px 10px;
+  padding: 11px 16px;
+  border: 1px solid color-mix(in srgb, var(--arc-focus) 32%, var(--arc-stroke));
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--arc-focus) 12%, var(--arc-panel));
+  color: var(--arc-ink);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+:root:not([data-theme=dark]) #filebox .voice-bubble {
+  background: color-mix(in srgb, #a6e3eb 36%, var(--arc-on, #e3eff5));
+}
+#filebox .voice-bubble::before {
+  content: "";
+  position: absolute;
+  top: -1px;
+  left: 26px;
+  width: 14px;
+  height: 14px;
+  background: inherit;
+  border-top: inherit;
+  border-left: inherit;
+  transform: translateY(-50%) rotate(45deg);
+  pointer-events: none;
+}
 .voice-wave { display: none; flex: none; margin-left: auto; padding-inline: 4px; align-items: center; gap: 3px; height: 18px; }
 #filebox.voice-playing .voice-wave { display: inline-flex; }
 .voice-wave i { width: 3px; height: 10px; border-radius: 3px; background: currentColor; animation: voice-pulse .64s ease-in-out infinite alternate; }

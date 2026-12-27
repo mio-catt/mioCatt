@@ -41,7 +41,7 @@
       if (arr.length) {
         out += '<ul class="bd-list">' + arr.map(function (l, i) {
           var wave = st.sel === i && l && l.audio ? '<span class="voice-wave" role="img" aria-label="재생 중"><i></i><i></i><i></i><i></i><i></i></span>' : '';
-          return '<li style="padding:0;border:0;background:none"><button type="button" class="bd-line' + (st.sel === i ? ' on' : '') + '" data-bdl="' + i + '" aria-expanded="' + (st.sel === i) + '"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>' + esc((l && l.title) || '대사 ' + (i + 1)) + wave + '</button>' + (st.err === i ? '<p class="bd-none" role="alert">음성을 재생하지 못했어요. 다시 눌러 보세요.</p>' : '') + (st.sel === i && l && l.text ? '<div class="bd-say" style="margin-top:6px"><p>' + esc(l.text) + '</p></div>' : '') + '</li>';
+          return '<li style="padding:0;border:0;background:none"><button type="button" class="bd-line' + (st.sel === i ? ' on' : '') + '" data-bdl="' + i + '" aria-expanded="' + (st.sel === i) + '"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg>' + esc((l && l.title) || '대사 ' + (i + 1)) + wave + '</button>' + (st.sel === i && l && l.text ? '<p class="voice-bubble">' + esc(l.text) + '</p>' : '') + (st.err === i ? '<p class="bd-none" role="alert">음성을 재생하지 못했어요. 다시 눌러 보세요.</p>' : '') + '</li>';
         }).join('') + '</ul>';
       } else out += '<p class="bd-none">아직 공개되지 않았어요.</p>';
       var cv = (c.voiceKr || '').trim();
