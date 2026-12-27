@@ -3085,6 +3085,7 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
 #vmodal .skinm .vi-k,#vmodal .skinm .vi-bond{background:#1c3441;color:var(--arc-focus);padding:6px 9px;font-size:13px;border-radius:7px;font-weight:850}
 #vmodal .skinm .vi-k{min-width:70px}
 #vmodal .arc-fields{overflow-wrap:anywhere}
+#vmodal .arc-fields .vi-d{white-space:pre-line}
 #vmodal .arc-variants{display:grid;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--arc-stroke);color:var(--arc-focus);font-size:13px;font-weight:750}
 #vmodal .arc-variants select{width:100%;min-width:0;padding:10px;border-radius:8px;border:1px solid var(--arc-stroke);background:var(--arc-card,#1d263a);color:inherit;font:inherit;text-overflow:ellipsis}
 #vmodal .vi-v{overflow-wrap:anywhere;color:#f0f4ff}
@@ -5795,11 +5796,58 @@ function statIcHtml(label) {
     if (m) { if (m[1] === '프로필') out.push('프로필-' + m[2]); out.push(m[2]); }
     return out;
   }
+  // 같은 이름의 재화·음식은 실제 선물/보상 ID로 구분해요.
+  var bnPreferred = {"구비치 오리지널 감자칩":"Food_012","환석":"Annulith","토마토 100% 젤리":"Food_100","뒤집힌 마음":"Universal_stickers_1004","꿈꾸는 고치":"Likeprice_1023_0","불가사리":"Universal_avatar1_1070"};
+  // 원본 아이콘이 없는 보상만 대표 이미지를 사용해요.
+  var bnPortrait = {
+    "인연의 시작: 카오스": {
+      "file": "NTE_img_CharacterFace_카오스.webp",
+      "n": "인연의 시작: 카오스",
+      "id": "Friendship_1_1071",
+      "d": "카오스의 조수석 탑승 기능이 해제된다. 카오스를 「마쨩」에 초대해 대결할 수 있다.",
+      "g": "S",
+      "src": "카오스 인연 Lv.2 달성"
+    },
+    "의기투합: 카오스": {
+      "file": "NTE_img_CharacterFace_카오스.webp",
+      "n": "의기투합: 카오스",
+      "id": "Friendship_2_1071",
+      "d": "카오스의 기본 상호작용 모션 해제, 카오스를 집으로 초대할 수 있으며, 도시 산책 이벤트가 해제된다.",
+      "g": "S",
+      "src": "카오스 인연 Lv.4 달성"
+    },
+    "깊은 우정: 카오스": {
+      "file": "NTE_img_CharacterFace_카오스.webp",
+      "n": "깊은 우정: 카오스",
+      "id": "Friendship_3_1071",
+      "d": "카오스의 특수 상호작용 모션과 도시 산책 이벤트가 해제된다.",
+      "g": "S",
+      "src": "카오스 인연 Lv.6 달성"
+    },
+    "각별한 사이: 카오스": {
+      "file": "NTE_img_CharacterFace_카오스.webp",
+      "n": "각별한 사이: 카오스",
+      "id": "Friendship_4_1071",
+      "d": "카오스의 특별 도시 산책 이벤트가 해제된다.",
+      "g": "S",
+      "src": "카오스 인연 Lv.8 달성"
+    },
+    "꿈속 물망초": {
+      "file": "NTE_img_CharacterFace_앨리.webp",
+      "n": "꿈속 물망초",
+      "id": "Fashion_character_1044_nighty",
+      "d": "「앨리」 전용 캐릭터 코스튬 「꿈속 물망초」와 「프로필-꿈속 물망초」를 획득한다.",
+      "fl": "앨리의 홈웨어. 부드럽게 피부에 감기는 소재와 은은하고 우아한 디자인이 특징이다. 마치 하루의 피로를 달래주는 듯, 얇은 베일처럼 한가로운 시간을 살포시 감싸준다.\r\n「밤의 막이 내렸어요. 다시 꿈에서 만나요.」",
+      "g": "S",
+      "src": "앨리 인연 Lv.10 달성"
+    }
+  };
   function bnArcFind(name) { // 이름이 같은 항목이 여럿이면 미니게임 전용 그림(비틀 코인 등)은 뒤로 미뤄요
-    var spare = null;
+    if (Object.prototype.hasOwnProperty.call(bnPortrait, name)) return { portrait: bnPortrait[name].file, data: bnPortrait[name] };
+    var preferred = bnPreferred[name], spare = null;
     for (var i = 0; i < ARC_DATA.length; i++) {
-      var it = ARC_DATA[i], hit = it.n === name ? it : null, vs = it.variants;
-      if (!hit && Array.isArray(vs)) for (var j = 0; j < vs.length; j++) if (vs[j].n === name) { hit = vs[j]; break; }
+      var it = ARC_DATA[i], hit = (preferred ? it.id === preferred : it.n === name) ? it : null, vs = it.variants;
+      if (!hit && Array.isArray(vs)) for (var j = 0; j < vs.length; j++) if (preferred ? vs[j].id === preferred : vs[j].n === name) { hit = vs[j]; break; }
       if (!hit) continue;
       if (it.cat !== 'Minigame') return { fn: it.fn, data: hit };
       if (!spare) spare = { fn: it.fn, data: hit };
@@ -5818,18 +5866,21 @@ function statIcHtml(label) {
     var st = bnState[id]; if (!st || st.tab !== 'gift') return;
     var cur = store.filter(function (x) { return x.id === id; })[0]; if (cur) bondUpdate(cur);
   }
+  function bnImage(m) {
+    return m && m.fn ? 'assets/archive/' + encodeURIComponent(m.fn) : m && m.portrait ? 'assets/' + encodeURIComponent(m.portrait) : '';
+  }
   function bnOpenGift(name) { // 선물 아이콘을 누르면 도감과 같은 상세창(등급·획득처·설명·소개문)을 그대로 열어요
-    var m = bnGiftLookup(name); if (!m || !m.fn) return;
-    openVideo('img', 'assets/archive/' + encodeURIComponent(m.fn), (m.data && m.data.n) || name, null, '<div class="arc-fields">' + arcInfoHtml(m.data) + '</div>');
+    var m = bnGiftLookup(name); if (!bnImage(m)) return;
+    openVideo('img', bnImage(m), (m.data && m.data.n) || name, null, '<div class="arc-fields">' + arcInfoHtml(m.data) + '</div>');
   }
   // 선물/보상 아이콘 한 칸: 도감에 있으면 눌러서 상세를 보고, 등급 색으로 칸 바탕을 옅게 물들여요.
   function bnTileHtml(name) {
-    var m = bnGiftLookup(name), fn = m && m.fn, grade = (m && m.data && m.data.g) || '';
+    var m = bnGiftLookup(name), fn = bnImage(m), grade = (m && m.data && m.data.g) || '';
     var gc = bnGradeColor(grade);
     var th = '<span class="bd-gift-th" style="--gc:' + gc + '">' +
-      (fn ? '<img src="assets/archive/' + encodeURIComponent(fn) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '') + '</span>';
+      (fn ? '<img src="' + esc(fn) + '" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">' : '') + '</span>';
     return '<li>' + (fn
-      ? '<button type="button" class="bd-gift-it" data-bn-gift="' + esc(name) + '">' + th + '<small>' + esc(name) + '</small></button>'
+      ? '<button type="button" class="bd-gift-it" data-bn-gift="' + esc(name) + '">' + th + '<small>' + esc(name) + '</small>' + (m.portrait ? '<small>캐릭터 대표 이미지</small>' : '') + '</button>'
       : '<div class="bd-gift-it">' + th + '<small>' + esc(name) + '</small></div>') + '</li>';
   }
   function bnGiftGrade(name) { var m = bnGiftLookup(name); return (m && m.data && m.data.g) || '미표기'; } // 정렬용으로 등급만 뽑아요(못 찾으면 맨 뒤로)

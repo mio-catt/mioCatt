@@ -331,6 +331,7 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
 #vmodal .skinm .vi-k,#vmodal .skinm .vi-bond{background:#1c3441;color:var(--arc-focus);padding:6px 9px;font-size:13px;border-radius:7px;font-weight:850}
 #vmodal .skinm .vi-k{min-width:70px}
 #vmodal .arc-fields{overflow-wrap:anywhere}
+#vmodal .arc-fields .vi-d{white-space:pre-line}
 #vmodal .arc-variants{display:grid;gap:8px;margin-top:20px;padding-top:16px;border-top:1px solid var(--arc-stroke);color:var(--arc-focus);font-size:13px;font-weight:750}
 #vmodal .arc-variants select{width:100%;min-width:0;padding:10px;border-radius:8px;border:1px solid var(--arc-stroke);background:var(--arc-card,#1d263a);color:inherit;font:inherit;text-overflow:ellipsis}
 #vmodal .vi-v{overflow-wrap:anywhere;color:#f0f4ff}
