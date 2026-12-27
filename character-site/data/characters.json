@@ -49636,7 +49636,7 @@
     "name": "도요",
     "nameAlt": "Yao",
     "order": 28,
-    "version": "2.n",
+    "version": "2.0",
     "summary": "세부 정보 공개 대기 중",
     "growthGuide": {
       "status": "unreleased"
@@ -49648,7 +49648,8 @@
         "type": "short",
         "url": "https://www.youtube.com/shorts/BZS6CSyPX58"
       }
-    ]
+    ],
+    "element": "상"
   },
   "p30": {
     "name": "아이린",
