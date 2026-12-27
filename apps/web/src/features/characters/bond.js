@@ -37,7 +37,8 @@
       byAmt[amt].push(gift.name);
     });
     order.sort(function (a, b) { return a - b; });
-    return '<h4 class="bd-heading">선호 선물 <small>호감도</small></h4><ul class="bd-list bd-gift-tiers">' +
+    var amtWord = c.id === 'p23' ? '집착도' : '호감도'; // 잔홍은 호감도 대신 집착도로 표시돼요(수치 체계는 동일)
+    return '<h4 class="bd-heading">선호 선물 <small>' + amtWord + '</small></h4><ul class="bd-list bd-gift-tiers">' +
       order.map(function (amt) {
         return '<li><span class="bd-gift-amt">+' + amt.toLocaleString('ko-KR') + '</span><ul class="bd-gift-grid">' +
           byAmt[amt].map(function (name) {
