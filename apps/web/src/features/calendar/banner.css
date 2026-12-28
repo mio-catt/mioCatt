@@ -20,6 +20,7 @@
 .bn-art { flex: none; width: 92px; height: 92px; border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,.3); background: rgba(255,255,255,.08); }
 .bn-art img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
 .bn-ctl { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; justify-content: center; align-items: center; gap: 8px; pointer-events: none; }
+.bn-ctl.many { gap: 5px; } /* 배너가 많은 날: 좁은 폰에서 점이 일시 정지 단추와 겹치지 않게 */
 .bn-dot { pointer-events: auto; position: relative; width: 8px; height: 8px; padding: 0; border: 0; border-radius: 999px; background: rgba(255,255,255,.4); cursor: pointer; transition: width .25s, background .25s; }
 .bn-dot::after { content: ""; position: absolute; top: -8px; right: -5px; bottom: -8px; left: -5px; }
 .bn-dot.on { width: 22px; background: #fff; }

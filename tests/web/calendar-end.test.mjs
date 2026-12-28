@@ -53,3 +53,13 @@ test('궤도 너머 배너는 고리가 바뀌는 시각에 다음 고리로 이
     ['2026-12-31 06:00', '침묵의 고리'], ['2027-01-14 05:59', '침묵의 고리'], ['2027-01-14 06:00', '봄의 고리'], ['2027-01-28 06:00', '임계의 고리'],
   ]) assert.deepEqual(rails(t), ['궤도 너머 - ' + name], t);
 });
+
+test('진행 중인 이벤트는 많아도 배너에서 빠지지 않는다', () => {
+  for (const day of ['2026-12-29', '2027-01-02', '2027-01-08', '2027-01-15', '2027-01-26']) {
+    const c = at(day + ' 12:00'), t = c.bnToday(), titles = new Set(Array.from(c.bnItems()).map(x => x.title));
+    for (const v of Object.keys(c.CALD)) for (const [kind, name, st, en] of c.CALD[v].ev) {
+      if (kind !== 'e' || c.bnD(st) > t || c.calEnded(en, kind, name)) continue;
+      assert.ok(titles.has(name), day + ': ' + name);
+    }
+  }
+});
