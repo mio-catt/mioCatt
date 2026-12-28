@@ -11,7 +11,6 @@
   function bnGradeColor(g) { return BN_GRADE_COLOR[g] || '#6b7280'; }
   function bnGradeOrder(g) { var i = BN_GRADE.indexOf(g); return i === -1 ? BN_GRADE.length : i; }
   // 선물 아이콘: 도감 자료(ARC_DATA, gallery.js)에서 이름이 같은 항목을 찾아요(같은 그림을 쓰는 변형도 포함).
-  // 그림은 홈페이지(정적 사이트)에만 파일로 있어서(isStaticMode), 그 밖(아티팩트)에서는 찾지 않고 자리만 비워 둬요.
   // 보상 이름에는 수량("환석 ×10")이나 종류("프로필 「니싸」")가 붙어 있어서, 그대로 없으면 떼어 낸 도감 이름으로 차례로 찾아요.
   function bnArcNames(name) {
     var base = String(name).replace(/\s*×\s*[\d,]+$/, ''), m = /^(.+?)\s*「(.+)」$/.exec(base), out = [String(name)];
@@ -72,13 +71,12 @@
       var it = ARC_DATA[i], hit = (preferred ? it.id === preferred : it.n === name) ? it : null, vs = it.variants;
       if (!hit && Array.isArray(vs)) for (var j = 0; j < vs.length; j++) if (preferred ? vs[j].id === preferred : vs[j].n === name) { hit = vs[j]; break; }
       if (!hit) continue;
-      if (it.cat !== 'Minigame') return { fn: it.fn, data: hit };
-      if (!spare) spare = { fn: it.fn, data: hit };
+      if (it.cat !== 'Minigame') return { fn: it.fn, p: it.p, data: hit };
+      if (!spare) spare = { fn: it.fn, p: it.p, data: hit };
     }
     return spare;
   }
   function bnGiftLookup(name) {
-    if (typeof isStaticMode === 'undefined' || !isStaticMode) return null;
     if (typeof ARC_DATA === 'undefined' || !ARC_DATA) { if (typeof galArchiveLoad === 'function') galArchiveLoad(); return null; }
     var names = bnArcNames(name);
     for (var i = 0; i < names.length; i++) { var m = bnArcFind(names[i]); if (m) return m; }
@@ -90,7 +88,9 @@
     var cur = store.filter(function (x) { return x.id === id; })[0]; if (cur) bondUpdate(cur);
   }
   function bnImage(m) {
-    return m && m.fn ? 'assets/archive/' + encodeURIComponent(m.fn) : m && m.portrait ? 'assets/' + encodeURIComponent(m.portrait) : '';
+    if (m && m.fn) return arcUrl(m);
+    if (!m || !m.portrait) return '';
+    return isStaticMode ? 'assets/' + encodeURIComponent(m.portrait) : assetUrl(assetId('assets/' + m.portrait));
   }
   function bnOpenGift(name) { // 선물 아이콘을 누르면 도감과 같은 상세창(등급·획득처·설명·소개문)을 그대로 열어요
     var m = bnGiftLookup(name); if (!bnImage(m)) return;

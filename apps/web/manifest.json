@@ -59,6 +59,7 @@
   "src/app/prologue.js",
   "src/app/build-rev.js",
     "src/shared/asset-names.js",
+  "src/shared/arc-images.js",
   "src/features/characters/filters.js",
   "src/features/characters/elements.js",
   "src/shared/assets/element-icons.js",

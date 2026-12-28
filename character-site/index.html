@@ -3665,6 +3665,7 @@ aside{position:sticky;top:18px}
 #state{font-weight:750;color:var(--cyan)}#state.error{color:var(--pink)}
 .backups{display:flex;gap:7px;margin:7px 0}
 .backups button{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 10px;color:var(--text);flex:1}
+.ck-ask{border:1px solid var(--cyan);border-radius:8px;padding:8px 10px;margin:7px 0}.ck-ask p{margin:0;font-size:13px;line-height:1.6}
 .backups button:hover{border-color:var(--cyan);color:var(--cyan)}
 .toolbar,.bar{justify-content:space-between;gap:12px}
 .toolbar{margin-bottom:16px}
@@ -4942,6 +4943,32 @@ window.NTE_BUILD_REV = '__BUILD_REV__';
     return Object.prototype.hasOwnProperty.call(ASSET_ID, f) ? ASSET_ID[f] : '';
   }
   function assetUrl(id) { return typeof isStaticMode !== 'undefined' && isStaticMode ? assetPath(id) : '/_blob/' + id; }                      // 모드에 맞는 그림 주소(코드 쪽 그림용)
+  // ---------- 도감 그림 주소 ----------
+  // 홈페이지: character-site/assets/archive/ 의 그림 파일을 그대로 써요.
+  // 아티팩트: 그림 2,200여 장을 낱개로 올릴 수 없어서 묶음 파일(data/arc/<번호>.json, 파일 이름 → base64)로 올려요.
+  //   묶음과 번호(항목의 p)는 tools/deploy/arc_packs.mjs 가 만들고, 홈페이지 자료에는 p 가 없어요.
+  // p 가 있으면 일부러 못 읽는 주소를 넣어 두고, 그때 나는 error 이벤트에서 묶음을 받아 진짜 그림으로 바꿔요.
+  // 그래서 그림을 그리는 쪽(도감·선물·크게 보기)은 어느 쪽이든 주소만 쓰면 돼요.
+  function arcUrl(v) {
+    return v.p ? 'data:,arc/' + v.p + '/' + encodeURIComponent(v.fn) : 'assets/archive/' + encodeURIComponent(v.fn);
+  }
+  var arcPacks = {};
+  function arcPack(n) { // 묶음 하나는 한 번만 받아요. 실패하면 다음에 다시 시도할 수 있게 지워 둬요
+    return arcPacks[n] || (arcPacks[n] = fetch('data/arc/' + n + '.json', { cache: 'no-cache' }).then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).catch(function (e) { delete arcPacks[n]; throw e; }));
+  }
+  document.addEventListener('error', function (e) {
+    var im = e.target, src = im && im.tagName === 'IMG' ? im.getAttribute('src') : '', m = /^data:,arc\/(\d+)\/(.+)$/.exec(src || '');
+    if (!m) return;
+    arcPack(m[1]).then(function (pack) {
+      var b = pack[decodeURIComponent(m[2])];
+      if (b && im.getAttribute('src') === src) im.src = 'data:image/webp;base64,' + b; // 그사이 다른 그림으로 바뀌었으면 건드리지 않아요
+    }).catch(function (err) {
+      if (window.console) console.warn('도감 그림 묶음을 읽지 못했어요:', err && err.message);
+    });
+  }, true);
   function flat(list) { return list.map(function (n) { return { n: n }; }); }
   // 분류 4개(속성, 아크, 포지션, 소속). field는 캐릭터 데이터의 항목 이름이고,
   // tree는 항목 {n: 이름, c: [하위 항목]} 목록입니다. other가 있으면 목록에 없는 값은 그 항목('기타')으로 분류합니다.
@@ -5847,7 +5874,6 @@ function statIcHtml(label) {
   function bnGradeColor(g) { return BN_GRADE_COLOR[g] || '#6b7280'; }
   function bnGradeOrder(g) { var i = BN_GRADE.indexOf(g); return i === -1 ? BN_GRADE.length : i; }
   // 선물 아이콘: 도감 자료(ARC_DATA, gallery.js)에서 이름이 같은 항목을 찾아요(같은 그림을 쓰는 변형도 포함).
-  // 그림은 홈페이지(정적 사이트)에만 파일로 있어서(isStaticMode), 그 밖(아티팩트)에서는 찾지 않고 자리만 비워 둬요.
   // 보상 이름에는 수량("환석 ×10")이나 종류("프로필 「니싸」")가 붙어 있어서, 그대로 없으면 떼어 낸 도감 이름으로 차례로 찾아요.
   function bnArcNames(name) {
     var base = String(name).replace(/\s*×\s*[\d,]+$/, ''), m = /^(.+?)\s*「(.+)」$/.exec(base), out = [String(name)];
@@ -5908,13 +5934,12 @@ function statIcHtml(label) {
       var it = ARC_DATA[i], hit = (preferred ? it.id === preferred : it.n === name) ? it : null, vs = it.variants;
       if (!hit && Array.isArray(vs)) for (var j = 0; j < vs.length; j++) if (preferred ? vs[j].id === preferred : vs[j].n === name) { hit = vs[j]; break; }
       if (!hit) continue;
-      if (it.cat !== 'Minigame') return { fn: it.fn, data: hit };
-      if (!spare) spare = { fn: it.fn, data: hit };
+      if (it.cat !== 'Minigame') return { fn: it.fn, p: it.p, data: hit };
+      if (!spare) spare = { fn: it.fn, p: it.p, data: hit };
     }
     return spare;
   }
   function bnGiftLookup(name) {
-    if (typeof isStaticMode === 'undefined' || !isStaticMode) return null;
     if (typeof ARC_DATA === 'undefined' || !ARC_DATA) { if (typeof galArchiveLoad === 'function') galArchiveLoad(); return null; }
     var names = bnArcNames(name);
     for (var i = 0; i < names.length; i++) { var m = bnArcFind(names[i]); if (m) return m; }
@@ -5926,7 +5951,9 @@ function statIcHtml(label) {
     var cur = store.filter(function (x) { return x.id === id; })[0]; if (cur) bondUpdate(cur);
   }
   function bnImage(m) {
-    return m && m.fn ? 'assets/archive/' + encodeURIComponent(m.fn) : m && m.portrait ? 'assets/' + encodeURIComponent(m.portrait) : '';
+    if (m && m.fn) return arcUrl(m);
+    if (!m || !m.portrait) return '';
+    return isStaticMode ? 'assets/' + encodeURIComponent(m.portrait) : assetUrl(assetId('assets/' + m.portrait));
   }
   function bnOpenGift(name) { // 선물 아이콘을 누르면 도감과 같은 상세창(등급·획득처·설명·소개문)을 그대로 열어요
     var m = bnGiftLookup(name); if (!bnImage(m)) return;
@@ -9209,11 +9236,10 @@ function statIcHtml(label) {
   // (아티팩트에서도 index.html 과 함께 올려 둔 파일이라 fetch 로 그대로 읽혀요).
   var ARC_CAT_KO = { Item: '아이템', Furniture: '가구', Decoration: '장식', Fish: '낚시', AvatarFrame: '아바타 테두리', AvatarImage: '아바타 사진', Track: '음반', Appearance: '코스튬', Minigame: '미니게임 UI' };
   var ARC_CAT_ORDER = ['Item', 'Furniture', 'Decoration', 'Fish', 'AvatarFrame', 'AvatarImage', 'Appearance', 'Track', 'Minigame'];
-  // 도감 속 그림은 character-site/assets/archive/ 에 파일로만 있고 아티팩트 쪽 그림 저장소에는 없어서,
-  // 실제 그림이 보이는 홈페이지(정적 사이트, isStaticMode)에서만 불러와요.
+  // 도감 속 그림 주소는 홈페이지와 아티팩트가 달라서 arcUrl(shared/arc-images.js)로만 만들어요.
   var ARC_DATA = null, ARC_LOADING = false;
   function galArchiveLoad() {
-    if (ARC_DATA || ARC_LOADING || !window.fetch || !isStaticMode) return;
+    if (ARC_DATA || ARC_LOADING || !window.fetch) return;
     ARC_LOADING = true;
     fetch('data/item-gallery.json', { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -9229,10 +9255,9 @@ function statIcHtml(label) {
     });
   }
   function galArchive() {
-    if (!isStaticMode) return [];
     if (!ARC_DATA) { galArchiveLoad(); return []; }
     return ARC_DATA.map(function (v, i) {
-      return { cat: v.cat, name: v.n || '', idx: i, img: 'assets/archive/' + encodeURIComponent(v.fn), d: v.d || '', fl: v.fl || '', g: v.g || '', src: v.src || '' };
+      return { cat: v.cat, name: v.n || '', idx: i, img: arcUrl(v), d: v.d || '', fl: v.fl || '', g: v.g || '', src: v.src || '' };
     });
   }
   function galRender() {
@@ -9243,7 +9268,7 @@ function statIcHtml(label) {
     if (sig === galSig) return; galSig = sig; galPage = GAL_PAGE;
     var tabs = '<div class="gal-tabs" role="tablist" aria-label="갤러리 분류"><button type="button" role="tab" class="gal-tab' + (galTab === 'skin' ? ' on' : '') + '" data-gt-tab="skin" aria-selected="' + (galTab === 'skin') + '">스킨 <i>' + skins.length + '</i></button><button type="button" role="tab" class="gal-tab' + (galTab === 'ill' ? ' on' : '') + '" data-gt-tab="ill" aria-selected="' + (galTab === 'ill') + '">일러스트 <i>' + ills.length + '</i></button><button type="button" role="tab" class="gal-tab' + (galTab === 'arc' ? ' on' : '') + '" data-gt-tab="arc" aria-selected="' + (galTab === 'arc') + '">도감 <i>' + arc.length + '</i></button></div>';
     if (!items.length) {
-      box.innerHTML = tabs + '<p class="gal-empty">' + (galTab === 'ill' ? '아직 등록된 일러스트가 없어요.' : galTab === 'arc' ? (!isStaticMode ? '이 도감은 홈페이지(nteworld.cloud)에서 볼 수 있어요.' : ARC_DATA ? '아직 정리된 자료가 없어요.' : '불러오는 중…') : (loaded ? '표시할 스킨이 없어요.' : '불러오는 중…')) + '</p>' + (galTab === 'ill' ? '<p class="gal-note">일러스트의 저작권은 각 작가·공식 계정에 있어요. 사진을 누르면 크게 보이고, ‘원본 게시글 보기’ 버튼으로 공식 계정 원글로 이동해요.</p>' : '');
+      box.innerHTML = tabs + '<p class="gal-empty">' + (galTab === 'ill' ? '아직 등록된 일러스트가 없어요.' : galTab === 'arc' ? (ARC_DATA ? '아직 정리된 자료가 없어요.' : '불러오는 중…') : (loaded ? '표시할 스킨이 없어요.' : '불러오는 중…')) + '</p>' + (galTab === 'ill' ? '<p class="gal-note">일러스트의 저작권은 각 작가·공식 계정에 있어요. 사진을 누르면 크게 보이고, ‘원본 게시글 보기’ 버튼으로 공식 계정 원글로 이동해요.</p>' : '');
       return;
     }
     var chips, allItems = items;
@@ -11094,7 +11119,7 @@ function writeBackup(){
   statusText('파일 저장 실패 · 백업을 받아 주세요.',true);
  }).finally(()=>pending--);
 }
-if(typeof window.showSaveFilePicker==='function'&&window.isSecureContext){
+if(typeof window.showSaveFilePicker==='function'&&window.isSecureContext&&!window.claude){
  $('disk').hidden=false;
  $('disk').onclick=async()=>{
   if(pending)return;
@@ -11122,7 +11147,37 @@ const groups=lists.map(([, ,items],i)=>items.map(([title,info,important],j)=>({
  title,info,important,i,get id(){return i===4&&version!=='1.6'?'v'+version+'-'+j:i+'-'+j}
 })).sort((a,b)=>cmp.compare(a.title,b.title)));
 const all=groups.flat(),done=rows=>rows.filter(r=>marked[r.id]).length;
+// 아티팩트 안에서는 <a download>·confirm·alert 가 동작하지 않아서, 저장은 downloads 기능으로 하고 확인은 화면 안에서 받아요.
+const saver=window.claude&&window.claude.use?window.claude.use('downloads').catch(()=>null):null;
+async function saveInClaude(){
+ const downloads=await saver;
+ if(!downloads){statusText('여기서는 파일을 저장할 수 없어요. 홈페이지(nteworld.cloud)에서 백업해 주세요.',true);return}
+ try{
+  await downloads.save({filename:backupFileName(),data:JSON.stringify(snapshot(),null,2)});
+  statusText('백업 파일을 저장했어요.');
+ }catch(e){
+  if(e&&e.code==='declined')statusText('백업 저장을 취소했어요.');
+  else if(e&&e.code==='rate_limited')statusText('잠시 후 다시 눌러 주세요.',true);
+  else statusText('여기서는 파일을 저장할 수 없어요. 홈페이지(nteworld.cloud)에서 백업해 주세요.',true);
+ }
+}
+function askImport(){
+ const text='백업의 체크 기록을 현재 기록에 추가할까요? 기존 체크는 유지돼요.';
+ if(!window.claude)return Promise.resolve(confirm(text));
+ return new Promise(done=>{
+  root.querySelector('.ck-ask')?.remove();
+  const box=document.createElement('div'),p=document.createElement('p'),row=document.createElement('div');
+  box.className='ck-ask';box.setAttribute('role','group');box.setAttribute('aria-label',text);
+  p.textContent=text;row.className='backups';
+  for(const [label,yes] of [['추가',true],['취소',false]]){
+   const b=document.createElement('button');b.type='button';b.textContent=label;
+   b.onclick=()=>{box.remove();done(yes)};row.append(b);
+  }
+  box.append(p,row);$('import').parentNode.after(box);row.firstChild.focus();
+ });
+}
 $('export').onclick=()=>{
+ if(window.claude){saveInClaude();return}
  const a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'}));
  a.download=backupFileName();
@@ -11135,7 +11190,7 @@ $('backupFile').onchange=async e=>{
   if(file.size>65536)throw Error('size');
   const incoming=JSON.parse(await file.text());
   if(!validRecord(incoming))throw Error('format');
-  if(!confirm('백업의 체크 기록을 현재 기록에 추가할까요? 기존 체크는 유지돼요.'))return;
+  if(!await askImport())return;
   for(const [id,checked] of Object.entries(incoming.marked))if(checked)marked[id]=true;
   const joined=[...new Set([...versions,...incoming.versions])];
   version=incoming.versions.at(-1);
@@ -11143,7 +11198,10 @@ $('backupFile').onchange=async e=>{
   save(storage,marked);save(storage+'-versions',versions);
   if(!diskHandle&&!$('state').classList.contains('error'))statusText('백업을 이 브라우저에 불러왔어요.');
   render();
- }catch{alert('이환 체크리스트에서 받은 JSON 백업 파일을 선택해 주세요.')}
+ }catch{
+  const text='이환 체크리스트에서 받은 JSON 백업 파일을 선택해 주세요.';
+  if(window.claude)statusText(text,true);else alert(text);
+ }
 };
 const folded=new Set();
 const btn=(id,flag)=>$(id).setAttribute('aria-pressed',flag);

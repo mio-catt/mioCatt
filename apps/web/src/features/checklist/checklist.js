@@ -278,7 +278,7 @@ function writeBackup(){
   statusText('파일 저장 실패 · 백업을 받아 주세요.',true);
  }).finally(()=>pending--);
 }
-if(typeof window.showSaveFilePicker==='function'&&window.isSecureContext){
+if(typeof window.showSaveFilePicker==='function'&&window.isSecureContext&&!window.claude){
  $('disk').hidden=false;
  $('disk').onclick=async()=>{
   if(pending)return;
@@ -306,7 +306,37 @@ const groups=lists.map(([, ,items],i)=>items.map(([title,info,important],j)=>({
  title,info,important,i,get id(){return i===4&&version!=='1.6'?'v'+version+'-'+j:i+'-'+j}
 })).sort((a,b)=>cmp.compare(a.title,b.title)));
 const all=groups.flat(),done=rows=>rows.filter(r=>marked[r.id]).length;
+// 아티팩트 안에서는 <a download>·confirm·alert 가 동작하지 않아서, 저장은 downloads 기능으로 하고 확인은 화면 안에서 받아요.
+const saver=window.claude&&window.claude.use?window.claude.use('downloads').catch(()=>null):null;
+async function saveInClaude(){
+ const downloads=await saver;
+ if(!downloads){statusText('여기서는 파일을 저장할 수 없어요. 홈페이지(nteworld.cloud)에서 백업해 주세요.',true);return}
+ try{
+  await downloads.save({filename:backupFileName(),data:JSON.stringify(snapshot(),null,2)});
+  statusText('백업 파일을 저장했어요.');
+ }catch(e){
+  if(e&&e.code==='declined')statusText('백업 저장을 취소했어요.');
+  else if(e&&e.code==='rate_limited')statusText('잠시 후 다시 눌러 주세요.',true);
+  else statusText('여기서는 파일을 저장할 수 없어요. 홈페이지(nteworld.cloud)에서 백업해 주세요.',true);
+ }
+}
+function askImport(){
+ const text='백업의 체크 기록을 현재 기록에 추가할까요? 기존 체크는 유지돼요.';
+ if(!window.claude)return Promise.resolve(confirm(text));
+ return new Promise(done=>{
+  root.querySelector('.ck-ask')?.remove();
+  const box=document.createElement('div'),p=document.createElement('p'),row=document.createElement('div');
+  box.className='ck-ask';box.setAttribute('role','group');box.setAttribute('aria-label',text);
+  p.textContent=text;row.className='backups';
+  for(const [label,yes] of [['추가',true],['취소',false]]){
+   const b=document.createElement('button');b.type='button';b.textContent=label;
+   b.onclick=()=>{box.remove();done(yes)};row.append(b);
+  }
+  box.append(p,row);$('import').parentNode.after(box);row.firstChild.focus();
+ });
+}
 $('export').onclick=()=>{
+ if(window.claude){saveInClaude();return}
  const a=document.createElement('a');
  a.href=URL.createObjectURL(new Blob([JSON.stringify(snapshot(),null,2)],{type:'application/json'}));
  a.download=backupFileName();
@@ -319,7 +349,7 @@ $('backupFile').onchange=async e=>{
   if(file.size>65536)throw Error('size');
   const incoming=JSON.parse(await file.text());
   if(!validRecord(incoming))throw Error('format');
-  if(!confirm('백업의 체크 기록을 현재 기록에 추가할까요? 기존 체크는 유지돼요.'))return;
+  if(!await askImport())return;
   for(const [id,checked] of Object.entries(incoming.marked))if(checked)marked[id]=true;
   const joined=[...new Set([...versions,...incoming.versions])];
   version=incoming.versions.at(-1);
@@ -327,7 +357,10 @@ $('backupFile').onchange=async e=>{
   save(storage,marked);save(storage+'-versions',versions);
   if(!diskHandle&&!$('state').classList.contains('error'))statusText('백업을 이 브라우저에 불러왔어요.');
   render();
- }catch{alert('이환 체크리스트에서 받은 JSON 백업 파일을 선택해 주세요.')}
+ }catch{
+  const text='이환 체크리스트에서 받은 JSON 백업 파일을 선택해 주세요.';
+  if(window.claude)statusText(text,true);else alert(text);
+ }
 };
 const folded=new Set();
 const btn=(id,flag)=>$(id).setAttribute('aria-pressed',flag);

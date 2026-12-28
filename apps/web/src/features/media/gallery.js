@@ -33,11 +33,10 @@
   // (아티팩트에서도 index.html 과 함께 올려 둔 파일이라 fetch 로 그대로 읽혀요).
   var ARC_CAT_KO = { Item: '아이템', Furniture: '가구', Decoration: '장식', Fish: '낚시', AvatarFrame: '아바타 테두리', AvatarImage: '아바타 사진', Track: '음반', Appearance: '코스튬', Minigame: '미니게임 UI' };
   var ARC_CAT_ORDER = ['Item', 'Furniture', 'Decoration', 'Fish', 'AvatarFrame', 'AvatarImage', 'Appearance', 'Track', 'Minigame'];
-  // 도감 속 그림은 character-site/assets/archive/ 에 파일로만 있고 아티팩트 쪽 그림 저장소에는 없어서,
-  // 실제 그림이 보이는 홈페이지(정적 사이트, isStaticMode)에서만 불러와요.
+  // 도감 속 그림 주소는 홈페이지와 아티팩트가 달라서 arcUrl(shared/arc-images.js)로만 만들어요.
   var ARC_DATA = null, ARC_LOADING = false;
   function galArchiveLoad() {
-    if (ARC_DATA || ARC_LOADING || !window.fetch || !isStaticMode) return;
+    if (ARC_DATA || ARC_LOADING || !window.fetch) return;
     ARC_LOADING = true;
     fetch('data/item-gallery.json', { cache: 'no-cache' }).then(function (r) {
       if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -53,10 +52,9 @@
     });
   }
   function galArchive() {
-    if (!isStaticMode) return [];
     if (!ARC_DATA) { galArchiveLoad(); return []; }
     return ARC_DATA.map(function (v, i) {
-      return { cat: v.cat, name: v.n || '', idx: i, img: 'assets/archive/' + encodeURIComponent(v.fn), d: v.d || '', fl: v.fl || '', g: v.g || '', src: v.src || '' };
+      return { cat: v.cat, name: v.n || '', idx: i, img: arcUrl(v), d: v.d || '', fl: v.fl || '', g: v.g || '', src: v.src || '' };
     });
   }
   function galRender() {
@@ -67,7 +65,7 @@
     if (sig === galSig) return; galSig = sig; galPage = GAL_PAGE;
     var tabs = '<div class="gal-tabs" role="tablist" aria-label="갤러리 분류"><button type="button" role="tab" class="gal-tab' + (galTab === 'skin' ? ' on' : '') + '" data-gt-tab="skin" aria-selected="' + (galTab === 'skin') + '">스킨 <i>' + skins.length + '</i></button><button type="button" role="tab" class="gal-tab' + (galTab === 'ill' ? ' on' : '') + '" data-gt-tab="ill" aria-selected="' + (galTab === 'ill') + '">일러스트 <i>' + ills.length + '</i></button><button type="button" role="tab" class="gal-tab' + (galTab === 'arc' ? ' on' : '') + '" data-gt-tab="arc" aria-selected="' + (galTab === 'arc') + '">도감 <i>' + arc.length + '</i></button></div>';
     if (!items.length) {
-      box.innerHTML = tabs + '<p class="gal-empty">' + (galTab === 'ill' ? '아직 등록된 일러스트가 없어요.' : galTab === 'arc' ? (!isStaticMode ? '이 도감은 홈페이지(nteworld.cloud)에서 볼 수 있어요.' : ARC_DATA ? '아직 정리된 자료가 없어요.' : '불러오는 중…') : (loaded ? '표시할 스킨이 없어요.' : '불러오는 중…')) + '</p>' + (galTab === 'ill' ? '<p class="gal-note">일러스트의 저작권은 각 작가·공식 계정에 있어요. 사진을 누르면 크게 보이고, ‘원본 게시글 보기’ 버튼으로 공식 계정 원글로 이동해요.</p>' : '');
+      box.innerHTML = tabs + '<p class="gal-empty">' + (galTab === 'ill' ? '아직 등록된 일러스트가 없어요.' : galTab === 'arc' ? (ARC_DATA ? '아직 정리된 자료가 없어요.' : '불러오는 중…') : (loaded ? '표시할 스킨이 없어요.' : '불러오는 중…')) + '</p>' + (galTab === 'ill' ? '<p class="gal-note">일러스트의 저작권은 각 작가·공식 계정에 있어요. 사진을 누르면 크게 보이고, ‘원본 게시글 보기’ 버튼으로 공식 계정 원글로 이동해요.</p>' : '');
       return;
     }
     var chips, allItems = items;
