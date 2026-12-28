@@ -1458,6 +1458,8 @@ input, select, textarea { font-size: max(16px, 1em); }
 .vp-nm { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
 .vp-nm b { font-weight: 800; font-size: 1rem; }
 .vp-nm em { font-style: normal; font-size: .8rem; opacity: .65; }
+.vp-pages.gal-chips { margin-top: 14px; padding-bottom: 0; }
+.vp-pages .gal-chip { min-height: 38px; min-width: 38px; }
 .vp-tx { margin: 10px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.55; }
 .vp-hr { border: 0; border-top: 1px solid rgba(128,128,128,.35); margin: 12px 0 10px; }
 .vp-go { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 8px; border-radius: 999px; background: #111; color: #fff; text-decoration: none; font-size: .75rem; font-weight: 600; }
@@ -9138,7 +9140,209 @@ function statIcHtml(label) {
     return X_OFFICIAL.concat(extra).some(function (h) { return String(h).replace(/^@/, '').toLowerCase() === m[1].toLowerCase(); });
   }
   // 캐릭터를 특정하지 않은 공식 계정 일러스트(축전 등)
-  if (!Array.isArray(window.NTE_ILLUSTS)) window.NTE_ILLUSTS = [{"title": "[일러스트 배포]", "artist": "@chuppa_kr", "site": "X", "date": "2026-11-03", "label": "싱클레어·콜린시나", "url": "https://x.com/chuppa_kr/status/2117466802540458357", "text": "[일러스트 배포]\n@stage429 님의 일러스트가 츄파 공식 계정에 소개되었어요.\n#이환 #NTE", "account": "츄파", "handle": "chuppa_kr"}, {"title": "이환 월페이퍼", "artist": "@NTE_KO", "site": "X", "date": "2026-05-26", "url": "https://x.com/NTE_KO/status/2059092154094674096", "text": "이환 월페이퍼 링크를 클릭하시면 월페이퍼를 바로 다운로드>>\n앞으로도 다양한 월페이퍼를 만나보실 수 있습니다~\n#이환 #NTE #이환월페이퍼", "account": "이환", "handle": "NTE_KO", "label": "월페이퍼"}, {"title": "[배경화면 배포]", "artist": "@NTE_KO", "site": "X", "date": "2026-05-02", "url": "https://x.com/NTE_KO/status/2050425047748403338", "text": "[배경화면 배포]\n<이환> 1.0버전 이벤트 캘린더 배경화면 공개！\n이제 휴대폰과 PC, 어디서나 나만의 배경화면을 설정할 수 있습니다!\n<이환> 정식 출시!\n#이환 #NTE #이환정식출시", "account": "이환", "handle": "NTE_KO", "label": "월페이퍼"}];
+  if (!Array.isArray(window.NTE_ILLUSTS)) window.NTE_ILLUSTS = [{"title":"[일러스트 배포]","artist":"@chuppa_kr","site":"X","date":"2026-11-03","label":"싱클레어·콜린시나","url":"https://x.com/chuppa_kr/status/2117466802540458357","text":"✨[일러스트 배포]\n\n@stage429 님, 일러스트 감사합니다~!\n\n#이환 #NTE","account":"츄파","handle":"chuppa_kr"},{"title":"이환 월페이퍼","artist":"@NTE_KO","site":"X","date":"2026-05-26","url":"https://x.com/NTE_KO/status/2059092154094674096","text":"이환 월페이퍼\n\n링크를 클릭하시면 월페이퍼를 바로 다운로드>>\nhttps://pwgam.es/4dHyjHb\n\n앞으로도 다양한 월페이퍼를 만나보실 수 있습니다~\n\n#이환 #NTE #이환월페이퍼","account":"이환","handle":"NTE_KO","label":"월페이퍼"},{"title":"[배경화면 배포]","artist":"@NTE_KO","site":"X","date":"2026-05-02","url":"https://x.com/NTE_KO/status/2050425047748403338","text":"[배경화면 배포]\n\n<이환> 1.0버전 이벤트 캘린더 배경화면 공개！\n\n이제 휴대폰과 PC, 어디서나 나만의 배경화면을 설정할 수 있습니다!\n\n<이환> 정식 출시!  지금 바로 다운로드 >>\nhttps://nte.onelink.me/9g76/l78pwij6\n\n#이환 #NTE #이환정식출시","account":"이환","handle":"NTE_KO","label":"나나리"}];
+  // 공식 글의 첨부 순서대로 둔 미리보기 경로. 빈 배열은 일러스트가 없는 영상 게시물입니다.
+  var GAL_MEDIA = {
+    "2097173085526843615": ["tweet_video_thumb/HRldi0Ua4AAvMoQ.jpg","tweet_video_thumb/HRldi0WaYAA2B1n.jpg","tweet_video_thumb/HRldi0BbcAAn7M4.jpg","tweet_video_thumb/HRldi0YbQAAdGf_.jpg"],
+    "2069661799734219234": ["media/HLfvhH1bcAAEkVj.jpg"],
+    "2051940051681210651": ["media/HHn0fXJaMAAg3sb.jpg"],
+    "2050847834602381492": ["media/HHTJEuda4AA4pes.jpg"],
+    "2049777953844965565": ["media/HHJF1JBa4AAoyAB.jpg"],
+    "2045687577639063930": ["media/HGMdDElbgAAKgIh.jpg","media/HGMdDEoasAAJ_ni.jpg"],
+    "2045729101634568346": ["media/HGMeZcPb0AEJgWB.jpg","media/HGMeZcLa0AAvtfF.jpg"],
+    "2023578147585958334": ["media/HA30lo4bsAAVgOu.jpg"],
+    "1986071003013755048": ["media/G44-SngbQAEMXvK.jpg"],
+    "2040610376203555184": ["media/HE5xr1sa0AAnKRD.jpg","media/HE5xr1paMAAqCR3.jpg"],
+    "2040655673445224579": ["media/HE53dEXaQAA74pr.jpg","media/HE53dEVbUAAetZT.jpg"],
+    "2009082631435284874": ["media/G-Cj6UvbcAYqLdX.jpg"],
+    "1885508371953922357": ["media/GiCefyyaMAAXKKv.jpg"],
+    "1824264821543469253": ["media/GVAo3ASbEAAvVNb.jpg"],
+    "2042059923945632230": ["media/HFW2E18a8AAboDW.jpg","media/HFW2E1pbYAAw6zy.jpg"],
+    "2042105224924717190": ["media/HFW6TA4a8AIGiHJ.jpg","media/HFW6TBCa8AMXSdY.jpg"],
+    "2096810693978718609": ["media/HRldY3BakAEED6C.jpg","media/HRldY3HaUAANmXI.jpg","media/HRldY3NaYAEjx0-.jpg"],
+    "2066400314937201133": ["media/HK0zUevaoAAXV31.jpg"],
+    "2065397784476545442": ["media/HKnETCUacAARYpV.jpg"],
+    "2064648775843393953": ["media/HKcXUxJbwAADYUA.jpg","media/HKcXUxQbwAA0-_U.jpg"],
+    "2063944427270545607": ["media/HKSZYxiaMAASxL8.jpg"],
+    "2060934295510741371": ["media/HJe4EYgbEAAEGQ2.jpg","media/HJe4EYhaUAAzSZt.jpg"],
+    "2060571909054771352": ["media/HJZLtueaMAAJlXk.jpg","media/HJZLtuda4AAP8Vk.jpg"],
+    "2060209558824587482": ["media/HJdVipIacAA6n_A.jpg"],
+    "2024302921815585241": ["media/HA31MJIbkAA3zyo.jpg"],
+    "1885870756355031368": ["media/GiCelQxaMAAKGdH.jpg"],
+    "2050167808265425262": ["media/HHOoucTb0AANZPE.jpg"],
+    "2042784702952804370": ["media/HFiyNWIakAEXDVV.jpg","media/HFiyNWPbkAAZQKR.jpg"],
+    "2042829998302929183": ["media/HFiz6ufakAMoFF3.jpg","media/HFiz6ulakAI3JIl.jpg"],
+    "2010532181186380009": ["media/G-NkQQZbUAAGnHw.jpg"],
+    "2041697538424635716": ["media/HFSjP_HaEAArPEu.jpg","media/HFSjP_IbIAEilMo.jpg"],
+    "2041742835364384965": ["media/HFSlPc7awAAYPGs.jpg","media/HFSlPc7bMAI6bqP.jpg"],
+    "2025027694917026268": ["media/HA7Uxd6bsAIfCka.jpg"],
+    "2008357854252851450": ["media/G94ggwDaQAASKFp.jpg"],
+    "2011256959501287634": ["media/G-h3L6Ra8AA0EKQ.jpg"],
+    "2037348887820693599": ["media/HEU2qP_bEAAkGQN.jpg","media/HEU2qP7bsAAbFXe.jpg"],
+    "2037394183716237555": ["media/HEU4cGebYAAaodZ.jpg","media/HEU4cGvbYAMPL5o.jpg"],
+    "2013431286333841464": ["media/G_AxXxyWYAEDTTN.jpg"],
+    "2025752472292385169": ["media/HA7VHZ-bEAAa7A4.jpg"],
+    "2037756570948206914": ["media/HEbAMgTbsAE0qdU.jpg","media/HEbAMgUawAE-dd2.jpg"],
+    "2037711272049889694": ["media/HEam5zxaEAETUV7.jpg","media/HEam5zxbAAA52Vj.jpg"],
+    "2051210220328661410": ["media/HHTJSLwaIAELnUU.jpg"],
+    "2043871865383596504": ["media/HFyeIktbEAALLRz.jpg","media/HFyeIllb0AA1j5I.jpg"],
+    "2043917162742722665": ["media/HFygyW6awAEn1Q-.jpg","media/HFygyXObAAAptWA.jpg"],
+    "2014518449960030319": ["media/G_Q7-GkaIAANbMb.jpg"],
+    "2061024889008722422": ["media/HJe1Zngb0AAk11L.jpg","media/HJe1ZndbUAA4xiO.jpg","media/HJe1cAlbUAA631v.jpg"],
+    "2054840607319953413": ["media/HIRCnY8aUAAZFga.jpg"],
+    "2053293952342622214": ["media/HHypWLraoAAjw4M.jpg","media/HHypWLsakAEECoT.jpg"],
+    "2052931560824013100": ["media/HHynbiZakAAePBC.jpg","media/HHynbnraAAAiD7m.jpg"],
+    "2052206788846784515": ["media/HHTH5dBbYAAQQoY.jpg"],
+    "2015635812671705439": ["media/G_jyjEHaIAE1Zor.jpg"],
+    "2038798436255019157": ["media/HEqFsLOaYAAnX2g.jpg","media/HEqFsLSbcAAbfSt.jpg"],
+    "2038843733949460894": ["media/HEqH58SbkAAaAFy.jpg","media/HEqH58lacAAbRsr.jpg"],
+    "1814480347796557941": ["media/GS1VvCqaoAAkAEx.jpg"],
+    "2017417551437836354": ["media/G_0P8BKbUAA2n1v.jpg"],
+    "2024665306988499352": ["media/HA31WgbakAIjMLM.jpg"],
+    "2038436049148346549": ["media/HEa3DmzaUAAnCwx.jpg","media/HEa3Dm4bgAA14S5.jpg"],
+    "2038481347128209508": ["media/HEa4ivfaYAAmOJL.jpg","media/HEa4ivga0AAGbVR.jpg"],
+    "2039160830252474829": ["media/HEvG616akAEog7t.jpg","media/HEvG617akAEuo5Y.jpg"],
+    "2039206123086156055": ["media/HEvH0tca4AAAO_z.jpg","media/HEvH0tgakAAZfH1.jpg"],
+    "2023940536277889161": ["media/HA31Alna0AAj2RJ.jpg"],
+    "2018142324891451843": ["media/G_6FQRvbIAAYQ9l.jpg"],
+    "1884783597132943444": ["media/GiCeO-GaQAA7G5n.jpg"],
+    "1818466615417098484": ["media/GTuXiIKbcAATuGL.jpg"],
+    "2017160873991979402": ["media/G_0PkTqa8AAKA8T.jpg"],
+    "2041018058869748120": ["media/HE-Asqaa8AAoK8_.jpg","media/HE-Asqab0AAPKSq.jpg"],
+    "2118282184591397123": ["media/HWO0y0yagAELGa7.jpg"],
+    "2039523214561276048": ["media/HEzQTtFbUAAefck.jpg","media/HEzQTtHaIAA2LqO.jpg"],
+    "2039568509009596575": ["media/HEzWUx_agAA_PxD.jpg","media/HEzWUx8bEAAJaTx.jpg"],
+    "2017055164016771444": ["media/G_0OiTabUAItti9.jpg"],
+    "2067436703179321714": ["media/HLARKogaAAAgPDR.jpg"],
+    "2068151850331943414": ["media/HLFYf6sbQAAKnjB.jpg","media/HLFYg-7bMAAPGnJ.jpg"],
+    "2068514238172471795": ["media/HLFoFP2bgAAGbCr.jpg","media/HLFoFPlaYAAVXoL.jpg"],
+    "2070099690066940323": ["media/HLpwKX0aMAAyqse.jpg"],
+    "2070341290235924928": ["media/HLp21MqbQAA9HN7.jpg"],
+    "2071836129775735002": ["media/HMCJyWEWAAA2RN6.jpg"],
+    "2072153231136870662": ["media/HMCouOKW8AAN93K.jpg"],
+    "2072530708413739061": ["media/HMMT_2sbAAAfNn_.jpg"],
+    "2072878003642577303": ["media/HMMUPHXbkAAm6qP.jpg"],
+    "2129048113973199313": ["media/HYhZbGIbMAEQt6_.jpg"],
+    "2081696109005558124": ["media/HOOqvwVaIAEUppP.jpg"],
+    "2076516970590093742": ["media/HNFBY8_bQAAZN0V.jpg"],
+    "2076124386285822347": ["media/HM2MmrcbEAAk7d0.jpg","media/HM2MouyaYAAIAaH.jpg"],
+    "2075399608084128140": ["media/HMyCA6xbEAArjN-.jpg","media/HMyCCuVaEAAaMgp.jpg"],
+    "2075037222798070036": ["media/HMsXQMmb0AAwBop.jpg"],
+    "2075127818413862922": ["media/HMsXc8RbwAAvTvA.jpg"],
+    "2074691233780527141": [],
+    "2074674834999759298": ["media/HMncr3JacAAbmIo.jpg"],
+    "2074765438018359417": ["media/HMnc2g5boAAeSEh.jpg"],
+    "2073225283348615351": ["media/HMN2TZbbMAA0WNS.jpg","media/HMN2TZgbkAAK9XN.jpg"],
+    "2072893097873158203": ["media/HMRRdo3b0AAdVik.jpg","media/HMRRfNhbUAAYJdc.jpg"],
+    "2072500509336846598": ["media/HMHEpMaa8AA6Zrs.jpg"],
+    "2071851230885007411": ["media/HL95S7Pa8AAthoo.jpg","media/HL95TCBbUAEpjzF.jpg","media/HL95S7XaYAA7lM0.jpg"],
+    "2087434068518658340": ["media/HPgONala4AAqUaD.jpg"],
+    "2084836791811744066": [],
+    "2084587651945157042": ["media/HO3t_wJbIAARl4r.jpg"],
+    "2084167821232394523": ["media/HOxzkpzbgAADU1l.jpg"],
+    "2083749633214550521": ["media/HOjVCICbAAA0kfX.jpg"],
+    "2083387248205271521": ["media/HOjUxcgasAAJLrE.jpg"],
+    "2083024862361129092": ["media/HOeRAC-aQAEDyIu.jpg"],
+    "2082662476362252506": ["media/HOYfFOtaUAAjdsN.jpg"],
+    "2082784177179750815": ["media/HOeJFFLaAAA_r4r.jpg"],
+    "2082390677938454802": ["media/HOYesWBaQAAmuTk.jpg"],
+    "2081197816727126112": ["media/HN_Iouwa4AAfxXs.jpg","media/HN_IprsbAAA5wan.jpg"],
+    "2080835427901362379": ["media/HNvj_qmawAAfY4x.jpg","media/HNvkBObaAAAnk6Y.jpg"],
+    "2080110652216029238": ["media/HNvjJAmboAAzHuI.jpg"],
+    "2117798988317397425": ["media/HV3tFoQbMAA6gzw.jpg"],
+    "2118523765336195557": ["media/HV336aqaIAAg-fv.jpg","media/HV337pha4AEmaJG.jpg"],
+    "2118584163108532240": ["media/HWaS-orbYAAAq-7.jpg","media/HWaTAv-b0AE2iWd.jpg"],
+    "2118886159963075054": ["media/HWWTpuua0AAyMa2.jpg","media/HWWTpuUaUAA-_B4.jpg"],
+    "2119671333709590724": ["tweet_video_thumb/HWpzApVaQAAZRDT.jpg"],
+    "2120003514600718463": ["media/HWqcjIBasAEdqgW.jpg","media/HWqcnaPa4AAN61w.jpg"],
+    "2120350815668093009": ["media/HWq3i3Pa4AACNr9.jpg"],
+    "2120713192145916315": ["media/HWq3wPqasAAi7-6.jpg"],
+    "2121075583677526219": ["media/HWq5bDeaMAAJWJN.jpg"],
+    "2121437974114062594": ["media/HWq5n0Nb0AA3isl.jpg"],
+    "2121800357290377371": ["media/HWq5zh-bAAAjWri.jpg"],
+    "2122162744770314649": ["media/HWq6En6bQAEqyhE.jpg"],
+    "2122525145256661084": ["media/HXPKyEFaoAATUr8.jpg"],
+    "2122887524683276698": ["media/HXPK6NRaEAAy4-j.jpg"],
+    "2123249921113379134": ["media/HXPLHvZaQAAEUAu.jpg"],
+    "2123612293833621630": ["media/HXPLN9CbEAAJc5A.jpg"],
+    "2124805159037595656": ["media/HXT3G-Qb0AAQ_l6.jpg"],
+    "2125076944949756226": ["media/HWzBO5UXsAAomDz.jpg"],
+    "2125439340004217193": ["media/HWt-Tl7bUAA02Hg.jpg"],
+    "2125529940372128044": ["media/HXo8lbDbIAAnhM8.jpg"],
+    "2125801721989378332": ["media/HXdnoToacAA7yr2.jpg"],
+    "2126254721266831757": ["media/HX9Wwwla0AA2bE5.jpg"],
+    "2127341871428976759": ["media/HYHfEFYbgAAi1Er.jpg"],
+    "2110551232200819090": ["media/HUavQV4b0AAvaWO.jpg"],
+    "2110913619101729122": ["media/HUqK4Jcb0AAoghR.jpg","media/HUqK4JlbAAEX2IP.jpg"],
+    "2111276007550570549": ["media/HUvzhVlaYAAa6NX.jpg","media/HUvzf8GaEAAp6_s.jpg"],
+    "2112755758765105455": ["media/HU_AHgqasAAVl1J.jpg"],
+    "2113118145653166563": ["media/HU_ASAlasAE2PV4.jpg"],
+    "2113480533460291810": ["media/HU_Ac7rbQAAEoil.jpg"],
+    "2113842920637989095": ["media/HU_Am99a0AE9NPg.jpg"],
+    "2114205315319144923": ["media/HU_AzirbQAABsy_.jpg"],
+    "2114567696184410447": ["media/HU_A-z0akAAgSF1.jpg"],
+    "2114930084067045734": ["media/HVjHHenagAAy4xl.jpg"],
+    "2115292475535581293": ["media/HVjHS58awAA_Tyo.jpg"],
+    "2115654860557144364": ["media/HVjHedNaoAEk7pZ.jpg"],
+    "2116017251522662523": ["media/HVjHsTybYAADGI2.jpg"],
+    "2116379639249801658": ["media/HVjH5vqa0AAJD9Y.jpg"],
+    "2116742023734808592": [],
+    "2117104415375008189": ["media/HV38yLIaIAAPaoT.jpg"],
+    "2117195018624716854": ["media/HV74Z9Qa8AAkqo9.jpg"],
+    "2102578703226241051": ["media/HSaWt7ubMAAMREv.jpg"],
+    "2103665864327528721": ["media/HS0guKfawAAx8AU.jpg","media/HS0guKiaMAAt7va.jpg"],
+    "2104028252344123700": ["media/HS9iu6Ia8AAfDDB.jpg","media/HS9iu6Ta0AAHvZF.jpg"],
+    "2105145619689943146": ["media/HTYSM7abgAEyPSF.jpg"],
+    "2105870388643201036": ["media/HTYSW5aasAAqwKx.jpg"],
+    "2106232775305269722": ["media/HTYSgoSa0AA7z0r.jpg"],
+    "2106595168564695163": ["media/HTYSrmZbQAAKk-P.jpg"],
+    "2106957555264094644": ["media/HTYS043bkAANYOC.jpg"],
+    "2107319939937997110": ["media/HTYS9Z1awAAHJ_c.jpg"],
+    "2107682330450280579": ["media/HTYTGofaEAEDAn3.jpg"],
+    "2108044719993377208": ["media/HTYTTjiaYAAB5dy.jpg"],
+    "2108407102637261064": ["media/HTYTgy8bUAAN10_.jpg"],
+    "2087720795875463600": ["media/HPgmh3wawAAgL3l.jpg"],
+    "2088113386613518419": ["media/HPcBEBXbUAApyvm.jpg","media/HPcBE70agAA2B71.jpg"],
+    "2088445576547594636": ["media/HPq-RhzbAAA5rbZ.jpg","media/HPq-RhzaEAAhiH0.jpg"],
+    "2090719265666253016": ["media/HQO6EzmbAAA9D6F.jpg"],
+    "2091072892381634993": ["media/HQPRbWTbMAEhLL1.jpg"],
+    "2091435273938772163": ["media/HQPRrRla0AAeFpo.jpg"],
+    "2091833309928243707": ["media/HQevRfRbwAAXtKB.jpg"],
+    "2092084557516623927": ["media/HQe2k1ma0AAtH1_.jpg"],
+    "2092886814642315606": ["media/HQttcwAa0AA5S3A.jpg"],
+    "2093171714557714670": ["media/HQt8A4FaAAAsGMb.jpg"],
+    "2093534109217763456": ["media/HQzkMJUbgAAX1lt.jpg"],
+    "2093896489210892534": ["media/HQzkUo1aUAAZxmb.jpg"],
+    "2095708432129019970": ["media/HRRaiMcbcAA1o6O.jpg"],
+    "2095693329119748182": ["media/HRLmZ5hbkAEc5gN.jpg"],
+    "2096055723255844933": ["media/HRQq7qraQAAuGnU.jpg","media/HRQq89pbgAA5YJw.jpg"],
+    "2096418109573988610": ["media/HRYZ1EebUAAxj_8.jpg","media/HRYZ3ZkasAANgk0.jpg"],
+    "2097535471114912236": ["media/HRvtFoIawAAdelz.jpg"],
+    "2097897860020752474": ["media/HRvtNniakAAvr7a.jpg"],
+    "2098260244925149645": ["media/HRxOazuaoAA3lmi.jpg"],
+    "2099407806990270806": ["media/HSKIWc3aoAAnNzL.jpg"],
+    "2099722376527134887": ["media/HSKWGp2awAAr_lw.jpg"],
+    "2100072182126886988": ["media/HSKWVJGakAA0dPR.jpg"],
+    "2100434572551032848": ["media/HSKWjOSaUAAMkBL.jpg"],
+    "2101159345232703876": ["media/HSZqw-Ba0AA2yyu.jpg"],
+    "2101521734314688981": ["media/HSZqiHqbUAInUYp.jpg"],
+    "2101884124315214259": ["media/HSZrWVGacAAdF2b.jpg"],
+    "2046049965546602820": ["media/HGRqJkbbsAAwJ6_.jpg","media/HGRqJkcaYAA0yLZ.jpg"],
+    "2046091491643429138": ["media/HGUMwsdboAAsp2J.jpg"],
+    "2130135290488500375": [],
+    "2133019281755447613": ["media/HZkkQ3sbAAA30zS.jpg"],
+    "2133744059563000205": ["media/HZoOODuaoAAO4Uf.jpg","media/HZoOXhhaQAAoM6d.jpg"],
+    "2125409133839241658": ["media/HX3LvNxaEAA2qbg.jpg"],
+    "2126133911256547768": ["media/HX3vGrxaUAAj9YW.jpg","media/HX3vIbib0AAb_tg.jpg"],
+    "2127960947973029923": ["media/HYcyBVNakAAowH5.jpg"],
+    "2128323342583398532": ["media/HYhZAN0aoAAjyJt.jpg"],
+    "2128685735809348042": ["media/HYhZPFha0AAxjDz.jpg"],
+    "2129395403426513198": ["media/HYlRdNkaAAEfOIH.jpg","media/HYlRdPQbcAAgNho.jpg","media/HYlRdO2acAEUE_L.jpg","media/HYlRdOzb0AEa80B.jpg"],
+    "2117466802540458357": ["media/HV35YQRaMAArICU.jpg","media/HV35YQSa0AAxOW_.jpg"],
+    "2059092154094674096": ["media/HJJ7-xUaMAEYo4I.jpg","media/HJJ7-xXacAAEi6L.jpg","media/HJJ7-xXbUAAuCia.jpg","media/HJJ7-xWaUAABTSe.jpg"],
+    "2050425047748403338": ["media/HHH9umoakAAu2Af.jpg","media/HHH9unFbEAAHFdZ.jpg"]
+  };
+  var GAL_PICKS = {"2097173085526843615":{"백장":1,"나나리":2,"일로이":3,"감정사":4},"2096810693978718609":{"라크리모사":1,"니샤":2,"신쿠":3},"2118584163108532240":{"엘림":1,"Exe":2},"2120003514600718463":{"엘림":1,"Exe":2}};
   function siteOf(u) {
     var m = /^https:\/\/([^\/?#]+)/.exec(u || ''); if (!m) return '';
     var h = m[1].toLowerCase().replace(/^(www\.|mobile\.)/, '');
@@ -9176,7 +9380,7 @@ function statIcHtml(label) {
       fetch('https://api.fxtwitter.com/' + k).then(function (r) { return r.json(); }).then(function (j) {
         var m = j && j.tweet && j.tweet.media, ph = m && m.photos && m.photos[0], vd = m && m.videos && m.videos[0], u = (ph && ph.url) || (vd && vd.thumbnail_url) || '';
         if (u) { xc()[k] = u; xApply(b, u); clearTimeout(xTm); xTm = setTimeout(xSave, 1000); }
-      }).catch(function () { queue.length = 0; }).then(run);
+      }).catch(function () { /* 다음 게시물은 계속 확인 */ }).then(run);
     };
     run(); run(); run();
   }
@@ -9222,6 +9426,16 @@ function statIcHtml(label) {
     });
     return out;
   }
+  function galPictures(url) {
+    var id = xKey(url).split('/').pop();
+    if (!id || typeof GAL_MEDIA === 'undefined' || !Array.isArray(GAL_MEDIA[id])) return null;
+    return GAL_MEDIA[id].map(function (path) { return 'https://pbs.twimg.com/' + path; });
+  }
+  function galPreview(url, name) {
+    var photos = galPictures(url), id = xKey(url).split('/').pop();
+    var picks = typeof GAL_PICKS !== 'undefined' && GAL_PICKS[id];
+    return photos && (photos[(picks && picks[name] || 1) - 1] || photos[0]);
+  }
   function galIllusts() {
     var out = [], byKey = {};
     store.forEach(function (c) { byKey[c.id] = c; if (c.name) byKey[c.name] = c; });
@@ -9229,10 +9443,12 @@ function statIcHtml(label) {
       if (!v || typeof v !== 'object') return;
       var url = typeof v.url === 'string' && /^https:\/\//.test(v.url) ? v.url : ''; if (!url) return;
       if (siteOf(url) === 'X' && !xAllowed(url)) return;
-      out.push({ id: c ? c.id : '', name: c ? (c.name || '') : String(v.label || ''), title: String(v.title || '일러스트'), artist: String(v.artist || ''), date: String(v.date || ''), desc: String(v.desc || ''), text: String(v.text || ''), account: String(v.account || ''), img: safeUrl(v.image), url: url, site: String(v.site || siteOf(url)) });
+      var pictures = galPictures(url);
+      if (pictures && !pictures.length) return;
+      out.push({ id: c ? c.id : '', name: c ? (c.name || '') : String(v.label || ''), title: String(v.title || '일러스트'), artist: String(v.artist || ''), date: String(v.date || ''), desc: String(v.desc || ''), text: String(v.text || ''), account: String(v.account || ''), img: galPreview(url, c && c.name) || safeUrl(v.image), url: url, site: String(v.site || siteOf(url)) });
     }
     store.forEach(function (c) { (Array.isArray(c.illusts) ? c.illusts : []).forEach(function (v) { add(c, v); }); });
-    (Array.isArray(window.NTE_ILLUSTS) ? window.NTE_ILLUSTS : []).forEach(function (v) { add(v && v.char ? byKey[v.char] : null, v); });
+    (Array.isArray(window.NTE_ILLUSTS) ? window.NTE_ILLUSTS : []).forEach(function (v) { add(v && byKey[v.char || v.label] || null, v); });
     return out;
   }
   // 도감(아이템 도감): 2026-12 추가 — 캐릭터 데이터가 아닌 공용 자산 모음.
@@ -9267,10 +9483,11 @@ function statIcHtml(label) {
   function galRender() {
     var box = $('gal-box'); if (!box) return;
     var skins = galSkins(), ills = galIllusts(), arc = galArchive();
+    var illCount = new Set(ills.map(function (x) { return x.url; })).size;
     var items = galTab === 'ill' ? ills : galTab === 'arc' ? arc : skins;
     var sig = galTab + '|' + galFilter + '|' + galSort + '|' + galSeed + '|' + Math.floor(Date.now() / 60000) + '|' + skins.length + '|' + ills.length + '|' + arc.length + '|' + (skins[0] ? skins[0].img : '');
     if (sig === galSig) return; galSig = sig; galPage = GAL_PAGE;
-    var tabs = '<div class="gal-tabs" role="tablist" aria-label="갤러리 분류"><button type="button" role="tab" class="gal-tab' + (galTab === 'skin' ? ' on' : '') + '" data-gt-tab="skin" aria-selected="' + (galTab === 'skin') + '">스킨 <i>' + skins.length + '</i></button><button type="button" role="tab" class="gal-tab' + (galTab === 'ill' ? ' on' : '') + '" data-gt-tab="ill" aria-selected="' + (galTab === 'ill') + '">일러스트 <i>' + ills.length + '</i></button><button type="button" role="tab" class="gal-tab' + (galTab === 'arc' ? ' on' : '') + '" data-gt-tab="arc" aria-selected="' + (galTab === 'arc') + '">도감 <i>' + arc.length + '</i></button></div>';
+    var tabs = '<div class="gal-tabs" role="tablist" aria-label="갤러리 분류"><button type="button" role="tab" class="gal-tab' + (galTab === 'skin' ? ' on' : '') + '" data-gt-tab="skin" aria-selected="' + (galTab === 'skin') + '">스킨 <i>' + skins.length + '</i></button><button type="button" role="tab" class="gal-tab' + (galTab === 'ill' ? ' on' : '') + '" data-gt-tab="ill" aria-selected="' + (galTab === 'ill') + '">일러스트 <i>' + illCount + '</i></button><button type="button" role="tab" class="gal-tab' + (galTab === 'arc' ? ' on' : '') + '" data-gt-tab="arc" aria-selected="' + (galTab === 'arc') + '">도감 <i>' + arc.length + '</i></button></div>';
     if (!items.length) {
       box.innerHTML = tabs + '<p class="gal-empty">' + (galTab === 'ill' ? '아직 등록된 일러스트가 없어요.' : galTab === 'arc' ? (ARC_DATA ? '아직 정리된 자료가 없어요.' : '불러오는 중…') : (loaded ? '표시할 스킨이 없어요.' : '불러오는 중…')) + '</p>' + (galTab === 'ill' ? '<p class="gal-note">일러스트의 저작권은 각 작가·공식 계정에 있어요. 사진을 누르면 크게 보이고, ‘원본 게시글 보기’ 버튼으로 공식 계정 원글로 이동해요.</p>' : '');
       return;
@@ -9299,7 +9516,7 @@ function statIcHtml(label) {
         var seenU = {}; allItems = [];
         items.forEach(function (x) {
           var m = seenU[x.url];
-          if (!m) { m = seenU[x.url] = {}; for (var k in x) m[k] = x[k]; allItems.push(m); }
+          if (!m) { m = seenU[x.url] = {}; for (var k in x) m[k] = x[k]; m.img = galPreview(x.url, '') || m.img; allItems.push(m); }
           else if (x.name && (' ' + m.name.split('·').join(' ') + ' ').indexOf(' ' + x.name + ' ') < 0) m.name = m.name ? m.name + '·' + x.name : x.name;
         });
       }
@@ -9318,7 +9535,7 @@ function statIcHtml(label) {
       // 갤러리 형태: 미리보기(썸네일) 타일 → 누르면 크게 보기 + 원본 게시글로 이동 버튼
       galList = shown; cards = shown.slice(0, galPage).map(galCard = function (x) {
         var cap = (x.artist ? esc(x.artist) : '@' + esc((/x\.com\/([^\/]+)/i.exec(x.url) || [0, ''])[1]));
-        return '<figure class="gal-it gal-il"><button type="button" class="gal-th gal-ilb" data-ill="1" data-link="' + esc(x.url) + '" data-img="' + esc(x.img) + '" data-xk="' + esc(xKey(x.url)) + '" data-gt="' + esc((x.name ? x.name + ' · ' : '') + x.title) + '" data-cap="' + esc(x.site + ' · ' + (x.artist || '')) + '" data-date="' + esc(x.date) + '" data-tx="' + esc(x.text) + '" data-acct="' + esc(x.account) + '" aria-label="' + esc(x.title) + ' 크게 보기">' +
+        return '<figure class="gal-it gal-il"><button type="button" class="gal-th gal-ilb" data-ill="1" data-link="' + esc(x.url) + '" data-img="' + esc(x.img) + '" data-xk="' + esc(xKey(x.url)) + '" data-gt="' + esc((x.name && x.title.indexOf(x.name) < 0 ? x.name + ' · ' : '') + x.title) + '" data-cap="' + esc(x.site + ' · ' + (x.artist || '')) + '" data-date="' + esc(x.date) + '" data-tx="' + esc(x.text) + '" data-acct="' + esc(x.account) + '" aria-label="' + esc(x.title) + ' 크게 보기">' +
           (isFreshPost(x) ? '<span class="gal-new" role="img" aria-label="새 글" title="새 글 (게시 후 24시간)"></span>' : '') + '<span class="gal-ph" aria-hidden="true"><b>' + (x.site === 'X' ? '𝕏' : esc(x.site.charAt(0))) + '</b><em>' + esc(x.site) + '</em></span>' +
           (x.img ? '<img src="' + esc(thumbOf(x.img)) + '" alt="' + esc(x.title) + '" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '</button>' +
           '<figcaption><b>' + esc(x.title) + '</b><span>' + (x.name ? '<i class="lp-ch">' + esc(x.name) + '</i> ' : '') + (x.date ? esc(x.date.replace(/-/g, '.')) + ' · ' : '') + cap + '</span></figcaption></figure>';
@@ -9357,10 +9574,28 @@ function statIcHtml(label) {
   function openIllust(th) {
     var link = th.getAttribute('data-link'), img = th.getAttribute('data-img'), tx = th.getAttribute('data-tx') || '', acct = th.getAttribute('data-acct') || '', site = siteOf(link);
     var hd = (/^https:\/\/(?:www\.|mobile\.)?(?:x|twitter)\.com\/([A-Za-z0-9_]+)/i.exec(link) || [0, ''])[1];
+    var photos = galPictures(link) || [], selected = Math.max(0, photos.indexOf(img));
+    var picker = photos.length > 1 ? '<div class="gal-chips vp-pages" role="group" aria-label="게시물 이미지">' +
+      photos.map(function (_, i) {
+        return '<button type="button" class="gal-chip' + (i === selected ? ' on' : '') + '" data-vp-page="' + i + '" aria-label="이미지 ' + (i + 1) + '" aria-pressed="' + (i === selected) + '">' + (i + 1) + '</button>';
+      }).join('') + '</div>' : '';
     var info = '<div class="vi-post"><div class="vp-hd"><span class="vp-av">' + (hd ? '<img src="https://unavatar.io/x/' + esc(hd) + '" alt="" referrerpolicy="no-referrer" onerror="this.remove()">' : '') + '<i aria-hidden="true">' + esc((acct || hd || site).charAt(0)) + '</i></span><span class="vp-nm"><b>' + esc(acct || hd || site) + '</b>' + (hd ? '<em>@' + esc(hd) + '</em>' : '') + '</span></div>' +
-      (tx ? '<p class="vp-tx">' + esc(tx) + '</p>' : '') + '</div>';
+      picker + (tx ? '<p class="vp-tx">' + esc(tx) + '</p>' : '') + '</div>';
     openVideo('img', img ? largeOf(img) : 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==', th.getAttribute('data-gt') || '', null, info);
     var st = $('vm-stage'); $('vm-wrap').classList.add('postm');
+    var pages = $('vm-info').querySelector('.vp-pages');
+    if (pages) pages.addEventListener('click', function (e) {
+      var button = e.target.closest('[data-vp-page]'), photo = st.querySelector('img');
+      if (!button || !photo) return;
+      var idx = Number(button.getAttribute('data-vp-page'));
+      if (!photos[idx]) return;
+      img = photos[idx];
+      photo.src = largeOf(img);
+      pages.querySelectorAll('button').forEach(function (b) {
+        b.classList.toggle('on', b === button);
+        b.setAttribute('aria-pressed', String(b === button));
+      });
+    });
     var go = document.createElement('a'); go.id = 'vm-go'; go.className = 'vm-go'; go.href = link; go.target = '_blank'; go.rel = 'noopener noreferrer';
     go.setAttribute('aria-label', site + '에서 원본 게시글 열기'); go.innerHTML = '<b aria-hidden="true">' + (site === 'X' ? '𝕏' : esc(site.charAt(0))) + '</b><span>바로가기</span><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
     $('vm-wrap').appendChild(go);

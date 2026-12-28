@@ -101,6 +101,8 @@
 .vp-nm { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
 .vp-nm b { font-weight: 800; font-size: 1rem; }
 .vp-nm em { font-style: normal; font-size: .8rem; opacity: .65; }
+.vp-pages.gal-chips { margin-top: 14px; padding-bottom: 0; }
+.vp-pages .gal-chip { min-height: 38px; min-width: 38px; }
 .vp-tx { margin: 10px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font-size: .92rem; line-height: 1.55; }
 .vp-hr { border: 0; border-top: 1px solid rgba(128,128,128,.35); margin: 12px 0 10px; }
 .vp-go { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px 4px 8px; border-radius: 999px; background: #111; color: #fff; text-decoration: none; font-size: .75rem; font-weight: 600; }

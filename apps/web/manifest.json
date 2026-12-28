@@ -108,6 +108,7 @@
   "src/features/calendar/calendar.js",
   "src/features/media/gallery-sources.js",
   "../../content/media/global-illusts.js",
+  "../../content/media/illust-media.js",
   "src/features/media/gallery-posts.js",
   "src/shared/assets/skin-thumbs.js",
   "src/shared/assets/card-thumbs.js",

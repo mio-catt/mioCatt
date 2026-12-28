@@ -35,7 +35,7 @@
       fetch('https://api.fxtwitter.com/' + k).then(function (r) { return r.json(); }).then(function (j) {
         var m = j && j.tweet && j.tweet.media, ph = m && m.photos && m.photos[0], vd = m && m.videos && m.videos[0], u = (ph && ph.url) || (vd && vd.thumbnail_url) || '';
         if (u) { xc()[k] = u; xApply(b, u); clearTimeout(xTm); xTm = setTimeout(xSave, 1000); }
-      }).catch(function () { queue.length = 0; }).then(run);
+      }).catch(function () { /* 다음 게시물은 계속 확인 */ }).then(run);
     };
     run(); run(); run();
   }
