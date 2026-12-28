@@ -173,7 +173,7 @@ test('한정 보드 표: 전반·후반 칸에 기간이 붙고, 캘린더의 �
     assert.ok((blk.n || []).some(x => /기간은 한국 서버/.test(x)), u.v + ' 기준 안내');
   }
   const h = T.upHtml('1-0', new Date(2027, 0, 1)); assert.match(h, /<th scope="row"><span class="up-rl">후반<\/span><small class="up-pd">5\.13 ~ 6\.3<\/small><\/th>/);
-  assert.match(h, /<p class="up-note">※ 기간은 한국 서버\(GMT\+9\) 기준이고, 종료일 오전 5시에 끝나요\.<\/p>/);
+  assert.match(h, /<p class="up-note">※ 기간은 한국 서버\(GMT\+9\) 기준이고, 종료일 오전 6시 59분에 끝나요\.<\/p>/);
   // 첫 칸을 글자로만 적은 표는 그대로
   assert.match(T.upHtml('1-0', new Date(2027, 0, 1)), /<th scope="row">[^<]*<\/th>/);
 });

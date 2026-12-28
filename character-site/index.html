@@ -5190,14 +5190,14 @@ window.NTE_BUILD_REV = '__BUILD_REV__';
   function nameHtml(c) { return c.name ? esc(c.name) : '<span class="ph"></span>'; }
   // 현재 진행 중인 버전(캘린더에서 시작일이 지난 가장 최근 버전)에 출시된 캐릭터에 New! 태그
   function curVer() {
-    var t = bnToday(), best = '';
+    var t = calPhaseDay(), best = '';
     Object.keys(CALD).sort().forEach(function (v) { if (calDay(cY(CALD[v].period[0])) <= t) best = v; });
     return best;
   }
   var CUR_VER = '', CUR_DAY = 0, RERUN = {}, PHASE = {}, ALLC = {}, CUR_PHASE = 0;
   // 한 버전은 전반(첫 픽업 시작일)·후반(두 번째 픽업 시작일)으로 나뉜다. 현재 기간(전반/후반)의 픽업만 New!/복각 표시
   function curSync() {
-    var d = bnToday(); if (d === CUR_DAY) return; CUR_DAY = d; CUR_VER = curVer(); RERUN = {}; PHASE = {}; ALLC = {}; CUR_PHASE = 0;
+    var d = calPhaseDay(); if (d === CUR_DAY) return; CUR_DAY = d; CUR_VER = curVer(); RERUN = {}; PHASE = {}; ALLC = {}; CUR_PHASE = 0;
     var ev = (CUR_VER && CALD[CUR_VER] ? CALD[CUR_VER].ev : []).filter(function (x) { return x[0] === 'c'; });
     var starts = [];
     ev.forEach(function (x) { var k = calDay(cY(x[2])); if (starts.indexOf(k) < 0) starts.push(k); });
@@ -8985,8 +8985,12 @@ function statIcHtml(label) {
   document.addEventListener('play', function (e) { if (e.target && e.target.tagName === 'VIDEO') doPause(); }, true);
   $('pl-tracks').addEventListener('change', function () { var k = +this.value; if (tracks[k]) selectTrack(k, true); });
   $('pl-video').addEventListener('click', function () { var h = ytHost(), on = !h.classList.contains('show'); h.classList.toggle('show', on); this.setAttribute('aria-pressed', on ? 'true' : 'false'); this.setAttribute('aria-label', on ? '영상 닫기' : '영상 보기'); });
-  // 버전 캘린더 일정 — 모든 일정·픽업은 종료일 오전 5시(서버 현지 시각)에 끝나요. 서버별 기간(servers)은 서버마다 tz 를 가져요(중국 GMT+8, 그 외 서버 한국 표준시 GMT+9). 서버를 적지 않은 일정(ev)은 한국 서버(GMT+9) 기준으로 보여요. t: c=캐릭터 픽업, e=버전 이벤트, m=커뮤니티 이벤트, p=상시 이벤트
+  // 버전 캘린더 일정 — 날짜는 한국 시간 기준이고, 종료 시각은 아래 CALEND 를 따라요. 서버별 기간(servers)은 서버마다 tz 를 가져요(중국 GMT+8, 그 외 서버 한국 표준시 GMT+9). 서버를 적지 않은 일정(ev)은 한국 서버(GMT+9) 기준으로 보여요. t: c=캐릭터 픽업, e=버전 이벤트, m=커뮤니티 이벤트, p=상시 이벤트
   var CALTZ = 'GMT+9'; // 서버를 적지 않은 일정(ev)과 배너의 시각 기준: 한국 서버(한국 표준시)
+  // 종료일에 끝나는 시각(한국 시간, 이 시각이 되면 종료). 공식 공지 기준이에요.
+  //   CALEND    버전·캐릭터 픽업·버전 이벤트: 오전 6:59 까지 (중국 서버도 현지 5:59 = 한국 6:59 로 같아요)
+  //   CALEND_SV 공지에 '서버 시간 04:59' 로 적히는 주간 이벤트(CALSV)와 궤도 너머(p): 서버 시간은 UTC+8 이라 한국 시간 오전 5:59 까지
+  var CALEND = 7, CALEND_SV = 6, CALSV = ['활력제 충전', '픽셀 대방출', '폰즈 러시', '골드러시 대작전'];
   var CALT = { c: ['캐릭터 이벤트', '#d8397f'], e: ['버전 이벤트', '#1f8fb0'], m: ['커뮤니티 이벤트', '#b8801a'], p: ['상시 이벤트(궤도 너머)', '#4c9a6a'] };
   var CALD = {
     '1.0': { period: ['4/29', '6/3'], ev: [
@@ -9032,6 +9036,7 @@ function statIcHtml(label) {
       ['c', '다양체 이론 (니샤)', '2026-12-23', '2027-01-13'], ['c', '생명선 (일로이)', '2026-12-23', '2027-01-13'],
       ['c', '인형에 관한 역설 (앨리)', '2027-01-13', '2027-02-03'], ['c', '현혹의 그림자 (잔홍)', '2027-01-13', '2027-02-03'],
       ['e', '시즌 선물', '2026-12-23', '2027-02-03'], ['e', '다음을 기약하며', '2026-12-23', '2027-01-13'], ['e', '과거의 잔상', '2026-12-23', '2027-02-03'], ['e', '이상 결투', '2026-12-23', '2027-02-03'],
+      ['e', '캠핑 여행기 〈블라인드 박스〉', '2026-12-23', '2027-02-03'],
       ['e', '제로 동행', '2026-12-31', '2027-02-03'], ['e', '드보르자크 슈퍼컵', '2027-01-13', '2027-02-03'], ['e', '바삭바삭 보물찾기', '2027-01-21', '2027-02-03'],
       ['e', '활력제 충전', '2026-12-28', '2027-01-11'], ['e', '픽셀 대방출', '2027-01-25', '2027-01-31'],
       ['m', '따끈따끈 겨울 선물', '2026-12-24', '2026-12-28'],
@@ -9054,16 +9059,15 @@ function statIcHtml(label) {
     return L;
   }
   var CAL_DONE = '#7b8294'; // 종료된 일정의 회색(칩·막대의 --c 로 쓰임)
-  // 오늘 = 게임 일자. 모든 일정·픽업은 종료일 오전 5시(각 서버 현지 시각)에 끝나므로, 게임 일자가 종료일에 닿으면 '종료'로 봅니다.
-  // 한국 시간(UTC+9) 서버는 한국 시간 오전 5시, 중국 서버(UTC+8)는 중국 시간 오전 5시(= 한국 시간 오전 6시)에 하루가 바뀝니다. 서버를 따로 적지 않은 일정·배너는 한국 서버 기준이에요.
-  function calToday(tz) { var h = typeof tz === 'string' && /^GMT[+-]\d{1,2}$/.test(tz) ? +tz.slice(3) : +CALTZ.slice(3), t = new Date(Date.now() + h * 3600000 - 5 * 3600000), m = t.getUTCMonth() + 1, d = t.getUTCDate(); return t.getUTCFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (d < 10 ? '0' : '') + d; }
+  // 오늘 = 게임 일자(한국 시간 오전 5시에 바뀜). 달력의 '오늘' 칸과 처음 여는 달에만 쓰고, 일정이 끝났는지는 calEnded(banner-today.js)로 봐요.
+  function calToday() { var t = new Date(Date.now() + CALTZ.slice(3) * 3600000 - 5 * 3600000), m = t.getUTCMonth() + 1, d = t.getUTCDate(); return t.getUTCFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (d < 10 ? '0' : '') + d; }
   function calRender() {
     var box = $('cal-box'); if (!box) return;
     var todayK = calToday(), anyDone = false;
     var verBar = '<div class="cal-vers">';
     CALV.forEach(function (g) {
       verBar += '<div class="cal-vrow"><span class="cal-vg">' + g[0] + '</span>';
-      g[1].forEach(function (v) { var vd = CALD[v] && cY(CALD[v].period[1]) <= todayK; verBar += '<button type="button" data-calv="' + v + '" class="' + (v === calVer ? 'on' : vd ? 'done' : '') + '" aria-pressed="' + (v === calVer) + '"' + (vd ? ' title="' + v + ' 버전은 종료됐어요"' : '') + '>' + v + '</button>'; });
+      g[1].forEach(function (v) { var vd = CALD[v] && calEnded(CALD[v].period[1]); verBar += '<button type="button" data-calv="' + v + '" class="' + (v === calVer ? 'on' : vd ? 'done' : '') + '" aria-pressed="' + (v === calVer) + '"' + (vd ? ' title="' + v + ' 버전은 종료됐어요"' : '') + '>' + v + '</button>'; });
       verBar += '</div>';
     });
     verBar += '</div>';
@@ -9071,15 +9075,15 @@ function statIcHtml(label) {
     if (!D) { box.innerHTML = verBar + '<p class="cal-empty">' + calVer + ' 버전 일정이 아직 없어요.</p>'; return; }
     var evs = D.ev.map(function (x) { return { t: x[0], n: x[1], s: cY(x[2]), e: cY(x[3]) }; });
     var svs = (D.servers || []).map(function (x) { return { name: x.name, tz: x.tz, s: cY(x.start), e: cY(x.end), color: x.color }; });
-    var ps = cY(D.period[0]), pe = cY(D.period[1]);
+    var ps = cY(D.period[0]), pe = cY(D.period[1]), pdone = calEnded(pe);
     var minM = +ps.slice(0, 4) * 12 + (+ps.slice(5, 7) - 1), maxM = +pe.slice(0, 4) * 12 + (+pe.slice(5, 7) - 1);
     evs.forEach(function (x) { var m2 = +x.e.slice(0, 4) * 12 + (+x.e.slice(5, 7) - 1); if (m2 > maxM) maxM = m2; });
     if (calMonth === null || calMonth < minM || calMonth > maxM) { var cur = +todayK.slice(0, 4) * 12 + (+todayK.slice(5, 7) - 1); calMonth = Math.min(Math.max(cur, minM), maxM); }
     var y = Math.floor(calMonth / 12), m = calMonth % 12, dow = new Date(y, m, 1).getDay(), dim = new Date(y, m + 1, 0).getDate();
-    var out = verBar + '<p class="cal-per"><b>' + calVer + ' 버전</b> ' + (svs.length ? svs.map(function (sv) { var sd = sv.e <= calToday(sv.tz); anyDone = anyDone || sd; return '<span class="' + (sd ? 'cal-pdone' : '') + '"><b class="cal-sv" style="--c:' + (sd ? CAL_DONE : sv.color) + '">' + esc(sv.name) + '</b>' + (sv.tz ? ' <small class="cal-tz">' + esc(sv.tz) + '</small>' : '') + ' ' + calLabel(sv.s) + ' ~ ' + calLabel(sv.e) + (sd ? ' <b class="cal-endtag">종료</b>' : '') + '</span>'; }).join(' <em>/</em> ') : '<span class="' + (pe <= todayK ? 'cal-pdone' : '') + '">' + calLabel(ps) + ' ~ ' + calLabel(pe) + (pe <= todayK ? ' <b class="cal-endtag">종료</b>' : '') + '</span>') + ' <span>(종료는 각 서버 현지 오전 5시 — 중국 UTC+8, 그 외 서버 한국 시간 UTC+9)</span></p><ul class="cal-legend">';
-    if (pe <= todayK) anyDone = true;
+    var out = verBar + '<p class="cal-per"><b>' + calVer + ' 버전</b> ' + (svs.length ? svs.map(function (sv) { var sd = calEnded(sv.e); anyDone = anyDone || sd; return '<span class="' + (sd ? 'cal-pdone' : '') + '"><b class="cal-sv" style="--c:' + (sd ? CAL_DONE : sv.color) + '">' + esc(sv.name) + '</b>' + (sv.tz ? ' <small class="cal-tz">' + esc(sv.tz) + '</small>' : '') + ' ' + calLabel(sv.s) + ' ~ ' + calLabel(sv.e) + (sd ? ' <b class="cal-endtag">종료</b>' : '') + '</span>'; }).join(' <em>/</em> ') : '<span class="' + (pdone ? 'cal-pdone' : '') + '">' + calLabel(ps) + ' ~ ' + calLabel(pe) + (pdone ? ' <b class="cal-endtag">종료</b>' : '') + '</span>') + ' <span>(종료일 한국 시간 오전 6시 59분까지 · 주간 이벤트와 궤도 너머는 5시 59분까지)</span></p><ul class="cal-legend">';
+    if (pdone) anyDone = true;
     Object.keys(CALT).forEach(function (k) { if (evs.some(function (x) { return x.t === k; })) out += '<li><i style="--c:' + CALT[k][1] + '"></i><span>' + CALT[k][0] + '</span></li>'; });
-    if (evs.some(function (x) { return x.e <= todayK; })) anyDone = true;
+    if (evs.some(function (x) { return calEnded(x.e, x.t, x.n); })) anyDone = true;
     if (anyDone) out += '<li><i style="--c:' + CAL_DONE + '"></i><span>종료된 일정</span></li>';
     out += '</ul><div class="cal-nav"><button type="button" data-cal="-1" aria-label="이전 달"' + (calMonth <= minM ? ' disabled' : '') + '>&#8249;</button><h3>' + y + '년 ' + (m + 1) + '월</h3><button type="button" data-cal="1" aria-label="다음 달"' + (calMonth >= maxM ? ' disabled' : '') + '>&#8250;</button></div><div class="cal-grid">';
     ['일', '월', '화', '수', '목', '금', '토'].forEach(function (d) { out += '<div class="cal-dow">' + d + '</div>'; });
@@ -9092,14 +9096,14 @@ function statIcHtml(label) {
       svs.forEach(function (sv) {
         var bl = calBound(k, sv.s, sv.e, calVer);
         if (!bl.length) return;
-        var sd = sv.e <= calToday(sv.tz);
+        var sd = calEnded(sv.e);
         out += '<span class="cal-ev vb' + (sd ? ' done' : '') + '" style="--c:' + (sd ? CAL_DONE : sv.color) + '" title="' + esc(sv.name) + (sd ? ' (종료)' : '') + '">' + bl.map(esc).join('<br>') + '</span>';
       });
-      if (!svs.length) { var bl2 = calBound(k, ps, pe, calVer); if (bl2.length) out += '<span class="cal-ev vb' + (pe <= todayK ? ' done' : '') + '" style="--c:' + (pe <= todayK ? CAL_DONE : '#6a6fd0') + '"' + (pe <= todayK ? ' title="종료된 버전"' : '') + '>' + bl2.map(esc).join('<br>') + '</span>'; }
+      if (!svs.length) { var bl2 = calBound(k, ps, pe, calVer); if (bl2.length) out += '<span class="cal-ev vb' + (pdone ? ' done' : '') + '" style="--c:' + (pdone ? CAL_DONE : '#6a6fd0') + '"' + (pdone ? ' title="종료된 버전"' : '') + '>' + bl2.map(esc).join('<br>') + '</span>'; }
       evs.forEach(function (x) {
         var tag = k === x.s ? x.n : k === x.e ? x.n + ' 종료' : '';
         if (!tag || (x.s === x.e && k !== x.s)) return;
-        var xd = x.e <= todayK; // 끝난 일정: 종료일 오전 5시(KST)부터 회색
+        var xd = calEnded(x.e, x.t, x.n); // 끝난 일정은 회색
         out += '<span class="cal-ev ' + (k === x.s ? '' : 'end') + (xd ? ' done' : '') + '" style="--c:' + (xd ? CAL_DONE : CALT[x.t][1]) + '" title="' + esc(tag) + (xd ? ' (종료된 일정)' : '') + '">' + esc(tag) + '</span>';
       });
       out += '</div>';
@@ -9114,7 +9118,7 @@ function statIcHtml(label) {
       out += '<div class="cg-grp"><span style="--c:' + CALT[kk][1] + '">' + CALT[kk][0] + '</span></div>';
       rows.forEach(function (x) {
         var l = (calDay(x.s) - p0) / span * 100, wd = Math.max((calDay(x.e) - calDay(x.s) + 1) / span * 100, 1.2);
-        var gd = x.e <= todayK;
+        var gd = calEnded(x.e, x.t, x.n);
         out += '<div class="cg-row' + (gd ? ' done' : '') + '"><div class="cg-n">' + esc(x.n) + (gd ? ' <b class="cal-endtag">종료</b>' : '') + '</div><div class="cg-r">' + (x.s === x.e ? calLabel(x.s) : calLabel(x.s) + ' ~ ' + calLabel(x.e)) + '</div><div class="cg-t"><i style="--c:' + (gd ? CAL_DONE : CALT[kk][1]) + ';left:' + l.toFixed(2) + '%;width:' + wd.toFixed(2) + '%"></i></div></div>';
       });
     });
@@ -9482,7 +9486,7 @@ window.NTE_UPDATES = [
         { s: '신규 월드 오브젝트', l: ['크리스마스 트리'] }] },
       { h: '한정 보드와 아크 연구 모집', t: { head: ['시기', '한정 보드', '아크 연구 모집'], rows: [
         [['전반', '12.23 ~ 1.13'], ['다양체 이론 — 니샤 [신규]', '생명선 — 일로이 [복각]'], ['종반 특간 [신규]', '꿈의 문 특간 [복각]']],
-        [['후반', '1.13 ~ 2.3'], ['인형에 관한 역설 — 앨리 [신규]', '현혹의 그림자 — 잔홍 [복각]'], ['꽃잎 특간 [신규]', '미혹 특간 [복각]']]] }, n: ['기간은 한국 서버(GMT+9) 기준이고, 종료일 오전 5시에 끝나요.'] },
+        [['후반', '1.13 ~ 2.3'], ['인형에 관한 역설 — 앨리 [신규]', '현혹의 그림자 — 잔홍 [복각]'], ['꽃잎 특간 [신규]', '미혹 특간 [복각]']]] }, n: ['기간은 한국 서버(GMT+9) 기준이고, 종료일 오전 6시 59분에 끝나요.'] },
       { h: '신규 캐릭터 코스튬', t: { head: ['캐릭터', '코스튬'], rows: [
         ['니샤', '유연한 사고 · 산자락의 달빛 · 물속 몽상 · 눈이 그친 밤'],
         ['앨리', '꿈속 물망초 · 들장미 · 아이리스 협주곡']] } },
@@ -9510,7 +9514,7 @@ window.NTE_UPDATES = [
         { s: '신규 이상 순례', l: ['「우아한 부패자, 둥지 어미」'] }] },
       { h: '한정 보드와 아크 연구 모집', t: { head: ['시기', '한정 보드', '아크 연구 모집'], rows: [
         [['전반', '11.11 ~ 12.2'], ['디지털 드림 — 엘림 [신규]', '동틀 녘 — 신쿠 [복각]'], ['에코 특간 [신규]', '결의 특간 [복각]', '사냥꾼 특간 [복각]']],
-        [['후반', '12.2 ~ 12.23'], ['오프라인 알고리즘 — Exe [신규]', '돌아올 수 없는 길 — 카오스 [복각]'], ['암호키 특간 [신규]']]] }, n: ['기간은 한국 서버(GMT+9) 기준이고, 종료일 오전 5시에 끝나요.'] },
+        [['후반', '12.2 ~ 12.23'], ['오프라인 알고리즘 — Exe [신규]', '돌아올 수 없는 길 — 카오스 [복각]'], ['암호키 특간 [신규]']]] }, n: ['기간은 한국 서버(GMT+9) 기준이고, 종료일 오전 6시 59분에 끝나요.'] },
       { h: '신규 캐릭터 코스튬', t: { head: ['캐릭터', '코스튬'], rows: [
         ['엘림', '꽃밭의 추억 · 산들바람 요정 · Y2K 미스터리'],
         ['Exe', 'X% · 푸른 눈 · 빗속의 영원']] } },
@@ -9549,7 +9553,7 @@ window.NTE_UPDATES = [
         { s: '신규 콘텐츠', l: ['푸카 파라다이스 여행기', '심층 탐사', '바삭! 황금 더블 크런치', '숯덩이의 보물'] }] },
       { h: '한정 보드와 아크 연구 모집', t: { head: ['시기', '한정 보드', '아크 연구 모집'], rows: [
         [['전반', '9.30 ~ 10.21'], ['예언의 마지막 순간 — 레이븐 [신규]', '단꿈에서 깨어날 때 — 라크리모사 [복각]'], ['깃털 특간 [신규]', '녹턴 특간 [복각]']],
-        [['후반', '10.21 ~ 11.11'], ['찬란한 별 — 아카네 린 [신규]'], ['해달별 특간 [신규]']]] }, n: ['기간은 한국 서버(GMT+9) 기준이고, 종료일 오전 5시에 끝나요.'] },
+        [['후반', '10.21 ~ 11.11'], ['찬란한 별 — 아카네 린 [신규]'], ['해달별 특간 [신규]']]] }, n: ['기간은 한국 서버(GMT+9) 기준이고, 종료일 오전 6시 59분에 끝나요.'] },
       { h: '신규 캐릭터 코스튬', t: { head: ['캐릭터', '코스튬'], rows: [
         ['레이븐', '별지기 · 적과 흑 · 시들지 않는 깃털'],
         ['아카네 린', '풀 메탈 로커 · 노을빛 벨벳 · 슈퍼스타 · 바텐더 스페셜 · 에너지 절약'],
@@ -9586,7 +9590,7 @@ window.NTE_UPDATES = [
         { s: '신규 도시 일상', l: ['「배구 스타」', '「땅땅땅」', '「아슬아슬 숨바꼭질」', '「오늘도 평화로운 공사장」', '야옹 속보', '파도를 가르는 질주', '난파선 보물찾기', '산들바람 속 라이딩', '궤도 너머의 메아리', '진룡의 시련'] }] },
       { h: '한정 보드와 아크 연구 모집', t: { head: ['시기', '한정 보드', '아크 연구 모집'], rows: [
         [['전반', '8.19 ~ 9.9'], ['현혹의 그림자 — 잔홍 [신규]', '초대 가주 넘버원 — 나나리 [복각]'], ['미혹 특간 [신규]', '타이거 특간 [복각]']],
-        [['후반', '9.9 ~ 9.30'], ['주파수 로밍중! — 링코 [신규]', '달빛 한 잔 — 호토리 [복각]'], ['만물의 소리 특간 [신규]', '밝은 달 특간 [복각]']]] }, n: ['기간은 한국 서버(GMT+9) 기준이고, 종료일 오전 5시에 끝나요.'] },
+        [['후반', '9.9 ~ 9.30'], ['주파수 로밍중! — 링코 [신규]', '달빛 한 잔 — 호토리 [복각]'], ['만물의 소리 특간 [신규]', '밝은 달 특간 [복각]']]] }, n: ['기간은 한국 서버(GMT+9) 기준이고, 종료일 오전 6시 59분에 끝나요.'] },
       { h: '신규 캐릭터 코스튬', t: { head: ['캐릭터', '코스튬'], rows: [
         ['잔홍', '붉은 접시꽃 · 어둠으로 물든 꿈 · 가을의 여유 · 달빛 아래의 휴식 · 보랏빛 불꽃'],
         ['링코', '늦은 봄날 · 우주여행 · 대기 모드'], ['감정사', '한여름 푸른 빛'], ['민트', '씨솔트 별사탕'], ['나나리', '햇살의 파도타기'], ['카오스', '길을 이끄는 파도']] } },
@@ -9639,7 +9643,7 @@ window.NTE_UPDATES = [
         { s: '신규 콘텐츠', l: ['999일 야화', '땅땅땅', '아슬아슬 숨바꼭질', '어획 대작전', '야옹 속보', '리치마작'] }] },
       { h: '한정 보드와 아크 연구 모집', t: { head: ['시기', '한정 보드', '아크 연구 모집'], rows: [
         [['전반', '7.8 ~ 7.29'], ['동틀 녘 — 신쿠 [신규]'], ['결의 특간 [신규]']],
-        [['후반', '7.29 ~ 8.19'], ['생명선 — 일로이 [신규]'], ['꿈의 문 특간 [신규]']]] }, n: ['기간은 한국 서버(GMT+9) 기준이고, 종료일 오전 5시에 끝나요.'] },
+        [['후반', '7.29 ~ 8.19'], ['생명선 — 일로이 [신규]'], ['꿈의 문 특간 [신규]']]] }, n: ['기간은 한국 서버(GMT+9) 기준이고, 종료일 오전 6시 59분에 끝나요.'] },
       { h: '신규 캐릭터 코스튬', t: { head: ['캐릭터', '코스튬'], rows: [
         ['신쿠', '드래곤 헌터 · 테라시 여고생 · 흔한 행인 · 미궁의 주인 · 던브레이커'],
         ['일로이', '꿈을 엮는 자 · 영창의 선율 · 아크메이지 · 한여름의 꿈 · 별과 달의 속삭임'],
@@ -9666,7 +9670,7 @@ window.NTE_UPDATES = [
         { s: '신규 이상 순례', l: ['「수금원」'] }] },
       { h: '한정 보드와 아크 연구 모집', t: { head: ['시기', '한정 보드', '아크 연구 모집'], rows: [
         [['전반', '6.3 ~ 6.24'], ['단꿈에서 깨어날 때 — 라크리모사 [신규]'], ['녹턴 특간']],
-        [['후반', '6.24 ~ 7.8'], ['돌아올 수 없는 길 — 카오스 [신규]'], ['사냥꾼 특간']]] }, n: ['기간은 한국 서버(GMT+9) 기준이고, 종료일 오전 5시에 끝나요.'] },
+        [['후반', '6.24 ~ 7.8'], ['돌아올 수 없는 길 — 카오스 [신규]'], ['사냥꾼 특간']]] }, n: ['기간은 한국 서버(GMT+9) 기준이고, 종료일 오전 6시 59분에 끝나요.'] },
       { h: '신규 캐릭터 코스튬', t: { head: ['캐릭터', '코스튬'], rows: [
         ['라크리모사', '추억의 멜로디 · 노래하는 꾀꼬리 · 금빛 교향시 · 흑백 소나타 · 초승달 자장가'],
         ['카오스', '화창한 하루 · 피트니스 타임'], ['감정사', '환상의 콤비']] } },
@@ -9690,7 +9694,7 @@ window.NTE_UPDATES = [
         { s: '신규 고위험 의뢰', l: ['왕나비 「영화 보러 가자」', '둥지새 「고독한 영혼 소환」'] }] },
       { h: '한정 보드와 아크 연구 모집', t: { head: ['시기', '한정 보드', '아크 연구 모집'], rows: [
         [['전반', '4.29 ~ 5.13'], ['초대 가주 넘버원 — 나나리 [신규]'], ['타이거 특간 [신규]']],
-        [['후반', '5.13 ~ 6.3'], ['달빛 한 잔 — 호토리 [신규]'], ['밝은 달 특간 [신규]']]] }, n: ['기간은 한국 서버(GMT+9) 기준이고, 종료일 오전 5시에 끝나요.'] },
+        [['후반', '5.13 ~ 6.3'], ['달빛 한 잔 — 호토리 [신규]'], ['밝은 달 특간 [신규]']]] }, n: ['기간은 한국 서버(GMT+9) 기준이고, 종료일 오전 6시 59분에 끝나요.'] },
       { h: '신규 캐릭터 코스튬', t: { head: ['캐릭터', '코스튬'], rows: [
         ['나나리', '반전 동화 · 화려한 발차기 · 아카데미 스타 · 폭신폭신 날개 호랑이'],
         ['호토리', '고급 난초 · 한적한 정원']] } },
@@ -11487,6 +11491,10 @@ mobile.addEventListener('change',hint);hint();render();
   function bnWall() { return (window.NTE_MAINT_API && typeof NTE_MAINT_API.clock === 'function') ? NTE_MAINT_API.clock() : Date.now() + 9 * 3600000; }
   function bnToday() { var n = new Date(bnWall() - 5 * 3600000); /* KST 05:00 = 하루의 시작 */ return Math.round(Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate()) / 86400000); }
   function bnD(md) { return calDay(cY(md)); }
+  // 일정이 끝났는지: 종료일의 종료 시각(한국 시간, content/events/calendar-events.js 의 CALEND·CALEND_SV)이 지났으면 true. t·n 은 일정 분류와 이름
+  function calEnded(en, t, n) { return bnWall() >= bnD(en) * 86400000 + (t === 'p' || CALSV.indexOf(n) >= 0 ? CALEND_SV : CALEND) * 3600000; }
+  // 버전과 전반·후반이 넘어가는 기준 날짜: 앞 픽업이 끝나는 시각에 하루가 바뀌는 것으로 봐서, 새 픽업 표시(New!·Comeback!)가 앞 픽업보다 먼저 넘어가지 않아요
+  function calPhaseDay() { return Math.floor((bnWall() - CALEND * 3600000) / 86400000); }
   function bnWhen(st, en, t) {
     var a = bnD(st), b = bnD(en), f = function (md) { return md.replace('/', '.'); };
     if (t < a) return f(st) + ' 시작 · <b>D-' + (a - t) + '</b>';
@@ -11591,7 +11599,7 @@ mobile.addEventListener('change',hint);hint();render();
     var ver = Object.keys(CALD).sort();
     ver.forEach(function (v) {
       CALD[v].ev.forEach(function (x) {
-        var st = x[2], en = x[3]; if (bnD(en) <= t || bnD(st) > t + 21) return;
+        var st = x[2], en = x[3]; if (calEnded(en, x[0], x[1]) || bnD(st) > t + 21) return;
         // 신규/복각은 '그 캐릭터가 처음 나온 버전(ch.version)이 이 일정의 버전(v)과 같은지'로 가려요(일로이 1.2 → 1.6 일정은 복각). 지금 기간 기준(isRerun)으로 가리면 아직 시작 안 한 일정이 전부 신규로 나와요.
         if (x[0] === 'c') { var ch = bnFind(x[1]), rr = ch ? String(ch.version || '').trim() !== v : false; out.push({ k: 0, tag: rr ? '복각 캐릭터' : '신규 캐릭터', title: x[1].replace(/\s*\(.*$/, ''), sub: (ch ? ch.name : x[1].replace(/\s*\(.*$/, '')) + ' 픽업 · ' + v + ' 버전', when: bnWhen(st, en, t), href: ch ? charHash(ch) : rtHash('calendar'), art: ch, bg: ch && BN_BG[ch.name] && BN_BG[ch.name].src ? BN_BG[ch.name] : null });
           // 전용 아크 특간 배너(별도): 캐릭터 전용 아크 아이콘을 크게
@@ -11787,9 +11795,9 @@ mobile.addEventListener('change',hint);hint();render();
   setInterval(bnAirTick, 15000);
   try { bnRender(); } catch (e) {}
   (function () {
-    var day = bnToday();
-    setInterval(function () { var d = bnToday(); if (d !== day) { day = d; if (typeof render === 'function' && store.length) { try { render(); return; } catch (e) {} } } bnRender(); }, 60000);
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) { var d = bnToday(); if (d !== day) { day = d; try { render(); return; } catch (e) {} } bnRender(); } });
+    var key = function () { return bnToday() + '|' + calPhaseDay(); }, day = key();   // 하루가 바뀔 때와 픽업이 끝나는 시각에 목록까지 다시 그려요
+    setInterval(function () { var d = key(); if (d !== day) { day = d; if (typeof render === 'function' && store.length) { try { render(); return; } catch (e) {} } } bnRender(); }, 60000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) { var d = key(); if (d !== day) { day = d; try { render(); return; } catch (e) {} } bnRender(); } });
   })();
 
   // ===== 픽업 일정 (홈 사이드 패널): 캘린더 데이터(CALD)에서 "아직 끝나지 않은" 캐릭터 픽업만 모아 시작일순으로 보여줘요 =====
@@ -11800,7 +11808,7 @@ mobile.addEventListener('change',hint);hint();render();
       (CALD[v].ev || []).forEach(function (x) {
         if (x[0] !== 'c') return;
         var st = x[2], en = x[3];
-        if (bnD(en) <= t) return; // 이미 끝난 픽업은 빼요(끝나는 날의 다음 버전이 그 날부터 시작되니, 끝나는 날 당일부터는 빼요)
+        if (calEnded(en, x[0], x[1])) return; // 이미 끝난 픽업은 빼요
         var ch = typeof bnFind === 'function' ? bnFind(x[1]) : null;
         var m = /\(([^)]+)\)\s*$/.exec(x[1]);
         out.push({ ver: v, startDay: bnD(st), title: x[1].replace(/\s*\(.*$/, ''), name: ch ? ch.name : (m ? m[1] : x[1]), ch: ch, when: bnWhen(st, en, t) });

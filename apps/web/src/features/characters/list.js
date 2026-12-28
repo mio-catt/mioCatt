@@ -33,14 +33,14 @@
   function nameHtml(c) { return c.name ? esc(c.name) : '<span class="ph"></span>'; }
   // 현재 진행 중인 버전(캘린더에서 시작일이 지난 가장 최근 버전)에 출시된 캐릭터에 New! 태그
   function curVer() {
-    var t = bnToday(), best = '';
+    var t = calPhaseDay(), best = '';
     Object.keys(CALD).sort().forEach(function (v) { if (calDay(cY(CALD[v].period[0])) <= t) best = v; });
     return best;
   }
   var CUR_VER = '', CUR_DAY = 0, RERUN = {}, PHASE = {}, ALLC = {}, CUR_PHASE = 0;
   // 한 버전은 전반(첫 픽업 시작일)·후반(두 번째 픽업 시작일)으로 나뉜다. 현재 기간(전반/후반)의 픽업만 New!/복각 표시
   function curSync() {
-    var d = bnToday(); if (d === CUR_DAY) return; CUR_DAY = d; CUR_VER = curVer(); RERUN = {}; PHASE = {}; ALLC = {}; CUR_PHASE = 0;
+    var d = calPhaseDay(); if (d === CUR_DAY) return; CUR_DAY = d; CUR_VER = curVer(); RERUN = {}; PHASE = {}; ALLC = {}; CUR_PHASE = 0;
     var ev = (CUR_VER && CALD[CUR_VER] ? CALD[CUR_VER].ev : []).filter(function (x) { return x[0] === 'c'; });
     var starts = [];
     ev.forEach(function (x) { var k = calDay(cY(x[2])); if (starts.indexOf(k) < 0) starts.push(k); });

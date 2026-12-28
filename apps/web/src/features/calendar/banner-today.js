@@ -5,6 +5,10 @@
   function bnWall() { return (window.NTE_MAINT_API && typeof NTE_MAINT_API.clock === 'function') ? NTE_MAINT_API.clock() : Date.now() + 9 * 3600000; }
   function bnToday() { var n = new Date(bnWall() - 5 * 3600000); /* KST 05:00 = 하루의 시작 */ return Math.round(Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate()) / 86400000); }
   function bnD(md) { return calDay(cY(md)); }
+  // 일정이 끝났는지: 종료일의 종료 시각(한국 시간, content/events/calendar-events.js 의 CALEND·CALEND_SV)이 지났으면 true. t·n 은 일정 분류와 이름
+  function calEnded(en, t, n) { return bnWall() >= bnD(en) * 86400000 + (t === 'p' || CALSV.indexOf(n) >= 0 ? CALEND_SV : CALEND) * 3600000; }
+  // 버전과 전반·후반이 넘어가는 기준 날짜: 앞 픽업이 끝나는 시각에 하루가 바뀌는 것으로 봐서, 새 픽업 표시(New!·Comeback!)가 앞 픽업보다 먼저 넘어가지 않아요
+  function calPhaseDay() { return Math.floor((bnWall() - CALEND * 3600000) / 86400000); }
   function bnWhen(st, en, t) {
     var a = bnD(st), b = bnD(en), f = function (md) { return md.replace('/', '.'); };
     if (t < a) return f(st) + ' 시작 · <b>D-' + (a - t) + '</b>';
