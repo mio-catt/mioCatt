@@ -10,7 +10,8 @@ const kst = s => Date.parse(s.replace(' ', 'T') + ':00+09:00');
 const cal = read('apps/web/src/features/calendar/calendar.js'), list = read('apps/web/src/features/characters/list.js');
 const src = read('content/events/calendar-events.js') + cut(cal, 'function cY(', 'var CALVL') +
   read('apps/web/src/features/calendar/banner-today.js') + cut(read('apps/web/src/features/calendar/pickup-panel.js'), 'function pickupItems(', 'function pickupRow(') +
-  cut(list, 'function curVer(', 'function cardHtml(');
+  cut(list, 'function curVer(', 'function cardHtml(') +
+  'var store=[],BN_EVT={},BN_BG={},bnFind=()=>null,rtHash=x=>"#"+x,bnImg=x=>x||"";' + cut(read('apps/web/src/features/calendar/banner-render.js'), 'function bnItems(', 'function bnW(');
 function at(time) {
   const c = vm.createContext({ window: {}, Date: class extends Date { static now() { return kst(time); } } });
   vm.runInContext(src, c); return c;
@@ -43,4 +44,12 @@ test('New!·Comeback! 표시는 앞 픽업이 끝나는 시각에 후반으로 �
   let c = at('2027-01-13 06:59'); assert.equal(c.isNewChar(nisha), true); assert.equal(c.isNewChar(ally), false);
   c = at('2027-01-13 07:00'); assert.equal(c.isNewChar(nisha), false); assert.equal(c.isNewChar(ally), true);
   assert.equal(at('2026-12-23 07:00').isNewChar(nisha), true);
+});
+
+test('궤도 너머 배너는 고리가 바뀌는 시각에 다음 고리로 이어지고, 두 개가 겹치거나 비지 않는다', () => {
+  const rails = t => Array.from(at(t).bnItems()).filter(x => x.evKey === '궤도 너머').map(x => x.title);
+  for (const [t, name] of [
+    ['2026-12-29 01:20', '마음의 고리'], ['2026-12-31 05:30', '마음의 고리'], ['2026-12-31 05:59', '마음의 고리'],
+    ['2026-12-31 06:00', '침묵의 고리'], ['2027-01-14 05:59', '침묵의 고리'], ['2027-01-14 06:00', '봄의 고리'], ['2027-01-28 06:00', '임계의 고리'],
+  ]) assert.deepEqual(rails(t), ['궤도 너머 - ' + name], t);
 });
