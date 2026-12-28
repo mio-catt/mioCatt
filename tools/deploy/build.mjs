@@ -70,7 +70,12 @@ if (check) {
     const buildRev = String(Date.now());
     const marked = art.html.split('__BUILD_REV__');
     if (marked.length !== 2) throw new Error('빌드 버전 자리표시자(__BUILD_REV__)를 아티팩트 한 파일에서 정확히 1개 찾아야 해요(실제로 ' + (marked.length - 1) + '개).');
-    const artHtml = marked.join(buildRev);
+    // 조각 HTML 에 직접 적은 그림(src="assets/NTE_img_….webp")은 아티팩트에 그 파일이 없어서, 이름표(shared/asset-names.js)로 아티팩트 그림 주소(/_blob/<id>)로 바꿔요.
+    const blobId = new Map([...single.matchAll(/"([0-9a-f]{32})": "(NTE_img_[^"]+)"/g)].map(m => [m[2], m[1]]));
+    const artHtml = marked.join(buildRev).replace(/src="assets\/(NTE_img_[^"]+)"/g, (all, name) => {
+      if (!blobId.has(name)) throw new Error('아티팩트 그림 주소를 모르는 파일이에요(asset-names.js 에 없음): ' + name);
+      return 'src="/_blob/' + blobId.get(name) + '"';
+    });
     mkdirSync(dirname(so), { recursive: true }); writeFileSync(so, artHtml);
     console.log('만듦: ' + manifest.singleOutput + ' (아티팩트용 한 파일, ' + artHtml.length + '자' + (art.count ? ', 지도 SVG ' + art.count + '개를 글자로 넣어 ' + art.saved + '자 줄임' : '') + ', 빌드 버전 ' + buildRev + ')');
   }

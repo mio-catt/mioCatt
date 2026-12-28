@@ -9004,7 +9004,7 @@ function statIcHtml(label) {
       ['p', '새벽의 고리', '6/4', '6/18'], ['p', '포효의 고리', '6/18', '7/2'], ['p', '어둠의 고리', '7/2', '7/16'] ] },
     '1.2': { period: ['7/8', '8/19'], ev: [
       ['c', '동틀 녘 (신쿠)', '7/8', '7/29'], ['c', '생명선 (일로이)', '7/29', '8/19'],
-      ['e', '여름 특별 선물', '7/8', '8/19'], ['e', '시즌 선물', '7/8', '8/19'], ['e', '훼손된 네온 〈블라인드 박스〉', '7/8', '8/19'], ['e', '999일 야화', '7/8', '8/19'],
+      ['e', '여름 특별 선물', '7/8', '8/19'], ['e', '시즌 선물', '7/8', '8/19'], ['e', '블라인드 박스 〈훼손된 네온〉', '7/8', '8/19'], ['e', '999일 야화', '7/8', '8/19'],
       ['e', '아슬아슬 숨바꼭질', '7/17', '8/19'], ['e', '땅땅땅', '7/29', '8/19'], ['e', '어획 대작전', '8/3', '8/19'], ['e', '워런 카드 뒤집기', '8/5', '8/19'],
       ['e', '활력제 충전', '7/13', '7/20'], ['e', '골드러시 대작전', '7/20', '8/3'], ['e', '픽셀 대방출', '8/3', '8/10'], ['e', '폰즈 러시', '8/10', '8/17'],
       ['m', '신쿠와 함께 맛집 탐방', '7/8', '7/14'],
@@ -9036,7 +9036,7 @@ function statIcHtml(label) {
       ['c', '다양체 이론 (니샤)', '2026-12-23', '2027-01-13'], ['c', '생명선 (일로이)', '2026-12-23', '2027-01-13'],
       ['c', '인형에 관한 역설 (앨리)', '2027-01-13', '2027-02-03'], ['c', '현혹의 그림자 (잔홍)', '2027-01-13', '2027-02-03'],
       ['e', '시즌 선물', '2026-12-23', '2027-02-03'], ['e', '다음을 기약하며', '2026-12-23', '2027-01-13'], ['e', '과거의 잔상', '2026-12-23', '2027-02-03'], ['e', '이상 결투', '2026-12-23', '2027-02-03'],
-      ['e', '캠핑 여행기 〈블라인드 박스〉', '2026-12-23', '2027-02-03'],
+      ['e', '블라인드 박스 〈캠핑 여행기〉', '2026-12-23', '2027-02-03'],
       ['e', '제로 동행', '2026-12-31', '2027-02-03'], ['e', '드보르자크 슈퍼컵', '2027-01-13', '2027-02-03'], ['e', '바삭바삭 보물찾기', '2027-01-21', '2027-02-03'],
       ['e', '활력제 충전', '2026-12-28', '2027-01-11'], ['e', '픽셀 대방출', '2027-01-25', '2027-01-31'],
       ['m', '따끈따끈 겨울 선물', '2026-12-24', '2026-12-28'],
@@ -10228,7 +10228,11 @@ window.NTE_MAINT = {
     }
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (adk && !adk.hidden) adk.hidden = true; else if (adm) admOpen(false); } });
     function changed() {   // 관리자 상태·미리보기 값이 바뀌면: 화면·알림을 다시 정하고, 공지 게시판도 다시 그려요(updates.js)
-      if (isAdmin()) { admBuild(); adm.hidden = false; } else if (adm) { adm.hidden = true; admOpen(false); }
+      if (isAdmin()) {
+        admBuild(); adm.hidden = false;
+        // 가정한 시각이 남아 있으면 배너·픽업 일정도 그 시각 기준이라 비어 보일 수 있어서, 단추에 늘 적어 둬요
+        var n = NOWRE.exec(opt('mnow')); adm.querySelector('#mt-adm-b span').textContent = '점검 관리' + (n ? ' · ' + n[1] + ' 로 가정 중' : '');
+      } else if (adm) { adm.hidden = true; admOpen(false); }
       update(true);
       try { document.dispatchEvent(new CustomEvent('nte-maint-change')); } catch (e) {}
     }
@@ -11541,7 +11545,7 @@ mobile.addEventListener('change',hint);hint();render();
     return meta + (dd ? '<span class="bn-d' + (days <= 5 ? ' soon' : '') + '">' + esc(dd) + '</span>' : '');
   }
   // 이벤트 배너 배경(공식 홈페이지 이벤트 소개 이미지): 이벤트 이름 → 이미지
-  var BN_EVT = {"골드러시 대작전": "assets/inline/NTE_img_BannerEvent_골드러시-대작전.webp", "시즌 선물": "assets/inline/NTE_img_BannerEvent_시즌-선물.webp", "어획 대작전": "assets/inline/NTE_img_BannerEvent_어획-대작전.webp", "시련의 연회": "assets/inline/NTE_img_BannerEvent_시련의-연회.webp", "탄탄대로": "assets/inline/NTE_img_BannerEvent_탄탄대로.webp", "시티 오너": "assets/inline/NTE_img_BannerEvent_시티-오너.webp", "시티 익스프레스": "assets/inline/NTE_img_BannerEvent_시티-익스프레스.webp","폰즈 러시": "assets/inline/NTE_img_BannerEvent_폰즈-러시.webp", "활력제 충전": "assets/inline/NTE_img_BannerEvent_활력제-충전.webp", "이상 결투": "assets/inline/NTE_img_BannerEvent_이상-결투.webp", "과거의 잔상": "assets/inline/NTE_img_BannerEvent_과거의-잔상.webp", "다음을 기약하며": "assets/inline/NTE_img_BannerEvent_다음을-기약하며.webp"};
+  var BN_EVT = {"골드러시 대작전": "assets/inline/NTE_img_BannerEvent_골드러시-대작전.webp", "시즌 선물": "assets/inline/NTE_img_BannerEvent_시즌-선물.webp", "어획 대작전": "assets/inline/NTE_img_BannerEvent_어획-대작전.webp", "시련의 연회": "assets/inline/NTE_img_BannerEvent_시련의-연회.webp", "탄탄대로": "assets/inline/NTE_img_BannerEvent_탄탄대로.webp", "시티 오너": "assets/inline/NTE_img_BannerEvent_시티-오너.webp", "시티 익스프레스": "assets/inline/NTE_img_BannerEvent_시티-익스프레스.webp","폰즈 러시": "assets/inline/NTE_img_BannerEvent_폰즈-러시.webp", "활력제 충전": "assets/inline/NTE_img_BannerEvent_활력제-충전.webp", "이상 결투": "assets/inline/NTE_img_BannerEvent_이상-결투.webp", "과거의 잔상": "assets/inline/NTE_img_BannerEvent_과거의-잔상.webp", "다음을 기약하며": "assets/inline/NTE_img_BannerEvent_다음을-기약하며.webp", "블라인드 박스 〈캠핑 여행기〉": "assets/inline/NTE_img_BannerEvent_캠핑-여행기.webp"};
   // 이벤트 배경 초점: fx/fy = 이미지 안 주인공 위치(0~1), w = 배너 폭 대비 이미지 폭(모바일 기준 배율)
   var BN_EVP = {
     '골드러시 대작전': { fx: .53, fy: .55, w: 1.0, xm: .8 },
@@ -11555,7 +11559,8 @@ mobile.addEventListener('change',hint);hint();render();
     '활력제 충전': { fx: .51, fy: .5, w: 1.0, xm: .76 },
     '이상 결투': { fx: .6, fy: .4, w: .8 },
     '과거의 잔상': { fx: .63, fy: .5, w: 1.0, xm: .84 },
-    '다음을 기약하며': { fx: .5, fy: .4, w: .95, xm: .8 }
+    '다음을 기약하며': { fx: .5, fy: .4, w: .95, xm: .8 },
+    '블라인드 박스 〈캠핑 여행기〉': { fx: .47, fy: .5, w: 1.0, xm: .81 }
   };
   function bnImg(u) { return typeof u === 'string' && /^(data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+|assets\/inline\/NTE_img_[A-Za-z]+_[0-9A-Za-z\uAC00-\uD7A3\u3131-\u318E-]+\.(webp|png|jpg)|https:\/\/[^\s"'<>]+)$/.test(u) ? u : ''; }
   // 픽업 배너 배경(공식 일러스트에서 캐릭터 부분만 잘라 사용): 이름 → { src, pos(세로 초점) }

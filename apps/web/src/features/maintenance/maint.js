@@ -294,7 +294,11 @@
     }
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { if (adk && !adk.hidden) adk.hidden = true; else if (adm) admOpen(false); } });
     function changed() {   // 관리자 상태·미리보기 값이 바뀌면: 화면·알림을 다시 정하고, 공지 게시판도 다시 그려요(updates.js)
-      if (isAdmin()) { admBuild(); adm.hidden = false; } else if (adm) { adm.hidden = true; admOpen(false); }
+      if (isAdmin()) {
+        admBuild(); adm.hidden = false;
+        // 가정한 시각이 남아 있으면 배너·픽업 일정도 그 시각 기준이라 비어 보일 수 있어서, 단추에 늘 적어 둬요
+        var n = NOWRE.exec(opt('mnow')); adm.querySelector('#mt-adm-b span').textContent = '점검 관리' + (n ? ' · ' + n[1] + ' 로 가정 중' : '');
+      } else if (adm) { adm.hidden = true; admOpen(false); }
       update(true);
       try { document.dispatchEvent(new CustomEvent('nte-maint-change')); } catch (e) {}
     }
