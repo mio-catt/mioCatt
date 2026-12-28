@@ -11533,7 +11533,7 @@ mobile.addEventListener('change',hint);hint();render();
     return meta + (dd ? '<span class="bn-d' + (days <= 5 ? ' soon' : '') + '">' + esc(dd) + '</span>' : '');
   }
   // 이벤트 배너 배경(공식 홈페이지 이벤트 소개 이미지): 이벤트 이름 → 이미지
-  var BN_EVT = {"골드러시 대작전": "assets/inline/NTE_img_BannerEvent_골드러시-대작전.webp", "시즌 선물": "assets/inline/NTE_img_BannerEvent_시즌-선물.webp", "어획 대작전": "assets/inline/NTE_img_BannerEvent_어획-대작전.webp", "시련의 연회": "assets/inline/NTE_img_BannerEvent_시련의-연회.webp", "탄탄대로": "assets/inline/NTE_img_BannerEvent_탄탄대로.webp", "시티 오너": "assets/inline/NTE_img_BannerEvent_시티-오너.webp", "시티 익스프레스": "assets/inline/NTE_img_BannerEvent_시티-익스프레스.webp","폰즈 러시": "assets/inline/NTE_img_BannerEvent_폰즈-러시.webp", "활력제 충전": "assets/inline/NTE_img_BannerEvent_활력제-충전.webp", "이상 결투": "assets/inline/NTE_img_BannerEvent_이상-결투.webp"};
+  var BN_EVT = {"골드러시 대작전": "assets/inline/NTE_img_BannerEvent_골드러시-대작전.webp", "시즌 선물": "assets/inline/NTE_img_BannerEvent_시즌-선물.webp", "어획 대작전": "assets/inline/NTE_img_BannerEvent_어획-대작전.webp", "시련의 연회": "assets/inline/NTE_img_BannerEvent_시련의-연회.webp", "탄탄대로": "assets/inline/NTE_img_BannerEvent_탄탄대로.webp", "시티 오너": "assets/inline/NTE_img_BannerEvent_시티-오너.webp", "시티 익스프레스": "assets/inline/NTE_img_BannerEvent_시티-익스프레스.webp","폰즈 러시": "assets/inline/NTE_img_BannerEvent_폰즈-러시.webp", "활력제 충전": "assets/inline/NTE_img_BannerEvent_활력제-충전.webp", "이상 결투": "assets/inline/NTE_img_BannerEvent_이상-결투.webp", "과거의 잔상": "assets/inline/NTE_img_BannerEvent_과거의-잔상.webp"};
   // 이벤트 배경 초점: fx/fy = 이미지 안 주인공 위치(0~1), w = 배너 폭 대비 이미지 폭(모바일 기준 배율)
   var BN_EVP = {
     '골드러시 대작전': { fx: .45, fy: .5, w: 1.0, xm: .76 },
@@ -11545,7 +11545,8 @@ mobile.addEventListener('change',hint);hint();render();
     '시티 오너': { fx: .5, fy: .5, w: .8, xm: .8 },
     '폰즈 러시': { fx: .62, fy: .36, w: 1.0, xm: .76 },
     '활력제 충전': { fx: .51, fy: .5, w: 1.0, xm: .76 },
-    '이상 결투': { fx: .6, fy: .4, w: .8 }
+    '이상 결투': { fx: .6, fy: .4, w: .8 },
+    '과거의 잔상': { fx: .63, fy: .5, w: 1.0, xm: .84 }
   };
   function bnImg(u) { return typeof u === 'string' && /^(data:image\/(webp|png|jpeg);base64,[A-Za-z0-9+\/=]+|assets\/inline\/NTE_img_[A-Za-z]+_[0-9A-Za-z\uAC00-\uD7A3\u3131-\u318E-]+\.(webp|png|jpg)|https:\/\/[^\s"'<>]+)$/.test(u) ? u : ''; }
   // 픽업 배너 배경(공식 일러스트에서 캐릭터 부분만 잘라 사용): 이름 → { src, pos(세로 초점) }
