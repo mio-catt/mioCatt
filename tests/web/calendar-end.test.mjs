@@ -87,3 +87,12 @@ test('버전 시작일은 한국 서버 기준이며, 이전 픽업과 새 픽�
   assert.ok(c.bnItems().some(b=>b.calTarget==='2027-02-03' && b.href==='#calendar'));
   assert.ok(c.bnItems().some(b=>b.calTarget==='2026-12-29' && b.evKey==='궤도 너머'));
 });
+
+test('캘린더 전용 그림(BN_CAL)과 자리(BN_CALP)는 일정에 있는 이벤트 이름과 같다', () => {
+  const c = at('2026-12-29 12:00'), names = new Set(Object.values(c.CALD).flatMap(d => Array.from(d.ev, x => x[1])));
+  vm.runInContext(read('content/events/banner-focus.js'), c);
+  const file = read('apps/web/src/shared/assets/banner-event-images.js');
+  const cal = Object.keys(JSON.parse(/var BN_CAL = (\{.*\});/.exec(file)[1]));
+  assert.deepEqual(cal.filter(n => !names.has(n)), []);
+  assert.deepEqual(Object.keys(c.BN_CALP).filter(n => !cal.includes(n)), []);
+});

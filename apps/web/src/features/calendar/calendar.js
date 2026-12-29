@@ -30,11 +30,12 @@
     return list;
   }
   function calArt(x, thumb) {
-    if (!x.who) return BN_EVT[x.t === 'p' ? '궤도 너머' : x.n] || '';
+    if (!x.who) return BN_CAL[x.n] || BN_EVT[x.t === 'p' ? '궤도 너머' : x.n] || '';
     var src = x.ch && (x.ch.listImage || x.ch.image);
     if (!/^(\/_blob\/|assets\/|data:image\/)/.test(src || '')) return '';
     return (thumb ? faceThumb(src) : cardThumb(x.ch, src)) || src;
   }
+  function calPos(x) { return x.n in BN_CALP ? ' style="object-position:' + BN_CALP[x.n] + '% 50%"' : ''; }
   function calStatus(x) {
     var t = bnToday(), a = calDay(x.s), b = calDay(x.e);
     if (t < a) return calLabel(x.s) + ' 시작';
@@ -43,7 +44,7 @@
   }
   function calSpan(x) { return calLabel(x.s) + (x.e === x.s ? '' : ' – ' + calLabel(x.e)); }
   function calEntry(x, key, future) {
-    var art = calArt(x, true), img = art ? '<img loading="lazy" alt="" src="' + esc(art) + '">' : x.ch ? iconSvg(x.ch.element) : '◇';
+    var art = calArt(x, true), img = art ? '<img loading="lazy" alt="" src="' + esc(art) + '"' + calPos(x) + '>' : x.ch ? iconSvg(x.ch.element) : '◇';
     var days = Math.max(1, calDay(x.e) - calDay(x.s));
     var pct = Math.min(100, (calDay(key) - calDay(x.s) + 1) / days * 100);
     return '<button type="button" class="sc-entry" data-cevent="' + x.id + '" data-t="' + x.t + '">' +
@@ -62,7 +63,7 @@
   }
   function calDetail(x) {
     var dialog = $('sc-dialog'), src = calArt(x, false);
-    var art = src ? '<img class="' + (x.ch ? 'sc-facepic' : '') + '" src="' + esc(src) + '" alt="">' :
+    var art = src ? '<img class="' + (x.ch ? 'sc-facepic' : BN_CAL[x.n] ? 'sc-whole' : '') + '" src="' + esc(src) + '" alt="">' :
       x.ch ? '<div class="sc-emblem">' + iconSvg(x.ch.element) + '</div>' : '';
     dialog.innerHTML = '<div class="sc-dhead"><h3 id="sc-dialog-title">' + esc(x.n) + '</h3>' +
       '<button type="button" data-cclose aria-label="닫기">×</button></div>' +
@@ -165,7 +166,7 @@
       var info = esc(name + '　' + calSpan(x) + (x.note ? ' · ' + x.note : ''));
       var props = ' type="button" data-cevent="' + x.id + '" title="' + info + '" aria-label="' + info + '"';
       html += '<div class="sc-line" data-t="' + x.t + '"><button class="sc-pin"' + props + '>' +
-        '<span class="sc-ava' + (x.who ? ' sc-face' : '') + '">' + (src ? '<img src="' + esc(src) + '" alt="">' : x.ch ? iconSvg(x.ch.element) : '◇') +
+        '<span class="sc-ava' + (x.who ? ' sc-face' : '') + '">' + (src ? '<img src="' + esc(src) + '" alt=""' + calPos(x) + '>' : x.ch ? iconSvg(x.ch.element) : '◇') +
         '</span><span>' + esc(name) + (x.note ? '<small>' + esc(x.note) + '</small>' : '') + '</span></button>' +
         '<div class="sc-track">' + shade + '<button' + props + ' class="sc-bar' + (a < first ? ' sc-left' : '') + (b > end ? ' sc-right' : '') +
         (b <= calDay(today) ? ' sc-past' : '') + '" style="grid-column:' + col + ' / span ' + len + '">' +

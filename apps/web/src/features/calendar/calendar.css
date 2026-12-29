@@ -114,6 +114,7 @@
 .sc-dhead button{flex:none}
 .sc-details img{height:172px;display:block;width:100%;object-fit:cover;border-radius:12px;background:var(--tile);margin-top:15px}
 .sc-details img.sc-facepic{object-fit:contain}
+.sc-details img.sc-whole{height:auto} /* 캘린더 전용 그림(BN_CAL)은 자르지 않고 전체를 보여 줘요 */
 .sc-details p{color:var(--soft);margin:12px 0 0}
 .sc-details b{color:var(--tone)}
 .sc-details .sc-entry{grid-template-columns:1fr auto}
