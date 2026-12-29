@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """지도 비트맵(webp·png)을 벡터(SVG)로 바꿔요 — 확대해도 깨지지 않는 NAPS 지도용.
 
-  python3 tools/deploy/trace_map.py content/map/source/main-1024.webp --embed main
+  python3 tools/deploy/trace_map.py content/map/source/NTE_img_MapArt_main-1024.webp --embed main
   python3 tools/deploy/trace_map.py <입력 그림> <출력 .svg> [--thresholds …] [--tol 0.3] [--bright 1.5] [--size 4096] [--blur 0.6] [--sharpen 3] [--denoise 3] [--csmooth 1.5] [--roads 56] [--bld-gain 0.35] [--min-area 1.0]
 
   --embed <지도 id> : 만든 SVG 를 apps/web/src/shared/assets/map-art.js 에 그 id 의 그림으로 넣어요(다른 지도 그림은 그대로 둬요). 출력 .svg 는 안 줘도 돼요.

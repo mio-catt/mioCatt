@@ -137,3 +137,31 @@ test('페이지 안에 내장했다 빼낸 이미지(assets/inline)는 모두 �
   }
   assert.equal(ctx.bnImg('assets/inline/0123456789abcdef0123.webp'), '', '옛 해시 이름은 받지 않아요');
 });
+
+// ── 여기부터는 새 파일을 더할 때마다 같은 형식을 지키게 하는 시험이에요 ──
+test('저장소의 모든 이미지·영상 파일 이름이 NTE_img_ / NTE_video_ 형식이다(지도 타일은 좌표가 이름이라 빼요)', () => {
+  const VIDEO = /^NTE_video_[A-Z][A-Za-z]*_[0-9A-Za-z가-힣-]+\.(webm|mp4)$/, bad = []; let img = 0, vid = 0;
+  const walk = dir => {
+    for (const e of readdirSync(new URL('../../' + dir, import.meta.url), { withFileTypes: true })) {
+      const path = dir + e.name, n = e.name;
+      if (e.isDirectory()) { if (path !== 'content/map/source/tiles') walk(path + '/'); continue; }
+      if (/\.(webp|png|jpe?g|gif|svg|avif)$/i.test(n)) { img++; if (!NAME.test(n) || n !== n.normalize('NFC')) bad.push(path); }
+      else if (/\.(webm|mp4|mov)$/i.test(n)) { vid++; if (!VIDEO.test(n) || n !== n.normalize('NFC')) bad.push(path); }
+    }
+  };
+  ['character-site/', 'apps/', 'content/'].forEach(walk);
+  assert.ok(img > 1000 && vid >= 28, img + ' · ' + vid);
+  assert.deepEqual(bad, [], '형식에 안 맞는 파일 이름(docs/data-model.md "이미지·영상 파일 이름")');
+});
+
+test('각성 영상(awakenAnim)은 NTE_video_Awaken_<캐릭터> 이고 파일이 모두 있으며, 안 쓰는 영상이 없다', () => {
+  const used = new Set();
+  for (const [cid, c] of Object.entries(DATA)) {
+    const a = c.awakenAnim; if (!a) continue;
+    const who = c.name.replace(/\s+/g, '-');
+    for (const [u, name] of typeof a === 'string' ? [[a, who]] : [[a.male, who + '-남'], [a.female, who + '-여']]) {
+      assert.equal(u, `assets/awakening/NTE_video_Awaken_${name}.webm`, cid); assert.ok(existsSync(new URL(u, site)), u); used.add(u.split('/').pop());
+    }
+  }
+  assert.deepEqual(files('assets/awakening/').filter(n => !used.has(n)), []);
+});

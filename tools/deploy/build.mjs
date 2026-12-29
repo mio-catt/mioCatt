@@ -30,12 +30,13 @@ const single = parts.join('');
 // 예전에는 이 코드를 생성된 character-site/index.html 에 직접 적었는데 다시 만들 때마다 사라져서, 조각(apps/web/src/app/head-analytics.html)으로 옮겼어요.
 const siteHead = manifest.siteHead ? readFileSync(resolve(webDir, manifest.siteHead), 'utf8') : '';
 if (siteHead && single.split('<head>\n').length !== 2) throw new Error('siteHead 를 넣을 <head> 줄을 하나만 찾아야 해요.');
-// Pages는 캘린더 스타일을 같은 순서로 별도 로드하고 단일 파일 미리보기는 그대로 내장합니다.
-const calendarCss = parts[manifest.parts.indexOf('src/features/calendar/calendar.css')];
-if (!calendarCss || single.split(calendarCss).length !== 2) throw new Error('캘린더 스타일 조각을 확인해 주세요.');
-const cssPath = join(dirname(join(root, manifest.output)), 'calendar.css');
-const cssVersion = createHash('sha256').update(calendarCss).digest('hex').slice(0, 12);
-const siteBody = single.replace(calendarCss, '</style><link rel="stylesheet" href="calendar.css?v=' + cssVersion + '"><style>\n');
+// Pages는 큰 스타일 조각(캘린더·자료실)을 같은 순서로 별도 로드하고 단일 파일 미리보기는 그대로 내장합니다.
+const splitCss = ['src/features/calendar/calendar.css', 'src/shared/styles/archive.css'].map(part => {
+  const css = parts[manifest.parts.indexOf(part)], name = part.split('/').pop();
+  if (!css || single.split(css).length !== 2) throw new Error(name + ' 스타일 조각을 확인해 주세요.');
+  return { name, css, path: join(dirname(join(root, manifest.output)), name), version: createHash('sha256').update(css).digest('hex').slice(0, 12) };
+});
+const siteBody = splitCss.reduce((html, f) => html.replace(f.css, () => '</style><link rel="stylesheet" href="' + f.name + '?v=' + f.version + '"><style>\n'), single);
 const siteSingle = siteHead ? siteBody.replace('<head>\n', () => '<head>\n' + siteHead) : siteBody;
 const sp = manifest.splitAssets || null;
 const names = sp && sp.names ? JSON.parse(readFileSync(join(root, sp.names), 'utf8')) : null;
@@ -45,7 +46,7 @@ const have = () => (assetsDir && existsSync(assetsDir) ? readdirSync(assetsDir) 
 
 if (check) {
   const bad = [];
-  if (!existsSync(cssPath) || readFileSync(cssPath, 'utf8') !== calendarCss) bad.push('캘린더 스타일이 원본과 달라요.');
+  for (const f of splitCss) if (!existsSync(f.path) || readFileSync(f.path, 'utf8') !== f.css) bad.push(f.name + ' 스타일이 원본과 달라요.');
   const cur = existsSync(out) ? readFileSync(out, 'utf8') : null;
   if (cur !== pages.html) bad.push('생성된 ' + manifest.output + ' 가 조각(apps/web, content)과 달라요.');
   for (const [name, bytes] of pages.files) {
@@ -62,7 +63,7 @@ if (check) {
   console.log('정상: ' + manifest.output + ' 가 ' + parts.length + '개 조각과 일치해요 (' + pages.html.length + '자, 이미지 파일 ' + pages.files.size + '개 분리)');
 } else {
   writeFileSync(out, pages.html);
-  writeFileSync(cssPath, calendarCss);
+  for (const f of splitCss) writeFileSync(f.path, f.css);
   if (assetsDir) {
     mkdirSync(assetsDir, { recursive: true });
     for (const [name, bytes] of pages.files) writeFileSync(join(assetsDir, name), bytes);
@@ -89,7 +90,10 @@ if (check) {
     const calDir = join(dirname(so), 'artifact-data', 'cal'); let calLines = 0, calFiles = 0;
     rmSync(calDir, { recursive: true, force: true }); mkdirSync(calDir, { recursive: true });
     artHtml = artHtml.replace(/^  var BN_CALH? = \{.*\};$/gm, line => {
-      const cut = splitAssets(line, { minBytes: 0, urlPrefix: 'data/cal/' }); calLines++; calFiles += cut.files.size;
+      const cut = splitAssets(line, { minBytes: 0, urlPrefix: 'data/cal/', names }); calLines++; calFiles += cut.files.size;
+      // 파일 이름은 사이트와 같은 이름표(apps/web/inline-names.json)를 써요. 이름 없는 그림(NTE_img_Inline_<해시>)은 올리지 못하게 막아요.
+      const unnamed = [...cut.files.keys()].filter(n => !n.startsWith('NTE_img_CalendarArt_'));
+      if (unnamed.length) throw new Error('캘린더 그림 이름을 apps/web/inline-names.json 에 더해 주세요: ' + unnamed.join(', '));
       for (const [name, bytes] of cut.files) writeFileSync(join(calDir, name), bytes);
       return cut.html;
     });

@@ -365,7 +365,7 @@ def main(argv=None):
     ap.add_argument('tiles', help='타일 폴더(<단계>_<가로>_<세로>.jpg)')
     ap.add_argument('output', nargs='?', default='')
     ap.add_argument('--tiles512', default=None, help='512px 타일 폴더(z3/·z4/ 안에 <가로>_<세로>.webp). 안 주면 타일 폴더 옆의 main-512 가 있으면 그걸 써요')
-    ap.add_argument('--base', default='content/map/source/main-1024.webp', help='단계 2 의 빠진 칸을 채울 기본 그림(무손실)')
+    ap.add_argument('--base', default='content/map/source/NTE_img_MapArt_main-1024.webp', help='단계 2 의 빠진 칸을 채울 기본 그림(무손실)')
     ap.add_argument('--clean', default=None, help='다듬은 타일 폴더(<단계>_<가로>_<세로>.webp, clean_tiles.py 결과). 안 주면 타일 폴더 옆의 main-clean 이 있으면 그걸 써요')
     ap.add_argument('--keep-hidden', action='store_true', help='위 타일에 통째로 가려진 타일도 그대로 둬요(기본은 용량을 아끼려고 빼요)')
     ap.add_argument('--embed', default='', help='만든 SVG 를 map-art.js 에 이 지도 id 의 그림으로 넣어요')

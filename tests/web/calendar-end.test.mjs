@@ -2,6 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import vm from 'node:vm';
 
 const read = p => readFileSync(new URL('../../' + p, import.meta.url), 'utf8');
@@ -11,7 +12,7 @@ const cal = read('apps/web/src/features/calendar/calendar.js'), list = read('app
 const src = read('content/events/calendar-events.js') + cut(cal, 'function cY(', 'var CALVL') +
   read('apps/web/src/features/calendar/banner-today.js') + cut(read('apps/web/src/features/calendar/pickup-panel.js'), 'function pickupItems(', 'function pickupRow(') +
   cut(list, 'function curVer(', 'function cardHtml(') +
-  'var store=[],BN_EVT={},BN_BG={},bnFind=()=>null,rtHash=x=>"#"+x,bnImg=x=>x||"";' + cut(read('apps/web/src/features/calendar/banner-render.js'), 'function bnItems(', 'function bnW(');
+  'var store=[],BN_EVT={},BN_BG={},BN_CAL={},BN_CALH={},BN_CALS={},BN_EVP={},bnFind=()=>null,rtHash=x=>"#"+x,bnImg=x=>x||"";' + cut(read('apps/web/src/features/calendar/banner-render.js'), 'function bnEvArt(', 'function bnW(');
 function at(time) {
   const c = vm.createContext({ window: {}, Date: class extends Date { static now() { return kst(time); } } });
   vm.runInContext(src, c); return c;
@@ -149,3 +150,45 @@ test('캘린더 함수 이름이 겹치지 않고, 달을 넘긴 날짜가 그 �
     assert.equal(c.calKey(y, m, d), day); assert.equal(c.calVersion(day), v);
   }
 });
+
+// 캘린더 그림 파일 이름 = NTE_img_CalendarArt_<종류>-<일정 이름>. 이름은 일정에서 정해지는 대로만 써요(손으로 다르게 짓지 않기).
+function calFileName(type, key, face) {
+  const [name, ver] = key.split('@'), who = /\(([^()]+)\)$/.exec(name);
+  const kind = type === 'c' ? (face ? '얼굴' : '픽업') : type === 'w' ? '아크' : '이벤트';
+  const base = type === 'c' ? who[1] : name.replace(/^블라인드 박스 〈(.+)〉$/, '$1').replace(/\s*\([^()]*\)$/, '');
+  return 'NTE_img_CalendarArt_' + [kind, ...(base + (ver ? ' ' + ver : '')).split(/[^0-9A-Za-z가-힣]+/).filter(Boolean)].join('-');
+}
+test('캘린더 그림 파일 이름이 일정 이름에서 정해진 형식과 같다(사이트와 아티팩트가 같은 이름표를 써요)', () => {
+  const c = at('2026-12-29 12:00'), type = new Map(Object.values(c.CALD).flatMap(d => Array.from(d.ev).map(x => [x[1], x[0]])));
+  const file = read('apps/web/src/shared/assets/calendar-images.js'), names = JSON.parse(read('apps/web/inline-names.json'));
+  let n = 0;
+  for (const [v, face] of [['BN_CAL', false], ['BN_CALH', true]]) {
+    for (const [key, uri] of Object.entries(JSON.parse(new RegExp('var ' + v + ' = (\\{.*\\});').exec(file)[1]))) {
+      const hash = createHash('sha256').update(Buffer.from(uri.split(',')[1], 'base64')).digest('hex').slice(0, 20);
+      assert.equal(names[hash], calFileName(type.get(key.split('@')[0]), key, face), `${v} 「${key}」: inline-names.json 의 ${hash} 이름을 이 형식으로 적어 주세요`); n++;
+    }
+  }
+  assert.ok(n >= 60, String(n));
+  assert.match(read('tools/deploy/build.mjs'), /urlPrefix: 'data\/cal\/', names \}/, '아티팩트 캘린더 그림도 이름표를 써요');
+});
+
+test('홈 배너: 배너 전용 그림이 없으면 캘린더 그림을 쓰고, 둘 다 있으면 배너 그림을 그대로 둔다', () => {
+  const c = at('2026-06-05 12:00');
+  Object.assign(c, { BN_EVT: { '시즌 선물': '배너', '드보르자크 슈퍼컵': '슈퍼컵' }, BN_CAL: { '시즌 선물@1.1': '달력', '무법 레이싱': '레이싱', '버전 그림@1.2': '1.2' }, BN_CALS: { '산들바람 속 라이딩': '드보르자크 슈퍼컵' } });
+  assert.equal(c.bnEvArt('시즌 선물', '1.1'), '배너'); assert.equal(c.bnEvArt('무법 레이싱', '1.1'), '레이싱');
+  assert.equal(c.bnEvArt('버전 그림', '1.2'), '1.2'); assert.equal(c.bnEvArt('산들바람 속 라이딩', '1.3'), '슈퍼컵'); assert.equal(c.bnEvArt('없는 일정', '1.1'), '');
+  const race = Array.from(c.bnItems()).find(x => x.title === '무법 레이싱'); assert.equal(race.evBg, '레이싱'); assert.equal(race.evKey, '무법 레이싱');
+  // 캐릭터 픽업: 배너 전용 그림(BN_BG)이 먼저, 없으면 캘린더 얼굴 그림(BN_CALH)
+  const who = { name: '라크리모사', version: '1.1' }; c.charHash = () => '#'; c.bnFind = n => n.endsWith('(라크리모사)') ? who : null; c.BN_CALH = { '단꿈에서 깨어날 때 (라크리모사)': '얼굴' };
+  assert.equal(Array.from(c.bnItems()).find(x => x.title === '단꿈에서 깨어날 때').bg.src, '얼굴');
+  c.BN_BG = { '라크리모사': { src: '전용', pos: '50% 20%' } };
+  assert.equal(Array.from(c.bnItems()).find(x => x.title === '단꿈에서 깨어날 때').bg.src, '전용');
+});
+
+test('배너에 나오는 이벤트가 캘린더 그림을 쓰면 배너 초점(BN_EVP)도 적혀 있다', () => {
+  const c = at('2026-12-29 12:00'); vm.runInContext(read('content/events/banner-focus.js'), c);
+  const cal = Object.keys(JSON.parse(/var BN_CAL = (\{.*\});/.exec(read('apps/web/src/shared/assets/calendar-images.js'))[1]));
+  const e = new Set(Object.values(c.CALD).flatMap(d => Array.from(d.ev).filter(x => x[0] === 'e').map(x => x[1])));
+  assert.deepEqual(cal.map(k => k.split('@')[0]).filter(n => e.has(n) && !c.BN_EVP[n]), []);
+});
+

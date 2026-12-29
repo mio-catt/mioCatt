@@ -1391,8 +1391,8 @@
       }
     },
     "awakenAnim": {
-      "male": "assets/awakening/1046-Zero-I-awaken.webm",
-      "female": "assets/awakening/1051-Zero-II-awaken.webm"
+      "male": "assets/awakening/NTE_video_Awaken_감정사-남.webm",
+      "female": "assets/awakening/NTE_video_Awaken_감정사-여.webm"
     },
     "baseStats": [
       [
@@ -3471,7 +3471,7 @@
         }
       }
     },
-    "awakenAnim": "assets/awakening/1010-Nanally-awaken.webm",
+    "awakenAnim": "assets/awakening/NTE_video_Awaken_나나리.webm",
     "baseStats": [
       [
         "HP",
@@ -5245,7 +5245,7 @@
         }
       }
     },
-    "awakenAnim": "assets/awakening/sakiri-awaken.webm",
+    "awakenAnim": "assets/awakening/NTE_video_Awaken_사키리.webm",
     "baseStats": [
       [
         "HP",
@@ -7013,7 +7013,7 @@
         }
       }
     },
-    "awakenAnim": "assets/awakening/1054-Daffodil-awaken.webm",
+    "awakenAnim": "assets/awakening/NTE_video_Awaken_다포딜.webm",
     "baseStats": [
       [
         "HP",
@@ -9359,7 +9359,7 @@
         }
       }
     },
-    "awakenAnim": "assets/awakening/lacrimosa-awaken.webm",
+    "awakenAnim": "assets/awakening/NTE_video_Awaken_라크리모사.webm",
     "baseStats": [
       [
         "HP",
@@ -11378,7 +11378,7 @@
         }
       }
     },
-    "awakenAnim": "assets/awakening/1039-Fadia-awaken.webm",
+    "awakenAnim": "assets/awakening/NTE_video_Awaken_파디아.webm",
     "baseStats": [
       [
         "HP",
@@ -13280,7 +13280,7 @@
         }
       }
     },
-    "awakenAnim": "assets/awakening/1023-Baicang-awaken.webm",
+    "awakenAnim": "assets/awakening/NTE_video_Awaken_백장.webm",
     "baseStats": [
       [
         "HP",
@@ -15075,7 +15075,7 @@
         }
       }
     },
-    "awakenAnim": "assets/awakening/1055-Jiuyuan-awaken.webm",
+    "awakenAnim": "assets/awakening/NTE_video_Awaken_구원.webm",
     "baseStats": [
       [
         "HP",
@@ -16940,7 +16940,7 @@
         }
       }
     },
-    "awakenAnim": "assets/awakening/1025-Hathor-awaken.webm",
+    "awakenAnim": "assets/awakening/NTE_video_Awaken_하토르.webm",
     "baseStats": [
       [
         "HP",
@@ -18816,7 +18816,7 @@
         }
       }
     },
-    "awakenAnim": "assets/awakening/1073-Chiz-awaken.webm",
+    "awakenAnim": "assets/awakening/NTE_video_Awaken_치즈.webm",
     "baseStats": [
       [
         "HP",
@@ -20856,7 +20856,7 @@
         }
       }
     },
-    "awakenAnim": "assets/awakening/1052-Hotori-awaken.webm",
+    "awakenAnim": "assets/awakening/NTE_video_Awaken_호토리.webm",
     "baseStats": [
       [
         "HP",
@@ -22492,7 +22492,7 @@
         }
       }
     },
-    "awakenAnim": "assets/awakening/1021-Edgar-awaken.webm",
+    "awakenAnim": "assets/awakening/NTE_video_Awaken_에드가.webm",
     "baseStats": [
       [
         "HP",
@@ -24207,7 +24207,7 @@
         }
       }
     },
-    "awakenAnim": "assets/awakening/1033-Adler-awaken.webm",
+    "awakenAnim": "assets/awakening/NTE_video_Awaken_아들러.webm",
     "baseStats": [
       [
         "HP",
@@ -26081,7 +26081,7 @@
         }
       }
     },
-    "awakenAnim": "assets/awakening/1019-Mint-awaken.webm",
+    "awakenAnim": "assets/awakening/NTE_video_Awaken_민트.webm",
     "baseStats": [
       [
         "HP",
@@ -27819,7 +27819,7 @@
         }
       }
     },
-    "awakenAnim": "assets/awakening/1008-Skia-awaken.webm",
+    "awakenAnim": "assets/awakening/NTE_video_Awaken_스키아.webm",
     "baseStats": [
       [
         "HP",
@@ -29526,7 +29526,7 @@
         }
       }
     },
-    "awakenAnim": "assets/awakening/1020-Haniel-awaken.webm",
+    "awakenAnim": "assets/awakening/NTE_video_Awaken_하니엘.webm",
     "baseStats": [
       [
         "HP",
@@ -31487,7 +31487,7 @@
         "calc": "ark-s"
       }
     },
-    "awakenAnim": "assets/awakening/1071-Chaos-awaken.webm",
+    "awakenAnim": "assets/awakening/NTE_video_Awaken_카오스.webm",
     "baseStats": [
       [
         "HP",
@@ -33726,7 +33726,7 @@
         "calc": "ark-s"
       }
     },
-    "awakenAnim": "assets/awakening/1076-Shinku-awaken.webm",
+    "awakenAnim": "assets/awakening/NTE_video_Awaken_신쿠.webm",
     "baseStats": [
       [
         "HP",
@@ -35946,7 +35946,7 @@
         "calc": "ark-s"
       }
     },
-    "awakenAnim": "assets/awakening/1075-Iroi-awaken.webm",
+    "awakenAnim": "assets/awakening/NTE_video_Awaken_일로이.webm",
     "baseStats": [
       [
         "HP",
@@ -38334,7 +38334,7 @@
         "calc": "ark-s"
       }
     },
-    "awakenAnim": "assets/awakening/1090-Elym-awaken.webm",
+    "awakenAnim": "assets/awakening/NTE_video_Awaken_엘림.webm",
     "baseStats": [
       [
         "HP",
@@ -40384,7 +40384,7 @@
         "calc": "ark-s"
       }
     },
-    "awakenAnim": "assets/awakening/1057-Akane-Rin-awaken.webm",
+    "awakenAnim": "assets/awakening/NTE_video_Awaken_아카네-린.webm",
     "baseStats": [
       [
         "HP",
@@ -42700,7 +42700,7 @@
         "calc": "ark-s"
       }
     },
-    "awakenAnim": "assets/awakening/1042-Raven-awaken.webm",
+    "awakenAnim": "assets/awakening/NTE_video_Awaken_레이븐.webm",
     "baseStats": [
       [
         "HP",
@@ -45017,7 +45017,7 @@
         "calc": "ark-s"
       }
     },
-    "awakenAnim": "assets/awakening/1036-Zankou-awaken.webm",
+    "awakenAnim": "assets/awakening/NTE_video_Awaken_잔홍.webm",
     "baseStats": [
       [
         "HP",
@@ -47158,7 +47158,7 @@
         "calc": "ark-s"
       }
     },
-    "awakenAnim": "assets/awakening/1072-Linko-awaken.webm",
+    "awakenAnim": "assets/awakening/NTE_video_Awaken_링코.webm",
     "baseStats": [
       [
         "HP",
@@ -48733,7 +48733,7 @@
         ]
       }
     },
-    "awakenAnim": "assets/awakening/1070-Umitsuki-awaken.webm",
+    "awakenAnim": "assets/awakening/NTE_video_Awaken_우미츠키.webm",
     "baseStats": [
       [
         "HP",
@@ -50044,7 +50044,7 @@
         }
       ]
     },
-    "awakenAnim": "assets/awakening/1078-Nitsa-awaken.webm",
+    "awakenAnim": "assets/awakening/NTE_video_Awaken_니샤.webm",
     "awakenEffects": [
       {
         "text": "전투 입장 시 니샤가 즉시 「확산적 사고」를 100P 획득한다. 「바이레일 스킬: 체크메이트」 발동 시 「응축된 감정」 1중첩마다 명중한 목표의 정신 저항이 4% 감소하고, 「정신 취약점」 발동 시에는 혼속성 저항이 4% 감소한다. (두 저항 감소 효과는 각각 25초 지속, 최대 3중첩)",
@@ -53948,7 +53948,7 @@
         "calc": "ark-s"
       }
     },
-    "awakenAnim": "assets/awakening/1074-Exe-awaken.webm",
+    "awakenAnim": "assets/awakening/NTE_video_Awaken_Exe.webm",
     "baseStats": [
       [
         "HP",
