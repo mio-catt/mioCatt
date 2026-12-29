@@ -115,15 +115,13 @@ test('아크 픽업: 특간마다 아크·주인이 있고, 도감의 전용 아
   assert.ok(n >= 21);
 });
 
-test('곧 시작하는 일정은 다음 구간(전반·후반)까지만 보여 준다', () => {
+test('곧 시작하는 일정은 고른 날짜에서 15일 뒤까지만 보여 준다', () => {
   const c = at('2026-12-29 12:00'); vm.runInContext(cut(cal, 'var CALVL', '  function calRender()'), c);
-  for (const [day, limit] of [
-    ['2026-09-30', '2026-11-11'], ['2026-10-20', '2026-11-11'],  // 1.4 전반 → 1.4 후반까지
-    ['2026-10-21', '2026-12-02'],                                // 1.4 후반 → 1.5 전반까지
-    ['2026-12-29', '2027-02-03'],                                // 1.6 전반 → 1.6 후반까지
-    ['2027-01-13', '2027-02-24'],                                // 1.6 후반 → 2.0 전반까지
-    ['2027-02-03', '9999-12-31'], ['2027-03-01', '9999-12-31'],  // 뒤에 일정이 없으면 끝까지
-  ]) assert.equal(c.calHorizon(day), limit, day);
+  for (const [day, end] of [['2026-12-29', '2027-01-13'], ['2026-09-30', '2026-10-15'], ['2027-02-14', '2027-03-01']]) assert.equal(c.calSoonEnd(day), end, day);
+  const soon = day => { const h = c.calAgenda(c.calAll(), day, day), i = h.indexOf('sc-upcoming'); return i < 0 ? [] : [...h.slice(i, h.indexOf('</aside>')).matchAll(/sc-count">([\d.]+)</g)].map(m => m[1]); };
+  Object.assign(c, { BN_CAL: {}, BN_CALS: {}, BN_CALP: {}, BN_CALH: {}, BN_CALB: {}, ARKI: {}, esc: String, iconSvg: () => '', faceThumb: x => x, cardThumb: (a, b) => b });
+  const list = soon('2026-12-29');
+  assert.ok(list.length && list.includes('01.13') && !list.includes('01.14'), list.join());
 });
 
 test('캘린더에서 그림을 빌려 쓰는 이벤트(BN_CALS)는 일정에 있고, 빌릴 그림도 있다', () => {

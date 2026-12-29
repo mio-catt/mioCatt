@@ -14,14 +14,9 @@
     });
     return version;
   }
-  // '곧 시작하는 일정'을 어디까지 보여 줄지: 고른 날짜가 든 구간(버전의 전반·후반)의 다음 구간이 끝나는 날. 예: 1.4 전반 → 1.4 후반까지, 1.6 후반 → 2.0 전반까지.
-  // 구간은 캐릭터 픽업이 바뀌는 날(1.4 전반 9/30, 후반 10/21 …)로 나눠요
-  function calHorizon(key) {
-    var cuts = CALVL.flatMap(function (v) { return CALD[v].ev.filter(function (x) { return x[0] === 'c'; }).map(function (x) { return cY(x[2]); }); });
-    cuts = Array.from(new Set(cuts)).sort();
-    var now = cuts.filter(function (d) { return d <= key; }).length - 1;
-    return cuts[now + 2] || '9999-12-31';
-  }
+  // '곧 시작하는 일정'에 보여 줄 마지막 시작일: 고른 날짜(고르지 않았으면 오늘)에서 CAL_SOON 일 뒤까지
+  var CAL_SOON = 15;
+  function calSoonEnd(key) { return new Date((calDay(key) + CAL_SOON) * 86400000).toISOString().slice(0, 10); }
   function calAll() {
     var list = [];
     CALVL.forEach(function (ver) {
@@ -106,7 +101,7 @@
     var active = rows.filter(function (x) {
       return (calFilter === 'all' || calKind(x) === calFilter) && (x.s === key || (x.s < key && key < x.e));
     }).sort(function (a, b) { return a.e.localeCompare(b.e); });
-    var limit = calHorizon(key), future = rows.filter(function (x) { return x.s > key && x.s < limit; }).sort(function (a, b) { return a.s.localeCompare(b.s); });
+    var limit = calSoonEnd(key), future = rows.filter(function (x) { return x.s > key && x.s <= limit; }).sort(function (a, b) { return a.s.localeCompare(b.s); });
     var week = '일월화수목금토';
     function dot(t) { return '<span class="sc-dot" data-t="' + t + '"></span>'; }
     var start = cY(CALD[CALVL[0]].period[0]).slice(0, 7);
