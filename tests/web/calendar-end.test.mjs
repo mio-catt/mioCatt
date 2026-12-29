@@ -89,7 +89,7 @@ test('버전 시작일은 한국 서버 기준이며, 이전 픽업과 새 픽�
 });
 
 test('캘린더 전용 그림(BN_CAL)과 자리(BN_CALP)는 일정에 있는 이벤트 이름과 같다', () => {
-  const c = at('2026-12-29 12:00'), names = new Set(Object.values(c.CALD).flatMap(d => Array.from(d.ev, x => x[1])));
+  const c = at('2026-12-29 12:00'), names = new Set(Object.entries(c.CALD).flatMap(([v, d]) => Array.from(d.ev).flatMap(x => [x[1], x[1] + '@' + v])));
   vm.runInContext(read('content/events/banner-focus.js'), c);
   const file = read('apps/web/src/shared/assets/calendar-images.js');
   const cal = Object.keys(JSON.parse(/var BN_CAL = (\{.*\});/.exec(file)[1]));
@@ -131,4 +131,12 @@ test('캘린더에서 그림을 빌려 쓰는 이벤트(BN_CALS)는 일정에 �
   vm.runInContext(read('content/events/banner-focus.js'), c);
   const img = read('apps/web/src/shared/assets/banner-event-images.js');
   for (const [n, from] of Object.entries(c.BN_CALS)) { assert.ok(names.has(n), n); assert.ok(img.includes(`"${from}": "data:image/`), from); }
+});
+
+test('시즌 선물은 1.0 부터 모든 1.x 버전에 있고, 버전마다 그림이 다르다', () => {
+  const c = at('2026-12-29 12:00'), one = (f, n) => JSON.parse(new RegExp('var ' + n + ' = (\\{.*\\});').exec(read(f))[1]);
+  const cal = one('apps/web/src/shared/assets/calendar-images.js', 'BN_CAL');
+  const vs = Object.keys(c.CALD).filter(v => v.startsWith('1.')), imgs = vs.map(v => cal['시즌 선물@' + v]);
+  for (const v of vs) assert.ok(c.CALD[v].ev.some(x => x[1] === '시즌 선물'), v);
+  assert.ok(imgs.every(Boolean)); assert.equal(new Set(imgs).size, vs.length);
 });

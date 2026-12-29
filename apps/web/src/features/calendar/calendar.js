@@ -39,15 +39,17 @@
     });
     return list;
   }
+  function calKey(x) { return BN_CAL[x.n + '@' + x.v] ? x.n + '@' + x.v : x.n; } // 버전마다 그림이 다른 이벤트(시즌 선물)는 '이름@버전'
   function calArt(x, thumb) {
-    if (BN_CAL[x.n] && !(x.who && thumb)) return BN_CAL[x.n];
+    var own = BN_CAL[calKey(x)];
+    if (own && !(x.who && thumb)) return own;
     if (x.arc) return ARKI[x.arc[0]] || '';
     if (!x.who) return BN_EVT[x.t === 'p' ? '궤도 너머' : BN_CALS[x.n] || x.n] || '';
     var src = x.ch && (x.ch.listImage || x.ch.image);
     if (!/^(\/_blob\/|assets\/|data:image\/)/.test(src || '')) return '';
     return (thumb ? faceThumb(src) : cardThumb(x.ch, src)) || src;
   }
-  function calPos(x) { return x.n in BN_CALP ? ' style="object-position:' + BN_CALP[x.n] + '% 50%"' : ''; }
+  function calPos(x) { var k = calKey(x); return k in BN_CALP ? ' style="object-position:' + BN_CALP[k] + '% 50%"' : ''; }
   function calKind(x) { return x.t === 'w' ? 'c' : x.t; } // 아크 픽업은 '픽업' 단추·점에 같이 묶어요
   function calStatus(x) {
     var t = bnToday(), a = calDay(x.s), b = calDay(x.e);
@@ -79,7 +81,7 @@
   }
   function calDetail(x) {
     var dialog = $('sc-dialog'), src = calArt(x, false), own = x.arc ? bnFind('(' + x.arc[1] + ')') : null;
-    var art = src ? '<img class="' + (BN_CAL[x.n] ? 'sc-whole' : x.who ? 'sc-facepic' : '') + '" src="' + esc(src) + '" alt="">' :
+    var art = src ? '<img class="' + (BN_CAL[calKey(x)] ? 'sc-whole' : x.who ? 'sc-facepic' : '') + '" src="' + esc(src) + '" alt="">' :
       x.ch ? '<div class="sc-emblem">' + iconSvg(x.ch.element) + '</div>' : '';
     dialog.innerHTML = '<div class="sc-dhead"><h3 id="sc-dialog-title">' + esc(x.n) + '</h3>' +
       '<button type="button" data-cclose aria-label="닫기">×</button></div>' +
