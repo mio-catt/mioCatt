@@ -9388,7 +9388,7 @@ function statIcHtml(label) {
     return '<div class="sc-two"><aside><div class="sc-card"><div class="sc-mhead"><button type="button" data-cal="-1" aria-label="이전 달"' +
       (key.slice(0, 7) <= start ? ' disabled' : '') + '>‹</button><h3>' + y + '년 ' + (m + 1) + '월</h3>' +
       '<button type="button" data-cal="1" aria-label="다음 달"' + (key.slice(0, 7) >= end ? ' disabled' : '') + '>›</button></div>' +
-      '<div class="sc-mini">' + grid + '</div><p class="sc-periodtag">날짜 아래 점은 일정 시작일을 표시해요.</p></div>' +
+      '<div class="sc-mini">' + grid + '</div></div>' +
       (future.length ? '<div class="sc-card sc-upcoming"><h3 class="sc-sub">곧 시작하는 일정 <small>' + future.length + '개</small></h3>' +
       '<div class="sc-agenda">' + future.map(function (x) { return calEntry(x, key, true); }).join('') + '</div></div>' : '') +
       '</aside><div class="sc-card"><div class="sc-dayhead"><h3 aria-live="polite">' + (m + 1) + '월 ' + selected.getUTCDate() + '일 ' +
