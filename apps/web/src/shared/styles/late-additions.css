@@ -100,4 +100,6 @@
 .bn-evbg { --fx: .5; --w: .78; --k: 1; --xt: var(--xtm, .66); left: max(calc((var(--xt) - var(--fx) * var(--w) * var(--k)) * 100%), calc((1 - var(--w) * var(--k)) * 100%)); right: auto; width: calc(var(--w) * var(--k) * 100%); object-fit: cover; }
 @media (min-width: 768px) { .bn-evbg { --k: .62; --xt: .72; } }
 @media (min-width: 768px) { .bn-evbg { --xtm: .72; } }
+.bn-evbg.bn-evw { left: auto; right: 0; width: auto; max-width: none; -webkit-mask-image: none; mask-image: none; }
+@media (max-width: 767px) { .bn-evbg { filter: brightness(var(--dm, 1)); } .bn-evbg.bn-evw { right: -5%; } }
 
