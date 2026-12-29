@@ -95,4 +95,5 @@ test('캘린더 전용 그림(BN_CAL)과 자리(BN_CALP)는 일정에 있는 이
   const cal = Object.keys(JSON.parse(/var BN_CAL = (\{.*\});/.exec(file)[1]));
   assert.deepEqual(cal.filter(n => !names.has(n)), []);
   assert.deepEqual(Object.keys(c.BN_CALP).filter(n => !cal.includes(n)), []);
+  assert.deepEqual(Object.keys(c.BN_CALF).filter(n => !cal.includes(n)), []);
 });

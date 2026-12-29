@@ -219,3 +219,6 @@
  .sc-timeline .sc-tools button{font-size:12px;padding:7px}
  .sc-timeline .sc-filters button{padding:7px 4px;font-size:11px;gap:4px}
 }
+/* 공식 픽업 그림(BN_CAL)을 쓰는 카드: 그림 왼쪽의 로고는 가리고 캐릭터 쪽만 보여 줘요. 보일 자리는 BN_CALF */
+.sc-two .sc-hero.sc-key img{left:69%;right:auto;top:50%;width:auto;max-width:none;height:205%;aspect-ratio:16/9;transform:translate(var(--fx),var(--fy));mask-image:linear-gradient(90deg,transparent 43%,#000 55%)}
+.sc-hero.sc-key:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--base,#20243d) 8%,transparent 62%)}

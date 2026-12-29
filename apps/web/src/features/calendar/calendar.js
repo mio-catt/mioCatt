@@ -30,7 +30,8 @@
     return list;
   }
   function calArt(x, thumb) {
-    if (!x.who) return BN_CAL[x.n] || BN_EVT[x.t === 'p' ? '궤도 너머' : x.n] || '';
+    if (BN_CAL[x.n] && !(x.who && thumb)) return BN_CAL[x.n];
+    if (!x.who) return BN_EVT[x.t === 'p' ? '궤도 너머' : x.n] || '';
     var src = x.ch && (x.ch.listImage || x.ch.image);
     if (!/^(\/_blob\/|assets\/|data:image\/)/.test(src || '')) return '';
     return (thumb ? faceThumb(src) : cardThumb(x.ch, src)) || src;
@@ -56,14 +57,15 @@
   }
   function calPickup(x) {
     var art = calArt(x, false), el = x.ch && x.ch.element;
-    var image = art ? '<img alt="" src="' + esc(art) + '">' : iconSvg(el);
-    return '<button type="button" class="sc-hero' + (art ? '' : ' sc-phase') + '" data-cevent="' + x.id + '" data-element="' + esc(el || '') + '">' +
+    var at = BN_CAL[x.n] && (BN_CALF[x.n] || [62, 27]);
+    var image = art ? '<img alt=""' + (at ? ' style="--fx:-' + at[0] + '%;--fy:-' + at[1] + '%"' : '') + ' src="' + esc(art) + '">' : iconSvg(el);
+    return '<button type="button" class="sc-hero' + (at ? ' sc-key' : art ? '' : ' sc-phase') + '" data-cevent="' + x.id + '" data-element="' + esc(el || '') + '">' +
       image + '<em>PICK UP</em><b>' + esc(x.who || x.title) + '</b><small>' + esc(x.title) + '</small>' +
       '<span class="sc-badge">' + (x.note ? esc(x.note) + ' · ' + calSpan(x) : calStatus(x)) + '</span></button>';
   }
   function calDetail(x) {
     var dialog = $('sc-dialog'), src = calArt(x, false);
-    var art = src ? '<img class="' + (x.ch ? 'sc-facepic' : BN_CAL[x.n] ? 'sc-whole' : '') + '" src="' + esc(src) + '" alt="">' :
+    var art = src ? '<img class="' + (BN_CAL[x.n] ? 'sc-whole' : x.ch ? 'sc-facepic' : '') + '" src="' + esc(src) + '" alt="">' :
       x.ch ? '<div class="sc-emblem">' + iconSvg(x.ch.element) + '</div>' : '';
     dialog.innerHTML = '<div class="sc-dhead"><h3 id="sc-dialog-title">' + esc(x.n) + '</h3>' +
       '<button type="button" data-cclose aria-label="닫기">×</button></div>' +
