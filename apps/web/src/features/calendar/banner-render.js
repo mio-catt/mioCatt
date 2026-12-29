@@ -17,18 +17,18 @@
     var ver = Object.keys(CALD).sort();
     ver.forEach(function (v) {
       CALD[v].ev.forEach(function (x) {
-        var st = x[2], en = x[3]; if (calEnded(en, x[0], x[1]) || bnD(st) > t + 21) return;
+        var st = x[2], en = x[3], note = (CALD[v].estimates || {})[x[1]]; if (calEnded(en, x[0], x[1]) || bnD(st) > t + 21) return;
         // 신규/복각은 '그 캐릭터가 처음 나온 버전(ch.version)이 이 일정의 버전(v)과 같은지'로 가려요(일로이 1.2 → 1.6 일정은 복각). 지금 기간 기준(isRerun)으로 가리면 아직 시작 안 한 일정이 전부 신규로 나와요.
-        if (x[0] === 'c') { var ch = bnFind(x[1]), rr = ch ? String(ch.version || '').trim() !== v : false; out.push({ k: 0, tag: rr ? '복각 캐릭터' : '신규 캐릭터', title: x[1].replace(/\s*\(.*$/, ''), sub: (ch ? ch.name : x[1].replace(/\s*\(.*$/, '')) + ' 픽업 · ' + v + ' 버전', when: bnWhen(st, en, t), href: ch ? charHash(ch) : rtHash('calendar'), art: ch, bg: ch && BN_BG[ch.name] && BN_BG[ch.name].src ? BN_BG[ch.name] : null });
+        if (x[0] === 'c') { var ch = bnFind(x[1]), rr = ch ? String(ch.version || '').trim() !== v : false; out.push({ k: 0, tag: note || (rr ? '복각 캐릭터' : '신규 캐릭터'), title: x[1].replace(/\s*\(.*$/, ''), sub: (ch ? ch.name : x[1].replace(/\s*\(.*$/, '')) + ' 픽업 · ' + v + ' 버전', when: bnWhen(st, en, t), href: ch ? charHash(ch) : rtHash('calendar'), art: ch, bg: ch && BN_BG[ch.name] && BN_BG[ch.name].src ? BN_BG[ch.name] : null });
           // 전용 아크 특간 배너(별도): 캐릭터 전용 아크 아이콘을 크게
           if (ch && BN_BG[ch.name] && BN_BG[ch.name].arc) {
             var own = ((ch.arkInfo && ch.arkInfo.items) || []).filter(function (a) { return a.own; })[0], ico = own ? (BN_ARK[own.name] || ARKI[own.name] || BN_ARK_NONE) : '';
             if (ico) out.push({ k: 0, tag: '전용 아크', title: BN_BG[ch.name].arc, sub: ch.name + ' 전용 아크 「' + own.name + '」 · ' + v + ' 버전', when: bnWhen(st, en, t), href: charHash(ch), arkIcon: ico, theme: BN_BG[ch.name].theme || '' });
           } }
-        // 궤도 너머(p)는 고리가 바뀌는 시각(시작일·종료일 한국 시간 오전 6시)이 같아서, 앞 고리가 내려가는 순간 다음 고리로 이어져요. 그림은 고리마다 같은 것을 써요
+        // 궤도 너머(p)는 고리가 바뀌는 시각(시작일·종료일 한국 시간 오전 5시)이 같아서, 앞 고리가 내려가는 순간 다음 고리로 이어져요. 그림은 고리마다 같은 것을 써요
         else if (x[0] === 'e' ? bnD(st) <= t : x[0] === 'p' && calEnded(st, 'p')) {
           var left = bnD(en) - t, hot = left <= 5, rail = x[0] === 'p', key = rail ? '궤도 너머' : x[1];
-          out.push({ k: hot ? 0.5 : 2, hot: hot, left: left, evBg: BN_EVT[key] || '', evKey: key, tag: hot ? '이벤트 종료 임박' : '진행 중 이벤트', title: rail ? key + ' - ' + x[1] : x[1], sub: rail ? '상시 이벤트' : v + ' 버전 이벤트', when: bnWhen(st, en, t), href: rtHash('calendar') });
+          out.push({ k: hot ? 0.5 : 2, hot: hot, left: left, evBg: BN_EVT[key] || '', evKey: key, tag: hot ? '이벤트 종료 임박' : '진행 중 이벤트', title: rail ? key + ' - ' + x[1] : x[1], calTarget: new Date(t * 86400000).toISOString().slice(0, 10), sub: rail ? '상시 이벤트' : v + ' 버전 이벤트', when: bnWhen(st, en, t), href: rtHash('calendar') });
         }
       });
     });
@@ -36,7 +36,7 @@
     // 없으면(일정이 있는 마지막 버전이 이미 시작했으면) 그 버전 종료일 기준 '다음 버전 업데이트 예정' — 2.0 같은 다음 번호는 일정 자료가 생기기 전에는 적지 않아요.
     var last = ver[ver.length - 1], D = CALD[last], end = D && D.servers && D.servers.length ? D.servers[D.servers.length - 1].end : (D ? D.period[1] : '');
     var upc = ver.filter(function (v) { var P = CALD[v].period; return P && P[0] && bnD(P[0]) > t; })[0], upAt = upc ? CALD[upc].period[0] : end;
-    if (upAt && bnD(upAt) >= t) out.push({ k: 1, tag: '업데이트 일정', title: (upc || '다음') + ' 버전 업데이트 예정', sub: (upc ? upc + ' 버전 시작일' : last + ' 버전 종료일') + ' 기준 · 일정은 공지에 따라 달라질 수 있어요', when: '<b>' + upAt.replace('/', '.') + '</b>' + (bnD(upAt) > t ? ' · <b>D-' + (bnD(upAt) - t) + '</b>' : ' · <b>오늘</b>'), href: rtHash('calendar') });
+    if (upAt && bnD(upAt) >= t) out.push({ k: 1, calTarget: cY(upAt), tag: (!upc && D.estimatedEnd ? '예상 일정' : '업데이트 일정'), title: (upc || '다음') + ' 버전 업데이트 예정', sub: (upc ? upc + ' 버전 시작일' : last + ' 버전 종료일') + ' 기준 · 일정은 공지에 따라 달라질 수 있어요', when: '<b>' + upAt.replace('/', '.') + '</b>' + (bnD(upAt) > t ? ' · <b>D-' + (bnD(upAt) - t) + '</b>' : ' · <b>오늘</b>'), href: rtHash('calendar') });
     out.sort(function (a, b) { return a.k - b.k || (a.hot ? a.left - b.left : 0); });
     return out;   // 개수를 자르지 않아요: 이벤트가 많은 날 뒤쪽 배너가 조용히 빠지던 문제가 있었어요
   }
@@ -163,7 +163,7 @@
     bx.innerHTML = '<div class="bn-track" tabindex="0" aria-live="off">' + items.map(function (x, i) {
       var art = x.bg ? '<img class="bn-char bn-art2" decoding="async" src="' + esc(x.bg.src) + '" alt="" style="object-position:' + esc(x.bg.pos) + '">' : x.art ? (function () { var src = x.art.listImage || x.art.image; return /^(\/_blob\/|assets\/|data:image\/)/.test(src || '') ? '<img class="bn-char" decoding="async" src="' + esc(src) + '" alt="">' : ''; })() : '';
       var evImg = x.evBg ? '<img class="bn-char bn-evbg" decoding="async" src="' + esc(x.evBg) + '" alt="" style="' + (BN_EVP[x.evKey] ? '--fx:' + BN_EVP[x.evKey].fx + ';--w:' + BN_EVP[x.evKey].w + (BN_EVP[x.evKey].xm ? ';--xtm:' + BN_EVP[x.evKey].xm : '') + ';object-position:50% ' + Math.round(BN_EVP[x.evKey].fy * 100) + '%' : '') + '">' : '', ext = /^https:\/\//.test(x.href), arkImg = x.arkIcon ? '<span class="bn-arkw" aria-hidden="true"><img class="bn-ark" src="' + esc(x.arkIcon) + '" alt="" decoding="async"></span>' : '';
-      return '<a class="bn-slide bn-t' + (x.hot ? 'h' : (x.k < 0 ? 3 : x.k)) + (x.hot ? ' bn-hot' : '') + (x.hero ? ' bn-hero' + (x.ph && x.ph !== 'pre' ? ' bn-ph-' + x.ph : '') : '') + (x.bg ? ' bn-bgart' : '') + (x.arkIcon ? ' bn-arkb ' + esc(x.theme || '') : '') + (x.evBg ? ' bn-evb' : '') + '" href="' + esc(x.href) + '"' + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '><span class="bn-txt"><span class="bn-tag">' + (x.hot ? '<i class="bn-bolt" aria-hidden="true">!</i>' : '') + esc(x.tag) + '</span><h3 class="bn-title">' + esc(x.title) + '</h3><p class="bn-sub">' + bnSubHtml(x) + '</p></span>' + art + evImg + arkImg + (x.hero ? bnChip(x) : '') + (x.cta ? '<span class="bn-cta"><svg class="bn-yt" viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><rect width="28" height="20" rx="6"></rect><path d="M11.3 5.6v8.8L19 10z"></path></svg><span>' + esc(x.cta) + '</span></span>' : '') + (x.hero ? '<img class="bn-bg" src="' + esc(x.img) + '" alt="" decoding="async">' : '') + '</a>';
+      return '<a class="bn-slide bn-t' + (x.hot ? 'h' : (x.k < 0 ? 3 : x.k)) + (x.hot ? ' bn-hot' : '') + (x.hero ? ' bn-hero' + (x.ph && x.ph !== 'pre' ? ' bn-ph-' + x.ph : '') : '') + (x.bg ? ' bn-bgart' : '') + (x.arkIcon ? ' bn-arkb ' + esc(x.theme || '') : '') + (x.evBg ? ' bn-evb' : '') + '" href="' + esc(x.href) + '"' + (x.calTarget ? ' data-cal-target="' + x.calTarget + '"' : '') + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '><span class="bn-txt"><span class="bn-tag">' + (x.hot ? '<i class="bn-bolt" aria-hidden="true">!</i>' : '') + esc(x.tag) + '</span><h3 class="bn-title">' + esc(x.title) + '</h3><p class="bn-sub">' + bnSubHtml(x) + '</p></span>' + art + evImg + arkImg + (x.hero ? bnChip(x) : '') + (x.cta ? '<span class="bn-cta"><svg class="bn-yt" viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><rect width="28" height="20" rx="6"></rect><path d="M11.3 5.6v8.8L19 10z"></path></svg><span>' + esc(x.cta) + '</span></span>' : '') + (x.hero ? '<img class="bn-bg" src="' + esc(x.img) + '" alt="" decoding="async">' : '') + '</a>';
     }).join('') + '</div>' + (multi ? '<button type="button" class="bn-arrow l" aria-label="이전 배너">‹</button><button type="button" class="bn-arrow r" aria-label="다음 배너">›</button><div class="bn-ctl' + (items.length > 14 ? ' many' : '') + '">' + items.map(function (x, i) { return '<button type="button" class="bn-dot" aria-label="' + (i + 1) + '번 배너: ' + esc(x.title) + '"></button>'; }).join('') + '</div><button type="button" class="bn-pause" aria-pressed="' + (bnUserPause ? 'true' : 'false') + '" aria-label="' + (bnUserPause ? '배너 자동 넘김 다시 시작' : '배너 자동 넘김 일시 정지') + '"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path class="bn-ic-pause" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/><path class="bn-ic-play" d="M8 5l11 7-11 7z"/></svg></button><div class="bn-prog"><i></i></div>' : '');
     var trk = bx.querySelector('.bn-track');
     if (multi && trk) {
@@ -218,7 +218,20 @@
   try { bnRender(); } catch (e) {}
   (function () {
     var key = function () { return bnToday() + '|' + calPhaseDay(); }, day = key();   // 하루가 바뀔 때와 픽업이 끝나는 시각에 목록까지 다시 그려요
-    setInterval(function () { var d = key(); if (d !== day) { day = d; if (typeof render === 'function' && store.length) { try { render(); return; } catch (e) {} } } bnRender(); }, 60000);
-    document.addEventListener('visibilitychange', function () { if (!document.hidden) { var d = key(); if (d !== day) { day = d; try { render(); return; } catch (e) {} } bnRender(); } });
+    function refresh() {
+      var d = key();
+      if (d !== day) {
+        day = d;
+        if (typeof render === 'function' && store.length) render();
+        else { bnRender(); if (window.__pickup) window.__pickup(); }
+        if (!$('calendar-view').hidden) calRender();
+      } else bnRender();
+    }
+    function scheduleReset() {
+      var delay = (bnToday() + 1) * 86400000 + 5 * 3600000 - bnWall();
+      setTimeout(function () { refresh(); scheduleReset(); }, Math.max(1000, delay));
+    }
+    scheduleReset();
+    setInterval(refresh, 60000);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) refresh(); });
   })();
-

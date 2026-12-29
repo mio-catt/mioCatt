@@ -18,39 +18,48 @@ function at(time) {
 }
 const pickups = t => Array.from(at(t).pickupItems(9), x => x.name.trim());
 
-test('버전 이벤트와 픽업은 종료일 오전 6시 59분까지 진행 중', () => {
-  for (const [t, n] of [['c', '다양체 이론 (니샤)'], ['e', '다음을 기약하며'], ['e', '과거의 잔상']]) {
-    assert.equal(at('2027-01-13 05:00').calEnded('2027-01-13', t, n), false);
-    assert.equal(at('2027-01-13 06:59').calEnded('2027-01-13', t, n), false);
-    assert.equal(at('2027-01-13 07:00').calEnded('2027-01-13', t, n), true);
+
+test('한국 시간 오전 5시에 픽업·이벤트·주간 일정이 함께 바뀐다', () => {
+  for (const [kind, name] of [['c','다양체 이론 (니샤)'],['e','다음을 기약하며'],['e','활력제 충전'],['p','침묵의 고리']]) {
+    assert.equal(at('2027-01-13 04:59').calEnded('2027-01-13',kind,name),false);
+    assert.equal(at('2027-01-13 05:00').calEnded('2027-01-13',kind,name),true);
   }
+  assert.deepEqual(pickups('2027-01-13 04:59').slice(0,2), ['니샤','일로이']);
+  assert.deepEqual(pickups('2027-01-13 05:00').slice(0,2), ['앨리','잔홍']);
 });
 
-test('주간 이벤트와 궤도 너머는 서버 시간 04:59 = 한국 시간 오전 5시 59분까지', () => {
-  for (const [t, n] of [['e', '활력제 충전'], ['e', '픽셀 대방출'], ['p', '침묵의 고리']]) {
-    assert.equal(at('2027-01-11 05:59').calEnded('2027-01-11', t, n), false);
-    assert.equal(at('2027-01-11 06:00').calEnded('2027-01-11', t, n), true);
+test('2.0 전후반 경계에서 홈페이지 픽업, 배너, 신규 표시가 일치한다', () => {
+  for (const [time, active, gone] of [
+    ['2027-02-03 04:59','앨리','니샤'],['2027-02-03 05:00','네모','앨리'],
+    ['2027-02-24 04:59','네모','앨리'],['2027-02-24 05:00','도요','네모'],
+    ['2027-03-17 04:59','도요','네모']
+  ]) {
+    const c=at(time);
+    c.store=[{name:active,version:active==='앨리'?'1.6':'2.0'}];
+    c.bnFind=name=>name.endsWith('('+active+')')?c.store[0]:null;
+    c.charHash=ch=>'#'+ch.name;
+    assert.equal(c.pickupItems(4)[0].name,active);
+    assert.ok(c.bnItems().some(item=>item.href==='#'+active));
+    assert.ok(!pickups(time).includes(gone));
+    assert.equal(c.isNewChar(c.store[0]),true);
   }
-});
-
-test('마지막 날 픽업 패널은 끝나는 시각까지 남고 「오늘 종료」로 보인다', () => {
-  assert.ok(pickups('2027-01-13 06:59').includes('니샤'));
-  assert.match(Array.from(at('2027-01-13 06:00').pickupItems(9)).find(x => x.name === '니샤').when, /오늘 종료/);
-  assert.deepEqual(pickups('2027-01-13 07:00'), ['앨리', '잔홍']);
+  const end=at('2027-03-17 05:00');
+  assert.equal(end.pickupItems(4).length,0);
+  assert.equal(end.isNewChar({name:'도요',version:'2.0'}),false);
 });
 
 test('New!·Comeback! 표시는 앞 픽업이 끝나는 시각에 후반으로 넘어간다', () => {
   const nisha = { name: '니샤', version: '1.6' }, ally = { name: '앨리', version: '1.6' };
-  let c = at('2027-01-13 06:59'); assert.equal(c.isNewChar(nisha), true); assert.equal(c.isNewChar(ally), false);
-  c = at('2027-01-13 07:00'); assert.equal(c.isNewChar(nisha), false); assert.equal(c.isNewChar(ally), true);
-  assert.equal(at('2026-12-23 07:00').isNewChar(nisha), true);
+  let c = at('2027-01-13 04:59'); assert.equal(c.isNewChar(nisha), true); assert.equal(c.isNewChar(ally), false);
+  c = at('2027-01-13 05:00'); assert.equal(c.isNewChar(nisha), false); assert.equal(c.isNewChar(ally), true);
+  assert.equal(at('2026-12-23 05:00').isNewChar(nisha), true);
 });
 
 test('궤도 너머 배너는 고리가 바뀌는 시각에 다음 고리로 이어지고, 두 개가 겹치거나 비지 않는다', () => {
   const rails = t => Array.from(at(t).bnItems()).filter(x => x.evKey === '궤도 너머').map(x => x.title);
   for (const [t, name] of [
-    ['2026-12-29 01:20', '마음의 고리'], ['2026-12-31 05:30', '마음의 고리'], ['2026-12-31 05:59', '마음의 고리'],
-    ['2026-12-31 06:00', '침묵의 고리'], ['2027-01-14 05:59', '침묵의 고리'], ['2027-01-14 06:00', '봄의 고리'], ['2027-01-28 06:00', '임계의 고리'],
+    ['2026-12-29 01:20', '마음의 고리'], ['2026-12-31 04:30', '마음의 고리'], ['2026-12-31 04:59', '마음의 고리'],
+    ['2026-12-31 05:00', '침묵의 고리'], ['2027-01-14 04:59', '침묵의 고리'], ['2027-01-14 05:00', '봄의 고리'], ['2027-01-28 05:00', '임계의 고리'],
   ]) assert.deepEqual(rails(t), ['궤도 너머 - ' + name], t);
 });
 
@@ -62,4 +71,19 @@ test('진행 중인 이벤트는 많아도 배너에서 빠지지 않는다', ()
       assert.ok(titles.has(name), day + ': ' + name);
     }
   }
+});
+
+test('버전 시작일은 한국 서버 기준이며, 이전 픽업과 새 픽업이 겹치지 않는다', () => {
+  const c=at('2026-12-29 12:00');
+  vm.runInContext(cut(cal, 'var CALVL', '  function calRender()'), c);
+  for (const [i,v] of Array.from(c.CALVL).entries()) {
+    const day=c.calStart(v);
+    assert.equal(c.calVersion(day),v);
+    if(i) assert.equal(c.calVersion(new Date(Date.parse(day)-86400000).toISOString().slice(0,10)),c.CALVL[i-1]);
+  }
+  assert.equal(c.calStart('1.5'),'2026-11-11');
+  assert.equal(c.calStart('1.6'),'2026-12-23');
+  assert.equal(c.calStart('2.0'),'2027-02-03');
+  assert.ok(c.bnItems().some(b=>b.calTarget==='2027-02-03' && b.href==='#calendar'));
+  assert.ok(c.bnItems().some(b=>b.calTarget==='2026-12-29' && b.evKey==='궤도 너머'));
 });

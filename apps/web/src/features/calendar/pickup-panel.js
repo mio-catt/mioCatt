@@ -9,7 +9,7 @@
         if (calEnded(en, x[0], x[1])) return; // 이미 끝난 픽업은 빼요
         var ch = typeof bnFind === 'function' ? bnFind(x[1]) : null;
         var m = /\(([^)]+)\)\s*$/.exec(x[1]);
-        out.push({ ver: v, startDay: bnD(st), title: x[1].replace(/\s*\(.*$/, ''), name: ch ? ch.name : (m ? m[1] : x[1]), ch: ch, when: bnWhen(st, en, t) });
+        out.push({ ver: v, note: (CALD[v].estimates || {})[x[1]], startDay: bnD(st), title: x[1].replace(/\s*\(.*$/, ''), name: ch ? ch.name : (m ? m[1] : x[1]), ch: ch, when: bnWhen(st, en, t) });
       });
     });
     out.sort(function (a, b) { return a.startDay - b.startDay; });
@@ -20,10 +20,10 @@
     var src = c ? (c.listImage || c.image) : '', ok = /^(\/_blob\/|assets\/|data:image\/)/.test(src || '');
     // 얼굴 부분만 자른 작은 그림이 있으면 그걸로(characters/list.js 의 faceThumb, 파티 편성 아바타와 같은 자료)
     var face = ok && typeof faceThumb === 'function' ? faceThumb(src) : '', img = face || (ok ? src : '');
-    var art = '<span class="pu-art"' + (face ? ' data-face="' + esc(it.name) + '"' : '') + (tone ? ' style="--tone:' + esc(tone) + '"' : '') + '>' + (img ? '<img loading="lazy" decoding="async" src="' + esc(img) + '" alt="">' : '') + '</span>';
+    var art = '<span class="pu-art"' + (face ? ' data-face="' + esc(it.name) + '"' : '') + (tone ? ' style="--tone:' + esc(tone) + '"' : '') + '>' + (img ? '<img loading="lazy" decoding="async" src="' + esc(img) + '" alt="">' : el ? iconSvg(el) : '') + '</span>';
     var href = it.ch ? charHash(it.ch) : rtHash('calendar');
     return '<a class="pu-row" href="' + esc(href) + '">' + art +
-      '<span class="pu-txt"><b class="pu-title">' + esc(it.title) + '</b><span class="pu-name">' + esc(it.name) + '</span></span>' +
+      '<span class="pu-txt"><b class="pu-title">' + esc(it.title) + '</b><span class="pu-name">' + esc(it.name) + (it.note ? ' · ' + esc(it.note) : '') + '</span></span>' +
       '<span class="pu-when">' + it.when.replace(/\s*·\s*(?=<b>)/, '') + '</span></a>';
   }
   function renderPickup() {

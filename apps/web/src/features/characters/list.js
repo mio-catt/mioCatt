@@ -50,7 +50,7 @@
     CUR_PHASE = starts.length ? idx + 1 : 0;
     ev.forEach(function (x) {
       var m = /\(([^)]+)\)\s*$/.exec(x[1]); if (!m) return;
-      ALLC[m[1]] = 1; if (calDay(cY(x[2])) === cur) PHASE[m[1]] = 1;
+      ALLC[m[1]] = 1; if (calDay(cY(x[2])) === cur && cur <= d && d < calDay(cY(x[3]))) PHASE[m[1]] = 1;
     });
   }
   function isNewChar(c) { curSync(); return !!CUR_VER && String(c.version || '').trim() === CUR_VER && (!!PHASE[c.name] || !ALLC[c.name]); }

@@ -1,82 +1,265 @@
-  var calVer = '1.6', calMonth = null;
+  var calVer = '';
   function cY(md) { var s = String(md); if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s; var a = s.split('/'), m = +a[0], d = +a[1]; return '2026-' + (m < 10 ? '0' : '') + m + '-' + (d < 10 ? '0' : '') + d; }
   function calKey(y, m, d) { return y + '-' + (m < 9 ? '0' : '') + (m + 1) + '-' + (d < 10 ? '0' : '') + d; }
   function calLabel(k) { return k.slice(5, 7) + '.' + k.slice(8, 10); }
   function calDay(k) { return Math.round(Date.UTC(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8, 10)) / 86400000); }
-  var CALVL = ['1.0', '1.1', '1.2', '1.3', '1.4', '1.5', '1.6', '2.0'];
-  // 버전 경계 칸: 종료일이면 "버전 종료" + 다음 버전 "업데이트 시작"(2줄), 시작일이면 "버전 업데이트 시작"(이전 버전 종료일과 같으면 2줄)
-  function calBound(k, st, en, ver) {
-    var i = CALVL.indexOf(ver), prev = i > 0 ? CALVL[i - 1] : '', next = i >= 0 && i < CALVL.length - 1 ? CALVL[i + 1] : '', L = [];
-    var pd = prev && CALD[prev] ? cY(CALD[prev].period[1]) : '';
-    if (k === st && pd === k) L.push(prev + ' 버전 종료');
-    if (k === st) L.push(ver + ' 버전 업데이트 시작');
-    if (k === en) { L.push(ver + ' 버전 종료'); if (next) L.push(next + ' 버전 업데이트 시작'); }
-    return L;
+  var CALVL = CALV.flatMap(function (g) { return g[1]; }).filter(function (v) { return CALD[v]; });
+  var CAL_DONE = "#7b8294";
+  // The selected day is a Korean game date. Event end dates denote the 05:00 reset.
+  function calToday() { return new Date(bnToday() * 86400000).toISOString().slice(0, 10); }
+  function calVersion(key) {
+    var version = CALVL[0];
+    CALVL.forEach(function (v) {
+      if (calStart(v) <= key) version = v;
+    });
+    return version;
   }
-  var CAL_DONE = '#7b8294'; // 종료된 일정의 회색(칩·막대의 --c 로 쓰임)
-  // 오늘 = 게임 일자(한국 시간 오전 5시에 바뀜). 달력의 '오늘' 칸과 처음 여는 달에만 쓰고, 일정이 끝났는지는 calEnded(banner-today.js)로 봐요.
-  function calToday() { var t = new Date(Date.now() + CALTZ.slice(3) * 3600000 - 5 * 3600000), m = t.getUTCMonth() + 1, d = t.getUTCDate(); return t.getUTCFullYear() + '-' + (m < 10 ? '0' : '') + m + '-' + (d < 10 ? '0' : '') + d; }
+  function calAll() {
+    var list = [];
+    CALVL.forEach(function (ver) {
+      var d = CALD[ver];
+      if (!d) return;
+      d.ev.forEach(function (row) {
+        var name = row[1], s = cY(row[2]), e = cY(row[3]), pickup = row[0] === 'c';
+        var ch = pickup ? bnFind(name) : null, match = pickup && /\(([^)]+)\)\s*$/.exec(name);
+        var who = ch ? ch.name : (match ? match[1] : '');
+        list.push({ id: list.length, v: ver, t: row[0], n: name, s: s, e: e, ch: ch, who: who,
+          note: (d.estimates || {})[name] || '', title: who ? name.replace(/\s*\([^()]+\)\s*$/, '') : name });
+      });
+    });
+    return list;
+  }
+  function calArt(x, thumb) {
+    if (!x.who) return BN_EVT[x.t === 'p' ? '궤도 너머' : x.n] || '';
+    var src = x.ch && (x.ch.listImage || x.ch.image);
+    if (!/^(\/_blob\/|assets\/|data:image\/)/.test(src || '')) return '';
+    return (thumb ? faceThumb(src) : cardThumb(x.ch, src)) || src;
+  }
+  function calStatus(x) {
+    var t = bnToday(), a = calDay(x.s), b = calDay(x.e);
+    if (t < a) return calLabel(x.s) + ' 시작';
+    if (a === b && a === t) return '오늘';
+    return b <= t ? '종료' : 'D-' + (b - t);
+  }
+  function calSpan(x) { return calLabel(x.s) + (x.e === x.s ? '' : ' – ' + calLabel(x.e)); }
+  function calEntry(x, key, future) {
+    var art = calArt(x, true), img = art ? '<img loading="lazy" alt="" src="' + esc(art) + '">' : x.ch ? iconSvg(x.ch.element) : '◇';
+    var days = Math.max(1, calDay(x.e) - calDay(x.s));
+    var pct = Math.min(100, (calDay(key) - calDay(x.s) + 1) / days * 100);
+    return '<button type="button" class="sc-entry" data-cevent="' + x.id + '" data-t="' + x.t + '">' +
+      '<span class="sc-ava' + (x.who ? ' sc-face' : '') + '">' + img + '</span>' +
+      '<span><b class="sc-ename">' + esc((x.who ? x.who + ' · ' : '') + x.title) + '</b>' +
+      '<span class="sc-desc">' + CALT[x.t][0] + '　' + calSpan(x) + (x.note ? ' · ' + esc(x.note) : '') + '</span>' +
+      (future ? '' : '<span class="sc-meter"><u style="width:' + pct.toFixed(2) + '%"></u></span>') +
+      '</span><span class="sc-count">' + (future ? calLabel(x.s) : calStatus(x)) + '</span></button>';
+  }
+  function calPickup(x) {
+    var art = calArt(x, false), el = x.ch && x.ch.element;
+    var image = art ? '<img alt="" src="' + esc(art) + '">' : iconSvg(el);
+    return '<button type="button" class="sc-hero' + (art ? '' : ' sc-phase') + '" data-cevent="' + x.id + '" data-element="' + esc(el || '') + '">' +
+      image + '<em>PICK UP</em><b>' + esc(x.who || x.title) + '</b><small>' + esc(x.title) + '</small>' +
+      '<span class="sc-badge">' + (x.note ? esc(x.note) + ' · ' + calSpan(x) : calStatus(x)) + '</span></button>';
+  }
+  function calDetail(x) {
+    var dialog = $('sc-dialog'), src = calArt(x, false);
+    var art = src ? '<img class="' + (x.ch ? 'sc-facepic' : '') + '" src="' + esc(src) + '" alt="">' :
+      x.ch ? '<div class="sc-emblem">' + iconSvg(x.ch.element) + '</div>' : '';
+    dialog.innerHTML = '<div class="sc-dhead"><h3 id="sc-dialog-title">' + esc(x.n) + '</h3>' +
+      '<button type="button" data-cclose aria-label="닫기">×</button></div>' +
+      '<div class="sc-details" data-t="' + x.t + '">' + art + '<div class="sc-entry"><b>VER. ' + x.v + '　' + CALT[x.t][0] +
+      '</b><span class="sc-count">' + calStatus(x) + '</span></div><p>' + x.s.replace(/-/g, '.') + ' 05:00 – ' +
+      (x.s === x.e ? '다음 날' : x.e.replace(/-/g, '.')) + ' 05:00 (KST)</p>' +
+      (x.note ? '<p>' + esc(x.note) + ' · 공식 발표에 따라 달라질 수 있어요.</p>' : '') +
+      '<div class="sc-tools"><button type="button" class="sc-jump" data-cday="' + x.s + '">시작일로 이동 ↗</button>' +
+      (x.ch ? '<a href="' + esc(charHash(x.ch)) + '">' + esc(x.who) + ' 상세 보기 ↗</a>' : '') + '</div></div>';
+    dialog.showModal();
+  }
+  var calSelected = '', calFilter = 'all';
+  function calAgenda(rows, key, today) {
+    var selected = new Date(key + 'T00:00:00Z'), y = selected.getUTCFullYear(), m = selected.getUTCMonth();
+    var first = Date.UTC(y, m, 1), offset = new Date(first).getUTCDay(), dim = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    var active = rows.filter(function (x) {
+      return (calFilter === 'all' || x.t === calFilter) && (x.s === key || (x.s < key && key < x.e));
+    }).sort(function (a, b) { return a.e.localeCompare(b.e); });
+    var future = rows.filter(function (x) { return x.s > key; }).sort(function (a, b) { return a.s.localeCompare(b.s); });
+    var week = '일월화수목금토';
+    function dot(t) { return '<span class="sc-dot" data-t="' + t + '"></span>'; }
+    var start = cY(CALD[CALVL[0]].period[0]).slice(0, 7);
+    var end = rows.reduce(function (last, x) { return x.e > last ? x.e : last; }, today).slice(0, 7);
+    var grid = week.split('').map(function (w) { return '<b>' + w + '</b>'; }).join('');
+    for (var i = 0; i < Math.ceil((offset + dim) / 7) * 7; i++) {
+      var d = new Date(first + (i - offset) * 86400000).toISOString().slice(0, 10);
+      var outside = d.slice(0, 7) < start || d.slice(0, 7) > end;
+      var types = new Set(rows.filter(function (x) { return x.s === d; }).map(function (x) { return x.t; }));
+      grid += '<button type="button"' + (outside ? ' disabled' : '') + ' class="sc-tiny' + (i % 7 === 0 ? ' sc-sun' : i % 7 === 6 ? ' sc-sat' : '') +
+        (d === today ? ' sc-current' : '') + (d === key ? ' sc-chosen' : '') + (i < offset || i >= offset + dim ? ' sc-muted' : '') +
+        '" data-cday="' + d + '" aria-label="' + d + ' 일정" aria-pressed="' + (d === key) + '"' + (d === today ? ' aria-current="date"' : '') +
+        '><i>' + Number(d.slice(8)) + '</i><span class="sc-dots">' + Array.from(types, dot).join('') + '</span></button>';
+    }
+    var marks = [];
+    CALVL.forEach(function (v) {
+      var D = CALD[v]; if (!D) return;
+      (D.servers || [{ start: D.period[0], end: D.period[1] }]).forEach(function (sv) {
+        if (key === cY(sv.start) || key === cY(sv.end)) marks.push((sv.name ? sv.name + ' · ' : '') + v + ' 버전 ' +
+          (key === cY(sv.start) ? '시작' : '종료' + (D.estimatedEnd ? ' 예상' : '')));
+      });
+    });
+    return '<div class="sc-two"><aside><div class="sc-card"><div class="sc-mhead"><button type="button" data-cal="-1" aria-label="이전 달"' +
+      (key.slice(0, 7) <= start ? ' disabled' : '') + '>‹</button><h3>' + y + '년 ' + (m + 1) + '월</h3>' +
+      '<button type="button" data-cal="1" aria-label="다음 달"' + (key.slice(0, 7) >= end ? ' disabled' : '') + '>›</button></div>' +
+      '<div class="sc-mini">' + grid + '</div><p class="sc-periodtag">날짜 아래 점은 일정 시작일을 표시해요.</p></div>' +
+      (future.length ? '<div class="sc-card sc-upcoming"><h3 class="sc-sub">곧 시작하는 일정 <small>' + future.length + '개</small></h3>' +
+      '<div class="sc-agenda">' + future.map(function (x) { return calEntry(x, key, true); }).join('') + '</div></div>' : '') +
+      '</aside><div class="sc-card"><div class="sc-dayhead"><h3 aria-live="polite">' + (m + 1) + '월 ' + selected.getUTCDate() + '일 ' +
+      week[selected.getUTCDay()] + '요일<span>일정 ' + active.length + '개</span></h3><button type="button" data-cnow>오늘로 이동 ↗</button></div>' +
+      calTabs(calFilter, 'data-cfilter') + (marks.length ? '<p class="sc-periodtag">' + esc(marks.join(' · ')) + '</p>' : '') +
+      '<div class="sc-pair">' + active.filter(function (x) { return x.t === 'c'; }).map(calPickup).join('') + '</div>' +
+      '<div class="sc-agenda">' + active.filter(function (x) { return x.t !== 'c'; }).map(function (x) { return calEntry(x, key, false); }).join('') +
+      '</div>' + (active.length ? '' : '<p class="cal-empty">선택한 날짜에 해당하는 일정이 없어요.</p>') +
+      '</div></div>';
+  }
+
+  var calFull = false, calShort = false, calOffset = 0, calTimelineFilter = 'all';
+  function calStart(v) {
+    var D = CALD[v], kr = (D.servers || []).find(function (s) { return s.tz === CALTZ; });
+    return cY(kr ? kr.start : D.period[0]);
+  }
+  function calTabs(filter, attr) {
+    var names = { all:'전체', c:'픽업', e:'이벤트', p:'궤도 너머', m:'커뮤니티' };
+    return '<div class="sc-filters">' + Object.keys(names).map(function (t) {
+      return '<button type="button" ' + attr + '="' + t + '" data-t="' + t + '" aria-pressed="' + (filter === t) + '" class="' +
+        (filter === t ? 'sc-on' : '') + '">' + (t === 'all' ? '' : '<span class="sc-dot" data-t="' + t + '"></span>') + names[t] + '</button>';
+    }).join('') + '</div>';
+  }
+  function calTimeline(rows, key, today) {
+    var begin = calDay(calStart(calVer)), until = calDay(cY(CALD[calVer].period[1]));
+    var size = until - begin, count = calShort ? Math.min(14, size) : size;
+    calOffset = calShort ? Math.min(Math.max(0, calOffset), size - count) : 0;
+    var first = begin + calOffset, end = first + count;
+    function iso(n) { return new Date(n * 86400000).toISOString().slice(0, 10); }
+    var list = rows.filter(function (x) {
+      return (calTimelineFilter === 'all' || x.t === calTimelineFilter) &&
+        calDay(x.s) < end && Math.max(calDay(x.s) + 1, calDay(x.e)) > first;
+    }).sort(function (x,y) { return 'cepm'.indexOf(x.t) - 'cepm'.indexOf(y.t) || x.s.localeCompare(y.s); });
+    var range = calLabel(iso(first)) + ' – ' + calLabel(iso(end));
+    var html = '<div class="sc-timeline sc-card"><div class="sc-topline"><div class="sc-tools">' +
+      (calShort ? '<button type="button" data-cweek="-7" aria-label="이전 주"' + (first === begin ? ' disabled' : '') + '>‹</button>' : '') +
+      '<b>' + range + '</b>' +
+      (calShort ? '<button type="button" data-cweek="7" aria-label="다음 주"' + (end === until ? ' disabled' : '') + '>›</button>' : '') +
+      '<button type="button" class="sc-jump" data-czoom>' + (calShort ? '버전 전체' : '2주 보기') + '</button>' +
+      '</div>' + calTabs(calTimelineFilter, 'data-ctfilter') + '</div>';
+    var head = '', shade = '';
+    for (var j = 0; j < count; j++) {
+      var date = iso(first+j), dow = new Date((first+j)*86400000).getUTCDay();
+      head += '<button type="button" data-cday="' + date + '" aria-label="' + date + ' 일정" class="sc-col' +
+        (date === today ? ' sc-current' : '') + (date === key ? ' sc-selected' : '') + (dow === 0 ? ' sc-sun' : dow === 6 ? ' sc-sat' : '') +
+        '"><small>' + (j === 0 || date.slice(8) === '01' ? Number(date.slice(5,7)) + '월' : '일월화수목금토'[dow]) +
+        '</small><i>' + Number(date.slice(8)) + '</i></button>';
+      if (date === today || date === key) shade += '<i class="sc-trackmark' + (date === today ? ' sc-now' : '') + '" style="grid-column:' + (j+1) + '"></i>';
+    }
+    html += '<div class="sc-scroll" tabindex="0" role="region" aria-label="버전별 일정표"><div class="sc-lines" style="--days:' + count + '">' +
+      '<div class="sc-line sc-head"><b class="sc-pin">일정 ' + list.length + '개</b><div class="sc-track">' + head + '</div></div>';
+    list.forEach(function (x) {
+      var a = calDay(x.s), b = Math.max(a + 1, calDay(x.e)), col = Math.max(first,a)-first+1, len = Math.min(end,b)-Math.max(first,a);
+      var src = calArt(x, true), name = (x.who ? x.who + ' · ' : '') + x.title;
+      var info = esc(name + '　' + calSpan(x) + (x.note ? ' · ' + x.note : ''));
+      var props = ' type="button" data-cevent="' + x.id + '" title="' + info + '" aria-label="' + info + '"';
+      html += '<div class="sc-line" data-t="' + x.t + '"><button class="sc-pin"' + props + '>' +
+        '<span class="sc-ava' + (x.who ? ' sc-face' : '') + '">' + (src ? '<img src="' + esc(src) + '" alt="">' : x.ch ? iconSvg(x.ch.element) : '◇') +
+        '</span><span>' + esc(name) + (x.note ? '<small>' + esc(x.note) + '</small>' : '') + '</span></button>' +
+        '<div class="sc-track">' + shade + '<button' + props + ' class="sc-bar' + (a < first ? ' sc-left' : '') + (b > end ? ' sc-right' : '') +
+        (b <= calDay(today) ? ' sc-past' : '') + '" style="grid-column:' + col + ' / span ' + len + '">' +
+        '<span>' + (len >= 5 ? calSpan(x) : len >= 3 ? calLabel(x.s) : '') + '</span>' +
+        (len >= 9 ? '<b>' + calStatus(x) + '</b>' : '') + '</button></div></div>';
+    });
+    return html + '</div></div>' + (!list.length ? '<p class="cal-empty">이 기간에는 해당 일정이 없어요.</p>' : '') +
+      '<div class="sc-foot">날짜를 누르면 그날의 일정이 열려요. 막대의 종료일은 오전 5시 기준이에요.</div></div>';
+  }
   function calRender() {
     var box = $('cal-box'); if (!box) return;
-    var todayK = calToday(), anyDone = false;
+    var todayK = calToday(), key = calSelected || todayK;
+    calVer = calVersion(key);
+    var rows = calAll();
     var verBar = '<div class="cal-vers">';
     CALV.forEach(function (g) {
       verBar += '<div class="cal-vrow"><span class="cal-vg">' + g[0] + '</span>';
       g[1].forEach(function (v) { var vd = CALD[v] && calEnded(CALD[v].period[1]); verBar += '<button type="button" data-calv="' + v + '" class="' + (v === calVer ? 'on' : vd ? 'done' : '') + '" aria-pressed="' + (v === calVer) + '"' + (vd ? ' title="' + v + ' 버전은 종료됐어요"' : '') + '>' + v + '</button>'; });
       verBar += '</div>';
     });
-    verBar += '</div>';
+    verBar += '<button type="button" class="sc-toggle" aria-pressed="' + calFull + '" data-cview>' +
+      '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 2v16h16M5 5h8M8 9h10M5 13h6"/></svg>' +
+      (calFull ? '날짜별 보기' : '버전 전체 일정') + '</button></div>';
     var D = CALD[calVer];
     if (!D) { box.innerHTML = verBar + '<p class="cal-empty">' + calVer + ' 버전 일정이 아직 없어요.</p>'; return; }
-    var evs = D.ev.map(function (x) { return { t: x[0], n: x[1], s: cY(x[2]), e: cY(x[3]) }; });
     var svs = (D.servers || []).map(function (x) { return { name: x.name, tz: x.tz, s: cY(x.start), e: cY(x.end), color: x.color }; });
     var ps = cY(D.period[0]), pe = cY(D.period[1]), pdone = calEnded(pe);
-    var minM = +ps.slice(0, 4) * 12 + (+ps.slice(5, 7) - 1), maxM = +pe.slice(0, 4) * 12 + (+pe.slice(5, 7) - 1);
-    evs.forEach(function (x) { var m2 = +x.e.slice(0, 4) * 12 + (+x.e.slice(5, 7) - 1); if (m2 > maxM) maxM = m2; });
-    if (calMonth === null || calMonth < minM || calMonth > maxM) { var cur = +todayK.slice(0, 4) * 12 + (+todayK.slice(5, 7) - 1); calMonth = Math.min(Math.max(cur, minM), maxM); }
-    var y = Math.floor(calMonth / 12), m = calMonth % 12, dow = new Date(y, m, 1).getDay(), dim = new Date(y, m + 1, 0).getDate();
-    var out = verBar + '<p class="cal-per"><b>' + calVer + ' 버전</b> ' + (svs.length ? svs.map(function (sv) { var sd = calEnded(sv.e); anyDone = anyDone || sd; return '<span class="' + (sd ? 'cal-pdone' : '') + '"><b class="cal-sv" style="--c:' + (sd ? CAL_DONE : sv.color) + '">' + esc(sv.name) + '</b>' + (sv.tz ? ' <small class="cal-tz">' + esc(sv.tz) + '</small>' : '') + ' ' + calLabel(sv.s) + ' ~ ' + calLabel(sv.e) + (sd ? ' <b class="cal-endtag">종료</b>' : '') + '</span>'; }).join(' <em>/</em> ') : '<span class="' + (pdone ? 'cal-pdone' : '') + '">' + calLabel(ps) + ' ~ ' + calLabel(pe) + (pdone ? ' <b class="cal-endtag">종료</b>' : '') + '</span>') + ' <span>(종료일 한국 시간 오전 6시 59분까지 · 주간 이벤트와 궤도 너머는 5시 59분까지)</span></p><ul class="cal-legend">';
-    if (pdone) anyDone = true;
-    Object.keys(CALT).forEach(function (k) { if (evs.some(function (x) { return x.t === k; })) out += '<li><i style="--c:' + CALT[k][1] + '"></i><span>' + CALT[k][0] + '</span></li>'; });
-    if (evs.some(function (x) { return calEnded(x.e, x.t, x.n); })) anyDone = true;
-    if (anyDone) out += '<li><i style="--c:' + CAL_DONE + '"></i><span>종료된 일정</span></li>';
-    out += '</ul><div class="cal-nav"><button type="button" data-cal="-1" aria-label="이전 달"' + (calMonth <= minM ? ' disabled' : '') + '>&#8249;</button><h3>' + y + '년 ' + (m + 1) + '월</h3><button type="button" data-cal="1" aria-label="다음 달"' + (calMonth >= maxM ? ' disabled' : '') + '>&#8250;</button></div><div class="cal-grid">';
-    ['일', '월', '화', '수', '목', '금', '토'].forEach(function (d) { out += '<div class="cal-dow">' + d + '</div>'; });
-    var i, cells = Math.ceil((dow + dim) / 7) * 7;
-    for (i = 0; i < cells; i++) {
-      var d = i - dow + 1;
-      if (d < 1 || d > dim) { out += '<div class="cal-day off"></div>'; continue; }
-      var k = calKey(y, m, d), w = i % 7;
-      out += '<div class="cal-day' + (w === 0 ? ' sun' : w === 6 ? ' sat' : '') + (k === todayK ? ' today' : '') + (k >= ps && k <= pe ? '' : ' out') + '"><div class="cal-n">' + d + '</div>';
-      svs.forEach(function (sv) {
-        var bl = calBound(k, sv.s, sv.e, calVer);
-        if (!bl.length) return;
-        var sd = calEnded(sv.e);
-        out += '<span class="cal-ev vb' + (sd ? ' done' : '') + '" style="--c:' + (sd ? CAL_DONE : sv.color) + '" title="' + esc(sv.name) + (sd ? ' (종료)' : '') + '">' + bl.map(esc).join('<br>') + '</span>';
-      });
-      if (!svs.length) { var bl2 = calBound(k, ps, pe, calVer); if (bl2.length) out += '<span class="cal-ev vb' + (pdone ? ' done' : '') + '" style="--c:' + (pdone ? CAL_DONE : '#6a6fd0') + '"' + (pdone ? ' title="종료된 버전"' : '') + '>' + bl2.map(esc).join('<br>') + '</span>'; }
-      evs.forEach(function (x) {
-        var tag = k === x.s ? x.n : k === x.e ? x.n + ' 종료' : '';
-        if (!tag || (x.s === x.e && k !== x.s)) return;
-        var xd = calEnded(x.e, x.t, x.n); // 끝난 일정은 회색
-        out += '<span class="cal-ev ' + (k === x.s ? '' : 'end') + (xd ? ' done' : '') + '" style="--c:' + (xd ? CAL_DONE : CALT[x.t][1]) + '" title="' + esc(tag) + (xd ? ' (종료된 일정)' : '') + '">' + esc(tag) + '</span>';
-      });
-      out += '</div>';
-    }
-    out += '</div>';
-    // 전체 일정 막대표
-    var tot = Math.max(1, calDay(pe) - calDay(ps) + 1), p0 = calDay(ps);
-    var ext = evs.reduce(function (a, x) { return Math.max(a, calDay(x.e)); }, calDay(pe)), span = ext - p0 + 1;
-    out += '<h3 class="cal-h3">전체 일정</h3><div class="cal-gantt">';
-    Object.keys(CALT).forEach(function (kk) {
-      var rows = evs.filter(function (x) { return x.t === kk; }); if (!rows.length) return;
-      out += '<div class="cg-grp"><span style="--c:' + CALT[kk][1] + '">' + CALT[kk][0] + '</span></div>';
-      rows.forEach(function (x) {
-        var l = (calDay(x.s) - p0) / span * 100, wd = Math.max((calDay(x.e) - calDay(x.s) + 1) / span * 100, 1.2);
-        var gd = calEnded(x.e, x.t, x.n);
-        out += '<div class="cg-row' + (gd ? ' done' : '') + '"><div class="cg-n">' + esc(x.n) + (gd ? ' <b class="cal-endtag">종료</b>' : '') + '</div><div class="cg-r">' + (x.s === x.e ? calLabel(x.s) : calLabel(x.s) + ' ~ ' + calLabel(x.e)) + '</div><div class="cg-t"><i style="--c:' + (gd ? CAL_DONE : CALT[kk][1]) + ';left:' + l.toFixed(2) + '%;width:' + wd.toFixed(2) + '%"></i></div></div>';
-      });
-    });
-    box.innerHTML = out + '</div>';
+    var out = verBar + '<p class="cal-per"><b>' + calVer + ' 버전</b> ' + (svs.length ? svs.map(function (sv) { var sd = calEnded(sv.e); return '<span class="' + (sd ? 'cal-pdone' : '') + '"><b class="cal-sv" style="--c:' + (sd ? CAL_DONE : sv.color) + '">' + esc(sv.name) + '</b>' + (sv.tz ? ' <small class="cal-tz">' + esc(sv.tz) + '</small>' : '') + ' ' + calLabel(sv.s) + ' ~ ' + calLabel(sv.e) + (sd ? ' <b class="cal-endtag">종료</b>' : '') + '</span>'; }).join(' <em>/</em> ') : '<span class="' + (pdone ? 'cal-pdone' : '') + '">' + calLabel(ps) + ' ~ ' + calLabel(pe) + (pdone ? ' <b class="cal-endtag">종료</b>' : '') + '</span>') + (D.estimatedEnd ? ' · 종료일 예상' : '') + ' <span>한국 시간 기준 · 매일 오전 5시 갱신</span></p>';
+    out += calFull ? calTimeline(rows, key, todayK) : calAgenda(rows, key, todayK);
+    var lastScroll = box.querySelector('.sc-scroll');
+    var pos = lastScroll && [lastScroll.scrollLeft, lastScroll.scrollTop];
+    box.innerHTML = out + '<dialog id="sc-dialog" aria-labelledby="sc-dialog-title"></dialog>';
+    var scroller = box.querySelector('.sc-scroll');
+    if (scroller && pos) { scroller.scrollLeft = pos[0]; scroller.scrollTop = pos[1]; }
   }
-  document.addEventListener('click', function (e) { var vb = e.target.closest && e.target.closest('[data-calv]'); if (vb) { calVer = vb.getAttribute('data-calv'); calMonth = null; calRender(); return; } var b = e.target.closest && e.target.closest('[data-cal]'); if (!b || b.disabled) return; calMonth += +b.getAttribute('data-cal'); calRender(); });
+  document.addEventListener('click', function (e) {
+    var target = e.target.closest && e.target.closest('button,a,dialog');
+    if (!target) return;
+    if (target.matches('a[data-cal-target],a.pu-all')) {
+      if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey || e.defaultPrevented) return;
+      var day = target.dataset.calTarget;
+      calFull = false;
+      calSelected = !day || day === calToday() ? '' : day;
+      calFilter = 'all';
+      return;
+    }
+    if (!target.closest('#cal-box')) return;
+    var dialog = $('sc-dialog'), data = target.dataset, today = calToday(), focus;
+    if (target === dialog) {
+      if (e.target === dialog) dialog.close();
+      return;
+    }
+    if (target.matches('a,[data-cclose]')) { dialog.close(); return; }
+    if (data.cevent != null) { calDetail(calAll()[+data.cevent]); return; }
+    if (dialog && dialog.open) dialog.close();
+    if (data.cview != null) {
+      calFull = !calFull;
+      calShort = false; calTimelineFilter = 'all';
+      focus = '[data-cview]';
+    } else if (data.czoom != null) {
+      calShort = !calShort;
+      calOffset = calDay(calSelected || today) - calDay(calStart(calVer)) - 3;
+      focus = '[data-czoom]';
+    } else if (data.cweek) {
+      calOffset += +data.cweek;
+      focus = '[data-cweek="' + data.cweek + '"]';
+    } else if (data.ctfilter) {
+      calTimelineFilter = data.ctfilter;
+      focus = '[data-ctfilter="' + calTimelineFilter + '"]';
+    } else if (data.calv) {
+      calSelected = calStart(data.calv);
+      calFilter = calTimelineFilter = 'all'; calOffset = 0;
+      focus = '[data-calv="' + data.calv + '"]';
+    } else if (data.cfilter) {
+      calFilter = data.cfilter;
+      focus = '[data-cfilter="' + data.cfilter + '"]';
+    } else if (data.cal) {
+      var key = calSelected || today, y = +key.slice(0,4), m = +key.slice(5,7)-1 + Number(data.cal);
+      var d = Math.min(+key.slice(8), new Date(Date.UTC(y,m+1,0)).getUTCDate());
+      calSelected = calKey(new Date(Date.UTC(y,m,d)).getUTCFullYear(), (m+12)%12, d);
+      focus = '[data-cal="' + data.cal + '"]';
+    } else if (data.cnow != null || data.cday) {
+      calFull = false;
+      calSelected = !data.cday || data.cday === today ? '' : data.cday;
+      if (target.closest('dialog')) calFilter = 'all';
+    } else return;
+    calRender();
+    var scroll = $('cal-box').querySelector('.sc-scroll');
+    if (scroll && (data.calv || data.czoom != null || data.cweek)) scroll.scrollTo(0,0);
+    if (scroll && data.cview != null) {
+      var marker = scroll.querySelector('.sc-selected');
+      if (marker) scroll.scrollLeft = marker.getBoundingClientRect().left - scroll.getBoundingClientRect().left - (scroll.clientWidth + scroll.querySelector('.sc-pin').offsetWidth) / 2;
+    }
+    var el = $('cal-box').querySelector(focus || '.sc-chosen');
+    if (el) el.focus({ preventScroll: true });
+    if (target.closest('dialog')) $('cal-box').scrollIntoView({block:'start'});
+  });
