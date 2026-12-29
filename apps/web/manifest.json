@@ -105,6 +105,7 @@
   "src/features/media/video-modal.js",
   "src/features/media/player.js",
   "../../content/events/calendar-events.js",
+  "../../content/events/calendar-descriptions.js",
   "src/features/calendar/calendar.js",
   "src/features/media/gallery-sources.js",
   "../../content/media/global-illusts.js",

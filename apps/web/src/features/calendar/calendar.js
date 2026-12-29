@@ -78,6 +78,32 @@
       image + '<em>' + (x.arc ? 'ARC ' : '') + 'PICK UP</em><b>' + esc(x.who || x.title) + '</b><small>' + esc(x.title) + '</small>' +
       '<span class="sc-badge">' + (x.note ? esc(x.note) + ' · ' + calSpan(x) : calStatus(x)) + '</span></button>';
   }
+  function calGuide(x) {
+    var info = (CAL_GUIDE_INFO[x.v] || {})[x.n] || {};
+    var body = info.text || CAL_GUIDES[x.n + '@' + x.v] || CAL_GUIDES[x.n];
+    var overview = CAL_X_OVERVIEW[x.v], base = 'https://x.com/NTE_KO/status/';
+    var links = [];
+    function link(url, label) {
+      links.push('<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer">' + label + ' ↗</a>');
+    }
+    if (info.post) {
+      link(base + info.post, x.v === '2.0' ? '공식 X 캐릭터 소개' : '공식 X 게시물');
+    } else {
+      var query = x.title.replace(/^블라인드 박스 〈(.+)〉$/, '$1').replace(/[「」]/g, '').replace(/\s*\(교환 코드 사용 기한\)$/, '');
+      link('https://x.com/search?q=' + encodeURIComponent('from:NTE_KO "' + query + '"') + '&f=live', '공식 X에서 검색');
+    }
+    if (info.news) link('https://nte.perfectworld.com/kr/article/news/' + info.news + '.html', '공식 공지');
+    if (!info.post && overview) link(base + overview, 'X 버전 일정표');
+    if (!info.post && !info.news && overview) {
+      links.push('<a href="#업데이트-' + esc(x.v.replace('.', '-')) + '">버전 업데이트 ↗</a>');
+    }
+    var hours = info.open && info.end ? '<p class="sc-hours">공지 기준 · ' +
+      calLabel(x.s) + ' ' + esc(info.open) + ' – ' + calLabel(x.e) + ' ' + esc(info.end) +
+      (info.server ? ' (서버 시간)' : ' (KST)') + '</p>' : '';
+    return '<section class="sc-guide"><h4>상세 안내</h4>' +
+      '<p>' + esc(body || '참여 방법과 보상은 공식 X에서 확인해 주세요.') + '</p>' + hours +
+      '<div class="sc-sources">' + links.join('') + '</div></section>';
+  }
   function calDetail(x) {
     var dialog = $('sc-dialog'), src = calArt(x, false), own = x.arc ? bnFind('(' + x.arc[1] + ')') : null;
     var art = src ? '<img class="' + (BN_CAL[calArtKey(x)] ? 'sc-whole' : x.who ? 'sc-facepic' : '') + '" src="' + esc(src) + '" alt="">' :
@@ -85,11 +111,12 @@
     dialog.innerHTML = '<div class="sc-dhead"><h3 id="sc-dialog-title">' + esc(x.n) + '</h3>' +
       '<button type="button" data-cclose aria-label="닫기">×</button></div>' +
       '<div class="sc-details" data-t="' + x.t + '">' + art + '<div class="sc-entry"><b>VER. ' + x.v + '　' + CALT[x.t][0] +
-      '</b><span class="sc-count">' + calStatus(x) + '</span></div><p>' + x.s.replace(/-/g, '.') + ' 05:00 – ' +
-      (x.s === x.e ? '다음 날' : x.e.replace(/-/g, '.')) + ' 05:00 (KST)</p>' +
+      '</b><span class="sc-count">' + calStatus(x) + '</span></div><p>' + x.s.replace(/-/g, '.') +
+      (x.s === x.e ? '' : ' – ' + x.e.replace(/-/g, '.')) + ' <span class="sc-reset">· 달력 05시 전환 (KST)</span></p>' +
       (x.arc ? '<p>한정 S급 아크 「' + esc(x.arc[0]) + '」 · ' + esc(x.arc[1]) + ' 전용 아크</p>' : '') +
       (BN_CALD[x.n] && BN_CALD[x.n] !== x.v ? '<p>그림에 적힌 기간은 ' + BN_CALD[x.n] + ' 버전 첫 픽업 때 기간이에요.</p>' : '') +
       (x.note ? '<p>' + esc(x.note) + ' · 공식 발표에 따라 달라질 수 있어요.</p>' : '') +
+      calGuide(x) +
       '<div class="sc-tools"><button type="button" class="sc-jump" data-cday="' + x.s + '">시작일로 이동 ↗</button>' +
       (x.ch ? '<a href="' + esc(charHash(x.ch)) + '">' + esc(x.who) + ' 상세 보기 ↗</a>' : own ? '<a href="' + esc(charHash(own)) + '">' + esc(own.name) + ' 상세 보기 ↗</a>' : '') + '</div></div>';
     dialog.showModal();
@@ -238,6 +265,7 @@
       if (e.target === dialog) dialog.close();
       return;
     }
+    if (target.matches('a[target="_blank"]')) return;
     if (target.matches('a,[data-cclose]')) { dialog.close(); return; }
     if (data.cevent != null) { calDetail(calAll()[+data.cevent]); return; }
     if (dialog && dialog.open) dialog.close();

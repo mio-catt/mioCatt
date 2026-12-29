@@ -118,6 +118,21 @@
 .sc-details p{color:var(--soft);margin:12px 0 0}
 .sc-details b{color:var(--tone)}
 .sc-details .sc-entry{grid-template-columns:1fr auto}
+.sc-guide{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--tile);word-break:keep-all;overflow-wrap:anywhere}
+.sc-guide h4{margin:0;color:var(--ink);font-size:15px;font-weight:850}
+.sc-guide h4::before{content:"";display:inline-block;width:4px;height:13px;margin-right:7px;border-radius:3px;vertical-align:-1px;background:var(--tone)}
+.sc-guide p{margin:7px 0 0;line-height:1.65;color:var(--ink)}
+.sc-guide .sc-hours{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+.sc-sources{display:flex;flex-wrap:wrap;gap:2px 15px;border-top:1px solid var(--line);margin:11px 0 -5px;padding-top:6px}
+.sc-sources a{display:inline-flex;align-items:center;min-height:34px;color:var(--accent);font-size:13px;font-weight:800;text-decoration:none}
+.sc-sources a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px}
+.sc-reset{white-space:nowrap;font-size:12px}
+@media(max-width:500px){
+  #sc-dialog{max-height:93dvh;padding:0 14px 14px}
+  .sc-dhead{padding:11px 0}
+  .sc-guide{padding:12px;margin-top:11px}
+  .sc-details .sc-tools{margin-top:12px}
+}
 .sc-periodtag{margin:12px 0 0;padding:10px 14px;background:var(--tile);font-size:13px;border-radius:9px;color:var(--soft)}
 @container(max-width:940px){.sc-two{grid-template-columns:38% 1fr;gap:12px}
 .sc-two .sc-card{padding:14px}
