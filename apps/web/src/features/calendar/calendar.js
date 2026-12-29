@@ -18,7 +18,7 @@
   var CAL_SOON = 15;
   function calSoonEnd(key) { return new Date((calDay(key) + CAL_SOON) * 86400000).toISOString().slice(0, 10); }
   function calAll() {
-    var list = [];
+    var list = [], seenPickups = new Set();
     CALVL.forEach(function (ver) {
       var d = CALD[ver];
       if (!d) return;
@@ -26,9 +26,11 @@
         var name = row[1], s = cY(row[2]), e = cY(row[3]), pickup = row[0] === 'c';
         var ch = pickup ? bnFind(name) : null, match = pickup && /\(([^)]+)\)\s*$/.exec(name);
         var who = ch ? ch.name : (match ? match[1] : '');
+        var debut = pickup && who && !seenPickups.has(who) && (!ch || !ch.version || String(ch.version).trim() === ver);
+        if (pickup && who) seenPickups.add(who);
         var arc = row[0] === 'w' && CALW[name] || null; // 아크 픽업: 이름 자리에 아크 이름, 제목 자리에 특간 이름
         if (arc) who = arc[0];
-        list.push({ id: list.length, v: ver, t: row[0], n: name, s: s, e: e, ch: ch, who: who, arc: arc,
+        list.push({ id: list.length, v: ver, t: row[0], n: name, s: s, e: e, ch: ch, who: who, arc: arc, debut: debut,
           note: (d.estimates || {})[name] || '', title: who ? name.replace(/\s*\([^()]+\)\s*$/, '') : name });
       });
     });
@@ -112,15 +114,9 @@
       details += row(label, esc(info.fields[label]));
     });
     var outfits = '';
-    if (x.t === 'c') {
-      var bySource = {}, count = 0;
-      CALVL.slice(0, CALVL.indexOf(x.v) + 1).forEach(function (v) {
-        var set = (CAL_COSTUMES[v] || {})[x.who] || {};
-        Object.keys(set).forEach(function (label) {
-          bySource[label] = (bySource[label] || []).concat(set[label]);
-          count += set[label].length;
-        });
-      });
+    if (x.debut) {
+      var bySource = (CAL_COSTUMES[x.v] || {})[x.who] || {};
+      var count = Object.values(bySource).flat().length;
       if (count) {
         outfits = '<h4 class="sc-costumes">' + esc(x.who) + ' 코스튬 · ' + count + '벌</h4>' +
           '<dl class="sc-facts">' + Object.keys(bySource).map(function (label) {

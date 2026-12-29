@@ -9045,8 +9045,7 @@ var CAL_NEWS = {
   "OCT": "gamenews/20260929/264413",
   "AUG": "gamenews/20260817/263607"
 };
-// 최초 공개 버전별 코스튬. 복각 시 그 시점까지의 의상을 획득처별로 합칩니다.
-// 이전 한정 이벤트 보상도 포함하므로 현재 판매 목록과 다를 수 있습니다.
+// 캐릭터 첫 픽업 버전에 공개된 코스튬만 표시합니다. 복각 일정에는 표시하지 않습니다.
 var CAL_COSTUMES = {
   "1.0": {
     "나나리": {"기본": ["가문의 이미지"], "인연 Lv.10": ["폭신폭신 날개 호랑이"], "보드 특전": ["화려한 발차기"], "쇼핑몰": ["아카데미 스타","반전 동화"]},
@@ -9061,8 +9060,6 @@ var CAL_COSTUMES = {
     "일로이": {"기본": ["아기 양 떼"], "인연 Lv.10": ["별과 달의 속삭임"], "보드 특전": ["아크메이지"], "쇼핑몰": ["꿈을 엮는 자","한여름의 꿈"], "야화 단추 상점": ["영창의 선율"]}
   },
   "1.3": {
-    "나나리": {"썸머타임 한정": ["햇살의 파도타기"]},
-    "카오스": {"쇼핑몰": ["길을 이끄는 파도"]},
     "잔홍": {"기본": ["찰나"], "캐릭터 획득": ["붉은 접시꽃"], "인연 Lv.10": ["달빛 아래의 휴식"], "보드 특전": ["가을의 여유"], "쇼핑몰": ["보랏빛 불꽃","어둠으로 물든 꿈"]},
     "링코": {"기본": ["수신 불가"], "인연 Lv.10": ["대기 모드"], "보드 특전": ["우주 여행"], "쇼핑몰": ["늦은 봄날"]}
   },
@@ -9359,7 +9356,7 @@ var CAL_GUIDE_INFO = {
     "초대 가주 넘버원 (나나리)": {
       post: "2089268995161788627", open: "점검 후", end: "06:59",
       intro: CAL_RERUN_INTRO["2089268995161788627"],
-      fields: {"한정 캐릭터": "S급 나나리 · 복각", "복각 특전": "호랑이 특전"}
+      fields: {"한정 캐릭터": "S급 나나리", "복각 특전": "호랑이 특전"}
     },
     "주파수 로밍 중! (링코)": {
       post: "2096780495472529695", open: "점검 후", end: "06:59",
@@ -9369,7 +9366,7 @@ var CAL_GUIDE_INFO = {
     "달빛 한 잔 (호토리)": {
       post: "2096810691839791524", open: "점검 후", end: "06:59",
       intro: CAL_RERUN_INTRO["2096810691839791524"],
-      fields: {"한정 캐릭터": "S급 호토리 · 복각", "복각 특전": "시계 특전"}
+      fields: {"한정 캐릭터": "S급 호토리", "복각 특전": "시계 특전"}
     },
     "미혹 특간": {
       post: "2089174122236457417", open: "점검 후", end: "06:59",
@@ -9379,7 +9376,7 @@ var CAL_GUIDE_INFO = {
     "타이거 특간": {
       post: "2089268995161788627", open: "점검 후", end: "06:59",
       intro: CAL_RERUN_INTRO["2089268995161788627"],
-      fields: {"한정 아크": "S급 「준비, 준비」 · 복각", "전용 캐릭터": "나나리"}
+      fields: {"한정 아크": "S급 「준비, 준비」", "전용 캐릭터": "나나리"}
     },
     "만물의 소리 특간": {
       post: "2096784267221377207", open: "점검 후", end: "06:59",
@@ -9389,7 +9386,7 @@ var CAL_GUIDE_INFO = {
     "밝은 달 특간": {
       post: "2096810691839791524", open: "점검 후", end: "06:59",
       intro: CAL_RERUN_INTRO["2096810691839791524"],
-      fields: {"한정 아크": "S급 「시간 밖으로의 행진」 · 복각", "전용 캐릭터": "호토리"}
+      fields: {"한정 아크": "S급 「시간 밖으로의 행진」", "전용 캐릭터": "호토리"}
     },
     "시즌 선물": {
       news: CAL_NEWS.AUG, open: "점검 후", end: "06:59",
@@ -9471,7 +9468,7 @@ var CAL_GUIDE_INFO = {
     "단꿈에서 깨어날 때 (라크리모사)": {
       post: "2104420839211073659", open: "점검 후", end: "06:59",
       intro: CAL_RERUN_INTRO["2104420839211073659"],
-      fields: {"한정 캐릭터": "S급 라크리모사 · 복각", "복각 특전": "단꿈 특전"}
+      fields: {"한정 캐릭터": "S급 라크리모사", "복각 특전": "단꿈 특전"}
     },
     "찬란한 별 (아카네 린)": {
       post: "2112000785626378624", open: "점검 후", end: "06:59",
@@ -9486,7 +9483,7 @@ var CAL_GUIDE_INFO = {
     "녹턴 특간": {
       post: "2104420839211073659", open: "점검 후", end: "06:59",
       intro: CAL_RERUN_INTRO["2104420839211073659"],
-      fields: {"한정 아크": "S급 「마지막 장미」 · 복각", "전용 캐릭터": "라크리모사"}
+      fields: {"한정 아크": "S급 「마지막 장미」", "전용 캐릭터": "라크리모사"}
     },
     "해달별 특간": {
       post: "2112004557744267500", open: "점검 후", end: "06:59",
@@ -9566,7 +9563,7 @@ var CAL_GUIDE_INFO = {
     "동틀 녘 (신쿠)": {
       post: "2119641127871533146", open: "점검 후", end: "06:59",
       intro: CAL_RERUN_INTRO["2119641127871533146"],
-      fields: {"한정 캐릭터": "S급 신쿠 · 복각", "복각 특전": "굳은 의지 특전"}
+      fields: {"한정 캐릭터": "S급 신쿠", "복각 특전": "굳은 의지 특전"}
     },
     "오프라인 알고리즘 (Exe)": {
       post: "2127221079290913087", open: "점검 후", end: "06:59",
@@ -9576,7 +9573,7 @@ var CAL_GUIDE_INFO = {
     "돌아올 수 없는 길 (카오스)": {
       post: "2127251277717344321", open: "점검 후", end: "06:59",
       intro: CAL_RERUN_INTRO["2127251277717344321"],
-      fields: {"한정 캐릭터": "S급 카오스 · 복각", "복각 특전": "안개 특전"}
+      fields: {"한정 캐릭터": "S급 카오스", "복각 특전": "안개 특전"}
     },
     "에코 특간": {
       post: "2119614703026508213", open: "점검 후", end: "06:59",
@@ -9586,7 +9583,7 @@ var CAL_GUIDE_INFO = {
     "결의 특간": {
       post: "2119641127871533146", open: "점검 후", end: "06:59",
       intro: CAL_RERUN_INTRO["2119641127871533146"],
-      fields: {"한정 아크": "S급 「홍염의 신기루」 · 복각", "전용 캐릭터": "신쿠"}
+      fields: {"한정 아크": "S급 「홍염의 신기루」", "전용 캐릭터": "신쿠"}
     },
     "암호키 특간": {
       post: "2127224848099541479", open: "점검 후", end: "06:59",
@@ -9596,7 +9593,7 @@ var CAL_GUIDE_INFO = {
     "사냥꾼 특간": {
       post: "2127251277717344321", open: "점검 후", end: "06:59",
       intro: CAL_RERUN_INTRO["2127251277717344321"],
-      fields: {"한정 아크": "S급 「만인의 갈망」 · 복각", "전용 캐릭터": "카오스"}
+      fields: {"한정 아크": "S급 「만인의 갈망」", "전용 캐릭터": "카오스"}
     },
     "시즌 선물": {
       news: CAL_NEWS.NOV, open: "점검 후", end: "06:59",
@@ -9673,13 +9670,13 @@ var CAL_GUIDE_INFO = {
     "생명선 (일로이)": {
       post: "2134861422987260005", open: "점검 후", end: "06:59",
       intro: CAL_RERUN_INTRO["2134861422987260005"],
-      fields: {"한정 캐릭터": "S급 일로이 · 복각", "복각 특전": "발걸음 특전"}
+      fields: {"한정 캐릭터": "S급 일로이", "복각 특전": "발걸음 특전"}
     },
     "인형에 관한 역설 (앨리)": {
       fields: {"한정 캐릭터": "S급 앨리", "전용 아크": "꽃피움 극장 · 꽃잎 특간"}
     },
     "현혹의 그림자 (잔홍)": {
-      fields: {"한정 캐릭터": "S급 잔홍 · 복각", "전용 아크": "심장을 좀먹는 칼 · 미혹 특간"}
+      fields: {"한정 캐릭터": "S급 잔홍", "전용 아크": "심장을 좀먹는 칼 · 미혹 특간"}
     },
     "종반 특간": {
       post: "2134834993427792026", open: "점검 후", end: "06:59",
@@ -9689,13 +9686,13 @@ var CAL_GUIDE_INFO = {
     "꿈의 문 특간": {
       post: "2134861422987260005", open: "점검 후", end: "06:59",
       intro: CAL_RERUN_INTRO["2134861422987260005"],
-      fields: {"한정 아크": "S급 「금기의 문」 · 복각", "전용 캐릭터": "일로이"}
+      fields: {"한정 아크": "S급 「금기의 문」", "전용 캐릭터": "일로이"}
     },
     "꽃잎 특간": {
       fields: {"한정 아크": "S급 「꽃피움 극장」", "전용 캐릭터": "앨리"}
     },
     "미혹 특간": {
-      fields: {"한정 아크": "S급 「심장을 좀먹는 칼」 · 복각", "전용 캐릭터": "잔홍"}
+      fields: {"한정 아크": "S급 「심장을 좀먹는 칼」", "전용 캐릭터": "잔홍"}
     },
     "시즌 선물": {
       news: CAL_NEWS.DEC, open: "점검 후", end: "06:59",
@@ -9786,7 +9783,7 @@ var CAL_GUIDE_INFO = {
   var CAL_SOON = 15;
   function calSoonEnd(key) { return new Date((calDay(key) + CAL_SOON) * 86400000).toISOString().slice(0, 10); }
   function calAll() {
-    var list = [];
+    var list = [], seenPickups = new Set();
     CALVL.forEach(function (ver) {
       var d = CALD[ver];
       if (!d) return;
@@ -9794,9 +9791,11 @@ var CAL_GUIDE_INFO = {
         var name = row[1], s = cY(row[2]), e = cY(row[3]), pickup = row[0] === 'c';
         var ch = pickup ? bnFind(name) : null, match = pickup && /\(([^)]+)\)\s*$/.exec(name);
         var who = ch ? ch.name : (match ? match[1] : '');
+        var debut = pickup && who && !seenPickups.has(who) && (!ch || !ch.version || String(ch.version).trim() === ver);
+        if (pickup && who) seenPickups.add(who);
         var arc = row[0] === 'w' && CALW[name] || null; // 아크 픽업: 이름 자리에 아크 이름, 제목 자리에 특간 이름
         if (arc) who = arc[0];
-        list.push({ id: list.length, v: ver, t: row[0], n: name, s: s, e: e, ch: ch, who: who, arc: arc,
+        list.push({ id: list.length, v: ver, t: row[0], n: name, s: s, e: e, ch: ch, who: who, arc: arc, debut: debut,
           note: (d.estimates || {})[name] || '', title: who ? name.replace(/\s*\([^()]+\)\s*$/, '') : name });
       });
     });
@@ -9880,15 +9879,9 @@ var CAL_GUIDE_INFO = {
       details += row(label, esc(info.fields[label]));
     });
     var outfits = '';
-    if (x.t === 'c') {
-      var bySource = {}, count = 0;
-      CALVL.slice(0, CALVL.indexOf(x.v) + 1).forEach(function (v) {
-        var set = (CAL_COSTUMES[v] || {})[x.who] || {};
-        Object.keys(set).forEach(function (label) {
-          bySource[label] = (bySource[label] || []).concat(set[label]);
-          count += set[label].length;
-        });
-      });
+    if (x.debut) {
+      var bySource = (CAL_COSTUMES[x.v] || {})[x.who] || {};
+      var count = Object.values(bySource).flat().length;
       if (count) {
         outfits = '<h4 class="sc-costumes">' + esc(x.who) + ' 코스튬 · ' + count + '벌</h4>' +
           '<dl class="sc-facts">' + Object.keys(bySource).map(function (label) {

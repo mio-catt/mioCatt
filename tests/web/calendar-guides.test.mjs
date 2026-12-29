@@ -13,7 +13,7 @@ vm.runInContext(src.slice(src.indexOf('function cY('), src.indexOf('function cal
 const rows = c.calAll();
 const guide = (ver, name) => c.calGuide(rows.find(x => x.v === ver && x.n === name));
 
-test('캐릭터 픽업은 당시까지 발표된 코스튬과 기본 의상을 중복 없이 보여 준다', () => {
+test('첫 픽업에만 해당 버전의 코스튬과 기본 의상을 보여 주고 복각에는 안내 문구도 생략한다', () => {
   const ctx = { window: {} };
   vm.runInNewContext(read('content/updates/versions.js'), ctx);
   const characters = Object.values(JSON.parse(read('character-site/data/characters.json', 'utf8')));
@@ -25,10 +25,17 @@ test('캐릭터 픽업은 당시까지 발표된 코스튬과 기본 의상을 �
       assert.equal(shown.length, 0, x.n);
       continue;
     }
-    const skins = characters.find(ch => ch.name === x.who).skins || [];
+    const character = characters.find(ch => ch.name === x.who);
+    if (character.version !== x.v) {
+      assert.doesNotMatch(html, /sc-costumes|sc-outfit|코스튬 정보를 확인 중/, x.n);
+      assert.match(html, /픽업 기간/);
+      assert.ok(html.includes(c.CAL_GUIDE_INFO[x.v][x.n].fields['한정 캐릭터']));
+      continue;
+    }
+    const skins = character.skins || [];
     const titles = skins.filter(s => s.acquire === '기본').map(s => s.title);
     for (const update of ctx.window.NTE_UPDATES) {
-      if (update.gl > x.s) continue;
+      if (update.v !== x.v) continue;
       const table = update.blocks.find(b => b.h === '신규 캐릭터 코스튬')?.t;
       for (const [name, list] of table?.rows || []) {
         if (name === x.who) titles.push(...list.split(' · '));
@@ -49,6 +56,7 @@ test('일정마다 상세 안내가 있으며 공식 X 원문과 검색 링크�
     const html = c.calGuide(row);
     assert.doesNotMatch(html, /undefined|참여 방법과 보상은 공식 X에서/, row.n);
     assert.match(html, /class="sc-guide"/);
+    assert.doesNotMatch(html, /·\s*복각<\/dd>/, row.n);
     assert.match(html, /<dl class="sc-facts">/);
     const info = c.CAL_GUIDE_INFO[row.v][row.n];
     assert.ok(Object.keys(info.fields).length > 0, row.n);
