@@ -14,6 +14,14 @@
     });
     return version;
   }
+  // '곧 시작하는 일정'을 어디까지 보여 줄지: 고른 날짜가 든 구간(버전의 전반·후반)의 다음 구간이 끝나는 날. 예: 1.4 전반 → 1.4 후반까지, 1.6 후반 → 2.0 전반까지.
+  // 구간은 캐릭터 픽업이 바뀌는 날(1.4 전반 9/30, 후반 10/21 …)로 나눠요
+  function calHorizon(key) {
+    var cuts = CALVL.flatMap(function (v) { return CALD[v].ev.filter(function (x) { return x[0] === 'c'; }).map(function (x) { return cY(x[2]); }); });
+    cuts = Array.from(new Set(cuts)).sort();
+    var now = cuts.filter(function (d) { return d <= key; }).length - 1;
+    return cuts[now + 2] || '9999-12-31';
+  }
   function calAll() {
     var list = [];
     CALVL.forEach(function (ver) {
@@ -34,7 +42,7 @@
   function calArt(x, thumb) {
     if (BN_CAL[x.n] && !(x.who && thumb)) return BN_CAL[x.n];
     if (x.arc) return ARKI[x.arc[0]] || '';
-    if (!x.who) return BN_EVT[x.t === 'p' ? '궤도 너머' : x.n] || '';
+    if (!x.who) return BN_EVT[x.t === 'p' ? '궤도 너머' : BN_CALS[x.n] || x.n] || '';
     var src = x.ch && (x.ch.listImage || x.ch.image);
     if (!/^(\/_blob\/|assets\/|data:image\/)/.test(src || '')) return '';
     return (thumb ? faceThumb(src) : cardThumb(x.ch, src)) || src;
@@ -92,7 +100,7 @@
     var active = rows.filter(function (x) {
       return (calFilter === 'all' || calKind(x) === calFilter) && (x.s === key || (x.s < key && key < x.e));
     }).sort(function (a, b) { return a.e.localeCompare(b.e); });
-    var future = rows.filter(function (x) { return x.s > key; }).sort(function (a, b) { return a.s.localeCompare(b.s); });
+    var limit = calHorizon(key), future = rows.filter(function (x) { return x.s > key && x.s < limit; }).sort(function (a, b) { return a.s.localeCompare(b.s); });
     var week = '일월화수목금토';
     function dot(t) { return '<span class="sc-dot" data-t="' + t + '"></span>'; }
     var start = cY(CALD[CALVL[0]].period[0]).slice(0, 7);
