@@ -122,11 +122,19 @@
 .sc-guide h4{margin:0;color:var(--ink);font-size:15px;font-weight:850}
 .sc-guide h4::before{content:"";display:inline-block;width:4px;height:13px;margin-right:7px;border-radius:3px;vertical-align:-1px;background:var(--tone)}
 .sc-guide p{margin:7px 0 0;line-height:1.65;color:var(--ink)}
-.sc-guide .sc-hours{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
+.sc-guide .sc-intro{white-space:pre-line;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.sc-facts{margin:10px 0 0;font-size:13px;line-height:1.6}
+.sc-facts>div{display:grid;grid-template-columns:5.3rem minmax(0,1fr);gap:8px;align-items:baseline;margin-top:9px}
+.sc-facts dt{font-weight:800;color:var(--accent)}
+.sc-facts dd{margin:0;color:var(--ink)}
+.sc-facts dd span{display:inline-block;font-variant-numeric:tabular-nums}
 .sc-sources{display:flex;flex-wrap:wrap;gap:2px 15px;border-top:1px solid var(--line);margin:11px 0 -5px;padding-top:6px}
 .sc-sources a{display:inline-flex;align-items:center;min-height:34px;color:var(--accent);font-size:13px;font-weight:800;text-decoration:none}
 .sc-sources a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px}
-.sc-reset{white-space:nowrap;font-size:12px}
+@media(max-width:420px){
+  .sc-facts>div{grid-template-columns:1fr;gap:2px}
+  .sc-guide .sc-intro{word-break:normal}
+}
 @media(max-width:500px){
   #sc-dialog{max-height:93dvh;padding:0 14px 14px}
   .sc-dhead{padding:11px 0}

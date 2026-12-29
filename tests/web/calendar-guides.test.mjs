@@ -18,6 +18,18 @@ test('일정마다 상세 안내가 있으며 공식 X 원문과 검색 링크�
     const html = c.calGuide(row);
     assert.doesNotMatch(html, /undefined|참여 방법과 보상은 공식 X에서/, row.n);
     assert.match(html, /class="sc-guide"/);
+    assert.match(html, /<dl class="sc-facts">/);
+    const info = c.CAL_GUIDE_INFO[row.v][row.n];
+    assert.ok(Object.keys(info.fields).length > 0, row.n);
+    assert.ok(html.includes(row.s.replaceAll('-', '.')), row.n);
+    assert.ok(html.includes(row.e.replaceAll('-', '.')), row.n);
+    if (info.intro) {
+      assert.ok(info.post || info.news);
+      assert.ok(html.includes(info.intro));
+      assert.doesNotMatch(info.intro, /https?:|#이환|다운로드|&lt;|&gt;|▸/);
+    } else {
+      assert.match(html, /일정 요약/);
+    }
     const post = c.CAL_GUIDE_INFO[row.v]?.[row.n]?.post;
     if (post) {
       assert.match(post, /^\d{18,20}$/);
@@ -27,6 +39,16 @@ test('일정마다 상세 안내가 있으며 공식 X 원문과 검색 링크�
       assert.ok(html.includes('공식 X에서 검색'));
     }
   }
+});
+
+test('마음의 고리는 원문과 한국 시간, 보상, 오픈 조건을 한 번씩 표시한다', () => {
+  const html = guide('1.5', '마음의 고리');
+  assert.match(html, /궤도 너머 「마음의 고리」 특별 노선이 곧 시작됩니다\.\n\n승객 여러분/);
+  assert.match(html, /그럼 편안한 여행 되세요\./);
+  assert.match(html, /2026\.12\.17 06:00.*2026\.12\.31 05:59.*KST/);
+  assert.match(html, /이벤트 보상.*폰즈, 환석, 운행 기록.*오픈 조건.*에이본 골동품 가게/);
+  assert.equal(html.split('2026.12.17').length, 2);
+  assert.ok(html.includes('2133079689828655174'));
 });
 
 test('복각·예상 일정과 공지 시각을 섞지 않는다', () => {

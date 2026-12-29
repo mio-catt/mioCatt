@@ -80,7 +80,6 @@
   }
   function calGuide(x) {
     var info = (CAL_GUIDE_INFO[x.v] || {})[x.n] || {};
-    var body = info.text || CAL_GUIDES[x.n + '@' + x.v] || CAL_GUIDES[x.n];
     var overview = CAL_X_OVERVIEW[x.v], base = 'https://x.com/NTE_KO/status/';
     var links = [];
     function link(url, label) {
@@ -97,11 +96,25 @@
     if (!info.post && !info.news && overview) {
       links.push('<a href="#업데이트-' + esc(x.v.replace('.', '-')) + '">버전 업데이트 ↗</a>');
     }
-    var hours = info.open && info.end ? '<p class="sc-hours">공지 기준 · ' +
-      calLabel(x.s) + ' ' + esc(info.open) + ' – ' + calLabel(x.e) + ' ' + esc(info.end) +
-      (info.server ? ' (서버 시간)' : ' (KST)') + '</p>' : '';
-    return '<section class="sc-guide"><h4>상세 안내</h4>' +
-      '<p>' + esc(body || '참여 방법과 보상은 공식 X에서 확인해 주세요.') + '</p>' + hours +
+    function date(key, time) {
+      return '<span>' + key.replace(/-/g, '.') + (time ? ' ' + esc(time) : '') + '</span>';
+    }
+    function row(label, value) {
+      return '<div><dt>' + esc(label) + '</dt><dd>' + value + '</dd></div>';
+    }
+    var period = date(x.s, info.open);
+    if (x.s !== x.e) period += ' ~ ' + date(x.e, info.end);
+    if (info.open) period += info.server ? ' (서버 시간)' : ' (KST)';
+    var kind = {c:'픽업 기간', w:'모집 기간', p:'이벤트 기간'}[x.t] || '이벤트 기간';
+    var details = row(kind, period);
+    if (x.note) details += row('일정 안내', esc(x.note) + ' · 공식 발표에 따라 변경될 수 있습니다.');
+    Object.keys(info.fields || {}).forEach(function (label) {
+      details += row(label, esc(info.fields[label]));
+    });
+    var heading = info.intro ? (info.post ? '공식 X 소개' : '공식 공지 소개') : '일정 요약';
+    return '<section class="sc-guide"><h4>' + heading + '</h4>' +
+      (info.intro ? '<p class="sc-intro">' + esc(info.intro) + '</p>' : '') +
+      '<dl class="sc-facts">' + details + '</dl>' +
       '<div class="sc-sources">' + links.join('') + '</div></section>';
   }
   function calDetail(x) {
@@ -111,15 +124,13 @@
     dialog.innerHTML = '<div class="sc-dhead"><h3 id="sc-dialog-title">' + esc(x.n) + '</h3>' +
       '<button type="button" data-cclose aria-label="닫기">×</button></div>' +
       '<div class="sc-details" data-t="' + x.t + '">' + art + '<div class="sc-entry"><b>VER. ' + x.v + '　' + CALT[x.t][0] +
-      '</b><span class="sc-count">' + calStatus(x) + '</span></div><p>' + x.s.replace(/-/g, '.') +
-      (x.s === x.e ? '' : ' – ' + x.e.replace(/-/g, '.')) + ' <span class="sc-reset">· 달력 05시 전환 (KST)</span></p>' +
-      (x.arc ? '<p>한정 S급 아크 「' + esc(x.arc[0]) + '」 · ' + esc(x.arc[1]) + ' 전용 아크</p>' : '') +
+      '</b><span class="sc-count">' + calStatus(x) + '</span></div>' +
       (BN_CALD[x.n] && BN_CALD[x.n] !== x.v ? '<p>그림에 적힌 기간은 ' + BN_CALD[x.n] + ' 버전 첫 픽업 때 기간이에요.</p>' : '') +
-      (x.note ? '<p>' + esc(x.note) + ' · 공식 발표에 따라 달라질 수 있어요.</p>' : '') +
       calGuide(x) +
       '<div class="sc-tools"><button type="button" class="sc-jump" data-cday="' + x.s + '">시작일로 이동 ↗</button>' +
       (x.ch ? '<a href="' + esc(charHash(x.ch)) + '">' + esc(x.who) + ' 상세 보기 ↗</a>' : own ? '<a href="' + esc(charHash(own)) + '">' + esc(own.name) + ' 상세 보기 ↗</a>' : '') + '</div></div>';
     dialog.showModal();
+    dialog.scrollTop = 0;
   }
   var calSelected = '', calFilter = 'all';
   function calAgenda(rows, key, today) {

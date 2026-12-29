@@ -168,261 +168,7 @@ body.dim #filters { position: relative; z-index: 35; }
 .sort-row .sort-lb { margin-right: 4px; color: var(--muted); font-size: .82rem; }
 .sort-row .chip { font-size: .82rem; padding: 6px 18px; }
 @media (max-width: 720px) { .count-row { margin: -4px 0 10px; } .sort-row .chip { padding: 6px 14px; } }
-/* 버전 캘린더 */
-.cal-vers { margin: 0 0 16px; display: flex; flex-direction: column; gap: 8px; }
-.cal-vrow { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.cal-vg { width: 38px; font-weight: 700; font-size: .85rem; color: var(--muted); }
-.cal-vers button { font: inherit; font-size: .9rem; padding: 6px 16px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); cursor: pointer; }
-.cal-vers button.on { background: var(--accent); border-color: var(--accent); color: #04121a; font-weight: 700; }
-.cal-empty { color: var(--muted); padding: 24px 0; margin: 0; }
-.cal-per { margin: 0 0 12px; font-size: 1.1rem; } .cal-per span { color: var(--muted); font-size: .8rem; }
-.cal-sv { color: var(--c); margin-left: 2px; } .cal-tz { color: var(--muted); font-size: .78em; } .cal-per em { font-style: normal; color: var(--muted); margin: 0 4px; }
-/* 종료된 일정: 회색 계열(칩·막대는 --c 를 회색으로 바꿔 쓰고, 글자와 막대는 한 단계 더 흐리게) */
-.cal-endtag { display: inline-block; margin-left: 4px; padding: 0 6px; border-radius: 999px; font-size: .68rem; font-weight: 700; line-height: 1.6; vertical-align: 1px; color: var(--muted); border: 1px solid var(--line); background: var(--surface2); }
-.cal-pdone, .cal-pdone .cal-sv { color: var(--muted); }
-.cal-vers button.done { color: var(--muted); background: var(--surface2); border-color: var(--line); }
-.cg-row.done .cg-n { color: var(--muted); } .cg-row.done .cg-r { opacity: .8; } .cg-row.done .cg-t i { opacity: .75; }
-/* 날짜별 일정 */
-#cal-box{container-type:inline-size;scroll-margin-top:110px}
-.sc-two,.sc-timeline,#sc-dialog{--ink:#162235;--soft:#495e74;--page:#acbbcb;--paper:#dbe4ed;--tile:#cedbe7;--line:#a8b9cb;--accent:#245971;--over:#c2d3e2;--active:#20334b;--on:#a7f4f7;--c:#9e3868;--e:#196484;--p:#226951;--m:#855218;--v:#5452a2;--tint:#b2eef2;--strike:#dd4479;--shade:#2738571c;color:var(--ink);font-size:14px;line-height:1.4;letter-spacing:-.032em}
-:root[data-theme=dark] :is(.sc-two,.sc-timeline,#sc-dialog){--ink:#f1f4ff;--soft:#a5b3cc;--page:#0b0e19;--paper:#161a2a;--line:#313a51;--tile:#1d2538;--accent:#9ee7ef;--over:#273249;--active:#a1e9ef;--on:#102030;--c:#ff87b4;--e:#79d6eb;--p:#8ee2bc;--v:#b9adff;--m:#f3bf7b;--tint:#20394b;--strike:#f15d90;--shade:#0003;color-scheme:dark}
-
-:where(.sc-two,.sc-timeline,#sc-dialog) button{border:0;color:inherit;background:none;padding:0;cursor:pointer;font:inherit;letter-spacing:inherit}
-.sc-two button:disabled{opacity:.35;cursor:default}
-.sc-two button:hover:not(:disabled),#sc-dialog button:hover{filter:brightness(1.06)}
-.sc-two h3,#sc-dialog h3{margin:0;color:inherit;font-weight:850}
-.sc-mhead,.sc-dhead,.sc-dayhead,.sc-filters,.sc-tools{display:flex;align-items:center;justify-content:space-between}
-.sc-mhead button,.sc-dhead button{width:34px;height:34px;background:var(--tile);border:1px solid var(--line);border-radius:9px;font-size:22px}
-.sc-tiny i{font-style:normal;display:inline-grid;place-items:center;min-width:24px;height:24px;border-radius:8px}
-.sc-current i{background:var(--active);color:var(--on)}
-.sc-sun{color:#b72b56}.sc-sat{color:#155b77}
-:root[data-theme=dark] .sc-sun{color:#ff83ab}:root[data-theme=dark] .sc-sat{color:#7de7f7}
-.sc-sub:before{content:"";display:inline-block;height:.85em;transform:skewX(-15deg)}
-.sc-ava{display:grid;place-items:center;overflow:hidden}
-.sc-ava img{width:100%;height:100%;object-fit:cover}
-.sc-tools{margin-top:16px;gap:12px;flex-wrap:wrap}
-.sc-tools a{color:var(--accent);font-weight:800}
-.sc-two .sc-card,.sc-hero,.sc-entry,.sc-two aside,.sc-entry>span{min-width:0}
-.sc-two .sc-entry{width:100%;word-break:keep-all;overflow-wrap:anywhere}
-.sc-two .sc-filters{justify-content:flex-start}
-.sc-two .sc-sub{margin-bottom:8px}
-.sc-dayhead button{font-size:13px}
-.sc-hero .sc-badge{max-width:100%}
-.sc-emblem{background:#202237;text-align:center;border-radius:12px;margin-top:15px}
-.sc-emblem img{height:112px!important;object-fit:contain!important;background:none!important;padding:15px}
-@container(max-width:480px){
- .sc-dayhead{flex-wrap:wrap}.sc-dayhead button{font-size:12px}
- .sc-two .sc-filters button{padding:7px 5px;font-size:11px}
- .sc-filters .sc-dot{width:5px;height:5px}
- .sc-dayhead span{font-size:11px;margin-left:4px}
- .sc-hero small{max-width:60%;display:block;word-break:keep-all}
- .sc-hero.sc-phase small{max-width:none}
- .sc-two .sc-card .sc-mini{gap:1px}
-}
-@container(max-width:330px){.sc-two .sc-pair{grid-template-columns:1fr}.sc-two .sc-hero img{right:-10%;width:62%}}
-.sc-card{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 4px 0 var(--shade)}
-.sc-filters{gap:6px;flex-wrap:wrap}
-.sc-filters button{font-size:13px;padding:7px 12px;border-radius:8px;font-weight:750;display:flex;align-items:center;gap:7px;white-space:nowrap}
-.sc-filters .sc-on{background:var(--active);color:var(--on)}
-.sc-filters button:not(.sc-on):hover,.sc-mhead button:not(:disabled):hover{background:var(--over)}
-:is(.sc-two,.sc-timeline,#sc-dialog) :is([data-t=c],[data-t=w]){--tone:var(--c)}
-:is(.sc-two,.sc-timeline,#sc-dialog) [data-t=e]{--tone:var(--e)}
-:is(.sc-two,.sc-timeline,#sc-dialog) [data-t=p]{--tone:var(--p)}
-:is(.sc-two,.sc-timeline,#sc-dialog) [data-t=m]{--tone:var(--m)}
-:is(.sc-two,.sc-timeline,#sc-dialog) [data-t=v]{--tone:var(--v)}
-.sc-dot{width:8px;height:8px;border-radius:3px;background:var(--tone);display:inline-block;flex:none}
-.sc-on .sc-dot{background:currentColor}
-.sc-ava{height:32px;width:32px;flex:none;object-fit:cover;border-radius:9px;background:var(--over)}
-.sc-ava.sc-face{border-radius:50%;background:#303346;border:1px solid var(--tone)}
-.sc-two{display:grid;grid-template-columns:34% 1fr;align-items:start;gap:20px}
-.sc-two .sc-card{padding:20px}
-.sc-two aside{display:grid;gap:16px}
-.sc-mhead{margin-bottom:13px}
-.sc-mhead h3{font-size:20px}
-.sc-mini{display:grid;grid-template-columns:repeat(7,1fr);gap:3px}
-.sc-mini>b{text-align:center;color:var(--soft);font-size:12px;padding:6px}
-.sc-tiny{min-height:46px;display:grid;justify-content:center;align-content:center;justify-items:center;gap:2px;font-size:14px;border-radius:10px;font-weight:720}
-.sc-tiny.sc-muted{opacity:.42}
-.sc-tiny.sc-chosen,.sc-tiny:hover{background:var(--over)}
-.sc-tiny.sc-chosen{box-shadow:inset 0 0 0 1.5px var(--accent)}
-.sc-tiny .sc-dot{width:5px;height:5px;display:block}
-.sc-dots{display:flex;gap:3px;min-height:5px}
-.sc-pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0 20px}
-.sc-pair:empty{display:none}
-.sc-hero{height:146px;border-radius:14px;position:relative;overflow:hidden;isolation:isolate;color:white;padding:18px;text-align:left;background:linear-gradient(110deg,var(--base,#20243d) 5%,var(--mid,#434861) 55%,var(--edge,#959aba) 102%)}
-.sc-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(#fff3 1px,transparent 1.3px) 0 0/7px 7px;mask-image:linear-gradient(90deg,transparent 15%,black)}
-.sc-hero img{position:absolute;z-index:-1;right:-4%;top:-5%;height:175%;width:64%;object-fit:contain;object-position:50% 0}
-.sc-hero b{display:block;font-size:24px;letter-spacing:-.055em;font-weight:900;margin:7px 0 0}
-.sc-hero small{font-size:12px;color:#edf6ff}
-.sc-hero em{font:italic 900 11px Arial;letter-spacing:.06em}
-.sc-hero .sc-badge{display:block;width:max-content;margin-top:10px;background:#b9d9df;border-radius:5px;color:#10202a;font-size:11px;padding:3px 7px;font-weight:800}
-.sc-dayhead h3,.sc-sub{font-size:20px}
-.sc-sub{font-size:16px}
-.sc-sub:before{background:var(--strike);width:5px;margin-right:9px}
-.sc-dayhead{gap:8px;margin-bottom:12px}
-.sc-dayhead button,.sc-dhead button{font-weight:750;color:var(--accent)}
-.sc-dayhead span{color:var(--soft);font-size:13px;margin-left:8px}
-.sc-agenda{display:grid}
-.sc-entry{display:grid;grid-template-columns:42px minmax(0,1fr) auto;align-items:center;gap:12px;text-align:left;padding:12px 0;border-bottom:1px solid var(--line)}
-.sc-entry:last-child{border-bottom:0;padding-bottom:3px}
-.sc-entry:hover .sc-ename{color:var(--accent)}
-.sc-entry .sc-ava{width:42px;height:42px}
-.sc-ename{display:block;font-size:15px}
-.sc-desc{font-size:12px;font-weight:540;color:var(--soft);display:block;margin-top:3px}
-.sc-count{font:bold 13px Arial;color:var(--tone);background:color-mix(in srgb,var(--tone) 12%,transparent);border-radius:7px;padding:6px 9px;white-space:nowrap}
-.sc-entry .sc-meter{display:block;height:4px;background:var(--line);border-radius:3px;margin-top:9px;max-width:96%;overflow:hidden}
-.sc-meter u{height:100%;display:block;background:var(--tone)}
-.sc-two .sc-filters{margin:0 -4px 4px;gap:3px}
-.sc-two .sc-filters button{padding:7px 10px}
-.sc-two .sc-card .sc-sub{margin-bottom:8px}
-.sc-two .sc-entry{padding:10px 0}
-.sc-two .sc-entry:last-child{padding-bottom:0}
-#sc-dialog{border:1px solid var(--line);border-radius:18px;max-height:85dvh;max-width:94%;width:468px;background:var(--paper);color:var(--ink);padding:0 20px 21px;box-shadow:0 18px 80px #0004}
-#sc-dialog::backdrop{background:#050916a6;backdrop-filter:blur(4px)}
-.sc-dhead{padding:16px 0;border-bottom:1px solid var(--line);background:var(--paper);position:sticky;top:0;z-index:2;gap:10px}
-.sc-dhead h3{font-size:19px}
-.sc-dhead button{flex:none}
-.sc-details img{height:172px;display:block;width:100%;object-fit:cover;border-radius:12px;background:var(--tile);margin-top:15px}
-.sc-details img.sc-facepic{object-fit:contain}
-.sc-details img.sc-whole{height:auto} /* 캘린더 전용 그림(BN_CAL)은 자르지 않고 전체를 보여 줘요 */
-.sc-details p{color:var(--soft);margin:12px 0 0}
-.sc-details b{color:var(--tone)}
-.sc-details .sc-entry{grid-template-columns:1fr auto}
-.sc-guide{margin-top:14px;padding:14px 16px;border-radius:12px;background:var(--tile);word-break:keep-all;overflow-wrap:anywhere}
-.sc-guide h4{margin:0;color:var(--ink);font-size:15px;font-weight:850}
-.sc-guide h4::before{content:"";display:inline-block;width:4px;height:13px;margin-right:7px;border-radius:3px;vertical-align:-1px;background:var(--tone)}
-.sc-guide p{margin:7px 0 0;line-height:1.65;color:var(--ink)}
-.sc-guide .sc-hours{font-size:13px;color:var(--soft);font-variant-numeric:tabular-nums}
-.sc-sources{display:flex;flex-wrap:wrap;gap:2px 15px;border-top:1px solid var(--line);margin:11px 0 -5px;padding-top:6px}
-.sc-sources a{display:inline-flex;align-items:center;min-height:34px;color:var(--accent);font-size:13px;font-weight:800;text-decoration:none}
-.sc-sources a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:3px}
-.sc-reset{white-space:nowrap;font-size:12px}
-@media(max-width:500px){
-  #sc-dialog{max-height:93dvh;padding:0 14px 14px}
-  .sc-dhead{padding:11px 0}
-  .sc-guide{padding:12px;margin-top:11px}
-  .sc-details .sc-tools{margin-top:12px}
-}
-.sc-periodtag{margin:12px 0 0;padding:10px 14px;background:var(--tile);font-size:13px;border-radius:9px;color:var(--soft)}
-@container(max-width:940px){.sc-two{grid-template-columns:38% 1fr;gap:12px}
-.sc-two .sc-card{padding:14px}
-.sc-hero{padding:12px;height:129px}
-.sc-hero img{right:-10%}
-}
-@container(max-width:750px){.sc-two{grid-template-columns:1fr}
-.sc-two aside{display:contents}
-.sc-upcoming{order:3}
-.sc-filters,.sc-two .sc-filters{gap:2px;width:100%;justify-content:space-between}
-.sc-filters button,.sc-two .sc-filters button{padding:7px 6px;font-size:12px;gap:4px}
-.sc-dot{width:6px;height:6px}
-.sc-tiny{min-height:36px;font-size:12px}
-.sc-mhead{margin-bottom:3px}
-.sc-mhead h3,.sc-dayhead h3{font-size:17px}
-.sc-hero{height:119px;padding:10px}
-.sc-hero b{font-size:20px}
-.sc-hero small{font-size:10px}
-.sc-hero img{height:147%;width:82%;right:-19%;top:3%}
-.sc-pair{gap:7px;margin-bottom:12px}
-.sc-entry .sc-ava{width:36px;height:36px}
-.sc-entry{grid-template-columns:36px minmax(0,1fr) auto;gap:9px}
-.sc-ename{font-size:13px}
-.sc-desc{font-size:11px}
-.sc-count{font-size:11px}
-.sc-two .sc-card{padding:13px}
-.sc-card{border-radius:14px}
-}
-.sc-tiny.sc-chosen:not(.sc-current) i{background:#acebf1;color:#163c51}
-:root[data-theme=dark] .sc-tiny.sc-chosen:not(.sc-current) i{background:#d8e4ff;color:#1b3252}
-.sc-tiny.sc-current{opacity:1}
-.sc-upcoming .sc-sub small{font-size:12px;color:var(--soft);margin-left:5px}
-.sc-upcoming .sc-ename,.sc-upcoming .sc-desc{white-space:normal;overflow-wrap:anywhere;word-break:keep-all}
-.sc-hero[data-element="빛"]{background:linear-gradient(108deg,#394556 3%,#536174 49%,#85859e 72%,#a8bcb9 90%,#c3c6b4)}
-.sc-hero[data-element="상"]{--base:#413a32;--mid:#6b5940;--edge:#bfa574}
-.sc-hero[data-element="령"]{--base:#273f42;--mid:#3c605d;--edge:#7da99d}
-.sc-hero[data-element="암"]{--base:#34314c;--mid:#564f77;--edge:#958bb7}
-.sc-hero[data-element="주"]{--base:#49303f;--mid:#754556;--edge:#b77b88}
-.sc-hero[data-element="혼"]{--base:#283d52;--mid:#405c77;--edge:#7da4be}
-.sc-hero:before{opacity:.48}
-.sc-hero.sc-phase{grid-column:1/-1}
-.sc-hero.sc-phase img{height:74%;aspect-ratio:1;width:auto;right:20%;transform:translateX(50%);top:13%;object-position:center;padding:10px;border-radius:50%;background:#13182dc9;box-shadow:0 0 0 1px #ffffff47,0 5px 18px #100b2233}
-.sc-hero.sc-phase b small{font-size:14px;margin-left:5px;letter-spacing:0}
-.sc-hero.sc-phase .sc-badge{background:#e2d6bc;color:#392f25}
-.sc-details .sc-estimate{color:var(--soft);font-size:13px}
-
-.sc-jump{padding:9px 14px;border-radius:9px;background:var(--active);color:var(--on);font-weight:800}
-@container(max-width:420px){.sc-hero.sc-phase img{height:62%;top:19%;right:18%;padding:7px}
-.sc-hero.sc-phase b{margin-top:4px}
-.sc-hero.sc-phase .sc-badge{margin-top:6px}
-}
-
-/* 버전 전체 일정 */
-.cal-vers{position:relative}
-.cal-vers .cal-vrow:first-child{padding-right:174px}
-#site-main .archive .cal-vers .sc-toggle{position:absolute;top:12px;right:13px;background:var(--arc-focus);color:var(--arc-deep);font-weight:850;display:inline-flex;gap:8px;align-items:center;border:0}
-#site-main .cal-vers .sc-toggle svg{width:17px;height:17px}
-.sc-timeline button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
-.sc-timeline button:disabled{cursor:default;opacity:.4}
-.sc-timeline .sc-topline{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:14px 16px}
-.sc-topline .sc-tools{margin:0;gap:8px;font-size:17px}
-.sc-timeline .sc-tools button{border-radius:8px;padding:6px 10px;background:var(--tile);font-size:14px;font-weight:750}
-.sc-timeline .sc-tools .sc-jump,.sc-timeline .sc-filters .sc-on{background:var(--active);color:var(--on)}
-.sc-timeline .sc-filters button{padding:8px;font-size:13px;font-weight:750}
-.sc-scroll{--pin:225px;max-height:72vh;overflow:auto;scrollbar-width:thin;overscroll-behavior-x:contain;scroll-padding-left:var(--pin);scroll-padding-top:54px}
-.sc-lines{min-width:calc(var(--pin) + var(--days)*22px)}
-.sc-line{display:grid;grid-template-columns:var(--pin) minmax(0,1fr);border-top:1px solid color-mix(in srgb,var(--line) 60%,transparent)}
-.sc-line .sc-pin{position:sticky;left:0;z-index:2;display:flex;align-items:center;padding:6px 10px;gap:9px;min-height:46px;text-align:left;font-size:13px;font-weight:750;letter-spacing:-.03em;background:var(--paper);border-right:1px solid var(--line);overflow-wrap:anywhere}
-.sc-pin small{display:block;color:var(--soft);font-size:11px}
-.sc-track{display:grid;grid-template-columns:repeat(var(--days),minmax(0,1fr));align-items:center;background:linear-gradient(90deg,transparent calc(100% - 1px),color-mix(in srgb,var(--line) 62%,transparent) 0) 0 0 / calc(100% / var(--days)) 100%}
-.sc-line.sc-head{position:sticky;top:0;z-index:3;background:var(--tile);border-bottom:1px solid var(--line)}
-.sc-head .sc-pin{background:var(--tile)}
-.sc-head .sc-col{display:grid;justify-items:center;align-content:center;gap:3px;min-height:52px;font-size:12px;font-weight:800}
-.sc-col small{font-size:10px;color:var(--soft)}
-.sc-col i{display:inline-grid;place-items:center;border-radius:6px;font-style:normal;min-width:20px;height:21px}
-.sc-trackmark{grid-row:1;align-self:stretch}
-.sc-trackmark,.sc-head .sc-selected{background:var(--over);border-inline:1px solid var(--accent)}
-.sc-trackmark.sc-now,.sc-head .sc-current{background:var(--tint);border-inline:1px solid var(--accent);box-shadow:none}
-.sc-track .sc-bar{position:relative;grid-row:1;display:flex;align-items:center;justify-content:space-between;height:28px;border-radius:6px;border-left:3px solid var(--tone);font-size:11px;font-weight:800;background:color-mix(in srgb,var(--tone) 18%,var(--paper));color:var(--tone);margin:0 2px;padding:0 5px;white-space:nowrap;overflow:clip}
-.sc-track .sc-bar span{position:sticky;left:calc(var(--pin) + 7px)}
-.sc-line[data-t=c] .sc-bar{background:#83485e;color:white;border-color:#de89a9}
-.sc-track .sc-bar.sc-past{background:var(--tile);color:var(--soft);border-color:var(--soft)}
-.sc-track .sc-left{margin-left:0;border-radius:0 6px 6px 0;border-left:none}
-.sc-track .sc-right{margin-right:0;border-radius:6px 0 0 6px}
-.sc-track .sc-left:before{content:'‹'}.sc-track .sc-right:after{content:'›'}
-.sc-track .sc-bar:hover{box-shadow:inset 0 0 0 1px currentColor}
-.sc-line .sc-pin:hover,.sc-track .sc-col:hover{background-color:var(--over)}
-.sc-foot{padding:12px 16px;font-size:12px;color:var(--soft);border-top:1px solid var(--line)}
-@container(max-width:720px){
- .cal-vers .cal-vrow:first-child{padding-right:0}
- #site-main .archive .cal-vers .sc-toggle{top:auto;bottom:8px;right:8px;min-height:32px;padding:5px 9px;font-size:12px}
- .sc-scroll{--pin:120px;max-height:70vh}
- .sc-lines{min-width:calc(120px + var(--days)*32px)}
- .sc-line{grid-template-columns:120px minmax(0,1fr)}
- .sc-line .sc-pin{gap:5px;padding:6px;font-size:11px}
- .sc-line .sc-ava{width:24px;height:24px}
- .sc-timeline .sc-topline{padding:10px 8px;gap:7px;justify-content:center}
- .sc-topline .sc-tools{font-size:14px;gap:5px}
- .sc-timeline .sc-tools button{font-size:12px;padding:7px}
- .sc-timeline .sc-filters button{padding:7px 4px;font-size:11px;gap:4px}
-}
-/* 얼굴 확대 그림(BN_CALH): 카드 높이에 꽉 채우고, 얼굴(그림의 가로 52%)이 카드 오른쪽 70% 자리에 와요 */
-.sc-two .sc-hero.sc-close img{left:70%;right:auto;top:0;width:auto;max-width:none;height:100%;aspect-ratio:2.2;transform:translateX(-52%);mask-image:linear-gradient(90deg,transparent 20%,#000 43%)}
-.sc-hero.sc-close:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--base,#20243d) 8%,transparent 62%)}
-@container(max-width:980px){.sc-two .sc-hero.sc-close img{left:71%}}
-/* 아크 픽업 카드: 홈 배너처럼 여백을 둔 틀 안에 기본 아크 그림(그림 파일 자체에 15% 여백이 있어서 안쪽 여백은 안 줘요). 배경은 픽업 그림 색(BN_CALB). 아크 이름이 길어서 글자를 조금 줄여요 */
-.sc-arcbox{position:absolute;z-index:-1;right:12px;top:50%;width:126px;height:126px;transform:translateY(-50%);box-sizing:border-box;border-radius:20px;border:1px solid #ffffff4d;background:radial-gradient(circle,#ffffff4d,#ffffff1f 60%,#ffffff0d)}
-.sc-two .sc-hero .sc-arcbox img{position:static;display:block;width:100%;height:100%;object-fit:contain;object-position:center;filter:drop-shadow(0 4px 7px #0006)}
-.sc-two .sc-hero.sc-arc b{font-size:18px;line-height:1.2;max-width:calc(100% - 116px);word-break:keep-all}
-.sc-two .sc-hero.sc-arc small{color:#fff}
-/* 폰·태블릿(카드 폭이 좁을 때): 글자는 위, 날짜는 아래에 붙이고 아크 틀은 오른쪽 아래. 높이는 최소값만 정해서 글자가 길어지거나 글꼴이 커지면 카드가 같이 늘어나요 */
-@container(max-width:980px){.sc-two .sc-hero:not(.sc-phase){height:auto;min-height:152px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:12px 10px}
-.sc-two .sc-hero:not(.sc-phase) .sc-badge{margin-top:auto}
-.sc-two .sc-hero:not(.sc-phase) small{margin-bottom:8px}
-.sc-arcbox{right:7px;top:auto;bottom:7px;width:94px;height:94px;transform:none;border-radius:16px}
-.sc-two .sc-hero.sc-arc b{font-size:15px;max-width:none;margin-top:5px}.sc-two .sc-hero.sc-arc.sc-long b{font-size:14px}
-.sc-two .sc-hero.sc-arc em{font-size:10px}.sc-two .sc-hero.sc-arc small{max-width:calc(100% - 88px)}}
-@container(min-width:640px) and (max-width:750px){.sc-arcbox{right:12px;bottom:12px;width:126px;height:126px}.sc-two .sc-hero.sc-arc b{font-size:17px;max-width:calc(100% - 128px)}.sc-two .sc-hero.sc-arc.sc-long b{font-size:15px}}
-@container(max-width:430px){.sc-two .sc-hero:not(.sc-phase){min-height:142px}.sc-arcbox{width:85px;height:85px}.sc-two .sc-hero.sc-arc small{max-width:calc(100% - 79px)}}
-@container(max-width:330px){.sc-arcbox{right:10px;top:50%;bottom:auto;width:112px;height:112px;transform:translateY(-50%)}.sc-two .sc-hero.sc-arc b{max-width:calc(100% - 108px)}.sc-two .sc-hero.sc-arc small{max-width:none}}
+</style><link rel="stylesheet" href="calendar.css?v=6ee9e7a3b24d"><style>
 /* 홈 */
 .home { min-height: 100vh; min-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 24px; text-align: center; position: relative; overflow: hidden; }
@@ -9274,260 +9020,719 @@ function statIcHtml(label) {
       ] }
   };
   var CALV = [['1.n', ['1.0', '1.1', '1.2', '1.3', '1.4', '1.5', '1.6']], ['2.n', ['2.0']]];
-// 캘린더 상세 안내. 같은 이름으로 돌아오는 이벤트는 '이름@버전'이 공통 설명보다 우선합니다.
-var CAL_GUIDES = {
-  '시즌 선물@1.0': '정식 출시 버전의 출석 이벤트예요. 게임 내 이벤트 화면에서 출석 진행도와 일차별 선물을 확인할 수 있어요.',
-  '시즌 선물': '버전 기간 중 총 7일 출석하면 한정 보드에서 쓰는 진실의 주사위 10개를 받을 수 있어요.',
-  '민트의 휴일 (교환 코드 사용 기한)': '「민트의 휴일」에서 받은 교환 코드를 사용할 수 있는 마지막 날이에요. 코드를 이미 받았다면 기한 안에 게임에서 등록해 주세요.',
-  '제로 동행@1.0': '동행할 캐릭터를 고른 뒤 일일 임무와 동행 임무를 진행해요. 환석, 유빙 극장 티켓, 비틀 코인 등을 받을 수 있어요.',
-  '순찰 작전 행동': '헤테로 시티를 순찰하며 적대 이상과 가루다 일당을 처치해요. 모은 포인트로 등급을 올리면 환석, 확장 코어, 폰즈를 받아요.',
-  '광란의 질주': '폰즈나 환석으로 여는 차량 테마 블라인드 박스예요. 첫 뽑기는 5만 폰즈 또는 환석 50개이며, 비용이 점차 올라가요. 15회 뽑으면 모든 상품을 얻어요.',
-  '인기글 굽는 중': '베이글 크리에이터가 되어 게시물을 만드는 이벤트예요. 참여 보상으로 환석, 기만의 주사위, 폰즈 등을 받을 수 있어요.',
-  '무법 레이싱': '여섯 명이 함께 달리는 무제한 레이스예요. 경주에 참여해 이벤트 재화를 모으고 보상으로 교환해 보세요.',
-  '13일간의 단잠': '잠든 라크리모사를 만나는 이벤트예요. 라크리모사를 만나면 환석과 유빙 극장 티켓 등을 받을 수 있어요.',
-  '해오름섬 여행기': '섬 곳곳에 얽힌 이야기를 모아 해오름섬 괴담집을 완성해요. 환석, 특급 헌터 가이드와 혼돈 염료 등이 보상이에요.',
-  '파이트 토너먼트': '파이트 클럽에서 주먹으로 승부를 겨뤄요. 기간 한정 임무를 완료하면 환석을 얻을 수 있어요.',
-  '시련의 연회': '전투 스테이지별 챌린지를 완료하고 환석, 기만의 주사위와 육성 재료 등을 받는 이벤트예요.',
-  '시련의 연회@1.3': '마몬과 모픽스가 새로 합류한 챌린지예요. 각 전투 스테이지를 돌파해 기간 한정 보상을 모아 보세요.',
-  '시련의 연회@1.5': '챌린지 스테이지를 공략해 「연회·무장」 칭호와 환석, 기만의 주사위, 혼돈 염료 등을 받을 수 있어요.',
-  '폰즈 러시': '도시 일상에서 도시 활력제를 소모하면 폰즈를 두 배로 받아요. 혜택은 도시 활력제 700개까지 적용돼요.',
-  '픽셀 대방출': '후디니의 마술 무대·계략 무대, 버블캔 공장, 토끼굴에서 본성 픽셀을 쓰면 이벤트 한도 안에서 보상이 두 배가 돼요.',
-  '활력제 충전': '도시 일상에서 도시 활력제를 두 배 효율로 소모할 수 있어요. 도시 일상 보상을 모으기 좋은 기간이에요.',
-  '골드러시 대작전': '「핑크퍼스를 털어라」에서 폰즈를 모으는 효율이 평소의 두 배로 올라가요.',
-  '라크리모사, 좋은 사람!': '공식 X 계정을 팔로우한 뒤 응원 문구와 지정 해시태그를 넣어 게시물을 공유하는 이벤트예요. 추첨으로 100명에게 환석 50개씩을 선물해요.',
-  '여름 특별 선물': '1.2 버전이 끝나기 전에 캐릭터를 생성한 감정사에게 상시 S급 캐릭터 선택 상자 1개를 게임 내 우편으로 지급해요.',
-  '블라인드 박스 〈훼손된 네온〉': '한정 차량 Draco와 제로의 「수훈의 날」 코스튬 및 염색을 얻을 수 있어요. 폰즈나 환석을 쓰며 15회 뽑으면 모든 구성품을 받아요.',
-  '999일 야화': '용사 소대를 꾸려 워런 대륙 정복에 도전해요. 이벤트에 참여하면 환석과 기만의 주사위 등을 받을 수 있어요.',
-  '아슬아슬 숨바꼭질': '숨바꼭질에 참여해 「종이컵 전화기」를 모으세요. 이벤트 상점에서 모은 재화를 보상으로 교환할 수 있어요.',
-  '땅땅땅': '친구들과 함께 경매에 참여해 물건의 가치를 판단하고 입찰가를 정하는 이벤트예요.',
-  '어획 대작전': '나쿠펜다 공원의 낚시터에서 「바다 낚시꾼」에 참여해 어획 레벨을 올리세요. 환석과 유빙 극장 티켓 등을 얻을 수 있어요.',
-  '워런 카드 뒤집기': '매일 임무를 완료해 카드를 뒤집을 기회를 얻고, 카드를 열어 워런 테마 보상을 확인해 보세요.',
-  '신쿠와 함께 맛집 탐방': '공식 X 계정을 팔로우한 뒤 게시물에서 신쿠와 먹고 싶은 음식을 골라요. 추첨으로 100명에게 환석 100개씩을 지급해요.',
-  '배구 스타': '팀원과 함께 해변에서 비치발리볼을 즐겨요. 「빛나는 여름」 프로필 테두리와 「이상적인 코트」 명함 등을 모을 수 있어요.',
-  '파도를 가르는 질주': '바다를 무대로 펼쳐지는 레이싱 챌린지예요. 코스를 완주하고 환석, 폰즈, 유빙 극장 티켓 등을 획득해 보세요.',
-  '난파선 보물찾기': '「표류하는 유리병 편지」를 모아 이벤트 상점에서 한정 프로필 테두리와 각종 보상으로 교환해요.',
-  '궤도 너머의 메아리': '끝까지 살아남아야 하는 생존 챌린지예요. 지정 임무를 완료하면 한정 칭호와 이벤트 보상을 얻을 수 있어요.',
-  '산들바람 속 라이딩': '자전거 초대를 완료하면 해당 캐릭터와 함께 자전거를 탈 수 있어요.',
-  '환상 간파 챌린지': '잔홍이 일으킨 환상에 어떻게 대처할지 공식 X 게시물의 이미지에서 선택하고 결과를 공유하는 이벤트예요.',
-  '「푸카 페스티벌」 특별 선물': '우편을 열면 9월 30일 업데이트 후 진실의 주사위 10개와 「태엽감기」 테두리, 10월 21일 점검 후 아카네 코스튬과 200만 폰즈를 받을 수 있어요.',
-  '푸카 파라다이스 여행기': '푸카 파라다이스에서 기간 한정 기연을 완료해 스탬프를 모아요. 보상으로 환석과 기만의 주사위 등을 받을 수 있어요.',
-  '심층 탐사': '열차를 배경으로 한 스테이지에 도전해요. 클리어 보상에는 「궤도 너머의 기관사」 칭호와 환석, 폰즈가 포함돼요.',
-  '숯덩이의 보물': '숯덩이의 수집품을 지키며 「알록달록 꽃사탕」을 모아요. 최고 점수에 따라 추가 보상도 받을 수 있어요.',
-  '바삭! 황금 더블 크런치': '이벤트에 참여해 「캐러멜 회전초」를 모으세요. 캐러멜 상점에서 환석, 폰즈, 유빙 극장 티켓 등으로 바꿀 수 있어요.',
-  '푸카 카드 뒤집기': '일일 임무로 카드를 뒤집을 기회를 얻어요. 카드에 숨은 환석과 기만의 주사위 등을 찾아보세요.',
-  '레이븐의 초대장': '전용 링크로 신규·복귀 감정사를 초대하는 웹 이벤트예요. 최대 환석 540개와 프로필 테두리, 진실의 주사위 등을 받을 수 있어요.',
-  '시티 익스프레스': '화물 배송 임무로 「쿠바」를 모아 차량 C001 등으로 교환해요. 한정 임무를 모두 마치면 명함 「원대한 포부」도 받아요.',
-  '탄탄대로': '전차 「철강호」 출시 기념 이벤트예요. 전차를 몰고 전투에 참여해 TX 기념 코인을 모으세요.',
-  '시티 오너': '도시를 말판 삼아 거리를 설계하고 건물을 지어요. 「큰 그림」 칭호와 「헤테로 스카이라인」 명함 등을 얻을 수 있어요.',
-  '기상천외 카드 뒤집기': '호박으로 변한 헤테로 시티에서 일일 임무를 완료하고, 획득한 기회로 카드를 뒤집어 보상을 확인해요.',
-  '엘림과의 통화': '공식 X 계정을 팔로우하고 게시물에서 대화 주제를 골라 엘림과 통화해요. 참여자 100명을 추첨해 환석 100개씩을 지급해요.',
-  '다음을 기약하며': '니샤와 업무를 나누고 함께 조사하는 웹 이벤트예요. 환석, 한정 프로필, 폰즈는 이벤트가 끝나기 전에 수령해야 해요.',
-  '과거의 잔상': '다섯 파티가 차례로 출전하는 릴레이 전투예요. 기억의 조각 속에서 한정 임무를 완료하면 환석, 유빙 극장 티켓, 폰즈 등을 받아요.',
-  '이상 결투': '챌린지 대전에서 한 번 이기면 「최고의 헌터」 칭호를 얻어요. 획득한 광채 카드는 상점에서 환석, 기만의 주사위 등으로 교환할 수 있어요.',
-  '블라인드 박스 〈캠핑 여행기〉': '폰즈나 환석으로 뽑을 때마다 비용이 올라가며 15회면 모든 보상을 얻어요. 한정 차량 OFFLINE과 미라클 퍼레이드가 포함되며, OFFLINE을 얻으면 캠핑 가구 세트도 함께 받아요.',
-  '제로 동행@1.6': '파라다이스 버전의 동행 임무로 포인트를 쌓아 동행 레벨을 올려요. 레벨별로 환석, 폰즈, 특급 헌터 가이드, 비틀 코인 등을 받아요.',
-  '드보르자크 슈퍼컵': '캐릭터를 자전거 뒷자리에 태우고 특별 코스를 달려요. 코스에 흩어진 기념 코인을 모으면서 제한 시간 안에 결승선을 통과하세요.',
-  '바삭바삭 보물찾기': '다과 속에 숨겨진 보물을 찾아내는 1.6 버전 후반 이벤트예요. 세부 보상과 참여 조건은 게임 내 공지에서 확인해 주세요.',
-  '따끈따끈 겨울 선물': '공식 X 계정을 팔로우하고 원하는 선물 상자를 고르는 이벤트예요. 참여자 중 100명을 추첨해 환석 100개씩을 선물해요.',
-  '2.0 전반 픽업 (네모)': '「게흐로스 섬 통신」에서 무덤 탐사자로 소개된 네모예요. 아래 공식 글은 캐릭터 소개로, 픽업 기간은 포함하지 않아요.',
-  '2.0 후반 픽업 (도요)': '「게흐로스 섬 통신」에서 첫인사를 전한 도요예요. 아래 공식 글은 캐릭터 소개이며 후반 픽업 날짜는 예상이에요.'
-};
-// @NTE_KO 버전별 일정표. 개별 글과 구분해서 표시합니다.
+// 일정명과 버전이 모두 일치할 때만 연결합니다. intro는 원문, fields는 정리한 정보입니다.
+// post는 @NTE_KO 게시물 번호, news는 한국 공식 공지 경로입니다.
+// open/end는 공지 시각이며 홈 배너와 달력의 05시 전환과 별개입니다.
 var CAL_X_OVERVIEW = {
-  '1.0': '2048785101732073922',
-  '1.1': '2061749670209278186',
-  '1.2': '2074074627169485230',
-  '1.3': '2089687608297488705',
-  '1.4': '2104813428414042456',
-  '1.5': '2120094111181000760',
-  '1.6': '2135299325685072205'
+  "1.0": "2048785101732073922",
+  "1.1": "2061749670209278186",
+  "1.2": "2074074627169485230",
+  "1.3": "2089687608297488705",
+  "1.4": "2104813428414042456",
+  "1.5": "2120094111181000760",
+  "1.6": "2135299325685072205"
 };
-var CAL_ROUTE = "프롤로그에서 에이본 골동품 가게로 이동하면 열리는 유령호 특별 노선이에요. 챌린지를 완료하면 환석, 폰즈, 운행 기록 등을 얻어요.";
-var CAL_ROUTE_PREVIEW = "「궤도 너머」의 유령호 특별 노선이에요. 이 기간에 적용되는 전투 조건과 단계별 도전 보상은 게임 내 노선 안내에서 확인해 주세요.";
-var CAL_RERUN_ARC = "복각 한정 아크 연구 모집이에요. 같은 기간 열리는 캐릭터 한정 보드와 별도로 아크 상점에서 참여해요.";
-var CAL_KEY_ARC = "삼중 열쇠를 사용해 아크 연구에 참여해요. 기간 중 해당 한정 아크의 획득 확률이 높아져요.";
-// 공식 한국 공지는 버전별로 나누고 후반 공지에는 2를 붙입니다.
 var CAL_NEWS = {
-  JUN: 'gamebroad/20260602/262473',
-  JUL: 'gamenews/20260706/263025',
-  JUL2: 'gamenews/20260728/263292',
-  DEC2: 'gamebroad/20261130/265302',
-  OCT2: 'gamenews/20261019/264679',
-  SEP2: 'gamenews/20260908/263945',
-  JUN2: 'gamebroad/20260623/262806',
-  DEC: 'gamenews/20261221/265738',
-  NOV: 'gamenews/20261109/264952',
-  OCT: 'gamenews/20260929/264413',
-  AUG: 'gamenews/20260817/263607'
+  "JUN": "gamebroad/20260602/262473",
+  "JUL": "gamenews/20260706/263025",
+  "JUL2": "gamenews/20260728/263292",
+  "DEC2": "gamebroad/20261130/265302",
+  "OCT2": "gamenews/20261019/264679",
+  "SEP2": "gamenews/20260908/263945",
+  "JUN2": "gamebroad/20260623/262806",
+  "DEC": "gamenews/20261221/265738",
+  "NOV": "gamenews/20261109/264952",
+  "OCT": "gamenews/20260929/264413",
+  "AUG": "gamenews/20260817/263607"
 };
-// X 게시물 번호는 문자열로 보존합니다. 시간은 상세 안내에만 사용하며 배너와 달력은 05시 전환을 유지합니다.
-function calPost(post, text, open, end) {
-  return { post:post, text:text, open:open, end:end };
-}
-function calNews(news, open, end, server) {
-  return {news:news, open:open || '점검 후', end:end || '06:59', server:server};
-}
-function calDailyNews(news) { return {news:news, open:'05:00', end:'04:59', server:true}; }
-var CAL_FIRST = 'A급 민트·에드가·아들러', CAL_SECOND = 'A급 하니엘·우미츠키·스키아';
-function calBoard(group) {
-  return group + '도 등장하는 한정 S급 캐릭터 보드예요. 프롤로그에서 에이본 골동품 가게로 이동하는 임무를 마치면 보드가 열려요.';
-}
-function calRerun(benefit) {
-  return '복각 한정 보드예요. 「' + benefit + ' 특전」과 전용 아크 연구 모집도 함께 돌아와요. 한정 보드끼리는 S급 확정 획득까지 쌓은 횟수를 공유해요.';
-}
-function calKeyGuide(key) {
-  return '프롤로그에서 에이본 골동품 가게로 이동한 뒤 삼중 열쇠 또는 ' + key + ' 열쇠로 연구에 참여해요. 기간 중 이 아크의 획득 확률이 높아져요.';
-}
-function calPickupPost(post, text) { return calPost(post, text, '점검 후', '06:59'); }
-function calRoutePost(post) { return calPost(post, CAL_ROUTE, '06:00', '05:59'); }
-var CAL_GUIDE_INFO = {
-  '1.0': {
-    '초대 가주 넘버원 (나나리)': calPost('2048962886169747668', calBoard(CAL_FIRST), '서버 오픈 후', '06:59'),
-    '달빛 한 잔 (호토리)': calPickupPost('2053686535321485529', calBoard(CAL_SECOND)),
-    '타이거 특간': calPost('2048964425252823077', CAL_KEY_ARC, '서버 오픈 후', '06:59'),
-    '밝은 달 특간': calPickupPost('2053690310434095279', CAL_KEY_ARC),
-    '제로 동행': calPost('2053762033989173759', null, '점검 후', '05:59'),
-    '순찰 작전 행동': calPost('2053765807809929330', null, '13:00', '05:59')
+var CAL_SHARED_FIELDS = {
+  "시즌 선물": {
+    "참여 방법": "버전 기간 중 누적 7일 출석",
+    "이벤트 보상": "진실의 주사위 ×10"
   },
-  '1.1': {
-    '단꿈에서 깨어날 때 (라크리모사)': calPickupPost('2061296683976212961', '한정 S급 라크리모사가 등장해요. 진실의 주사위 또는 단꿈 주사위를 던져 나온 수만큼 이동하고, 도착한 칸의 아이템을 받아요.'),
-    '돌아올 수 없는 길 (카오스)': {post:'2069584247611064679', news:CAL_NEWS.JUN2, text:calBoard(CAL_SECOND), open:'점검 후', end:'06:59'},
-    '녹턴 특간': calPickupPost('2061300455570018588', CAL_KEY_ARC),
-    '사냥꾼 특간': {news:CAL_NEWS.JUN2, text:'한정 아크 연구 모집이에요. 카오스 캐릭터의 한정 보드와 같은 기간에 아크 상점에서 진행돼요.', open:'점검 후', end:'06:59'},
-    '광란의 질주': calNews(CAL_NEWS.JUN),
-    '시즌 선물': calNews(CAL_NEWS.JUN),
-    '인기글 굽는 중': calNews(CAL_NEWS.JUN),
-    '무법 레이싱': calNews(CAL_NEWS.JUN),
-    '13일간의 단잠': calNews(CAL_NEWS.JUN),
-    '해오름섬 여행기': calNews(CAL_NEWS.JUN),
-    '파이트 토너먼트': {post:'2069584247611064679', news:CAL_NEWS.JUN2, open:'점검 후', end:'06:59'},
-    '시련의 연회': calNews(CAL_NEWS.JUN, '11:00', '06:59'),
-    '폰즈 러시': calNews(CAL_NEWS.JUN, '06:00', '05:59'),
-    '픽셀 대방출': calDailyNews(CAL_NEWS.JUN2),
-    '라크리모사, 좋은 사람!': {post:'2062013907171168597'},
-    '새벽의 고리': {text:CAL_ROUTE_PREVIEW},
-    '포효의 고리': calPost('2067064694666387770', CAL_ROUTE, '07:00', '05:59'),
-    '어둠의 고리': calRoutePost('2072138119353368594')
+  "픽셀 대방출": {
+    "대상 콘텐츠": "후디니의 마술 무대·계략 무대, 버블캔 공장, 토끼굴",
+    "이벤트 혜택": "본성 픽셀 소모 시 한도 내 보상 2배"
   },
-  '1.2': {
-    '동틀 녘 (신쿠)': calPickupPost('2073617872119861687', calBoard(CAL_FIRST)),
-    '생명선 (일로이)': calPickupPost('2081560205662331015', calBoard(CAL_SECOND)),
-    '결의 특간': calPickupPost('2073621642597548354', calKeyGuide('결의')),
-    '꿈의 문 특간': calPickupPost('2081563976891326876', calKeyGuide('꿈의 문')),
-    '여름 특별 선물': calNews(CAL_NEWS.JUL),
-    '시즌 선물': calNews(CAL_NEWS.JUL),
-    '블라인드 박스 〈훼손된 네온〉': {post:'2073995358469022173', news:CAL_NEWS.JUL, open:'점검 후', end:'06:59'},
-    '999일 야화': calNews(CAL_NEWS.JUL),
-    '아슬아슬 숨바꼭질': calNews(CAL_NEWS.JUL, '11:00', '06:59'),
-    '땅땅땅': calNews(CAL_NEWS.JUL2),
-    '어획 대작전': calNews(CAL_NEWS.JUL2, '05:00', '05:59', true),
-    '워런 카드 뒤집기': calDailyNews(CAL_NEWS.JUL2),
-    '활력제 충전': calDailyNews(CAL_NEWS.JUL),
-    '골드러시 대작전': calDailyNews(CAL_NEWS.JUL),
-    '픽셀 대방출': calDailyNews(CAL_NEWS.JUL2),
-    '폰즈 러시': calDailyNews(CAL_NEWS.JUL2),
-    '신쿠와 함께 맛집 탐방': {post:'2074697483268289003'},
-    '들불의 고리': calRoutePost('2077271946379841647'),
-    '격랑의 고리': calRoutePost('2082345379983704213'),
-    '달빛의 고리': calRoutePost('2087418812295463219')
+  "노선 예고": {
+    "진행 방식": "궤도 너머 · 유령호 특별 노선 챌린지",
+    "세부 안내": "노선별 전투 조건과 단계 보상은 게임 내 이벤트에서 확인하세요."
   },
-  '1.3': {
-    '현혹의 그림자 (잔홍)': calPickupPost('2089170347388023130', calBoard(CAL_FIRST)),
-    '초대 가주 넘버원 (나나리)': calPickupPost('2089268995161788627', calRerun('호랑이')),
-    '주파수 로밍 중! (링코)': calPickupPost('2096780495472529695', calBoard(CAL_SECOND)),
-    '달빛 한 잔 (호토리)': calPickupPost('2096810691839791524', calRerun('시계')),
-    '미혹 특간': calPickupPost('2089174122236457417', calKeyGuide('미혹')),
-    '타이거 특간': calPickupPost('2089268995161788627', CAL_RERUN_ARC),
-    '만물의 소리 특간': calPickupPost('2096784267221377207', calKeyGuide('만물의 소리')),
-    '밝은 달 특간': calPickupPost('2096810691839791524', CAL_RERUN_ARC),
-    '시즌 선물': calNews(CAL_NEWS.AUG),
-    '배구 스타': calNews(CAL_NEWS.AUG),
-    '파도를 가르는 질주': calNews(CAL_NEWS.AUG),
-    '시련의 연회': calNews(CAL_NEWS.AUG),
-    '난파선 보물찾기': calNews(CAL_NEWS.AUG, '11:00', '06:59'),
-    '궤도 너머의 메아리': calNews(CAL_NEWS.SEP2),
-    '산들바람 속 라이딩': calNews(CAL_NEWS.SEP2, '11:00', '06:59'),
-    '활력제 충전': calDailyNews(CAL_NEWS.AUG),
-    '골드러시 대작전': calDailyNews(CAL_NEWS.AUG),
-    '픽셀 대방출': calDailyNews(CAL_NEWS.SEP2),
-    '폰즈 러시': calDailyNews(CAL_NEWS.SEP2),
-    '환상 간파 챌린지': {post:'2089917773061455890'},
-    '불빛의 고리': calRoutePost('2092492240316682373'),
-    '속삭임의 고리': calRoutePost('2097626074071077338'),
-    '별빛의 고리': calRoutePost('2102639097873629677')
+  "특별 노선": {
+    "이벤트 보상": "챌린지 완료 시 폰즈, 환석, 운행 기록 등",
+    "오픈 조건": "메인 임무 「프롤로그 - 새로운 목적지 - '에이본 골동품 가게'로 이동」 완료",
+    "유의 사항": "세부 규칙은 게임 내 이벤트 상세에서 확인하세요."
   },
-  '1.4': {
-    '예언의 마지막 순간 (레이븐)': calPickupPost('2104390642126442628', calBoard(CAL_FIRST)),
-    '단꿈에서 깨어날 때 (라크리모사)': calPickupPost('2104420839211073659', calRerun('단꿈')),
-    '찬란한 별 (아카네 린)': calPickupPost('2112000785626378624', calBoard(CAL_SECOND)),
-    '깃털 특간': calPickupPost('2104394412935573754', calKeyGuide('깃털')),
-    '녹턴 특간': calPickupPost('2104420839211073659', CAL_RERUN_ARC),
-    '해달별 특간': calPickupPost('2112004557744267500', calKeyGuide('해달별')),
-    '「푸카 페스티벌」 특별 선물': {news:CAL_NEWS.OCT},
-    '시즌 선물': calNews(CAL_NEWS.OCT),
-    '푸카 파라다이스 여행기': calNews(CAL_NEWS.OCT),
-    '심층 탐사': calNews(CAL_NEWS.OCT),
-    '숯덩이의 보물': calNews(CAL_NEWS.OCT, '11:00', '06:59'),
-    '바삭! 황금 더블 크런치': calNews(CAL_NEWS.OCT2),
-    '푸카 카드 뒤집기': calNews(CAL_NEWS.OCT2, '05:00', '05:59', true),
-    '활력제 충전': calDailyNews(CAL_NEWS.OCT),
-    '픽셀 대방출': calDailyNews(CAL_NEWS.OCT),
-    '골드러시 대작전': calDailyNews(CAL_NEWS.OCT2),
-    '레이븐의 초대장': {post:'2105145614946198008', news:CAL_NEWS.OCT, open:'12:00', end:'06:59'},
-    '석양의 고리': {text:CAL_ROUTE_PREVIEW},
-    '청명의 고리': calRoutePost('2112785955958759585'),
-    '빛살의 고리': calRoutePost('2117859391600767188')
+  "어획 대작전": {
+    "참여 방법": "나쿠펜다 공원 낚시터의 「바다 낚시꾼」에서 어획 레벨 올리기",
+    "이벤트 보상": "환석, 유빙 극장 티켓, 특급 헌터 가이드, 혼돈 염료, 맨홀 보스 등"
   },
-  '1.5': {
-    '디지털 드림 (엘림)': calPickupPost('2119610935056662814', calBoard(CAL_FIRST)),
-    '동틀 녘 (신쿠)': calPickupPost('2119641127871533146', calRerun('굳은 의지')),
-    '오프라인 알고리즘 (Exe)': calPickupPost('2127221079290913087', calBoard(CAL_SECOND)),
-    '돌아올 수 없는 길 (카오스)': calPickupPost('2127251277717344321', calRerun('안개')),
-    '에코 특간': calPickupPost('2119614703026508213', calKeyGuide('에코')),
-    '결의 특간': calPickupPost('2119641127871533146', CAL_RERUN_ARC),
-    '암호키 특간': calPickupPost('2127224848099541479', calKeyGuide('암호키')),
-    '사냥꾼 특간': calPickupPost('2127251277717344321', CAL_RERUN_ARC),
-    '시즌 선물': calNews(CAL_NEWS.NOV),
-    '시련의 연회': calNews(CAL_NEWS.NOV),
-    '시티 익스프레스': calNews(CAL_NEWS.NOV),
-    '탄탄대로': calNews(CAL_NEWS.NOV, '11:00', '06:59'),
-    '어획 대작전': calNews(CAL_NEWS.NOV, '05:00', '05:59', true),
-    '시티 오너': calNews(CAL_NEWS.DEC2),
-    '기상천외 카드 뒤집기': calNews(CAL_NEWS.DEC2, '06:00', '06:59'),
-    '픽셀 대방출': calDailyNews(CAL_NEWS.NOV),
-    '골드러시 대작전': calDailyNews(CAL_NEWS.NOV),
-    '폰즈 러시': calNews(CAL_NEWS.DEC2, '06:00', '05:59'),
-    '엘림과의 통화': {post:'2120358357509054921'},
-    '서리의 고리': calRoutePost('2122932820717064642'),
-    '구름의 고리': calRoutePost('2128006247613972879'),
-    '마음의 고리': calRoutePost('2133079689828655174')
+  "활력제 충전": {
+    "대상 콘텐츠": "도시 일상",
+    "이벤트 혜택": "도시 활력제 소모 효율 2배"
   },
-  '1.6': {
-    '다양체 이론 (니샤)': calPickupPost('2134831225525116984', '한정 S급 니샤 외에 A급 민트·에드가·아들러도 등장해요. 니샤 코스튬 「산자락의 달빛」과 글라이더 리버리 「생각의 전환」도 얻을 수 있어요.'),
-    '생명선 (일로이)': calPickupPost('2134861422987260005', calRerun('발걸음')),
-    '인형에 관한 역설 (앨리)': {text:'1.6 후반에 처음 등장하는 한정 S급 앨리의 보드예요. 전용 아크 「꽃피움 극장」은 같은 기간 「꽃잎 특간」에서 모집해요.'},
-    '현혹의 그림자 (잔홍)': {text:'1.6 후반 한정 S급 잔홍 복각 보드예요. 전용 아크 「심장을 좀먹는 칼」도 「미혹 특간」에서 다시 등장해요.'},
-    '종반 특간': calPickupPost('2134834993427792026', calKeyGuide('종반')),
-    '꿈의 문 특간': calPickupPost('2134861422987260005', CAL_RERUN_ARC),
-    '꽃잎 특간': {text:'한정 아크 연구 모집이에요. 앨리 캐릭터의 한정 보드와 같은 기간에 아크 상점에서 진행돼요.'},
-    '미혹 특간': {text:'한정 아크 연구 모집이에요. 잔홍 캐릭터의 한정 보드와 같은 기간에 아크 상점에서 진행돼요.'},
-    '시즌 선물': calNews(CAL_NEWS.DEC),
-    '다음을 기약하며': calPost('2135572353451213152', null, '12:00', '06:59'),
-    '과거의 잔상': calNews(CAL_NEWS.DEC),
-    '이상 결투': calNews(CAL_NEWS.DEC),
-    '블라인드 박스 〈캠핑 여행기〉': calPost('2135601299576275230', null, '점검 후', '06:59'),
-    '제로 동행': calNews(CAL_NEWS.DEC, '06:00', '06:59'),
-    '활력제 충전': calDailyNews(CAL_NEWS.DEC),
-    '따끈따끈 겨울 선물': {post:'2135941038262919514'},
-    '침묵의 고리': {text:CAL_ROUTE_PREVIEW},
-    '봄의 고리': {text:CAL_ROUTE_PREVIEW},
-    '임계의 고리': {text:CAL_ROUTE_PREVIEW}
+  "골드러시 대작전": {
+    "대상 콘텐츠": "핑크퍼스를 털어라",
+    "이벤트 혜택": "폰즈 획득 효율 2배"
   },
-  '2.0': {
-    '2.0 전반 픽업 (네모)': {post:'2136658267832979479'},
-    '2.0 후반 픽업 (도요)': {post:'2137020667270963703'}
+  "폰즈 러시": {
+    "대상 콘텐츠": "도시 일상",
+    "이벤트 혜택": "도시 활력제 소모 시 폰즈 2배",
+    "적용 한도": "도시 활력제 700개"
+  },
+  "카드 뒤집기": {
+    "참여 방법": "일일 임무로 횟수를 모아 카드 뒤집기",
+    "이벤트 보상": "환석, 기만의 주사위, 특급 헌터 가이드, 혼돈 염료 등"
   }
-};  var calVer = '';
+};
+// 복각 게시물 하나에 캐릭터와 전용 아크가 함께 소개된 경우
+var CAL_RERUN_INTRO = {
+  "2089268995161788627": "한정 S급 캐릭터 「나나리」복각 예정\n\n곧 「초대 가주 넘버원」 한정 보드, 「호랑이 특전」, 「타이거 특간」 아크 연구 모집 계획이 복각됩니다! 한정 S급 캐릭터 「나나리」와 한정 S급 아크 「준비, 준비」를 획득해 보세요!",
+  "2096810691839791524": "한정 S급 캐릭터 「호토리」 기간 한정 복각!\n\n곧 「달빛 한 잔」 한정 보드, 「시계 특전」, 「밝은 달 특간」 아크 연구 모집 계획이 복각됩니다! 한정 S급 캐릭터 「호토리」와 한정 S급 아크 「시간 밖으로의 행진」을 획득해 보세요!",
+  "2104420839211073659": "한정 S급 캐릭터 「라크리모사」 복각 예정\n\n곧 「단꿈에서 깨어날 때」 한정 보드, 「단꿈 특전」, 「녹턴 특간」 아크 연구 모집 계획이 복각됩니다! 한정 S급 캐릭터 「라크리모사」와 한정 S급 아크 『마지막 장미』를 획득해 보세요!",
+  "2119641127871533146": "한정 S급 캐릭터 「신쿠」 기간 한정 복각!\n\n곧 「동틀 녘」 한정 보드, 「굳은 의지 특전」, 「결의 특간」 아크 연구 모집 계획이 복각됩니다! \n한정 S급 캐릭터 「신쿠」와 한정 S급 아크 「홍염의 신기루」를 획득해 보세요!",
+  "2127251277717344321": "한정 S급 캐릭터 「카오스」 복각 예정\n\n곧 「돌아올 수 없는 길」 한정 보드, 「안개 특전」, 「사냥꾼 특간」 아크 연구 모집 계획이 복각됩니다! 한정 S급 캐릭터 「카오스」와 한정 S급 아크 「만인의 갈망」을 획득해 보세요!",
+  "2134861422987260005": "한정 S급 캐릭터 「일로이」 기간 한정 복각!\n\n곧 「생명선」 한정 보드, 「발걸음 특전」, 「꿈의 문 특간」 아크 연구 모집 계획이 복각됩니다! 한정 S급 캐릭터 「일로이」와 한정 S급 아크 「금기의 문」을 획득해 보세요!"
+};
+function calRouteIntro(name) {
+  return "궤도 너머 「" + name + "」특별 노선이 곧 시작됩니다.\n\n승객 여러분, 안녕하십니까. 헤테로 시티 이상 열차 「유령호」를 이용해 주셔서 감사합니다. 특별 노선 「" + name + "」가 곧 시작됩니다. 그럼 편안한 여행 되세요.";
+}
+var CAL_GUIDE_INFO = {
+  "1.0": {
+    "초대 가주 넘버원 (나나리)": {
+      post: "2048962886169747668", open: "서버 오픈 후", end: "06:59",
+      intro: "「초대 가주 넘버원」 한정 보드 오픈\n\n곧 「초대 가주 넘버원」 한정 보드가 열립니다! 이번 시즌의 한정 S급 캐릭터 「나나리」를 획득하세요!",
+      fields: {"한정 캐릭터": "S급 나나리", "A급 캐릭터": "에드가, 민트, 아들러", "코스튬": "「화려한 발차기」", "오픈 조건": "메인 임무 「프롤로그 - 새로운 목적지 - '에이본 골동품 가게'로 이동」 완료"}
+    },
+    "달빛 한 잔 (호토리)": {
+      post: "2053686535321485529", open: "점검 후", end: "06:59",
+      intro: "「달빛 한 잔」 한정 보드 오픈\n\n곧 「달빛 한 잔」 한정 보드가 열립니다! 이번 시즌의 한정 S급 캐릭터 「호토리」를 획득하세요!",
+      fields: {"한정 캐릭터": "S급 호토리", "A급 캐릭터": "하니엘, 우미츠키, 스키아", "코스튬": "「고급 난초」", "오픈 조건": "메인 임무 「프롤로그 - 새로운 목적지 - '에이본 골동품 가게'로 이동」 완료"}
+    },
+    "타이거 특간": {
+      post: "2048964425252823077", open: "서버 오픈 후", end: "06:59",
+      intro: "「타이거 특간」 아크 연구 모집 계획 오픈\n\n곧 「타이거 특간」 아크 연구 모집 계획이 열립니다! 이번 시즌의 한정 S급 아크 「준비, 준비」 획득 확률이 상승합니다!",
+      fields: {"한정 아크": "S급 「준비, 준비」", "전용 캐릭터": "나나리", "사용 재화": "삼중 열쇠", "오픈 조건": "메인 임무 「프롤로그 - 새로운 목적지 - '에이본 골동품 가게'로 이동」 완료"}
+    },
+    "밝은 달 특간": {
+      post: "2053690310434095279", open: "점검 후", end: "06:59",
+      intro: "「밝은 달 특간」 아크 연구 모집 계획 오픈\n\n곧 「밝은 달 특간」 아크 연구 모집 계획이 열립니다! 이번 시즌의 한정 S급 아크 「시간 밖으로의 행진」 획득 확률이 상승합니다!",
+      fields: {"한정 아크": "S급 「시간 밖으로의 행진」", "전용 캐릭터": "호토리", "사용 재화": "삼중 열쇠", "오픈 조건": "메인 임무 「프롤로그 - 새로운 목적지 - '에이본 골동품 가게'로 이동」 완료"}
+    },
+    "시즌 선물": {
+      fields: {"참여 방법": "게임 내 이벤트 화면에서 출석 진행도와 일차별 선물을 확인하세요."}
+    },
+    "민트의 휴일 (교환 코드 사용 기한)": {
+      fields: {"유의 사항": "이벤트에서 받은 교환 코드를 게임에서 등록할 수 있는 마지막 날입니다."}
+    },
+    "제로 동행": {
+      post: "2053762033989173759", open: "점검 후", end: "05:59",
+      intro: "「제로 동행」 이벤트 설명\n\n파트너도 없이 최강의 이상 헌터가 될 순 없는 법! 원하는 동행 캐릭터를 선택하고 동행 임무를 완료해 풍성한 보상 받아 가세요!",
+      fields: {"참여 방법": "동행 캐릭터를 고르고 일일·동행 임무로 동행 레벨 올리기", "이벤트 보상": "환석, 유빙 극장 티켓, 폰즈, 베테랑 헌터 가이드, 무채색 염료, 비틀 코인 등", "보상 수령": "제로 동행 → 목표 보상", "임무 갱신": "매일 05:00 (서버 시간) · 일일 임무만 해당"}
+    },
+    "순찰 작전 행동": {
+      post: "2053765807809929330", open: "13:00", end: "05:59",
+      intro: "「순찰 작전 행동」 이벤트 설명\n\n위험한 이상이든, 난폭한 폭주족이든, 헤테로의 평화는 감정사가 지킨다!",
+      fields: {"참여 방법": "적대 이상 및 가루다 멤버를 처치해 등급별 포인트 달성", "이벤트 보상": "환석, 확장 코어, 폰즈 등 · 등급별 1회", "획득 한도": "하루 150포인트 · 매일 05:00 초기화 (서버 시간)", "유의 사항": "멀티플레이에서는 최종 처치자만 포인트 획득"}
+    }
+  },
+  "1.1": {
+    "단꿈에서 깨어날 때 (라크리모사)": {
+      post: "2061296683976212961", open: "점검 후", end: "06:59",
+      intro: "「단꿈에서 깨어날 때」 한정 보드 오픈 예정\n\n곧 「단꿈에서 깨어날 때」 한정 보드가 열립니다! 이번 시즌의 한정 S급 캐릭터 「라크리모사」를 획득하세요!",
+      fields: {"한정 캐릭터": "S급 라크리모사", "사용 재화": "진실의 주사위 또는 단꿈 주사위", "오픈 조건": "메인 임무 「프롤로그 - 새로운 목적지 - '에이본 골동품 가게'로 이동」 완료"}
+    },
+    "돌아올 수 없는 길 (카오스)": {
+      post: "2069584247611064679", news: CAL_NEWS.JUN2, open: "점검 후", end: "06:59",
+      intro: "신규 S급 캐릭터「카오스」등장!",
+      fields: {"한정 캐릭터": "S급 카오스", "A급 캐릭터": "하니엘, 우미츠키, 스키아", "오픈 조건": "메인 임무 「프롤로그 - 새로운 목적지 - '에이본 골동품 가게'로 이동」 완료"}
+    },
+    "녹턴 특간": {
+      post: "2061300455570018588", open: "점검 후", end: "06:59",
+      intro: "「녹턴 특간」 아크 연구 모집 계획 오픈 예정\n\n곧 「녹턴 특간」 아크 연구 모집 계획이 열립니다! 이번 시즌의 한정 S급 아크 「마지막 장미」 획득 확률이 상승합니다!",
+      fields: {"한정 아크": "S급 「마지막 장미」", "전용 캐릭터": "라크리모사", "사용 재화": "삼중 열쇠", "오픈 조건": "메인 임무 「프롤로그 - 새로운 목적지 - '에이본 골동품 가게'로 이동」 완료"}
+    },
+    "사냥꾼 특간": {
+      news: CAL_NEWS.JUN2, open: "점검 후", end: "06:59",
+      fields: {"한정 아크": "S급 「만인의 갈망」", "전용 캐릭터": "카오스", "오픈 조건": "메인 임무 「프롤로그 - 새로운 목적지 - '에이본 골동품 가게'로 이동」 완료"}
+    },
+    "광란의 질주": {
+      news: CAL_NEWS.JUN, open: "점검 후", end: "06:59",
+      fields: {"참여 방법": "블라인드 박스 첫 뽑기에 폰즈 50,000개 또는 환석 50개 사용", "주요 보상": "Porsche 918 Spyder, 제로 코스튬 「환상의 콤비」, 기만의 주사위 ×10 등", "뽑기 규칙": "회차마다 비용 증가 · 최대 15회로 전 품목 획득"}
+    },
+    "시즌 선물": {
+      news: CAL_NEWS.JUN, open: "점검 후", end: "06:59",
+      fields: CAL_SHARED_FIELDS["시즌 선물"]
+    },
+    "인기글 굽는 중": {
+      news: CAL_NEWS.JUN, open: "점검 후", end: "06:59",
+      intro: "지금 바로 베이글 크리에이터가 되어보세요!",
+      fields: {"참여 방법": "베이글 크리에이터로 이벤트에 참여하기", "이벤트 보상": "환석, 기만의 주사위, 폰즈 등"}
+    },
+    "무법 레이싱": {
+      news: CAL_NEWS.JUN, open: "점검 후", end: "06:59",
+      intro: "6인 무제한 레이싱, 오직 결승선을 향해 질주하세요!",
+      fields: {"참여 방법": "6인 레이싱으로 흑철 나사를 모아 나사 상점에서 교환", "이벤트 보상": "칭호 「칠흑의 트랙」, 환석, 기만의 주사위, 유빙 극장 티켓, 폰즈 등"}
+    },
+    "13일간의 단잠": {
+      news: CAL_NEWS.JUN, open: "점검 후", end: "06:59",
+      intro: "마지막 악장의 열두 번째 마디… 라크리모사! 일어날 시간이야!",
+      fields: {"참여 방법": "이벤트에서 라크리모사 만나기", "이벤트 보상": "환석, 유빙 극장 티켓, 특급 헌터 가이드, 혼돈 염료 등"}
+    },
+    "해오름섬 여행기": {
+      news: CAL_NEWS.JUN, open: "점검 후", end: "06:59",
+      intro: "해오름섬에 오신 것을 환영합니다!",
+      fields: {"참여 방법": "해오름섬 괴담집 완성", "이벤트 보상": "환석, 특급 헌터 가이드, 혼돈 염료, 확장 코어 등"}
+    },
+    "파이트 토너먼트": {
+      post: "2069584247611064679", news: CAL_NEWS.JUN2, open: "점검 후", end: "06:59",
+      intro: "「파이트 클럽」, 「파이트 토너먼트」 등 신규 도시 일상 콘텐츠 오픈",
+      fields: {"참여 방법": "파이트 클럽 기간 한정 임무 완료", "이벤트 보상": "환석"}
+    },
+    "시련의 연회": {
+      news: CAL_NEWS.JUN, open: "11:00", end: "06:59",
+      fields: {"참여 방법": "전투 챌린지 스테이지 클리어", "이벤트 보상": "칭호 「연회·정상 탈환」, 환석, 폰즈 등"}
+    },
+    "폰즈 러시": {
+      news: CAL_NEWS.JUN, open: "06:00", end: "05:59",
+      fields: {"대상 콘텐츠": "도시 일상", "이벤트 혜택": "도시 활력제 소모 시 폰즈 2배", "적용 한도": "도시 활력제 700개", "적용 제외": "카레이싱의 레이싱 챌린지"}
+    },
+    "픽셀 대방출": {
+      news: CAL_NEWS.JUN2, open: "05:00", end: "04:59", server: true,
+      fields: CAL_SHARED_FIELDS["픽셀 대방출"]
+    },
+    "라크리모사, 좋은 사람!": {
+      post: "2062013907171168597",
+      intro: "라크리모사, 좋은 사람!\n\n「라크리모사, 친절한 사람, 좋은 사람!」",
+      fields: {"참여 방법": "공식 X 팔로우 후 지정 해시태그와 응원 메시지를 넣어 리포스트", "추첨 보상": "100명 · 1인당 환석 50개"}
+    },
+    "새벽의 고리": {
+      fields: CAL_SHARED_FIELDS["노선 예고"]
+    },
+    "포효의 고리": {
+      post: "2067064694666387770", open: "07:00", end: "05:59",
+      intro: "감정사 여러분, 안녕하십니까. \n\n헤테로 시티 이상 열차 「유령호」를 이용해 주셔서 감사합니다. 특별 노선 「포효의 고리」가 곧 시작됩니다. \n그럼 편안한 여행 되세요.",
+      fields: CAL_SHARED_FIELDS["특별 노선"]
+    },
+    "어둠의 고리": {
+      post: "2072138119353368594", open: "06:00", end: "05:59",
+      intro: "궤도 너머 「어둠의 고리」특별 노선이 곧 시작됩니다.\n\n감정사 여러분, 안녕하십니까. \n\n헤테로 시티 이상 열차 「유령호」를 이용해 주셔서 감사합니다. 특별 노선 「어둠의 고리」가 곧 시작됩니다. 그럼 편안한 여행 되세요.",
+      fields: CAL_SHARED_FIELDS["특별 노선"]
+    }
+  },
+  "1.2": {
+    "동틀 녘 (신쿠)": {
+      post: "2073617872119861687", open: "점검 후", end: "06:59",
+      intro: "「동틀 녘」 한정 보드 오픈 예정\n\n곧 「동틀 녘」 한정 보드가 열립니다! 이번 시즌의 한정 S급 캐릭터 「신쿠」를 획득하세요!",
+      fields: {"한정 캐릭터": "S급 신쿠", "A급 캐릭터": "민트, 에드가, 아들러", "코스튬": "「테라시 여고생」", "오픈 조건": "메인 임무 「프롤로그 - 새로운 목적지 - '에이본 골동품 가게'로 이동」 완료"}
+    },
+    "생명선 (일로이)": {
+      post: "2081560205662331015", open: "점검 후", end: "06:59",
+      intro: "「생명선」 한정 보드 오픈 예정\n\n곧 「생명선」 한정 보드가 열립니다! 이번 시즌의 한정 S급 캐릭터 「일로이」를 획득하세요!",
+      fields: {"한정 캐릭터": "S급 일로이", "A급 캐릭터": "하니엘, 우미츠키, 스키아", "코스튬": "「아크메이지」", "오픈 조건": "메인 임무 「프롤로그 - 새로운 목적지 - '에이본 골동품 가게'로 이동」 완료"}
+    },
+    "결의 특간": {
+      post: "2073621642597548354", open: "점검 후", end: "06:59",
+      intro: "「결의 특간」 아크 연구 모집 계획 오픈 예정\n\n곧 「결의 특간」 아크 연구 모집 계획이 열립니다! 이번 시즌의 한정 S급 아크 「홍염의 신기루」 획득 확률이 상승합니다!",
+      fields: {"한정 아크": "S급 「홍염의 신기루」", "전용 캐릭터": "신쿠", "사용 재화": "삼중 열쇠 또는 결의 열쇠", "오픈 조건": "메인 임무 「프롤로그 - 새로운 목적지 - '에이본 골동품 가게'로 이동」 완료"}
+    },
+    "꿈의 문 특간": {
+      post: "2081563976891326876", open: "점검 후", end: "06:59",
+      intro: "「꿈의 문 특간」 아크 연구 모집 계획 오픈 예정\n\n곧 「꿈의 문 특간」 아크 연구 모집 계획이 열립니다! 이번 시즌의 한정 S급 아크 「금기의 문」 획득 확률이 상승합니다!",
+      fields: {"한정 아크": "S급 「금기의 문」", "전용 캐릭터": "일로이", "사용 재화": "삼중 열쇠 또는 꿈의 문 열쇠", "오픈 조건": "메인 임무 「프롤로그 - 새로운 목적지 - '에이본 골동품 가게'로 이동」 완료"}
+    },
+    "여름 특별 선물": {
+      news: CAL_NEWS.JUL, open: "점검 후", end: "06:59",
+      intro: "1.2 버전 종료 전까지 캐릭터를 생성 시 상시 S급 캐릭터 선택상자×1 지급!",
+      fields: {"지급 대상": "1.2 버전 종료 전 캐릭터를 생성한 감정사", "이벤트 보상": "상시 S급 캐릭터 선택 상자 ×1", "수령 방법": "게임 내 우편"}
+    },
+    "시즌 선물": {
+      news: CAL_NEWS.JUL, open: "점검 후", end: "06:59",
+      fields: CAL_SHARED_FIELDS["시즌 선물"]
+    },
+    "블라인드 박스 〈훼손된 네온〉": {
+      post: "2073995358469022173", news: CAL_NEWS.JUL, open: "점검 후", end: "06:59",
+      intro: "「이환」丨신규 블라인드 박스 「훼손된 네온」 출시 예정!",
+      fields: {"사용 재화": "폰즈 또는 환석 · 회차마다 비용 증가", "주요 보상": "차량 Draco, 제로 코스튬 「수훈의 날」 및 전용 염색, 기만의 주사위 등", "뽑기 규칙": "최대 15회로 전 품목 획득"}
+    },
+    "999일 야화": {
+      news: CAL_NEWS.JUL, open: "점검 후", end: "06:59",
+      intro: "용사 소대 집결 완료! 목표는 워런 대륙 정복!",
+      fields: {"참여 방법": "용사 소대로 워런 대륙 챌린지 진행", "이벤트 보상": "환석, 기만의 주사위, 폰즈, 유빙 극장 티켓 등"}
+    },
+    "아슬아슬 숨바꼭질": {
+      news: CAL_NEWS.JUL, open: "11:00", end: "06:59",
+      intro: "꼭꼭 숨어라 머리카락 보인다!",
+      fields: {"참여 방법": "종이컵 전화기를 모아 숨바꼭질 상점에서 교환", "이벤트 보상": "프로필 테두리 「잡았다」, 환석, 유빙 극장 티켓, 폰즈 등"}
+    },
+    "땅땅땅": {
+      news: CAL_NEWS.JUL2, open: "점검 후", end: "06:59",
+      intro: "감정사님의 안목이 필요한 때입니다. 친구들과 함께 경매에 참여해서 폭풍 전야의 경매장에서 최후의 승자가 되세요! 버느냐 잃느냐, 낙찰의 망치 소리에 달렸도다!",
+      fields: {"참여 방법": "친구와 함께 경매에 참여해 입찰하기", "이벤트 보상": "칭호 「높이 부르는 놈이 임자」, 명함 「낙찰!」, 환석, 기만의 주사위 등"}
+    },
+    "어획 대작전": {
+      news: CAL_NEWS.JUL2, open: "05:00", end: "05:59", server: true,
+      intro: "낚싯대 말고도 선택의 폭은 넓습니다!",
+      fields: CAL_SHARED_FIELDS["어획 대작전"]
+    },
+    "워런 카드 뒤집기": {
+      news: CAL_NEWS.JUL2, open: "05:00", end: "04:59", server: true,
+      fields: {"참여 방법": "일일 임무로 횟수를 모아 카드 뒤집기", "이벤트 보상": "Rover A1 리버리 「말차 무드」, 환석, 기만의 주사위 등"}
+    },
+    "활력제 충전": {
+      news: CAL_NEWS.JUL, open: "05:00", end: "04:59", server: true,
+      fields: CAL_SHARED_FIELDS["활력제 충전"]
+    },
+    "골드러시 대작전": {
+      news: CAL_NEWS.JUL, open: "05:00", end: "04:59", server: true,
+      fields: CAL_SHARED_FIELDS["골드러시 대작전"]
+    },
+    "픽셀 대방출": {
+      news: CAL_NEWS.JUL2, open: "05:00", end: "04:59", server: true,
+      fields: CAL_SHARED_FIELDS["픽셀 대방출"]
+    },
+    "폰즈 러시": {
+      news: CAL_NEWS.JUL2, open: "05:00", end: "04:59", server: true,
+      fields: CAL_SHARED_FIELDS["폰즈 러시"]
+    },
+    "신쿠와 함께 맛집 탐방": {
+      post: "2074697483268289003",
+      intro: "신쿠와 함께 맛집 탐방\n\n「같이 맛집 탐방하러 갈래, 감정사? 마침... 시간이 좀 나서.」",
+      fields: {"참여 방법": "공식 X 팔로우 후 게시물에서 원하는 음식 선택", "추첨 보상": "100명 · 1인당 환석 100개"}
+    },
+    "들불의 고리": {
+      post: "2077271946379841647", open: "06:00", end: "05:59",
+      intro: "궤도 너머 「들불의 고리」특별 노선이 곧 시작됩니다.\n\n감정사 여러분, 안녕하십니까. 헤테로 시티 이상 열차 「유령호」를 이용해 주셔서 감사합니다. 특별 노선 「들불의 고리」가 곧 시작됩니다. 그럼 편안한 여행 되세요.",
+      fields: CAL_SHARED_FIELDS["특별 노선"]
+    },
+    "격랑의 고리": {
+      post: "2082345379983704213", open: "06:00", end: "05:59",
+      intro: calRouteIntro("격랑의 고리"),
+      fields: CAL_SHARED_FIELDS["특별 노선"]
+    },
+    "달빛의 고리": {
+      post: "2087418812295463219", open: "06:00", end: "05:59",
+      intro: calRouteIntro("달빛의 고리"),
+      fields: CAL_SHARED_FIELDS["특별 노선"]
+    }
+  },
+  "1.3": {
+    "현혹의 그림자 (잔홍)": {
+      post: "2089170347388023130", open: "점검 후", end: "06:59",
+      intro: "「현혹의 그림자」 한정 보드 오픈 예정\n\n곧 「현혹의 그림자」 한정 보드가 열립니다! 이번 시즌의 한정 S급 캐릭터 「잔홍」을 획득하세요!",
+      fields: {"한정 캐릭터": "S급 잔홍", "A급 캐릭터": "민트, 에드가, 아들러", "코스튬": "「가을의 여유」", "오픈 조건": "메인 임무 「프롤로그 - 새로운 목적지 - '에이본 골동품 가게'로 이동」 완료"}
+    },
+    "초대 가주 넘버원 (나나리)": {
+      post: "2089268995161788627", open: "점검 후", end: "06:59",
+      intro: CAL_RERUN_INTRO["2089268995161788627"],
+      fields: {"한정 캐릭터": "S급 나나리 · 복각", "복각 특전": "호랑이 특전"}
+    },
+    "주파수 로밍 중! (링코)": {
+      post: "2096780495472529695", open: "점검 후", end: "06:59",
+      intro: "「주파수 로밍 중!」 한정 보드 오픈 예정\n\n곧 「주파수 로밍 중!」 한정 보드가 열립니다! 이번 시즌의 한정 S급 캐릭터 「링코」를 획득하세요!",
+      fields: {"한정 캐릭터": "S급 링코", "A급 캐릭터": "하니엘, 우미츠키, 스키아", "코스튬": "「우주 여행」", "오픈 조건": "메인 임무 「프롤로그 - 새로운 목적지 - '에이본 골동품 가게'로 이동」 완료"}
+    },
+    "달빛 한 잔 (호토리)": {
+      post: "2096810691839791524", open: "점검 후", end: "06:59",
+      intro: CAL_RERUN_INTRO["2096810691839791524"],
+      fields: {"한정 캐릭터": "S급 호토리 · 복각", "복각 특전": "시계 특전"}
+    },
+    "미혹 특간": {
+      post: "2089174122236457417", open: "점검 후", end: "06:59",
+      intro: "「미혹 특간」 아크 연구 모집 계획 오픈 예정\n\n곧 「미혹 특간」 아크 연구 모집 계획이 열립니다! 이번 시즌의 한정 S급 아크 「심장을 좀먹는 칼」 획득 확률이 상승합니다!",
+      fields: {"한정 아크": "S급 「심장을 좀먹는 칼」", "전용 캐릭터": "잔홍", "사용 재화": "삼중 열쇠 또는 미혹 열쇠", "오픈 조건": "메인 임무 「프롤로그 - 새로운 목적지 - '에이본 골동품 가게'로 이동」 완료"}
+    },
+    "타이거 특간": {
+      post: "2089268995161788627", open: "점검 후", end: "06:59",
+      intro: CAL_RERUN_INTRO["2089268995161788627"],
+      fields: {"한정 아크": "S급 「준비, 준비」 · 복각", "전용 캐릭터": "나나리"}
+    },
+    "만물의 소리 특간": {
+      post: "2096784267221377207", open: "점검 후", end: "06:59",
+      intro: "「만물의 소리 특간」 아크 연구 모집 계획 오픈 예정\n\n곧 「만물의 소리 특간」 아크 연구 모집 계획이 열립니다! 이번 시즌의 한정 S급 아크 「원행자의 목소리」 획득 확률이 상승합니다!",
+      fields: {"한정 아크": "S급 「원행자의 목소리」", "전용 캐릭터": "링코", "사용 재화": "삼중 열쇠 또는 만물의 소리 열쇠", "오픈 조건": "메인 임무 「프롤로그 - 새로운 목적지 - '에이본 골동품 가게'로 이동」 완료"}
+    },
+    "밝은 달 특간": {
+      post: "2096810691839791524", open: "점검 후", end: "06:59",
+      intro: CAL_RERUN_INTRO["2096810691839791524"],
+      fields: {"한정 아크": "S급 「시간 밖으로의 행진」 · 복각", "전용 캐릭터": "호토리"}
+    },
+    "시즌 선물": {
+      news: CAL_NEWS.AUG, open: "점검 후", end: "06:59",
+      fields: CAL_SHARED_FIELDS["시즌 선물"]
+    },
+    "배구 스타": {
+      news: CAL_NEWS.AUG, open: "점검 후", end: "06:59",
+      intro: "햇살과 모래사장 그리고 비치발리볼!",
+      fields: {"참여 방법": "팀원과 비치발리볼 경기 참여", "이벤트 보상": "프로필 테두리 「빛나는 여름」, 명함 「이상적인 코트」, 환석, 기만의 주사위 등"}
+    },
+    "파도를 가르는 질주": {
+      news: CAL_NEWS.AUG, open: "점검 후", end: "06:59",
+      intro: "뜨거운 여름, 시원한 바닷바람과 함께 짜릿한 레이싱을 즐겨 보세요!",
+      fields: {"참여 방법": "해상 레이싱 챌린지 완료", "이벤트 보상": "환석, 폰즈, 유빙 극장 티켓, 특급 헌터 가이드 등"}
+    },
+    "시련의 연회": {
+      news: CAL_NEWS.AUG, open: "점검 후", end: "06:59",
+      intro: "강자가 되려면 더 많은 시련이 필요한 법입니다.",
+      fields: {"참여 방법": "신규 마몬·모픽스 등 챌린지 스테이지 클리어", "이벤트 보상": "칭호 「연회·기술 연마」, 환석, 기만의 주사위, 폰즈 등"}
+    },
+    "난파선 보물찾기": {
+      news: CAL_NEWS.AUG, open: "11:00", end: "06:59",
+      intro: "오늘도 어김없이 병을 줍는다.",
+      fields: {"참여 방법": "표류하는 유리병 편지를 모아 이벤트 상점에서 교환", "이벤트 보상": "프로필 테두리 「양손 가득」, 명함 「보물찾기 여행」, 환석 등"}
+    },
+    "궤도 너머의 메아리": {
+      news: CAL_NEWS.SEP2, open: "점검 후", end: "06:59",
+      intro: "목표는 단 하나, 끝까지 생존하는 것!",
+      fields: {"참여 방법": "생존 챌린지 임무 완료", "이벤트 보상": "칭호 「메아리 전사」, 환석, 기만의 주사위, 폰즈 등"}
+    },
+    "산들바람 속 라이딩": {
+      news: CAL_NEWS.SEP2, open: "11:00", end: "06:59",
+      intro: "우리의 길에는, 언제나 산들바람이 분다.",
+      fields: {"참여 방법": "캐릭터별 자전거 초대 완료", "이벤트 보상": "해당 캐릭터의 자전거 동승 기능 해제, 환석, 영원의 소라 등"}
+    },
+    "활력제 충전": {
+      news: CAL_NEWS.AUG, open: "05:00", end: "04:59", server: true,
+      fields: CAL_SHARED_FIELDS["활력제 충전"]
+    },
+    "골드러시 대작전": {
+      news: CAL_NEWS.AUG, open: "05:00", end: "04:59", server: true,
+      fields: CAL_SHARED_FIELDS["골드러시 대작전"]
+    },
+    "픽셀 대방출": {
+      news: CAL_NEWS.SEP2, open: "05:00", end: "04:59", server: true,
+      fields: CAL_SHARED_FIELDS["픽셀 대방출"]
+    },
+    "폰즈 러시": {
+      news: CAL_NEWS.SEP2, open: "05:00", end: "04:59", server: true,
+      fields: CAL_SHARED_FIELDS["폰즈 러시"]
+    },
+    "환상 간파 챌린지": {
+      post: "2089917773061455890",
+      intro: "🎁환상 간파 챌린지\n\n「환상 속에서 넌 내 장난감에 불과해.」\n\n잔홍이 현혹의 눈을 발동한다면, 감정사님은 어떻게 대처하시겠어요?",
+      fields: {"참여 방법": "공식 X에서 잔홍의 환상에 대처할 방법을 선택하고 게시물 공유"}
+    },
+    "불빛의 고리": {
+      post: "2092492240316682373", open: "06:00", end: "05:59",
+      intro: calRouteIntro("불빛의 고리"),
+      fields: CAL_SHARED_FIELDS["특별 노선"]
+    },
+    "속삭임의 고리": {
+      post: "2097626074071077338", open: "06:00", end: "05:59",
+      intro: calRouteIntro("속삭임의 고리"),
+      fields: CAL_SHARED_FIELDS["특별 노선"]
+    },
+    "별빛의 고리": {
+      post: "2102639097873629677", open: "06:00", end: "05:59",
+      intro: calRouteIntro("별빛의 고리"),
+      fields: CAL_SHARED_FIELDS["특별 노선"]
+    }
+  },
+  "1.4": {
+    "예언의 마지막 순간 (레이븐)": {
+      post: "2104390642126442628", open: "점검 후", end: "06:59",
+      intro: "「예언의 마지막 순간」 한정 보드 오픈 예정\n\n곧 「예언의 마지막 순간」 한정 보드가 열립니다! 이번 시즌의 한정 S급 캐릭터 「레이븐」을 획득하세요!",
+      fields: {"한정 캐릭터": "S급 레이븐", "A급 캐릭터": "민트, 에드가, 아들러", "코스튬": "「적과 흑」", "오픈 조건": "메인 임무 「프롤로그 - 새로운 목적지 - '에이본 골동품 가게'로 이동」 완료"}
+    },
+    "단꿈에서 깨어날 때 (라크리모사)": {
+      post: "2104420839211073659", open: "점검 후", end: "06:59",
+      intro: CAL_RERUN_INTRO["2104420839211073659"],
+      fields: {"한정 캐릭터": "S급 라크리모사 · 복각", "복각 특전": "단꿈 특전"}
+    },
+    "찬란한 별 (아카네 린)": {
+      post: "2112000785626378624", open: "점검 후", end: "06:59",
+      intro: "「찬란한 별」 한정 보드 오픈 예정\n\n곧 「찬란한 별」 한정 보드가 열립니다! 이번 시즌의 한정 S급 캐릭터 「아카네 린」을 획득하세요!",
+      fields: {"한정 캐릭터": "S급 아카네 린", "A급 캐릭터": "하니엘, 우미츠키, 스키아", "코스튬": "「슈퍼스타」", "오픈 조건": "메인 임무 「프롤로그 - 새로운 목적지 - '에이본 골동품 가게'로 이동」 완료"}
+    },
+    "깃털 특간": {
+      post: "2104394412935573754", open: "점검 후", end: "06:59",
+      intro: "「깃털 특간」 아크 연구 모집 계획 오픈 예정\n곧 「깃털 특간」 아크 연구 모집 계획이 열립니다! 이번 시즌의 한정 S급 아크 「죄와 벌」 획득 확률이 상승합니다!",
+      fields: {"한정 아크": "S급 「죄와 벌」", "전용 캐릭터": "레이븐", "사용 재화": "삼중 열쇠 또는 깃털 열쇠", "오픈 조건": "메인 임무 「프롤로그 - 새로운 목적지 - '에이본 골동품 가게'로 이동」 완료"}
+    },
+    "녹턴 특간": {
+      post: "2104420839211073659", open: "점검 후", end: "06:59",
+      intro: CAL_RERUN_INTRO["2104420839211073659"],
+      fields: {"한정 아크": "S급 「마지막 장미」 · 복각", "전용 캐릭터": "라크리모사"}
+    },
+    "해달별 특간": {
+      post: "2112004557744267500", open: "점검 후", end: "06:59",
+      intro: "「해달별 특간」 아크 연구 모집 계획 오픈 예정\n\n곧 「해달별 특간」 아크 연구 모집 계획이 열립니다! 이번 시즌의 한정 S급 아크 「달의 대척점」 획득 확률이 상승합니다!",
+      fields: {"한정 아크": "S급 「달의 대척점」", "전용 캐릭터": "아카네 린", "사용 재화": "삼중 열쇠 또는 해달별 열쇠", "오픈 조건": "메인 임무 「프롤로그 - 새로운 목적지 - '에이본 골동품 가게'로 이동」 완료"}
+    },
+    "「푸카 페스티벌」 특별 선물": {
+      news: CAL_NEWS.OCT,
+      intro: "[푸카 페스티벌 특별 선물]",
+      fields: {"지급 대상": "버전 종료 전 캐릭터를 생성하고 우편 기능을 연 감정사", "9월 30일": "업데이트 후 진실의 주사위 ×10, 프로필 테두리 「태엽감기」", "10월 21일": "점검 후 아카네 코스튬 「바텐더 스페셜」, 폰즈 200만"}
+    },
+    "시즌 선물": {
+      news: CAL_NEWS.OCT, open: "점검 후", end: "06:59",
+      fields: CAL_SHARED_FIELDS["시즌 선물"]
+    },
+    "푸카 파라다이스 여행기": {
+      news: CAL_NEWS.OCT, open: "점검 후", end: "06:59",
+      intro: "푸카 파라다이스에 오신 것을 환영합니다!",
+      fields: {"참여 방법": "기간 한정 기연을 완료하고 스탬프 수집", "이벤트 보상": "환석, 기만의 주사위, 유빙 극장 티켓 등"}
+    },
+    "심층 탐사": {
+      news: CAL_NEWS.OCT, open: "점검 후", end: "06:59",
+      intro: "승객 여러분, 안녕하십니까. 잠시 후 ▇ ▇역에 정차합니다.",
+      fields: {"참여 방법": "열차 탐사 스테이지 클리어", "이벤트 보상": "칭호 「궤도 너머의 기관사」, 환석, 폰즈 등"}
+    },
+    "숯덩이의 보물": {
+      news: CAL_NEWS.OCT, open: "11:00", end: "06:59",
+      intro: "못된 녀석들이 숯덩이의 수집품을 노리고 있다.",
+      fields: {"참여 방법": "숯덩이의 수집품을 지키며 알록달록 꽃사탕 수집", "점수 보상": "칭호 「꽃사탕 선물」, 「최강의 친구」", "상점 교환": "환석, 유빙 극장 티켓, 폰즈 등"}
+    },
+    "바삭! 황금 더블 크런치": {
+      news: CAL_NEWS.OCT2, open: "점검 후", end: "06:59",
+      intro: "빵 반 조각을 걸고 장담하건대, 네 무기엔 총알이 없다.",
+      fields: {"참여 방법": "캐러멜 회전초를 모아 캐러멜 상점에서 교환", "이벤트 보상": "환석, 폰즈, 유빙 극장 티켓 등"}
+    },
+    "푸카 카드 뒤집기": {
+      news: CAL_NEWS.OCT2, open: "05:00", end: "05:59", server: true,
+      fields: CAL_SHARED_FIELDS["카드 뒤집기"]
+    },
+    "활력제 충전": {
+      news: CAL_NEWS.OCT, open: "05:00", end: "04:59", server: true,
+      fields: CAL_SHARED_FIELDS["활력제 충전"]
+    },
+    "픽셀 대방출": {
+      news: CAL_NEWS.OCT, open: "05:00", end: "04:59", server: true,
+      fields: CAL_SHARED_FIELDS["픽셀 대방출"]
+    },
+    "골드러시 대작전": {
+      news: CAL_NEWS.OCT2, open: "05:00", end: "04:59", server: true,
+      fields: CAL_SHARED_FIELDS["골드러시 대작전"]
+    },
+    "레이븐의 초대장": {
+      post: "2105145614946198008", news: CAL_NEWS.OCT, open: "12:00", end: "06:59",
+      intro: "「레이븐의 초대장」 웹페이지 이벤트 오픈!\n\n신규 또는 복귀 감정사님을 초대하면 최대 환석 540개 획득 가능!",
+      fields: {"참여 방법": "웹 이벤트에서 전용 링크로 신규·복귀 감정사 초대", "이벤트 보상": "환석 최대 540개, 프로필 테두리, 진실의 주사위 등"}
+    },
+    "석양의 고리": {
+      fields: CAL_SHARED_FIELDS["노선 예고"]
+    },
+    "청명의 고리": {
+      post: "2112785955958759585", open: "06:00", end: "05:59",
+      intro: calRouteIntro("청명의 고리"),
+      fields: CAL_SHARED_FIELDS["특별 노선"]
+    },
+    "빛살의 고리": {
+      post: "2117859391600767188", open: "06:00", end: "05:59",
+      intro: calRouteIntro("빛살의 고리"),
+      fields: CAL_SHARED_FIELDS["특별 노선"]
+    }
+  },
+  "1.5": {
+    "디지털 드림 (엘림)": {
+      post: "2119610935056662814", open: "점검 후", end: "06:59",
+      intro: "「디지털 드림」 한정 보드 오픈 예정\n곧 「디지털 드림」 한정 보드가 열립니다! 이번 시즌의 한정 S급 캐릭터 「엘림」을 획득하세요!",
+      fields: {"한정 캐릭터": "S급 엘림", "A급 캐릭터": "민트, 에드가, 아들러", "코스튬": "「꽃밭의 추억」", "오픈 조건": "메인 임무 「프롤로그 - 새로운 목적지 - '에이본 골동품 가게'로 이동」 완료"}
+    },
+    "동틀 녘 (신쿠)": {
+      post: "2119641127871533146", open: "점검 후", end: "06:59",
+      intro: CAL_RERUN_INTRO["2119641127871533146"],
+      fields: {"한정 캐릭터": "S급 신쿠 · 복각", "복각 특전": "굳은 의지 특전"}
+    },
+    "오프라인 알고리즘 (Exe)": {
+      post: "2127221079290913087", open: "점검 후", end: "06:59",
+      intro: "「오프라인 알고리즘」 한정 보드 오픈 예정\n곧 「오프라인 알고리즘」 한정 보드가 열립니다! 이번 시즌의 한정 S급 캐릭터 「Exe」를 획득하세요!",
+      fields: {"한정 캐릭터": "S급 Exe", "A급 캐릭터": "하니엘, 우미츠키, 스키아", "코스튬": "「푸른 눈」", "오픈 조건": "메인 임무 「프롤로그 - 새로운 목적지 - '에이본 골동품 가게'로 이동」 완료"}
+    },
+    "돌아올 수 없는 길 (카오스)": {
+      post: "2127251277717344321", open: "점검 후", end: "06:59",
+      intro: CAL_RERUN_INTRO["2127251277717344321"],
+      fields: {"한정 캐릭터": "S급 카오스 · 복각", "복각 특전": "안개 특전"}
+    },
+    "에코 특간": {
+      post: "2119614703026508213", open: "점검 후", end: "06:59",
+      intro: "「에코 특간」 아크 연구 모집 계획 오픈 예정\n곧 「에코 특간」 아크 연구 모집 계획이 열립니다! 이번 시즌의 한정 S급 아크 「연결음이 흐르는 동안」 획득 확률이 상승합니다!",
+      fields: {"한정 아크": "S급 「연결음이 흐르는 동안」", "전용 캐릭터": "엘림", "사용 재화": "삼중 열쇠 또는 에코 열쇠", "오픈 조건": "메인 임무 「프롤로그 - 새로운 목적지 - '에이본 골동품 가게'로 이동」 완료"}
+    },
+    "결의 특간": {
+      post: "2119641127871533146", open: "점검 후", end: "06:59",
+      intro: CAL_RERUN_INTRO["2119641127871533146"],
+      fields: {"한정 아크": "S급 「홍염의 신기루」 · 복각", "전용 캐릭터": "신쿠"}
+    },
+    "암호키 특간": {
+      post: "2127224848099541479", open: "점검 후", end: "06:59",
+      intro: "「암호키 특간」 아크 연구 모집 계획 오픈 예정\n곧 「암호키 특간」 아크 연구 모집 계획이 열립니다! 이번 시즌의 한정 S급 아크 「점선 너머」 획득 확률이 상승합니다!",
+      fields: {"한정 아크": "S급 「점선 너머」", "전용 캐릭터": "Exe", "사용 재화": "삼중 열쇠 또는 암호키 열쇠", "오픈 조건": "메인 임무 「프롤로그 - 새로운 목적지 - '에이본 골동품 가게'로 이동」 완료"}
+    },
+    "사냥꾼 특간": {
+      post: "2127251277717344321", open: "점검 후", end: "06:59",
+      intro: CAL_RERUN_INTRO["2127251277717344321"],
+      fields: {"한정 아크": "S급 「만인의 갈망」 · 복각", "전용 캐릭터": "카오스"}
+    },
+    "시즌 선물": {
+      news: CAL_NEWS.NOV, open: "점검 후", end: "06:59",
+      fields: CAL_SHARED_FIELDS["시즌 선물"]
+    },
+    "시련의 연회": {
+      news: CAL_NEWS.NOV, open: "점검 후", end: "06:59",
+      fields: {"참여 방법": "전투 챌린지 스테이지 클리어", "이벤트 보상": "칭호 「연회·무장」, 환석, 기만의 주사위, 폰즈 등"}
+    },
+    "시티 익스프레스": {
+      news: CAL_NEWS.NOV, open: "점검 후", end: "06:59",
+      intro: "화물차 한 대에서 도시 하나로!",
+      fields: {"참여 방법": "화물 배송 임무로 쿠바를 모아 이벤트 상점에서 교환", "임무 보상": "모든 한정 임무 완료 시 명함 「원대한 포부」", "상점 교환": "차량 C001, 칭호 「헤테로 배송왕」 등"}
+    },
+    "탄탄대로": {
+      news: CAL_NEWS.NOV, open: "11:00", end: "06:59",
+      intro: "TerraX 「철강호」 출시 기념 특별 이벤트! 전차를 몰아 지상 최강의 자리를 차지하세요!",
+      fields: {"참여 방법": "전차 「철강호」로 전투에 참여해 TX 기념 코인 수집", "상점 교환": "환석, 유빙 극장 티켓, 폰즈, 특급 헌터 가이드 등"}
+    },
+    "어획 대작전": {
+      news: CAL_NEWS.NOV, open: "05:00", end: "05:59", server: true,
+      intro: "낚싯대 말고도 선택의 폭은 넓습니다!",
+      fields: CAL_SHARED_FIELDS["어획 대작전"]
+    },
+    "시티 오너": {
+      news: CAL_NEWS.DEC2, open: "점검 후", end: "06:59",
+      intro: "거리를 설계하고 건물을 세우세요. 온 도시가 당신의 말판입니다.",
+      fields: {"참여 방법": "도시를 말판 삼아 거리 설계 및 건물 건설", "이벤트 보상": "칭호 「큰 그림」, 명함 「헤테로 스카이라인」, 프로필 테두리 「타일 메이커」 등"}
+    },
+    "기상천외 카드 뒤집기": {
+      news: CAL_NEWS.DEC2, open: "06:00", end: "06:59",
+      intro: "이 특별한 밤, 헤테로 시티가 거대한 호박으로 변합니다!",
+      fields: CAL_SHARED_FIELDS["카드 뒤집기"]
+    },
+    "픽셀 대방출": {
+      news: CAL_NEWS.NOV, open: "05:00", end: "04:59", server: true,
+      fields: CAL_SHARED_FIELDS["픽셀 대방출"]
+    },
+    "골드러시 대작전": {
+      news: CAL_NEWS.NOV, open: "05:00", end: "04:59", server: true,
+      fields: CAL_SHARED_FIELDS["골드러시 대작전"]
+    },
+    "폰즈 러시": {
+      news: CAL_NEWS.DEC2, open: "06:00", end: "05:59",
+      fields: CAL_SHARED_FIELDS["폰즈 러시"]
+    },
+    "엘림과의 통화": {
+      post: "2120358357509054921",
+      intro: "엘림과의 통화\n\n「여보세요! 나야! 나 지금 완전 수다 떨고 싶거든~ 잠깐 통화 가능해?」",
+      fields: {"참여 방법": "공식 X 팔로우 후 원하는 주제를 골라 엘림과 통화", "추첨 보상": "100명 · 1인당 환석 100개"}
+    },
+    "서리의 고리": {
+      post: "2122932820717064642", open: "06:00", end: "05:59",
+      intro: calRouteIntro("서리의 고리"),
+      fields: CAL_SHARED_FIELDS["특별 노선"]
+    },
+    "구름의 고리": {
+      post: "2128006247613972879", open: "06:00", end: "05:59",
+      intro: calRouteIntro("구름의 고리"),
+      fields: CAL_SHARED_FIELDS["특별 노선"]
+    },
+    "마음의 고리": {
+      post: "2133079689828655174", open: "06:00", end: "05:59",
+      intro: "궤도 너머 「마음의 고리」 특별 노선이 곧 시작됩니다.\n\n승객 여러분, 안녕하십니까. 헤테로 시티 이상 열차 「유령호」를 이용해 주셔서 감사합니다.\n특별 노선 「마음의 고리」가 곧 시작됩니다. 그럼 편안한 여행 되세요.",
+      fields: {"이벤트 보상": "챌린지 완료 시 폰즈, 환석, 운행 기록 등", "오픈 조건": "메인 임무 「프롤로그 - 새로운 목적지 - '에이본 골동품 가게'로 이동」 완료", "유의 사항": "더 많은 정보는 게임 내 이벤트 상세 내용을 통해 확인하실 수 있습니다."}
+    }
+  },
+  "1.6": {
+    "다양체 이론 (니샤)": {
+      post: "2134831225525116984", open: "점검 후", end: "06:59",
+      intro: "「다양체 이론」 한정 보드 오픈 예정\n곧 「다양체 이론」 한정 보드가 열립니다! 이번 시즌의 한정 S급 캐릭터 「니샤」를 획득하세요!",
+      fields: {"한정 캐릭터": "S급 니샤", "A급 캐릭터": "민트, 에드가, 아들러", "코스튬": "「산자락의 달빛」", "오픈 조건": "메인 임무 「프롤로그 - 새로운 목적지 - '에이본 골동품 가게'로 이동」 완료"}
+    },
+    "생명선 (일로이)": {
+      post: "2134861422987260005", open: "점검 후", end: "06:59",
+      intro: CAL_RERUN_INTRO["2134861422987260005"],
+      fields: {"한정 캐릭터": "S급 일로이 · 복각", "복각 특전": "발걸음 특전"}
+    },
+    "인형에 관한 역설 (앨리)": {
+      fields: {"한정 캐릭터": "S급 앨리", "전용 아크": "꽃피움 극장 · 꽃잎 특간"}
+    },
+    "현혹의 그림자 (잔홍)": {
+      fields: {"한정 캐릭터": "S급 잔홍 · 복각", "전용 아크": "심장을 좀먹는 칼 · 미혹 특간"}
+    },
+    "종반 특간": {
+      post: "2134834993427792026", open: "점검 후", end: "06:59",
+      intro: "「종반 특간」 아크 연구 모집 계획 오픈 예정\n곧 「종반 특간」 아크 연구 모집 계획이 열립니다! 이번 시즌의 한정 S급 아크 「e8=Q#」 획득 확률이 상승합니다!",
+      fields: {"한정 아크": "S급 「E8=Q#」", "전용 캐릭터": "니샤", "사용 재화": "삼중 열쇠 또는 종반 열쇠", "오픈 조건": "메인 임무 「프롤로그 - 새로운 목적지 - '에이본 골동품 가게'로 이동」 완료"}
+    },
+    "꿈의 문 특간": {
+      post: "2134861422987260005", open: "점검 후", end: "06:59",
+      intro: CAL_RERUN_INTRO["2134861422987260005"],
+      fields: {"한정 아크": "S급 「금기의 문」 · 복각", "전용 캐릭터": "일로이"}
+    },
+    "꽃잎 특간": {
+      fields: {"한정 아크": "S급 「꽃피움 극장」", "전용 캐릭터": "앨리"}
+    },
+    "미혹 특간": {
+      fields: {"한정 아크": "S급 「심장을 좀먹는 칼」 · 복각", "전용 캐릭터": "잔홍"}
+    },
+    "시즌 선물": {
+      news: CAL_NEWS.DEC, open: "점검 후", end: "06:59",
+      fields: CAL_SHARED_FIELDS["시즌 선물"]
+    },
+    "다음을 기약하며": {
+      post: "2135572353451213152", open: "12:00", end: "06:59",
+      intro: "「다음을 기약하며」 웹페이지 이벤트 오픈!\n\n업무 분담! 공동 조사? 감정사님은 니샤와 어떤 하루를 보내게 될까요?",
+      fields: {"참여 방법": "웹 이벤트에서 니샤와 업무 분담 및 공동 조사 진행", "이벤트 보상": "환석, 한정 프로필, 폰즈 등", "수령 기한": "이벤트 종료 후 수령 불가"}
+    },
+    "과거의 잔상": {
+      news: CAL_NEWS.DEC, open: "점검 후", end: "06:59",
+      intro: "기억의 조각 속에서 과거의 이야기를 되짚어 보자.",
+      fields: {"진행 방식": "5개 파티가 차례로 출전하는 릴레이 전투", "이벤트 보상": "한정 임무 완료 시 환석, 유빙 극장 티켓, 폰즈, 특급 헌터 가이드 등"}
+    },
+    "이상 결투": {
+      news: CAL_NEWS.DEC, open: "점검 후", end: "06:59",
+      intro: "헤테로 최강의 이상 & 최강의 이상 헌터 결정전!",
+      fields: {"참여 방법": "챌린지 대전에서 광채 카드를 모아 이벤트 상점에서 교환", "승리 보상": "첫 승리 시 칭호 「최고의 헌터」", "상점 교환": "환석, 기만의 주사위, 폰즈 등"}
+    },
+    "블라인드 박스 〈캠핑 여행기〉": {
+      post: "2135601299576275230", open: "점검 후", end: "06:59",
+      intro: "신규 블라인드 박스 「캠핑 여행기」 출시 예정!",
+      fields: {"사용 재화": "폰즈 또는 환석 · 회차마다 비용 증가", "뽑기 규칙": "최대 15회로 전 품목 획득", "주요 보상": "한정 차량 OFFLINE·미라클 퍼레이드, 기만의 주사위, 프로필 테두리 「환상 여행기」 등", "추가 보상": "OFFLINE 획득 시 캠핑 가구 세트 증정"}
+    },
+    "제로 동행": {
+      news: CAL_NEWS.DEC, open: "06:00", end: "06:59",
+      fields: {"참여 방법": "파라다이스 버전 동행 임무를 완료해 포인트와 동행 레벨 올리기", "레벨 보상": "환석, 폰즈, 특급 헌터 가이드, 무채색 염료, 비틀 코인 등"}
+    },
+    "드보르자크 슈퍼컵": {
+      fields: {"진행 방식": "캐릭터를 뒷자리에 태우고 자전거 코스 질주", "도전 목표": "기념 코인을 수집하며 제한 시간 안에 결승선 통과"}
+    },
+    "바삭바삭 보물찾기": {
+      fields: {"진행 방식": "다과 속에 숨겨진 보물 찾기", "참여 조건": "세부 조건과 보상은 게임 내 공지 확인"}
+    },
+    "활력제 충전": {
+      news: CAL_NEWS.DEC, open: "05:00", end: "04:59", server: true,
+      fields: CAL_SHARED_FIELDS["활력제 충전"]
+    },
+    "픽셀 대방출": {
+      fields: CAL_SHARED_FIELDS["픽셀 대방출"]
+    },
+    "따끈따끈 겨울 선물": {
+      post: "2135941038262919514",
+      intro: "[따끈따끈 겨울 선물]\n\n감정사님이 가장 열어보고 싶은 상자는? 아래에서 하나 골라 겨울의 서프라이즈를 확인해 보세요!",
+      fields: {"참여 방법": "공식 X 팔로우 후 원하는 선물 상자 선택", "추첨 보상": "100명 · 1인당 환석 100개"}
+    },
+    "침묵의 고리": {
+      fields: CAL_SHARED_FIELDS["노선 예고"]
+    },
+    "봄의 고리": {
+      fields: CAL_SHARED_FIELDS["노선 예고"]
+    },
+    "임계의 고리": {
+      fields: CAL_SHARED_FIELDS["노선 예고"]
+    }
+  },
+  "2.0": {
+    "2.0 전반 픽업 (네모)": {
+      post: "2136658267832979479",
+      intro: "게흐로스 섬 통신 | 네모\n\n「게흐로스 섬의 무덤 탐사자 네모야. 잘 부탁해.」",
+      fields: {"픽업 구분": "2.0 전반", "유의 사항": "공식 X의 캐릭터 소개에는 픽업 날짜가 기재되어 있지 않습니다."}
+    },
+    "2.0 후반 픽업 (도요)": {
+      post: "2137020667270963703",
+      intro: "게흐로스 섬 통신 | 도요\n\n「안녕하세요, 도요라고 해요. 처음 뵙겠습니다. 잘 부탁드려요.」",
+      fields: {"픽업 구분": "2.0 후반", "유의 사항": "공식 X의 캐릭터 소개에는 픽업 날짜가 기재되어 있지 않습니다."}
+    }
+  }
+};
+  var calVer = '';
   function cY(md) { var s = String(md); if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s; var a = s.split('/'), m = +a[0], d = +a[1]; return '2026-' + (m < 10 ? '0' : '') + m + '-' + (d < 10 ? '0' : '') + d; }
   function calKey(y, m, d) { return y + '-' + (m < 9 ? '0' : '') + (m + 1) + '-' + (d < 10 ? '0' : '') + d; }
   function calLabel(k) { return k.slice(5, 7) + '.' + k.slice(8, 10); }
@@ -9609,7 +9814,6 @@ var CAL_GUIDE_INFO = {
   }
   function calGuide(x) {
     var info = (CAL_GUIDE_INFO[x.v] || {})[x.n] || {};
-    var body = info.text || CAL_GUIDES[x.n + '@' + x.v] || CAL_GUIDES[x.n];
     var overview = CAL_X_OVERVIEW[x.v], base = 'https://x.com/NTE_KO/status/';
     var links = [];
     function link(url, label) {
@@ -9626,11 +9830,25 @@ var CAL_GUIDE_INFO = {
     if (!info.post && !info.news && overview) {
       links.push('<a href="#업데이트-' + esc(x.v.replace('.', '-')) + '">버전 업데이트 ↗</a>');
     }
-    var hours = info.open && info.end ? '<p class="sc-hours">공지 기준 · ' +
-      calLabel(x.s) + ' ' + esc(info.open) + ' – ' + calLabel(x.e) + ' ' + esc(info.end) +
-      (info.server ? ' (서버 시간)' : ' (KST)') + '</p>' : '';
-    return '<section class="sc-guide"><h4>상세 안내</h4>' +
-      '<p>' + esc(body || '참여 방법과 보상은 공식 X에서 확인해 주세요.') + '</p>' + hours +
+    function date(key, time) {
+      return '<span>' + key.replace(/-/g, '.') + (time ? ' ' + esc(time) : '') + '</span>';
+    }
+    function row(label, value) {
+      return '<div><dt>' + esc(label) + '</dt><dd>' + value + '</dd></div>';
+    }
+    var period = date(x.s, info.open);
+    if (x.s !== x.e) period += ' ~ ' + date(x.e, info.end);
+    if (info.open) period += info.server ? ' (서버 시간)' : ' (KST)';
+    var kind = {c:'픽업 기간', w:'모집 기간', p:'이벤트 기간'}[x.t] || '이벤트 기간';
+    var details = row(kind, period);
+    if (x.note) details += row('일정 안내', esc(x.note) + ' · 공식 발표에 따라 변경될 수 있습니다.');
+    Object.keys(info.fields || {}).forEach(function (label) {
+      details += row(label, esc(info.fields[label]));
+    });
+    var heading = info.intro ? (info.post ? '공식 X 소개' : '공식 공지 소개') : '일정 요약';
+    return '<section class="sc-guide"><h4>' + heading + '</h4>' +
+      (info.intro ? '<p class="sc-intro">' + esc(info.intro) + '</p>' : '') +
+      '<dl class="sc-facts">' + details + '</dl>' +
       '<div class="sc-sources">' + links.join('') + '</div></section>';
   }
   function calDetail(x) {
@@ -9640,15 +9858,13 @@ var CAL_GUIDE_INFO = {
     dialog.innerHTML = '<div class="sc-dhead"><h3 id="sc-dialog-title">' + esc(x.n) + '</h3>' +
       '<button type="button" data-cclose aria-label="닫기">×</button></div>' +
       '<div class="sc-details" data-t="' + x.t + '">' + art + '<div class="sc-entry"><b>VER. ' + x.v + '　' + CALT[x.t][0] +
-      '</b><span class="sc-count">' + calStatus(x) + '</span></div><p>' + x.s.replace(/-/g, '.') +
-      (x.s === x.e ? '' : ' – ' + x.e.replace(/-/g, '.')) + ' <span class="sc-reset">· 달력 05시 전환 (KST)</span></p>' +
-      (x.arc ? '<p>한정 S급 아크 「' + esc(x.arc[0]) + '」 · ' + esc(x.arc[1]) + ' 전용 아크</p>' : '') +
+      '</b><span class="sc-count">' + calStatus(x) + '</span></div>' +
       (BN_CALD[x.n] && BN_CALD[x.n] !== x.v ? '<p>그림에 적힌 기간은 ' + BN_CALD[x.n] + ' 버전 첫 픽업 때 기간이에요.</p>' : '') +
-      (x.note ? '<p>' + esc(x.note) + ' · 공식 발표에 따라 달라질 수 있어요.</p>' : '') +
       calGuide(x) +
       '<div class="sc-tools"><button type="button" class="sc-jump" data-cday="' + x.s + '">시작일로 이동 ↗</button>' +
       (x.ch ? '<a href="' + esc(charHash(x.ch)) + '">' + esc(x.who) + ' 상세 보기 ↗</a>' : own ? '<a href="' + esc(charHash(own)) + '">' + esc(own.name) + ' 상세 보기 ↗</a>' : '') + '</div></div>';
     dialog.showModal();
+    dialog.scrollTop = 0;
   }
   var calSelected = '', calFilter = 'all';
   function calAgenda(rows, key, today) {

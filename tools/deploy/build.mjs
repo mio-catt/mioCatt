@@ -9,6 +9,7 @@
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync, rmSync } from 'node:fs';
 import { dirname, join, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 import { splitAssets } from './split_assets.mjs';
 import { compactSvgUris } from './compact_artifact.mjs';
 
@@ -29,7 +30,13 @@ const single = parts.join('');
 // 예전에는 이 코드를 생성된 character-site/index.html 에 직접 적었는데 다시 만들 때마다 사라져서, 조각(apps/web/src/app/head-analytics.html)으로 옮겼어요.
 const siteHead = manifest.siteHead ? readFileSync(resolve(webDir, manifest.siteHead), 'utf8') : '';
 if (siteHead && single.split('<head>\n').length !== 2) throw new Error('siteHead 를 넣을 <head> 줄을 하나만 찾아야 해요.');
-const siteSingle = siteHead ? single.replace('<head>\n', () => '<head>\n' + siteHead) : single;
+// Pages는 캘린더 스타일을 같은 순서로 별도 로드하고 단일 파일 미리보기는 그대로 내장합니다.
+const calendarCss = parts[manifest.parts.indexOf('src/features/calendar/calendar.css')];
+if (!calendarCss || single.split(calendarCss).length !== 2) throw new Error('캘린더 스타일 조각을 확인해 주세요.');
+const cssPath = join(dirname(join(root, manifest.output)), 'calendar.css');
+const cssVersion = createHash('sha256').update(calendarCss).digest('hex').slice(0, 12);
+const siteBody = single.replace(calendarCss, '</style><link rel="stylesheet" href="calendar.css?v=' + cssVersion + '"><style>\n');
+const siteSingle = siteHead ? siteBody.replace('<head>\n', () => '<head>\n' + siteHead) : siteBody;
 const sp = manifest.splitAssets || null;
 const names = sp && sp.names ? JSON.parse(readFileSync(join(root, sp.names), 'utf8')) : null;
 const pages = sp ? splitAssets(siteSingle, { minBytes: sp.minBytes, urlPrefix: sp.urlPrefix, names }) : { html: siteSingle, files: new Map(), moved: 0 };
@@ -38,6 +45,7 @@ const have = () => (assetsDir && existsSync(assetsDir) ? readdirSync(assetsDir) 
 
 if (check) {
   const bad = [];
+  if (!existsSync(cssPath) || readFileSync(cssPath, 'utf8') !== calendarCss) bad.push('캘린더 스타일이 원본과 달라요.');
   const cur = existsSync(out) ? readFileSync(out, 'utf8') : null;
   if (cur !== pages.html) bad.push('생성된 ' + manifest.output + ' 가 조각(apps/web, content)과 달라요.');
   for (const [name, bytes] of pages.files) {
@@ -54,6 +62,7 @@ if (check) {
   console.log('정상: ' + manifest.output + ' 가 ' + parts.length + '개 조각과 일치해요 (' + pages.html.length + '자, 이미지 파일 ' + pages.files.size + '개 분리)');
 } else {
   writeFileSync(out, pages.html);
+  writeFileSync(cssPath, calendarCss);
   if (assetsDir) {
     mkdirSync(assetsDir, { recursive: true });
     for (const [name, bytes] of pages.files) writeFileSync(join(assetsDir, name), bytes);
