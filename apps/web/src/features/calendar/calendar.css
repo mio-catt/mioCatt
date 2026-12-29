@@ -220,7 +220,7 @@
  .sc-timeline .sc-filters button{padding:7px 4px;font-size:11px;gap:4px}
 }
 /* 얼굴 확대 그림(BN_CALH): 카드 높이에 꽉 채우고, 얼굴(그림의 가로 52%)이 카드 오른쪽 70% 자리에 와요 */
-.sc-two .sc-hero.sc-close img{left:70%;right:auto;top:0;width:auto;max-width:none;height:100%;aspect-ratio:2.2;transform:translateX(-52%);mask-image:linear-gradient(90deg,transparent 14%,#000 40%)}
+.sc-two .sc-hero.sc-close img{left:70%;right:auto;top:0;width:auto;max-width:none;height:100%;aspect-ratio:2.2;transform:translateX(-52%);mask-image:linear-gradient(90deg,transparent 20%,#000 43%)}
 .sc-hero.sc-close:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,var(--base,#20243d) 8%,transparent 62%)}
 @container(max-width:420px){.sc-two .sc-hero.sc-close img{left:71%}}
 /* 아크 픽업 카드: 홈 배너처럼 여백을 둔 틀 안에 기본 아크 그림(그림 파일 자체에 15% 여백이 있어서 안쪽 여백은 안 줘요). 배경은 픽업 그림 색(BN_CALB). 아크 이름이 길어서 글자를 조금 줄여요 */
