@@ -39,9 +39,9 @@
     });
     return list;
   }
-  function calKey(x) { return BN_CAL[x.n + '@' + x.v] ? x.n + '@' + x.v : x.n; } // 버전마다 그림이 다른 이벤트(시즌 선물)는 '이름@버전'
+  function calArtKey(x) { return BN_CAL[x.n + '@' + x.v] ? x.n + '@' + x.v : x.n; } // 버전마다 그림이 다른 이벤트(시즌 선물)는 '이름@버전'
   function calArt(x, thumb) {
-    var own = BN_CAL[calKey(x)];
+    var own = BN_CAL[calArtKey(x)];
     if (own && !(x.who && thumb)) return own;
     if (x.arc) return ARKI[x.arc[0]] || '';
     if (!x.who) return BN_EVT[x.t === 'p' ? '궤도 너머' : BN_CALS[x.n] || x.n] || '';
@@ -49,7 +49,7 @@
     if (!/^(\/_blob\/|assets\/|data:image\/)/.test(src || '')) return '';
     return (thumb ? faceThumb(src) : cardThumb(x.ch, src)) || src;
   }
-  function calPos(x) { var k = calKey(x); return k in BN_CALP ? ' style="object-position:' + BN_CALP[k] + '% 50%"' : ''; }
+  function calPos(x) { var k = calArtKey(x); return k in BN_CALP ? ' style="object-position:' + BN_CALP[k] + '% 50%"' : ''; }
   function calKind(x) { return x.t === 'w' ? 'c' : x.t; } // 아크 픽업은 '픽업' 단추·점에 같이 묶어요
   function calStatus(x) {
     var t = bnToday(), a = calDay(x.s), b = calDay(x.e);
@@ -81,7 +81,7 @@
   }
   function calDetail(x) {
     var dialog = $('sc-dialog'), src = calArt(x, false), own = x.arc ? bnFind('(' + x.arc[1] + ')') : null;
-    var art = src ? '<img class="' + (BN_CAL[calKey(x)] ? 'sc-whole' : x.who ? 'sc-facepic' : '') + '" src="' + esc(src) + '" alt="">' :
+    var art = src ? '<img class="' + (BN_CAL[calArtKey(x)] ? 'sc-whole' : x.who ? 'sc-facepic' : '') + '" src="' + esc(src) + '" alt="">' :
       x.ch ? '<div class="sc-emblem">' + iconSvg(x.ch.element) + '</div>' : '';
     dialog.innerHTML = '<div class="sc-dhead"><h3 id="sc-dialog-title">' + esc(x.n) + '</h3>' +
       '<button type="button" data-cclose aria-label="닫기">×</button></div>' +
@@ -164,9 +164,9 @@
     }).sort(function (x,y) { return 'cwepm'.indexOf(x.t) - 'cwepm'.indexOf(y.t) || x.s.localeCompare(y.s); });
     var range = calLabel(iso(first)) + ' – ' + calLabel(iso(end));
     var html = '<div class="sc-timeline sc-card"><div class="sc-topline"><div class="sc-tools">' +
-      (calShort ? '<button type="button" data-cweek="-7" aria-label="이전 주"' + (first === begin ? ' disabled' : '') + '>‹</button>' : '') +
+      (calShort ? '<button type="button" data-cweek="-7" aria-label="이전 주"' + (first === begin && calVer === CALVL[0] ? ' disabled' : '') + '>‹</button>' : '') +
       '<b>' + range + '</b>' +
-      (calShort ? '<button type="button" data-cweek="7" aria-label="다음 주"' + (end === until ? ' disabled' : '') + '>›</button>' : '') +
+      (calShort ? '<button type="button" data-cweek="7" aria-label="다음 주"' + (end === until && calVer === CALVL[CALVL.length - 1] ? ' disabled' : '') + '>›</button>' : '') +
       '<button type="button" class="sc-jump" data-czoom>' + (calShort ? '버전 전체' : '2주 보기') + '</button>' +
       '</div>' + calTabs(calTimelineFilter, 'data-ctfilter') + '</div>';
     var head = '', shade = '';
@@ -251,7 +251,13 @@
       calOffset = calDay(calSelected || today) - calDay(calStart(calVer)) - 3;
       focus = '[data-czoom]';
     } else if (data.cweek) {
-      calOffset += +data.cweek;
+      // 버전의 처음·끝에서 더 넘기면 이웃 버전의 일정으로 이어져요
+      var turn = +data.cweek, size = calDay(cY(CALD[calVer].period[1])) - calDay(calStart(calVer));
+      var next = CALVL[CALVL.indexOf(calVer) + (turn < 0 ? -1 : 1)];
+      if (next && (turn < 0 ? calOffset <= 0 : calOffset + 14 >= size)) {
+        calSelected = calVersion(today) === next ? '' : calStart(next);
+        calOffset = turn < 0 ? 9999 : 0; // 큰 값은 calTimeline 이 마지막 2주로 맞춰요
+      } else calOffset += turn;
       focus = '[data-cweek="' + data.cweek + '"]';
     } else if (data.ctfilter) {
       calTimelineFilter = data.ctfilter;

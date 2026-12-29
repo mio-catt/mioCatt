@@ -140,3 +140,12 @@ test('시즌 선물은 1.0 부터 모든 1.x 버전에 있고, 버전마다 그�
   for (const v of vs) assert.ok(c.CALD[v].ev.some(x => x[1] === '시즌 선물'), v);
   assert.ok(imgs.every(Boolean)); assert.equal(new Set(imgs).size, vs.length);
 });
+
+test('캘린더 함수 이름이 겹치지 않고, 달을 넘긴 날짜가 그 날짜의 버전으로 이어진다', () => {
+  const names = [...cal.matchAll(/^  function (\w+)\(/gm)].map(m => m[1]);
+  assert.deepEqual(names.filter((n, i) => names.indexOf(n) !== i), [], '같은 이름의 함수가 있으면 뒤의 것이 앞의 것을 덮어써요');
+  const c = at('2026-12-29 12:00'); vm.runInContext(cut(cal, 'var CALVL', '  function calRender()'), c);
+  for (const [y, m, d, day, v] of [[2026, 10, 29, '2026-11-29', '1.5'], [2026, 9, 29, '2026-10-29', '1.4'], [2027, 0, 29, '2027-01-29', '1.6'], [2027, 1, 28, '2027-02-28', '2.0']]) {
+    assert.equal(c.calKey(y, m, d), day); assert.equal(c.calVersion(day), v);
+  }
+});
