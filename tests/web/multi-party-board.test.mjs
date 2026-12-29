@@ -33,7 +33,9 @@ test('빈 글쓰기 폼: 파티마다 기본 4자리(파티 구성·핑크퍼스
   const c = load();
   const karma = c.bdBlank(c.KARMA, null), illusion = c.bdBlank(c.ILLUSION, null);
   assert.equal(karma.pr.length, 3, '침묵의 고리는 3파티'); assert.ok(karma.pr.every(p => p.length === 4), '파티마다 기본 4자리');
-  assert.equal(illusion.pr.length, 4, '과거의 잔상은 4파티'); assert.ok(illusion.pr.every(p => p.length === 4));
+  assert.equal(illusion.pr.length, 5, '과거의 잔상은 5개 파티'); assert.ok(illusion.pr.every(p => p.length === 4));
+  assert.match(c.ILLUSION.lead, /5개 파티가 차례로 출전하는 릴레이 전투/);
+  assert.match(c.ILLUSION.form(illusion), /1차 출전.*2차 출전.*3차 출전.*4차 출전.*5차 출전/);
 });
 
 test('빈 자리는 올릴 때 저절로 빠져, 2명·3명·1명만 채운 만큼만 저장되고 그대로 표시된다', () => {
@@ -70,6 +72,7 @@ test('같은 캐릭터(기본·대체 모두 포함)는 최대 2개 파티까지
   o.pr[1][0].o[0] = ['p02', 0]; o.pr[1][0].o[1] = ['p01', 1];
   o.pr[2][0].o[0] = ['p01', 0];
   o.pr[3][0].o[0] = ['p03', 0];
+  o.pr[4][0].o[0] = ['p04', 0];
   assert.match(B.check(o), /2개 파티까지만 넣을 수 있어요/);
   // 2개 파티까지는 허용
   o.pr[2][0].o[0] = ['p04', 0];
@@ -79,10 +82,33 @@ test('같은 캐릭터(기본·대체 모두 포함)는 최대 2개 파티까지
 test('글 수정: 저장된 글을 다시 읽어 입력 상태로 돌리면 자리 수가 그대로다(일부러 늘리지 않음)', () => {
   const c = load(), B = c.ILLUSION, o = c.bdBlank(B, null);
   o.pr[0][0].o[0] = ['p01', 0]; o.pr[1][0].o[0] = ['p02', 0]; o.pr[2][0].o[0] = ['p03', 0]; o.pr[3][0].o[0] = ['p04', 0];
+  assert.match(B.check(o), /5차 출전 파티에 캐릭터/);
+  o.pr[4][0].o[0] = ['p02', 3];
+  assert.equal(B.check(o), '');
   const x = c.bdPack(B, o), p = c.bdParse(B, JSON.stringify(x));
+  assert.match(B.badge(p), /5차 출전 1인/);
+  assert.match(B.body(p), /5차 출전.*사키리.*3돌 이상/);
   const back = c.bdBlank(B, p);
-  assert.deepEqual(plain(back.pr.map(pt => pt.length)), [1, 1, 1, 1], '채워 저장한 만큼만(4자리로 다시 부풀리지 않음)');
+  assert.deepEqual(plain(back.pr.map(pt => pt.length)), [1, 1, 1, 1, 1], '채워 저장한 만큼만(4자리로 다시 부풀리지 않음)');
   back.id = 'x'; assert.equal(JSON.stringify(c.bdPack(B, back)), JSON.stringify(x), '수정: 읽어 온 글 → 입력 상태 → 다시 저장해도 같다');
+});
+
+test('과거의 잔상 기존 4개 파티 공략은 그대로 읽고 수정할 때만 5차 출전을 추가한다', () => {
+  const c = load(), B = c.ILLUSION;
+  const old = { v: 1, ti: '기존 공략', ds: '순서', pr: ['p01','p02','p03','p04'].map(id => [{ r: '딜러', o: [[id, 2]] }]) };
+  const p = parseTxt(c, B, old);
+  assert.deepEqual(plain(p.pr), old.pr);
+  assert.doesNotMatch(B.body(p) + B.badge(p), /5차 출전/);
+  const edit = c.bdBlank(B, p);
+  assert.deepEqual(plain(edit.pr.slice(0, 4)), old.pr);
+  assert.equal(edit.pr[4].length, 4);
+  assert.match(B.check(edit), /5차 출전/);
+  edit.pr[4][0].o[0] = ['p02', 1];
+  assert.equal(B.check(edit), '');
+  assert.equal(parseTxt(c, B, c.bdPack(B, edit)).pr.length, 5);
+  for (const pr of [old.pr.slice(0, 3), old.pr.concat(old.pr.slice(0, 2)), [...old.pr, []]]) {
+    assert.equal(parseTxt(c, B, { ...old, pr }), null);
+  }
 });
 
 test('저장본 검증: 파티 수가 다르거나 모양이 틀리면 거부한다', () => {
