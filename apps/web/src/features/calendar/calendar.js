@@ -49,7 +49,11 @@
     if (!/^(\/_blob\/|assets\/|data:image\/)/.test(src || '')) return '';
     return (thumb ? faceThumb(src) : cardThumb(x.ch, src)) || src;
   }
-  function calPos(x) { var k = calArtKey(x); return k in BN_CALP ? ' style="object-position:' + BN_CALP[k] + '% 50%"' : ''; }
+  function calPos(x) {
+    var p = BN_CALP[calArtKey(x)]; if (p == null) return '';
+    var zoom = Array.isArray(p) ? ';transform:scale(' + p[1] + ');transform-origin:' + p[2] + '% ' + p[3] + '%' : '';
+    return ' style="object-position:' + (zoom ? p[0] : p) + '% 50%' + zoom + '"';
+  }
   function calKind(x) { return x.t === 'w' ? 'c' : x.t; } // 아크 픽업은 '픽업' 단추·점에 같이 묶어요
   function calStatus(x) {
     var t = bnToday(), a = calDay(x.s), b = calDay(x.e);
