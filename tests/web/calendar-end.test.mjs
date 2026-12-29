@@ -98,16 +98,18 @@ test('캘린더 전용 그림(BN_CAL)과 자리(BN_CALP)는 일정에 있는 이
   assert.deepEqual(face.filter(n => !names.has(n)), []);
   assert.deepEqual(cal.filter(n => /\)$/.test(n) && !face.includes(n)), [], '픽업 그림이 있는 캐릭터는 카드용 얼굴 그림도 있어야 해요');
   assert.deepEqual(Object.keys(c.BN_CALP).filter(n => !cal.includes(n)), []);
-  assert.deepEqual([...Object.keys(c.BN_CALF), ...Object.keys(c.BN_CALD)].filter(n => !cal.includes(n)), []);
+  assert.deepEqual([...Object.keys(c.BN_CALD)].filter(n => !cal.includes(n)), []);
 });
 
 test('아크 픽업: 특간마다 아크·주인이 있고, 도감의 전용 아크와 같으며, 주인의 픽업과 같은 기간이다', () => {
   const c = at('2026-12-29 12:00'), chars = Object.values(JSON.parse(read('character-site/data/characters.json')));
+  vm.runInContext(read('content/events/banner-focus.js'), c);
   let n = 0;
   for (const [v, d] of Object.entries(c.CALD)) for (const [t, name, s, e] of d.ev) {
     if (t !== 'w') continue; n++;
     const [arc, owner] = c.CALW[name], who = chars.find(x => x.name === owner);
     assert.ok(who.arkInfo.items.some(i => i.own && i.name === arc), `${name}: ${owner} 의 전용 아크가 ${arc} 가 아니에요`);
+    assert.ok((c.BN_CALB[name] || []).length === 3 && c.BN_CALB[name].every(x => /^#[0-9a-f]{6}$/.test(x)), `${name}: 카드 배경색(BN_CALB)이 없어요`);
     assert.ok(d.ev.some(x => x[0] === 'c' && x[1].endsWith(`(${owner})`) && x[2] === s && x[3] === e), `${v} ${name}: ${owner} 픽업과 기간이 달라요`);
   }
   assert.ok(n >= 21);

@@ -274,7 +274,7 @@
 | `StatIcon` | 스탯 아이콘(`STAT_IC`) | `<스탯 이름>` |
 | `Ark` · `ArkType` | 아크 아이콘 · 아크 종류(고체·액체…) (페이지 안에 내장 → `assets/inline/`) | `<아크 이름>` · `<종류>` |
 | `BannerArk` · `BannerBg` · `BannerEvent` · `BannerHero` | 배너 배경·이벤트 그림 (`assets/inline/`) | `<이름>` |
-| `CalendarArt` | 캘린더 전용 그림(`BN_CAL`: 상세 창·아크 카드, `BN_CALH`: 캐릭터 카드의 얼굴 확대) (`assets/inline/`, 아티팩트는 `data/cal/`) | `픽업-<캐릭터>` · `얼굴-<캐릭터>` · `아크-<특간 이름>` · `이벤트-<이름>` |
+| `CalendarArt` | 캘린더 전용 그림(`BN_CAL`: 상세 창, `BN_CALH`: 캐릭터 카드의 얼굴 확대) (`assets/inline/`, 아티팩트는 `data/cal/`) | `픽업-<캐릭터>` · `얼굴-<캐릭터>` · `아크-<특간 이름>` · `이벤트-<이름>` |
 | `UpdateArt` · `NoticeArt` | 업데이트 버전 맨 위 그림 · 공지 분류별 배너 (`assets/inline/`) | `<버전 1-6>` · `<패치-노트>` |
 | `MaintArt` | 「점검 중」 화면의 마스코트(투명 배경 스티커 모양) (`assets/inline/`) | `<마스코트>` |
 | `SkinPrice` · `Dice` · `Avatar` | 스킨 가격 아이콘 · 주사위 · 공식 계정 프로필 (`assets/inline/`) | `<이름>` |

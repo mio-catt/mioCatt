@@ -60,10 +60,12 @@
       '</span><span class="sc-count">' + (future ? calLabel(x.s) : calStatus(x)) + '</span></button>';
   }
   function calPickup(x) {
-    var face = BN_CALH[x.n], art = face || calArt(x, false), el = x.ch && x.ch.element;
-    var at = !face && BN_CAL[x.n] && (BN_CALF[x.n] || (x.arc ? [66, 55] : [62, 27]));
-    var image = art ? '<img alt=""' + (at ? ' style="--fx:-' + at[0] + '%;--fy:-' + at[1] + '%"' : '') + ' src="' + esc(art) + '">' : iconSvg(el);
-    return '<button type="button" class="sc-hero' + (x.arc ? ' sc-arc' : '') + (face ? ' sc-close' : at ? ' sc-key' : art ? '' : ' sc-phase') + '" data-cevent="' + x.id + '" data-element="' + esc(el || '') + '">' +
+    // 캐릭터는 얼굴 확대 그림(BN_CALH), 아크는 기본 아크 그림 + 픽업 그림의 배경색(BN_CALB)
+    var face = BN_CALH[x.n], art = face || (x.arc ? ARKI[x.arc[0]] : calArt(x, false)), el = x.ch && x.ch.element, tone = BN_CALB[x.n];
+    var image = art ? '<img alt="" src="' + esc(art) + '">' : iconSvg(el);
+    if (x.arc) image = '<span class="sc-arcbox">' + image + '</span>';
+    return '<button type="button" class="sc-hero' + (x.arc ? ' sc-arc' + (x.arc[0].length > 8 ? ' sc-long' : '') : face ? ' sc-close' : art ? '' : ' sc-phase') + '" data-cevent="' + x.id + '" data-element="' + esc(el || '') + '"' +
+      (tone ? ' style="--base:' + tone[0] + ';--mid:' + tone[1] + ';--edge:' + tone[2] + '"' : '') + '>' +
       image + '<em>' + (x.arc ? 'ARC ' : '') + 'PICK UP</em><b>' + esc(x.who || x.title) + '</b><small>' + esc(x.title) + '</small>' +
       '<span class="sc-badge">' + (x.note ? esc(x.note) + ' · ' + calSpan(x) : calStatus(x)) + '</span></button>';
   }
