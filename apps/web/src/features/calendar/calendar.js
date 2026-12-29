@@ -111,10 +111,31 @@
     Object.keys(info.fields || {}).forEach(function (label) {
       details += row(label, esc(info.fields[label]));
     });
+    var outfits = '';
+    if (x.t === 'c') {
+      var bySource = {}, count = 0;
+      CALVL.slice(0, CALVL.indexOf(x.v) + 1).forEach(function (v) {
+        var set = (CAL_COSTUMES[v] || {})[x.who] || {};
+        Object.keys(set).forEach(function (label) {
+          bySource[label] = (bySource[label] || []).concat(set[label]);
+          count += set[label].length;
+        });
+      });
+      if (count) {
+        outfits = '<h4 class="sc-costumes">' + esc(x.who) + ' 코스튬 · ' + count + '벌</h4>' +
+          '<dl class="sc-facts">' + Object.keys(bySource).map(function (label) {
+            return row(label, bySource[label].map(function (title) {
+              return '<span class="sc-outfit">' + esc(title) + '</span>';
+            }).join(' '));
+          }).join('') + '</dl>';
+      } else {
+        details += row('코스튬', '공개된 코스튬 정보를 확인 중입니다.');
+      }
+    }
     var heading = info.intro ? (info.post ? '공식 X 소개' : '공식 공지 소개') : '일정 요약';
     return '<section class="sc-guide"><h4>' + heading + '</h4>' +
       (info.intro ? '<p class="sc-intro">' + esc(info.intro) + '</p>' : '') +
-      '<dl class="sc-facts">' + details + '</dl>' +
+      '<dl class="sc-facts">' + details + '</dl>' + outfits +
       '<div class="sc-sources">' + links.join('') + '</div></section>';
   }
   function calDetail(x) {

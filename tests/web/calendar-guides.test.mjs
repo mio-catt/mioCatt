@@ -13,6 +13,37 @@ vm.runInContext(src.slice(src.indexOf('function cY('), src.indexOf('function cal
 const rows = c.calAll();
 const guide = (ver, name) => c.calGuide(rows.find(x => x.v === ver && x.n === name));
 
+test('캐릭터 픽업은 당시까지 발표된 코스튬과 기본 의상을 중복 없이 보여 준다', () => {
+  const ctx = { window: {} };
+  vm.runInNewContext(read('content/updates/versions.js'), ctx);
+  const characters = Object.values(JSON.parse(read('character-site/data/characters.json', 'utf8')));
+  const normalize = title => title.replace(/^「(.*)」$/, '$1').replaceAll(' ', '');
+  for (const x of rows) {
+    const html = c.calGuide(x);
+    const shown = [...html.matchAll(/class="sc-outfit">([^<]+)</g)].map(m => normalize(m[1]));
+    if (x.t !== 'c') {
+      assert.equal(shown.length, 0, x.n);
+      continue;
+    }
+    const skins = characters.find(ch => ch.name === x.who).skins || [];
+    const titles = skins.filter(s => s.acquire === '기본').map(s => s.title);
+    for (const update of ctx.window.NTE_UPDATES) {
+      if (update.gl > x.s) continue;
+      const table = update.blocks.find(b => b.h === '신규 캐릭터 코스튬')?.t;
+      for (const [name, list] of table?.rows || []) {
+        if (name === x.who) titles.push(...list.split(' · '));
+      }
+    }
+    assert.deepEqual(shown.sort(), titles.map(normalize).sort(), x.n + ' ' + x.v);
+    assert.equal(new Set(shown).size, shown.length);
+    if (shown.length) assert.ok(html.includes('코스튬 · ' + shown.length + '벌'));
+    else assert.match(html, /코스튬 정보를 확인 중/);
+  }
+  const nisha = guide('1.6', '다양체 이론 (니샤)');
+  assert.match(nisha, /순백의 미로.*인연 Lv.10.*유연한 사고.*보드 특전.*산자락의 달빛.*쇼핑몰.*물속 몽상.*눈이 그친 밤/);
+  assert.equal(nisha.split('산자락의 달빛').length, 2);
+});
+
 test('일정마다 상세 안내가 있으며 공식 X 원문과 검색 링크가 구분된다', () => {
   for (const row of rows) {
     const html = c.calGuide(row);
