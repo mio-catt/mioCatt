@@ -92,12 +92,12 @@
 .bn-d.soon { color: #ffb3a8; }
 /* 이벤트 배너: 공식 이벤트 이미지를 오른쪽 배경으로, 글자 쪽은 어둡게 눌러 가독성 확보 */
 .bn-evb::after { left: 0; width: auto; clip-path: none; z-index: -1; background: linear-gradient(90deg, rgba(8,18,36,.94) 0%, rgba(8,18,36,.78) 36%, rgba(8,18,36,.2) 68%, rgba(8,18,36,0) 100%), linear-gradient(0deg, rgba(8,18,36,.5), transparent 34%); }
-.bn-evbg { width: 68%; opacity: 1; object-position: center 40%; -webkit-mask-image: linear-gradient(to left, #000 var(--mk, 58%), transparent 100%); mask-image: linear-gradient(to left, #000 var(--mk, 58%), transparent 100%); }
+.bn-evbg { width: 68%; opacity: 1; object-position: center 40%; -webkit-mask-image: linear-gradient(to left, #000 var(--mk, 58%), transparent var(--mt, 100%)); mask-image: linear-gradient(to left, #000 var(--mk, 58%), transparent var(--mt, 100%)); }
 .bn-evb .bn-txt { text-shadow: 0 1px 10px rgba(2,6,18,.9), 0 0 3px rgba(2,6,18,.7); }
 @media (max-width: 767px) { .bn-evbg { width: 78%; right: 0; } }
 @media (min-width: 768px) { .bn-evbg { width: 56%; } }
 /* 이벤트 배경: 주인공(fx)이 배너 오른쪽 --xt 지점에 오도록 위치·크기 계산 */
-.bn-evbg { --fx: .5; --w: .78; --k: 1; --xt: var(--xtm, .66); left: max(calc((var(--xt) - var(--fx) * var(--w) * var(--k)) * 100%), calc((1 - var(--w) * var(--k)) * 100%)); right: auto; width: calc(var(--w) * var(--k) * 100%); object-fit: cover; }
+.bn-evbg { max-width: none; --fx: .5; --w: .78; --k: 1; --xt: var(--xtm, .66); left: max(calc((var(--xt) - var(--fx) * var(--w) * var(--k)) * 100%), calc((1 - var(--w) * var(--k)) * 100%)); right: auto; width: calc(var(--w) * var(--k) * 100%); object-fit: cover; }
 @media (min-width: 768px) { .bn-evbg { --k: .62; --xt: .72; } }
 @media (min-width: 768px) { .bn-evbg { --xtm: .72; } }
 .bn-evbg.bn-evw { left: auto; right: 0; width: auto; max-width: none; -webkit-mask-image: none; mask-image: none; }
