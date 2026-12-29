@@ -91,9 +91,24 @@ test('버전 시작일은 한국 서버 기준이며, 이전 픽업과 새 픽�
 test('캘린더 전용 그림(BN_CAL)과 자리(BN_CALP)는 일정에 있는 이벤트 이름과 같다', () => {
   const c = at('2026-12-29 12:00'), names = new Set(Object.values(c.CALD).flatMap(d => Array.from(d.ev, x => x[1])));
   vm.runInContext(read('content/events/banner-focus.js'), c);
-  const file = read('apps/web/src/shared/assets/banner-event-images.js');
+  const file = read('apps/web/src/shared/assets/calendar-images.js');
   const cal = Object.keys(JSON.parse(/var BN_CAL = (\{.*\});/.exec(file)[1]));
   assert.deepEqual(cal.filter(n => !names.has(n)), []);
+  const face = Object.keys(JSON.parse(/var BN_CALH = (\{.*\});/.exec(file)[1]));
+  assert.deepEqual(face.filter(n => !names.has(n)), []);
+  assert.deepEqual(cal.filter(n => /\)$/.test(n) && !face.includes(n)), [], '픽업 그림이 있는 캐릭터는 카드용 얼굴 그림도 있어야 해요');
   assert.deepEqual(Object.keys(c.BN_CALP).filter(n => !cal.includes(n)), []);
-  assert.deepEqual(Object.keys(c.BN_CALF).filter(n => !cal.includes(n)), []);
+  assert.deepEqual([...Object.keys(c.BN_CALF), ...Object.keys(c.BN_CALD)].filter(n => !cal.includes(n)), []);
+});
+
+test('아크 픽업: 특간마다 아크·주인이 있고, 도감의 전용 아크와 같으며, 주인의 픽업과 같은 기간이다', () => {
+  const c = at('2026-12-29 12:00'), chars = Object.values(JSON.parse(read('character-site/data/characters.json')));
+  let n = 0;
+  for (const [v, d] of Object.entries(c.CALD)) for (const [t, name, s, e] of d.ev) {
+    if (t !== 'w') continue; n++;
+    const [arc, owner] = c.CALW[name], who = chars.find(x => x.name === owner);
+    assert.ok(who.arkInfo.items.some(i => i.own && i.name === arc), `${name}: ${owner} 의 전용 아크가 ${arc} 가 아니에요`);
+    assert.ok(d.ev.some(x => x[0] === 'c' && x[1].endsWith(`(${owner})`) && x[2] === s && x[3] === e), `${v} ${name}: ${owner} 픽업과 기간이 달라요`);
+  }
+  assert.ok(n >= 21);
 });

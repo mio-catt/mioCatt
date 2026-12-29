@@ -43,7 +43,7 @@ export function planPacks(items, chars, { bondSize = 60, size = 110 } = {}) {
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
   const plan = planPacks(JSON.parse(read('character-site/data/item-gallery.json')), JSON.parse(read('character-site/data/characters.json')));
   const out = join(root, 'dist', 'artifact-data');
-  rmSync(out, { recursive: true, force: true }); mkdirSync(join(out, 'arc'), { recursive: true });
+  rmSync(join(out, 'arc'), { recursive: true, force: true }); mkdirSync(join(out, 'arc'), { recursive: true });
   writeFileSync(join(out, 'item-gallery.json'), JSON.stringify(plan.items));
   let total = 0, max = 0;
   plan.packs.forEach((list, i) => {

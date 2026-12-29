@@ -133,6 +133,7 @@
   "../../content/events/banners.js",
   "src/features/calendar/banner-sub.js",
   "src/shared/assets/banner-event-images.js",
+  "src/shared/assets/calendar-images.js",
   "../../content/events/banner-focus.js",
   "src/features/calendar/banner-img.js",
   "src/shared/assets/banner-art.js",

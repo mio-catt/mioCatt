@@ -23,7 +23,9 @@
         var name = row[1], s = cY(row[2]), e = cY(row[3]), pickup = row[0] === 'c';
         var ch = pickup ? bnFind(name) : null, match = pickup && /\(([^)]+)\)\s*$/.exec(name);
         var who = ch ? ch.name : (match ? match[1] : '');
-        list.push({ id: list.length, v: ver, t: row[0], n: name, s: s, e: e, ch: ch, who: who,
+        var arc = row[0] === 'w' && CALW[name] || null; // 아크 픽업: 이름 자리에 아크 이름, 제목 자리에 특간 이름
+        if (arc) who = arc[0];
+        list.push({ id: list.length, v: ver, t: row[0], n: name, s: s, e: e, ch: ch, who: who, arc: arc,
           note: (d.estimates || {})[name] || '', title: who ? name.replace(/\s*\([^()]+\)\s*$/, '') : name });
       });
     });
@@ -31,12 +33,14 @@
   }
   function calArt(x, thumb) {
     if (BN_CAL[x.n] && !(x.who && thumb)) return BN_CAL[x.n];
+    if (x.arc) return ARKI[x.arc[0]] || '';
     if (!x.who) return BN_EVT[x.t === 'p' ? '궤도 너머' : x.n] || '';
     var src = x.ch && (x.ch.listImage || x.ch.image);
     if (!/^(\/_blob\/|assets\/|data:image\/)/.test(src || '')) return '';
     return (thumb ? faceThumb(src) : cardThumb(x.ch, src)) || src;
   }
   function calPos(x) { return x.n in BN_CALP ? ' style="object-position:' + BN_CALP[x.n] + '% 50%"' : ''; }
+  function calKind(x) { return x.t === 'w' ? 'c' : x.t; } // 아크 픽업은 '픽업' 단추·점에 같이 묶어요
   function calStatus(x) {
     var t = bnToday(), a = calDay(x.s), b = calDay(x.e);
     if (t < a) return calLabel(x.s) + ' 시작';
@@ -49,32 +53,34 @@
     var days = Math.max(1, calDay(x.e) - calDay(x.s));
     var pct = Math.min(100, (calDay(key) - calDay(x.s) + 1) / days * 100);
     return '<button type="button" class="sc-entry" data-cevent="' + x.id + '" data-t="' + x.t + '">' +
-      '<span class="sc-ava' + (x.who ? ' sc-face' : '') + '">' + img + '</span>' +
+      '<span class="sc-ava' + (x.who && !x.arc ? ' sc-face' : '') + '">' + img + '</span>' +
       '<span><b class="sc-ename">' + esc((x.who ? x.who + ' · ' : '') + x.title) + '</b>' +
       '<span class="sc-desc">' + CALT[x.t][0] + '　' + calSpan(x) + (x.note ? ' · ' + esc(x.note) : '') + '</span>' +
       (future ? '' : '<span class="sc-meter"><u style="width:' + pct.toFixed(2) + '%"></u></span>') +
       '</span><span class="sc-count">' + (future ? calLabel(x.s) : calStatus(x)) + '</span></button>';
   }
   function calPickup(x) {
-    var art = calArt(x, false), el = x.ch && x.ch.element;
-    var at = BN_CAL[x.n] && (BN_CALF[x.n] || [62, 27]);
+    var face = BN_CALH[x.n], art = face || calArt(x, false), el = x.ch && x.ch.element;
+    var at = !face && BN_CAL[x.n] && (BN_CALF[x.n] || (x.arc ? [66, 55] : [62, 27]));
     var image = art ? '<img alt=""' + (at ? ' style="--fx:-' + at[0] + '%;--fy:-' + at[1] + '%"' : '') + ' src="' + esc(art) + '">' : iconSvg(el);
-    return '<button type="button" class="sc-hero' + (at ? ' sc-key' : art ? '' : ' sc-phase') + '" data-cevent="' + x.id + '" data-element="' + esc(el || '') + '">' +
-      image + '<em>PICK UP</em><b>' + esc(x.who || x.title) + '</b><small>' + esc(x.title) + '</small>' +
+    return '<button type="button" class="sc-hero' + (x.arc ? ' sc-arc' : '') + (face ? ' sc-close' : at ? ' sc-key' : art ? '' : ' sc-phase') + '" data-cevent="' + x.id + '" data-element="' + esc(el || '') + '">' +
+      image + '<em>' + (x.arc ? 'ARC ' : '') + 'PICK UP</em><b>' + esc(x.who || x.title) + '</b><small>' + esc(x.title) + '</small>' +
       '<span class="sc-badge">' + (x.note ? esc(x.note) + ' · ' + calSpan(x) : calStatus(x)) + '</span></button>';
   }
   function calDetail(x) {
-    var dialog = $('sc-dialog'), src = calArt(x, false);
-    var art = src ? '<img class="' + (BN_CAL[x.n] ? 'sc-whole' : x.ch ? 'sc-facepic' : '') + '" src="' + esc(src) + '" alt="">' :
+    var dialog = $('sc-dialog'), src = calArt(x, false), own = x.arc ? bnFind('(' + x.arc[1] + ')') : null;
+    var art = src ? '<img class="' + (BN_CAL[x.n] ? 'sc-whole' : x.who ? 'sc-facepic' : '') + '" src="' + esc(src) + '" alt="">' :
       x.ch ? '<div class="sc-emblem">' + iconSvg(x.ch.element) + '</div>' : '';
     dialog.innerHTML = '<div class="sc-dhead"><h3 id="sc-dialog-title">' + esc(x.n) + '</h3>' +
       '<button type="button" data-cclose aria-label="닫기">×</button></div>' +
       '<div class="sc-details" data-t="' + x.t + '">' + art + '<div class="sc-entry"><b>VER. ' + x.v + '　' + CALT[x.t][0] +
       '</b><span class="sc-count">' + calStatus(x) + '</span></div><p>' + x.s.replace(/-/g, '.') + ' 05:00 – ' +
       (x.s === x.e ? '다음 날' : x.e.replace(/-/g, '.')) + ' 05:00 (KST)</p>' +
+      (x.arc ? '<p>한정 S급 아크 「' + esc(x.arc[0]) + '」 · ' + esc(x.arc[1]) + ' 전용 아크</p>' : '') +
+      (BN_CALD[x.n] && BN_CALD[x.n] !== x.v ? '<p>그림에 적힌 기간은 ' + BN_CALD[x.n] + ' 버전 첫 픽업 때 기간이에요.</p>' : '') +
       (x.note ? '<p>' + esc(x.note) + ' · 공식 발표에 따라 달라질 수 있어요.</p>' : '') +
       '<div class="sc-tools"><button type="button" class="sc-jump" data-cday="' + x.s + '">시작일로 이동 ↗</button>' +
-      (x.ch ? '<a href="' + esc(charHash(x.ch)) + '">' + esc(x.who) + ' 상세 보기 ↗</a>' : '') + '</div></div>';
+      (x.ch ? '<a href="' + esc(charHash(x.ch)) + '">' + esc(x.who) + ' 상세 보기 ↗</a>' : own ? '<a href="' + esc(charHash(own)) + '">' + esc(own.name) + ' 상세 보기 ↗</a>' : '') + '</div></div>';
     dialog.showModal();
   }
   var calSelected = '', calFilter = 'all';
@@ -82,7 +88,7 @@
     var selected = new Date(key + 'T00:00:00Z'), y = selected.getUTCFullYear(), m = selected.getUTCMonth();
     var first = Date.UTC(y, m, 1), offset = new Date(first).getUTCDay(), dim = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
     var active = rows.filter(function (x) {
-      return (calFilter === 'all' || x.t === calFilter) && (x.s === key || (x.s < key && key < x.e));
+      return (calFilter === 'all' || calKind(x) === calFilter) && (x.s === key || (x.s < key && key < x.e));
     }).sort(function (a, b) { return a.e.localeCompare(b.e); });
     var future = rows.filter(function (x) { return x.s > key; }).sort(function (a, b) { return a.s.localeCompare(b.s); });
     var week = '일월화수목금토';
@@ -93,7 +99,7 @@
     for (var i = 0; i < Math.ceil((offset + dim) / 7) * 7; i++) {
       var d = new Date(first + (i - offset) * 86400000).toISOString().slice(0, 10);
       var outside = d.slice(0, 7) < start || d.slice(0, 7) > end;
-      var types = new Set(rows.filter(function (x) { return x.s === d; }).map(function (x) { return x.t; }));
+      var types = new Set(rows.filter(function (x) { return x.s === d; }).map(calKind));
       grid += '<button type="button"' + (outside ? ' disabled' : '') + ' class="sc-tiny' + (i % 7 === 0 ? ' sc-sun' : i % 7 === 6 ? ' sc-sat' : '') +
         (d === today ? ' sc-current' : '') + (d === key ? ' sc-chosen' : '') + (i < offset || i >= offset + dim ? ' sc-muted' : '') +
         '" data-cday="' + d + '" aria-label="' + d + ' 일정" aria-pressed="' + (d === key) + '"' + (d === today ? ' aria-current="date"' : '') +
@@ -116,8 +122,8 @@
       '</aside><div class="sc-card"><div class="sc-dayhead"><h3 aria-live="polite">' + (m + 1) + '월 ' + selected.getUTCDate() + '일 ' +
       week[selected.getUTCDay()] + '요일<span>일정 ' + active.length + '개</span></h3><button type="button" data-cnow>오늘로 이동 ↗</button></div>' +
       calTabs(calFilter, 'data-cfilter') + (marks.length ? '<p class="sc-periodtag">' + esc(marks.join(' · ')) + '</p>' : '') +
-      '<div class="sc-pair">' + active.filter(function (x) { return x.t === 'c'; }).map(calPickup).join('') + '</div>' +
-      '<div class="sc-agenda">' + active.filter(function (x) { return x.t !== 'c'; }).map(function (x) { return calEntry(x, key, false); }).join('') +
+      '<div class="sc-pair">' + ['c', 'w'].map(function (t) { return active.filter(function (x) { return x.t === t; }).map(calPickup).join(''); }).join('') + '</div>' +
+      '<div class="sc-agenda">' + active.filter(function (x) { return calKind(x) !== 'c'; }).map(function (x) { return calEntry(x, key, false); }).join('') +
       '</div>' + (active.length ? '' : '<p class="cal-empty">선택한 날짜에 해당하는 일정이 없어요.</p>') +
       '</div></div>';
   }
@@ -141,9 +147,9 @@
     var first = begin + calOffset, end = first + count;
     function iso(n) { return new Date(n * 86400000).toISOString().slice(0, 10); }
     var list = rows.filter(function (x) {
-      return (calTimelineFilter === 'all' || x.t === calTimelineFilter) &&
+      return (calTimelineFilter === 'all' || calKind(x) === calTimelineFilter) &&
         calDay(x.s) < end && Math.max(calDay(x.s) + 1, calDay(x.e)) > first;
-    }).sort(function (x,y) { return 'cepm'.indexOf(x.t) - 'cepm'.indexOf(y.t) || x.s.localeCompare(y.s); });
+    }).sort(function (x,y) { return 'cwepm'.indexOf(x.t) - 'cwepm'.indexOf(y.t) || x.s.localeCompare(y.s); });
     var range = calLabel(iso(first)) + ' – ' + calLabel(iso(end));
     var html = '<div class="sc-timeline sc-card"><div class="sc-topline"><div class="sc-tools">' +
       (calShort ? '<button type="button" data-cweek="-7" aria-label="이전 주"' + (first === begin ? ' disabled' : '') + '>‹</button>' : '') +
@@ -168,7 +174,7 @@
       var info = esc(name + '　' + calSpan(x) + (x.note ? ' · ' + x.note : ''));
       var props = ' type="button" data-cevent="' + x.id + '" title="' + info + '" aria-label="' + info + '"';
       html += '<div class="sc-line" data-t="' + x.t + '"><button class="sc-pin"' + props + '>' +
-        '<span class="sc-ava' + (x.who ? ' sc-face' : '') + '">' + (src ? '<img src="' + esc(src) + '" alt=""' + calPos(x) + '>' : x.ch ? iconSvg(x.ch.element) : '◇') +
+        '<span class="sc-ava' + (x.who && !x.arc ? ' sc-face' : '') + '">' + (src ? '<img src="' + esc(src) + '" alt=""' + calPos(x) + '>' : x.ch ? iconSvg(x.ch.element) : '◇') +
         '</span><span>' + esc(name) + (x.note ? '<small>' + esc(x.note) + '</small>' : '') + '</span></button>' +
         '<div class="sc-track">' + shade + '<button' + props + ' class="sc-bar' + (a < first ? ' sc-left' : '') + (b > end ? ' sc-right' : '') +
         (b <= calDay(today) ? ' sc-past' : '') + '" style="grid-column:' + col + ' / span ' + len + '">' +
