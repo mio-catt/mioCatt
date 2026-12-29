@@ -96,7 +96,9 @@ test('캘린더 전용 그림(BN_CAL)과 자리(BN_CALP)는 일정에 있는 이
   assert.deepEqual(cal.filter(n => !names.has(n)), []);
   const face = Object.keys(JSON.parse(/var BN_CALH = (\{.*\});/.exec(file)[1]));
   assert.deepEqual(face.filter(n => !names.has(n)), []);
-  assert.deepEqual(cal.filter(n => /\)$/.test(n) && !face.includes(n)), [], '픽업 그림이 있는 캐릭터는 카드용 얼굴 그림도 있어야 해요');
+  const picks = new Set(Object.values(c.CALD).flatMap(d => Array.from(d.ev).filter(x => x[0] === 'c').map(x => x[1])));
+  assert.ok(cal.some(n => picks.has(n)));
+  assert.deepEqual(cal.filter(n => picks.has(n) && !face.includes(n)), [], '픽업 그림이 있는 캐릭터는 카드용 얼굴 그림도 있어야 해요');
   assert.deepEqual(Object.keys(c.BN_CALP).filter(n => !cal.includes(n)), []);
   assert.deepEqual([...Object.keys(c.BN_CALD)].filter(n => !cal.includes(n)), []);
 });
