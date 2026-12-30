@@ -108,7 +108,7 @@
   function onData(snap) {
     var first = !loaded;
     store = catRows(snap.docs); CAT.byId = catIndex(store); CAT.state = 'ready'; CAT.source = isStaticMode ? 'static' : 'artifact'; CAT.raw = snap.raw || function () { return catRawOf(snap.docs); }; CAT.rev = null;
-    if (isStaticMode) store.forEach(applyPreviewArt);
+    store.forEach(applyPreviewArt);
     store.forEach(function (c) { if (!first && !seen[c.id]) fresh[c.id] = 1; seen[c.id] = 1; });
     loaded = true; failed = false; clearTimeout(timer);
     render(); route(true, true);

@@ -6,7 +6,7 @@
     map.forEach(function (r) { var n = parseFloat(c[r[0]]); if (isFinite(n)) out += r[1] + ':' + n + r[2] + ';'; });
     return out ? ' style="' + out + '"' : '';
   }
-  // 공식 그림이 없는 동안 홈페이지의 표시용 사본에만 적용합니다. 원본 데이터는 변경하지 않습니다.
+  // 공식 그림이 없는 동안 화면의 표시용 사본에만 적용합니다(사이트·아티팩트 모두). 원본 데이터는 변경하지 않습니다.
   var PREVIEW_ART = {
     '네모': { full: '89463d6ea4263ec160d7e0f5d6c36acf', card: 'e3c116210e412913c7802daddea30261', face: 'b9cc8bff578e1a2d20bbfcb41503b280' },
     '도요': { full: '19776382bc1cad59831615a3dd87ddb0', card: '47ed21cc5522f19a3d5df7afc20b6222', face: '72f152b692c594008c28c1f20b4ce44c' }

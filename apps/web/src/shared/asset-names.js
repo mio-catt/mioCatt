@@ -892,4 +892,5 @@
     var f = s.replace(/^(?:.*\/)?assets\//, ''); try { f = decodeURIComponent(f); } catch (e) { /* 깨진 % 는 그대로 */ }
     return Object.prototype.hasOwnProperty.call(ASSET_ID, f) ? ASSET_ID[f] : '';
   }
-  function assetUrl(id) { return typeof isStaticMode !== 'undefined' && isStaticMode ? assetPath(id) : '/_blob/' + id; }                      // 모드에 맞는 그림 주소(코드 쪽 그림용)
+  // 임시 그림(이름이 -preview.webp 로 끝남)은 아티팩트 에셋(/_blob)에 없어서, 아티팩트에서도 같은 이름의 파일(assets/…, build.mjs 가 dist/artifact-data/assets/ 에 모아요)로 읽어요
+  function assetUrl(id) { return (typeof isStaticMode !== 'undefined' && isStaticMode) || /-preview\.webp$/.test(ASSET_FILE[id] || '') ? assetPath(id) : '/_blob/' + id; }                      // 모드에 맞는 그림 주소(코드 쪽 그림용)

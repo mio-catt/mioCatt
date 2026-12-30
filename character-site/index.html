@@ -4361,7 +4361,8 @@ window.NTE_BUILD_REV = '__BUILD_REV__';
     var f = s.replace(/^(?:.*\/)?assets\//, ''); try { f = decodeURIComponent(f); } catch (e) { /* 깨진 % 는 그대로 */ }
     return Object.prototype.hasOwnProperty.call(ASSET_ID, f) ? ASSET_ID[f] : '';
   }
-  function assetUrl(id) { return typeof isStaticMode !== 'undefined' && isStaticMode ? assetPath(id) : '/_blob/' + id; }                      // 모드에 맞는 그림 주소(코드 쪽 그림용)
+  // 임시 그림(이름이 -preview.webp 로 끝남)은 아티팩트 에셋(/_blob)에 없어서, 아티팩트에서도 같은 이름의 파일(assets/…, build.mjs 가 dist/artifact-data/assets/ 에 모아요)로 읽어요
+  function assetUrl(id) { return (typeof isStaticMode !== 'undefined' && isStaticMode) || /-preview\.webp$/.test(ASSET_FILE[id] || '') ? assetPath(id) : '/_blob/' + id; }                      // 모드에 맞는 그림 주소(코드 쪽 그림용)
   // ---------- 도감 그림 주소 ----------
   // 홈페이지: character-site/assets/archive/ 의 그림 파일을 그대로 써요.
   // 아티팩트: 그림 2,200여 장을 낱개로 올릴 수 없어서 묶음 파일(data/arc/<번호>.json, 파일 이름 → base64)로 올려요.
@@ -4582,7 +4583,7 @@ window.NTE_BUILD_REV = '__BUILD_REV__';
     map.forEach(function (r) { var n = parseFloat(c[r[0]]); if (isFinite(n)) out += r[1] + ':' + n + r[2] + ';'; });
     return out ? ' style="' + out + '"' : '';
   }
-  // 공식 그림이 없는 동안 홈페이지의 표시용 사본에만 적용합니다. 원본 데이터는 변경하지 않습니다.
+  // 공식 그림이 없는 동안 화면의 표시용 사본에만 적용합니다(사이트·아티팩트 모두). 원본 데이터는 변경하지 않습니다.
   var PREVIEW_ART = {
     '네모': { full: '89463d6ea4263ec160d7e0f5d6c36acf', card: 'e3c116210e412913c7802daddea30261', face: 'b9cc8bff578e1a2d20bbfcb41503b280' },
     '도요': { full: '19776382bc1cad59831615a3dd87ddb0', card: '47ed21cc5522f19a3d5df7afc20b6222', face: '72f152b692c594008c28c1f20b4ce44c' }
@@ -12153,7 +12154,7 @@ mobile.addEventListener('change',hint);hint();render();
   function onData(snap) {
     var first = !loaded;
     store = catRows(snap.docs); CAT.byId = catIndex(store); CAT.state = 'ready'; CAT.source = isStaticMode ? 'static' : 'artifact'; CAT.raw = snap.raw || function () { return catRawOf(snap.docs); }; CAT.rev = null;
-    if (isStaticMode) store.forEach(applyPreviewArt);
+    store.forEach(applyPreviewArt);
     store.forEach(function (c) { if (!first && !seen[c.id]) fresh[c.id] = 1; seen[c.id] = 1; });
     loaded = true; failed = false; clearTimeout(timer);
     render(); route(true, true);

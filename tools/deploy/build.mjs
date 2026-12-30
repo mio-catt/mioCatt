@@ -99,6 +99,11 @@ if (check) {
     });
     if (calLines !== 2) throw new Error('캘린더 그림(BN_CAL·BN_CALH) 두 줄을 찾아야 해요(실제로 ' + calLines + '줄).');
     console.log('만듦: dist/artifact-data/cal (캘린더 그림 ' + calFiles + '개)');
+    // 임시 그림(-preview.webp): 아티팩트 에셋이 아니라 파일로 올려요 → dist/artifact-data/assets/ 를 게시할 때 assets/ 아래로 같이 올려요.
+    const preDir = join(dirname(so), 'artifact-data', 'assets'), previews = [...blobId.keys()].filter(n => /-preview\.webp$/.test(n));
+    rmSync(preDir, { recursive: true, force: true }); mkdirSync(preDir, { recursive: true });
+    for (const n of previews) writeFileSync(join(preDir, n), readFileSync(join(dirname(join(root, manifest.output)), 'assets', n)));
+    console.log('만듦: dist/artifact-data/assets (임시 그림 ' + previews.length + '개)');
     writeFileSync(so, artHtml);
     console.log('만듦: ' + manifest.singleOutput + ' (아티팩트용 한 파일, ' + artHtml.length + '자' + (art.count ? ', 지도 SVG ' + art.count + '개를 글자로 넣어 ' + art.saved + '자 줄임' : '') + ', 빌드 버전 ' + buildRev + ')');
   }
