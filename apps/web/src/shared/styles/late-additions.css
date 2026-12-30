@@ -44,6 +44,12 @@
 @media (min-width: 768px) { .bn-slide { min-height: 128px; padding: 18px 64px 30px; } .bn-char { width: 48%; } .bn-hero { aspect-ratio: auto; height: 340px; min-height: 0; padding: 0; } .bn-hero .bn-bg { object-position: 40% 38%; } }
 .bn-slide { scroll-snap-stop: always; }
 .bn-char { opacity: .88; -webkit-mask-image: linear-gradient(to left, #000 48%, transparent 100%); mask-image: linear-gradient(to left, #000 48%, transparent 100%); }
+/* 투명 임시 일러스트는 위쪽 여백이 없어 얼굴이 잘리지 않도록 맞춥니다. */
+.bn-char[src$="-preview.webp"] { object-position: 50% 0; width: min(46%, 328px); right: 1%; top: 6px; height: calc(100% - 6px); }
+.bn-slide:has(.bn-char[src$="-preview.webp"]) .bn-txt { max-width: 63%; }
+.bn-sub .bn-date { white-space: nowrap; }
+.mini:has(.art img[src$="-preview.webp"]) .new-tag { top: 56%; }
+.pu-art[data-face] img[src$="-preview.webp"] { --pu-zoom: 1.2; }
 .bn-slide:not(.bn-hero) .bn-txt { text-shadow: 0 1px 10px rgba(4,10,24,.75), 0 0 2px rgba(4,10,24,.5); }
 .bn-track { will-change: scroll-position; }
 /* 공식 일러스트 배경 픽업 배너: 캐릭터는 오른쪽에 선명하게, 글자 쪽(왼쪽)은 어둡게 눌러 가독성 확보 */

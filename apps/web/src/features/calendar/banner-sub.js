@@ -5,5 +5,6 @@
     w = w.replace(/<\/?b>/g, '');
     var days = dd === '' ? 99 : (/오늘/.test(dd) ? 0 : +(/D-(\d+)/.exec(dd) || [0, 99])[1]);
     var meta = [x.sub ? esc(x.sub) : '', w.trim()].filter(Boolean).join(' · ');
+    meta = meta.replace(/\d{4}-\d{2}-\d{2}/g, '<span class="bn-date">$&</span>');
     return meta + (dd ? '<span class="bn-d' + (days <= 5 ? ' soon' : '') + '">' + esc(dd) + '</span>' : '');
   }

@@ -172,6 +172,8 @@
     "a4188c229ed71aa878d66bc5e30ed6d9": "NTE_img_Awaken_호토리-5-진상-파악.webp",
     "c7d8245b695ffbe690156746af48d26f": "NTE_img_Awaken_호토리-6-눈-위에-흐르는-시간.webp",
     // Character
+    "89463d6ea4263ec160d7e0f5d6c36acf": "NTE_img_Character_Nemo-preview.webp",
+    "19776382bc1cad59831615a3dd87ddb0": "NTE_img_Character_Yao-preview.webp",
     "78eea0f183670820fc4b03b44f47e6a0": "NTE_img_Character_Exe.webp",
     "8cea8259d5566d8a7a2f58a37813ed4b": "NTE_img_Character_감정사-목록.webp",
     "d5554e8e334b25fbc80eb89a2ab1b969": "NTE_img_Character_감정사-상세.webp",
@@ -230,6 +232,8 @@
     "cdb1174d72748c5c182ca73ce42a496a": "NTE_img_CharacterDetail_하토르.webp",
     "fb73ef270b1a6cdb6ee4640ebf444cc5": "NTE_img_CharacterDetail_호토리.webp",
     // CharacterFace
+    "b9cc8bff578e1a2d20bbfcb41503b280": "NTE_img_CharacterFace_Nemo-preview.webp",
+    "72f152b692c594008c28c1f20b4ce44c": "NTE_img_CharacterFace_Yao-preview.webp",
     "59ce3c5bb7f23183d429618a7b3f5d45": "NTE_img_CharacterFace_Exe.webp",
     "01c1686b9c1feef8a4ab30380c3b421a": "NTE_img_CharacterFace_감정사-목록.webp",
     "4ee7aec5d05b19249d001a6e19e84fd5": "NTE_img_CharacterFace_구원.webp",
@@ -259,6 +263,8 @@
     "bb59bb8c92e8a175a71028a77745caab": "NTE_img_CharacterFace_하토르.webp",
     "58bd813db5ee263a8c3f173aaf268799": "NTE_img_CharacterFace_호토리.webp",
     // CharacterThumb
+    "e3c116210e412913c7802daddea30261": "NTE_img_CharacterThumb_Nemo-preview.webp",
+    "47ed21cc5522f19a3d5df7afc20b6222": "NTE_img_CharacterThumb_Yao-preview.webp",
     "6399e7c4787da45041ee1a424e61f4fc": "NTE_img_CharacterThumb_Exe.webp",
     "7ba414b5f1ce95790e98a203fc15cd00": "NTE_img_CharacterThumb_감정사-목록.webp",
     "0ba32742b41e4b75b0aed84e56cb5dea": "NTE_img_CharacterThumb_구원.webp",

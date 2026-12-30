@@ -6,6 +6,22 @@
     map.forEach(function (r) { var n = parseFloat(c[r[0]]); if (isFinite(n)) out += r[1] + ':' + n + r[2] + ';'; });
     return out ? ' style="' + out + '"' : '';
   }
+  // 공식 그림이 없는 동안 홈페이지의 표시용 사본에만 적용합니다. 원본 데이터는 변경하지 않습니다.
+  var PREVIEW_ART = {
+    '네모': { full: '89463d6ea4263ec160d7e0f5d6c36acf', card: 'e3c116210e412913c7802daddea30261', face: 'b9cc8bff578e1a2d20bbfcb41503b280' },
+    '도요': { full: '19776382bc1cad59831615a3dd87ddb0', card: '47ed21cc5522f19a3d5df7afc20b6222', face: '72f152b692c594008c28c1f20b4ce44c' }
+  };
+  function applyPreviewArt(c) {
+    if (!Object.prototype.hasOwnProperty.call(PREVIEW_ART, c.name) || c.image) return;
+    var art = PREVIEW_ART[c.name];
+    if (c.listImage || c.detailimagefh) {
+      c.image = c.detailimagefh || c.listImage;
+      return;
+    }
+    c.image = assetPath(art.full);
+    CARD_TH[art.full] = [art.card, 2.2, 56, 9];
+    FACE_TH[art.full] = art.face;
+  }
   // 작은 그림(tools/deploy/make_card_thumbs.py): 원본(2160×2560, 0.2~1.5MB) 대신 화면에 실제로 보이는 부분만 잘라 만든 작은 파일을 써서 전송량을 줄여요(이슈 #2 WEB-14).
   //   카드: 지금 데이터의 cardZoom·cardX·cardY 가 만들 때(CARD_TH 의 값)와 같을 때만 써요 — 값을 고쳤거나 원본을 바꿨으면 원래 그림 + 확대로 돌아가서 낡은 그림이 보이지 않아요
   //   파티 아바타: 확대가 CSS 에 고정(scale 2.4)이라 원본 id 만 맞으면 돼요(FACE_TH)

@@ -20,6 +20,28 @@ const CARD = JSON.parse(JSON.stringify(T.CARD_TH)), FACE = JSON.parse(JSON.strin
 const blob = u => (/^\/_blob\/([0-9a-f]{32})$/.exec(u || '') || [])[1];
 const shown = Object.values(DATA).filter(c => blob(c.listImage || c.image));   // 목록 카드·파티 아바타가 쓰는 그림이 있는 캐릭터
 
+test('임시 일러스트는 빈 칸에만 연결하고 공식 이미지가 들어오면 전신과 썸네일 모두 교체한다', () => {
+  const ctx = load(true);
+  for (const [name, slug] of [['네모', 'Nemo'], ['도요', 'Yao']]) {
+    const c = { name };
+    ctx.applyPreviewArt(c);
+    for (const [kind, src] of [['', c.image], ['Thumb', ctx.cardThumb(c, c.image)], ['Face', ctx.faceThumb(c.image)]]) {
+      assert.equal(src, 'assets/NTE_img_Character' + kind + '_' + slug + '-preview.webp');
+      assert.ok(existsSync(new URL('../../character-site/' + src, import.meta.url)));
+    }
+    for (const field of ['image', 'listImage', 'detailimagefh']) {
+      const official = { name, [field]: 'assets/official.webp' };
+      ctx.applyPreviewArt(official);
+      assert.equal(official.image, 'assets/official.webp');
+      assert.equal(ctx.faceThumb(official.image), '');
+      assert.equal(ctx.cardThumb(official, official.image), '');
+    }
+  }
+  const other = { name: '다른 캐릭터' };
+  ctx.applyPreviewArt(other);
+  assert.equal(other.image, undefined);
+});
+
 test('짝 표: 그림이 있는 캐릭터마다 카드·얼굴 작은 그림이 있고, 이름표(CharacterThumb · CharacterFace)와 파일이 맞는다', () => {
   assert.ok(shown.length >= 20);
   for (const c of shown) {
