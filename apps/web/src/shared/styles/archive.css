@@ -171,9 +171,16 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
  --arc-panel:#121726;--arc-deep:#0c111e;--arc-raised:#1b2236;--arc-stroke:#303b55;
  --arc-soft:#a8b6d1;--arc-ink:#eff3ff;--arc-focus:#82e3ea;--arc-hot:#ff5c92;
 }
-:root:not([data-theme=dark]) :is(#site-main :is(.archive, #detail-view, #list-view), #site-footer, #feedback-sheet){
- --arc-panel:#c7d4e0;--arc-deep:#aabdcf;--arc-raised:#b6c8d8;--arc-stroke:#899fb4;
- --arc-soft:#30465b;--arc-ink:#112039;--arc-focus:#0c5061;--arc-hot:#a51c50;--arc-on:#e3eff5;
+:root:not([data-theme=dark]) {
+ --light-page:#f6f8f8; --light-card:#fff; --light-tile:#f1f5f5; --light-line:#d9e3e6;
+ --light-text:#182037; --light-soft:#586470; --light-green:#437b69; --light-mint:#e3f4ef;
+ --light-field:#97bdb2; --light-active:#356b59; --light-hover:#eaf2ef;
+}
+:root:not([data-theme=dark]) :is(#site-main,#site-footer,#feedback-sheet,#vmodal,#sk-tip,#sc-dialog) {
+ --arc-panel:var(--light-card);--arc-deep:var(--light-page);--arc-raised:var(--light-tile);--arc-stroke:var(--light-line);
+ --arc-soft:var(--light-soft);--arc-ink:var(--light-text);--arc-focus:var(--light-green);--arc-hot:#ac2858;--arc-on:#fff;
+ --arc-selected:var(--light-mint);--arc-active:var(--light-active);--arc-field:var(--light-field);
+ --arc-shadow:0 3px 12px #18203708; color-scheme:light;
 }
 #site-main .archive{
  --bg:var(--arc-deep);--surface:var(--arc-panel);--surface2:var(--arc-raised);--line:var(--arc-stroke);--ink:var(--arc-ink);--muted:var(--arc-soft);--accent:var(--arc-focus);
@@ -422,10 +429,10 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
 
 /* 라이트 모드에서 카드와 바탕의 밝기를 맞추고 원본 이미지에는 효과를 적용하지 않는다. */
 :root:not([data-theme=dark]) body:has(#site-main :is(.archive, #detail-view, #list-view):not([hidden])) {
-  background: #a4b6c8;
+  background:var(--light-page);
 }
 :root:not([data-theme=dark]) body:has(#site-main :is(.archive, #detail-view, #list-view):not([hidden]))::before {
-  background: linear-gradient(115deg,#6974a318,transparent 50%,#276d8014);
+  background: linear-gradient(115deg,#6974a315,transparent 50%,#276d8011);
 }
 :root:not([data-theme=dark]) #site-main .archive {
   color-scheme: light;
@@ -487,7 +494,7 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
 :root:not([data-theme=dark]) #detail-view .b-layout .media:not(.cycle),
 :root:not([data-theme=dark]) #detail-view #infobox {
   background:var(--arc-panel); color:var(--arc-ink); border-color:var(--arc-stroke);
-  box-shadow:0 4px 0 #30466140; color-scheme:light;
+  box-shadow:var(--arc-shadow); color-scheme:light;
 }
 :root:not([data-theme=dark]) #detail-view #infobox :is(.banner,.pill>span,.voice-grid>div) { color:var(--arc-ink) }
 :root:not([data-theme=dark]) #detail-view #infobox :is(.tags,.pill b) { color:var(--arc-soft) }
@@ -501,14 +508,14 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
   .bd-line:not(.on),.cm-ta,.sk-det-btn:not(.on)
 ) { background-color:var(--arc-panel); color:var(--arc-ink); border-color:var(--arc-stroke) }
 :root:not([data-theme=dark]) #detail-view .b-layout :is(.gr-card, .sk-coef) {
-  --ak-ln:#8ba0b3; --ak-hi:#132538; --ak-mu:#374861; --ak-chip:#a7bccc; --ak-bub:#c7d4e0; --ak-box:#aec1d3;
+  --ak-ln:var(--arc-stroke); --ak-hi:var(--arc-ink); --ak-mu:var(--arc-soft); --ak-chip:var(--arc-selected); --ak-bub:var(--arc-panel); --ak-box:var(--arc-panel);
 }
 :root:not([data-theme=dark]) #detail-view .b-layout :is(.sk-det-btn:not(.on),.sk-cl.on b,.ps-more,.cm-sb.on,.gd-credit a,.gr-fx .sk-row b.gr-t) { color:var(--arc-focus) }
 :root:not([data-theme=dark]) #detail-view .b-layout :is(.gr-card .ark-nm,.gr-card .ark-name,.sk-nm b,.sk-lv,.bd-say p,.bd-say .bd-role,.gr-note,.aw-hint,.aw-hint span,.cm-note,.cm-sb:not(.on)) { color:var(--arc-ink) }
 /* 에스퍼 사이클 카드: 다크 전용이던 색을 상세 페이지 라이트 톤(--arc-*)에 맞춰 전환 */
 :root:not([data-theme=dark]) #detail-view .cycle {
   --line:var(--arc-stroke); --muted:var(--arc-soft);
-  background:var(--arc-panel); color:var(--arc-ink); box-shadow:0 4px 0 #30466140; color-scheme:light;
+  background:var(--arc-panel); color:var(--arc-ink); box-shadow:var(--arc-shadow); color-scheme:light;
 }
 :root:not([data-theme=dark]) #detail-view .cycle .em-title { color:var(--arc-ink) }
 :root:not([data-theme=dark]) #detail-view #elemap .em-title span { color:color-mix(in srgb,var(--vc) 55%,#000) }
@@ -550,3 +557,124 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
   #detail-view .cm-jump { white-space:nowrap; gap:4px; font-size:12px; padding-inline:7px }
   #detail-view .cm-jump svg { display:none }
 }
+
+/* 플레이리스트와 같은 밝은 선택 표시. 실행 버튼은 진한 초록을 유지한다. */
+:root[data-theme=light] #site-main .archive :is(
+  .gal-tab.on,.nt-filter .chip[aria-pressed=true],.up-tab.on,.cal-vers button.on,.gal-chip.on,
+  .arc-sub a[aria-current],.nm-chip.on,.nm-tb.on,.nm-tabs button.on
+) { background:var(--arc-selected); color:var(--arc-active); border-color:transparent }
+:root[data-theme=light] #site-main .archive :is(.pt-newb,.cm-go) { background:var(--arc-focus);color:var(--arc-on) }
+:root[data-theme=light] #site-main .archive :is(.pt-in,.pt-ta,.pt-sel,.nm-q,.pf-bulk,select) {
+  background-color:var(--arc-panel); border-color:var(--arc-field); color:var(--arc-ink)
+}
+:root[data-theme=light] #site-main :is(.ph-card,.pt-own,.pt-post,.pt-form,.pt-empty,.up-ver,.nt-it,.gal-it,.nm-list,.nm-stage,.nm-card,.pickup,.pt-cta,.quick-links a) {
+  box-shadow:var(--arc-shadow)
+}
+:root[data-theme=light] #site-main .ph-card {
+  background:radial-gradient(ellipse at 110% 115%,var(--arc-selected),transparent 60%),var(--arc-panel)
+}
+:root[data-theme=light] #site-main .ph-card::after {
+  background-image:radial-gradient(circle,#437b6930 1px,transparent 1.4px)
+}
+:root[data-theme=light] :is(#site-main .arc-head h2,#vmodal #vm-title,#detail-view .b-right .media>h3,#detail-view .voice h3)::before {
+  background-image:repeating-linear-gradient(90deg,var(--arc-focus) 0 5px,transparent 5px 9px)
+}
+
+/* 홈 필터와 바로가기. 네온 테마의 공통 chip 선언이 important를 사용한다. */
+:root[data-theme=light] #list-view :is(.char-search,.quick-links a:not(#feedback-open),.col.open>.level,.chip) {
+  background:var(--arc-panel); border-color:var(--arc-stroke); color:var(--arc-ink)
+}
+:root[data-theme=light] #list-view .group-row>.col>.chip:not([aria-expanded=true]) {
+  background:var(--arc-panel)!important; color:var(--arc-ink)!important; box-shadow:inset 0 0 0 1px var(--arc-stroke)
+}
+:root[data-theme=light] #site-main .chip:is([aria-expanded=true],[aria-pressed=true]),
+:root[data-theme=light] #list-view .group-row>.col>.chip:hover {
+  background:var(--arc-selected)!important; color:var(--arc-active)!important;
+  box-shadow:none!important; border-color:transparent!important
+}
+:root[data-theme=light] #list-view .char-search {border-color:var(--arc-field)}
+:root[data-theme=light] #list-view .char-search:focus-within {box-shadow:0 0 0 2px var(--arc-focus)}
+:root[data-theme=light] #list-view .char-search input {color:var(--arc-ink)}
+:root[data-theme=light] #list-view #char-search-clear {color:var(--arc-soft)}
+:root[data-theme=light] #list-view .char-search input::placeholder {color:var(--arc-soft)}
+:root[data-theme=light] #list-view .char-search button:not(#char-search-clear) {background:var(--arc-focus);color:white}
+:root[data-theme=light] #list-view :is(.pu-when b,.quick-links a:not(#feedback-open) svg) {color:var(--arc-focus)}
+:root[data-theme=light] #list-view :is(.pt-cta,.pu-ver,.quick-links a:not(#feedback-open):hover) {
+  background:var(--arc-selected); color:var(--arc-active); border-color:var(--arc-field)
+}
+:root[data-theme=light] #list-view .pt-cta :is(.pt-cta-t,.pt-cta-go){color:var(--arc-ink)}
+:root[data-theme=light] #list-view .pu-list .pu-row:first-child {border-color:var(--arc-stroke)}
+:root[data-theme=light] #list-view #feedback-open {background:#fff1f5;border-color:#edcad7}
+:root[data-theme=light] #site-main :is(.mini .art,#infobox .art) {
+  background:repeating-linear-gradient(135deg,#f2f6f6 0 18px,#e9f0f0 18px 36px)
+}
+
+/* 상세 페이지와 단계 선택 */
+:root[data-theme=light] #detail-view :is(.b-jump,.b-choose select,.b-choose button,.b-link,#cm-jump,.b-right .media>h3,#infobox .voice h3) {
+  background:var(--arc-panel);border-color:var(--arc-stroke);color:var(--arc-ink);box-shadow:none
+}
+:root[data-theme=light] #detail-view .b-jump button {color:var(--arc-soft)}
+:root[data-theme=light] #detail-view :is(.b-jump button:hover,.b-jump button[aria-pressed=true],.b-role,.voice-grid .lang,
+ .bd-tabs button.on,.mv-tabs button.on,.aw-tabs button.on,.sk-tabs button.on,.bd-line.on,.sk-det-btn.on) {
+  background:var(--arc-selected);color:var(--arc-active);border-color:var(--arc-field)
+}
+:root[data-theme=light] #detail-view #infobox .voice h3 {background:var(--arc-raised)}
+:root[data-theme=light] #detail-view .b-layout .media,
+:root[data-theme=light] #detail-view #infobox {box-shadow:var(--arc-shadow)}
+:root[data-theme=light] #detail-view .b-layout :is(.bd-tabs,.mv-tabs,.aw-tabs,.sk-tabs) button:not(.on){color:var(--arc-soft)}
+:root[data-theme=light] #detail-view #filebox .voice-bubble {background:var(--arc-selected);border-color:var(--arc-field);color:var(--arc-ink)}
+:root[data-theme=light] #sk-tip {background:var(--arc-panel);color:var(--arc-ink);border-color:var(--arc-field)}
+
+/* 이미지·영상 원본에는 색상 효과를 입히지 않는다. */
+:root[data-theme=light] #vmodal :is(#vm-title,.vm-info,.vi-v,.skin-head h2,.vm-go,.vi-d,.skin-steps) {color:var(--arc-ink)}
+:root[data-theme=light] #vmodal :is(.vm-info,.arc-variants select,#vm-close,.vm-nav,.skin-steps button) {
+  background:var(--arc-panel); color:var(--arc-ink); border-color:var(--arc-stroke)
+}
+:root[data-theme=light] #vmodal :is(.skinm .vi-k,.skinm .vi-bond,.vi-bubble,#vm-close:hover,.vm-nav:hover,.skin-steps button:hover) {
+  background:var(--arc-selected);color:var(--arc-active);border-color:var(--arc-stroke)
+}
+:root[data-theme=light] #vmodal .vm-wrap .vm-stage.img {background:var(--arc-raised)}
+:root[data-theme=light] #vmodal .vm-wrap {box-shadow:0 20px 60px #18203733}
+
+:root[data-theme=light] #list-view :is(#filters>h2,#list-title)::before,
+:root[data-theme=light] #list-view .pu-mark {
+  background:repeating-linear-gradient(90deg,var(--arc-focus) 0 4px,transparent 4px 7px)
+}
+:root[data-theme=light] #list-view .ny {
+  background:linear-gradient(110deg,var(--arc-selected),white 54%,var(--arc-selected));
+  color:var(--arc-ink);border-color:var(--arc-stroke);box-shadow:var(--arc-shadow)
+}
+:root[data-theme=light] #list-view .ny-en {background:var(--arc-focus);color:white}
+:root[data-theme=light] #list-view .ny-c {background:white}
+:root[data-theme=light] #list-view .ny-c :is(b,small) {color:var(--arc-focus)}
+:root[data-theme=light] #list-view .col .level .chip:hover {background:var(--arc-selected);color:var(--arc-active);border-color:var(--arc-field)}
+:root[data-theme=light] #detail-view .b-layout :is(.bd-card.on,.ak-mixing button[aria-pressed=true],.gw-tabs button.on,.bd-list .bd-line.on,.cg-chip.me) {
+  background:var(--arc-selected);color:var(--arc-active);border-color:var(--arc-field);box-shadow:none
+}
+:root[data-theme=light] #detail-view .b-layout :is(.bd-card .sk-ic,.gr-trait .gr-tag,.fx-ln dt,.aw-act,.sk-ctl button,.cm-go) {
+  background:var(--arc-focus);color:white;border-color:var(--arc-focus)
+}
+:root[data-theme=light] #detail-view .b-layout :is(.gr-trait,.lay-box,.cg-chip,.gr-card .ark-box,.sk-coef h6) {
+  background:var(--arc-panel);color:var(--arc-ink);border-color:var(--arc-stroke)
+}
+:root[data-theme=light] #detail-view .b-layout :is(.lay-bn small,.gr-trait p) {color:var(--arc-soft)}
+:root[data-theme=light] #detail-view .lay-bn b {color:#895406}
+:root[data-theme=light] #detail-view .lay-bd .lp-x {fill:#edf1f2;stroke:#c5d0d5}
+:root[data-theme=light] #detail-view :is(.cm-refresh,.cm-refresh span) {color:var(--arc-active)}
+:root[data-theme=light] #detail-view .b-layout .media.cycle {border-color:var(--arc-stroke)}
+:root[data-theme=light] #vmodal {background:#1820378c}
+:root[data-theme=light] #vmodal .vm-info .vi-bubble::before {border-bottom-color:var(--arc-selected)}
+
+/* 하단 재생기 */
+:root[data-theme=light] .player {
+  background:var(--light-card); color:var(--light-text);color-scheme:light;box-shadow:0 -1px var(--light-line),0 -5px 20px #1820370a
+}
+:root[data-theme=light] .player .pl-btn {color:var(--light-text)}
+:root[data-theme=light] .player :is(.pl-info span,.pl-time) {color:var(--light-soft)}
+:root[data-theme=light] .player .pl-tracks {background:var(--light-tile);border-color:var(--light-line)}
+:root[data-theme=light] .player :is(.pl-btn:hover,#pl-like[aria-pressed=true],#pl-dislike[aria-pressed=true]) {background:var(--light-mint);color:var(--light-active)}
+:root[data-theme=light] .player.failed #pl-sub {color:#a53040}
+:root[data-theme=light] .player .pl-vol {accent-color:var(--light-green)}
+:root[data-theme=light] .player .pl-seek::-webkit-slider-runnable-track {background:linear-gradient(90deg,var(--light-green) var(--p,0%),var(--light-line) 0)}
+:root[data-theme=light] .player .pl-seek::-moz-range-track {background:var(--light-line)}
+:root[data-theme=light] .player .pl-seek::-moz-range-progress {background:var(--light-green)}

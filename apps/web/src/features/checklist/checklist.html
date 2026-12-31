@@ -11,8 +11,8 @@ button{border:0;padding:0;background:none;font-weight:750}
 h1,h2,p{margin:0}
 .layout{display:grid;grid-template-columns:clamp(263px,25vw,304px) minmax(0,1fr);gap:26px;align-items:start}
 aside{position:sticky;top:18px}
-.progress,#periods,article,.switch,dialog,#searchBar{background:var(--panel);border-radius:15px;border:1px solid var(--line);box-shadow:0 4px 0 var(--edge)}
-.progress{isolation:isolate;position:relative;overflow:hidden;background:linear-gradient(110deg,#98e4e9,#9dd4df);color:#101827;border:none;padding:18px 21px 19px}
+.progress,#periods,article,.switch,dialog,#searchBar{background:var(--panel);border-radius:15px;border:1px solid var(--line);box-shadow:var(--arc-shadow,0 4px 0 var(--edge))}
+.progress{isolation:isolate;position:relative;overflow:hidden;background:linear-gradient(110deg,var(--arc-selected,#98e4e9),var(--arc-field,#9dd4df));color:#101827;border:none;padding:18px 21px 19px}
 .halftone{position:absolute;inset:0;z-index:-2;background:radial-gradient(#0e445b40 1.2px,transparent 1.45px) 0 0/7px 7px;mask-image:linear-gradient(115deg,transparent 18%,black 80%)}
 .progress img{width:49%;height:81%;object-fit:contain;position:absolute;top:4%;right:4%;z-index:-1;filter:drop-shadow(3px 4px 0 #f4ffffaa);transform:rotate(-6deg)}
 .ribbon{display:inline-block;transform:skew(-10deg);font-style:normal;font-size:11px;background:#15151a;color:white;box-shadow:3px 3px 0 #f2598b;padding:5px 10px;margin-left:1px}
@@ -26,7 +26,8 @@ aside{position:sticky;top:18px}
 #periods button{color:var(--soft);gap:12px;padding:11px 14px;font-weight:800;min-height:48px;border-radius:9px;text-align:left;font-size:16px}
 #periods button:first-child{margin-bottom:5px}
 #periods button:not([aria-pressed=true]):hover,.task:hover{background:var(--hover)}
-#periods button[aria-pressed=true],.switch button[aria-pressed=true],dialog button:last-child{background:var(--cyan);color:var(--on)}
+#periods button[aria-pressed=true],.switch button[aria-pressed=true]{background:var(--arc-selected,var(--cyan));color:var(--arc-active,var(--on))}
+dialog button:last-child{background:var(--cyan);color:var(--on)}
 .ic{display:block;width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .num{font:700 13px/1.4 Arial,sans-serif;letter-spacing:0;font-variant-numeric:tabular-nums;white-space:nowrap}
 #periods .num{margin-left:auto}

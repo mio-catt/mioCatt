@@ -263,3 +263,12 @@
 @container(min-width:640px) and (max-width:750px){.sc-arcbox{right:12px;bottom:12px;width:126px;height:126px}.sc-two .sc-hero.sc-arc b{font-size:17px;max-width:calc(100% - 128px)}.sc-two .sc-hero.sc-arc.sc-long b{font-size:15px}}
 @container(max-width:430px){.sc-two .sc-hero:not(.sc-phase){min-height:142px}.sc-arcbox{width:85px;height:85px}.sc-two .sc-hero.sc-arc small{max-width:calc(100% - 79px)}}
 @container(max-width:330px){.sc-arcbox{right:10px;top:50%;bottom:auto;width:112px;height:112px;transform:translateY(-50%)}.sc-two .sc-hero.sc-arc b{max-width:calc(100% - 108px)}.sc-two .sc-hero.sc-arc small{max-width:none}}
+
+:root[data-theme=light] :is(.sc-two,.sc-timeline,#sc-dialog) {
+ --ink:var(--light-text);--soft:var(--light-soft);--page:var(--light-page);--paper:var(--light-card);
+ --tile:var(--light-tile);--line:var(--light-line);--accent:var(--light-green);--over:var(--light-hover);
+ --active:var(--light-green);--on:#fff;--tint:var(--light-mint);--shade:#1820370a;
+}
+:root[data-theme=light] :is(.sc-two,.sc-timeline) .sc-filters .sc-on,
+:root[data-theme=light] .sc-tiny.sc-chosen:not(.sc-current) i {background:var(--light-mint);color:var(--light-active)}
+:root[data-theme=light] .sc-hero:not(.sc-phase) .sc-badge {background:var(--light-mint);color:var(--light-text)}
