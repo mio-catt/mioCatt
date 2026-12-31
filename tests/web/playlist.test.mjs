@@ -1,0 +1,78 @@
+// Playlist(features/media/playlist.js + content/media/songs.js) 시험 — 화면 없이 자료·검색·재생 순서만 실행해요.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import vm from 'node:vm';
+
+const rd = f => readFileSync(new URL('../../' + f, import.meta.url), 'utf8');
+const player = rd('apps/web/src/features/media/player.js');
+const YT = /function ytIdOf\(v\) \{.*\}/.exec(player)[0];
+function load(claude) {
+  const mem = {}, c = { window: claude ? { claude: { use() {} } } : {}, store: [], load_: k => mem[k] ?? null, store_: (k, v) => { mem[k] = v; },
+    esc: s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => '&#' + ch.charCodeAt(0) + ';'), fmt: s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'),
+    charHash: x => '#' + x.name, ytUrl: id => 'https://www.youtube.com/watch?v=' + id };
+  vm.createContext(c); vm.runInContext(YT + '\n' + rd('content/media/songs.js') + '\n' + rd('apps/web/src/features/media/playlist.js'), c);
+  return c;
+}
+const plain = x => JSON.parse(JSON.stringify(x));
+const CHARS = Object.entries(JSON.parse(rd('character-site/data/characters.json'))).map(([id, c]) => ({ id, ...c }));
+const base = { q: '', kind: 'all', inst: false, like: false, sort: 'new' };
+const names = rels => plain(rels.flatMap(r => r.tr.map(t => t.t)));
+
+test('노래 자료: 발매 id 와 영상 ID 가 겹치지 않고 형식이 맞다', () => {
+  const S = load().window.NTE_SONGS, ids = S.map(r => r.id), y = S.flatMap(r => r.tr.flatMap(t => [t.y, t.mv].filter(Boolean)));
+  assert.equal(new Set(ids).size, ids.length); assert.equal(new Set(y).size, y.length, '같은 영상 ID 가 두 번');
+  for (const v of y) assert.match(v, /^[A-Za-z0-9_-]{11}$/);
+  for (const r of S) { assert.match(r.id, /^[a-z0-9-]+$/); assert.match(r.d, /^\d{4}-\d\d-\d\d$/); assert.ok(['ep', 'theme', 'album', 'cover'].includes(r.k), r.id); assert.ok(r.tr.length); }
+  assert.deepEqual([...S.map(r => r.d)].sort().reverse(), plain(S.map(r => r.d)), '최신이 위');
+});
+
+test('캐릭터 정보의 테마곡은 모두 Playlist 에 있고 캐릭터 이름이 이어진다', () => {
+  const c = load(), rels = c.plsReleases(c.window.NTE_SONGS, CHARS);
+  const all = new Set(rels.flatMap(r => r.tr.flatMap(t => [t.y, t.mv])));
+  for (const ch of CHARS) for (const t of ch.themes || []) if (t.yt) assert.ok(all.has(t.yt), ch.name + ' ' + t.title);
+  const who = id => plain(rels.find(r => r.id === id).who.map(x => x.name));
+  assert.deepEqual(who('halfway-to-somewhere'), ['니샤']); assert.deepEqual(who('beast'), ['신쿠']);
+  assert.ok(who('god-knows').includes('아카네 린')); assert.deepEqual(who('fm88-6'), []);
+});
+
+test('캐릭터 정보에만 넣은 새 EP 도 반주곡과 한 묶음으로 저절로 붙는다', () => {
+  const c = load(), nu = { id: 'p99', name: '앨리', themes: [{ title: '앨리 EP | New Song', yt: 'AAAAAAAAAA1', artist: 'X' }, { title: '앨리 EP | New Song (Inst.)', yt: 'AAAAAAAAAA2' }, { title: '아직 없음' }], videos: [{ url: 'https://www.youtube.com/watch?v=AAAAAAAAAA1', date: '2027-01-13' }] };
+  const r = c.plsReleases(c.window.NTE_SONGS, [...CHARS, nu]).at(-1);
+  assert.equal(r.t, 'New Song'); assert.equal(r.d, '2027-01-13'); assert.deepEqual(plain(r.tr.map(t => [t.t, t.inst])), [['New Song', false], ['New Song (Inst.)', true]]);
+  assert.equal(c.plsFilter(c.plsReleases(c.window.NTE_SONGS, [...CHARS, nu]), base, [])[0].t, 'New Song', '최신순 맨 위');
+});
+
+test('검색 · 분류 · 반주곡 · 좋아요 · 정렬', () => {
+  const c = load(), rels = c.plsReleases(c.window.NTE_SONGS, CHARS), f = o => c.plsFilter(rels, { ...base, ...o }, o.likes || []);
+  assert.ok(names(f({})).every(t => !/Instrumental/.test(t)), '기본은 반주곡을 뺌'); assert.ok(names(f({ inst: true })).some(t => /Instrumental/.test(t)));
+  assert.deepEqual(names(f({ q: '니샤' })), ['Halfway to Somewhere']); assert.deepEqual(names(f({ q: 'frequencyfinder' })), ['Frequency☆Finder'], '기호·띄어쓰기 무시');
+  assert.deepEqual(names(f({ q: 'raon' })), ['Play on! (Korean Ver.)']); assert.deepEqual(names(f({ q: '샛별과 바다' })), ['Morning Star and the Sea']);
+  assert.equal(names(f({ kind: 'album' })).length, 11); assert.deepEqual(names(f({ q: '없는노래' })), []);
+  assert.deepEqual(names(f({ like: true })), []); assert.deepEqual(names(f({ like: true, likes: ['oEERAB_pvr0'] })), ['Elysium']);
+  assert.equal(f({ sort: 'old' })[0].id, 'round-and-round'); assert.equal(f({})[0].id, 'halfway-to-somewhere');
+});
+
+test('재생 순서: 주소 없는 곡은 빠지고, 섞어도 곡은 그대로, 음원이 막히면 쓸 공식 영상이 함께 실린다', () => {
+  const c = load(), rels = c.plsFilter(c.plsReleases(c.window.NTE_SONGS, CHARS), { ...base, inst: true }, []), q = c.plsQueue(rels);
+  assert.ok(q.every(t => /^[\w-]{11}$/.test(t.yt))); assert.equal(q.length, names(rels).length - 2);
+  assert.deepEqual(plain(q[0]), { key: 'M6GVLpCzhDg', title: 'Halfway to Somewhere', artist: 'Shymie', album: '', yt: 'M6GVLpCzhDg', alt: 'Yh4Ef4VIwV4', cover: 'https://i.ytimg.com/vi/M6GVLpCzhDg/mqdefault.jpg' });
+  const s = c.plsShuffle(q, () => 0); assert.notDeepEqual(plain(s), plain(q)); assert.deepEqual(plain(s.map(t => t.key)).sort(), plain(q.map(t => t.key)).sort());
+});
+
+test('좋아요는 브라우저에 저장되고 다시 누르면 풀린다', () => {
+  const c = load(); assert.equal(c.plsLikeToggle('a'), true); assert.deepEqual(plain(c.plsLikes()), ['a']); assert.equal(c.plsLikeToggle('a'), false); assert.deepEqual(plain(c.plsLikes()), []);
+});
+
+test('사이트는 재생 버튼, 아티팩트는 유튜브 링크가 나온다', () => {
+  const t = { key: 'M6GVLpCzhDg', t: '<b>', a: '', s: 61, y: 'M6GVLpCzhDg', mv: 'Yh4Ef4VIwV4' };
+  const site = load().plsTrackHtml(t, 1, []), art = load(true).plsTrackHtml(t, 1, []);
+  assert.match(site, /<button[^>]*data-pls="play"/); assert.match(site, /data-pls="mv"/); assert.ok(!site.includes('<b><b>'), '제목은 글자로만');
+  assert.match(art, /<a class="pls-play" href="https:\/\/www\.youtube\.com\/watch\?v=M6GVLpCzhDg"/); assert.ok(!/data-pls="(play|mv)"/.test(art));
+  assert.match(load().plsTrackHtml({ ...t, y: '', mv: '' }, 1, []), /준비 중/);
+});
+
+test('플레이어: 반복 버튼의 처음 표시가 실제 설정과 맞고, 듣는 중에는 화면을 옮겨도 목록이 유지된다', () => {
+  assert.match(player, /\n  \$\('pl-loop'\)\.setAttribute\('aria-pressed', loopOn/);
+  assert.match(player, /if \(queueOn\) \{\s*if \(ytState === 1 \|\| ytState === 3 \|\| rtInner\(location\.hash\) === 'playlist'\) return;/);
+});

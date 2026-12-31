@@ -8,6 +8,7 @@
 | `events/banners.js` | 기본 소식 배너(`window.NTE_BANNERS`) | 빌드 → 아티팩트 재게시 |
 | `events/banner-focus.js` | 이벤트 배너 배경 초점(`BN_EVP`) | 빌드 → 아티팩트 재게시 |
 | `media/global-illusts.js` | 캐릭터를 특정하지 않은 공식 일러스트·월페이퍼(`window.NTE_ILLUSTS`) | 빌드 → 아티팩트 재게시 |
+| `media/songs.js` | 유틸리티 › Playlist 의 노래 목록 — EP·앨범·테마곡(`window.NTE_SONGS`). 캐릭터 정보의 `themes` 에만 넣은 곡도 저절로 붙어요 | 빌드 → 아티팩트 재게시 |
 | `updates/versions.js` | 업데이트 게시판 — 버전별 내역(`window.NTE_UPDATES`) | 빌드 → 아티팩트 재게시 |
 | `notices/notices.js` | 공지 게시판 — 홈페이지 변경·점검·안내(`window.NTE_NOTICES`) | 빌드 → 아티팩트 재게시 |
 | `maintenance/schedule.js` | 정기 점검(매월 2번째 일요일 04:00) 일정·점검 항목·그 달 예외(`window.NTE_MAINT`) | 빌드 → 아티팩트 재게시 |

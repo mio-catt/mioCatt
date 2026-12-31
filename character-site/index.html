@@ -923,6 +923,7 @@ body.pl-multi .player #pl-prev, body.pl-multi .player #pl-next { display: grid; 
 .yt-host { position: fixed; left: -9999px; top: 0; width: 224px; height: 224px; overflow: hidden; background: #000; }
 .yt-host iframe { width: 100%; height: 100%; display: block; }
 .yt-host.show { left: auto; right: 12px; top: auto; bottom: calc(62px + env(safe-area-inset-bottom, 0px)); z-index: 79; border-radius: 12px; box-shadow: 0 10px 34px rgba(0,0,0,.5); border: 1px solid rgba(255,255,255,.25); }
+</style><link rel="stylesheet" href="playlist.css?v=9e8d033847cb"><style>
 /* 모바일: 목록을 작고 촘촘하게(3열), 분류는 한 줄 + 하단 시트로 보여서 스크롤 길이를 줄임 */
 @media (max-width: 800px) {
   html { -webkit-text-size-adjust: 100%; }
@@ -3278,12 +3279,19 @@ dialog form>div{display:flex;gap:10px;justify-content:end}dialog button{padding:
       <a class="ph-card" href="#연주"><b>연주</b><small>기타·피아노·드럼 연주 악보와 영상을 공유해요</small></a>
       <a class="ph-card" href="#핑크퍼스"><b>핑크퍼스</b><small>「핑크퍼스를 털어라」 파밍 루트를 공유해요</small></a>
       <a class="ph-card" href="#체크리스트"><b>체크리스트</b><small>일간부터 버전별 숙제까지 진행 상황을 기록해요</small></a>
+      <a class="ph-card" href="#Playlist"><b>Playlist</b><small>이환의 EP와 노래를 한곳에서 찾아 듣고 모아 봐요</small></a>
     </div>
   </section>
 
   <section id="checklist-view" class="pt-view" aria-labelledby="checklist-title" hidden>
     <h2 id="checklist-title">숙제 체크리스트</h2>
     <div id="checklist-root"></div>
+  </section>
+
+  <section id="playlist-view" class="pt-view pls-view" aria-labelledby="pls-title" hidden>
+    <h2 id="pls-title">Playlist</h2>
+    <p class="count">이환의 캐릭터 EP · 테마곡 · 앨범을 모아 뒀어요. 소리는 유튜브 공식 음원으로 나와요.</p>
+    <div id="pls-box"></div>
   </section>
 
   <section id="naps-view" class="pt-view" aria-labelledby="naps-title" hidden>
@@ -4534,7 +4542,7 @@ window.NTE_BUILD_REV = '__BUILD_REV__';
   // 화면 주소: #홈 · #버전-캘린더-일정 · #갤러리 · #파티-구성 · #NAPS · #연주 · #핑크퍼스 · #업데이트 · #공지 (이름의 공백은 -, 맨 처음 들머리 화면은 #home 이나 주소 없음).
   // 코드 안쪽에서는 예전 이름(list · calendar · gallery · party · naps · play · pinkpus · updates · notice)을 그대로 써요.
   // 예전 영문 주소(#list · #party-12 · #play-3 …)도 그대로 열리고, 열리면 주소창은 한국어로 바로잡혀요.
-  var RT_NAME = { list: '홈', calendar: '버전-캘린더-일정', gallery: '갤러리', party: '파티-구성', partyhub: '파티-편성', karma: '궤도-너머', illusion: '과거의-잔상', utilhub: '유틸리티', naps: 'NAPS', play: '연주', pinkpus: '핑크퍼스', checklist: '체크리스트', pcontest: '대회', customParty: '나만의-조합', updates: '업데이트', notice: '공지' };
+  var RT_NAME = { list: '홈', calendar: '버전-캘린더-일정', gallery: '갤러리', party: '파티-구성', partyhub: '파티-편성', karma: '궤도-너머', illusion: '과거의-잔상', utilhub: '유틸리티', naps: 'NAPS', play: '연주', pinkpus: '핑크퍼스', checklist: '체크리스트', playlist: 'Playlist', pcontest: '대회', customParty: '나만의-조합', updates: '업데이트', notice: '공지' };
   var RT_SUB = { party: 1, karma: 1, illusion: 1, play: 1, pinkpus: 1, customParty: 1, updates: 1, notice: 1 };   // 끝에 -<글 번호>(업데이트는 -1-6 처럼 버전)를 붙여 그 글로 바로 갈 수 있는 화면
   var RT_LEGACY = { list: ['캐릭터-목록'], karma: ['궤도너머-침묵의고리'] };   // 주소 이름을 바꾼 화면: 예전 주소(2026-12-23 전의 #캐릭터-목록, 2026-12-31 전의 #궤도너머-침묵의고리)도 그대로 열리고, 열리면 주소창은 새 이름으로 바로잡혀요
   function rtDecode(h) { var s = String(h == null ? '' : h).replace(/^#/, ''); try { s = decodeURIComponent(s); } catch (e) {} return s.normalize('NFC'); }
@@ -4548,11 +4556,11 @@ window.NTE_BUILD_REV = '__BUILD_REV__';
   // 안쪽 이름 → 주소: rtHash('calendar') = '#버전-캘린더-일정', rtHash('party', 'abc') = '#파티-구성-abc'
   function rtHash(name, id) { return '#' + (RT_NAME[name] || name) + (id ? '-' + id : ''); }
   // 안쪽 이름 주소('list' · 'party-12')를 한국어 주소로. 화면 주소가 아니면 ''.
-  function rtOuter(inner) { var m = /^(list|calendar|gallery|party|partyhub|karma|illusion|utilhub|naps|play|pinkpus|checklist|pcontest|customParty|updates|notice)(?:-(.+))?$/.exec(String(inner == null ? '' : inner)); return !m || (m[2] && !RT_SUB[m[1]]) ? '' : rtHash(m[1], m[2] || ''); }
+  function rtOuter(inner) { var m = /^(list|calendar|gallery|party|partyhub|karma|illusion|utilhub|naps|play|pinkpus|checklist|playlist|pcontest|customParty|updates|notice)(?:-(.+))?$/.exec(String(inner == null ? '' : inner)); return !m || (m[2] && !RT_SUB[m[1]]) ? '' : rtHash(m[1], m[2] || ''); }
   // 캐릭터 상세 주소: #<한국어 이름> (예: #잔홍 · 이름에 공백이 있으면 -로 이어요: #아카네-린).
   // 예전 주소(#character-p23 · #character-잔홍)와 번호(#p23)·영문 이름(#Zankou)도 그대로 열리고, 열리면 주소창은 #잔홍 으로 바로잡혀요.
   // 다른 화면 주소(#홈 · #갤러리 · #파티-구성-12 · 예전 #list · #calendar · #캐릭터-목록 …)와 플랫폼이 쓰는 주소(#settings · #comment-… 등)는 캐릭터 이름으로 보지 않아요.
-  var CH_NOT = /^(?:home|list|calendar|gallery|party|naps|play|pinkpus|checklist|utilhub|updates|notice|guitar|settings|sidebar|customize|upgrade|downloads|홈|캐릭터-목록|버전-캘린더-일정|갤러리|파티-구성|연주|핑크퍼스|체크리스트|유틸리티|업데이트|공지)(?:-.*)?$|^comment-/i;
+  var CH_NOT = /^(?:home|list|calendar|gallery|party|naps|play|pinkpus|checklist|playlist|utilhub|updates|notice|guitar|settings|sidebar|customize|upgrade|downloads|홈|캐릭터-목록|버전-캘린더-일정|갤러리|파티-구성|연주|핑크퍼스|체크리스트|유틸리티|업데이트|공지)(?:-.*)?$|^comment-/i;
   function charSlug(c) { return String(c && c.name != null ? c.name : '').normalize('NFC').trim().replace(/[\s_]+/g, '-').replace(/[#?\/\\%]/g, ''); }
   function charHash(c) { return '#' + (charSlug(c) || String(c && c.id || '')); }
   // 주소(#…)에서 캐릭터 키(이름·번호)를 꺼내요. 한글은 주소에서 %EC… 로 인코딩돼 있을 수 있어서 풀어 줘요. 캐릭터 주소가 아니면 ''.
@@ -8313,7 +8321,7 @@ function statIcHtml(label) {
   function doSeek(t) { try { if (ytMode) { if (yt && yt.seekTo) yt.seekTo(t, true); } else audio.currentTime = t; } catch (e) {} }
   function applyVol() { var v = +$('pl-vol').value, m = $('pl-mute').getAttribute('aria-pressed') === 'true'; audio.volume = v / 100; audio.muted = m; try { if (yt && yt.setVolume) { yt.setVolume(v); if (m) yt.mute(); else yt.unMute(); } } catch (e) {} }
   function setMuted(m) { $('pl-mute').setAttribute('aria-pressed', m ? 'true' : 'false'); $('pl-mute').setAttribute('aria-label', m ? '음소거 해제' : '음소거'); store_('bgmMuted', m ? '1' : '0'); applyVol(); }
-  function playState() { var on = !isPaused(); player.classList.toggle('playing', on); $('pl-play').setAttribute('aria-label', on ? '일시정지' : '재생'); }
+  function playState() { var on = !isPaused(); player.classList.toggle('playing', on); $('pl-play').setAttribute('aria-label', on ? '일시정지' : '재생'); if (typeof plsSync === 'function') plsSync(); }
   function tick() {
     var d = durT(), c = curT();
     $('pl-time').textContent = fmt(c) + ' / ' + fmt(d);
@@ -8330,7 +8338,8 @@ function statIcHtml(label) {
     if (player.classList.contains('failed')) { selectTrack(ti, true); return; }   // 실패한 곡은 같은 버튼으로 다시 시도
     if (isPaused()) doPlay(); else doPause(); setTimeout(tick, 150);
   });
-  loopOn = load_('bgmLoop') === '1';   // 기본은 끔: 곡이 여러 개일 때 첫 곡만 반복되어 다른 곡으로 못 가는 일이 없도록 $('pl-loop').setAttribute('aria-pressed', loopOn ? 'true' : 'false');
+  loopOn = load_('bgmLoop') === '1';   // 기본은 끔: 곡이 여러 개일 때 첫 곡만 반복되어 다른 곡으로 못 가는 일이 없도록
+  $('pl-loop').setAttribute('aria-pressed', loopOn ? 'true' : 'false');
   $('pl-loop').addEventListener('click', function () { loopOn = !loopOn; this.setAttribute('aria-pressed', loopOn ? 'true' : 'false'); store_('bgmLoop', loopOn ? '1' : '0'); });
   function onEnded() { if (loopOn) { doSeek(0); doPlay(); } else if (tracks.length > 1) selectTrack((ti + 1) % tracks.length, true); else playState(); }
   audio.addEventListener('ended', onEnded);
@@ -8367,9 +8376,16 @@ function statIcHtml(label) {
       if (yt && yt.loadVideoById) { ytLoadedId = id; if (auto) yt.loadVideoById(id); else yt.cueVideoById(id); applyVol(); return; }
       ytHost(); ytLoadedId = id;
       yt = new YT.Player('yt-inner', { width: '224', height: '224', videoId: id, playerVars: { autoplay: auto ? 1 : 0, controls: 1, playsinline: 1, rel: 0 }, events: {
-        onReady: function () { applyVol(); $('pl-video').hidden = false; }, onStateChange: function (e) { ytState = e.data; if (e.data === 0) onEnded(); playState(); },
-        onError: function () { failTrack('이 유튜브 영상은 여기서 재생할 수 없어요. 아래 \'YouTube 에서 열기\'로 볼 수 있어요'); } } });
+        onReady: function () { applyVol(); $('pl-video').hidden = false; }, onStateChange: function (e) { ytState = e.data; if (e.data === 1 && player.classList.contains('ask')) { player.classList.remove('ask'); $('pl-sub').textContent = tracks[ti] && tracks[ti].artist || ''; } if (e.data === 1) queueErr = 0; if (e.data === 0) onEnded(); playState(); },
+        onError: ytFail } });
     });
+  }
+  // 재생 거부: 노래 목록(Playlist)을 듣는 중이면 공식 영상으로 한 번 더 시도하고, 그래도 안 되면 다음 곡으로 넘어가요(연달아 세 곡까지)
+  function ytFail() {
+    var t = tracks[ti];
+    if (queueOn && t && ytIdOf(t.alt)) { t.yt = t.alt; t.alt = ''; $('pl-src').href = 'https://www.youtube.com/watch?v=' + t.yt; startYT(t.yt, true); return; }
+    failTrack('이 유튜브 영상은 여기서 재생할 수 없어요. 아래 \'YouTube 에서 열기\'로 볼 수 있어요');
+    if (queueOn && tracks.length > 1 && ++queueErr < 3) { var at = ti; setTimeout(function () { if (queueOn && tracks[at] === t && ti === at) selectTrack((at + 1) % tracks.length, true); }, 1500); }
   }
   function ytIdOf(v) { var m = /^[A-Za-z0-9_-]{11}$/.exec(v || '') || /(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/.exec(v || ''); return m ? (m[1] || m[0]) : ''; }
   function trackList(c) {
@@ -8384,8 +8400,8 @@ function statIcHtml(label) {
     $('pl-title').textContent = t.title || '테마곡';
     $('pl-sub').textContent = (!url && !yid) ? '음원 준비 중' : [t.artist || c.name || '', t.album || '', t.year ? t.year + '년' : ''].filter(Boolean).join(' • ');
     var cv = safeUrl(t.cover) || (c.listImage && /^(\/_blob\/|assets\/)/.test(c.listImage) ? c.listImage : '');
-    $('pl-cover').hidden = !cv; if (cv) $('pl-cover').src = cv;
-    player.classList.toggle('empty', !url && !yid); player.classList.remove('failed'); $('pl-sub').removeAttribute('role');
+    $('pl-cover').hidden = !cv; $('pl-cover').onerror = function () { this.hidden = true; }; if (cv) $('pl-cover').src = cv;
+    player.classList.toggle('empty', !url && !yid); player.classList.remove('failed', 'ask'); $('pl-sub').removeAttribute('role');
     var src = $('pl-src'); src.hidden = !yid; if (yid) src.href = 'https://www.youtube.com/watch?v=' + yid;
     var sel = $('pl-tracks'); if (sel.options.length === tracks.length) sel.value = String(i);
     $('pl-seek').value = 0; $('pl-seek').style.setProperty('--p', '0%'); $('pl-time').textContent = '0:00 / 0:00';
@@ -8396,7 +8412,32 @@ function statIcHtml(label) {
     playState();
   }
   var curCharData = null;
+  // ── 노래 목록(유틸리티 › Playlist): 같은 플레이어에 곡 여러 개를 실어요. 듣는 동안은 다른 화면으로 가도 이어지고, 멈춘 채 Playlist 를 나가면 내려가요 ──
+  var queueOn = false, queueErr = 0;
+  function queueKey() { return queueOn && tracks[ti] ? tracks[ti].key || '' : ''; }
+  function playerToggle() { $('pl-play').click(); }
+  function playerTracks(list) {   // 곡이 둘 이상이면 곡 목록(선택 상자)과 이전·다음 버튼을 보여 줘요. 준비 중인 곡은 이름에 표시
+    var sel = $('pl-tracks'); sel.innerHTML = list.map(function (t, k) { return '<option value="' + k + '">' + esc((t.title || '테마곡') + ((safeUrl(t.url) || ytIdOf(t.yt)) ? '' : ' (준비 중)')) + '</option>'; }).join('');
+    sel.hidden = list.length < 2; document.body.classList.toggle('pl-multi', list.length > 1);
+  }
+  function playerQueue(list, i) {
+    if (!list.length) return;
+    if (typeof stopVoice === 'function') stopVoice();
+    queueOn = true; queueErr = 0; curTheme = 'songs'; curCharData = null; tracks = list;
+    player.hidden = false; document.body.classList.add('has-player', 'pl-song');
+    playerTracks(list); selectTrack(i, true);
+    // 휴대폰은 영상을 직접 한 번 눌러야 소리가 나는 경우가 있어서, 시작되지 않으면 영상을 띄워 알려 줘요
+    var id = ytWant; setTimeout(function () {
+      if (!queueOn || ytWant !== id || ytState > 0 || player.classList.contains('failed') || !(window.YT && window.YT.Player)) return;
+      ytHost().classList.add('show'); $('pl-video').hidden = false; $('pl-video').setAttribute('aria-pressed', 'true'); $('pl-video').setAttribute('aria-label', '영상 닫기');
+      $('pl-sub').textContent = '영상의 재생 버튼을 한 번 눌러 주세요'; player.classList.add('ask');
+    }, 4000);
+  }
   function themeUpdate(c) {
+    if (queueOn) {
+      if (ytState === 1 || ytState === 3 || rtInner(location.hash) === 'playlist') return;
+      queueOn = false; document.body.classList.remove('pl-song');
+    }
     var off = function () { doPause(); curTheme = ''; tracks = []; ytWant = ''; player.hidden = true; document.body.classList.remove('has-player', 'pl-multi'); var h = document.getElementById('yt-host'); if (h) h.classList.remove('show'); $('pl-video').setAttribute('aria-pressed', 'false'); $('pl-video').hidden = true; $('pl-src').hidden = true; };
     if (!c) { off(); return; }
     var list = trackList(c);
@@ -8409,9 +8450,7 @@ function statIcHtml(label) {
     if (key === curTheme) return;
     curTheme = key; tracks = list;
     var first = 0; for (var n = 0; n < list.length; n++) if (safeUrl(list[n].url) || ytIdOf(list[n].yt)) { first = n; break; }
-    // 곡이 둘 이상이면 곡 목록(선택 상자)과 이전·다음 버튼을 보여 줘요. 준비 중인 곡은 이름에 표시
-    var sel = $('pl-tracks'); sel.innerHTML = list.map(function (t, k) { return '<option value="' + k + '">' + esc((t.title || '테마곡') + ((safeUrl(t.url) || ytIdOf(t.yt)) ? '' : ' (준비 중)')) + '</option>'; }).join('');
-    sel.hidden = list.length < 2; document.body.classList.toggle('pl-multi', list.length > 1);
+    playerTracks(list);
     selectTrack(first, false);   // 상세에 들어왔다고 저절로 재생하지 않아요 — 재생 버튼을 눌러야 시작
   }
   function curChar() { return charIdFromHash(location.hash); }
@@ -8423,6 +8462,250 @@ function statIcHtml(label) {
   document.addEventListener('play', function (e) { if (e.target && e.target.tagName === 'VIDEO') doPause(); }, true);
   $('pl-tracks').addEventListener('change', function () { var k = +this.value; if (tracks[k]) selectTrack(k, true); });
   $('pl-video').addEventListener('click', function () { var h = ytHost(), on = !h.classList.contains('show'); h.classList.toggle('show', on); this.setAttribute('aria-pressed', on ? 'true' : 'false'); this.setAttribute('aria-label', on ? '영상 닫기' : '영상 보기'); });
+// 이환 노래 모음(유틸리티 › Playlist). 발매(EP·앨범·싱글) 한 덩어리씩, 최신이 위예요. 여기서는 자료만 두고 화면은 apps/web/src/features/media/playlist.js 가 그려요.
+//   id   영문·숫자·- 만(겹치지 않게)
+//   k    'ep'(캐릭터 EP) | 'theme'(게임 테마곡) | 'album'(앨범) | 'cover'(커버)
+//   t    발매 제목 · ko 한국어 제목(있을 때만) · d 음원 공개일 'YYYY-MM-DD'
+//   tr   수록곡 [{ t: 제목, a: 노래한 사람, s: 길이(초), y: 유튜브 음원 ID, mv: 유튜브 공식 영상 ID, i: 1(반주만 있는 곡) }]
+//        y 는 공식 음원 채널(NTE10AM - Topic, UCSCFh5RDT1SI2Ko7t6o9Nrg), mv 는 공식 이환 채널 등의 영상이에요. y 가 안 틀어지면 mv 로 한 번 더 시도해요. y 가 없으면 '준비 중'으로 나와요. 방문자의 '좋아요'는 y 로 기억해요.
+// 캐릭터 이름은 적지 않아도 돼요: 캐릭터 정보의 테마곡(themes)에 같은 영상 ID 가 있으면 저절로 이어져요.
+// 새 캐릭터 EP 를 캐릭터 정보에만 넣어도 Playlist 에 저절로 나와요(여기에 적으면 공개일·길이까지 보여요).
+// 제목·공개일·길이는 2026-12-31 에 유튜브 공식 음원 채널에서 확인했어요. 빈 y 두 곡(Champion! · Round and Round 의 Instrumental)은 주소를 아직 못 찾은 곡이에요.
+window.NTE_SONGS = [
+  { id: 'halfway-to-somewhere', k: 'ep', t: 'Halfway to Somewhere', d: '2026-12-24', tr: [
+    { t: 'Halfway to Somewhere', a: 'Shymie', s: 223, y: 'M6GVLpCzhDg', mv: 'Yh4Ef4VIwV4' },
+    { t: 'Halfway to Somewhere (Instrumental)', s: 223, y: 'CaXRr6J3AD8', i: 1 } ] },
+  { id: 'blue-light', k: 'ep', t: 'Blue Light', d: '2026-12-02', tr: [
+    { t: 'Blue Light', a: 'B SHARK', s: 195, y: 'YhXiDpcESVs', mv: '-HWX8YOe4vo' },
+    { t: 'Blue Light (Instrumental)', s: 195, y: 'IUAIasTuQtQ', i: 1 } ] },
+  { id: 'here-we-are-again', k: 'ep', t: 'Here we are again', d: '2026-11-11', tr: [
+    { t: 'Here we are again', a: 'CielA', s: 214, y: 'fHhCFHeU71o', mv: 'iPElQlsQnnU' },
+    { t: 'Here we are again (Instrumental)', s: 214, y: 'Myxs4F1X9gQ', i: 1 } ] },
+  { id: 'morning-star-and-the-sea', k: 'ep', t: 'Morning Star and the Sea', ko: '샛별과 바다', d: '2026-10-21', tr: [
+    { t: 'Morning Star and the Sea', a: '長谷川育美', s: 183, y: 'zzmrOcERn-g', mv: 'ogUombqWqeE' },
+    { t: 'Morning Star and the Sea (Instrumental)', s: 183, y: 'AfPHu-tPyW4', i: 1 } ] },
+  { id: 'letters-to-me', k: 'ep', t: 'Letters to me', d: '2026-10-21', tr: [
+    { t: 'Letters to me', a: '長谷川育美', s: 245, y: 'l_ZvYmY9Ybo', mv: '8GmaLu9VmDg' },
+    { t: 'Letters to me (Instrumental)', s: 245, y: 'S5cbM9UarBw', i: 1 } ] },
+  { id: 'god-knows', k: 'cover', t: 'God knows… (이환 Cover ver.)', d: '2026-10-15', tr: [
+    { t: 'God knows… (이환 Cover ver.)', y: 'elrNHEs1ulU' } ] },
+  { id: 'timetrial', k: 'ep', t: 'Timetrial', d: '2026-09-30', tr: [
+    { t: 'Timetrial', a: 'DUJU', s: 186, y: 'BYqZZx0lN3U', mv: 'AmYVv9CMm-w' },
+    { t: 'Timetrial (Instrumental)', s: 186, y: '06i-hiHttsM', i: 1 } ] },
+  { id: 'frequency-finder', k: 'ep', t: 'Frequency☆Finder', d: '2026-09-09', tr: [
+    { t: 'Frequency☆Finder', a: 'Chae-rim', s: 191, y: 't5nJ4jm7Ljw', mv: 'Qj-WzFGj8_E' },
+    { t: 'Frequency☆Finder (Instrumental)', s: 191, y: 'LimRm9J6d6s', i: 1 } ] },
+  { id: 'seven-shades-of-red', k: 'ep', t: 'Seven Shades of Red', d: '2026-08-19', tr: [
+    { t: 'Seven Shades of Red', a: 'sakakosmos', s: 214, y: '3UHAMiaTEr4', mv: 'pAxHS7mEGU0' },
+    { t: 'Seven Shades of Red (Instrumental)', s: 214, y: 'ABRtRaqnwog', i: 1 } ] },
+  { id: 'lullaby', k: 'ep', t: 'Lullaby', d: '2026-07-29', tr: [
+    { t: 'Lullaby', a: 'Mood & Feel', s: 196, y: 'PuBj7wz1F-k', mv: 'R1KM6gL_A6E' },
+    { t: 'Lullaby (Instrumental)', s: 196, y: 'EVIzQC9P1gg', i: 1 } ] },
+  { id: 'whatever-it-says', k: 'ep', t: 'Whatever It Says', d: '2026-07-08', tr: [
+    { t: 'Whatever It Says', a: 'Guriri', s: 221, y: 'bE_G8-ZGhDc', mv: '4JzkNFYx84U' },
+    { t: 'Whatever It Says (Instrumental)', s: 221, y: 'wIT2FUrxKuA', i: 1 } ] },
+  { id: 'beast', k: 'ep', t: 'BEAST!', d: '2026-07-07', tr: [
+    { t: 'BEAST!', a: 'Mia Wang', s: 214, y: 'Tn2bF7dnhvg' },
+    { t: 'BEAST! (Instrumental)', s: 214, y: '5jO4v5nQQaM', i: 1 } ] },
+  { id: 'chains-of-the-dark', k: 'ep', t: 'Chains of the Dark', d: '2026-06-24', tr: [
+    { t: 'Chains of the Dark', a: 'Josh Paulino', s: 180, y: '0on4bsSoQu0', mv: 'P5nVjvK77L8' },
+    { t: 'Chains of the Dark (Instrumental)', s: 180, y: 'j0y69Mo1Rtg', i: 1 } ] },
+  { id: '100-crimson-solver', k: 'ep', t: '100% Crimson Solver', d: '2026-06-03', tr: [
+    { t: '100% Crimson Solver', a: 'Mood & Feel', s: 185, y: 'K8OOJ8gpXTA', mv: 'JDDFo49_tQE' },
+    { t: 'Crimson Lullaby', a: 'Azuki Shu', s: 139, y: 'hlUSjxVcRfE' },
+    { t: '100% Crimson Solver (Instrumental)', s: 185, y: 'RDXH8kusoKc', i: 1 },
+    { t: 'Crimson Lullaby (Instrumental)', s: 138, y: 'Lla7fLRnA24', i: 1 } ] },
+  { id: 'out-of-sync', k: 'ep', t: 'Out Of Sync', ko: '어긋난 시간', d: '2026-05-26', tr: [
+    { t: 'Out Of Sync', a: '李天姿', s: 212, y: '7r7B_29TGHM', mv: '9e5E90IkP_0' },
+    { t: 'Out Of Sync (Chinese Ver.)', a: '李天姿', s: 212, y: 'aeW0j2hjTyg' },
+    { t: 'Out Of Sync (Instrumental)', s: 212, y: '5UPsTsVNJNY', i: 1 } ] },
+  { id: 'fm88-6', k: 'album', t: 'Tonight\'s Special FM88.6', d: '2026-04-30', tr: [
+    { t: 'The Song Of Nightingale', a: 'Kiva', s: 202, y: 'rUD2nIvq1pM' },
+    { t: 'Tide Gravity', s: 182, y: 'N2GerygrjQs' },
+    { t: 'Drowning', s: 105, y: 'wJa2QucBJlA' },
+    { t: 'Wandering In The Night', s: 181, y: 'QCvyLPrK-Fo' },
+    { t: 'Mission Eleven', s: 182, y: 'yMhiSJg17d8' },
+    { t: 'Dream Land', a: '路有依', s: 187, y: 'fGp6ldHXEHc' },
+    { t: 'Day Dream', s: 183, y: 'EeG5ROp1sls' },
+    { t: 'Ride', a: '澄海伯伯', s: 226, y: 'B9CP66K1PTY' },
+    { t: 'NightRun', s: 180, y: 'mNVKAbfcsec' },
+    { t: 'Elysium', s: 184, y: 'oEERAB_pvr0' },
+    { t: 'Chandelier', s: 183, y: '6HwJ08bHcJE' } ] },
+  { id: 'afterglow', k: 'ep', t: 'Afterglow', d: '2026-04-30', tr: [
+    { t: 'Afterglow', a: 'saewool', s: 217, y: 'ez9Pyv4Zxj0', mv: 'e7xuybqWwBQ' },
+    { t: 'Afterglow (Instrumental)', s: 217, y: 'D3a_bgOsVoE', i: 1 } ] },
+  { id: 'play-on', k: 'theme', t: 'Play On!', d: '2026-04-25', tr: [
+    { t: 'Play on! (Korean Ver.)', a: 'RAON', s: 154, y: 'fUqpY3OhVHo', mv: 'DqRfBJFrHSQ' },
+    { t: 'Play on! (English Ver.)', a: 'mill', s: 154, y: 'O9w-xR3Dp58' },
+    { t: 'Play on! (Japanese Ver.)', a: 'Reol', s: 155, y: 'qif6Y9Bm4O0', mv: 'Slk45QZsn0M' },
+    { t: 'Play on! (Chinese Ver.)', a: 'R.E.D', s: 154, y: 'JVmnbFGSWM8' },
+    { t: 'Play on! (Instrumental)', s: 154, y: 'EykWRfj1pyM', i: 1 } ] },
+  { id: 'magical-lights', k: 'ep', t: 'Magical Lights', d: '2026-04-24', tr: [
+    { t: 'Magical Lights', a: 'ELLY.K', s: 181, y: 'hcH_-DxnAaA', mv: '089JZUQqsWE' },
+    { t: 'Magical Lights (Instrumental)', s: 181, y: '3FcJCWlAf5M', i: 1 } ] },
+  { id: 'champion', k: 'theme', t: 'Champion!', d: '2026-04-18', tr: [
+    { t: 'Champion!', a: 'Shabel Tonya', s: 197, y: 'oBQ9TTiPflQ', mv: 'm8fuBGyv1RM' },
+    { t: 'Champion! (Instrumental)', i: 1 } ] },
+  { id: 'round-and-round', k: 'theme', t: 'Round and Round', d: '2026-04-15', tr: [
+    { t: 'Round and Round', a: 'Shabel Tonya', s: 191, y: 'y_dvRXn3Cv0' },
+    { t: 'Round and Round (Instrumental)', i: 1 } ] }
+];
+  // ── Playlist(유틸리티): 이환 EP · 테마곡 · 앨범을 한 목록으로 모아 듣는 화면 ──
+  // 자료: content/media/songs.js(window.NTE_SONGS) + 캐릭터 정보의 테마곡(themes). 소리는 화면 아래 플레이어(player.js 의 playerQueue)가 유튜브 공식 음원으로 재생해요.
+  // 아티팩트(클로드)는 바깥 영상을 틀 수 없어서 재생 버튼 자리에 유튜브 링크가 나와요.
+  // 모양을 바꿀 때: 동작은 data-pls / data-v / data-k 속성으로만 이어져 있어요. pls-* 클래스와 태그 순서는 마음대로 바꿔도 되고, 그 속성만 남겨 두면 돼요.
+  //   상태 표시: 재생할 곡 줄은 .on(+ aria-current), 소리가 나는 동안은 .playing, 좋아요는 aria-pressed
+  var PLS = { q: '', kind: 'all', inst: false, like: false, sort: 'new', built: false, shown: [], mark: null };
+  var PLS_PLAY = !(window.claude && window.claude.use);   // 유튜브를 화면 안에서 틀 수 있는 곳인지(아티팩트는 막혀 있어요)
+  var PLS_KIND = { ep: '캐릭터 EP', theme: '테마곡', album: '앨범', cover: '커버' };
+  var PLS_IC = {
+    play: '<svg class="i-play" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z"/></svg><svg class="i-pause" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/></svg>',
+    like: '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.5 4.6 13a4.9 4.9 0 0 1 7-6.9l.4.5.4-.5a4.9 4.9 0 0 1 7 6.9z"/></svg>'
+  };
+  function plsNorm(s) { return String(s == null ? '' : s).normalize('NFKC').toLowerCase().replace(/[\s\-_.,·!?☆★%()'’"“”…|&]+/g, ''); }
+  // 자료 → 화면용 발매 목록. 캐릭터 정보에만 있고 songs.js 에 없는 곡은 캐릭터 EP 로 저절로 붙어요.
+  function plsReleases(raw, chars) {
+    raw = Array.isArray(raw) ? raw : []; chars = Array.isArray(chars) ? chars : [];
+    var who = {}, dates = {}, known = {};
+    chars.forEach(function (c) {
+      (Array.isArray(c.themes) ? c.themes : []).forEach(function (t) { var id = t && ytIdOf(t.yt); if (id) (who[id] = who[id] || []).push(c); });
+      (Array.isArray(c.videos) ? c.videos : []).forEach(function (v) { var id = v && ytIdOf(v.url); if (id && v.date) dates[id] = v.date; });
+    });
+    function whoOf(ids) { var out = []; ids.forEach(function (id) { (who[id] || []).forEach(function (c) { if (out.indexOf(c) < 0) out.push(c); }); }); return out; }
+    var out = raw.map(function (r) {
+      var tr = (Array.isArray(r.tr) ? r.tr : []).map(function (t, i) {
+        var y = ytIdOf(t.y), mv = ytIdOf(t.mv);
+        if (y) known[y] = 1; if (mv) known[mv] = 1;
+        return { key: y || mv || r.id + '.' + (i + 1), t: t.t, a: t.a || '', s: +t.s || 0, y: y, mv: mv, inst: !!t.i };
+      });
+      return { id: r.id, kind: PLS_KIND[r.k] ? r.k : 'ep', t: r.t, ko: r.ko || '', d: r.d || '', tr: tr, who: whoOf(tr.reduce(function (l, t) { return l.concat(t.y, t.mv); }, []).filter(Boolean)) };
+    });
+    var extra = {};
+    chars.forEach(function (c) {
+      (Array.isArray(c.themes) ? c.themes : []).forEach(function (t) {
+        var id = t && ytIdOf(t.yt); if (!id || known[id]) return; known[id] = 1;
+        var full = String(t.title || c.name + ' 테마곡').replace(/^.*\|\s*/, ''), inst = /\(inst(?:rumental|\.)?\)/i.test(full);
+        var base = full.replace(/\s*\((?:inst(?:rumental|\.)?|[^()]*어)\)\s*$/i, ''), k = plsNorm(base) || id;
+        var r = extra[k]; if (!r) { r = extra[k] = { id: 'x-' + id, kind: 'ep', t: base, ko: '', d: '', tr: [], who: [] }; out.push(r); }
+        r.tr.push({ key: id, t: full, a: t.artist || '', s: 0, y: id, mv: '', inst: inst });
+        if (dates[id] && (!r.d || dates[id] < r.d)) r.d = dates[id];
+        whoOf([id]).forEach(function (w) { if (r.who.indexOf(w) < 0) r.who.push(w); });
+      });
+    });
+    return out;
+  }
+  // 검색 · 분류 · 좋아요 · 반주곡 · 정렬을 적용한 목록(곡이 하나도 안 남은 발매는 빠져요)
+  function plsFilter(rels, st, likes) {
+    var q = plsNorm(st.q);
+    var out = rels.filter(function (r) { return st.kind === 'all' || r.kind === st.kind; }).map(function (r) {
+      var head = q && plsNorm([r.t, r.ko, PLS_KIND[r.kind]].join(' ') + ' ' + r.who.map(function (c) { return c.name; }).join(' ')).indexOf(q) >= 0;
+      var tr = r.tr.filter(function (t) { return (st.inst || !t.inst) && (!st.like || likes.indexOf(t.key) >= 0) && (!q || head || plsNorm(t.t + ' ' + t.a).indexOf(q) >= 0); });
+      return { id: r.id, kind: r.kind, t: r.t, ko: r.ko, d: r.d, who: r.who, tr: tr };
+    }).filter(function (r) { return r.tr.length; });
+    var sign = st.sort === 'old' ? 1 : -1;
+    return out.map(function (r, i) { return [r, i]; }).sort(function (a, b) {   // 날짜를 모르는 새 곡은 가장 최신으로 봐요. 같은 날은 적힌 순서 그대로
+      var x = a[0].d || '9999', y = b[0].d || '9999'; return x === y ? a[1] - b[1] : (x < y ? -1 : 1) * sign;
+    }).map(function (p) { return p[0]; });
+  }
+  // 곡 목록 → 플레이어에 실을 재생 순서(주소가 없는 곡은 빠져요)
+  function plsQueue(rels) {
+    var out = [];
+    rels.forEach(function (r) { r.tr.forEach(function (t) {
+      var id = t.y || t.mv; if (!id) return;
+      out.push({ key: t.key, title: t.t, artist: t.a || 'NTE10AM', album: plsNorm(r.t) === plsNorm(t.t) ? '' : r.t, yt: id, alt: t.y ? t.mv : '', cover: 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg' });
+    }); });
+    return out;
+  }
+  function plsShuffle(list, rnd) { var a = list.slice(), i, j, x; for (i = a.length - 1; i > 0; i--) { j = Math.floor((rnd || Math.random)() * (i + 1)); x = a[i]; a[i] = a[j]; a[j] = x; } return a; }
+  function plsMin(s) { var m = Math.round(s / 60); return m < 60 ? m + '분' : Math.floor(m / 60) + '시간' + (m % 60 ? ' ' + m % 60 + '분' : ''); }
+  function plsLikes() { try { var l = JSON.parse(load_('songLikes') || '[]'); return Array.isArray(l) ? l : []; } catch (e) { return []; } }
+  function plsLikeToggle(key) { var l = plsLikes(), i = l.indexOf(key); if (i < 0) l.push(key); else l.splice(i, 1); store_('songLikes', JSON.stringify(l)); return i < 0; }
+
+  function plsTrackHtml(t, n, likes) {
+    var id = t.y || t.mv, on = likes.indexOf(t.key) >= 0, nm = esc(t.t);
+    var body = '<span class="pls-n">' + n + '</span><span class="pls-ic">' + PLS_IC.play + '</span><span class="pls-t"><b>' + nm + '</b><small>' + esc(t.a || 'NTE10AM') + '</small></span>';
+    var main = !id ? '<span class="pls-play off">' + body + '</span>'
+      : PLS_PLAY ? '<button type="button" class="pls-play" data-pls="play" data-v="' + esc(t.key) + '" aria-label="' + nm + ' 재생">' + body + '</button>'
+      : '<a class="pls-play" href="' + ytUrl(id) + '" target="_blank" rel="noopener noreferrer" aria-label="' + nm + ' 유튜브에서 듣기">' + body + '</a>';
+    return '<li class="pls-tr' + (id ? '' : ' off') + '" data-k="' + esc(t.key) + '">' + main +
+      '<span class="pls-len">' + (!id ? '준비 중' : t.s ? fmt(t.s) : '') + '</span>' +
+      (t.mv && PLS_PLAY ? '<button type="button" class="pls-sub" data-pls="mv" data-v="' + t.mv + '" data-t="' + nm + '" aria-label="' + nm + ' 영상 보기">영상</button>' : '') +
+      (id ? '<button type="button" class="pls-like" data-pls="fav" data-v="' + esc(t.key) + '" aria-pressed="' + on + '" aria-label="' + nm + ' 좋아요">' + PLS_IC.like + '</button>' : '') + '</li>';
+  }
+  function plsRelHtml(r, likes) {
+    var first = r.tr.filter(function (t) { return t.y || t.mv; })[0], cid = first ? first.y || first.mv : '', sec = r.tr.reduce(function (a, t) { return a + t.s; }, 0);
+    var meta = ['<span class="pls-kind">' + PLS_KIND[r.kind] + '</span>'];
+    if (r.who.length) meta.push(r.who.map(function (c) { return '<a href="' + esc(charHash(c)) + '">' + esc(c.name) + '</a>'; }).join(', '));
+    if (r.d) meta.push('<time datetime="' + esc(r.d) + '">' + esc(r.d.replace(/-/g, '.')) + '</time>');
+    meta.push(r.tr.length + '곡' + (sec ? ' · ' + plsMin(sec) : ''));
+    return '<section class="pls-rel pt-post" data-k="' + esc(r.id) + '" aria-label="' + esc(r.t) + '"><div class="pls-rh">' +
+      '<span class="pls-cover" aria-hidden="true">' + (cid ? '<img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="https://i.ytimg.com/vi/' + cid + '/mqdefault.jpg" data-id="' + cid + '" onerror="ytThumbFail(this)">' : '') + '</span>' +
+      '<div class="pls-rt"><h3>' + esc(r.t) + (r.ko ? ' <small>' + esc(r.ko) + '</small>' : '') + '</h3><p class="pls-meta">' + meta.join('<i aria-hidden="true"> · </i>') + '</p></div>' +
+      (PLS_PLAY && cid ? '<button type="button" class="gal-chip pls-relplay" data-pls="rel" data-v="' + esc(r.id) + '" aria-label="' + esc(r.t) + ' 전곡 재생">재생</button>' : '') + '</div>' +
+      '<ol class="pls-tracks">' + r.tr.map(function (t, i) { return plsTrackHtml(t, i + 1, likes); }).join('') + '</ol></section>';
+  }
+  function plsChip(act, v, txt) { return '<button type="button" class="gal-chip" data-pls="' + act + '" data-v="' + v + '">' + txt + '</button>'; }
+  function plsBuild() {
+    var kinds = ['all'].concat(Object.keys(PLS_KIND));
+    $('pls-box').innerHTML =
+      '<div class="pls-tools"><input type="search" class="pt-in" id="pls-q" placeholder="곡 제목 · 가수 · 캐릭터로 찾기" aria-label="노래 찾기" autocomplete="off">' +
+      '<div class="pt-chips" role="group" aria-label="분류">' + kinds.map(function (k) { return plsChip('kind', k, k === 'all' ? '전체' : PLS_KIND[k]); }).join('') + '</div>' +
+      '<div class="pt-chips" role="group" aria-label="보기">' + plsChip('like', '1', '좋아요한 곡') + plsChip('inst', '1', '반주곡 포함') + plsChip('sort', 'new', '최신순') + plsChip('sort', 'old', '오래된순') + '</div></div>' +
+      '<div class="pls-bar"><p class="pls-sum" id="pls-sum" role="status"></p>' + (PLS_PLAY ? '<div class="pls-acts"><button type="button" class="pt-newb" data-pls="all">전체 재생</button>' + plsChip('shuffle', '1', '섞어 재생') + '</div>' : '') + '</div>' +
+      (PLS_PLAY ? '' : '<p class="pls-note">여기에서는 바로 재생할 수 없어서 유튜브로 열려요. <a href="https://nteworld.cloud/#Playlist" target="_blank" rel="noopener noreferrer">nteworld.cloud</a> 에서는 이어서 들을 수 있어요.</p>') +
+      '<div class="pls-list" id="pls-list"></div>' +
+      '<p class="pls-links">공식 음원(NTE10AM): <a href="https://music.youtube.com/channel/UCSCFh5RDT1SI2Ko7t6o9Nrg" target="_blank" rel="noopener noreferrer">YouTube Music</a> · <a href="https://music.apple.com/us/artist/nte10am/1893624083" target="_blank" rel="noopener noreferrer">Apple Music</a> · <a href="https://open.spotify.com/artist/6cnMOkdJ13TeD0z4kNLP6n" target="_blank" rel="noopener noreferrer">Spotify</a></p>';
+    $('pls-q').value = PLS.q;
+    $('pls-q').addEventListener('input', function () { PLS.q = this.value; plsList(); });
+    $('pls-box').addEventListener('click', plsClick);
+    PLS.built = true;
+  }
+  function plsList() {
+    var likes = plsLikes(), all = plsReleases(window.NTE_SONGS, store);
+    PLS.shown = plsFilter(all, PLS, likes);
+    var n = PLS.shown.reduce(function (a, r) { return a + r.tr.length; }, 0), sec = PLS.shown.reduce(function (a, r) { return a + r.tr.reduce(function (b, t) { return b + t.s; }, 0); }, 0);
+    $('pls-sum').textContent = n ? n + '곡' + (sec ? ' · ' + plsMin(sec) : '') : '';
+    $('pls-list').innerHTML = n ? PLS.shown.map(function (r) { return plsRelHtml(r, likes); }).join('') : '<p class="pt-empty">' + (PLS.like && !likes.length ? '아직 좋아요한 곡이 없어요. 곡 옆의 하트를 눌러 모아 보세요.' : '찾는 노래가 없어요. 검색어나 분류를 바꿔 보세요.') + '</p>';
+    $('pls-box').querySelectorAll('[data-pls]').forEach(function (b) {
+      var a = b.getAttribute('data-pls'), v = b.getAttribute('data-v'), on = a === 'kind' ? PLS.kind === v : a === 'sort' ? PLS.sort === v : a === 'like' ? PLS.like : a === 'inst' ? PLS.inst : null;
+      if (on !== null) { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); }
+      if (a === 'all' || a === 'shuffle') b.disabled = !n;
+    });
+    PLS.mark = null; plsSync();
+  }
+  function plsRender() {
+    if (!PLS.built) plsBuild();
+    if (PLS_PLAY) loadYT(function () {});   // 첫 곡을 눌렀을 때 바로 이어지도록 재생기를 미리 불러 둬요
+    plsList();
+  }
+  function plsClick(e) {
+    var b = e.target.closest('[data-pls]'); if (!b) return;
+    var a = b.getAttribute('data-pls'), v = b.getAttribute('data-v'), q;
+    if (a === 'kind') { PLS.kind = v; plsList(); }
+    else if (a === 'sort') { PLS.sort = v; plsList(); }
+    else if (a === 'like') { PLS.like = !PLS.like; plsList(); }
+    else if (a === 'inst') { PLS.inst = !PLS.inst; plsList(); }
+    else if (a === 'fav') { b.setAttribute('aria-pressed', plsLikeToggle(v)); if (PLS.like) plsList(); }
+    else if (a === 'mv') openVideo('yt', v, b.getAttribute('data-t'));
+    else if (a === 'play') {
+      if (queueKey() === v) { playerToggle(); return; }   // 지금 곡을 다시 누르면 일시정지·이어 듣기
+      q = plsQueue(PLS.shown); playerQueue(q, Math.max(0, q.findIndex(function (t) { return t.key === v; })));
+    }
+    else if (a === 'rel') { q = plsQueue(PLS.shown.filter(function (r) { return r.id === v; })); if (q.length) playerQueue(q, 0); }
+    else if (a === 'all' || a === 'shuffle') { q = plsQueue(PLS.shown); if (q.length) playerQueue(a === 'all' ? q : plsShuffle(q), 0); }
+  }
+  // 플레이어가 곡을 바꾸거나 멈출 때마다 불러요(바뀐 게 없으면 바로 끝나요)
+  function plsSync() {
+    if (!PLS.built || $('playlist-view').hidden) return;
+    var key = queueKey(), on = !!key && !isPaused(), mark = key + '|' + on;
+    if (mark === PLS.mark) return; PLS.mark = mark;
+    $('pls-list').querySelectorAll('.pls-tr').forEach(function (li) {
+      var cur = !!key && li.getAttribute('data-k') === key, b = li.querySelector('button.pls-play');
+      li.classList.toggle('on', cur); li.classList.toggle('playing', cur && on);
+      if (cur) li.setAttribute('aria-current', 'true'); else li.removeAttribute('aria-current');
+      if (b) b.setAttribute('aria-label', b.querySelector('b').textContent + (cur && on ? ' 일시정지' : ' 재생'));
+    });
+  }
   // 버전 캘린더 일정 — 날짜는 한국 시간 기준이고, 종료 시각은 아래 CALEND 를 따라요. 서버별 기간(servers)은 서버마다 tz 를 가져요(중국 GMT+8, 그 외 서버 한국 표준시 GMT+9). 서버를 적지 않은 일정(ev)은 한국 서버(GMT+9) 기준으로 보여요. t: c=캐릭터 픽업, w=아크 픽업(아크 연구 모집 계획 「○○ 특간」, 아래 CALW 와 짝), e=버전 이벤트, m=커뮤니티 이벤트, p=상시 이벤트
   var CALTZ = 'GMT+9'; // 서버를 적지 않은 일정(ev)과 배너의 시각 기준: 한국 서버(한국 표준시)
   // 한국 시간 오전 5시에 캘린더와 홈 배너가 함께 전환됩니다.
@@ -12055,7 +12338,7 @@ mobile.addEventListener('change',hint);hint();render();
   // 지금 상세 화면에 그려 둔 캐릭터(데이터가 갱신돼도 같으면 모달·재생 위치·입력을 건드리지 않기 위한 표시)
   var DET = { id: '', key: '', sig: '' };
   function detSig(c) { try { return JSON.stringify(c); } catch (e) { return String(Math.random()); } }
-  var TITLES = { list: '캐릭터 목록', calendar: '캘린더', gallery: '갤러리', party: '파티 구성', partyhub: '파티 편성', karma: '궤도 너머', illusion: '과거의 잔상', utilhub: '유틸리티', naps: 'NAPS', play: '연주', pinkpus: '핑크퍼스', checklist: '체크리스트', pcontest: '대회', customParty: '나만의 조합', updates: '업데이트', notice: '공지' };
+  var TITLES = { list: '캐릭터 목록', calendar: '캘린더', gallery: '갤러리', party: '파티 구성', partyhub: '파티 편성', karma: '궤도 너머', illusion: '과거의 잔상', utilhub: '유틸리티', naps: 'NAPS', play: '연주', pinkpus: '핑크퍼스', checklist: '체크리스트', playlist: 'Playlist', pcontest: '대회', customParty: '나만의 조합', updates: '업데이트', notice: '공지' };
   // route: 주소가 바뀌었을 때(hashchange·직접 호출). dataOnly: 카탈로그가 갱신됐을 때 — 주소는 그대로라서 보던 모달·전환·펼친 분류를 닫지 않고,
   // 상세는 보던 캐릭터가 실제로 바뀌었을 때만 다시 그려요
   function route(noScroll, dataOnly) {
@@ -12075,16 +12358,19 @@ mobile.addEventListener('change',hint);hint();render();
     PT.focus = pm ? pm[1] : ''; if (!pm) PT.fdone = '';
     var ph = (h === 'partyhub');   // 파티 편성: 파티 구성 · 궤도 너머 · 과거의 잔상 중 고르는 들머리 화면
     var checklist = (h === 'checklist');
-    var uh = (h === 'utilhub');   // 유틸리티: NAPS · 연주 · 핑크퍼스 · 체크리스트 중 고르는 들머리 화면
+    var pls = (h === 'playlist');   // Playlist: 이환 EP·노래 모음(features/media/playlist.js)
+    var uh = (h === 'utilhub');   // 유틸리티: NAPS · 연주 · 핑크퍼스 · 체크리스트 · Playlist 중 고르는 들머리 화면
     var pc = (h === 'pcontest');   // 대회: 나만의 조합 중 고르는 들머리 화면(앞으로 더 늘어날 수 있어요)
     var nps = (h === 'naps');   // NAPS: 게임 속 지도(features/map/map.js)
     var bdm = /^(play|pinkpus|karma|illusion|customParty)(?:-([A-Za-z0-9_-]{1,40}))?$/.exec(h), bdk = bdm ? bdm[1] : '';   // 유틸리티·파티 편성·대회 게시판: #연주 · #핑크퍼스 · #궤도-너머 · #과거의-잔상 · #나만의-조합 (끝에 -<글 번호>를 붙이면 그 글로 바로 이동)
     bdFocus(bdk, bdm && bdm[2] || '');
     var um = /^(updates|notice)(?:-([A-Za-z0-9_-]{1,40}))?$/.exec(h), ubd = um ? um[1] : '';   // #업데이트(-1-6 = 그 버전) · #공지(-9 = 그 공지)
-    $('list-view').hidden = !!m || cal || gal || pty || nps || !!bdk || !!ubd || ph || uh || checklist || pc;
+    $('list-view').hidden = !!m || cal || gal || pty || nps || !!bdk || !!ubd || ph || uh || checklist || pls || pc;
     $('party-view').hidden = !pty; $('naps-view').hidden = !nps; $('partyhub-view').hidden = !ph; $('utilhub-view').hidden = !uh; $('pcontest-view').hidden = !pc;
     $('checklist-view').hidden = !checklist;
     if (checklist) mountChecklist();
+    $('playlist-view').hidden = !pls;
+    if (pls) plsRender();
     $('play-view').hidden = bdk !== 'play'; $('pinkpus-view').hidden = bdk !== 'pinkpus';
     $('karma-view').hidden = bdk !== 'karma'; $('illusion-view').hidden = bdk !== 'illusion';
     $('customParty-view').hidden = bdk !== 'customParty';
@@ -12112,7 +12398,7 @@ mobile.addEventListener('change',hint);hint();render();
     if (!(dataOnly && (!m || keep))) { closeVideo(true); mediaUpdate(c); themeUpdate(c); }   // 데이터 갱신 때 상세가 아닌 화면(갤러리 등)의 모달은 닫지 않음
     if (!m) { DET.id = ''; DET.key = ''; DET.sig = ''; }
     try { document.title = (m ? (c && c.name ? c.name : '캐릭터') : home ? '' : (TITLES[pm ? 'party' : bdk || ubd || h] || TITLES.list)) + (m || !home ? ' · ' : '') + 'NTE World'; } catch (e) {}
-    if (!noScroll && !dataOnly && (m || home || cal || gal || pty || nps || bdk || ph || uh || checklist || pc || h === 'list' || (ubd === 'updates' || (ubd === 'notice' && !um[2])))) window.scrollTo(0, 0);
+    if (!noScroll && !dataOnly && (m || home || cal || gal || pty || nps || bdk || ph || uh || checklist || pls || pc || h === 'list' || (ubd === 'updates' || (ubd === 'notice' && !um[2])))) window.scrollTo(0, 0);
   }
   // 캐릭터 상세 주소로 바로 들어와도 뒤로가기를 누르면 캐릭터 목록으로 가도록, 기록에 목록을 한 칸 끼워 둡니다.
   try {
@@ -12726,8 +13012,8 @@ mobile.addEventListener('change',hint);hint();render();
     setDetailView(layout.dataset.view);
   }
   function setupArchive(){
-    var titles={calendar:'CALENDAR',gallery:'GALLERY',partyhub:'PARTY BUILDER',party:'PARTY BOARD',karma:'KARMA',illusion:'ILLUSION',utilhub:'TOOLS',naps:'MAP',play:'MUSIC',pinkpus:'PINKPUS',checklist:'CHECKLIST',updates:'UPDATES',notice:'NOTICE',pcontest:'CONTEST',customParty:'MY PARTY'};
-    var groups={partyhub:['party','karma','illusion'],utilhub:['naps','play','pinkpus','checklist'],pcontest:['customParty']};
+    var titles={calendar:'CALENDAR',gallery:'GALLERY',partyhub:'PARTY BUILDER',party:'PARTY BOARD',karma:'KARMA',illusion:'ILLUSION',utilhub:'TOOLS',naps:'MAP',play:'MUSIC',pinkpus:'PINKPUS',checklist:'CHECKLIST',playlist:'PLAYLIST',updates:'UPDATES',notice:'NOTICE',pcontest:'CONTEST',customParty:'MY PARTY'};
+    var groups={partyhub:['party','karma','illusion'],utilhub:['naps','play','pinkpus','checklist','playlist'],pcontest:['customParty']};
     var icons=[
       '<path d="M12 3l10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5"/>',
       '<circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="11" ry="5" transform="rotate(-42 12 12)"/><path d="M8 3a10 10 0 0 1 13 13M3 8a10 10 0 0 0 13 13"/>',
@@ -12736,6 +13022,7 @@ mobile.addEventListener('change',hint);hint();render();
       '<path d="M9 17V5l12-3v12M9 9l12-3"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="15" rx="3" ry="2.5"/>',
       '<path d="M6 18h11a4 4 0 0 0 0-8H8a3 3 0 0 1 0-6h9"/><circle cx="4" cy="18" r="2"/><path d="M15 1l3 3-3 3"/>',
       '<path d="M9 5H5a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-4M9 2h6v5H9zM7 13l3 3 6-6"/>',
+      '<path d="M3 6h12M3 11h12M3 16h7M18 5v11"/><ellipse cx="15.5" cy="17.5" rx="2.5" ry="2"/><path d="M18 5l4 2"/>',
       '<path d="M7 3h10v6a5 5 0 0 1-10 0zM7 5H3v2a5 5 0 0 0 5 5M17 5h4v2a5 5 0 0 1-5 5M12 14v6M7 21h10"/>'
     ];
     var n=0;

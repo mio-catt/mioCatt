@@ -19,7 +19,7 @@
   function doSeek(t) { try { if (ytMode) { if (yt && yt.seekTo) yt.seekTo(t, true); } else audio.currentTime = t; } catch (e) {} }
   function applyVol() { var v = +$('pl-vol').value, m = $('pl-mute').getAttribute('aria-pressed') === 'true'; audio.volume = v / 100; audio.muted = m; try { if (yt && yt.setVolume) { yt.setVolume(v); if (m) yt.mute(); else yt.unMute(); } } catch (e) {} }
   function setMuted(m) { $('pl-mute').setAttribute('aria-pressed', m ? 'true' : 'false'); $('pl-mute').setAttribute('aria-label', m ? '음소거 해제' : '음소거'); store_('bgmMuted', m ? '1' : '0'); applyVol(); }
-  function playState() { var on = !isPaused(); player.classList.toggle('playing', on); $('pl-play').setAttribute('aria-label', on ? '일시정지' : '재생'); }
+  function playState() { var on = !isPaused(); player.classList.toggle('playing', on); $('pl-play').setAttribute('aria-label', on ? '일시정지' : '재생'); if (typeof plsSync === 'function') plsSync(); }
   function tick() {
     var d = durT(), c = curT();
     $('pl-time').textContent = fmt(c) + ' / ' + fmt(d);
@@ -36,7 +36,8 @@
     if (player.classList.contains('failed')) { selectTrack(ti, true); return; }   // 실패한 곡은 같은 버튼으로 다시 시도
     if (isPaused()) doPlay(); else doPause(); setTimeout(tick, 150);
   });
-  loopOn = load_('bgmLoop') === '1';   // 기본은 끔: 곡이 여러 개일 때 첫 곡만 반복되어 다른 곡으로 못 가는 일이 없도록 $('pl-loop').setAttribute('aria-pressed', loopOn ? 'true' : 'false');
+  loopOn = load_('bgmLoop') === '1';   // 기본은 끔: 곡이 여러 개일 때 첫 곡만 반복되어 다른 곡으로 못 가는 일이 없도록
+  $('pl-loop').setAttribute('aria-pressed', loopOn ? 'true' : 'false');
   $('pl-loop').addEventListener('click', function () { loopOn = !loopOn; this.setAttribute('aria-pressed', loopOn ? 'true' : 'false'); store_('bgmLoop', loopOn ? '1' : '0'); });
   function onEnded() { if (loopOn) { doSeek(0); doPlay(); } else if (tracks.length > 1) selectTrack((ti + 1) % tracks.length, true); else playState(); }
   audio.addEventListener('ended', onEnded);
@@ -73,9 +74,16 @@
       if (yt && yt.loadVideoById) { ytLoadedId = id; if (auto) yt.loadVideoById(id); else yt.cueVideoById(id); applyVol(); return; }
       ytHost(); ytLoadedId = id;
       yt = new YT.Player('yt-inner', { width: '224', height: '224', videoId: id, playerVars: { autoplay: auto ? 1 : 0, controls: 1, playsinline: 1, rel: 0 }, events: {
-        onReady: function () { applyVol(); $('pl-video').hidden = false; }, onStateChange: function (e) { ytState = e.data; if (e.data === 0) onEnded(); playState(); },
-        onError: function () { failTrack('이 유튜브 영상은 여기서 재생할 수 없어요. 아래 \'YouTube 에서 열기\'로 볼 수 있어요'); } } });
+        onReady: function () { applyVol(); $('pl-video').hidden = false; }, onStateChange: function (e) { ytState = e.data; if (e.data === 1 && player.classList.contains('ask')) { player.classList.remove('ask'); $('pl-sub').textContent = tracks[ti] && tracks[ti].artist || ''; } if (e.data === 1) queueErr = 0; if (e.data === 0) onEnded(); playState(); },
+        onError: ytFail } });
     });
+  }
+  // 재생 거부: 노래 목록(Playlist)을 듣는 중이면 공식 영상으로 한 번 더 시도하고, 그래도 안 되면 다음 곡으로 넘어가요(연달아 세 곡까지)
+  function ytFail() {
+    var t = tracks[ti];
+    if (queueOn && t && ytIdOf(t.alt)) { t.yt = t.alt; t.alt = ''; $('pl-src').href = 'https://www.youtube.com/watch?v=' + t.yt; startYT(t.yt, true); return; }
+    failTrack('이 유튜브 영상은 여기서 재생할 수 없어요. 아래 \'YouTube 에서 열기\'로 볼 수 있어요');
+    if (queueOn && tracks.length > 1 && ++queueErr < 3) { var at = ti; setTimeout(function () { if (queueOn && tracks[at] === t && ti === at) selectTrack((at + 1) % tracks.length, true); }, 1500); }
   }
   function ytIdOf(v) { var m = /^[A-Za-z0-9_-]{11}$/.exec(v || '') || /(?:v=|youtu\.be\/|embed\/)([A-Za-z0-9_-]{11})/.exec(v || ''); return m ? (m[1] || m[0]) : ''; }
   function trackList(c) {
@@ -90,8 +98,8 @@
     $('pl-title').textContent = t.title || '테마곡';
     $('pl-sub').textContent = (!url && !yid) ? '음원 준비 중' : [t.artist || c.name || '', t.album || '', t.year ? t.year + '년' : ''].filter(Boolean).join(' • ');
     var cv = safeUrl(t.cover) || (c.listImage && /^(\/_blob\/|assets\/)/.test(c.listImage) ? c.listImage : '');
-    $('pl-cover').hidden = !cv; if (cv) $('pl-cover').src = cv;
-    player.classList.toggle('empty', !url && !yid); player.classList.remove('failed'); $('pl-sub').removeAttribute('role');
+    $('pl-cover').hidden = !cv; $('pl-cover').onerror = function () { this.hidden = true; }; if (cv) $('pl-cover').src = cv;
+    player.classList.toggle('empty', !url && !yid); player.classList.remove('failed', 'ask'); $('pl-sub').removeAttribute('role');
     var src = $('pl-src'); src.hidden = !yid; if (yid) src.href = 'https://www.youtube.com/watch?v=' + yid;
     var sel = $('pl-tracks'); if (sel.options.length === tracks.length) sel.value = String(i);
     $('pl-seek').value = 0; $('pl-seek').style.setProperty('--p', '0%'); $('pl-time').textContent = '0:00 / 0:00';
@@ -102,7 +110,32 @@
     playState();
   }
   var curCharData = null;
+  // ── 노래 목록(유틸리티 › Playlist): 같은 플레이어에 곡 여러 개를 실어요. 듣는 동안은 다른 화면으로 가도 이어지고, 멈춘 채 Playlist 를 나가면 내려가요 ──
+  var queueOn = false, queueErr = 0;
+  function queueKey() { return queueOn && tracks[ti] ? tracks[ti].key || '' : ''; }
+  function playerToggle() { $('pl-play').click(); }
+  function playerTracks(list) {   // 곡이 둘 이상이면 곡 목록(선택 상자)과 이전·다음 버튼을 보여 줘요. 준비 중인 곡은 이름에 표시
+    var sel = $('pl-tracks'); sel.innerHTML = list.map(function (t, k) { return '<option value="' + k + '">' + esc((t.title || '테마곡') + ((safeUrl(t.url) || ytIdOf(t.yt)) ? '' : ' (준비 중)')) + '</option>'; }).join('');
+    sel.hidden = list.length < 2; document.body.classList.toggle('pl-multi', list.length > 1);
+  }
+  function playerQueue(list, i) {
+    if (!list.length) return;
+    if (typeof stopVoice === 'function') stopVoice();
+    queueOn = true; queueErr = 0; curTheme = 'songs'; curCharData = null; tracks = list;
+    player.hidden = false; document.body.classList.add('has-player', 'pl-song');
+    playerTracks(list); selectTrack(i, true);
+    // 휴대폰은 영상을 직접 한 번 눌러야 소리가 나는 경우가 있어서, 시작되지 않으면 영상을 띄워 알려 줘요
+    var id = ytWant; setTimeout(function () {
+      if (!queueOn || ytWant !== id || ytState > 0 || player.classList.contains('failed') || !(window.YT && window.YT.Player)) return;
+      ytHost().classList.add('show'); $('pl-video').hidden = false; $('pl-video').setAttribute('aria-pressed', 'true'); $('pl-video').setAttribute('aria-label', '영상 닫기');
+      $('pl-sub').textContent = '영상의 재생 버튼을 한 번 눌러 주세요'; player.classList.add('ask');
+    }, 4000);
+  }
   function themeUpdate(c) {
+    if (queueOn) {
+      if (ytState === 1 || ytState === 3 || rtInner(location.hash) === 'playlist') return;
+      queueOn = false; document.body.classList.remove('pl-song');
+    }
     var off = function () { doPause(); curTheme = ''; tracks = []; ytWant = ''; player.hidden = true; document.body.classList.remove('has-player', 'pl-multi'); var h = document.getElementById('yt-host'); if (h) h.classList.remove('show'); $('pl-video').setAttribute('aria-pressed', 'false'); $('pl-video').hidden = true; $('pl-src').hidden = true; };
     if (!c) { off(); return; }
     var list = trackList(c);
@@ -115,9 +148,7 @@
     if (key === curTheme) return;
     curTheme = key; tracks = list;
     var first = 0; for (var n = 0; n < list.length; n++) if (safeUrl(list[n].url) || ytIdOf(list[n].yt)) { first = n; break; }
-    // 곡이 둘 이상이면 곡 목록(선택 상자)과 이전·다음 버튼을 보여 줘요. 준비 중인 곡은 이름에 표시
-    var sel = $('pl-tracks'); sel.innerHTML = list.map(function (t, k) { return '<option value="' + k + '">' + esc((t.title || '테마곡') + ((safeUrl(t.url) || ytIdOf(t.yt)) ? '' : ' (준비 중)')) + '</option>'; }).join('');
-    sel.hidden = list.length < 2; document.body.classList.toggle('pl-multi', list.length > 1);
+    playerTracks(list);
     selectTrack(first, false);   // 상세에 들어왔다고 저절로 재생하지 않아요 — 재생 버튼을 눌러야 시작
   }
   function curChar() { return charIdFromHash(location.hash); }

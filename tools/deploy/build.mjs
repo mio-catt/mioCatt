@@ -31,7 +31,7 @@ const single = parts.join('');
 const siteHead = manifest.siteHead ? readFileSync(resolve(webDir, manifest.siteHead), 'utf8') : '';
 if (siteHead && single.split('<head>\n').length !== 2) throw new Error('siteHead 를 넣을 <head> 줄을 하나만 찾아야 해요.');
 // Pages는 큰 스타일 조각(캘린더·자료실)을 같은 순서로 별도 로드하고 단일 파일 미리보기는 그대로 내장합니다.
-const splitCss = ['src/features/calendar/calendar.css', 'src/shared/styles/archive.css'].map(part => {
+const splitCss = ['src/features/calendar/calendar.css', 'src/features/media/playlist.css', 'src/shared/styles/archive.css'].map(part => {
   const css = parts[manifest.parts.indexOf(part)], name = part.split('/').pop();
   if (!css || single.split(css).length !== 2) throw new Error(name + ' 스타일 조각을 확인해 주세요.');
   return { name, css, path: join(dirname(join(root, manifest.output)), name), version: createHash('sha256').update(css).digest('hex').slice(0, 12) };

@@ -1,0 +1,42 @@
+/* ===== Playlist(유틸리티): 기본 배치만 잡아 둔 모양. 색은 사이트 공용 변수를 써서 다크·라이트를 같이 따라가요 ===== */
+.pls-tools { display: grid; gap: 10px; margin: 0 0 14px; }
+.pls-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 0 0 14px; }
+.pls-sum { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.pls-acts { display: flex; align-items: center; gap: 8px; }
+.pls-acts button:disabled { opacity: .45; cursor: not-allowed; }
+.pls-note, .pls-links { margin: 0 0 14px; font-size: .84rem; line-height: 1.6; color: var(--muted); }
+.pls-links { margin: 18px 0 0; }
+.pls-list { display: grid; gap: 14px; }
+.pls-rel { display: grid; gap: 10px; margin: 0; padding: 14px; min-width: 0; }
+.pls-rh { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; align-items: center; gap: 14px; }
+.pls-cover { display: grid; place-items: center; width: 72px; height: 72px; border-radius: 10px; overflow: hidden; background: var(--surface2); color: var(--muted); }
+.pls-cover:empty::before { content: "♪"; font-size: 1.6rem; }
+.pls-cover img { width: 100%; height: 100%; object-fit: cover; }
+.pls-rt { min-width: 0; }
+.pls-rt h3 { margin: 0 0 3px; font-size: 1.06rem; line-height: 1.35; overflow-wrap: anywhere; }
+.pls-rt h3 small { font-size: .82rem; font-weight: 600; color: var(--muted); }
+.pls-meta { margin: 0; font-size: .82rem; line-height: 1.6; color: var(--muted); }
+.pls-meta i { font-style: normal; } .pls-meta a { color: inherit; font-weight: 700; }
+.pls-kind { font-weight: 700; }
+.pls-tracks { list-style: none; margin: 0; padding: 0; }
+.pls-tr { display: flex; align-items: center; gap: 4px; min-width: 0; border-radius: 10px; }
+.pls-tr + .pls-tr { border-top: 1px solid var(--line); }
+.pls-play { flex: 1 1 auto; min-width: 0; min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 6px 8px; border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.pls-play.off { cursor: default; opacity: .55; }
+button.pls-play:hover, a.pls-play:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
+.pls-n { flex: none; width: 1.6em; text-align: center; font-size: .84rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pls-ic { flex: none; display: grid; place-items: center; width: 22px; height: 22px; } .pls-play.off .pls-ic { visibility: hidden; }
+.pls-ic .i-pause, .pls-tr.playing .pls-ic .i-play { display: none; } .pls-tr.playing .pls-ic .i-pause { display: block; }
+.pls-t { min-width: 0; display: grid; } .pls-t b, .pls-t small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pls-t b { font-size: .94rem; } .pls-t small { font-size: .78rem; color: var(--muted); }
+.pls-tr.on { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+.pls-len { flex: none; font-size: .82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pls-sub, .pls-like { flex: none; min-width: 40px; min-height: 40px; padding: 0 6px; border: 0; border-radius: 10px; background: none; color: var(--muted); font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; display: grid; place-items: center; }
+.pls-like[aria-pressed="true"] { color: var(--accent2); } .pls-like[aria-pressed="true"] svg { fill: currentColor; }
+@media (max-width: 480px) { .pls-rh { grid-template-columns: 56px minmax(0, 1fr) auto; gap: 10px; } .pls-cover { width: 56px; height: 56px; } .pls-rel { padding: 12px 8px; } .pls-n { display: none; } }
+/* 노래 목록을 틀 때의 하단 플레이어: 재생 위치 · 시간 · 한 곡 반복 · 무작위를 함께 보여 줘요 */
+body.pl-song .player .pl-seek { display: block; top: 0; height: 10px; }
+body.pl-song .player #pl-loop, body.pl-song .player #pl-shuf { display: grid; }
+@media (min-width: 701px) { body.pl-song .player .pl-time { display: inline; } body.pl-song .player .pl-cover:not([hidden]) { display: block; width: 36px; height: 36px; } }
+@media (max-width: 700px) { body.pl-song .player .pl-tracks, body.pl-song .player .pl-vol, body.pl-song .player #pl-mute { display: none; }
+  body.pl-song .player:is(.ask, .failed) .pl-info b { display: none; } body.pl-song .player:is(.ask, .failed) .pl-info { max-width: 52vw; } body.pl-song .player:is(.ask, .failed) .pl-info span { display: block; white-space: normal; line-height: 1.3; } }
