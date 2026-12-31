@@ -8743,7 +8743,8 @@ window.NTE_SONGS = [
  '호토리':[185,136,1.14], '치즈':[151,141,1.05], '나나리':[161,150,1.04]
 };
   function plsCover(r) {
-    if (typeof isStaticMode !== 'undefined' && isStaticMode && Object.prototype.hasOwnProperty.call(PLS_INTRO,r.id))
+    // 앨범 표지 파일은 사이트·아티팩트가 같은 이름으로 읽어요(아티팩트에는 dist/artifact-data/assets/playlist 를 같이 올려요). 표지가 없는 새 발매만 유튜브 그림을 써요
+    if (Object.prototype.hasOwnProperty.call(PLS_INTRO,r.id))
       return 'assets/playlist/NTE_img_AlbumCover_' + r.id + '.jpg';
     var t = r.tr.find(function(x){return x.y || x.mv;});
     return t ? 'https://i.ytimg.com/vi/' + (t.y || t.mv) + '/hqdefault.jpg' : '';
@@ -8772,7 +8773,7 @@ window.NTE_SONGS = [
     var label = ({'letters-to-me':'캐릭터 PV','beast':'관련 애니메이션','god-knows':'특별 애니메이션','play-on':'스튜디오 라이브','champion':'게임 플레이 프리뷰'})[r.id] || '뮤직비디오';
     return '<section class="releaseVideo"><h3>'+label+'</h3>' + clips.map(function(pair){
       var id=pair[0], text=esc(pair[1]), channel=id==='Slk45QZsn0M'?'@NevernesstoEvernessJP':'@NTE_KO';
-      var frame='<span class="clipFrame"><img loading="lazy" alt="" referrerpolicy="no-referrer" src="https://i.ytimg.com/vi/'+id+'/hqdefault.jpg"><i>'+PLS_IC.play+'</i></span>';
+      var frame='<span class="clipFrame"><img loading="lazy" alt="" referrerpolicy="no-referrer" src="'+esc(PLS_PLAY?'https://i.ytimg.com/vi/'+id+'/hqdefault.jpg':plsCover(r))+'"><i>'+PLS_IC.play+'</i></span>';
       var url=ytUrl(id), link=' href="'+url+'" target="_blank" rel="noopener noreferrer"';
       return '<a class="clipLink"'+link+' aria-label="'+text+' YouTube에서 보기">'+frame+'<span class="clipCaption"><b>'+text+'</b>↗</span><small>YouTube · '+channel+'</small></a>';
     }).join('')+'</section>';

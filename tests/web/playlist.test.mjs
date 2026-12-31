@@ -1,7 +1,7 @@
 // Playlist(features/media/playlist.js + content/media/songs.js) 시험 — 화면 없이 자료·검색·재생 순서만 실행해요.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import vm from 'node:vm';
 
 const rd = f => readFileSync(new URL('../../' + f, import.meta.url), 'utf8');
@@ -104,4 +104,15 @@ test('앨범 소개는 공식 영상 또는 음원 설명으로 연결하고 원
     assert.doesNotMatch(section.split('<p>')[1], /https?:|지금 바로 다운로드|Provided to YouTube/);
   }
   assert.equal(c.PLS_INTRO['halfway-to-somewhere'].split('\n').length, 3);
+});
+
+test('앨범 표지: 사이트와 아티팩트가 같은 파일을 쓰고, 아티팩트에는 막혀 있는 유튜브 그림이 들어가지 않는다', () => {
+  const files = new Set(readdirSync(new URL('../../character-site/assets/playlist/', import.meta.url)));
+  for (const c of [load(), load(true)]) for (const r of c.plsReleases(c.window.NTE_SONGS, CHARS)) {
+    const src = c.plsCover(r);
+    assert.equal(src, 'assets/playlist/NTE_img_AlbumCover_' + r.id + '.jpg'); assert.ok(files.has(src.split('/').pop()), r.id + ' 표지 파일');
+  }
+  const a = load(true);
+  for (const r of a.plsReleases(a.window.NTE_SONGS, CHARS)) assert.ok(!a.plsRelHtml(r, []).includes('i.ytimg.com'), r.id);
+  assert.match(load().plsCover({ id: 'x-new', tr: [{ y: 'AAAAAAAAAA1' }] }), /i\.ytimg\.com\/vi\/AAAAAAAAAA1/, '표지가 없는 새 발매');
 });

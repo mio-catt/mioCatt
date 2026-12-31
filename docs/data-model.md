@@ -277,6 +277,7 @@
 | `CalendarArt` | 캘린더 그림(`BN_CAL`: 상세 창, `BN_CALH`: 캐릭터 카드의 얼굴 확대). 배너 전용 그림이 없는 일정은 홈 배너도 이 그림을 써요(`bnEvArt`, 초점은 `BN_EVP`) (`assets/inline/`, 아티팩트는 같은 이름으로 `data/cal/`) | `픽업-<캐릭터>` · `얼굴-<캐릭터>` · `아크-<특간 이름>` · `이벤트-<일정 이름>`. 일정 이름에서 「블라인드 박스 〈 〉」와 끝의 괄호는 빼고, 버전마다 그림이 다르면 끝에 `-1-6` 처럼 버전을 붙여요(시험의 `calFileName` 이 정답) |
 | `Awaken` (영상) | 6돌 각성 영상(`awakenAnim`, `assets/awakening/`) | `NTE_video_Awaken_<캐릭터>.webm` (감정사는 `-남`·`-여`) |
 | `Character` · `CharacterThumb` · `CharacterFace` 의 `-preview` | 공식 그림이 나오기 전에만 쓰는 임시 일러스트(`PREVIEW_ART`). 공식 그림이 데이터에 들어오면 저절로 빠져요. 아티팩트에는 에셋이 아니라 같은 이름의 파일(`assets/…`, `dist/artifact-data/assets/`)로 올려요 | `<영문 이름>-preview` |
+| `AlbumCover_<발매 id>` (`assets/playlist/`) | Playlist 의 앨범 표지. 발매 id 는 `content/media/songs.js` 의 `id` 와 같아요. 아티팩트에도 같은 이름의 파일로 올려요(`dist/artifact-data/assets/playlist` → `assets/playlist/…`) |
 | `UpdateArt` · `NoticeArt` | 업데이트 버전 맨 위 그림 · 공지 분류별 배너 (`assets/inline/`) | `<버전 1-6>` · `<패치-노트>` |
 | `MaintArt` | 「점검 중」 화면의 마스코트(투명 배경 스티커 모양) (`assets/inline/`) | `<마스코트>` |
 | `SkinPrice` · `Dice` · `Avatar` | 스킨 가격 아이콘 · 주사위 · 공식 계정 프로필 (`assets/inline/`) | `<이름>` |
