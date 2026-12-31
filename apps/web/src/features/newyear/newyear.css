@@ -1,0 +1,23 @@
+/* ===== 신년 카운트다운(홈): newyear.js 가 때가 되면 보여 줘요 ===== */
+.ny { position: relative; overflow: hidden; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin: 0 0 20px; padding: 14px 22px; border-radius: 12px;
+  background: linear-gradient(110deg, #15151a 55%, #3a1530); color: #fff; box-shadow: 0 4px 0 #07080b; border: 1px solid #ffffff1f; }
+.ny[hidden] { display: none; }
+.ny-t { display: grid; gap: 5px; justify-items: start; min-width: 0; }
+.ny-t b { font-size: 1.3rem; line-height: 1.3; font-weight: 900; letter-spacing: -.03em; word-break: keep-all; }
+.ny-en { padding: 2px 8px; background: #ff508b; color: #15151a; font: 900 11px/1.4 "Courier New", monospace; letter-spacing: .09em; transform: skewX(-8deg); }
+.ny-n { display: flex; gap: 8px; }
+.ny-c { display: grid; justify-items: center; gap: 2px; min-width: 58px; padding: 6px 8px; border-radius: 8px; background: #ffffff14; }
+.ny-c b { font-size: 1.7rem; line-height: 1.1; font-weight: 900; color: #0ee4ea; font-variant-numeric: tabular-nums; }
+.ny-c small { font-size: .74rem; font-weight: 700; color: #c9cfe0; }
+.ny.hi { justify-content: center; text-align: center; background: linear-gradient(110deg, #3a1530, #15151a 50%, #0b3a40); }
+.ny.hi .ny-t { justify-items: center; position: relative; }
+/* 새해 인사 때 내리는 색종이 */
+.ny-cf { position: absolute; inset: 0; pointer-events: none; }
+.ny-cf i { position: absolute; top: -12px; left: var(--x); width: 6px; height: 10px; background: #0ee4ea; opacity: .85; animation: nyfall 2.6s linear var(--d) infinite; }
+.ny-cf i:nth-child(3n) { background: #ff508b; } .ny-cf i:nth-child(3n+1) { background: #ffd84d; }
+@keyframes nyfall { to { transform: translateY(170px) rotate(420deg); opacity: .2; } }
+@media (prefers-reduced-motion: reduce) { .ny-cf { display: none; } }
+/* 첫 화면(방문하기)에서는 작게 */
+.home > .ny { margin: 0; padding: 12px 18px; flex-direction: column; justify-content: center; gap: 10px; max-width: 100%; background: rgba(12, 13, 20, .84); }
+.home > .ny .ny-t { justify-items: center; }
+@media (max-width: 560px) { .ny { padding: 14px; justify-content: center; } .ny:not(.hi) .ny-t { justify-items: center; } .ny-t b { font-size: 1.12rem; } .ny-c { min-width: 54px; } .ny-c b { font-size: 1.45rem; } }
