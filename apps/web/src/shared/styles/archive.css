@@ -172,13 +172,13 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
  --arc-soft:#a8b6d1;--arc-ink:#eff3ff;--arc-focus:#82e3ea;--arc-hot:#ff5c92;
 }
 :root:not([data-theme=dark]) {
- --light-page:#f6f8f8; --light-card:#fff; --light-tile:#f1f5f5; --light-line:#d9e3e6;
- --light-text:#182037; --light-soft:#586470; --light-green:#437b69; --light-mint:#e3f4ef;
- --light-field:#97bdb2; --light-active:#356b59; --light-hover:#eaf2ef;
+ --light-page:#f2f4f3; --light-card:#fafbf9; --light-tile:#edf1ef; --light-line:#d8dfdc;
+ --light-text:#262e3b; --light-soft:#596362; --light-green:#4e7669; --light-mint:#e2eee9;
+ --light-field:#a0b7af; --light-active:#41695c; --light-hover:#e8efec;
 }
 :root:not([data-theme=dark]) :is(#site-main,#site-footer,#feedback-sheet,#vmodal,#sk-tip,#sc-dialog) {
  --arc-panel:var(--light-card);--arc-deep:var(--light-page);--arc-raised:var(--light-tile);--arc-stroke:var(--light-line);
- --arc-soft:var(--light-soft);--arc-ink:var(--light-text);--arc-focus:var(--light-green);--arc-hot:#ac2858;--arc-on:#fff;
+ --arc-soft:var(--light-soft);--arc-ink:var(--light-text);--arc-focus:var(--light-green);--arc-hot:#994260;--arc-on:#fff;
  --arc-selected:var(--light-mint);--arc-active:var(--light-active);--arc-field:var(--light-field);
  --arc-shadow:0 3px 12px #18203708; color-scheme:light;
 }
@@ -432,7 +432,7 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
   background:var(--light-page);
 }
 :root:not([data-theme=dark]) body:has(#site-main :is(.archive, #detail-view, #list-view):not([hidden]))::before {
-  background: linear-gradient(115deg,#6974a315,transparent 50%,#276d8011);
+  background: linear-gradient(115deg,#79849612,transparent 50%,#537b7210);
 }
 :root:not([data-theme=dark]) #site-main .archive {
   color-scheme: light;
@@ -574,7 +574,7 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
   background:radial-gradient(ellipse at 110% 115%,var(--arc-selected),transparent 60%),var(--arc-panel)
 }
 :root[data-theme=light] #site-main .ph-card::after {
-  background-image:radial-gradient(circle,#437b6930 1px,transparent 1.4px)
+  background-image:radial-gradient(circle,#4e76692a 1px,transparent 1.4px)
 }
 :root[data-theme=light] :is(#site-main .arc-head h2,#vmodal #vm-title,#detail-view .b-right .media>h3,#detail-view .voice h3)::before {
   background-image:repeating-linear-gradient(90deg,var(--arc-focus) 0 5px,transparent 5px 9px)
@@ -606,8 +606,10 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
 :root[data-theme=light] #list-view .pu-list .pu-row:first-child {border-color:var(--arc-stroke)}
 :root[data-theme=light] #list-view #feedback-open {background:#fff1f5;border-color:#edcad7}
 :root[data-theme=light] #site-main :is(.mini .art,#infobox .art) {
-  background:repeating-linear-gradient(135deg,#f2f6f6 0 18px,#e9f0f0 18px 36px)
+  background:repeating-linear-gradient(135deg,var(--light-page) 0 18px,var(--light-hover) 18px 36px)
 }
+:root[data-theme=light] #list-view .mini .art img {filter:saturate(.78)}
+:root[data-theme=light] #list-view .mini .new-tag {background:#ebbbcb;color:#502d39}
 
 /* 상세 페이지와 단계 선택 */
 :root[data-theme=light] #detail-view :is(.b-jump,.b-choose select,.b-choose button,.b-link,#cm-jump,.b-right .media>h3,#infobox .voice h3) {
@@ -641,7 +643,7 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
   background:repeating-linear-gradient(90deg,var(--arc-focus) 0 4px,transparent 4px 7px)
 }
 :root[data-theme=light] #list-view .ny {
-  background:linear-gradient(110deg,var(--arc-selected),white 54%,var(--arc-selected));
+  background:linear-gradient(110deg,var(--arc-selected),var(--arc-panel) 54%,var(--arc-selected));
   color:var(--arc-ink);border-color:var(--arc-stroke);box-shadow:var(--arc-shadow)
 }
 :root[data-theme=light] #list-view .ny-en {background:var(--arc-focus);color:white}
