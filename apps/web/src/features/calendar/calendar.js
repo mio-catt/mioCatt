@@ -46,6 +46,10 @@
     if (!/^(\/_blob\/|assets\/|data:image\/)/.test(src || '')) return '';
     return (thumb ? faceThumb(src) : cardThumb(x.ch, src)) || src;
   }
+  function calAvatar(x, src) {
+    var portrait = x.who && !x.arc && typeof avatarImg === 'function' && avatarImg(x.ch);
+    return portrait || (src ? '<img loading="lazy" alt="" src="' + esc(src) + '"' + calPos(x) + '>' : x.ch ? iconSvg(x.ch.element) : '◇');
+  }
   function calPos(x) {
     var p = BN_CALP[calArtKey(x)]; if (p == null) return '';
     var zoom = Array.isArray(p) ? ';transform:scale(' + p[1] + ');transform-origin:' + p[2] + '% ' + p[3] + '%' : '';
@@ -60,7 +64,7 @@
   }
   function calSpan(x) { return calLabel(x.s) + (x.e === x.s ? '' : ' – ' + calLabel(x.e)); }
   function calEntry(x, key, future) {
-    var art = calArt(x, true), img = art ? '<img loading="lazy" alt="" src="' + esc(art) + '"' + calPos(x) + '>' : x.ch ? iconSvg(x.ch.element) : '◇';
+    var img = calAvatar(x, calArt(x, true));
     var days = Math.max(1, calDay(x.e) - calDay(x.s));
     var pct = Math.min(100, (calDay(key) - calDay(x.s) + 1) / days * 100);
     return '<button type="button" class="sc-entry" data-cevent="' + x.id + '" data-t="' + x.t + '">' +
@@ -240,7 +244,7 @@
       var info = esc(name + '　' + calSpan(x) + (x.note ? ' · ' + x.note : ''));
       var props = ' type="button" data-cevent="' + x.id + '" title="' + info + '" aria-label="' + info + '"';
       html += '<div class="sc-line" data-t="' + x.t + '"><button class="sc-pin"' + props + '>' +
-        '<span class="sc-ava' + (x.who && !x.arc ? ' sc-face' : '') + '">' + (src ? '<img src="' + esc(src) + '" alt=""' + calPos(x) + '>' : x.ch ? iconSvg(x.ch.element) : '◇') +
+        '<span class="sc-ava' + (x.who && !x.arc ? ' sc-face' : '') + '">' + calAvatar(x, src) +
         '</span><span>' + esc(name) + (x.note ? '<small>' + esc(x.note) + '</small>' : '') + '</span></button>' +
         '<div class="sc-track">' + shade + '<button' + props + ' class="sc-bar' + (a < first ? ' sc-left' : '') + (b > end ? ' sc-right' : '') +
         (b <= calDay(today) ? ' sc-past' : '') + '" style="grid-column:' + col + ' / span ' + len + '">' +

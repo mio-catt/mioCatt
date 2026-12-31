@@ -76,3 +76,18 @@ test('플레이어: 반복 버튼의 처음 표시가 실제 설정과 맞고, �
   assert.match(player, /\n  \$\('pl-loop'\)\.setAttribute\('aria-pressed', loopOn/);
   assert.match(player, /if \(queueOn\) \{\s*if \(ytState === 1 \|\| ytState === 3 \|\| rtInner\(location\.hash\) === 'playlist'\) return;/);
 });
+
+test('오늘의 추천은 같은 날에는 일정하고, 서로 다른 앨범에서 반주가 아닌 곡을 5곡 뽑는다', () => {
+  const c = load(), all = c.plsReleases(c.window.NTE_SONGS, CHARS);
+  const keys = d => plain(c.plsPicks(all, d).map(p => p.t.key));
+  assert.deepEqual(keys(20800), keys(20800));
+  assert.notDeepEqual(keys(20800), keys(20801));
+  for (let d = 20800; d < 20831; d++) {
+    const picks = c.plsPicks(all, d);
+    assert.equal(picks.length, 5);
+    assert.equal(new Set(picks.map(p => p.r.id)).size, 5);
+    for (const p of picks) assert.ok(!p.t.inst && (p.t.y || p.t.mv));
+  }
+  assert.equal(c.plsPicks([], 1).length, 0);
+  assert.equal(c.plsPicks(all.slice(0, 1), 1).length, 1);
+});

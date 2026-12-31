@@ -35,6 +35,48 @@
     var id = typeof assetId === 'function' ? assetId(src) : '';
     return id && typeof FACE_TH !== 'undefined' && Object.prototype.hasOwnProperty.call(FACE_TH, id) ? assetUrl(FACE_TH[id]) : '';
   }
+  // 원형 아이콘 전용. 가로 180 기준 얼굴 중심 x, y, 우미츠키와 맞춘 배율.
+  var AVATAR_FIT = {
+    'Exe': [70, 80, 1.28],
+    '네모': [89, 54, 1.39],
+    '도요': [96, 75, 1.29],
+    '감정사': [45, 75, 1.37],
+    '구원': [113, 77, 1.25],
+    '나나리': [97, 95, 1.29],
+    '니샤': [103, 95, 1.19],
+    '다포딜': [105, 80, 1.54],
+    '라크리모사': [78, 80, 1.14],
+    '레이븐': [80, 80, 1.22],
+    '링코': [55, 84, 1.17],
+    '민트': [90, 70, 1.4],
+    '백장': [100, 73, 1.36],
+    '사키리': [95, 83, 1.18],
+    '스키아': [96, 69, 1.21],
+    '신쿠': [82, 73, 1.29],
+    '아들러': [98, 77, 1.11],
+    '아카네 린': [80, 82, 1.26],
+    '앨리': [86, 95, 1.25],
+    '에드가': [87, 87, 1.31],
+    '엘림': [91, 89, 1.21],
+    '우미츠키': [91, 89, 1.24],
+    '일로이': [88, 79, 1.31],
+    '잔홍': [84, 79, 1.15],
+    '치즈': [90, 90, 1.29],
+    '카오스': [89, 84, 1.08],
+    '파디아': [83, 65, 1.26],
+    '하니엘': [80, 86, 1.22],
+    '하토르': [101, 76, 1.3],
+    '호토리': [112, 87, 1.4]
+  };
+  function avatarImg(c) {
+    var name = c && c.name, src = c && (c.listImage || c.image);
+    if (!src || !Object.prototype.hasOwnProperty.call(AVATAR_FIT, name)) return '';
+    // 144px 얼굴 그림은 링코의 왼쪽이 잘려 있어 여백이 있는 3:4 카드 그림을 사용해요.
+    var thumb = cardThumb(c, src), fit = AVATAR_FIT[name];
+    if (!thumb) return '';
+    var style = '--ax:' + (-fit[0] / 1.8).toFixed(2) + '%;--ay:' + (-fit[1] / 1.8).toFixed(2) + '%;--az:' + fit[2];
+    return '<img class="nte-avatar" data-portrait="' + esc(name) + '" style="' + style + '" src="' + esc(thumb) + '" alt="" loading="lazy" decoding="async" draggable="false">';
+  }
   //   상세: 자르지 않고 가로 1152px 로 줄인 그림(DETAIL_TH). 상세 확대(zoom)가 1 보다 크면 해상도가 모자라니 원본을 써요
   function detailThumb(c, src) {
     var id = typeof assetId === 'function' ? assetId(src) : '';

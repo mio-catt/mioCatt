@@ -122,3 +122,16 @@ test('CSS: 작은 그림은 확대를 끄고(.art.th · .pt-av.th), 원래 규�
   assert.match(cards, /\.mini \.art img \{[^}]*transform: scale\(var\(--cz, 2\.2\)\)/); assert.match(cards, /\.mini \.art\.th img \{[^}]*transform: none/);
   assert.match(party, /\.pt-av img \{[^}]*transform: scale\(2\.4\)[^}]*transform-origin: 50% 13%/); assert.match(party, /\.pt-av\.th img \{[^}]*transform: none/);
 });
+
+test('원형 아이콘은 캐릭터별로 지정한 얼굴 위치와 배율을 사용한다', () => {
+  const ctx = load(true);
+  for (const name of Object.keys(ctx.AVATAR_FIT)) {
+    const c = { ...Object.values(DATA).find(x => x.name === name), name };
+    ctx.applyPreviewArt(c);
+    const html = ctx.avatarImg(c);
+    assert.match(html, /nte-avatar/, name);
+    assert.match(html, /--ax:.*--ay:.*--az:/, name);
+    assert.doesNotMatch(html, /NaN|Infinity/, name);
+  }
+  assert.equal(ctx.avatarImg({ name: '미등록' }), '');
+});

@@ -34,3 +34,11 @@
 .ph { display: inline-block; height: 10px; width: 70%; background: #dfe3e8; border-radius: 3px; }
 .empty { grid-column: 1 / -1; color: var(--muted); padding: 32px 0; text-align: center; margin: 0; }
 
+
+/* 공통 원형 캐릭터 아이콘 */
+.pt-av img.nte-avatar, .pu-art img.nte-avatar, .sc-ava img.nte-avatar, .pls-face img.nte-avatar {
+  display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0;
+  transform-origin: 0 0; transform: translate(50%,50%) scale(var(--az)) translate(var(--ax),var(--ay));
+}
+.nte-avatar[data-portrait="감정사"] { mask-image:linear-gradient(90deg,#000 48%,transparent 56%); }
+.nte-avatar[data-portrait="링코"] { mask-image:linear-gradient(90deg,transparent,#000 11%); }
