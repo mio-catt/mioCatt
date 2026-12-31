@@ -10,7 +10,7 @@ const YT = /function ytIdOf\(v\) \{.*\}/.exec(player)[0];
 function load(claude) {
   const mem = {}, c = { window: claude ? { claude: { use() {} } } : {}, store: [], load_: k => mem[k] ?? null, store_: (k, v) => { mem[k] = v; },
     esc: s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => '&#' + ch.charCodeAt(0) + ';'), fmt: s => Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'),
-    charHash: x => '#' + x.name, ytUrl: id => 'https://www.youtube.com/watch?v=' + id };
+    avatarImg: () => '', charHash: x => '#' + x.name, ytUrl: id => 'https://www.youtube.com/watch?v=' + id };
   vm.createContext(c); vm.runInContext(YT + '\n' + rd('content/media/songs.js') + '\n' + rd('apps/web/src/features/media/playlist.js'), c);
   return c;
 }
@@ -90,4 +90,18 @@ test('오늘의 추천은 같은 날에는 일정하고, 서로 다른 앨범에
   }
   assert.equal(c.plsPicks([], 1).length, 0);
   assert.equal(c.plsPicks(all.slice(0, 1), 1).length, 1);
+});
+
+test('앨범 소개는 공식 영상 또는 음원 설명으로 연결하고 원문 줄바꿈을 유지한다', () => {
+  const c = load();
+  for (const r of c.plsReleases(c.window.NTE_SONGS, CHARS)) {
+    const html = c.plsRelHtml(r, []);
+    const section = html.match(/<section class="releaseAbout">(.+?)<\/section>/s)?.[1];
+    if (!c.PLS_INTRO[r.id]) { assert.equal(section, undefined); continue; }
+    const source = c.plsClipList(r)[0]?.[0] || r.tr[0].y;
+    assert.ok(section.includes('href="' + c.ytUrl(source) + '"'), r.id);
+    assert.ok(section.includes('<p>' + c.esc(c.PLS_INTRO[r.id]) + '</p>'), r.id);
+    assert.doesNotMatch(section.split('<p>')[1], /https?:|지금 바로 다운로드|Provided to YouTube/);
+  }
+  assert.equal(c.PLS_INTRO['halfway-to-somewhere'].split('\n').length, 3);
 });

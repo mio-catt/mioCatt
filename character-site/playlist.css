@@ -230,7 +230,9 @@ body.pl-song .player #pl-loop, body.pl-song .player #pl-shuf { display: grid; }
 #pls-box .releaseGrid h3{display:flex;gap:9px;align-items:center;margin:0 0 13px;font-size:21px;letter-spacing:-.05em;font-weight:850}
 #pls-box .releaseGrid h3 small{color:var(--c);font-size:15px;font-variant-numeric:tabular-nums}
 #pls-box .releaseAbout{margin-top:26px}
-#pls-box .releaseAbout p{color:var(--soft);font-size:15px;line-height:1.85;text-wrap:pretty;word-break:keep-all;margin:0;overflow-wrap:anywhere}
+#pls-box .releaseAbout h3 a{margin-left:auto;color:var(--soft);font-size:12px;font-weight:650;letter-spacing:0;text-decoration:none;padding:5px 0}
+#pls-box .releaseAbout h3 a:is(:hover,:focus-visible){color:var(--c);text-decoration:underline;text-underline-offset:3px}
+#pls-box .releaseAbout p{white-space:pre-line;color:var(--soft);font-size:15px;line-height:1.85;text-wrap:pretty;word-break:keep-all;margin:0;overflow-wrap:anywhere}
 #pls-box .clipLink{display:block;text-decoration:none;color:var(--ink);margin-bottom:18px}
 #pls-box .clipFrame{display:grid;place-items:center;position:relative;overflow:hidden;border-radius:13px;aspect-ratio:16/9;background:#0d0d1c}
 #pls-box .clipFrame img{width:100%;height:100%;object-fit:cover;position:absolute}

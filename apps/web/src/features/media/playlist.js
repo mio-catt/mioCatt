@@ -83,28 +83,29 @@
       (id ? '<button type="button" class="pls-like" data-pls="fav" data-v="' + esc(t.key) + '" aria-pressed="' + on + '" aria-label="' + nm + ' 좋아요">' + PLS_IC.like + '</button>' : '') + '</li>';
   }
   // 앨범별 소개 · 커버 · 공식 영상 (수록곡과 유튜브 ID는 content/media/songs.js 기준)
+  // 공식 영상 설명 발췌. 소개가 없는 음원은 유튜브에 표기된 크레딧을 사용해요.
   var PLS_INTRO = {
-   'halfway-to-somewhere':'니샤가 당신의 퍼즐을 완성할 마지막 조각이라면, 아직 비어 있는 자리는 어떤 모양일까요? Shymie의 목소리로 니샤의 이야기를 듣고, 반주 버전에서 그 목소리가 머물던 자리를 따라가 보세요.',
-   'blue-light':'Exe의 이야기를 담은 「Blue Light」. B SHARK가 참여한 보컬 트랙과 같은 길이의 반주 트랙을 한 장에 담았습니다.',
-   'here-we-are-again':'엘림에게서 오랜만에 걸려 온 전화처럼, 다시 만나는 순간을 떠올리게 하는 EP입니다. CielA가 부른 타이틀곡에 이어 반주 버전이 흐릅니다.',
-   'morning-star-and-the-sea':'아카네 린의 무대에 오르는 곡 「샛별과 바다」입니다. 하세가와 이쿠미의 보컬로 만나는 타이틀곡과 반주 버전을 수록했습니다.',
-   'letters-to-me':'아카네 린의 캐릭터 영상에서 만난 「Letters to me」를 한 곡으로 들어보세요. 같은 날 공개된 「샛별과 바다」와 함께 들으면 두 곡에서 하세가와 이쿠미의 목소리가 어떻게 달라지는지 비교해 볼 수 있습니다.',
-   'god-knows':'이환 버전으로 다시 만나는 「God knows…」. 앨범 아래에서 공식 특별 애니메이션으로 이어집니다.',
-   'timetrial':'레이븐을 위한 EP 「Timetrial」입니다. DUJU가 보컬에 참여한 원곡과 목소리를 덜어낸 반주 버전, 두 트랙으로 구성했습니다.',
-   'frequency-finder':'세상 만물의 전파를 듣는 링코. 그 수많은 신호 중 하나에 주파수를 맞추듯 Chae-rim이 부른 「Frequency☆Finder」를 만나보세요.',
-   'seven-shades-of-red':'「붉은 접시꽃」 잔홍을 그린 캐릭터 EP입니다. sakakosmos의 목소리로 일곱 빛깔의 붉은색을 노래합니다.',
-   'lullaby':'처음 만나도 오래 알고 지낸 듯 편안한 일로이의 이야기입니다. Mood & Feel이 들려주는 자장가와 반주 버전을 담았습니다.',
-   'whatever-it-says':'말보다 행동이 앞서는 신쿠에게도 노래로 전할 이야기가 있습니다. Guriri의 보컬로 들려주는 신쿠의 EP로, 「BEAST!」와는 또 다른 신쿠를 만날 수 있습니다.',
-   'beast':'Mia Wang이 참여한 신쿠의 싱글입니다. 「Whatever It Says」보다 하루 먼저 발매된 곡으로, 아래에서 신쿠의 하루를 그린 애니메이션 「적룡의 휴일」도 만나볼 수 있습니다.',
-   'chains-of-the-dark':'E.T.D 6팀 대원 카오스를 위한 「Chains of the Dark」. Josh Paulino가 참여한 타이틀곡과 반주 버전을 수록했습니다.',
-   '100-crimson-solver':'라크리모사의 두 가지 얼굴을 두 목소리로 만납니다. Mood & Feel의 「100% Crimson Solver」와 Azuki Shu의 「Crimson Lullaby」에 이어 두 곡의 반주가 차례로 흐릅니다.',
-   'out-of-sync':'에이본의 점주 호토리를 그린 「어긋난 시간」입니다. 두 언어로 부른 곡을 연달아 들어보고, 마지막 트랙에서는 같은 선율을 반주로 감상할 수 있습니다.',
-   'fm88-6':'주파수를 FM 88.6에 맞춰보세요. 「The Song Of Nightingale」에서 「Chandelier」까지, 헤테로 시티의 밤을 배경으로 듣기 좋은 열한 곡이 이어집니다.',
-   'afterglow':'핑크퍼스 은행의 홀 매니저 치즈를 위한 EP. saewool이 부른 「Afterglow」와 그 여운을 이어 주는 반주를 함께 담았습니다.',
-   'play-on':'RAON, mill, Reol, R.E.D가 한국어, 영어, 일본어, 중국어로 부른 이환의 테마곡입니다. 각 언어에 따라 달라지는 보컬을 비교한 뒤 다섯 번째 트랙에서 반주를 만나보세요.',
-   'magical-lights':'콜린스 가문의 초대 가주 나나리를 소개하는 EP입니다. ELLY.K의 목소리로 빛나는 「Magical Lights」와 반주 버전을 한 장에 담았습니다.',
-   'champion':'이환 정식 출시 게임 플레이 프리뷰에서 만난 테마곡입니다. Shabel Tonya가 부른 「Champion!」을 영상과 함께 감상해 보세요.',
-   'round-and-round':'Shabel Tonya가 부른 이환의 테마곡입니다. 같은 보컬이 참여한 「Champion!」과 나란히 들어보세요.'
+    'halfway-to-somewhere': "하루가 저물어 가는 이 고요한 순간에도\n상처가 아직 아물지 않았어도\n여전히 네 목소리에 귀 기울일게",
+    'blue-light': "모든 게 선명하고, 모든 게 차가워\n오차 하나 없이 도시는 돌아가",
+    'here-we-are-again': "이리 와, 나와 함께 달리자\n햇살을 지나, 쏟아지는 빗속을 지나",
+    'morning-star-and-the-sea': "서로 길을 잃지 않도록 계속 노래할게",
+    'letters-to-me': "마음속에 담아뒀던 고마움도 말 못하고",
+    'god-knows': "「God Knows… (이환 Cover ver.)」 특별 애니메이션 정식 공개! 전설의 밴드(?)가 이어 갈 다음 이야기는?",
+    'timetrial': "난 여기 머물러 문을 닫아둘래\n새로운 퍼즐이 시작되면",
+    'frequency-finder': "이 넓은 세상에서 너의 전파를 찾아낼 거야",
+    'seven-shades-of-red': "내 눈 속 일곱 빛깔로 물든 붉은빛을 봐",
+    'lullaby': "두려워하지 말고 마음을 열어\n지금 내 세계로 널 초대할게",
+    'whatever-it-says': "그 비가 나를 뒤따라올 때, 나는 그 차가움을 떨쳐냈다.",
+    'beast': "「휴일에는 대체 뭘 해야 하지.」 나른한 적룡은 홀로 생각에 잠겼다.",
+    'chains-of-the-dark': "「내가 결국 악명을 뒤집어쓰고 죽을 거라고?」\n「좋아, 그럼 죽기 전에 악당 몇 놈쯤은 더 지옥으로 끌고 가주지!」",
+    '100-crimson-solver': "뛰고, 밟고, 튀어 올라!\n날개를 펴고, 저 하늘에 닿아봐!",
+    'out-of-sync': "시간은 비가 되어 귓가에 답을 속삭이고,\n이제 마주할 모든 찰나와 순간을 향해 떠날 시간입니다.",
+    'fm88-6': "Tonight's Special FM88.6\n℗ Hotta Studio",
+    'afterglow': "가느다란 빛줄기가 꿈속에 스며든다\n함께한 시간이 세상을 따스하게 물들인다",
+    'play-on': "다채롭게 이 하늘을 우리의 색으로 빈틈없이 물들이자",
+    'magical-lights': "내가 가는 길은 언제나 별빛처럼 눈부시지.\n위대한 초대 콜린스 —— 화려하게 등장!",
+    'champion': "헤테로는 네게 살아가는 법을 가르쳐주지 않아,\n단지 가능성을 보여줄 뿐이지.",
+    'round-and-round': "Round and Round (feat. Shabel Tonya) · NTE10AM\n℗ Hotta Studio"
   };
   var PLS_TONES = {"halfway-to-somewhere":224,"blue-light":206,"here-we-are-again":184,"morning-star-and-the-sea":30,"letters-to-me":340,"god-knows":330,"timetrial":223,"frequency-finder":322,"seven-shades-of-red":354,"lullaby":163,"whatever-it-says":359,"beast":320,"chains-of-the-dark":238,"100-crimson-solver":346,"out-of-sync":215,"fm88-6":240,"afterglow":331,"play-on":188,"magical-lights":349,"champion":358,"round-and-round":197};
   var PLS_FIT = {
@@ -133,10 +134,13 @@
   function plsCard(r) {
     return '<button class="pls-card" data-pls="album" data-k="'+esc(r.id)+'" data-v="'+esc(r.id)+'"><span>'+plsImage(r)+'</span><b>'+esc(r.ko || r.t)+'</b><small>'+esc(plsNames(r))+'</small></button>';
   }
-  function plsClips(r) {
+  function plsClipList(r) {
     var clips = r.tr.filter(function(t){return t.mv;}).map(function(t){return [t.mv, t.t];});
     if(r.id==='beast') clips=[['X-hhjWvGREY','신쿠 캐릭터 애니메이션 · 적룡의 휴일']];
     if(r.id==='god-knows') clips=[['elrNHEs1ulU',r.t]];
+    return clips;
+  }
+  function plsClips(r,clips) {
     if(!clips.length) return '';
     var label = ({'letters-to-me':'캐릭터 PV','beast':'관련 애니메이션','god-knows':'특별 애니메이션','play-on':'스튜디오 라이브','champion':'게임 플레이 프리뷰'})[r.id] || '뮤직비디오';
     return '<section class="releaseVideo"><h3>'+label+'</h3>' + clips.map(function(pair){
@@ -151,7 +155,12 @@
     var time=r.tr.every(function(t){return t.s;}) ? '<span>'+Math.floor(sec/60)+'분 '+sec%60+'초</span>' : '';
     var credit=Array.from(new Set(r.tr.map(function(t){return t.a;}).filter(Boolean))).join(', ');
     var people=r.kind==='ep' ? r.who.map(function(c){return '<a href="'+esc(charHash(c))+'">'+plsFace(c)+esc(c.name)+'</a>';}).join('') : '';
-    var clips=plsClips(r), intro=PLS_INTRO[r.id] || plsNames(r)+' · '+r.t;
+    var videos=plsClipList(r), clips=plsClips(r,videos);
+    var source=videos.length ? videos[0][0] : r.tr[0] && r.tr[0].y;
+    var intro=PLS_INTRO[r.id];
+    var about=intro && source ? '<section class="releaseAbout"><h3>앨범 소개'+
+      '<a href="'+esc(ytUrl(source))+'" target="_blank" rel="noopener noreferrer">YouTube 원문 ↗</a></h3>'+
+      '<p>'+esc(intro)+'</p></section>' : '';
     var actions=PLS_PLAY && plsQueue([r]).length ? '<div class="releaseActions"><button class="pls-relplay" data-pls="rel" data-v="'+esc(r.id)+'">'+PLS_IC.play+'전체 재생</button>'+plsChip('shuffle','1','셔플')+'</div>' : '';
     return '<article class="release pls-rel" data-k="'+esc(r.id)+'" style="--tint:'+(PLS_TONES[r.id]||216)+'">'+
       '<div class="releaseHero"><div class="recordCase"><div class="vinyl" aria-hidden="true">'+plsImage(r)+'</div><span class="cover">'+plsImage(r)+'</span></div>'+
@@ -160,7 +169,7 @@
       '<div class="credits"><strong>'+(people||'NTE10AM')+'</strong>'+(credit?'<span>'+esc(credit)+'</span>':'')+'</div>'+
       '<div class="releaseMeta">'+(r.d?'<time>'+esc(r.d.replace(/-/g,'.'))+' 발매</time>':'')+'<span>'+r.tr.length+'곡</span>'+time+'</div>'+actions+'</div></div>'+
       '<div class="releaseGrid '+(clips?'':'noMovie')+'"><div class="releaseLeft"><section><h3>수록곡 <small>'+String(r.tr.length).padStart(2,'0')+'</small></h3>'+plsRows([r],likes,true)+'</section>'+
-      '<section class="releaseAbout"><h3>앨범 소개</h3><p>'+esc(intro)+'</p></section></div>'+clips+'</div></article>';
+      about+'</div>'+clips+'</div></article>';
   }
   function plsRows(rels,likes,detail) {
     var n=0;
