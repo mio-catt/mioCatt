@@ -50,6 +50,13 @@ test('예전 주소(#캐릭터-목록)도 그대로 열리고, 안쪽 이름은 
   assert.equal(g.rtOuter(g.rtInner('#캐릭터-목록')), '#홈', '예전 주소로 들어와도 주소창은 새 이름으로');
 });
 
+test('궤도 너머 게시판: 예전 주소(#궤도너머-침묵의고리)와 그 글 주소도 그대로 열리고 새 주소로 바로잡힌다', () => {
+  const g = load();
+  assert.equal(g.rtInner('#궤도-너머'), 'karma'); assert.equal(g.rtInner('#궤도-너머-Ab_1'), 'karma-Ab_1');
+  assert.equal(g.rtInner('#궤도너머-침묵의고리'), 'karma'); assert.equal(g.rtInner('#궤도너머-침묵의고리-Ab_1'), 'karma-Ab_1', '예전에 나눈 글 주소');
+  assert.equal(g.rtOuter(g.rtInner('#' + encodeURIComponent('궤도너머-침묵의고리-7'))), '#궤도-너머-7');
+});
+
 test('안쪽 이름 주소를 한국어 주소로: 화면 주소가 아니면 빈 값', () => {
   const g = load();
   assert.equal(g.rtOuter('list'), '#홈');

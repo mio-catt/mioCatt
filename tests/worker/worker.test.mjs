@@ -266,7 +266,7 @@ test('BOARD_PATTERN 을 설정하면 play·pinkpus 도 허용 목록에 있어�
   assert.equal((await worker.fetch(req('GET', '/c/play2'), withUtil)).status, 404, '정규식 밖의 이름은 막힘');
 });
 
-test('wrangler.toml 의 BOARD_PATTERN 은 사이트가 쓰는 모든 게시판(캐릭터·파티 구성·연주·핑크퍼스·궤도 너머-침묵의 고리·과거의 잔상·나만의 조합)을 열고 그 밖은 막는다', async () => {
+test('wrangler.toml 의 BOARD_PATTERN 은 사이트가 쓰는 모든 게시판(캐릭터·파티 구성·연주·핑크퍼스·궤도 너머·과거의 잔상·나만의 조합)을 열고 그 밖은 막는다', async () => {
   const toml = readFileSync(new URL('../../apps/worker/wrangler.toml', import.meta.url), 'utf8');
   const line = toml.split('\n').find(l => /^BOARD_PATTERN\s*=/.test(l)); assert.ok(line, 'wrangler.toml 에 BOARD_PATTERN 이 켜져 있어야 함(주석 아님)');
   const pat = JSON.parse(/=\s*(".*?")\s*(#|$)/.exec(line)[1]); // TOML 기본 문자열 → 실제 정규식

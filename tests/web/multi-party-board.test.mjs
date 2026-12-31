@@ -1,4 +1,4 @@
-// 멀티 파티 게시판(features/parties/multi-board.js: 궤도 너머 - 침묵의 고리 · 과거의 잔상) 시험 — 화면 없이 해당 코드만 실행해요.
+// 멀티 파티 게시판(features/parties/multi-board.js: 궤도 너머 · 과거의 잔상) 시험 — 화면 없이 해당 코드만 실행해요.
 // 사용자 요청: 파티마다 기본 4명 자리로 시작하되, 빈 채로 둔 자리는 올릴 때 저절로 빠져 2명·3명·1명만 채워도 그만큼만 저장·표시되게.
 // 그리고 같은 캐릭터(기본·대체 모두 포함)는 한 글 안에서 최대 2개 파티까지만 쓸 수 있게.
 import test from 'node:test';
@@ -32,7 +32,7 @@ const parseTxt = (c, B, o) => c.bdParse(B, JSON.stringify(o));
 test('빈 글쓰기 폼: 파티마다 기본 4자리(파티 구성·핑크퍼스와 같음)', () => {
   const c = load();
   const karma = c.bdBlank(c.KARMA, null), illusion = c.bdBlank(c.ILLUSION, null);
-  assert.equal(karma.pr.length, 3, '침묵의 고리는 3파티'); assert.ok(karma.pr.every(p => p.length === 4), '파티마다 기본 4자리');
+  assert.equal(karma.pr.length, 3, '궤도 너머는 3파티'); assert.ok(karma.pr.every(p => p.length === 4), '파티마다 기본 4자리');
   assert.equal(illusion.pr.length, 5, '과거의 잔상은 5개 파티'); assert.ok(illusion.pr.every(p => p.length === 4));
   assert.match(c.ILLUSION.lead, /5개 파티가 차례로 출전하는 릴레이 전투/);
   assert.match(c.ILLUSION.form(illusion), /1차 출전.*2차 출전.*3차 출전.*4차 출전.*5차 출전/);

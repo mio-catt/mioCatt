@@ -1929,14 +1929,14 @@ header.site { border-bottom: 3px solid #0ee4ea; }
 @media (max-width: 600px) { .pt-og { grid-template-columns: repeat(auto-fill, minmax(135px, 1fr)); } .pt-tb2 .cm-refresh { margin-left: 0; } .pt-slots { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .pt-post.pt-hit { outline: 2px solid var(--accent); outline-offset: 2px; }
 .pt-post.pt-hit:focus { outline: 2px solid var(--accent); }
-/* ===== 파티 편성 들머리(파티 구성 · 궤도 너머 - 침묵의 고리 · 과거의 잔상) ===== */
+/* ===== 파티 편성 들머리(파티 구성 · 궤도 너머 · 과거의 잔상) ===== */
 .ph-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .ph-card { display: grid; gap: 6px; padding: 16px 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); text-decoration: none; min-width: 0; }
 .ph-card:hover { border-color: var(--accent); }
 .ph-card b { font-size: 1rem; overflow-wrap: anywhere; }
 .ph-card small { color: var(--muted); font-size: .82rem; line-height: 1.5; }
 @media (max-width: 600px) { .ph-row { gap: 8px; } .ph-card { padding: 12px 10px 14px; } .ph-card b { font-size: .88rem; } .ph-card small { font-size: .74rem; } }
-/* ===== 멀티 파티 게시판(침묵의 고리 · 과거의 잔상): 한 글에 여러 파티 ===== */
+/* ===== 멀티 파티 게시판(궤도 너머 · 과거의 잔상): 한 글에 여러 파티 ===== */
 .mp-party { border: 1px solid var(--accent); border-radius: 14px; padding: 10px 12px 12px; margin: 0 0 4px; display: grid; gap: 10px; min-width: 0; }
 .mp-party > legend { padding: 0 8px; font-weight: 800; color: var(--ink); font-size: .92rem; }
 .mp-pty { margin: 0 0 14px; } .mp-pty:last-child { margin-bottom: 0; }
@@ -3255,13 +3255,13 @@ dialog form>div{display:flex;gap:10px;justify-content:end}dialog button{padding:
     <p class="count">무엇을 보러 갈까요?</p>
     <div class="ph-row">
       <a class="ph-card" href="#파티-구성"><b>파티 구성</b><small>내 보유 캐릭터·돌파로 짤 수 있는 추천 조합을 모아 봐요</small></a>
-      <a class="ph-card" href="#궤도너머-침묵의고리"><b>궤도 너머 - 침묵의 고리</b><small>상행선·중행선·하행선 3파티 공략을 공유해요</small></a>
+      <a class="ph-card" href="#궤도-너머"><b>궤도 너머</b><small>상행선·중행선·하행선 3파티 공략을 공유해요</small></a>
       <a class="ph-card" href="#과거의-잔상"><b>과거의 잔상</b><small>5개 파티가 차례로 출전하는 릴레이 전투</small></a>
     </div>
   </section>
 
   <section id="karma-view" class="pt-view bd-view" aria-labelledby="ka-title" hidden>
-    <h2 id="ka-title">궤도 너머 - 침묵의 고리</h2>
+    <h2 id="ka-title">궤도 너머</h2>
     <div id="ka-box"></div>
   </section>
 
@@ -4534,9 +4534,9 @@ window.NTE_BUILD_REV = '__BUILD_REV__';
   // 화면 주소: #홈 · #버전-캘린더-일정 · #갤러리 · #파티-구성 · #NAPS · #연주 · #핑크퍼스 · #업데이트 · #공지 (이름의 공백은 -, 맨 처음 들머리 화면은 #home 이나 주소 없음).
   // 코드 안쪽에서는 예전 이름(list · calendar · gallery · party · naps · play · pinkpus · updates · notice)을 그대로 써요.
   // 예전 영문 주소(#list · #party-12 · #play-3 …)도 그대로 열리고, 열리면 주소창은 한국어로 바로잡혀요.
-  var RT_NAME = { list: '홈', calendar: '버전-캘린더-일정', gallery: '갤러리', party: '파티-구성', partyhub: '파티-편성', karma: '궤도너머-침묵의고리', illusion: '과거의-잔상', utilhub: '유틸리티', naps: 'NAPS', play: '연주', pinkpus: '핑크퍼스', checklist: '체크리스트', pcontest: '대회', customParty: '나만의-조합', updates: '업데이트', notice: '공지' };
+  var RT_NAME = { list: '홈', calendar: '버전-캘린더-일정', gallery: '갤러리', party: '파티-구성', partyhub: '파티-편성', karma: '궤도-너머', illusion: '과거의-잔상', utilhub: '유틸리티', naps: 'NAPS', play: '연주', pinkpus: '핑크퍼스', checklist: '체크리스트', pcontest: '대회', customParty: '나만의-조합', updates: '업데이트', notice: '공지' };
   var RT_SUB = { party: 1, karma: 1, illusion: 1, play: 1, pinkpus: 1, customParty: 1, updates: 1, notice: 1 };   // 끝에 -<글 번호>(업데이트는 -1-6 처럼 버전)를 붙여 그 글로 바로 갈 수 있는 화면
-  var RT_LEGACY = { list: ['캐릭터-목록'] };   // 주소 이름을 바꾼 화면: 예전 주소(2026-12-23 전의 #캐릭터-목록)도 그대로 열리고, 열리면 주소창은 새 이름으로 바로잡혀요
+  var RT_LEGACY = { list: ['캐릭터-목록'], karma: ['궤도너머-침묵의고리'] };   // 주소 이름을 바꾼 화면: 예전 주소(2026-12-23 전의 #캐릭터-목록, 2026-12-31 전의 #궤도너머-침묵의고리)도 그대로 열리고, 열리면 주소창은 새 이름으로 바로잡혀요
   function rtDecode(h) { var s = String(h == null ? '' : h).replace(/^#/, ''); try { s = decodeURIComponent(s); } catch (e) {} return s.normalize('NFC'); }
   // 주소(#…)를 안쪽 이름으로: '#버전-캘린더-일정' → 'calendar', '#파티-구성-12' → 'party-12', '#연주-3' → 'play-3'. 화면 이름이 아니면 풀어 쓴 글자 그대로(예: 캐릭터 이름·예전 영문 주소).
   function rtInner(h) {
@@ -7419,9 +7419,9 @@ function statIcHtml(label) {
     flt: [{ k: 'all', t: '전체' }],
     parse: cpParse, pack: cpPack, check: cpCheck, blank: cpBlank, form: cpForm, input: cpInput, body: cpBody
   });
-  // ── 멀티 파티 게시판 공용 틀 (궤도 너머 - 침묵의 고리(karma) · 과거의 잔상(illusion)) ──
+  // ── 멀티 파티 게시판 공용 틀 (궤도 너머(karma) · 과거의 잔상(illusion)) ──
   // 유틸리티 게시판 틀(boards/board-kit.js)을 그대로 쓰되, '파티 구성'(parties/board.js)과 같은 역할 슬롯·대체 구조를 가진
-  // 파티를 글 하나에 여러 개(침묵의 고리 3개 · 과거의 잔상 5개) 한꺼번에 담아요.
+  // 파티를 글 하나에 여러 개(궤도 너머 3개 · 과거의 잔상 5개) 한꺼번에 담아요.
   // 글 JSON: { v:1, ti, ds, y, pr:[ [ {r:'역할', o:[['캐릭터id', 최소돌파0~6], …최대 4] }, …최대 PT_SLOTS ], … (파티 수만큼, 고정) ] }
   // 같은 캐릭터(기본·대체 모두 포함)는 이 글 하나 안에서 최대 2개 파티까지만 쓸 수 있어요.
   var MP_DS = 500;
@@ -7561,9 +7561,9 @@ function statIcHtml(label) {
 
   var KARMA_LABELS = ['상행선', '중행선', '하행선'];
   var KARMA = bdDefine({
-    id: 'karma', key: 'ka', hash: 'karma', view: 'karma-view', box: 'ka-box', title: '궤도 너머 - 침묵의 고리', ds: MP_DS, catDep: true,
-    lead: '「궤도 너머 - 침묵의 고리」의 <b>상행선·중행선·하행선 3개 파티</b>를 한 글에 모두 올려 공략을 공유해요. 파티마다 역할 슬롯과 대체 캐릭터를 자유롭게 짤 수 있고, 같은 캐릭터(기본·대체 모두 포함)는 글 하나 안에서 <b>최대 2개 파티</b>까지만 쓸 수 있어요. 닉네임은 <b>감정사#0000000</b>로 자동 정해지고, <b>추천</b>을 많이 받은 글이 위로 올라가요.',
-    newBtn: '공략 올리기', newTitle: '침묵의 고리 공략 올리기', editTitle: '침묵의 고리 공략 수정', tiPh: '예: 상중하 안정 클리어 조합', dsLabel: '설명 · 공략', dsPh: '파티별 운용법, 진행 순서, 주의할 점을 적어 주세요.',
+    id: 'karma', key: 'ka', hash: 'karma', view: 'karma-view', box: 'ka-box', title: '궤도 너머', ds: MP_DS, catDep: true,
+    lead: '「궤도 너머」의 <b>상행선·중행선·하행선 3개 파티</b>를 한 글에 모두 올려 공략을 공유해요. 파티마다 역할 슬롯과 대체 캐릭터를 자유롭게 짤 수 있고, 같은 캐릭터(기본·대체 모두 포함)는 글 하나 안에서 <b>최대 2개 파티</b>까지만 쓸 수 있어요. 닉네임은 <b>감정사#0000000</b>로 자동 정해지고, <b>추천</b>을 많이 받은 글이 위로 올라가요.',
+    newBtn: '공략 올리기', newTitle: '궤도 너머 공략 올리기', editTitle: '궤도 너머 공략 수정', tiPh: '예: 상중하 안정 클리어 조합', dsLabel: '설명 · 공략', dsPh: '파티별 운용법, 진행 순서, 주의할 점을 적어 주세요.',
     jail: '추천이 낮아 가려진 글이에요. 눌러서 보기', empty: '아직 올라온 공략이 없어요. 첫 공략을 올려 보세요!', emptyFilter: '조건에 맞는 글이 없어요. 분류를 바꿔 보세요.',
     flt: [{ k: 'all', t: '전체' }, { k: 'vid', t: '영상 있음', x: true, f: function (p) { return p.y.length > 0; } }],
     parse: mpParse(3), pack: mpPack(3), check: mpCheck(3, KARMA_LABELS), blank: mpBlank(3), form: mpForm(3, KARMA_LABELS), input: mpInput, act: mpAct, badge: mpBadge(KARMA_LABELS), body: mpBody(KARMA_LABELS)
@@ -10436,7 +10436,7 @@ window.NTE_NOTICES = [
     body: ['작게 열었던 캐릭터 정보 사이트가 그동안 하나씩 채워져 이제 정식으로 문을 열어요. 찾아와 주시고 함께 만들어 주신 모든 분들께 고마워요!'],
     g: [{ s: '캐릭터', l: ['출시된 캐릭터 전원의 어빌리티·스킬·각성·인연·아크·콘솔·코스튬·성우 정보를 담았어요.',
       '원작자분들의 가이드 카드를 옮겨 정리한 육성 가이드도 전원 분량으로 채웠어요.'] },
-      { s: '파티 · 커뮤니티', l: ['파티 편성(파티 구성 · 궤도 너머 - 침묵의 고리 · 과거의 잔상)과 대회 게시판에 조합을 자유롭게 올리고 나눌 수 있어요.',
+      { s: '파티 · 커뮤니티', l: ['파티 편성(파티 구성 · 궤도 너머 · 과거의 잔상)과 대회 게시판에 조합을 자유롭게 올리고 나눌 수 있어요.',
         '유틸리티의 연주(기타 · 피아노 · 드럼)와 핑크퍼스 공략 게시판도 함께 열려 있어요.',
         '모든 글에 댓글과 추천을 남길 수 있어요.'] },
       { s: '그 밖에', l: ['버전 캘린더로 픽업 · 이벤트 일정을 한눈에 보고, 홈 배너도 일정에 맞춰 자동으로 바뀌어요.',
@@ -10512,11 +10512,11 @@ window.NTE_NOTICES = [
         '니샤·일로이 픽업 배너 배경을 신규 일러스트로 교체했어요.'] }]
   },
   {
-    id: '11', date: '2026-12-14', time: '00:23', cat: '추가', title: '「파티 편성」 메뉴 추가 — 궤도 너머 - 침묵의 고리 · 과거의 잔상 게시판',
+    id: '11', date: '2026-12-14', time: '00:23', cat: '추가', title: '「파티 편성」 메뉴 추가 — 궤도 너머 · 과거의 잔상 게시판',
     body: ['상단 메뉴 「파티 구성」을 「파티 편성」으로 바꾸고, 그 아래를 세 게시판으로 나눴어요.'],
-    g: [{ s: '파티 편성', l: ['파티 구성(기존) · 궤도 너머 - 침묵의 고리(신규) · 과거의 잔상(신규) 세 게시판으로 나뉘어요.',
+    g: [{ s: '파티 편성', l: ['파티 구성(기존) · 궤도 너머(신규) · 과거의 잔상(신규) 세 게시판으로 나뉘어요.',
       '「파티 편성」에 들어가면 세 게시판 중 고를 수 있는 화면이 먼저 떠요.'] },
-      { s: '궤도 너머 - 침묵의 고리 · 과거의 잔상', l: ['침묵의 고리는 상행선·중행선·하행선 3개 파티의 공략을 한 글에 올려요. 과거의 잔상은 5개 파티가 차례로 출전하는 릴레이 전투로, 출전 순서대로 조합을 공유해요.',
+      { s: '궤도 너머 · 과거의 잔상', l: ['궤도 너머는 상행선·중행선·하행선 3개 파티의 공략을 한 글에 올려요. 과거의 잔상은 5개 파티가 차례로 출전하는 릴레이 전투로, 출전 순서대로 조합을 공유해요.',
         '기존 파티 구성과 같은 역할 슬롯·대체 캐릭터 구조를 파티마다 그대로 쓸 수 있어요.',
         '같은 캐릭터(기본·대체 모두 포함)는 한 글 안에서 최대 2개 파티까지만 쓸 수 있어요.'] }]
   },
@@ -12055,7 +12055,7 @@ mobile.addEventListener('change',hint);hint();render();
   // 지금 상세 화면에 그려 둔 캐릭터(데이터가 갱신돼도 같으면 모달·재생 위치·입력을 건드리지 않기 위한 표시)
   var DET = { id: '', key: '', sig: '' };
   function detSig(c) { try { return JSON.stringify(c); } catch (e) { return String(Math.random()); } }
-  var TITLES = { list: '캐릭터 목록', calendar: '캘린더', gallery: '갤러리', party: '파티 구성', partyhub: '파티 편성', karma: '궤도 너머 - 침묵의 고리', illusion: '과거의 잔상', utilhub: '유틸리티', naps: 'NAPS', play: '연주', pinkpus: '핑크퍼스', checklist: '체크리스트', pcontest: '대회', customParty: '나만의 조합', updates: '업데이트', notice: '공지' };
+  var TITLES = { list: '캐릭터 목록', calendar: '캘린더', gallery: '갤러리', party: '파티 구성', partyhub: '파티 편성', karma: '궤도 너머', illusion: '과거의 잔상', utilhub: '유틸리티', naps: 'NAPS', play: '연주', pinkpus: '핑크퍼스', checklist: '체크리스트', pcontest: '대회', customParty: '나만의 조합', updates: '업데이트', notice: '공지' };
   // route: 주소가 바뀌었을 때(hashchange·직접 호출). dataOnly: 카탈로그가 갱신됐을 때 — 주소는 그대로라서 보던 모달·전환·펼친 분류를 닫지 않고,
   // 상세는 보던 캐릭터가 실제로 바뀌었을 때만 다시 그려요
   function route(noScroll, dataOnly) {
@@ -12073,12 +12073,12 @@ mobile.addEventListener('change',hint);hint();render();
     var cal = (h === 'calendar');
     var pm = /^party-([A-Za-z0-9_-]{1,40})$/.exec(h), gal = (h === 'gallery'), pty = (h === 'party') || !!pm;   // #파티-구성-<글 번호>(예전 #party-<글 번호>): 파티 게시판에서 그 글로 바로 이동(새 탭·새로고침·뒤로 가기에서도 같은 글)
     PT.focus = pm ? pm[1] : ''; if (!pm) PT.fdone = '';
-    var ph = (h === 'partyhub');   // 파티 편성: 파티 구성 · 궤도 너머(침묵의 고리) · 과거의 잔상 중 고르는 들머리 화면
+    var ph = (h === 'partyhub');   // 파티 편성: 파티 구성 · 궤도 너머 · 과거의 잔상 중 고르는 들머리 화면
     var checklist = (h === 'checklist');
     var uh = (h === 'utilhub');   // 유틸리티: NAPS · 연주 · 핑크퍼스 · 체크리스트 중 고르는 들머리 화면
     var pc = (h === 'pcontest');   // 대회: 나만의 조합 중 고르는 들머리 화면(앞으로 더 늘어날 수 있어요)
     var nps = (h === 'naps');   // NAPS: 게임 속 지도(features/map/map.js)
-    var bdm = /^(play|pinkpus|karma|illusion|customParty)(?:-([A-Za-z0-9_-]{1,40}))?$/.exec(h), bdk = bdm ? bdm[1] : '';   // 유틸리티·파티 편성·대회 게시판: #연주 · #핑크퍼스 · #궤도너머-침묵의고리 · #과거의-잔상 · #나만의-조합 (끝에 -<글 번호>를 붙이면 그 글로 바로 이동)
+    var bdm = /^(play|pinkpus|karma|illusion|customParty)(?:-([A-Za-z0-9_-]{1,40}))?$/.exec(h), bdk = bdm ? bdm[1] : '';   // 유틸리티·파티 편성·대회 게시판: #연주 · #핑크퍼스 · #궤도-너머 · #과거의-잔상 · #나만의-조합 (끝에 -<글 번호>를 붙이면 그 글로 바로 이동)
     bdFocus(bdk, bdm && bdm[2] || '');
     var um = /^(updates|notice)(?:-([A-Za-z0-9_-]{1,40}))?$/.exec(h), ubd = um ? um[1] : '';   // #업데이트(-1-6 = 그 버전) · #공지(-9 = 그 공지)
     $('list-view').hidden = !!m || cal || gal || pty || nps || !!bdk || !!ubd || ph || uh || checklist || pc;
