@@ -98,6 +98,11 @@ body.pl-multi .player #pl-prev, body.pl-multi .player #pl-next { display: grid; 
 .pl-services { padding:9px; }
 .pl-services a { flex:auto; justify-content:center; min-height:38px; font-size:clamp(11px,3.25vw,13px); font-weight:700; text-decoration:none; color:inherit; background:#23293a; border-radius:10px; }
 .pl-services a:hover { box-shadow:inset 0 0 0 1px currentColor; }
+/* 접은 상태: 영상이 바의 앨범 커버 자리에서 작게 이어져요(가운데를 정사각형으로 보여 줘요) */
+.yt-host.mini { position:relative; bottom:auto; right:auto; flex:none; width:36px; height:36px; overflow:hidden; border:0; border-radius:7px; box-shadow:none; cursor:pointer; }
+.yt-host.mini :is(.pl-head,.pl-services) { display:none; }
+.yt-host.mini .pl-screen { position:absolute; left:50%; top:50%; width:356px; height:200px; transform:translate(-50%,-50%) scale(.18); pointer-events:none; }
+.pl-cover:has(+ .yt-host.mini:not([hidden])) { display:none !important; }
 :root[data-theme=light] .yt-host { color:var(--light-text); background:var(--light-card); border-color:var(--light-line); }
 :root[data-theme=light] .pl-services a { background:var(--light-tile); }
 :root[data-theme=light] .player .pl-btn.pl-vbtn { background:var(--light-mint); color:var(--light-active); }
@@ -121,4 +126,9 @@ body.pl-multi .player #pl-prev, body.pl-multi .player #pl-next { display: grid; 
   .yt-host { bottom:100%; width:min(356px,100% - 16px); }
   .pl-head,.pl-services { padding-block:0; }
   .pl-services a { min-height:33px; }
+}
+/* 폰에서 접은 채 재생할 때: 작은 영상이 들어간 만큼 제목은 두 줄까지, 음량은 폰 버튼으로 */
+@media (max-width:700px) {
+  .player:has(.yt-host.mini:not([hidden])) :is(.pl-vol,#pl-mute) { display:none; }
+  .player:has(.yt-host.mini:not([hidden])) .pl-info b { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; white-space:normal; font-size:.8rem; line-height:1.2; }
 }

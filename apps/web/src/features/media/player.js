@@ -15,11 +15,11 @@
     if (ytMode) { if (ytWant) startYT(ytWant, true); }
     else { var pr = audio.play(); if (pr && pr.catch) pr.catch(function () { failTrack('재생이 막혔어요. 재생 버튼을 다시 눌러 보세요'); }); }
   }
-  function doPause() { ytPending = false; ytAuto = false; clearTimeout(ytSkip); try { if (yt && yt.pauseVideo && ytMode) yt.pauseVideo(); } catch (e) {} audio.pause(); }
+  function doPause() { ytAuto = false; clearTimeout(ytAsk); clearTimeout(ytSkip); try { if (yt && yt.pauseVideo && ytMode) yt.pauseVideo(); } catch (e) {} audio.pause(); }
   function doSeek(t) { try { if (ytMode) { if (yt && yt.seekTo && ytLoadedId === ytWant) yt.seekTo(t, true); } else audio.currentTime = t; } catch (e) {} }
   function applyVol() { var v = +$('pl-vol').value, m = $('pl-mute').getAttribute('aria-pressed') === 'true'; audio.volume = v / 100; audio.muted = m; try { if (yt && yt.setVolume) { yt.setVolume(v); if (m) yt.mute(); else yt.unMute(); } } catch (e) {} }
   function setMuted(m) { $('pl-mute').setAttribute('aria-pressed', m ? 'true' : 'false'); $('pl-mute').setAttribute('aria-label', m ? '음소거 해제' : '음소거'); store_('bgmMuted', m ? '1' : '0'); applyVol(); }
-  function playState() { var on = !isPaused(); player.classList.toggle('playing', on); $('pl-play').setAttribute('aria-label', on ? '일시정지' : ytMode && panel.hidden ? '미니 플레이어 열고 재생' : '재생'); if (typeof plsSync === 'function') plsSync(); }
+  function playState() { var on = !isPaused(); player.classList.toggle('playing', on); $('pl-play').setAttribute('aria-label', on ? '일시정지' : '재생'); if (typeof plsSync === 'function') plsSync(); }
   function tick() {
     var d = durT(), c = curT();
     $('pl-time').textContent = fmt(c) + ' / ' + fmt(d);
@@ -33,7 +33,6 @@
   $('pl-mute').addEventListener('click', function () { setMuted(this.getAttribute('aria-pressed') !== 'true'); });
   $('pl-play').addEventListener('click', function () {
     if (player.classList.contains('empty')) return;
-    if (ytMode && panel.hidden) { openYT(true); return; }
     if (player.classList.contains('failed')) { selectTrack(ti, true); return; }   // 실패한 곡은 같은 버튼으로 다시 시도
     if (isPaused()) doPlay(); else doPause(); setTimeout(tick, 150);
   });
@@ -50,31 +49,37 @@
   $('pl-shuf').addEventListener('click', function () { if (tracks.length > 1) { var n = ti; while (n === ti) n = Math.floor(Math.random() * tracks.length); selectTrack(n, true); } });
   $('pl-seek').addEventListener('input', function () { seeking = true; this.style.setProperty('--p', (this.value / 10) + '%'); var d = durT(); if (d) doSeek(this.value / 1000 * d); });
   $('pl-seek').addEventListener('change', function () { seeking = false; });
-  var panel = $('yt-host'), ytReady = false, ytAuto = false, ytPending = false, ytSkip;
-  // 다른 브라우저 탭을 보고 있어도(document.hidden) 펼쳐 둔 것으로 봐요 — 음악이 끊기지 않고 다음 곡으로 이어지게
-  function panelOpen() { return ytMode && !player.hidden && !panel.hidden; }
-  function setPanel(open) {
-    if (!open) { doPause(); ytState = -1; }
-    panel.hidden = !open;
-    var button = $('pl-video'), action = open ? '접기' : '열기';
+  // 유튜브 칸(panel): 기본은 접힘(.mini) — 바의 커버 자리에 작은 영상으로 두고 계속 재생해요. 펼치면 바 위에 크게 보여요. hidden 은 틀 영상이 없을 때
+  var panel = $('yt-host'), ytReady = false, ytAuto = false, ytSkip, ytAsk, askFold = false;
+  // 다른 브라우저 탭을 보고 있거나 접어 두어도 재생 중으로 봐요 — 음악이 끊기지 않고 다음 곡으로 이어지게
+  function ytLive() { return ytMode && !player.hidden && !panel.hidden; }
+  function ytOpen() { return !panel.hidden && !panel.classList.contains('mini'); }
+  function setPanel(open, off) {   // open: 펼침/접힘, off: 영상 칸을 아예 내림
+    panel.hidden = !!off; panel.classList.toggle('mini', !open); askFold = false;
+    var button = $('pl-video'), action = open ? '접기' : '열기', frame = panel.querySelector('iframe');
+    if (frame) frame.tabIndex = open ? 0 : -1;
     button.setAttribute('aria-expanded', String(open));
     button.setAttribute('aria-label', '미니 플레이어 ' + action);
     button.querySelector('span').textContent = action;
     playState();
   }
-  function openYT(play) {
+  function openYT() {
     if (!ytMode || !ytWant) return;
-    ytPending = false;
     setPanel(true);
-    startYT(ytWant, play);
+    if (!ytAuto) startYT(ytWant, false);   // 아직 안 튼 곡이면 영상만 준비
   }
   function foldYT() { setPanel(false); $('pl-video').focus({preventScroll:true}); }
+  // 브라우저가 자동 재생을 막으면(아이폰 등) 영상을 펼쳐 직접 누르게 하고, 재생되면 다시 접어요
+  function askYT() {
+    var folded = !ytOpen();
+    setPanel(true); askFold = folded;
+    $('pl-sub').textContent = '영상의 ▶를 눌러 주세요';
+    player.classList.add('ask');
+  }
   $('pl-close').addEventListener('click', foldYT);
-  $('pl-video').addEventListener('click', function () {
-    if (!panel.hidden) foldYT();
-    else openYT(ytPending);
-  });
-  player.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) foldYT(); });
+  $('pl-video').addEventListener('click', function () { if (ytOpen()) foldYT(); else openYT(); });
+  panel.addEventListener('click', function (e) { if (e.target === panel && !ytOpen()) openYT(); });   // 바의 작은 영상을 눌러도 펼쳐져요
+  player.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ytOpen()) foldYT(); });
   window.addEventListener('pagehide', function () { if (ytMode) doPause(); });
   panel.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', doPause); });
 
@@ -97,16 +102,17 @@
     if (ytLoading) return;
     ytLoading = true;
     var sc = document.createElement('script'); sc.src = 'https://www.youtube.com/iframe_api';
-    var giveUp = function (why) { if (!ytLoading) return; ytLoading = false; sc.remove(); if (panelOpen()) failTrack(why || '이 환경에서는 유튜브 음원을 재생할 수 없어요'); };
+    var giveUp = function (why) { if (!ytLoading) return; ytLoading = false; sc.remove(); if (ytLive()) failTrack(why || '이 환경에서는 유튜브 음원을 재생할 수 없어요'); };
     window.onYouTubeIframeAPIReady = function () { ytLoading = false; cb(); };
     sc.onerror = function () { giveUp(); };
     document.head.appendChild(sc);
     setTimeout(function () { if (!(window.YT && window.YT.Player)) giveUp(); }, 9000);
   }
-  // API가 늦게 준비되더라도 현재 펼쳐 둔 곡에 대해서만 재생 요청을 처리해요.
+  // API가 늦게 준비되더라도 지금 고른 곡에 대해서만 재생 요청을 처리해요.
   function syncYT() {
-    if (!panelOpen() || !ytReady) return;
-    applyVol();
+    if (!ytLive() || !ytReady) return;
+    applyVol(); clearTimeout(ytAsk);
+    if (ytAuto) ytAsk = setTimeout(function () { if (ytLive() && ytAuto && (ytState === -1 || ytState === 5) && !player.classList.contains('failed')) askYT(); }, 6000);
     if (ytLoadedId !== ytWant) {
       ytLoadedId = ytWant;
       if (ytAuto) yt.loadVideoById(ytWant);
@@ -116,20 +122,19 @@
   function startYT(id, auto) {
     clearTimeout(ytSkip);
     ytWant = id;
-    // 접힌 상태에서는 곡만 선택하고, 사용자가 하단 바에서 열 때까지 영상 로드를 미뤄요.
-    if (panel.hidden) { ytPending = auto; return; }
+    if (panel.hidden) setPanel(false);   // 기본은 접은 채로 재생
     ytAuto = auto;
     player.classList.remove('failed');
     if (yt) { syncYT(); return; }
     loadYT(function () {
-      if (!panelOpen() || yt) return;
+      if (!ytLive() || yt) return;
       ytLoadedId = ytWant;
       yt = new YT.Player('yt-inner', { width: '100%', height: '100%', videoId: ytWant,
         playerVars: { autoplay: 0, controls: 1, playsinline: 1, rel: 0 },
         events: {
-          onReady: function () { ytReady = true; syncYT(); },
+          onReady: function () { ytReady = true; var frame = panel.querySelector('iframe'); if (frame) frame.tabIndex = ytOpen() ? 0 : -1; syncYT(); },
           onStateChange: function (e) {
-            if (!panelOpen() || ytLoadedId !== ytWant) {
+            if (!ytLive() || ytLoadedId !== ytWant) {
               if (e.data === 1 || e.data === 3) e.target.pauseVideo();
               return;
             }
@@ -140,15 +145,14 @@
               if (player.classList.contains('ask')) {
                 player.classList.remove('ask');
                 $('pl-sub').textContent = tracks[ti].artist || '';
+                if (askFold) setPanel(false);
               }
             }
             if (ytState === 0 && ytAuto) onEnded();
             playState();
           },
           onAutoplayBlocked: function () {
-            if (!panelOpen() || !ytAuto) return;
-            $('pl-sub').textContent = '영상의 재생 버튼을 눌러 주세요';
-            player.classList.add('ask');
+            if (ytLive() && ytAuto) askYT();
           },
           onError: ytFail
         }
@@ -156,7 +160,7 @@
     });
   }
   function ytFail() {
-    if (!panelOpen() || ytLoadedId !== ytWant) return;
+    if (!ytLive() || ytLoadedId !== ytWant) return;
     var t = tracks[ti];
     if (queueOn && t && ytIdOf(t.alt)) {
       t.yt = t.alt; t.alt = '';
@@ -168,7 +172,7 @@
     failTrack('영상 재생 불가 · YouTube에서 열기를 이용해 주세요');
     if (ytAuto && queueOn && tracks.length > 1 && ++queueErr < 3) {
       ytSkip = setTimeout(function () {
-        if (panelOpen() && queueOn && tracks[ti] === t) selectTrack((ti + 1) % tracks.length, true);
+        if (ytLive() && queueOn && tracks[ti] === t) selectTrack((ti + 1) % tracks.length, true);
       }, 1500);
     }
   }
@@ -193,7 +197,7 @@
     doPause(); ytMode = false; ytWant = '';
     $('pl-video').hidden = !yid || !!url;
     if (yid) setListenLinks(yid);
-    if (!auto || !yid || url) setPanel(false);
+    if (!auto || !yid || url) setPanel(false, true);
     if (url) { audio.src = url; applyVol(); if (auto) doPlay(); }
     else if (yid) { audio.removeAttribute('src'); ytMode = true; ytState = -1; ytWant = yid; if (auto) startYT(yid, true); }
     else audio.removeAttribute('src');
@@ -204,7 +208,6 @@
   var queueOn = false, queueErr = 0;
   function queueKey() { return queueOn && tracks[ti] ? tracks[ti].key || '' : ''; }
   function playerToggle() {
-    if (ytMode && panel.hidden) { ytPending = true; return; }
     $('pl-play').click();
   }
   function playerTracks(list) {   // 곡이 둘 이상이면 곡 목록(선택 상자)과 이전·다음 버튼을 보여 줘요. 준비 중인 곡은 이름에 표시
@@ -224,7 +227,7 @@
       queueOn = false; document.body.classList.remove('pl-song');
     }
     var off = function () {
-      setPanel(false); curTheme = ''; tracks = []; ytWant = ''; ytMode = false;
+      doPause(); setPanel(false, true); curTheme = ''; tracks = []; ytWant = ''; ytMode = false;
       player.hidden = true; document.body.classList.remove('has-player', 'pl-multi');
     };
     if (!c) { off(); return; }

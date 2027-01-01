@@ -12,6 +12,17 @@
   </div>
   <div class="pl-mid">
     <img class="pl-cover" id="pl-cover" alt="" hidden>
+    <section class="yt-host" id="yt-host" aria-label="YouTube 미니 플레이어" hidden>
+      <div class="pl-head">
+        <a class="pl-src" id="pl-src" target="_blank" rel="noopener noreferrer" hidden>YouTube에서 열기 ↗</a>
+        <button id="pl-close" class="pl-btn" type="button" aria-label="미니 플레이어 접기" aria-controls="yt-host"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
+      </div>
+      <div class="pl-screen"><div id="yt-inner"></div></div>
+      <div class="pl-services">
+        <a id="pl-music" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#ed153c"/><circle cx="12" cy="12" r="8" stroke="white" fill="none"/><path d="M10 8v8l6-4z" fill="white"/></svg>YouTube Music으로 듣기</a>
+        <a id="pl-spotify" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1ed760"/><path d="M5 8q8-2.6 14 1.1M6 12q6-2 12 1M7 15.8q5-1.5 10 .8" stroke="#101811" stroke-linecap="round" stroke-width="2" fill="none"/></svg>Spotify로 듣기</a>
+      </div>
+    </section>
     <div class="pl-info"><b id="pl-title"></b><span id="pl-sub"></span></div>
     <select class="pl-tracks" id="pl-tracks" aria-label="테마곡 선택" hidden></select>
     <button type="button" class="pl-btn pl-vbtn" id="pl-video" aria-label="미니 플레이어 열기" aria-expanded="false" aria-controls="yt-host" hidden><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="14" height="12" rx="2"/><path d="M17 10l4-2v8l-4-2z"/></svg><span>열기</span></button>
@@ -28,15 +39,4 @@
     <button type="button" class="pl-btn" id="pl-shuf" aria-label="무작위 테마곡"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></button>
     <button type="button" class="pl-btn" id="pl-fold" aria-label="플레이어 접기" aria-pressed="false"><svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M12 7l8 9H4z"/></svg></button>
   </div>
-  <section class="yt-host" id="yt-host" aria-label="YouTube 미니 플레이어" hidden>
-    <div class="pl-head">
-      <a class="pl-src" id="pl-src" target="_blank" rel="noopener noreferrer" hidden>YouTube에서 열기 ↗</a>
-      <button id="pl-close" class="pl-btn" type="button" aria-label="미니 플레이어 접기" aria-controls="yt-host"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m5 9 7 7 7-7"/></svg></button>
-    </div>
-    <div class="pl-screen"><div id="yt-inner"></div></div>
-    <div class="pl-services">
-      <a id="pl-music" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#ed153c"/><circle cx="12" cy="12" r="8" stroke="white" fill="none"/><path d="M10 8v8l6-4z" fill="white"/></svg>YouTube Music으로 듣기</a>
-      <a id="pl-spotify" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1ed760"/><path d="M5 8q8-2.6 14 1.1M6 12q6-2 12 1M7 15.8q5-1.5 10 .8" stroke="#101811" stroke-linecap="round" stroke-width="2" fill="none"/></svg>Spotify로 듣기</a>
-    </div>
-  </section>
 </div>

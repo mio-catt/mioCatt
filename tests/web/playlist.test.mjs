@@ -87,9 +87,16 @@ test('플레이어: 반복 버튼의 처음 표시가 실제 설정과 맞고, �
 
 test('플레이어: 다른 브라우저 탭을 보는 동안에도 멈추지 않고, 재생 상태와 다음 곡 넘김이 이어진다', () => {
   const c = { ytMode: true, player: {}, panel: {}, document: { hidden: true } }; vm.createContext(c);
-  vm.runInContext(/function panelOpen\(\) \{.*\}/.exec(player)[0], c);
-  assert.equal(c.panelOpen(), true); c.panel.hidden = true; assert.equal(c.panelOpen(), false, '미니 플레이어를 접으면 멈춤');
+  vm.runInContext(/function ytLive\(\) \{.*\}/.exec(player)[0], c);
+  assert.equal(c.ytLive(), true); c.panel.hidden = true; assert.equal(c.ytLive(), false, '틀 영상이 없을 때');
   assert.doesNotMatch(player, /visibilitychange/);
+});
+
+test('플레이어: 기본은 접힌 채로 재생하고, 접기·펼치기는 재생을 멈추지 않는다', () => {
+  const fn = n => player.slice(player.indexOf('  function ' + n + '('), player.indexOf('\n  }\n', player.indexOf('  function ' + n + '(')));
+  assert.doesNotMatch(fn('setPanel'), /doPause/); assert.match(fn('startYT'), /if \(panel\.hidden\) setPanel\(false\);/);
+  const html = rd('apps/web/src/app/player.html');   // 영상 칸은 바의 커버 자리에 고정(옮기면 영상이 처음부터 다시 불러와져요)
+  assert.ok(html.indexOf('id="pl-cover"') < html.indexOf('id="yt-host"') && html.indexOf('id="yt-host"') < html.indexOf('id="pl-title"'));
 });
 
 test('오늘의 추천은 같은 날에는 일정하고, 서로 다른 앨범에서 반주가 아닌 곡을 5곡 뽑는다', () => {
