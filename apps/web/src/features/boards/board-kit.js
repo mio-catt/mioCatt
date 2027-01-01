@@ -76,7 +76,7 @@
       B.form(o) +
       '<fieldset class="pt-sl bd-yf"><legend>영상 링크 (선택, 최대 ' + BD_YT + '개)</legend>' + o.y.map(function (q, i) {
         return '<div class="pt-or"><input class="pt-in bd-yu" data-f="yu" data-o="' + i + '" inputmode="url" autocomplete="off" placeholder="https://youtu.be/…" value="' + esc(q.u) + '" aria-label="영상 링크 ' + (i + 1) + '">' +
-          '<input class="pt-in bd-yl" data-f="yl" data-o="' + i + '" maxlength="' + BD_YL + '" placeholder="이름(선택)" value="' + esc(q.l) + '" aria-label="영상 ' + (i + 1) + ' 이름"></div>';
+          '<input class="pt-in bd-yl" data-f="yl" data-o="' + i + '" maxlength="' + BD_YL + '" placeholder="이름(선택)" value="' + esc(q.l) + '" aria-label="영상 ' + (i + 1) + ' 이름">' + (B.videoField ? B.videoField(o, i) : '') + '</div>';
       }).join('') + '<small class="bd-yh">YouTube 링크만 올릴 수 있어요. 영상 파일은 올릴 수 없으니, 유튜브에 올린 뒤 그 링크를 붙여 주세요.</small></fieldset>' +
       '<label class="pt-fl">' + esc(B.dsLabel) + ' <small id="' + k + '-dcnt">' + o.ds.length + ' / ' + B.ds + '</small><textarea class="pt-ta" id="' + k + '-dsi" maxlength="' + B.ds + '" rows="5" placeholder="' + esc(B.dsPh) + '">' + esc(o.ds) + '</textarea></label>' +
       '<div class="pt-bar"><span class="pt-me">내 닉네임 <b>' + esc(CM.uid ? cmNick(CM.uid) : '') + '</b></span><span class="bd-cap" id="' + k + '-cap" aria-live="off"></span><span><button type="button" class="pt-lk" data-act="cancel">취소</button> <button type="button" class="cm-go" id="' + k + '-go" data-act="submit">' + (o.id ? '저장' : '올리기') + '</button></span></div><p class="cm-msg" id="' + k + '-msg" role="status"></p></div>';
@@ -105,13 +105,13 @@
     var ds = x.p.ds, long = ds.length > 180 || ds.split('\n').length > 5, ex = S.more[id];
     var ks = kids.filter(function (k) { return k.it.g !== 1; }), nk = kids.filter(function (k) { return !k.it.g; }).length, o = S.open[id]; // 관리자가 지운 댓글(g:2)은 '수감된 댓글입니다.'로 남기고, 개수에는 세지 않음
     if (dn.length >= 10 && !S.jail[id]) return '<li class="pt-post pt-jailed" data-i="' + esc(id) + '"><button type="button" class="pt-jail" data-act="jail" data-i="' + esc(id) + '">' + esc(B.jail) + '</button></li>';
-    var h = '<li class="pt-post' + (mine ? ' mine' : '') + (dn.length >= 10 ? ' pt-opened' : '') + '" data-i="' + esc(id) + '"><div class="pt-hd"><h3>' + (rank ? '<span class="pt-top">추천 TOP ' + rank + '</span>' : '') + esc(x.p.ti) + '</h3>' + (B.badge ? B.badge(x.p) : '') + '</div>' +
+    var h = '<li class="pt-post' + (mine ? ' mine' : '') + (dn.length >= 10 ? ' pt-opened' : '') + '" data-i="' + esc(id) + '">' + (B.cover ? B.cover(x.p) : '') + '<div class="pt-hd"><h3>' + (rank ? '<span class="pt-top">추천 TOP ' + rank + '</span>' : '') + esc(x.p.ti) + '</h3>' + (B.badge ? B.badge(x.p) : '') + '</div>' +
       '<p class="pt-by"><b>' + esc(cmNick(x.r.u)) + '</b>' + (mine ? '<em>나</em>' : '') + '<time>' + esc(cmTime(it)) + '</time></p>' +
       B.body(x.p) + bdVids(x.p) +
       (ds ? '<p class="pt-ds' + (long && !ex ? ' clamp' : '') + '">' + esc(ds) + '</p>' + (long ? '<button type="button" class="pt-lk" data-act="mo" data-i="' + esc(id) + '">' + (ex ? '접기' : '더 보기') + '</button>' : '') : '') +
-      '<div class="pt-ft">' + (gh ? ['up', 'down'].map(function (d) {
+      '<div class="pt-ft">' + (gh ? (B.positiveOnly ? ['up'] : ['up','down']).map(function (d) {
         var on = d === 'up' ? my : myd, n = d === 'up' ? up.length : dn.length;
-        return '<button type="button" class="pt-vt' + (d === 'down' ? ' dn' : '') + (on ? ' on' : '') + '" data-act="vote" data-v="' + d + '" data-i="' + esc(id) + '" data-why="' + (mine ? 'mine' : canW ? '' : 'off') + '"' + (mine || !canW ? ' aria-disabled="true"' : '') + ' aria-pressed="' + on + '">' + vtIc(d) + ' ' + (d === 'up' ? '추천' : '비추천') + ' ' + n + '</button>';
+        return '<button type="button" class="pt-vt' + (d === 'down' ? ' dn' : '') + (on ? ' on' : '') + '" data-act="vote" data-v="' + d + '" data-i="' + esc(id) + '" data-why="' + (mine ? 'mine' : canW ? '' : 'off') + '"' + (mine || !canW ? ' aria-disabled="true"' : '') + ' aria-pressed="' + on + '">' + vtIc(d) + ' ' + (d === 'up' ? (B.reaction ? B.reaction(x.p) : '추천') : '비추천') + ' ' + n + '</button>';
       }).join('') : '') +
       (dn.length >= 10 ? '<button type="button" class="pt-lk" data-act="jail" data-i="' + esc(id) + '">다시 가리기</button>' : '') + '<button type="button" class="pt-ct' + (o ? ' on' : '') + '" data-act="rp" data-i="' + esc(id) + '">댓글 ' + nk + '</button>' +
       '<a class="pt-lk bd-perm" href="' + esc(rtHash(B.hash, id)) + '">링크</a>' +
@@ -131,6 +131,7 @@
     var ub = srt.querySelector('[data-s="up"]'); if (ub) ub.hidden = CM.be !== 'gh';
     if (flt) Array.prototype.forEach.call(flt.children, function (b) { var fk = b.getAttribute('data-f'), fd = B.flt.filter(function (g) { return g.k === fk; })[0], on = fd && fd.x ? !!S.fx[fk] : fk === S.flt; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
     Array.prototype.forEach.call(srt.children, function (b) { var on = b.getAttribute('data-s') === SO; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    if (B.update) B.update(B, SO);
     var nb = $(k + '-new'); if (nb) nb.hidden = !bdCanWrite() && bdReady(B);
     var sm = $(k + '-sum'), more = $(k + '-more');
     if (!bdReady(B)) { if (sm) sm.textContent = ''; box.innerHTML = '<li class="pt-empty">' + (S.failed || CM.failed ? '코멘트 서버에 연결하지 못했어요. 잠시 뒤 새로고침해 주세요.' : '불러오는 중…') + '</li>'; more.hidden = true; return; }
@@ -142,6 +143,7 @@
       if (tok !== S.tok) return;
       var list = [];
       posts.forEach(function (r, i) { var p = bdParse(B, tx[i]); if (p) list.push({ r: r, p: p }); });
+      if (B.match) list = list.filter(function (x) { return B.match(B, x); });
       var all = list.length;
       var fo = B.flt.filter(function (f) { return !f.x && f.k === S.flt; })[0] || B.flt[0], fxOn = B.flt.filter(function (f) { return f.x && S.fx[f.k]; }), full = list;
       var tgOk = function (p, skip) { return fxOn.every(function (g) { return g === skip || g.f(p); }); };   // 켜 둔 추가 조건(영상 있음 등)을 모두 만족하는지(한 칩만 제외 가능)
@@ -186,7 +188,7 @@
     var B = BD.all[key]; if (!B) return;
     cmStart();
     var box = $(B.box); if (!box) return;
-    if (!B.S.built) { B.S.built = true; box.innerHTML = bdFrame(B); }
+    if (!B.S.built) { B.S.built = true; box.innerHTML = bdFrame(B); if (B.init) B.init(B, box); }
     if (B.S.comp && B.catDep && B.S.catSig !== bdCatSig()) bdCompShow(B, true); // 캐릭터 데이터가 늦게 도착하면 쓰던 폼의 내용은 두고 선택지만 새로 만듦
     bdList(B); bdFetch(B, false);
   }

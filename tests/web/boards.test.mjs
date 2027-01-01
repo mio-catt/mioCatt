@@ -248,7 +248,7 @@ test('나만의 조합 글: 화면 표시는 글자를 이스케이프하고 4�
 
 test('나만의 조합 입력: 칸마다 캐릭터·역할이 따로 들어가고, 범위 밖 칸은 무시한다', () => {
   const c = load(), B = c.CUSTOMPARTY, o = c.bdBlank(B, null), el = (f, i, v) => ({ getAttribute: k => (k === 'data-f' ? f : k === 'data-o' ? null : k === 'data-s' ? String(i) : null), value: v });
-  assert.equal(B.input(o, el('c', 1, 'p02')), 1); assert.equal(B.input(o, el('r', 1, '서포터')), 1); assert.deepEqual(plain(o.m[1]), ['p02', '서포터']);
+  assert.equal(B.input(o, el('c', 1, 'p02')), 2); assert.equal(B.input(o, el('r', 1, '서포터')), 1); assert.deepEqual(plain(o.m[1]), ['p02', '서포터']);
   assert.equal(B.input(o, el('c', 9, 'p01')), 0, '범위 밖 칸은 무시'); assert.equal(o.m.length, 4);
 });
 
@@ -467,4 +467,50 @@ test('핑크퍼스 분류 칩: 4인 파티/1~3인 + 영상 있음 + 10분 이내
   await r.click('vid'); assert.deepEqual(r.shown(), ['e'], '10분 이내만 남음(c 는 20분)'); assert.deepEqual(r.on(), ['few', 'fast']);
   await r.click('fast'); await r.click('few'); assert.deepEqual(r.shown(), ['c', 'd', 'e']); assert.deepEqual(r.on(), ['few']);
   await r.click('fast'); await r.click('vid'); await r.click('full'); await r.click('few'); await r.click('all'); assert.deepEqual(r.shown(), ['a', 'e'], '영상 있음 + 10분 이내(전체 중)');
+});
+
+test('대회 SEASON2 · 니샤와 앨리는 같은 부문, 영상별 수치는 사이트 투표와 분리', () => {
+  const store = ['니샤','앨리','링코','민트','신쿠','구원'].map((name,i)=>({id:'c'+i,name,ark:i%2?'결합':'고체'}));
+  const CAT = {byId:Object.fromEntries(store.map(c=>[c.id,c]))};
+  const c=load({store,CAT,ptNm:id=>CAT.byId[id].name,ARKT:{별:'결합',달:'고체',해:'고체'},arkIcon:()=>''});
+  const B=c.CUSTOMPARTY;
+  B.S.flt='pick';
+  const o=c.bdBlank(B,null);
+  o.ti='무대';o.y[1].u='https://youtu.be/abcdefghijk';o.likes[1]='0';
+  for(const ids of [[0,1,2,3],[0,2,3,4],[1,2,3,4],[2,3,4,5]]){
+    o.m=ids.map(i=>['c'+i,'']);
+    const allowed=ids[0]<2;
+    assert.equal(B.check(o)==='',allowed);
+    assert.equal(!!c.bdParse(B,JSON.stringify(c.bdPack(B,o))),allowed);
+  }
+  o.m=[0,1,2,3].map(i=>['c'+i,'']);
+  o.gear[0]=[6,'별',5];
+  assert.match(B.check(o),/속성/);
+  o.gear[0][1]='달';
+  assert.equal(B.check(o),'');
+  assert.deepEqual(plain(c.cpArks('c0')),['달','해']);
+  const p=c.bdParse(B,JSON.stringify(c.bdPack(B,o)));
+  assert.deepEqual(plain(p.likes),[0]);
+  assert.deepEqual(plain(p.gear[0]),[6,'달',5]);
+  assert.equal(c.cpScore(p),0);
+  assert.equal(c.cpScore({likes:[null,45]}),45);
+  assert.equal(c.cpScore({likes:[null]}),-1);
+  for(const kind of ['g','pick','f']){
+    p.kind=kind;
+    const html=c.bdPostHtml(B,{p,r:{it:{i:'post',t:1,dn:['x']},u:'other'}},0,[],{});
+    assert.ok(html.includes(kind==='f'?'재밌어요':'좋아요'));
+    assert.match(html,/작성자 입력/);
+    assert.doesNotMatch(html,/비추천|싫어요|data-v="down"/);
+  }
+});
+
+test('대회 아크 드롭다운은 전체 아크를 캐릭터 속성별로 제공', () => {
+  const ARKT=JSON.parse(read('../shared/assets/ark-icons.js').match(/var ARKT = (.*);/)[1]);
+  const store=Object.values(JSON.parse(readFileSync(new URL('../../character-site/data/characters.json',import.meta.url),'utf8')));
+  const CAT={byId:Object.fromEntries(store.map((c,i)=>['t'+i,c]))};
+  const c=load({store,CAT,ARKT});
+  store.forEach((ch,i)=>{
+    const expected=Object.keys(ARKT).filter(n=>ARKT[n]===ch.ark);
+    assert.deepEqual(plain(c.cpArks('t'+i)).sort(),expected.sort(),ch.name);
+  });
 });
