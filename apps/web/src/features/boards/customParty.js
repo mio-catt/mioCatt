@@ -129,7 +129,7 @@
   }
   function cpCover(p,it) {
     var v=p.y[0];
-    return (it && it.clip ? '<video controls playsinline preload="none" aria-label="'+esc(p.ti)+'" src="'+esc(CM_API.replace(/\/+$/,'')+'/c/customParty/'+it.i+'/'+it.clip)+'"></video>' : v ? '<button type="button" class="cp-video" data-act="yt" data-id="'+v[0]+'" data-t="'+esc(p.ti)+'" aria-label="'+esc(p.ti)+' 영상 보기"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+v[0]+'/hqdefault.jpg"><span>▶</span></button>' : '')+
+    return (it && it.clip ? '<video controls playsinline preload="none" aria-label="'+esc(p.ti)+'" src="'+esc(CM_API.replace(/\/+$/,'')+'/c/customParty/'+it.i+'/'+it.clip)+'"></video>' : v ? '<button type="button" class="cp-video" data-act="yt" data-id="'+v[0]+'" data-t="'+esc(p.ti)+'" aria-label="'+esc(p.ti)+' 영상 보기"><img loading="lazy" alt="" onerror="this.remove()" src="https://i.ytimg.com/vi/'+v[0]+'/hqdefault.jpg"><span>▶</span></button>' : '')+
       '<div class="cp-label"><strong>'+CP_KINDS[p.kind]+'</strong></div>';
   }
   var CP_END = Date.parse('2027-02-03T00:00:00+09:00');

@@ -1,0 +1,154 @@
+/* 테마곡 플레이어: 화면 하단에 고정 */
+.player { position: fixed; left: 0; right: 0; bottom: 0; z-index: 80; display: grid; grid-template-columns: 1fr minmax(0, 1.4fr) 1fr; align-items: center; gap: 16px;
+  padding: 10px 20px calc(10px + env(safe-area-inset-bottom, 0px)); background: #212121; color: #f1f1f1; box-shadow: 0 -8px 24px rgba(0,0,0,.45); }
+body.has-player { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)); }
+.pl-left, .pl-right { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.pl-right { justify-content: flex-end; }
+.pl-mid { display: flex; align-items: center; justify-content: center; gap: 14px; min-width: 0; }
+.pl-btn { flex: none; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: #f1f1f1; cursor: pointer; }
+.pl-btn:hover { background: rgba(255,255,255,.12); }
+.pl-btn.big { width: 52px; height: 52px; }
+.pl-btn .i-pause, .pl-btn .i-mute { display: none; }
+.player.playing #pl-play .i-play { display: none; }
+.player.playing #pl-play .i-pause { display: block; }
+#pl-mute[aria-pressed="true"] .i-vol { display: none; }
+#pl-mute[aria-pressed="true"] .i-mute { display: block; }
+#pl-loop[aria-pressed="false"] { opacity: .45; }
+.pl-cover { flex: none; width: 56px; height: 56px; object-fit: cover; border-radius: 4px; }
+.pl-info { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
+.pl-info b { font-size: 1.05rem; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl-info span { font-size: .9rem; color: #aaa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pl-seek { position: absolute; left: 0; right: 0; top: -7px; width: 100%; height: 14px; margin: 0; padding: 0; background: transparent; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.pl-seek::-webkit-slider-runnable-track { height: 3px; background: linear-gradient(90deg, #ff0033 var(--p, 0%), rgba(255,255,255,.25) var(--p, 0%)); }
+.pl-seek::-moz-range-track { height: 3px; background: rgba(255,255,255,.25); }
+.pl-seek::-moz-range-progress { height: 3px; background: #ff0033; }
+.pl-seek::-webkit-slider-thumb { -webkit-appearance: none; width: 0; height: 0; }
+.pl-seek:hover::-webkit-slider-thumb { width: 12px; height: 12px; margin-top: -4.5px; border-radius: 50%; background: #ff0033; }
+.pl-seek::-moz-range-thumb { width: 0; height: 0; border: 0; }
+.pl-vol { flex: none; width: 90px; accent-color: #f1f1f1; }
+.pl-info { flex: 0 1 auto; }
+#pl-like[aria-pressed="true"], #pl-dislike[aria-pressed="true"] { color: #fff; background: rgba(255,255,255,.2); }
+.player.empty .pl-left, .player.empty .pl-btn#pl-loop, .player.empty #pl-like, .player.empty #pl-dislike, .player.empty #pl-shuf, .player.empty .pl-seek { opacity: .4; pointer-events: none; }
+.player.folded { transform: translateY(calc(100% - 22px)); } .player { transition: transform .25s; }
+.player.folded #pl-fold svg { transform: rotate(180deg); } .player.folded .pl-seek { display: none; }
+.pl-time { flex: none; font-size: .95rem; color: #aaa; font-variant-numeric: tabular-nums; margin-left: 8px; white-space: nowrap; }
+@media (max-width: 700px) {
+  .player { grid-template-columns: auto minmax(0, 1fr); gap: 10px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)); }
+  .pl-right, .pl-time, #pl-prev, .pl-cover { display: none; }
+  .pl-btn { width: 40px; height: 40px; } .pl-btn.big { width: 46px; height: 46px; }
+  .pl-mid { justify-content: flex-start; }
+  body.has-player { padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px)); }
+}
+/* 테마곡 플레이어(간단 모드): 재생 · 곡 정보 · 음량만 표시 */
+.player { display: flex; justify-content: center; align-items: center; gap: 12px; padding: 4px 14px calc(4px + env(safe-area-inset-bottom, 0px)); }
+.player .pl-left, .player .pl-mid, .player .pl-right { flex: none; display: flex; align-items: center; gap: 6px; }
+.player .pl-mid { flex: 0 1 auto; min-width: 0; }
+.player #pl-prev, .player #pl-next, .player .pl-time, .player .pl-cover, .player #pl-like, .player #pl-dislike, .player #pl-loop, .player #pl-shuf, .player #pl-fold, .player .pl-seek { display: none; }
+.player .pl-btn { width: 34px; height: 34px; } .player .pl-btn.big { width: 36px; height: 36px; }
+.player .pl-btn svg { width: 20px; height: 20px; } .player .pl-btn.big svg { width: 24px; height: 24px; }
+.player .pl-info { flex-direction: row; align-items: baseline; gap: 8px; line-height: 1.3; max-width: min(52vw, 460px); }
+.player .pl-info b { font-size: .92rem; } .player .pl-info span { font-size: .78rem; }
+.player .pl-vol { width: 80px; }
+body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 700px) {
+  .player { gap: 8px; padding: 4px 10px calc(4px + env(safe-area-inset-bottom, 0px)); }
+  .player .pl-right { display: flex; }
+  .player .pl-info span { display: none; } .player .pl-info { max-width: 40vw; }
+  body.has-player { padding-bottom: calc(46px + env(safe-area-inset-bottom, 0px)); }
+}
+.lang { display: inline-block; margin-right: 8px; padding: 0 6px; font-size: .72rem; font-weight: 700; color: #484d59; background: rgba(40, 60, 100, .09); border: 0; border-radius: 4px; }
+
+@media (max-width: 800px) {
+  header.site { flex-direction: column; align-items: flex-start; }
+  nav { align-self: flex-end; }
+  .grid { grid-template-columns: repeat(3, 1fr); }
+  .group-row { grid-template-columns: repeat(2, 1fr); }
+  .col.open { grid-column: 1 / -1; }
+  .col .chip { padding: 8px 12px; }
+  header.site { padding: 14px 16px; }
+  main { padding: 24px 16px 48px; }
+}
+@media (max-width: 480px) {
+  .pills, .voice-grid { grid-template-columns: 1fr; }
+}
+.burger, .nav-close, .nav-scrim, .chev { display: none; }
+.burger, .nav-close { background: none; border: 0; color: var(--ink); cursor: pointer; padding: 6px; line-height: 0; }
+
+/* 곡이 여러 개면 이전·다음·곡 선택을 보여 줘요(작은 플레이어에서도) */
+body.pl-multi .player #pl-prev, body.pl-multi .player #pl-next { display: grid; }
+.pl-tracks { max-width: min(34vw, 220px); height: 30px; padding: 0 6px; border-radius: 8px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.1); color: inherit; font: inherit; font-size: .78rem; }
+.pl-tracks option { color: #111; background: #fff; }
+.pl-src { color: inherit; font-size: .76rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.player .pl-vbtn { display:flex; align-items:center; justify-content:center; gap:5px; width:auto; padding:0 12px; border-radius:18px; font:inherit; font-size:13px; font-weight:750; white-space:nowrap; background:#a5e4e91c; color:#a5e4e9; }
+.player .pl-vbtn[hidden], .pl-src[hidden], .pl-tracks[hidden], .yt-host[hidden] { display:none; }
+.player.failed #pl-sub { color:#ffb4a8; }
+.player .pl-tracks { min-width:0; }
+.player .pl-info b { min-width:0; }
+.player .pl-info span { flex-shrink:2; }
+.player .pl-mid { min-width:0; }
+/* 상단에 펼친 영상까지 표시하도록 하단 바의 페인트 영역 제한을 해제 */
+#player:has(.yt-host:not([hidden]),.pl-volbox.open) { contain:layout; }
+.yt-host { position:absolute; bottom:calc(100% + 10px); right:16px; width:min(400px,100% - 32px); border:1px solid #353c51; border-radius:16px; background:#141725; color:#f1f3ff; box-shadow:0 12px 36px #05081842; }
+.pl-head,.pl-services,.pl-services a { display:flex; gap:6px; align-items:center; }
+.pl-head { justify-content:space-between; padding:2px 6px 2px 14px; }
+.pl-head .pl-src { text-decoration:none; font-size:13px; }
+.pl-head .pl-src:hover { text-decoration:underline; }
+.pl-screen { width:100%; aspect-ratio:16/9; min-height:200px; background:#090b10; }
+.pl-screen iframe { width:100%; height:100%; display:block; border:0; }
+.pl-services { padding:9px; }
+.pl-services a { flex:auto; justify-content:center; min-height:38px; font-size:clamp(11px,3.25vw,13px); font-weight:700; text-decoration:none; color:inherit; background:#23293a; border-radius:10px; }
+.pl-services a:hover { box-shadow:inset 0 0 0 1px currentColor; }
+/* 접은 상태: 영상이 바의 앨범 커버 자리에서 작게 이어져요(가운데를 정사각형으로 보여 줘요) */
+.yt-host.mini { position:relative; bottom:auto; right:auto; flex:none; width:36px; height:36px; overflow:hidden; border:0; border-radius:7px; box-shadow:none; cursor:pointer; }
+.yt-host.mini :is(.pl-head,.pl-services) { display:none; }
+.yt-host.mini .pl-screen { position:absolute; left:50%; top:50%; width:356px; height:200px; transform:translate(-50%,-50%) scale(.18); pointer-events:none; }
+.pl-cover:has(+ .yt-host.mini:not([hidden])) { display:none !important; }
+:root[data-theme=light] .yt-host { color:var(--light-text); background:var(--light-card); border-color:var(--light-line); }
+:root[data-theme=light] .pl-services a { background:var(--light-tile); }
+:root[data-theme=light] .player .pl-btn.pl-vbtn { background:var(--light-mint); color:var(--light-active); }
+@media (max-width:700px) {
+  .yt-host { right:8px; width:min(400px,100% - 16px); }
+  .player .pl-vbtn { gap:3px; padding:0 9px; }
+  .player .pl-info { max-width:none; }
+  .player .pl-mid { flex:1; }
+  .player .pl-info { flex:1; }
+  .player .pl-tracks { max-width:25vw; }
+  .player .pl-left,.player .pl-right { gap:1px; }
+}
+@media (max-width:380px) {
+  .player { gap:4px; padding-inline:5px; }
+  .player .pl-btn:not(.pl-vbtn) { width:31px; }
+  .pl-services { padding:7px 5px; gap:4px; }
+  .pl-services a { gap:4px; }
+}
+@media (max-height:390px) {
+  .yt-host { bottom:100%; width:min(356px,100% - 16px); }
+  .pl-head,.pl-services { padding-block:0; }
+  .pl-services a { min-height:33px; }
+}
+/* 음량 막대: 채운 쪽·남은 쪽·손잡이가 밝은 화면에서도 또렷하게 보이도록 색을 따로 정해요 */
+.player .pl-vol { --vol-on:#a5e4e9; --vol-off:#5b6480; height:20px; margin:0; padding:0; background:none; }
+:root[data-theme=light] .player .pl-vol { --vol-on:var(--light-green); --vol-off:var(--light-field); }
+.player .pl-vol::-webkit-slider-runnable-track { height:4px; border-radius:4px; background:linear-gradient(90deg,var(--vol-on) var(--p,60%),var(--vol-off) 0); }
+.player .pl-vol::-moz-range-track { height:4px; border-radius:4px; background:var(--vol-off); }
+.player .pl-vol::-moz-range-progress { height:4px; border-radius:4px; background:var(--vol-on); }
+.player .pl-vol::-webkit-slider-thumb { width:14px; height:14px; margin-top:-5px; background:var(--vol-on); }
+.player .pl-vol::-moz-range-thumb { width:14px; height:14px; background:var(--vol-on); }
+.pl-volbox { display:contents; }
+#pl-volbtn,.pl-volnum { display:none; }
+#pl-volbtn.off .i-vol { display:none; } #pl-volbtn.off .i-mute { display:block; }
+/* 폰: 음량은 스피커 단추를 누르면 바 위에 나와요. 작은 영상이 들어간 만큼 '열기'는 그림만, 제목은 두 줄까지 */
+@media (max-width:700px) {
+  .player #pl-volbtn { display:grid; } #pl-volbtn[aria-expanded=true] { background:#a5e4e91c; }
+  .pl-volbox { display:none; }
+  .pl-volbox.open { position:absolute; right:8px; bottom:calc(100% + 10px); z-index:2; display:flex; align-items:center; gap:10px; width:min(290px,100% - 16px); padding:6px 14px 6px 8px; border:1px solid #353c51; border-radius:14px; background:#141725; color:#f1f3ff; box-shadow:0 12px 36px #05081842; }
+  .pl-volbox .pl-vol { flex:1; width:auto; min-width:0; height:36px; }
+  .player .pl-volbox .pl-vol::-webkit-slider-thumb { width:20px; height:20px; margin-top:-8px; }
+  .player .pl-volbox .pl-vol::-moz-range-thumb { width:20px; height:20px; }
+  .pl-volnum { display:block; width:2em; text-align:right; font-size:13px; font-weight:700; font-variant-numeric:tabular-nums; }
+  :root[data-theme=light] .pl-volbox.open { color:var(--light-text); background:var(--light-card); border-color:var(--light-line); }
+  :root[data-theme=light] #pl-volbtn[aria-expanded=true] { background:var(--light-mint); }
+  .player:has(.yt-host.mini:not([hidden])) .pl-vbtn span { display:none; }
+  .player .pl-info b { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; white-space:normal; font-size:.8rem; line-height:1.2; }
+}
+@media (max-width:380px) { .player .pl-info b { font-size:.7rem; } }

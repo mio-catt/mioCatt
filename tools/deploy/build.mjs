@@ -31,7 +31,7 @@ const single = parts.join('');
 const siteHead = manifest.siteHead ? readFileSync(resolve(webDir, manifest.siteHead), 'utf8') : '';
 if (siteHead && single.split('<head>\n').length !== 2) throw new Error('siteHead 를 넣을 <head> 줄을 하나만 찾아야 해요.');
 // Pages는 큰 스타일 조각(캘린더·자료실)을 같은 순서로 별도 로드하고 단일 파일 미리보기는 그대로 내장합니다.
-const splitCss = ['src/shared/styles/dark-mode-compiled.css', 'src/features/calendar/calendar.css', 'src/features/media/playlist.css', 'src/shared/styles/archive.css'].map(part => {
+const splitCss = ['src/shared/styles/dark-mode-compiled.css', 'src/features/calendar/calendar.css', 'src/features/media/playlist.css', 'src/features/media/player.css', 'src/features/growth/growth.css', 'src/shared/styles/archive.css'].map(part => {
   const css = parts[manifest.parts.indexOf(part)], name = part.split('/').pop();
   if (!css || single.split(css).length !== 2) throw new Error(name + ' 스타일 조각을 확인해 주세요.');
   return { name, css, path: join(dirname(join(root, manifest.output)), name), version: createHash('sha256').update(css).digest('hex').slice(0, 12) };
@@ -80,11 +80,11 @@ if (check) {
     const buildRev = String(Date.now());
     const marked = art.html.split('__BUILD_REV__');
     if (marked.length !== 2) throw new Error('빌드 버전 자리표시자(__BUILD_REV__)를 아티팩트 한 파일에서 정확히 1개 찾아야 해요(실제로 ' + (marked.length - 1) + '개).');
-    // 조각 HTML 에 직접 적은 그림(src="assets/NTE_img_….webp")은 아티팩트에 그 파일이 없어서, 이름표(shared/asset-names.js)로 아티팩트 그림 주소(/_blob/<id>)로 바꿔요.
+    // 조각에 직접 적은 그림(HTML 의 src="assets/NTE_img_….webp", CSS 의 url("assets/NTE_img_….webp"))은 아티팩트에 그 파일이 없어서, 이름표(shared/asset-names.js)로 아티팩트 그림 주소(/_blob/<id>)로 바꿔요.
     const blobId = new Map([...single.matchAll(/"([0-9a-f]{32})": "(NTE_img_[^"]+)"/g)].map(m => [m[2], m[1]]));
-    let artHtml = marked.join(buildRev).replace(/src="assets\/(NTE_img_[^"]+)"/g, (all, name) => {
+    let artHtml = marked.join(buildRev).replace(/(src=|url\()"assets\/(NTE_img_[^"]+)"/g, (all, at, name) => {
       if (!blobId.has(name)) throw new Error('아티팩트 그림 주소를 모르는 파일이에요(asset-names.js 에 없음): ' + name);
-      return 'src="/_blob/' + blobId.get(name) + '"';
+      return at + '"/_blob/' + blobId.get(name) + '"';
     });
     // 캘린더 전용 그림(BN_CAL·BN_CALH)은 40장이 넘어서 한 파일에 넣으면 한도(16MB)를 넘어요 → dist/artifact-data/cal/ 로 빼고, 게시할 때 data/cal/ 아래로 같이 올려요.
     const calDir = join(dirname(so), 'artifact-data', 'cal'); let calLines = 0, calFiles = 0;
