@@ -4,7 +4,7 @@
 //   t    발매 제목 · ko 한국어 제목(있을 때만) · d 음원 공개일 'YYYY-MM-DD'
 //   tr   수록곡 [{ t: 제목, a: 노래한 사람, s: 길이(초), y: 유튜브 음원 ID, sp: Spotify 곡 ID, mv: 유튜브 공식 영상 ID, i: 1(반주만 있는 곡) }]
 //        y 는 공식 음원 채널(NTE10AM - Topic, UCSCFh5RDT1SI2Ko7t6o9Nrg), mv 는 공식 이환 채널 등의 영상이에요. y 가 안 틀어지면 mv 로 한 번 더 시도해요. y 가 없으면 '준비 중'으로 나와요. 방문자의 '좋아요'는 y 로 기억해요.
-//        ln 은 사이트에서 틀지 않고 유튜브로만 연결하는 영상 ID 예요(팬이 올린 음원 등). y·mv 없이 ln 만 적으면 재생 목록·오늘의 추천에서 빠지고 'YouTube ↗' 링크만 나와요.
+//        게임 속 음반(game)은 공식 음원이 없어서 y 에 팬이 올린 음원을 적어요. mv 를 비워 두면 '영상' 단추가 안 나와요.
 //   n    게임 속 설명(도감 글 그대로)
 // 캐릭터 이름은 적지 않아도 돼요: 캐릭터 정보의 테마곡(themes)에 같은 영상 ID 가 있으면 저절로 이어져요.
 // 새 캐릭터 EP 를 캐릭터 정보에만 넣어도 Playlist 에 저절로 나와요(여기에 적으면 공개일·길이까지 보여요).
@@ -37,7 +37,7 @@ window.NTE_SONGS = [
     { t: 'Seven Shades of Red', a: 'sakakosmos', s: 214, y: '3UHAMiaTEr4', sp: '7ii2n32Xf9bFcTcUrr3aPz', mv: 'pAxHS7mEGU0' },
     { t: 'Seven Shades of Red (Instrumental)', s: 214, y: 'ABRtRaqnwog', sp: '5Th4WDKuUVJN2lyLKG2pJa', i: 1 } ] },
   { id: 'tayge-tayge-rhythm', k: 'game', t: 'Tayge Tayge Rhythm', d: '2026-08-19', n: '활기찬 전자 음악. 하지만 보컬의 목소리가 어딘가 귀에 익은 듯하다…', tr: [
-    { t: 'Tayge Tayge Rhythm', a: '타기도 노래 · 연장판(팬 업로드)', s: 351, ln: 'uGa6PgNkOcg' } ] },
+    { t: 'Tayge Tayge Rhythm', a: '타기도', s: 351, y: 'uGa6PgNkOcg' } ] },
   { id: 'lullaby', k: 'ep', t: 'Lullaby', d: '2026-07-29', tr: [
     { t: 'Lullaby', a: 'Mood & Feel', s: 196, y: 'PuBj7wz1F-k', sp: '1o6lIoLXdau3dtHTpbDlNl', mv: 'R1KM6gL_A6E' },
     { t: 'Lullaby (Instrumental)', s: 196, y: 'EVIzQC9P1gg', sp: '6hzGXXbdyClfMcm5QaZxRP', i: 1 } ] },

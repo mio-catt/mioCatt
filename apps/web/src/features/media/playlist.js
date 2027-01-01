@@ -24,7 +24,7 @@
       var tr = (Array.isArray(r.tr) ? r.tr : []).map(function (t, i) {
         var y = ytIdOf(t.y), mv = ytIdOf(t.mv);
         if (y) known[y] = 1; if (mv) known[mv] = 1;
-        return { key: y || mv || r.id + '.' + (i + 1), t: t.t, a: t.a || '', s: +t.s || 0, y: y, mv: mv, ln: ytIdOf(t.ln), sp: /^[A-Za-z0-9]{22}$/.test(t.sp || '') ? t.sp : '', inst: !!t.i };
+        return { key: y || mv || r.id + '.' + (i + 1), t: t.t, a: t.a || '', s: +t.s || 0, y: y, mv: mv, sp: /^[A-Za-z0-9]{22}$/.test(t.sp || '') ? t.sp : '', inst: !!t.i };
       });
       return { id: r.id, kind: PLS_KIND[r.k] ? r.k : 'ep', t: r.t, ko: r.ko || '', d: r.d || '', n: r.n || '', tr: tr, who: whoOf(tr.reduce(function (l, t) { return l.concat(t.y, t.mv); }, []).filter(Boolean)) };
     });
@@ -60,7 +60,7 @@
     var out = [];
     rels.forEach(function (r) { r.tr.forEach(function (t) {
       var id = t.y || t.mv; if (!id) return;
-      out.push({ key: t.key, title: t.t, artist: t.a || 'NTE10AM', album: plsNorm(r.t) === plsNorm(t.t) ? '' : r.t, yt: id, alt: t.y ? t.mv : '', cover: 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg' });
+      out.push({ key: t.key, title: t.t, artist: t.a || 'NTE10AM', album: plsNorm(r.t) === plsNorm(t.t) ? '' : r.t, yt: id, alt: t.y ? t.mv : '', cover: r.kind === 'game' ? plsCover(r) : 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg' });
     }); });
     return out;
   }
@@ -72,15 +72,14 @@
   function plsTrackHtml(t, n, likes, r) {
     var id = t.y || t.mv, on = likes.indexOf(t.key) >= 0, nm = esc(t.t);
     var body = '<span class="pls-n">' + n + '</span><span class="pls-ic">' + PLS_IC.play + '</span><span class="pls-t"><b>' + nm + '</b><small>' + esc(t.a || 'NTE10AM') + '</small></span>';
-    var main = !id ? '<span class="pls-play ' + (t.ln ? 'link' : 'off') + '">' + body + '</span>'
+    var main = !id ? '<span class="pls-play off">' + body + '</span>'
       : PLS_PLAY ? '<button type="button" class="pls-play" data-pls="play" data-v="' + esc(t.key) + '" aria-label="' + nm + ' 재생">' + body + '</button>'
       : '<a class="pls-play" href="' + ytUrl(id) + '" target="_blank" rel="noopener noreferrer" aria-label="' + nm + ' 유튜브에서 듣기">' + body + '</a>';
-    return '<li class="pls-tr' + (id || t.ln ? '' : ' off') + '" data-k="' + esc(t.key) + '">' +
+    return '<li class="pls-tr' + (id ? '' : ' off') + '" data-k="' + esc(t.key) + '">' +
       (r ? '<button class="pls-cover" data-pls="album" data-v="'+esc(r.id)+'" aria-label="'+esc(r.t)+' 앨범 상세">'+plsImage(r)+'</button>' : '') + main +
       (r ? '<button class="pls-alink" data-pls="album" data-v="'+esc(r.id)+'">'+esc(r.kind==='ep'?plsNames(r):r.kind==='album'?r.t:PLS_KIND[r.kind])+'</button>' : '') +
-      '<span class="pls-len">' + (!id && !t.sp && !t.ln ? '준비 중' : t.s ? fmt(t.s) : '') + '</span>' +
+      '<span class="pls-len">' + (!id && !t.sp ? '준비 중' : t.s ? fmt(t.s) : '') + '</span>' +
       (!id && t.sp ? '<a class="pls-sub" target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/' + t.sp + '" aria-label="' + nm + ' Spotify로 듣기">Spotify ↗</a>' : '') +
-      (!id && t.ln ? '<a class="pls-sub" target="_blank" rel="noopener noreferrer" href="' + ytUrl(t.ln) + '" aria-label="' + nm + ' YouTube에서 듣기">YouTube ↗</a>' : '') +
       (t.mv && PLS_PLAY ? '<button type="button" class="pls-sub" data-pls="mv" data-v="' + t.mv + '" data-t="' + nm + '" aria-label="' + nm + ' 영상 보기">영상</button>' : '') +
       (id ? '<button type="button" class="pls-like" data-pls="fav" data-v="' + esc(t.key) + '" aria-pressed="' + on + '" aria-label="' + nm + ' 좋아요">' + PLS_IC.like + '</button>' : '') + '</li>';
   }
@@ -156,7 +155,7 @@
     var intro=PLS_INTRO[r.id];
     var about=intro && source ? '<section class="releaseAbout"><h3>앨범 소개'+
       '<a href="'+esc(ytUrl(source))+'" target="_blank" rel="noopener noreferrer">YouTube 원문 ↗</a></h3>'+
-      '<p>'+esc(intro)+'</p></section>' : r.n ? '<section class="releaseAbout"><h3>게임 속 설명</h3><p>'+esc(r.n)+'</p></section>' : '';
+      '<p>'+esc(intro)+'</p></section>' : r.n ? '<section class="releaseAbout"><h3>게임 속 설명<a href="'+esc(ytUrl(source))+'" target="_blank" rel="noopener noreferrer">음원: 팬 업로드 연장판 ↗</a></h3><p>'+esc(r.n)+'</p></section>' : '';
     var actions=PLS_PLAY && plsQueue([r]).length ? '<div class="releaseActions"><button class="pls-relplay" data-pls="rel" data-v="'+esc(r.id)+'">'+PLS_IC.play+'전체 재생</button>'+plsChip('shuffle','1','셔플')+'</div>' : '';
     return '<article class="release pls-rel" data-k="'+esc(r.id)+'" style="--tint:'+(PLS_TONES[r.id]||216)+'">'+
       '<div class="releaseHero"><div class="recordCase"><div class="vinyl" aria-hidden="true">'+plsImage(r)+'</div><span class="cover">'+plsImage(r)+'</span></div>'+
@@ -302,7 +301,7 @@
     }
     PLS.shown=album?[album]:filtered;
     var n=PLS.shown.reduce(function(a,r){return a+r.tr.length;},0);
-    var can=plsQueue(PLS.shown).length>0;   // 사이트에서 틀 수 있는 곡이 하나라도 있는지(유튜브 링크만 있는 곡은 빼고 세요)
+    var can=plsQueue(PLS.shown).length>0;   // 사이트에서 틀 수 있는 곡이 하나라도 있는지
     if(PLS_PLAY)find('.pls-open').disabled=!can;
     root.classList.toggle('is-home',home);
     root.classList.toggle('is-album',!!album);
@@ -351,7 +350,7 @@
     else if(a==='pick'){
       if(Date.now()<PLS.block)return true;
       if(queueKey()===v)playerToggle();
-      else playerQueue(plsQueue(PLS.picks.map(function(p){return {t:p.r.t,tr:[p.t]};})),PLS.pick);
+      else playerQueue(plsQueue(PLS.picks.map(function(p){return Object.assign({},p.r,{tr:[p.t]});})),PLS.pick);
     }else return false;
     return true;
   }

@@ -966,7 +966,7 @@ body.pl-multi .player #pl-prev, body.pl-multi .player #pl-next { display: grid; 
   .pl-head,.pl-services { padding-block:0; }
   .pl-services a { min-height:33px; }
 }
-</style><link rel="stylesheet" href="playlist.css?v=f63e4c34cb55"><style>
+</style><link rel="stylesheet" href="playlist.css?v=7f97214a7b41"><style>
 /* 모바일: 목록을 작고 촘촘하게(3열), 분류는 한 줄 + 하단 시트로 보여서 스크롤 길이를 줄임 */
 @media (max-width: 800px) {
   html { -webkit-text-size-adjust: 100%; }
@@ -8500,15 +8500,17 @@ function statIcHtml(label) {
   panel.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', doPause); });
 
   function setListenLinks(id) {
-    var song;
+    var song, game = false;
     (window.NTE_SONGS || []).some(function (release) {
       song = release.tr.find(function (track) { return track.y === id || track.mv === id; });
+      game = !!song && release.k === 'game';
       return !!song;
     });
     $('pl-music').href = 'https://music.youtube.com/watch?v=' + (song && ytIdOf(song.y) || id);
     var spotify = $('pl-spotify'), direct = song && /^[A-Za-z0-9]{22}$/.test(song.sp || '');
     spotify.href = direct ? 'https://open.spotify.com/track/' + song.sp :
       'https://open.spotify.com/search/' + encodeURIComponent('NTE10AM ' + (song ? song.t : tracks[ti].title));
+    spotify.hidden = game && !direct;   // 게임 속 음반은 Spotify 에 없어요
     spotify.lastChild.textContent = direct ? 'Spotify로 듣기' : 'Spotify에서 검색';
   }
   function loadYT(cb) {
@@ -8674,7 +8676,7 @@ function statIcHtml(label) {
 //   t    발매 제목 · ko 한국어 제목(있을 때만) · d 음원 공개일 'YYYY-MM-DD'
 //   tr   수록곡 [{ t: 제목, a: 노래한 사람, s: 길이(초), y: 유튜브 음원 ID, sp: Spotify 곡 ID, mv: 유튜브 공식 영상 ID, i: 1(반주만 있는 곡) }]
 //        y 는 공식 음원 채널(NTE10AM - Topic, UCSCFh5RDT1SI2Ko7t6o9Nrg), mv 는 공식 이환 채널 등의 영상이에요. y 가 안 틀어지면 mv 로 한 번 더 시도해요. y 가 없으면 '준비 중'으로 나와요. 방문자의 '좋아요'는 y 로 기억해요.
-//        ln 은 사이트에서 틀지 않고 유튜브로만 연결하는 영상 ID 예요(팬이 올린 음원 등). y·mv 없이 ln 만 적으면 재생 목록·오늘의 추천에서 빠지고 'YouTube ↗' 링크만 나와요.
+//        게임 속 음반(game)은 공식 음원이 없어서 y 에 팬이 올린 음원을 적어요. mv 를 비워 두면 '영상' 단추가 안 나와요.
 //   n    게임 속 설명(도감 글 그대로)
 // 캐릭터 이름은 적지 않아도 돼요: 캐릭터 정보의 테마곡(themes)에 같은 영상 ID 가 있으면 저절로 이어져요.
 // 새 캐릭터 EP 를 캐릭터 정보에만 넣어도 Playlist 에 저절로 나와요(여기에 적으면 공개일·길이까지 보여요).
@@ -8707,7 +8709,7 @@ window.NTE_SONGS = [
     { t: 'Seven Shades of Red', a: 'sakakosmos', s: 214, y: '3UHAMiaTEr4', sp: '7ii2n32Xf9bFcTcUrr3aPz', mv: 'pAxHS7mEGU0' },
     { t: 'Seven Shades of Red (Instrumental)', s: 214, y: 'ABRtRaqnwog', sp: '5Th4WDKuUVJN2lyLKG2pJa', i: 1 } ] },
   { id: 'tayge-tayge-rhythm', k: 'game', t: 'Tayge Tayge Rhythm', d: '2026-08-19', n: '활기찬 전자 음악. 하지만 보컬의 목소리가 어딘가 귀에 익은 듯하다…', tr: [
-    { t: 'Tayge Tayge Rhythm', a: '타기도 노래 · 연장판(팬 업로드)', s: 351, ln: 'uGa6PgNkOcg' } ] },
+    { t: 'Tayge Tayge Rhythm', a: '타기도', s: 351, y: 'uGa6PgNkOcg' } ] },
   { id: 'lullaby', k: 'ep', t: 'Lullaby', d: '2026-07-29', tr: [
     { t: 'Lullaby', a: 'Mood & Feel', s: 196, y: 'PuBj7wz1F-k', sp: '1o6lIoLXdau3dtHTpbDlNl', mv: 'R1KM6gL_A6E' },
     { t: 'Lullaby (Instrumental)', s: 196, y: 'EVIzQC9P1gg', sp: '6hzGXXbdyClfMcm5QaZxRP', i: 1 } ] },
@@ -8786,7 +8788,7 @@ window.NTE_SONGS = [
       var tr = (Array.isArray(r.tr) ? r.tr : []).map(function (t, i) {
         var y = ytIdOf(t.y), mv = ytIdOf(t.mv);
         if (y) known[y] = 1; if (mv) known[mv] = 1;
-        return { key: y || mv || r.id + '.' + (i + 1), t: t.t, a: t.a || '', s: +t.s || 0, y: y, mv: mv, ln: ytIdOf(t.ln), sp: /^[A-Za-z0-9]{22}$/.test(t.sp || '') ? t.sp : '', inst: !!t.i };
+        return { key: y || mv || r.id + '.' + (i + 1), t: t.t, a: t.a || '', s: +t.s || 0, y: y, mv: mv, sp: /^[A-Za-z0-9]{22}$/.test(t.sp || '') ? t.sp : '', inst: !!t.i };
       });
       return { id: r.id, kind: PLS_KIND[r.k] ? r.k : 'ep', t: r.t, ko: r.ko || '', d: r.d || '', n: r.n || '', tr: tr, who: whoOf(tr.reduce(function (l, t) { return l.concat(t.y, t.mv); }, []).filter(Boolean)) };
     });
@@ -8822,7 +8824,7 @@ window.NTE_SONGS = [
     var out = [];
     rels.forEach(function (r) { r.tr.forEach(function (t) {
       var id = t.y || t.mv; if (!id) return;
-      out.push({ key: t.key, title: t.t, artist: t.a || 'NTE10AM', album: plsNorm(r.t) === plsNorm(t.t) ? '' : r.t, yt: id, alt: t.y ? t.mv : '', cover: 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg' });
+      out.push({ key: t.key, title: t.t, artist: t.a || 'NTE10AM', album: plsNorm(r.t) === plsNorm(t.t) ? '' : r.t, yt: id, alt: t.y ? t.mv : '', cover: r.kind === 'game' ? plsCover(r) : 'https://i.ytimg.com/vi/' + id + '/mqdefault.jpg' });
     }); });
     return out;
   }
@@ -8834,15 +8836,14 @@ window.NTE_SONGS = [
   function plsTrackHtml(t, n, likes, r) {
     var id = t.y || t.mv, on = likes.indexOf(t.key) >= 0, nm = esc(t.t);
     var body = '<span class="pls-n">' + n + '</span><span class="pls-ic">' + PLS_IC.play + '</span><span class="pls-t"><b>' + nm + '</b><small>' + esc(t.a || 'NTE10AM') + '</small></span>';
-    var main = !id ? '<span class="pls-play ' + (t.ln ? 'link' : 'off') + '">' + body + '</span>'
+    var main = !id ? '<span class="pls-play off">' + body + '</span>'
       : PLS_PLAY ? '<button type="button" class="pls-play" data-pls="play" data-v="' + esc(t.key) + '" aria-label="' + nm + ' 재생">' + body + '</button>'
       : '<a class="pls-play" href="' + ytUrl(id) + '" target="_blank" rel="noopener noreferrer" aria-label="' + nm + ' 유튜브에서 듣기">' + body + '</a>';
-    return '<li class="pls-tr' + (id || t.ln ? '' : ' off') + '" data-k="' + esc(t.key) + '">' +
+    return '<li class="pls-tr' + (id ? '' : ' off') + '" data-k="' + esc(t.key) + '">' +
       (r ? '<button class="pls-cover" data-pls="album" data-v="'+esc(r.id)+'" aria-label="'+esc(r.t)+' 앨범 상세">'+plsImage(r)+'</button>' : '') + main +
       (r ? '<button class="pls-alink" data-pls="album" data-v="'+esc(r.id)+'">'+esc(r.kind==='ep'?plsNames(r):r.kind==='album'?r.t:PLS_KIND[r.kind])+'</button>' : '') +
-      '<span class="pls-len">' + (!id && !t.sp && !t.ln ? '준비 중' : t.s ? fmt(t.s) : '') + '</span>' +
+      '<span class="pls-len">' + (!id && !t.sp ? '준비 중' : t.s ? fmt(t.s) : '') + '</span>' +
       (!id && t.sp ? '<a class="pls-sub" target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/' + t.sp + '" aria-label="' + nm + ' Spotify로 듣기">Spotify ↗</a>' : '') +
-      (!id && t.ln ? '<a class="pls-sub" target="_blank" rel="noopener noreferrer" href="' + ytUrl(t.ln) + '" aria-label="' + nm + ' YouTube에서 듣기">YouTube ↗</a>' : '') +
       (t.mv && PLS_PLAY ? '<button type="button" class="pls-sub" data-pls="mv" data-v="' + t.mv + '" data-t="' + nm + '" aria-label="' + nm + ' 영상 보기">영상</button>' : '') +
       (id ? '<button type="button" class="pls-like" data-pls="fav" data-v="' + esc(t.key) + '" aria-pressed="' + on + '" aria-label="' + nm + ' 좋아요">' + PLS_IC.like + '</button>' : '') + '</li>';
   }
@@ -8918,7 +8919,7 @@ window.NTE_SONGS = [
     var intro=PLS_INTRO[r.id];
     var about=intro && source ? '<section class="releaseAbout"><h3>앨범 소개'+
       '<a href="'+esc(ytUrl(source))+'" target="_blank" rel="noopener noreferrer">YouTube 원문 ↗</a></h3>'+
-      '<p>'+esc(intro)+'</p></section>' : r.n ? '<section class="releaseAbout"><h3>게임 속 설명</h3><p>'+esc(r.n)+'</p></section>' : '';
+      '<p>'+esc(intro)+'</p></section>' : r.n ? '<section class="releaseAbout"><h3>게임 속 설명<a href="'+esc(ytUrl(source))+'" target="_blank" rel="noopener noreferrer">음원: 팬 업로드 연장판 ↗</a></h3><p>'+esc(r.n)+'</p></section>' : '';
     var actions=PLS_PLAY && plsQueue([r]).length ? '<div class="releaseActions"><button class="pls-relplay" data-pls="rel" data-v="'+esc(r.id)+'">'+PLS_IC.play+'전체 재생</button>'+plsChip('shuffle','1','셔플')+'</div>' : '';
     return '<article class="release pls-rel" data-k="'+esc(r.id)+'" style="--tint:'+(PLS_TONES[r.id]||216)+'">'+
       '<div class="releaseHero"><div class="recordCase"><div class="vinyl" aria-hidden="true">'+plsImage(r)+'</div><span class="cover">'+plsImage(r)+'</span></div>'+
@@ -9064,7 +9065,7 @@ window.NTE_SONGS = [
     }
     PLS.shown=album?[album]:filtered;
     var n=PLS.shown.reduce(function(a,r){return a+r.tr.length;},0);
-    var can=plsQueue(PLS.shown).length>0;   // 사이트에서 틀 수 있는 곡이 하나라도 있는지(유튜브 링크만 있는 곡은 빼고 세요)
+    var can=plsQueue(PLS.shown).length>0;   // 사이트에서 틀 수 있는 곡이 하나라도 있는지
     if(PLS_PLAY)find('.pls-open').disabled=!can;
     root.classList.toggle('is-home',home);
     root.classList.toggle('is-album',!!album);
@@ -9113,7 +9114,7 @@ window.NTE_SONGS = [
     else if(a==='pick'){
       if(Date.now()<PLS.block)return true;
       if(queueKey()===v)playerToggle();
-      else playerQueue(plsQueue(PLS.picks.map(function(p){return {t:p.r.t,tr:[p.t]};})),PLS.pick);
+      else playerQueue(plsQueue(PLS.picks.map(function(p){return Object.assign({},p.r,{tr:[p.t]});})),PLS.pick);
     }else return false;
     return true;
   }

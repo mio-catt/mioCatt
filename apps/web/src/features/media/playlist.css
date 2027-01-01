@@ -1,10 +1,10 @@
 .pls-tr { display: flex; align-items: center; gap: 4px; min-width: 0; border-radius: 10px; }
 .pls-tr + .pls-tr { border-top: 1px solid var(--line); }
 .pls-play { flex: 1 1 auto; min-width: 0; min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 6px 8px; border: 0; border-radius: 10px; background: none; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
-.pls-play.off { cursor: default; opacity: .55; } .pls-play.link { cursor: default; }
+.pls-play.off { cursor: default; opacity: .55; }
 button.pls-play:hover, a.pls-play:hover { background: color-mix(in srgb, currentColor 8%, transparent); }
 .pls-n { flex: none; width: 1.6em; text-align: center; font-size: .84rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-.pls-ic { flex: none; display: grid; place-items: center; width: 22px; height: 22px; } .pls-play.off .pls-ic { visibility: hidden; } .pls-play.link .pls-ic { display: none; }
+.pls-ic { flex: none; display: grid; place-items: center; width: 22px; height: 22px; } .pls-play.off .pls-ic { visibility: hidden; }
 .pls-ic .i-pause, .pls-tr.playing .pls-ic .i-play { display: none; } .pls-tr.playing .pls-ic .i-pause { display: block; }
 .pls-t { min-width: 0; display: grid; } .pls-t b, .pls-t small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .pls-t b { font-size: .94rem; } .pls-t small { font-size: .78rem; color: var(--muted); }

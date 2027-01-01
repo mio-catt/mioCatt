@@ -79,15 +79,17 @@
   panel.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', doPause); });
 
   function setListenLinks(id) {
-    var song;
+    var song, game = false;
     (window.NTE_SONGS || []).some(function (release) {
       song = release.tr.find(function (track) { return track.y === id || track.mv === id; });
+      game = !!song && release.k === 'game';
       return !!song;
     });
     $('pl-music').href = 'https://music.youtube.com/watch?v=' + (song && ytIdOf(song.y) || id);
     var spotify = $('pl-spotify'), direct = song && /^[A-Za-z0-9]{22}$/.test(song.sp || '');
     spotify.href = direct ? 'https://open.spotify.com/track/' + song.sp :
       'https://open.spotify.com/search/' + encodeURIComponent('NTE10AM ' + (song ? song.t : tracks[ti].title));
+    spotify.hidden = game && !direct;   // 게임 속 음반은 Spotify 에 없어요
     spotify.lastChild.textContent = direct ? 'Spotify로 듣기' : 'Spotify에서 검색';
   }
   function loadYT(cb) {

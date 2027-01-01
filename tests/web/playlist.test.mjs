@@ -20,7 +20,7 @@ const base = { q: '', kind: 'all', inst: false, like: false, sort: 'new' };
 const names = rels => plain(rels.flatMap(r => r.tr.map(t => t.t)));
 
 test('노래 자료: 발매 id 와 영상 ID 가 겹치지 않고 형식이 맞다', () => {
-  const S = load().window.NTE_SONGS, ids = S.map(r => r.id), y = S.flatMap(r => r.tr.flatMap(t => [t.y, t.mv, t.ln].filter(Boolean)));
+  const S = load().window.NTE_SONGS, ids = S.map(r => r.id), y = S.flatMap(r => r.tr.flatMap(t => [t.y, t.mv].filter(Boolean)));
   assert.equal(new Set(ids).size, ids.length); assert.equal(new Set(y).size, y.length, '같은 영상 ID 가 두 번');
   for (const v of y) assert.match(v, /^[A-Za-z0-9_-]{11}$/);
   for (const r of S) { assert.match(r.id, /^[a-z0-9-]+$/); assert.match(r.d, /^\d{4}-\d\d-\d\d$/); assert.ok(['ep', 'theme', 'album', 'cover', 'game'].includes(r.k), r.id); assert.ok(r.tr.length); }
@@ -55,7 +55,7 @@ test('검색 · 분류 · 반주곡 · 좋아요 · 정렬', () => {
 
 test('재생 순서: 주소 없는 곡은 빠지고, 섞어도 곡은 그대로, 음원이 막히면 쓸 공식 영상이 함께 실린다', () => {
   const c = load(), rels = c.plsFilter(c.plsReleases(c.window.NTE_SONGS, CHARS), { ...base, inst: true }, []), q = c.plsQueue(rels);
-  assert.ok(q.every(t => /^[\w-]{11}$/.test(t.yt))); assert.equal(q.length, names(rels).length - 3);
+  assert.ok(q.every(t => /^[\w-]{11}$/.test(t.yt))); assert.equal(q.length, names(rels).length - 2);
   assert.deepEqual(plain(q[0]), { key: 'M6GVLpCzhDg', title: 'Halfway to Somewhere', artist: 'Shymie', album: '', yt: 'M6GVLpCzhDg', alt: 'Yh4Ef4VIwV4', cover: 'https://i.ytimg.com/vi/M6GVLpCzhDg/mqdefault.jpg' });
   const s = c.plsShuffle(q, () => 0); assert.notDeepEqual(plain(s), plain(q)); assert.deepEqual(plain(s.map(t => t.key)).sort(), plain(q.map(t => t.key)).sort());
 });
@@ -72,14 +72,12 @@ test('사이트는 재생 버튼, 아티팩트는 유튜브 링크가 나온다'
   assert.match(load().plsTrackHtml({ ...t, y: '', mv: '' }, 1, []), /준비 중/);
 });
 
-test('게임 속 음반(Tayge Tayge Rhythm): 사이트에서는 틀지 않고 유튜브 링크만 나오며, 재생 목록과 오늘의 추천에 섞이지 않는다', () => {
-  for (const c of [load(), load(true)]) {
-    const all = c.plsReleases(c.window.NTE_SONGS, CHARS), r = all.find(x => x.id === 'tayge-tayge-rhythm'), html = c.plsRelHtml(r, []);
-    assert.equal(c.plsQueue([r]).length, 0); assert.ok(!c.plsQueue(all).some(t => t.key === r.tr[0].key));
-    assert.ok(html.includes('href="https://www.youtube.com/watch?v=uGa6PgNkOcg"')); assert.match(html, /5:51/); assert.match(html, /팬 업로드/);
-    assert.doesNotMatch(html, /data-pls="(play|mv|rel|shuffle)"|준비 중|i\.ytimg\.com|releaseVideo/);
-    assert.deepEqual(names(c.plsFilter(all, { ...base, q: '타기도' }, [])), ['Tayge Tayge Rhythm']); assert.deepEqual(names(c.plsFilter(all, { ...base, kind: 'game' }, [])), ['Tayge Tayge Rhythm']);
-  }
+test('게임 속 음반(Tayge Tayge Rhythm): 다른 곡과 같은 재생·좋아요 줄로 나오고 영상 단추는 없다', () => {
+  const c = load(), all = c.plsReleases(c.window.NTE_SONGS, CHARS), r = all.find(x => x.id === 'tayge-tayge-rhythm'), row = c.plsTrackHtml(r.tr[0], 1, [], r), html = c.plsRelHtml(r, []);
+  assert.match(row, /data-pls="play" data-v="uGa6PgNkOcg"/); assert.match(row, /data-pls="fav"/); assert.match(row, /5:51/); assert.doesNotMatch(row, /data-pls="mv"|YouTube ↗/);
+  assert.equal(c.plsQueue([r])[0].cover, 'assets/playlist/NTE_img_AlbumCover_tayge-tayge-rhythm.jpg');
+  assert.match(html, /팬 업로드 연장판/); assert.doesNotMatch(html, /releaseVideo/);
+  assert.deepEqual(names(c.plsFilter(all, { ...base, q: '타기도' }, [])), ['Tayge Tayge Rhythm']); assert.deepEqual(names(c.plsFilter(all, { ...base, kind: 'game' }, [])), ['Tayge Tayge Rhythm']);
 });
 
 test('플레이어: 반복 버튼의 처음 표시가 실제 설정과 맞고, 듣는 중에는 화면을 옮겨도 목록이 유지된다', () => {
