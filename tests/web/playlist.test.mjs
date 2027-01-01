@@ -85,6 +85,13 @@ test('플레이어: 반복 버튼의 처음 표시가 실제 설정과 맞고, �
   assert.match(player, /if \(queueOn\) \{\s*if \(ytState === 1 \|\| ytState === 3 \|\| rtInner\(location\.hash\) === 'playlist'\) return;/);
 });
 
+test('플레이어: 다른 브라우저 탭을 보는 동안에도 멈추지 않고, 재생 상태와 다음 곡 넘김이 이어진다', () => {
+  const c = { ytMode: true, player: {}, panel: {}, document: { hidden: true } }; vm.createContext(c);
+  vm.runInContext(/function panelOpen\(\) \{.*\}/.exec(player)[0], c);
+  assert.equal(c.panelOpen(), true); c.panel.hidden = true; assert.equal(c.panelOpen(), false, '미니 플레이어를 접으면 멈춤');
+  assert.doesNotMatch(player, /visibilitychange/);
+});
+
 test('오늘의 추천은 같은 날에는 일정하고, 서로 다른 앨범에서 반주가 아닌 곡을 5곡 뽑는다', () => {
   const c = load(), all = c.plsReleases(c.window.NTE_SONGS, CHARS);
   const keys = d => plain(c.plsPicks(all, d).map(p => p.t.key));

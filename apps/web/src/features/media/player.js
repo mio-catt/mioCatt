@@ -51,7 +51,8 @@
   $('pl-seek').addEventListener('input', function () { seeking = true; this.style.setProperty('--p', (this.value / 10) + '%'); var d = durT(); if (d) doSeek(this.value / 1000 * d); });
   $('pl-seek').addEventListener('change', function () { seeking = false; });
   var panel = $('yt-host'), ytReady = false, ytAuto = false, ytPending = false, ytSkip;
-  function panelOpen() { return ytMode && !player.hidden && !panel.hidden && !document.hidden; }
+  // 다른 브라우저 탭을 보고 있어도(document.hidden) 펼쳐 둔 것으로 봐요 — 음악이 끊기지 않고 다음 곡으로 이어지게
+  function panelOpen() { return ytMode && !player.hidden && !panel.hidden; }
   function setPanel(open) {
     if (!open) { doPause(); ytState = -1; }
     panel.hidden = !open;
@@ -74,7 +75,6 @@
     else openYT(ytPending);
   });
   player.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !panel.hidden) foldYT(); });
-  document.addEventListener('visibilitychange', function () { if (document.hidden && ytMode) doPause(); });
   window.addEventListener('pagehide', function () { if (ytMode) doPause(); });
   panel.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', doPause); });
 
