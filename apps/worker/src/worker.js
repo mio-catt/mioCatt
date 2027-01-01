@@ -40,9 +40,9 @@ function throttle(env, kind, who, now = Date.now()) { // 0 = 통과, 양수 = �
   return 0;
 }
 // 배포 확인용: 지금 돌고 있는 Worker 가 어느 규칙 묶음인지 알려 줘요(저장소의 코드와 대조해 '배포를 깜빡했는지' 확인). 규칙을 바꿀 때 이 값도 같이 올립니다.
-const WORKER_VERSION = '2026-12-23.1';
+const WORKER_VERSION = '2027-01-02.1';
 const FEATURES = ['corrupt-guard', 'work-id-replay', 'rev-check', 'duplicate-candidate-check', 'rate-limit', 'body-limit', 'github-timeout', 'admin-delete', 'feedback-relay'];
-const metaInfo = env => ({ service: 'nte-comments', version: WORKER_VERSION, features: FEATURES, limits: { maxItems: MAX_ITEMS, maxBodyBytes: MAX_BODY, minGapMs: MIN_GAP_MS, readPerMin: Number(env.RATE_READ) || RATE_DEFAULT.read, writePerMin: Number(env.RATE_WRITE) || RATE_DEFAULT.write }, boardAllowList: !!env.BOARD_PATTERN });
+const metaInfo = env => ({ contestEnd:SEASON2_END, ...(env.VIDEOS ? { contestVideo:true } : {}), service: 'nte-comments', version: WORKER_VERSION, features: FEATURES, limits: { maxItems: MAX_ITEMS, maxBodyBytes: MAX_BODY, minGapMs: MIN_GAP_MS, readPerMin: Number(env.RATE_READ) || RATE_DEFAULT.read, writePerMin: Number(env.RATE_WRITE) || RATE_DEFAULT.write }, boardAllowList: !!env.BOARD_PATTERN });
 const clientIp = req => req.headers.get('CF-Connecting-IP') || 'unknown';
 const fail = (code, status) => { const e = new Error(code); e.code = code; e.status = status; return e; };
 
@@ -103,14 +103,14 @@ async function save(env, cid, items, sha) {
 async function mutate(env, cid, fn) { // 읽고-고치고-쓰기, 동시 쓰기 충돌 시 재시도. 결과가 그대로면 쓰지 않음
   for (let n = 0; ; n++) {
     const f = await load(env, cid, true);
-    const out = fn(f.items.slice()); if (out.error) return out;
+    const out = await fn(f.items.slice()); if (out.error) return out;
     if (JSON.stringify(out.items) === JSON.stringify(f.items)) return out; // 변화 없음: 저장소에 쓰지 않음
     try { await save(env, cid, out.items, f.sha); return out; }
     catch (e) { if (e.conflict && n < 3) { await new Promise(r => setTimeout(r, 250 + Math.random() * 500)); continue; } throw e; }
   }
 }
 const str = (x, re) => typeof x === 'string' && re.test(x); // 문자열일 때만 정규식 검사(숫자·배열이 문자열처럼 통과하는 것 방지)
-const clean = it => ({ i: it.i, k: it.k, t: it.t, v: it.v, d: it.d, e: it.e, u: it.u, p: it.p, g: it.g, up: it.up, dn: it.dn, r: REV(it) }); // r: 수정 번호. 수정할 때 보던 번호를 rev 로 보내면 그 사이 다른 수정이 있었는지 검사해요
+const clean = it => ({ ...(it.clip ? { clip:it.clip } : {}), i: it.i, k: it.k, t: it.t, v: it.v, d: it.d, e: it.e, u: it.u, p: it.p, g: it.g, up: it.up, dn: it.dn, r: REV(it) }); // r: 수정 번호. 수정할 때 보던 번호를 rev 로 보내면 그 사이 다른 수정이 있었는지 검사해요
 const sid = u => u.slice(0, 12); // 좋아요·싫어요 표시용 짧은 번호
 
 // ── 쓰기 규칙: 구형(/c/…)과 새 API(/api/v1/…)가 같은 함수를 부릅니다(저장 규칙의 단일 정본) ──
@@ -391,6 +391,77 @@ async function feedback(req, env, h, allowed) {
   } catch (e) { return json({ error: 'upstream' }, 502, h); }
 }
 
+
+// Only the contest accepts an optional video. The R2 bucket stays private.
+// Bind VIDEOS to enable. No object keys or filenames are accepted from clients.
+const CLIP_MAX = 20 * 1024 * 1024;
+async function clipBody(req, env, p) {
+  if (!env.VIDEOS || p[1] !== 'customParty' ||
+      !((req.method === 'POST' && p.length === 2) || (req.method === 'PUT' && p.length === 3 && ID.test(p[2]))))
+    throw fail('bad_item', 400);
+  if (contestClosed(p[1], Date.now())) throw fail('closed', 403);
+  const size = Number(req.headers.get('Content-Length'));
+  if (!(size > 0 && size <= CLIP_MAX + 16384)) throw fail('too_large', 413);
+  if (throttle({ RATE_WRITE: 4 }, 'write', 'clip:' + clientIp(req))) throw fail('rate_limited', 429);
+  let form;
+  try { form = await req.formData(); } catch { throw fail('bad_item', 400); }
+  const file = form.get('video'), data = form.get('data');
+  if ([...form.keys()].length !== 2 || typeof data !== 'string' || data.length > MAX_BODY ||
+      !file || !file.size || file.size > CLIP_MAX) throw fail('bad_item', 400);
+  const head = new Uint8Array(await file.slice(0, 12).arrayBuffer());
+  const mp4 = file.type === 'video/mp4' && String.fromCharCode(...head.slice(4, 8)) === 'ftyp';
+  const webm = file.type === 'video/webm' && [26,69,223,163].every((v,i) => head[i] === v);
+  if (!mp4 && !webm) throw fail('bad_video', 400);
+  return { file, data };
+}
+async function writeClip(env, cid, id, file, remove, change) {
+  if (cid !== 'customParty') return mutate(env, cid, change);
+  let previous, key;
+  const result = await mutate(env, cid, async list => {
+    const old = list.find(it => it.i === id);
+    previous = old?.clip;
+    const out = change(list);
+    if (out.error || out.replayed) return out;
+    if (file) {
+      if (out.item.p) return { error:'bad_item', status:400 };
+      if (!key) {
+        key = crypto.randomUUID();
+        await env.VIDEOS.put(key, file, { httpMetadata:{ contentType:file.type } });
+      }
+      const now = Date.now();
+      if (contestClosed(cid, now)) return { error:'closed', status:403 };
+      if (old) out.item.e = now; else out.item.t = now;
+      out.item.clip = key;
+    } else if (remove && out.item) delete out.item.clip;
+    return out;
+  });
+  // A timeout during a GitHub save can indicate a successful commit. Only
+  // discard an object when the commit outcome is known.
+  const discard = result.error || result.replayed ? key : (previous !== result.item?.clip && previous);
+  if (discard && env.VIDEOS) await env.VIDEOS.delete(discard).catch(() => {});
+  return result;
+}
+async function serveClip(req, env, p, h) {
+  if (!env.VIDEOS || !ID.test(p[2]) || !/^[0-9a-f-]{36}$/.test(p[3])) return json({error:'not_found'},404,h);
+  if (throttle(env,'read',clientIp(req))) return json({error:'rate_limited'},429,h);
+  const { items } = await load(env, 'customParty', false);
+  if (!items.some(it => it.i === p[2] && !it.g && !it.p && it.clip === p[3] && it.t < SEASON2_END))
+    return json({error:'not_found'},404,h);
+  const info = await env.VIDEOS.head(p[3]);
+  if (!info) return json({error:'not_found'},404,h);
+  const range = req.headers.get('Range'), m = range && /^bytes=(\d*)-(\d*)$/.exec(range);
+  const start = !m ? 0 : m[1] ? Number(m[1]) : Math.max(0,info.size-Number(m[2]));
+  const end = m && m[1] && m[2] ? Math.min(info.size-1,Number(m[2])) : info.size-1;
+  if (range && (!m || start > end)) return new Response(null,{status:416,headers:{...h,'Content-Range':'bytes */'+info.size}});
+  const length = end-start+1;
+  const obj = req.method === 'HEAD' ? null : await env.VIDEOS.get(p[3],{range:{offset:start,length}});
+  return new Response(obj?.body, { status: m ? 206 : 200, headers: {
+    ...h, 'Content-Type':info.httpMetadata.contentType, 'X-Content-Type-Options':'nosniff',
+    'Content-Security-Policy':"default-src 'none'; sandbox", 'Accept-Ranges':'bytes', 'Content-Length':String(length),
+    ...(m ? {'Content-Range':'bytes '+start+'-'+end+'/'+info.size} : {})
+  }});
+}
+
 export default {
   async fetch(req, env) {
     const { h, allowed } = cors(req, env), url = new URL(req.url), p = url.pathname.split('/').filter(Boolean);
@@ -401,14 +472,16 @@ export default {
     if (p[0] !== 'c' || !p[1] || !CID.test(p[1]) || (env.BOARD_PATTERN && !new RegExp(env.BOARD_PATTERN).test(p[1]))) return json({ error: 'not_found' }, 404, h);
     const cid = p[1];
     try {
+      if (cid === 'customParty' && p.length === 4 && ['GET','HEAD'].includes(req.method)) return await serveClip(req,env,p,h);
       if (req.method === 'GET' && p.length === 2) {
         const w = throttle(env, 'read', clientIp(req)); if (w) return json({ error: 'rate_limited', retryAfterMs: w }, 429, { ...h, 'Retry-After': String(Math.ceil(w / 1000)) });
         const f = await load(env, cid, false);
         return json({ items: f.items.filter(x => x && x.k === cid).map(clean) }, 200, h);
       }
       if (!allowed) return json({ error: 'forbidden_origin' }, 403, h); // 쓰기는 허용된 사이트에서만
-      const len = Number(req.headers.get('Content-Length')); if (len > MAX_BODY) return json({ error: 'too_large' }, 413, h);
-      let b; try { const txt = await req.text(); if (txt.length > MAX_BODY) return json({ error: 'too_large' }, 413, h); b = JSON.parse(txt); } catch (e) { return json({ error: 'bad_json' }, 400, h); }
+      const clip = /^multipart\/form-data;/i.test(req.headers.get('Content-Type') || '') ? await clipBody(req,env,p) : null;
+      const len = Number(req.headers.get('Content-Length')); if (!clip && len > MAX_BODY) return json({ error: 'too_large' }, 413, h);
+      let b; try { const txt = clip ? clip.data : await req.text(); if (txt.length > MAX_BODY) return json({ error: 'too_large' }, 413, h); b = JSON.parse(txt); } catch (e) { return json({ error: 'bad_json' }, 400, h); }
       if (!b || typeof b !== 'object' || Array.isArray(b) || typeof b.k !== 'string' || !KEY.test(b.k)) return json({ error: 'bad_key' }, 400, h);
       const u = await pub(b.k);
       let adm = false; // 관리자 삭제 요청(DELETE + adm 표식). 표식이 틀렸거나 서버에 관리자 설정이 없으면 거절 — 작성자 삭제로 바꿔 처리하지 않아요
@@ -423,14 +496,15 @@ export default {
         if (!it || typeof it !== 'object' || Array.isArray(it) || !str(it.i, ID) || !str(it.v, IV) || typeof it.d !== 'string' || it.d.length < 24 || it.d.length > 4000 || !B64.test(it.d)) return json({ error: 'bad_item' }, 400, h);
         if (it.p !== undefined && !str(it.p, ID)) return json({ error: 'bad_item' }, 400, h);
         const pm = cid === PARTY && !it.p && it.pm !== undefined ? checkMeta(it.pm) : null; // 파티 글의 슬롯 정보(선택). 잘못됐으면 글은 저장하되 검색 정보만 뺌
-        const r = await mutate(env, cid, list => applyAdd(list, cid, Date.now(), u, it, pm));
+        if (clip && it.p) return json({error:'bad_item'},400,h);
+        const r = await writeClip(env, cid, it.i, clip?.file, false, list => applyAdd(list, cid, Date.now(), u, it, pm));
         return r.error ? json({ error: r.error }, r.status, h) : json({ items: r.items.map(clean) }, 200, h);
       }
       if ((req.method === 'PUT' || req.method === 'DELETE') && p.length === 3 && ID.test(p[2])) {
         const id = p[2];
         if (req.method === 'PUT' && (!str(b.v, IV) || typeof b.d !== 'string' || b.d.length < 24 || b.d.length > 4000 || !B64.test(b.d))) return json({ error: 'bad_item' }, 400, h);
         if (req.method === 'PUT' && b.rev !== undefined && !(Number.isInteger(b.rev) && b.rev >= 1)) return json({ error: 'bad_item' }, 400, h);
-        const r = await mutate(env, cid, list => req.method === 'DELETE' ? applyDelete(list, cid, id, u, adm) : applyEdit(list, cid, id, u, b.v, b.d, b.rev, cid === PARTY && b.pm !== undefined ? checkMeta(b.pm) : null));
+        const r = await writeClip(env, cid, id, clip?.file, b.removeClip === true, list => req.method === 'DELETE' ? applyDelete(list, cid, id, u, adm) : applyEdit(list, cid, id, u, b.v, b.d, b.rev, cid === PARTY && b.pm !== undefined ? checkMeta(b.pm) : null));
         return r.error ? json(r.currentRev ? { error: r.error, currentRev: r.currentRev } : { error: r.error }, r.status, h) : json({ items: r.items.map(clean) }, 200, h);
       }
       if (req.method === 'POST' && p.length === 4 && p[3] === 'vote' && ID.test(p[2])) { // 좋아요·싫어요: v = 'up' | 'down' | 'none'

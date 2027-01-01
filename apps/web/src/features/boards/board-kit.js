@@ -74,10 +74,11 @@
       (CM.keyVol ? '<p class="cm-msg cm-warn" role="note">이 브라우저는 작성 키를 저장하지 못해요. 올린 글은 새로고침하면 <b>내 글로 수정·삭제할 수 없어요</b>. 사이트 데이터 저장을 허용한 뒤 올려 주세요.</p>' : '') +
       '<label class="pt-fl">제목<input class="pt-in" id="' + k + '-ti" maxlength="' + BD_TI + '" placeholder="' + esc(B.tiPh) + '" value="' + esc(o.ti) + '"></label>' +
       B.form(o) +
-      '<fieldset class="pt-sl bd-yf"><legend>영상 링크 (선택, 최대 ' + B.maxVideos + '개)</legend>' + o.y.map(function (q, i) {
+      '<fieldset class="pt-sl bd-yf"><legend>영상' + (B.upload ? '' : ' 링크') + ' (선택, 최대 ' + B.maxVideos + '개)</legend>' +
+      (o.file || o.clip ? '<div>'+esc(o.file ? o.file.name : '등록된 영상')+' <button type="button" class="pt-lk" data-act="unclip">삭제</button></div>' : o.y.map(function (q, i) {
         return '<div class="pt-or"><input class="pt-in bd-yu" data-f="yu" data-o="' + i + '" inputmode="url" autocomplete="off" placeholder="https://youtu.be/…" value="' + esc(q.u) + '" aria-label="영상 링크 ' + (i + 1) + '">' +
           '<input class="pt-in bd-yl" data-f="yl" data-o="' + i + '" maxlength="' + BD_YL + '" placeholder="이름(선택)" value="' + esc(q.l) + '" aria-label="영상 ' + (i + 1) + ' 이름">' + '</div>';
-      }).join('') + '<small class="bd-yh">YouTube 링크만 올릴 수 있어요. 영상 파일은 올릴 수 없으니, 유튜브에 올린 뒤 그 링크를 붙여 주세요.</small></fieldset>' +
+      }).join('') + (B.upload ? B.upload : '<small class="bd-yh">YouTube 링크만 올릴 수 있어요. 영상 파일은 올릴 수 없으니, 유튜브에 올린 뒤 그 링크를 붙여 주세요.</small>')) + '</fieldset>' +
       '<label class="pt-fl">' + esc(B.dsLabel) + ' <small id="' + k + '-dcnt">' + o.ds.length + ' / ' + B.ds + '</small><textarea class="pt-ta" id="' + k + '-dsi" maxlength="' + B.ds + '" rows="5" placeholder="' + esc(B.dsPh) + '">' + esc(o.ds) + '</textarea></label>' +
       '<div class="pt-bar"><span class="pt-me">내 닉네임 <b>' + esc(CM.uid ? cmNick(CM.uid) : '') + '</b></span><span class="bd-cap" id="' + k + '-cap" aria-live="off"></span><span><button type="button" class="pt-lk" data-act="cancel">취소</button> <button type="button" class="cm-go" id="' + k + '-go" data-act="submit">' + (o.id ? '저장' : '올리기') + '</button></span></div><p class="cm-msg" id="' + k + '-msg" role="status"></p></div>';
   }
@@ -105,7 +106,7 @@
     var ds = x.p.ds, long = ds.length > 180 || ds.split('\n').length > 5, ex = S.more[id];
     var ks = kids.filter(function (k) { return k.it.g !== 1; }), nk = kids.filter(function (k) { return !k.it.g; }).length, o = S.open[id]; // 관리자가 지운 댓글(g:2)은 '수감된 댓글입니다.'로 남기고, 개수에는 세지 않음
     if (dn.length >= 10 && !S.jail[id]) return '<li class="pt-post pt-jailed" data-i="' + esc(id) + '"><button type="button" class="pt-jail" data-act="jail" data-i="' + esc(id) + '">' + esc(B.jail) + '</button></li>';
-    var h = '<li class="pt-post' + (mine ? ' mine' : '') + (dn.length >= 10 ? ' pt-opened' : '') + '" data-i="' + esc(id) + '">' + (B.cover ? B.cover(x.p) : '') + '<div class="pt-hd"><h3>' + (rank ? '<span class="pt-top">추천 TOP ' + rank + '</span>' : '') + esc(x.p.ti) + '</h3>' + (B.badge ? B.badge(x.p) : '') + '</div>' +
+    var h = '<li class="pt-post' + (mine ? ' mine' : '') + (dn.length >= 10 ? ' pt-opened' : '') + '" data-i="' + esc(id) + '">' + (B.cover ? B.cover(x.p,it) : '') + '<div class="pt-hd"><h3>' + (rank ? '<span class="pt-top">추천 TOP ' + rank + '</span>' : '') + esc(x.p.ti) + '</h3>' + (B.badge ? B.badge(x.p) : '') + '</div>' +
       '<p class="pt-by"><b>' + esc(cmNick(x.r.u)) + '</b>' + (mine ? '<em>나</em>' : '') + '<time>' + esc(cmTime(it)) + '</time></p>' +
       B.body(x.p) + bdVids(x.p) +
       (ds ? '<p class="pt-ds' + (long && !ex ? ' clamp' : '') + '">' + esc(ds) + '</p>' + (long ? '<button type="button" class="pt-lk" data-act="mo" data-i="' + esc(id) + '">' + (ex ? '접기' : '더 보기') + '</button>' : '') : '') +
@@ -142,7 +143,7 @@
     Promise.all(posts.map(function (r) { return cmOpen(r.it); })).then(function (tx) {
       if (tok !== S.tok) return;
       var list = [];
-      posts.forEach(function (r, i) { var p = bdParse(B, tx[i]); if (p) list.push({ r: r, p: p }); });
+      posts.forEach(function (r, i) { var p = bdParse(B, tx[i]); if (p) { if (B.id==='customParty' && r.it.clip) p.y=[]; list.push({ r: r, p: p }); } });
       if (B.match) list = list.filter(function (x) { return B.match(B, x); });
       var all = list.length;
       var fo = B.flt.filter(function (f) { return !f.x && f.k === S.flt; })[0] || B.flt[0], fxOn = B.flt.filter(function (f) { return f.x && S.fx[f.k]; }), full = list;
@@ -200,7 +201,7 @@
     if (er && er.code === 'cap_full') { bdMsg(B, '내가 남긴 글이 가득 찼어요. 이전 글을 지운 뒤 다시 올려 주세요.'); return; }
     if (er && er.code === 'gone') { bdMsg(B, '이미 삭제된 글이에요.'); return; }
     if (er && er.code === 'http') {
-      var msg = { closed:'시즌 2 접수가 마감되었어요.', too_fast: '잠시 뒤에 다시 올려 주세요.', not_yours: '내가 쓴 글만 고치거나 지울 수 있어요.', gone: '이미 삭제된 글이에요.', full: '게시판이 가득 찼어요.', bad_item: '내용이 너무 길어요. 설명을 줄여 주세요.', rev: '다른 곳에서 먼저 수정됐어요. 쓰던 내용은 그대로 두었어요. 바뀐 내용을 확인한 뒤 다시 저장하면 지금 내용으로 저장돼요.' }[er.err];
+      var msg = { bad_video:'재생 가능한 MP4 또는 WebM 영상을 선택해 주세요.', too_large:'파일 용량이 너무 커요.', closed:'시즌 2 접수가 마감되었어요.', too_fast: '잠시 뒤에 다시 올려 주세요.', not_yours: '내가 쓴 글만 고치거나 지울 수 있어요.', gone: '이미 삭제된 글이에요.', full: '게시판이 가득 찼어요.', bad_item: '내용이 너무 길어요. 설명을 줄여 주세요.', rev: '다른 곳에서 먼저 수정됐어요. 쓰던 내용은 그대로 두었어요. 바뀐 내용을 확인한 뒤 다시 저장하면 지금 내용으로 저장돼요.' }[er.err];
       if (er.err === 'rev') ghSync(B.id);
       bdMsg(B, msg || (er.status === 429 ? '요청이 너무 많아요. 잠시 뒤 다시 시도해 주세요.' : '서버에 연결하지 못했어요. 잠시 뒤 다시 시도해 주세요.')); return;
     }
@@ -222,13 +223,13 @@
     if (cmEnc8(txt).length > BD_BYTES) { bdMsg(B, '글이 너무 길어요(최대 ' + BD_BYTES + '바이트). 설명이나 항목을 조금 줄여 주세요.'); return; }
     var wait = BD_GAP - (Date.now() - CM.last); if (wait > 0) { bdMsg(B, Math.ceil(wait / 1000) + '초 뒤에 다시 올릴 수 있어요.'); return; }
     btn.disabled = true; CM.last = Date.now();
-    var form = o, old = null, tkey = o.id ? null : 'b|' + B.id + '|' + txt; // tkey: 새 글을 같은 내용으로 다시 올릴 때 같은 작업 번호를 쓰기 위한 열쇠(저장됐는데 응답만 잃은 경우 중복 방지)
+    var form = o, old = null, tkey = o.id ? null : 'b|' + B.id + '|' + txt + (o.file ? '|'+o.file.size+'|'+o.file.lastModified : ''); // tkey: 새 글을 같은 내용으로 다시 올릴 때 같은 작업 번호를 쓰기 위한 열쇠(저장됐는데 응답만 잃은 경우 중복 방지)
     if (o.id) old = bdRows(B).filter(function (r) { return r.it.i === o.id && r.u === CM.uid; }).map(function (r) { return r.it; })[0];
     if (o.id && !old) { btn.disabled = false; bdMsg(B, '이미 삭제된 글이에요.'); return; }
     (o.id ? cmSeal(txt, o.id, B.id).then(function (s) { return { id: o.id, v: s.v, d: s.d }; }) : cmTryOp(tkey, txt, B.id)).then(function (s) {
       if (B.closed && B.closed()) throw {code:'http',err:'closed'};
       CM.plain[s.id + '.' + s.v] = txt;
-      return o.id ? cmReplace(B.id, s.id, Object.assign({}, old, { v: s.v, d: s.d, e: Date.now() })) : cmAdd(B.id, { i: s.id, k: B.id, t: Date.now(), v: s.v, d: s.d });
+      return o.id ? cmReplace(B.id, s.id, Object.assign({}, old, { v: s.v, d: s.d, e: Date.now() }),null,o.file,o.removeClip) : cmAdd(B.id, { i: s.id, k: B.id, t: Date.now(), v: s.v, d: s.d },null,o.file);
     }).then(function () { if (tkey) cmTryDone(tkey); if (S.comp === form) { S.comp = null; bdCompShow(B); } bdList(B); }, // 그 사이 다른 폼을 열었다면 그 폼은 그대로 둠
       function (e2) { CM.last = 0; if (S.comp !== form) return; btn.disabled = false; bdDone(B, e2, form); });
   }
@@ -247,7 +248,7 @@
     B.xs = B.xs || []; B.fltLabel = B.fltLabel || '분류';
     BD.all[B.id] = B; BD.ids.push(B.id);
     var box = $(B.box); if (!box) return B;
-    var isPick = function (t) { return t && (t.tagName === 'SELECT' || (t.tagName === 'INPUT' && (t.type === 'checkbox' || t.type === 'radio'))); };
+    var isPick = function (t) { return t && (t.tagName === 'SELECT' || (t.tagName === 'INPUT' && (t.type === 'checkbox' || t.type === 'radio' || t.type === 'file'))); };
     box.addEventListener('input', function (e) {
       var t = e.target;
       if (t && t.classList && t.classList.contains('pt-rta')) { B.S.rd[t.getAttribute('data-i')] = t.value; return; }
@@ -267,6 +268,7 @@
         case 'more': S.shown += BD_PAGE; bdList(B); return;
         case 'refresh': if (CM.be === 'gh') bdFetch(B, true); else bdList(B); return;
         case 'new': if (B.closed && B.closed()) return; S.ftok++; S.comp = bdBlank(B, null); bdCompShow(B); var ti = $(k + '-ti'); if (ti) { ti.focus(); ti.scrollIntoView({ block: 'center' }); } return;
+        case 'unclip': if(S.comp){S.comp.file=S.comp.clip=null; S.comp.removeClip=true; bdCompShow(B);} return;
         case 'cancel': S.ftok++; S.comp = null; bdCompShow(B); var nb = $(k + '-new'); if (nb && !nb.hidden) nb.focus(); return;
         case 'submit': bdSubmit(B, a); return;
         case 'copy': // 글 안의 복사 버튼(data-t 의 글자를 클립보드로). 막히면 직접 복사하라고 안내
@@ -278,7 +280,7 @@
           if (B.closed && B.closed()) return;
           var r = bdRows(B).filter(function (x) { return x.it.i === id && x.u === CM.uid; })[0]; if (!r) return;
           var ft = ++S.ftok;
-          cmOpen(r.it).then(function (t) { if (ft !== S.ftok) return; var p = bdParse(B, t); if (!p) return; S.comp = bdBlank(B, p); S.comp.id = id; bdCompShow(B); var c = $(k + '-comp'); if (c) c.scrollIntoView({ block: 'start' }); });
+          cmOpen(r.it).then(function (t) { if (ft !== S.ftok) return; var p = bdParse(B, t); if (!p) return; if (B.closed && B.closed()) return; if (r.it.clip) p.y=[]; S.comp = bdBlank(B, p); S.comp.id = id; S.comp.clip=r.it.clip; bdCompShow(B); var c = $(k + '-comp'); if (c) c.scrollIntoView({ block: 'start' }); });
           return;
         case 'jail': S.jail[id] = !S.jail[id]; bdList(B); return;
         case 'mo': S.more[id] = !S.more[id]; bdList(B); return;

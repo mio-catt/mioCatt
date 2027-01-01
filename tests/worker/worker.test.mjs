@@ -369,3 +369,49 @@ test('시즌 2 접수 마감은 서버 시간 기준이며 답글과 다른 게�
     assert.equal((await post(nid(),item('ok'))).status,200);
   } finally { Date.now=original; }
 });
+
+test('시즌 2 파일 첨부는 저장소 연결 시에만 허용하고 마감, 구간 재생, 삭제를 처리한다', async () => {
+  mockGitHub();
+  const end=Date.parse('2027-02-02T15:00:00Z'), original=Date.now, blobs=new Map();
+  let now=end-86400000, finish=now;
+  Date.now=()=>now;
+  const target={...env,VIDEOS:{
+    async put(k,file,meta){ blobs.set(k,{file,size:file.size,...meta}); now=finish; },
+    async head(k){return blobs.get(k);},
+    async get(k,{range:{offset,length}}){return {body:blobs.get(k).file.slice(offset,offset+length).stream()};},
+    async delete(k){blobs.delete(k);}
+  }};
+  const path='/c/customParty';
+  async function add(i, body='0000ftypisom', cfg=target, twice=false){
+    const f=new FormData();
+    f.append('data',JSON.stringify({k:KEY,item:item(i)}));
+    const blob=new Blob([body],{type:'video/mp4'});
+    f.append('video',blob,'video');
+    if(twice) f.append('video',blob,'second');
+    const r=new Request('http://w'+path,{method:'POST',headers:{Origin:ORIGIN},body:f});
+    r.headers.set('Content-Length',String((await r.clone().arrayBuffer()).byteLength));
+    return worker.fetch(r,cfg);
+  }
+  try {
+    assert.equal((await (await worker.fetch(req('GET','/meta'),target)).json()).contestVideo,true);
+    assert.equal((await add('off','0000ftypisom',env)).status,400);
+    assert.equal((await add('bad','plain text')).status,400);
+    assert.equal((await add('two','0000ftypisom',target,true)).status,400);
+    assert.equal(blobs.size,0);
+    const result=await add('video1');
+    assert.equal(result.status,200);
+    const {clip}= (await result.json()).items.find(it=>it.i==='video1');
+    assert.equal(blobs.size,1);
+    const url=path+'/video1/'+clip;
+    const part=await worker.fetch(req('GET',url,undefined,{Range:'bytes=4-7'}),target);
+    assert.equal(part.status,206);
+    assert.equal(await part.text(),'ftyp');
+    assert.equal((await worker.fetch(req('DELETE',path+'/video1',{k:KEY}),target)).status,200);
+    assert.equal(blobs.size,0);
+    assert.equal((await worker.fetch(req('GET',url),target)).status,404);
+    now=end-1; finish=end;
+    assert.equal((await add('atmidnight')).status,403);
+    assert.equal(blobs.size,0);
+    assert.equal((await add('toolate')).status,403);
+  } finally { Date.now=original; }
+});

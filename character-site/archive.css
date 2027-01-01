@@ -792,3 +792,9 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
  #site-main #cp-box .pt-tb2{gap:6px}
  #cp-box .cp-kinds label{font-size:clamp(10px,3.45cqw,12px);letter-spacing:-.05em}
 }
+
+#cp-box .cp-upload{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:10px;font-weight:700}
+#cp-box .cp-upload input{max-width:100%;min-width:0;color:inherit}
+#cp-box .cp-upload input::file-selector-button{background:var(--text,#263144);color:var(--bg,#fff);border:0;border-radius:8px;padding:9px 14px;cursor:pointer}
+#cp-box .pt-post video{display:block;width:100%;aspect-ratio:16/9;background:#10121c;border-radius:12px;margin-bottom:12px}
+#cp-new:disabled,#cp-go:disabled{opacity:.7;cursor:default}

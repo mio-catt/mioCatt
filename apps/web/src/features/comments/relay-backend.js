@@ -14,10 +14,14 @@
     CM.okey = k; CM.keyVol = !kept; // keyVol: 이 브라우저가 작성 키를 저장하지 못함 → 새로고침하면 내가 쓴 글의 수정·삭제 권한을 잃어요(화면에서 안내)
     return crypto.subtle.digest('SHA-256', cmEnc8('nte-cm:' + k)).then(function (b) { return ghHex(b, 12); });
   }
-  function ghCall(method, path, body) {
+  function ghCall(method, path, body, file) {
     var o = { method: method, cache: 'no-store' }, ac = window.AbortController ? new AbortController() : null, tm = 0;
-    if (ac) { o.signal = ac.signal; tm = setTimeout(function () { ac.abort(); }, GH_MS); }
-    if (body) { o.headers = { 'Content-Type': 'application/json' }; o.body = JSON.stringify(body); }
+    if (ac) { o.signal = ac.signal; tm = setTimeout(function () { ac.abort(); }, file ? 180000 : GH_MS); }
+    if (file) {
+      o.body=new FormData();
+      o.body.append('data',JSON.stringify(body));
+      o.body.append('video',file,'video');
+    } else if (body) { o.headers = { 'Content-Type': 'application/json' }; o.body = JSON.stringify(body); }
     return fetch(CM_API.replace(/\/+$/, '') + path, o).then(function (r) {
       return r.text().then(function (t) {
         var j = null; try { j = t ? JSON.parse(t) : null; } catch (e) { j = null; }
@@ -46,9 +50,9 @@
       CM.rap[cid] = sq; ghApply(cid, it); return true;
     });
   }
-  function ghDo(cid, method, path, body) { // 쓰기는 게시판마다 한 줄로(한 게시판의 응답 없는 요청이 다른 게시판을 막지 않음). 앞 작업이 실패해도 다음 작업은 이어서 실행
+  function ghDo(cid, method, path, body, file) { // 쓰기는 게시판마다 한 줄로(한 게시판의 응답 없는 요청이 다른 게시판을 막지 않음). 앞 작업이 실패해도 다음 작업은 이어서 실행
     var run = function () {
-      return ghCall(method, path, body).then(function (j) { var it = ghItems(j); CM.wver[cid] = (CM.wver[cid] | 0) + 1; ghApply(cid, it); });
+      return ghCall(method, path, body, file).then(function (j) { var it = ghItems(j); CM.wver[cid] = (CM.wver[cid] | 0) + 1; ghApply(cid, it); });
     };
     var p = (CM.qs[cid] || Promise.resolve()).then(run, run);
     CM.qs[cid] = p.then(function () {}, function () {});
@@ -89,8 +93,8 @@
     CM.q = p.then(function () {}, function () {});
     return p;
   }
-  function cmAdd(cid, item, pm) { // pm: 파티 글의 슬롯 정보(평문, 검색용). 서버가 모르는 필드는 무시하니 예전 서버에서도 안전해요
-    if (CM.be === 'gh') return ghDo(cid, 'POST', '/c/' + encodeURIComponent(cid), { k: CM.okey, item: { i: item.i, v: item.v, d: item.d, p: item.p, pm: pm } });
+  function cmAdd(cid, item, pm, file) { // pm: 파티 글의 슬롯 정보(평문, 검색용). 서버가 모르는 필드는 무시하니 예전 서버에서도 안전해요
+    if (CM.be === 'gh') return ghDo(cid, 'POST', '/c/' + encodeURIComponent(cid), { k: CM.okey, item: { i: item.i, v: item.v, d: item.d, p: item.p, pm: pm } }, file);
     return cmMutate(CM.uid, function (cur) {
       if (cur.some(function (x) { return x.i === item.i; })) return null; // 같은 작업의 재시도: 이미 저장됐으니 쓰지 않고 성공
       if (cur.length >= CM_CAP) throw { code: 'cap_full' }; // 오래된 글을 몰래 지우지 않고, 가득 찼다고 알림
@@ -101,8 +105,8 @@
     if (CM.be !== 'gh') return Promise.reject({ code: 'novote' });
     return ghDo(cid, 'POST', '/c/' + encodeURIComponent(cid) + '/' + encodeURIComponent(id) + '/vote', { k: CM.okey, v: dir });
   }
-  function cmReplace(cid, id, nw, pm) {
-    if (CM.be === 'gh') return ghDo(cid, 'PUT', '/c/' + encodeURIComponent(cid) + '/' + encodeURIComponent(id), { k: CM.okey, v: nw.v, d: nw.d, pm: pm, rev: nw.r }); // rev: 수정하려고 볼 때의 수정 번호(예전 서버는 무시)
+  function cmReplace(cid, id, nw, pm, file, removeClip) {
+    if (CM.be === 'gh') return ghDo(cid, 'PUT', '/c/' + encodeURIComponent(cid) + '/' + encodeURIComponent(id), { k: CM.okey, v: nw.v, d: nw.d, pm: pm, rev: nw.r, removeClip:removeClip }, file); // rev: 수정하려고 볼 때의 수정 번호(예전 서버는 무시)
     return cmMutate(CM.uid, function (cur) {
       var ix = -1; cur.forEach(function (x, j) { if (x.i === id) ix = j; });
       if (ix < 0) throw { code: 'gone' };
