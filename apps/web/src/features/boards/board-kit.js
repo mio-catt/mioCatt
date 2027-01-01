@@ -1,13 +1,7 @@
-  // ── 유틸리티 게시판 공용 모듈 (연주 · 핑크퍼스) ──
-  // 파티 구성 게시판(parties/board.js)과 같은 규칙을 글 종류만 바꿔 다시 쓰는 틀이에요: 추천·비추천, 댓글, 내 글 수정·삭제, '#<게시판>-<글 번호>' 바로가기,
-  // 저장 여부가 불확실할 때 같은 작업 번호로 다시 보내기(중복 방지), 낡은 응답 무시, 쓰기 불가(읽기 전용) 안내를 똑같이 따릅니다.
-  // 글 = 코멘트 서버의 게시판 칸(B.id)에 올라가는 암호화된 JSON  { v:1, ti:'제목', ds:'설명', y:[[유튜브ID, 이름], …(최대 2)], …게시판별 필드 }
-  // 게시판은 설정 객체(bdDefine)로 만들어요 — 아래 '설정' 항목만 채우면 화면·저장·검증은 이 파일이 맡아요.
-  //   id/key/view/box  게시판 ID(서버 칸) · DOM 접두사 · 화면 section id · 본문 div id        lead/newTitle/editTitle/newBtn/tiPh/dsLabel/dsPh/jail/empty  문구
-  //   flt:[{k,t,f(p),x}]  분류 칩(첫 번째가 '전체'. x:true 인 칩은 다른 칩과 함께 고를 수 있는 추가 조건 — 예: '영상 있음')   xs:[{k,t,cmp(a,b)}]  추가 정렬                ds  설명 최대 글자 수
-  //   parse(raw)→필드|null   pack(o)→저장할 필드   check(o)→오류 문구('' 이면 통과)   blank(p)→입력 상태   form(o)→입력칸 HTML   input(o,t)→0|1|2   act(o,act,a)→다시 그릴지
-  //   badge(p)→머리말 옆 표시 HTML   body(p)→본문 HTML
-  // 스타일은 파티 게시판의 pt-* 를 그대로 씁니다(.pt-view 아래). 글 하나는 암호문 4000자 이하라 JSON 이 UTF-8 로 2900바이트를 넘을 수 없어요(한글 약 950자).
+  // 공용 게시판: 암호화된 {v:1,ti,ds,y:[[영상 ID,이름],…],…}를 저장한다.
+  // bdDefine 설정에서 게시판별 입력·검증·저장·표시 함수를 지정한다.
+  // videoForm은 영상 입력 UI, activeMedia는 용량 계산과 제출에 사용할 폼을 만든다.
+  // 코멘트 암호문 4000자 제한에 맞춰 원문은 UTF-8 2900바이트까지만 허용한다.
   var BD = { all: {}, ids: [] }, BD_BYTES = 2900, BD_TI = 40, BD_YT = 2, BD_YL = 24, BD_RP = 300, BD_PAGE = 15, BD_GAP = 8000;
   function bdYid(u) { u = String(u == null ? '' : u).trim(); return /^[A-Za-z0-9_-]{11}$/.test(u) ? u : ytId(u); }
   function bdInt(v, lo, hi) { return typeof v === 'number' && isFinite(v) && Math.floor(v) === v && v >= lo && v <= hi; }
@@ -40,7 +34,7 @@
     if (y.length) x.y = y.slice(0, B.maxVideos);
     var r = B.pack(o); Object.keys(r).forEach(function (k) { x[k] = r[k]; }); return x;
   }
-  function bdSize(B, o) { try { return cmEnc8(JSON.stringify(bdPack(B, o))).length; } catch (e) { return 0; } }
+  function bdSize(B, o) { try { return cmEnc8(JSON.stringify(bdPack(B, B.activeMedia ? B.activeMedia(o) : o))).length; } catch (e) { return 0; } }
   function bdCap(B) {
     var c = $(B.key + '-cap'), o = B.S.comp; if (!c || !o) return;
     var n = bdSize(B, o); c.textContent = '용량 ' + n + ' / ' + BD_BYTES + ' 바이트'; c.classList.toggle('over', n > BD_BYTES);
@@ -74,11 +68,10 @@
       (CM.keyVol ? '<p class="cm-msg cm-warn" role="note">이 브라우저는 작성 키를 저장하지 못해요. 올린 글은 새로고침하면 <b>내 글로 수정·삭제할 수 없어요</b>. 사이트 데이터 저장을 허용한 뒤 올려 주세요.</p>' : '') +
       '<label class="pt-fl">제목<input class="pt-in" id="' + k + '-ti" maxlength="' + BD_TI + '" placeholder="' + esc(B.tiPh) + '" value="' + esc(o.ti) + '"></label>' +
       B.form(o) +
-      '<fieldset class="pt-sl bd-yf"><legend>영상' + (B.upload ? '' : ' 링크') + ' (선택, 최대 ' + B.maxVideos + '개)</legend>' +
-      (o.file || o.clip ? '<div>'+esc(o.file ? o.file.name : '등록된 영상')+' <button type="button" class="pt-lk" data-act="unclip">삭제</button></div>' : o.y.map(function (q, i) {
+      (B.videoForm ? B.videoForm(o) : '<fieldset class="pt-sl bd-yf"><legend>영상 링크 (선택, 최대 ' + B.maxVideos + '개)</legend>' + o.y.map(function (q, i) {
         return '<div class="pt-or"><input class="pt-in bd-yu" data-f="yu" data-o="' + i + '" inputmode="url" autocomplete="off" placeholder="https://youtu.be/…" value="' + esc(q.u) + '" aria-label="영상 링크 ' + (i + 1) + '">' +
           '<input class="pt-in bd-yl" data-f="yl" data-o="' + i + '" maxlength="' + BD_YL + '" placeholder="이름(선택)" value="' + esc(q.l) + '" aria-label="영상 ' + (i + 1) + ' 이름">' + '</div>';
-      }).join('') + (B.upload ? B.upload : '<small class="bd-yh">YouTube 링크만 올릴 수 있어요. 영상 파일은 올릴 수 없으니, 유튜브에 올린 뒤 그 링크를 붙여 주세요.</small>')) + '</fieldset>' +
+      }).join('') + '<small class="bd-yh">YouTube 링크만 올릴 수 있어요. 영상 파일은 올릴 수 없으니, 유튜브에 올린 뒤 그 링크를 붙여 주세요.</small></fieldset>') +
       '<label class="pt-fl">' + esc(B.dsLabel) + ' <small id="' + k + '-dcnt">' + o.ds.length + ' / ' + B.ds + '</small><textarea class="pt-ta" id="' + k + '-dsi" maxlength="' + B.ds + '" rows="5" placeholder="' + esc(B.dsPh) + '">' + esc(o.ds) + '</textarea></label>' +
       '<div class="pt-bar"><span class="pt-me">내 닉네임 <b>' + esc(CM.uid ? cmNick(CM.uid) : '') + '</b></span><span class="bd-cap" id="' + k + '-cap" aria-live="off"></span><span><button type="button" class="pt-lk" data-act="cancel">취소</button> <button type="button" class="cm-go" id="' + k + '-go" data-act="submit">' + (o.id ? '저장' : '올리기') + '</button></span></div><p class="cm-msg" id="' + k + '-msg" role="status"></p></div>';
   }
@@ -210,6 +203,8 @@
   function bdSubmit(B, btn) {
     if (B.closed && B.closed()) { bdMsg(B,'시즌 2 접수가 마감되었어요.'); return; }
     var o = B.S.comp, S = B.S; if (!o || !CM.db || !CM.uid) { bdMsg(B, '아직 서버에 연결되지 않았어요. 잠시 뒤 다시 시도해 주세요.'); return; }
+    var form=o;
+    if (B.activeMedia) o=B.activeMedia(o);
     if (o.ti.trim().length < 2) { bdMsg(B, '제목을 2자 이상 적어 주세요.'); return; }
     if (o.y.length > B.maxVideos) { bdMsg(B, '영상은 최대 ' + B.maxVideos + '개까지 등록할 수 있어요.'); return; }
     var seen = {}, yi, yq;
@@ -223,7 +218,7 @@
     if (cmEnc8(txt).length > BD_BYTES) { bdMsg(B, '글이 너무 길어요(최대 ' + BD_BYTES + '바이트). 설명이나 항목을 조금 줄여 주세요.'); return; }
     var wait = BD_GAP - (Date.now() - CM.last); if (wait > 0) { bdMsg(B, Math.ceil(wait / 1000) + '초 뒤에 다시 올릴 수 있어요.'); return; }
     btn.disabled = true; CM.last = Date.now();
-    var form = o, old = null, tkey = o.id ? null : 'b|' + B.id + '|' + txt + (o.file ? '|'+o.file.size+'|'+o.file.lastModified : ''); // tkey: 새 글을 같은 내용으로 다시 올릴 때 같은 작업 번호를 쓰기 위한 열쇠(저장됐는데 응답만 잃은 경우 중복 방지)
+    var old = null, tkey = o.id ? null : 'b|' + B.id + '|' + txt + (o.file ? '|'+o.file.size+'|'+o.file.lastModified : ''); // tkey: 새 글을 같은 내용으로 다시 올릴 때 같은 작업 번호를 쓰기 위한 열쇠(저장됐는데 응답만 잃은 경우 중복 방지)
     if (o.id) old = bdRows(B).filter(function (r) { return r.it.i === o.id && r.u === CM.uid; }).map(function (r) { return r.it; })[0];
     if (o.id && !old) { btn.disabled = false; bdMsg(B, '이미 삭제된 글이에요.'); return; }
     (o.id ? cmSeal(txt, o.id, B.id).then(function (s) { return { id: o.id, v: s.v, d: s.d }; }) : cmTryOp(tkey, txt, B.id)).then(function (s) {
@@ -268,7 +263,7 @@
         case 'more': S.shown += BD_PAGE; bdList(B); return;
         case 'refresh': if (CM.be === 'gh') bdFetch(B, true); else bdList(B); return;
         case 'new': if (B.closed && B.closed()) return; S.ftok++; S.comp = bdBlank(B, null); bdCompShow(B); var ti = $(k + '-ti'); if (ti) { ti.focus(); ti.scrollIntoView({ block: 'center' }); } return;
-        case 'unclip': if(S.comp){S.comp.file=S.comp.clip=null; S.comp.removeClip=true; bdCompShow(B);} return;
+        case 'unclip': if(S.comp){S.comp.source='file'; S.comp.file=S.comp.clip=null; S.comp.removeClip=true; bdCompShow(B);} return;
         case 'cancel': S.ftok++; S.comp = null; bdCompShow(B); var nb = $(k + '-new'); if (nb && !nb.hidden) nb.focus(); return;
         case 'submit': bdSubmit(B, a); return;
         case 'copy': // 글 안의 복사 버튼(data-t 의 글자를 클립보드로). 막히면 직접 복사하라고 안내

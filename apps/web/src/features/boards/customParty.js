@@ -56,6 +56,7 @@
     }
     if (o.gear.some(function (a,i) { return a[1] && !cpArks(o.m[i][0]).includes(a[1]); })) return '캐릭터 속성에 맞는 아크를 선택해 주세요.';
     if (o.kind === 'pick' && !cpSpecial(o.m)) return '니샤와 앨리 중 한 명 이상을 넣어 주세요.';
+    if (o.replaceClip && !o.y[0].u.trim()) return '기존 파일을 교체할 YouTube 링크를 입력해 주세요.';
     if ((o.file || o.clip) && o.y[0].u.trim()) return '링크와 파일 중 하나만 등록해 주세요.';
     if (o.y.length > 1 || (o.y[0].u.match(/(?:youtu\.be|youtube\.com)\//gi)||[]).length > 1) return '영상 링크는 1개만 등록할 수 있어요.';
     return '';
@@ -79,15 +80,34 @@
         '<input class="pt-in" data-f="r" data-s="'+i+'" maxlength="'+CP_RN+'" placeholder="역할 (선택)" value="'+esc(s[1])+'" aria-label="'+(i+1)+'번째 역할"></fieldset>';
     }).join('')+'</div>';
   }
+  function cpFileMode(o) { return o.source ? o.source==='file' : !!(o.clip || o.file); }
+  function cpActive(o) {
+    if (cpFileMode(o)) return Object.assign({},o,{y:[{u:'',l:''}]});
+    return Object.assign({},o,{file:null,clip:null,replaceClip:!!o.clip,removeClip:!!(o.clip || o.removeClip)});
+  }
+  function cpVideoForm(o) {
+    var file=cpFileMode(o), has=o.file||o.clip;
+    function tab(k,label,on) {
+      return '<label><input type="radio" name="cp-source" data-f="source" data-q="'+k+'" value="'+k+'"'+(on?' checked':'')+'>'+label+'</label>';
+    }
+    return '<fieldset class="bd-yf cp-media"><legend>플레이 영상</legend>'+
+      (CUSTOMPARTY.upload || has ? '<div class="cp-kinds cp-sources">'+tab('url','YouTube 링크',!file)+tab('file','영상 파일',file)+'</div>' : '')+
+      (file ? (has ? '<div class="cp-attached">'+esc(o.file?o.file.name:'등록된 영상')+' <button type="button" class="pt-lk" data-act="unclip">삭제</button></div>' :
+      '<label class="cp-upload">영상 파일 선택<input type="file" data-f="clip" accept="video/mp4,video/webm"></label>')+
+      '<small>MP4·WebM 파일 1개, 최대 20MB. 올린 영상은 공개됩니다.</small>' :
+      '<input class="pt-in bd-yu" data-f="yu" data-o="0" inputmode="url" autocomplete="off" placeholder="https://youtu.be/…" value="'+esc(o.y[0].u)+'" aria-label="YouTube 링크">'+
+      (o.clip?'<small>저장하면 기존 영상 파일이 링크로 교체됩니다.</small>':''))+'</fieldset>';
+  }
   function cpInput(o,t) {
     var f=t.getAttribute('data-f'), i=+t.getAttribute('data-s'), s=o.m[i], a=o.gear[i];
+    if (f==='source') { o.source=t.value; return 2; }
     if (f==='clip') {
       var file=t.files[0];
       if (!file) return 0;
-      if (o.y[0].u.trim() || !/^video\/(mp4|webm)$/.test(file.type) || !file.size || file.size>20971520) {
-        t.value=''; bdMsg(CUSTOMPARTY,o.y[0].u.trim()?'먼저 유튜브 링크를 지워 주세요.':'20MB 이하 MP4 또는 WebM 파일을 선택해 주세요.'); return 0;
+      if (!/^video\/(mp4|webm)$/.test(file.type) || !file.size || file.size>20971520) {
+        t.value=''; bdMsg(CUSTOMPARTY,'20MB 이하 MP4 또는 WebM 파일을 선택해 주세요.'); return 0;
       }
-      o.file=file; o.y[0].l=''; return 2;
+      o.file=file; return 2;
     }
     if (f==='kind') { o.kind=t.value; return 2; }
     if (!s) return 0;
@@ -135,7 +155,7 @@
     cpDeadline(B);
     if (!B.closed() && typeof ghCall==='function') ghCall('GET','/meta').then(function(m){
       if (!m.contestVideo || CM.be!=='gh') return;
-      B.upload='<label class="cp-upload">파일에서 올리기 <input type="file" data-f="clip" accept="video/mp4,video/webm"></label><small class="bd-yh">유튜브 링크 또는 영상 파일 하나만 등록할 수 있어요. MP4·WebM, 최대 20MB. 올린 영상은 공개됩니다.</small>';
+      B.upload=true;
       if (B.S.comp) bdCompShow(B,true);
     }).catch(function(){});
     bar.onchange=function(){ B.S.sort=$('cp-order').value; B.S.who=$('cp-who').value; B.S.shown=BD_PAGE; bdList(B); };
@@ -156,6 +176,7 @@
     flt: [{ k:'all', t:'전체' }].concat(Object.keys(CP_KINDS).map(function(k) {
       return {k:k,t:CP_KINDS[k],f:function(p){return p.kind===k;}};
     })),
+    videoForm:cpVideoForm, activeMedia:cpActive,
     maxVideos:1, closed:function(){return Date.now()>=CP_END;},
     init:cpInit, update:cpUpdate, cover:cpCover, positiveOnly:true,
     match:function(B,x){

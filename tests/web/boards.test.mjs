@@ -543,3 +543,31 @@ test('시즌 2 마감 시각부터 접수와 집계 제외 (KST)', () => {
   assert.equal(counted(undefined),false);
   assert.equal(c.PLAY.closed,undefined);
 });
+
+test('시즌 2 플레이 영상은 탭별 입력을 유지하고 선택한 방식 하나만 제출한다', () => {
+  const c=load(), B=c.CUSTOMPARTY, o=c.bdBlank(B,null);
+  assert.doesNotMatch(B.videoForm(o), /data-f="clip"/);
+  B.upload=true;
+  assert.match(B.videoForm(o), /value="url" checked/);
+  assert.doesNotMatch(B.videoForm(o), /type="file"|bd-yl|YouTube 좋아요/);
+  o.y[0].u='https://youtu.be/abcdefghijk';
+  const select=value=>B.input(o,{value,getAttribute:k=>k==='data-f'?'source':null});
+  select('file');
+  assert.match(B.videoForm(o),/type="file"/);
+  assert.doesNotMatch(B.videoForm(o),/bd-yu/);
+  const file={type:'video/mp4',size:100,name:'one.mp4'};
+  B.input(o,{files:[file],getAttribute:k=>k==='data-f'?'clip':null});
+  assert.equal(B.activeMedia(o).file,file);
+  assert.equal(c.bdPack(B,B.activeMedia(o)).y,undefined);
+  select('url');
+  assert.equal(B.activeMedia(o).file,null);
+  assert.equal(c.bdPack(B,B.activeMedia(o)).y[0][0],'abcdefghijk');
+  select('file');
+  assert.match(B.videoForm(o),/one.mp4/);
+  const edit={...c.bdBlank(B,null),clip:'existing'};
+  assert.match(B.videoForm(edit),/value="file" checked/);
+  edit.source='url';
+  assert.equal(B.activeMedia(edit).removeClip,true);
+  edit.source='file';
+  assert.equal(B.activeMedia(edit).clip,'existing');
+});
