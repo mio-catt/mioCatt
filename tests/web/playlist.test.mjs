@@ -99,6 +99,14 @@ test('플레이어: 기본은 접힌 채로 재생하고, 접기·펼치기는 �
   assert.ok(html.indexOf('id="pl-cover"') < html.indexOf('id="yt-host"') && html.indexOf('id="yt-host"') < html.indexOf('id="pl-title"'));
 });
 
+test('플레이어: 음량 조절은 폰에서도 스피커 단추로 열 수 있고, 밝은 화면용 막대 색이 따로 있다', () => {
+  const html = rd('apps/web/src/app/player.html'), css = rd('apps/web/src/features/media/player.css') + rd('apps/web/src/features/media/playlist.css');
+  const box = html.slice(html.indexOf('id="pl-volbox"'), html.indexOf('id="pl-loop"'));
+  for (const id of ['pl-mute', 'pl-vol', 'pl-volnum']) assert.ok(box.includes('id="' + id + '"'), id);
+  assert.match(html, /id="pl-volbtn"[^>]*aria-controls="pl-volbox"/); assert.match(css, /\[data-theme=light\] \.player \.pl-vol \{ --vol-on:var\(--light-green\)/);
+  assert.doesNotMatch(css, /(?:\.pl-vol|#pl-mute)\)? \{ ?display: ?none/);
+});
+
 test('오늘의 추천은 같은 날에는 일정하고, 서로 다른 앨범에서 반주가 아닌 곡을 5곡 뽑는다', () => {
   const c = load(), all = c.plsReleases(c.window.NTE_SONGS, CHARS);
   const keys = d => plain(c.plsPicks(all, d).map(p => p.t.key));

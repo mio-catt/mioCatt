@@ -17,7 +17,7 @@
   }
   function doPause() { ytAuto = false; clearTimeout(ytAsk); clearTimeout(ytSkip); try { if (yt && yt.pauseVideo && ytMode) yt.pauseVideo(); } catch (e) {} audio.pause(); }
   function doSeek(t) { try { if (ytMode) { if (yt && yt.seekTo && ytLoadedId === ytWant) yt.seekTo(t, true); } else audio.currentTime = t; } catch (e) {} }
-  function applyVol() { var v = +$('pl-vol').value, m = $('pl-mute').getAttribute('aria-pressed') === 'true'; audio.volume = v / 100; audio.muted = m; try { if (yt && yt.setVolume) { yt.setVolume(v); if (m) yt.mute(); else yt.unMute(); } } catch (e) {} }
+  function applyVol() { var v = +$('pl-vol').value, m = $('pl-mute').getAttribute('aria-pressed') === 'true'; audio.volume = v / 100; audio.muted = m; $('pl-volnum').textContent = m ? 0 : v; $('pl-volbtn').classList.toggle('off', m || !v); try { if (yt && yt.setVolume) { yt.setVolume(v); if (m) yt.mute(); else yt.unMute(); } } catch (e) {} }
   function setMuted(m) { $('pl-mute').setAttribute('aria-pressed', m ? 'true' : 'false'); $('pl-mute').setAttribute('aria-label', m ? '음소거 해제' : '음소거'); store_('bgmMuted', m ? '1' : '0'); applyVol(); }
   function playState() { var on = !isPaused(); player.classList.toggle('playing', on); $('pl-play').setAttribute('aria-label', on ? '일시정지' : '재생'); if (typeof plsSync === 'function') plsSync(); }
   function tick() {
@@ -31,6 +31,10 @@
   $('pl-vol').value = v0; (function(){var v=$('pl-vol');function pv(){v.style.setProperty('--p',v.value+'%')}pv();v.addEventListener('input',pv)})(); setMuted(load_('bgmMuted') === '1');
   $('pl-vol').addEventListener('input', function () { store_('bgmVol', this.value); if ($('pl-mute').getAttribute('aria-pressed') === 'true' && +this.value > 0) setMuted(false); else applyVol(); });
   $('pl-mute').addEventListener('click', function () { setMuted(this.getAttribute('aria-pressed') !== 'true'); });
+  // 폰: 바가 좁아서 음량 막대를 스피커 단추로 여닫아요(넓은 화면에서는 바에 바로 보여요)
+  function volOpen(on) { $('pl-volbox').classList.toggle('open', on); $('pl-volbtn').setAttribute('aria-expanded', String(on)); }
+  $('pl-volbtn').addEventListener('click', function () { volOpen(!$('pl-volbox').classList.contains('open')); });
+  document.addEventListener('pointerdown', function (e) { if (!e.target.closest || !e.target.closest('#pl-volbox, #pl-volbtn')) volOpen(false); });
   $('pl-play').addEventListener('click', function () {
     if (player.classList.contains('empty')) return;
     if (player.classList.contains('failed')) { selectTrack(ti, true); return; }   // 실패한 곡은 같은 버튼으로 다시 시도
@@ -79,7 +83,10 @@
   $('pl-close').addEventListener('click', foldYT);
   $('pl-video').addEventListener('click', function () { if (ytOpen()) foldYT(); else openYT(); });
   panel.addEventListener('click', function (e) { if (e.target === panel && !ytOpen()) openYT(); });   // 바의 작은 영상을 눌러도 펼쳐져요
-  player.addEventListener('keydown', function (e) { if (e.key === 'Escape' && ytOpen()) foldYT(); });
+  player.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    if ($('pl-volbox').classList.contains('open')) { volOpen(false); $('pl-volbtn').focus({preventScroll:true}); } else if (ytOpen()) foldYT();
+  });
   window.addEventListener('pagehide', function () { if (ytMode) doPause(); });
   panel.querySelectorAll('a').forEach(function (link) { link.addEventListener('click', doPause); });
 

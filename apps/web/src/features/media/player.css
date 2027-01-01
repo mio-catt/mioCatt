@@ -52,7 +52,7 @@ body.has-player { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
 body.has-player { padding-bottom: calc(48px + env(safe-area-inset-bottom, 0px)); }
 @media (max-width: 700px) {
   .player { gap: 8px; padding: 4px 10px calc(4px + env(safe-area-inset-bottom, 0px)); }
-  .player .pl-right { display: flex; } .player .pl-vol { width: 56px; }
+  .player .pl-right { display: flex; }
   .player .pl-info span { display: none; } .player .pl-info { max-width: 40vw; }
   body.has-player { padding-bottom: calc(46px + env(safe-area-inset-bottom, 0px)); }
 }
@@ -87,7 +87,7 @@ body.pl-multi .player #pl-prev, body.pl-multi .player #pl-next { display: grid; 
 .player .pl-info span { flex-shrink:2; }
 .player .pl-mid { min-width:0; }
 /* 상단에 펼친 영상까지 표시하도록 하단 바의 페인트 영역 제한을 해제 */
-#player:has(.yt-host:not([hidden])) { contain:layout; }
+#player:has(.yt-host:not([hidden]),.pl-volbox.open) { contain:layout; }
 .yt-host { position:absolute; bottom:calc(100% + 10px); right:16px; width:min(400px,100% - 32px); border:1px solid #353c51; border-radius:16px; background:#141725; color:#f1f3ff; box-shadow:0 12px 36px #05081842; }
 .pl-head,.pl-services,.pl-services a { display:flex; gap:6px; align-items:center; }
 .pl-head { justify-content:space-between; padding:2px 6px 2px 14px; }
@@ -118,7 +118,6 @@ body.pl-multi .player #pl-prev, body.pl-multi .player #pl-next { display: grid; 
 @media (max-width:380px) {
   .player { gap:4px; padding-inline:5px; }
   .player .pl-btn:not(.pl-vbtn) { width:31px; }
-  .player .pl-vol { width:40px; }
   .pl-services { padding:7px 5px; gap:4px; }
   .pl-services a { gap:4px; }
 }
@@ -127,8 +126,29 @@ body.pl-multi .player #pl-prev, body.pl-multi .player #pl-next { display: grid; 
   .pl-head,.pl-services { padding-block:0; }
   .pl-services a { min-height:33px; }
 }
-/* 폰에서 접은 채 재생할 때: 작은 영상이 들어간 만큼 제목은 두 줄까지, 음량은 폰 버튼으로 */
+/* 음량 막대: 채운 쪽·남은 쪽·손잡이가 밝은 화면에서도 또렷하게 보이도록 색을 따로 정해요 */
+.player .pl-vol { --vol-on:#a5e4e9; --vol-off:#5b6480; height:20px; margin:0; padding:0; background:none; }
+:root[data-theme=light] .player .pl-vol { --vol-on:var(--light-green); --vol-off:var(--light-field); }
+.player .pl-vol::-webkit-slider-runnable-track { height:4px; border-radius:4px; background:linear-gradient(90deg,var(--vol-on) var(--p,60%),var(--vol-off) 0); }
+.player .pl-vol::-moz-range-track { height:4px; border-radius:4px; background:var(--vol-off); }
+.player .pl-vol::-moz-range-progress { height:4px; border-radius:4px; background:var(--vol-on); }
+.player .pl-vol::-webkit-slider-thumb { width:14px; height:14px; margin-top:-5px; background:var(--vol-on); }
+.player .pl-vol::-moz-range-thumb { width:14px; height:14px; background:var(--vol-on); }
+.pl-volbox { display:contents; }
+#pl-volbtn,.pl-volnum { display:none; }
+#pl-volbtn.off .i-vol { display:none; } #pl-volbtn.off .i-mute { display:block; }
+/* 폰: 음량은 스피커 단추를 누르면 바 위에 나와요. 작은 영상이 들어간 만큼 '열기'는 그림만, 제목은 두 줄까지 */
 @media (max-width:700px) {
-  .player:has(.yt-host.mini:not([hidden])) :is(.pl-vol,#pl-mute) { display:none; }
-  .player:has(.yt-host.mini:not([hidden])) .pl-info b { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; white-space:normal; font-size:.8rem; line-height:1.2; }
+  .player #pl-volbtn { display:grid; } #pl-volbtn[aria-expanded=true] { background:#a5e4e91c; }
+  .pl-volbox { display:none; }
+  .pl-volbox.open { position:absolute; right:8px; bottom:calc(100% + 10px); z-index:2; display:flex; align-items:center; gap:10px; width:min(290px,100% - 16px); padding:6px 14px 6px 8px; border:1px solid #353c51; border-radius:14px; background:#141725; color:#f1f3ff; box-shadow:0 12px 36px #05081842; }
+  .pl-volbox .pl-vol { flex:1; width:auto; min-width:0; height:36px; }
+  .player .pl-volbox .pl-vol::-webkit-slider-thumb { width:20px; height:20px; margin-top:-8px; }
+  .player .pl-volbox .pl-vol::-moz-range-thumb { width:20px; height:20px; }
+  .pl-volnum { display:block; width:2em; text-align:right; font-size:13px; font-weight:700; font-variant-numeric:tabular-nums; }
+  :root[data-theme=light] .pl-volbox.open { color:var(--light-text); background:var(--light-card); border-color:var(--light-line); }
+  :root[data-theme=light] #pl-volbtn[aria-expanded=true] { background:var(--light-mint); }
+  .player:has(.yt-host.mini:not([hidden])) .pl-vbtn span { display:none; }
+  .player .pl-info b { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; white-space:normal; font-size:.8rem; line-height:1.2; }
 }
+@media (max-width:380px) { .player .pl-info b { font-size:.7rem; } }
