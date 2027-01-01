@@ -79,11 +79,46 @@ body.pl-multi .player #pl-prev, body.pl-multi .player #pl-next { display: grid; 
 .pl-tracks { max-width: min(34vw, 220px); height: 30px; padding: 0 6px; border-radius: 8px; border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.1); color: inherit; font: inherit; font-size: .78rem; }
 .pl-tracks option { color: #111; background: #fff; }
 .pl-src { color: inherit; font-size: .76rem; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
-.player .pl-vbtn { display: grid; }
-.player .pl-vbtn[hidden], .pl-src[hidden], .pl-tracks[hidden] { display: none; }
-@media (max-width: 560px) { .pl-src { display: none; } }
-.player.failed #pl-sub { color: #ffb4a8; }
-/* 유튜브 플레이어(최소 200×200): 평소엔 화면 밖에서 소리만, '영상' 버튼을 누르면 화면에 보여요 */
-.yt-host { position: fixed; left: -9999px; top: 0; width: 224px; height: 224px; overflow: hidden; background: #000; }
-.yt-host iframe { width: 100%; height: 100%; display: block; }
-.yt-host.show { left: auto; right: 12px; top: auto; bottom: calc(62px + env(safe-area-inset-bottom, 0px)); z-index: 79; border-radius: 12px; box-shadow: 0 10px 34px rgba(0,0,0,.5); border: 1px solid rgba(255,255,255,.25); }
+.player .pl-vbtn { display:flex; align-items:center; justify-content:center; gap:5px; width:auto; padding:0 12px; border-radius:18px; font:inherit; font-size:13px; font-weight:750; white-space:nowrap; background:#a5e4e91c; color:#a5e4e9; }
+.player .pl-vbtn[hidden], .pl-src[hidden], .pl-tracks[hidden], .yt-host[hidden] { display:none; }
+.player.failed #pl-sub { color:#ffb4a8; }
+.player .pl-tracks { min-width:0; }
+.player .pl-info b { min-width:0; }
+.player .pl-info span { flex-shrink:2; }
+.player .pl-mid { min-width:0; }
+/* 상단에 펼친 영상까지 표시하도록 하단 바의 페인트 영역 제한을 해제 */
+#player:has(.yt-host:not([hidden])) { contain:layout; }
+.yt-host { position:absolute; bottom:calc(100% + 10px); right:16px; width:min(400px,100% - 32px); border:1px solid #353c51; border-radius:16px; background:#141725; color:#f1f3ff; box-shadow:0 12px 36px #05081842; }
+.pl-head,.pl-services,.pl-services a { display:flex; gap:6px; align-items:center; }
+.pl-head { justify-content:space-between; padding:2px 6px 2px 14px; }
+.pl-head .pl-src { text-decoration:none; font-size:13px; }
+.pl-head .pl-src:hover { text-decoration:underline; }
+.pl-screen { width:100%; aspect-ratio:16/9; min-height:200px; background:#090b10; }
+.pl-screen iframe { width:100%; height:100%; display:block; border:0; }
+.pl-services { padding:9px; }
+.pl-services a { flex:auto; justify-content:center; min-height:38px; font-size:clamp(11px,3.25vw,13px); font-weight:700; text-decoration:none; color:inherit; background:#23293a; border-radius:10px; }
+.pl-services a:hover { box-shadow:inset 0 0 0 1px currentColor; }
+:root[data-theme=light] .yt-host { color:var(--light-text); background:var(--light-card); border-color:var(--light-line); }
+:root[data-theme=light] .pl-services a { background:var(--light-tile); }
+:root[data-theme=light] .player .pl-btn.pl-vbtn { background:var(--light-mint); color:var(--light-active); }
+@media (max-width:700px) {
+  .yt-host { right:8px; width:min(400px,100% - 16px); }
+  .player .pl-vbtn { gap:3px; padding:0 9px; }
+  .player .pl-info { max-width:none; }
+  .player .pl-mid { flex:1; }
+  .player .pl-info { flex:1; }
+  .player .pl-tracks { max-width:25vw; }
+  .player .pl-left,.player .pl-right { gap:1px; }
+}
+@media (max-width:380px) {
+  .player { gap:4px; padding-inline:5px; }
+  .player .pl-btn:not(.pl-vbtn) { width:31px; }
+  .player .pl-vol { width:40px; }
+  .pl-services { padding:7px 5px; gap:4px; }
+  .pl-services a { gap:4px; }
+}
+@media (max-height:390px) {
+  .yt-host { bottom:100%; width:min(356px,100% - 16px); }
+  .pl-head,.pl-services { padding-block:0; }
+  .pl-services a { min-height:33px; }
+}

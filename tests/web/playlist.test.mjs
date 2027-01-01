@@ -116,3 +116,32 @@ test('앨범 표지: 사이트와 아티팩트가 같은 파일을 쓰고, 아�
   for (const r of a.plsReleases(a.window.NTE_SONGS, CHARS)) assert.ok(!a.plsRelHtml(r, []).includes('i.ytimg.com'), r.id);
   assert.match(load().plsCover({ id: 'x-new', tr: [{ y: 'AAAAAAAAAA1' }] }), /i\.ytimg\.com\/vi\/AAAAAAAAAA1/, '표지가 없는 새 발매');
 });
+
+test('오늘의 추천은 캐릭터 EP를 포함해 앨범 표지를 사용하고 곡 키를 유지한다', () => {
+  const c = load();
+  for (const r of c.plsReleases(c.window.NTE_SONGS, CHARS)) {
+    const t = r.tr[0];
+    c.PLS.picks = [{ r, t }];
+    c.PLS.pick = 0;
+    const html = c.plsHero();
+    assert.ok(html.includes('class="pls-sq"') && html.includes(c.plsCover(r)), r.id);
+    assert.ok(html.includes('data-v="' + t.key + '"'));
+  }
+});
+
+test('Spotify 곡 주소는 버전별로 다르고 YouTube 음원이 없는 반주곡도 열 수 있다', () => {
+  const c = load(), rels = c.plsReleases(c.window.NTE_SONGS, CHARS);
+  const tracks = rels.flatMap(r => r.tr), ids = tracks.map(t => t.sp).filter(Boolean);
+  assert.equal(new Set(ids).size, ids.length);
+  for (const t of tracks.filter(t => t.sp && !t.y && !t.mv)) {
+    assert.ok(c.plsTrackHtml(t, 1, []).includes('https://open.spotify.com/track/' + t.sp));
+  }
+  const links = { 'pl-music': {}, 'pl-spotify': { lastChild: {} } };
+  c.$ = id => links[id];
+  vm.runInContext(player.slice(player.indexOf('function setListenLinks'), player.indexOf('function loadYT')), c);
+  for (const t of tracks.filter(t => t.y)) {
+    c.setListenLinks(t.mv || t.y);
+    assert.equal(links['pl-music'].href, 'https://music.youtube.com/watch?v=' + t.y);
+    assert.equal(links['pl-spotify'].href, t.sp ? 'https://open.spotify.com/track/' + t.sp : 'https://open.spotify.com/search/' + encodeURIComponent('NTE10AM ' + t.t));
+  }
+});

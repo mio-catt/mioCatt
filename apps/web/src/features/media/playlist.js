@@ -24,7 +24,7 @@
       var tr = (Array.isArray(r.tr) ? r.tr : []).map(function (t, i) {
         var y = ytIdOf(t.y), mv = ytIdOf(t.mv);
         if (y) known[y] = 1; if (mv) known[mv] = 1;
-        return { key: y || mv || r.id + '.' + (i + 1), t: t.t, a: t.a || '', s: +t.s || 0, y: y, mv: mv, inst: !!t.i };
+        return { key: y || mv || r.id + '.' + (i + 1), t: t.t, a: t.a || '', s: +t.s || 0, y: y, mv: mv, sp: /^[A-Za-z0-9]{22}$/.test(t.sp || '') ? t.sp : '', inst: !!t.i };
       });
       return { id: r.id, kind: PLS_KIND[r.k] ? r.k : 'ep', t: r.t, ko: r.ko || '', d: r.d || '', tr: tr, who: whoOf(tr.reduce(function (l, t) { return l.concat(t.y, t.mv); }, []).filter(Boolean)) };
     });
@@ -78,7 +78,8 @@
     return '<li class="pls-tr' + (id ? '' : ' off') + '" data-k="' + esc(t.key) + '">' +
       (r ? '<button class="pls-cover" data-pls="album" data-v="'+esc(r.id)+'" aria-label="'+esc(r.t)+' 앨범 상세">'+plsImage(r)+'</button>' : '') + main +
       (r ? '<button class="pls-alink" data-pls="album" data-v="'+esc(r.id)+'">'+esc(r.kind==='ep'?plsNames(r):r.kind==='album'?r.t:PLS_KIND[r.kind])+'</button>' : '') +
-      '<span class="pls-len">' + (!id ? '준비 중' : t.s ? fmt(t.s) : '') + '</span>' +
+      '<span class="pls-len">' + (!id && !t.sp ? '준비 중' : t.s ? fmt(t.s) : '') + '</span>' +
+      (!id && t.sp ? '<a class="pls-sub" target="_blank" rel="noopener noreferrer" href="https://open.spotify.com/track/' + t.sp + '" aria-label="' + nm + ' Spotify로 듣기">Spotify ↗</a>' : '') +
       (t.mv && PLS_PLAY ? '<button type="button" class="pls-sub" data-pls="mv" data-v="' + t.mv + '" data-t="' + nm + '" aria-label="' + nm + ' 영상 보기">영상</button>' : '') +
       (id ? '<button type="button" class="pls-like" data-pls="fav" data-v="' + esc(t.key) + '" aria-pressed="' + on + '" aria-label="' + nm + ' 좋아요">' + PLS_IC.like + '</button>' : '') + '</li>';
   }
@@ -108,13 +109,6 @@
     'round-and-round': "Round and Round (feat. Shabel Tonya) · NTE10AM\n℗ Hotta Studio"
   };
   var PLS_TONES = {"halfway-to-somewhere":224,"blue-light":206,"here-we-are-again":184,"morning-star-and-the-sea":30,"letters-to-me":340,"god-knows":330,"timetrial":223,"frequency-finder":322,"seven-shades-of-red":354,"lullaby":163,"whatever-it-says":359,"beast":320,"chains-of-the-dark":238,"100-crimson-solver":346,"out-of-sync":215,"fm88-6":240,"afterglow":331,"play-on":188,"magical-lights":349,"champion":358,"round-and-round":197};
-  var PLS_FIT = {
- '니샤':[172,150,.96], 'Exe':[118,121,.99], '엘림':[151,139,.99],
- '아카네 린':[132,126,1], '우미츠키':[152,140,1.06], '레이븐':[134,121,.98],
- '링코':[91,130,.99], '잔홍':[139,120,.93], '일로이':[148,123,1.04],
- '신쿠':[134,112,1], '카오스':[147,128,.87], '라크리모사':[130,124,.97],
- '호토리':[185,136,1.14], '치즈':[151,141,1.05], '나나리':[161,150,1.04]
-};
   function plsCover(r) {
     // 앨범 표지 파일은 사이트·아티팩트가 같은 이름으로 읽어요(아티팩트에는 dist/artifact-data/assets/playlist 를 같이 올려요). 표지가 없는 새 발매만 유튜브 그림을 써요
     if (Object.prototype.hasOwnProperty.call(PLS_INTRO,r.id))
@@ -201,8 +195,7 @@
     if(!PLS.picks.length)return '';
     var i=PLS.pick, p=PLS.picks[i], r=p.r, t=p.t;
     var c=r.kind==='ep' && (r.who.find(function(item){return r.id==='letters-to-me'&&item.name==='우미츠키';})||r.who[0]);
-    var fit=c && PLS_FIT[c.name], src=fit && cardThumb(c,c.listImage||c.image);
-    var pic=src?'<img class="pls-cut" style="--eye-x:'+(-fit[0]/3)+'%;--eye-y:'+(-fit[1]/4)+'%;--zoom:'+fit[2]+'" src="'+esc(src)+'" alt="">':'<span class="pls-sq">'+plsImage(r)+'</span>';
+    var pic='<span class="pls-sq">'+plsImage(r)+'</span>';
     var action=PLS_PLAY?'button data-pls="pick" data-v="'+esc(t.key)+'"':'a target="_blank" rel="noopener noreferrer" href="'+ytUrl(t.y||t.mv)+'"';
     return '<'+action+' class="pls-feature" style="--hue:'+(PLS_TONES[r.id]||216)+'">'+pic+
       '<span class="pls-tag">PICK OF THE DAY</span><span class="pls-featureTitle"><b class="'+(t.t.length>12?'long':'')+'">'+esc(t.t.replace(' (이환 Cover ver.)',''))+'</b><span>'+PLS_IC.play+esc(c?c.name+' EP':t.a||PLS_KIND[r.kind])+'</span></span></'+(PLS_PLAY?'button':'a')+'>';
@@ -252,6 +245,7 @@
       '<div class="pls-nav">'+[['home','둘러보기'],['songs','전체 곡'],['albums','앨범'],['likes','좋아요'],['recent','최근 들은 곡']].map(function(item){return plsChip('page',item[0],item[1]);}).join('')+'</div>'+
       '<div class="pls-people"></div></div>'+
       '<div class="pls-feed"><div class="pls-top"><div class="pls-heading"></div>'+
+      (PLS_PLAY?'<button class="pls-open" data-pls="mini" aria-controls="yt-host" aria-expanded="false" aria-label="미니 플레이어 열기"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="3"/><path fill="currentColor" stroke="none" d="M10 8v8l6-4z"/></svg><span>미니 플레이어</span> 열기</button>':'')+
       '<input type="search" id="pls-q" placeholder="곡, 앨범, 캐릭터 검색" aria-label="노래 찾기" autocomplete="off"></div>'+
       '<div class="pls-first"></div><div class="pls-body"><div class="pls-main">'+
       '<div class="pls-bar"><h3></h3><p class="pls-sum" id="pls-sum" role="status"></p>'+(PLS_PLAY?'<div class="pls-acts"><button data-pls="all">▶　전체 재생</button>'+plsChip('shuffle','1','셔플')+'</div>':'')+'</div>'+
@@ -307,6 +301,7 @@
     }
     PLS.shown=album?[album]:filtered;
     var n=PLS.shown.reduce(function(a,r){return a+r.tr.length;},0);
+    if(PLS_PLAY)find('.pls-open').disabled=!PLS.shown.some(function(r){return r.tr.some(function(t){return t.y||t.mv;});});
     root.classList.toggle('is-home',home);
     root.classList.toggle('is-album',!!album);
     var albums=PLS.view==='albums';
@@ -342,6 +337,15 @@
     else if(a==='slot')plsSlide(Number(v),Number(v)>=PLS.pick?1:-1);
     else if(a==='step')plsSlide(PLS.pick+Number(v),Number(v));
     else if(a==='hold'){PLS.hold=!PLS.hold;b.setAttribute('aria-pressed',!PLS.hold);b.textContent=PLS.hold?'▶':'Ⅱ';PLS.next=Date.now()+5200;}
+    else if(a==='mini'){
+      var list=plsQueue(PLS.shown);
+      if(!list.length)return true;
+      var current=PLS.picks[PLS.pick];
+      var pos=current && $('pls-box').classList.contains('is-home') ? list.findIndex(function(t){return t.key===current.t.key;}) : 0;
+      playerQueue(list,Math.max(0,pos),false);
+      $('pl-video').click();
+      $('pl-close').focus({preventScroll:true});
+    }
     else if(a==='pick'){
       if(Date.now()<PLS.block)return true;
       if(queueKey()===v)playerToggle();
@@ -353,7 +357,6 @@
     if (!PLS.built) plsBuild();
     PLS.album=history.state?.plsAlbum||'';
     if (!PLS.timer) PLS.timer=setInterval(plsTick,500);
-    if (PLS_PLAY) loadYT(function () {});   // 첫 곡을 눌렀을 때 바로 이어지도록 재생기를 미리 불러 둬요
     plsList();
   }
   function plsClick(e) {
