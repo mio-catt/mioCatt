@@ -20,10 +20,10 @@ const base = { q: '', kind: 'all', inst: false, like: false, sort: 'new' };
 const names = rels => plain(rels.flatMap(r => r.tr.map(t => t.t)));
 
 test('노래 자료: 발매 id 와 영상 ID 가 겹치지 않고 형식이 맞다', () => {
-  const S = load().window.NTE_SONGS, ids = S.map(r => r.id), y = S.flatMap(r => r.tr.flatMap(t => [t.y, t.mv].filter(Boolean)));
+  const S = load().window.NTE_SONGS, ids = S.map(r => r.id), y = S.flatMap(r => r.tr.flatMap(t => [t.y, t.mv, t.ln].filter(Boolean)));
   assert.equal(new Set(ids).size, ids.length); assert.equal(new Set(y).size, y.length, '같은 영상 ID 가 두 번');
   for (const v of y) assert.match(v, /^[A-Za-z0-9_-]{11}$/);
-  for (const r of S) { assert.match(r.id, /^[a-z0-9-]+$/); assert.match(r.d, /^\d{4}-\d\d-\d\d$/); assert.ok(['ep', 'theme', 'album', 'cover'].includes(r.k), r.id); assert.ok(r.tr.length); }
+  for (const r of S) { assert.match(r.id, /^[a-z0-9-]+$/); assert.match(r.d, /^\d{4}-\d\d-\d\d$/); assert.ok(['ep', 'theme', 'album', 'cover', 'game'].includes(r.k), r.id); assert.ok(r.tr.length); }
   assert.deepEqual([...S.map(r => r.d)].sort().reverse(), plain(S.map(r => r.d)), '최신이 위');
 });
 
@@ -55,7 +55,7 @@ test('검색 · 분류 · 반주곡 · 좋아요 · 정렬', () => {
 
 test('재생 순서: 주소 없는 곡은 빠지고, 섞어도 곡은 그대로, 음원이 막히면 쓸 공식 영상이 함께 실린다', () => {
   const c = load(), rels = c.plsFilter(c.plsReleases(c.window.NTE_SONGS, CHARS), { ...base, inst: true }, []), q = c.plsQueue(rels);
-  assert.ok(q.every(t => /^[\w-]{11}$/.test(t.yt))); assert.equal(q.length, names(rels).length - 2);
+  assert.ok(q.every(t => /^[\w-]{11}$/.test(t.yt))); assert.equal(q.length, names(rels).length - 3);
   assert.deepEqual(plain(q[0]), { key: 'M6GVLpCzhDg', title: 'Halfway to Somewhere', artist: 'Shymie', album: '', yt: 'M6GVLpCzhDg', alt: 'Yh4Ef4VIwV4', cover: 'https://i.ytimg.com/vi/M6GVLpCzhDg/mqdefault.jpg' });
   const s = c.plsShuffle(q, () => 0); assert.notDeepEqual(plain(s), plain(q)); assert.deepEqual(plain(s.map(t => t.key)).sort(), plain(q.map(t => t.key)).sort());
 });
@@ -70,6 +70,17 @@ test('사이트는 재생 버튼, 아티팩트는 유튜브 링크가 나온다'
   assert.match(site, /<button[^>]*data-pls="play"/); assert.match(site, /data-pls="mv"/); assert.ok(!site.includes('<b><b>'), '제목은 글자로만');
   assert.match(art, /<a class="pls-play" href="https:\/\/www\.youtube\.com\/watch\?v=M6GVLpCzhDg"/); assert.ok(!/data-pls="(play|mv)"/.test(art));
   assert.match(load().plsTrackHtml({ ...t, y: '', mv: '' }, 1, []), /준비 중/);
+});
+
+test('게임 속 음반(Tayge Tayge Rhythm): 사이트에서는 틀지 않고 유튜브 링크만 나오며, 재생 목록과 오늘의 추천에 섞이지 않는다', () => {
+  for (const c of [load(), load(true)]) {
+    const all = c.plsReleases(c.window.NTE_SONGS, CHARS), r = all.find(x => x.id === 'tayge-tayge-rhythm'), html = c.plsRelHtml(r, []);
+    assert.equal(c.plsQueue([r]).length, 0); assert.ok(!c.plsQueue(all).some(t => t.key === r.tr[0].key));
+    assert.ok(html.includes('href="https://www.youtube.com/watch?v=uGa6PgNkOcg"')); assert.match(html, /5:51/); assert.match(html, /팬 업로드/);
+    assert.doesNotMatch(html, /data-pls="(play|mv|rel|shuffle)"|준비 중|i\.ytimg\.com|releaseVideo/);
+    assert.equal((html.match(/class="pls-disc"/g) || []).length, 2, '배경이 투명한 음반 표지');
+    assert.deepEqual(names(c.plsFilter(all, { ...base, q: '타기도' }, [])), ['Tayge Tayge Rhythm']); assert.deepEqual(names(c.plsFilter(all, { ...base, kind: 'game' }, [])), ['Tayge Tayge Rhythm']);
+  }
 });
 
 test('플레이어: 반복 버튼의 처음 표시가 실제 설정과 맞고, 듣는 중에는 화면을 옮겨도 목록이 유지된다', () => {
@@ -97,7 +108,7 @@ test('앨범 소개는 공식 영상 또는 음원 설명으로 연결하고 원
   for (const r of c.plsReleases(c.window.NTE_SONGS, CHARS)) {
     const html = c.plsRelHtml(r, []);
     const section = html.match(/<section class="releaseAbout">(.+?)<\/section>/s)?.[1];
-    if (!c.PLS_INTRO[r.id]) { assert.equal(section, undefined); continue; }
+    if (!c.PLS_INTRO[r.id]) { if (r.n) assert.ok(section.includes('<p>' + c.esc(r.n) + '</p>'), r.id); else assert.equal(section, undefined); continue; }
     const source = c.plsClipList(r)[0]?.[0] || r.tr[0].y;
     assert.ok(section.includes('href="' + c.ytUrl(source) + '"'), r.id);
     assert.ok(section.includes('<p>' + c.esc(c.PLS_INTRO[r.id]) + '</p>'), r.id);
@@ -110,7 +121,7 @@ test('앨범 표지: 사이트와 아티팩트가 같은 파일을 쓰고, 아�
   const files = new Set(readdirSync(new URL('../../character-site/assets/playlist/', import.meta.url)));
   for (const c of [load(), load(true)]) for (const r of c.plsReleases(c.window.NTE_SONGS, CHARS)) {
     const src = c.plsCover(r);
-    assert.equal(src, 'assets/playlist/NTE_img_AlbumCover_' + r.id + '.jpg'); assert.ok(files.has(src.split('/').pop()), r.id + ' 표지 파일');
+    assert.equal(src, 'assets/playlist/NTE_img_AlbumCover_' + r.id + (r.disc ? '.webp' : '.jpg')); assert.ok(files.has(src.split('/').pop()), r.id + ' 표지 파일');
   }
   const a = load(true);
   for (const r of a.plsReleases(a.window.NTE_SONGS, CHARS)) assert.ok(!a.plsRelHtml(r, []).includes('i.ytimg.com'), r.id);

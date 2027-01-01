@@ -105,7 +105,7 @@ if (check) {
     for (const n of previews) writeFileSync(join(preDir, n), readFileSync(join(dirname(join(root, manifest.output)), 'assets', n)));
     console.log('만듦: dist/artifact-data/assets (임시 그림 ' + previews.length + '개)');
     // Playlist 앨범 표지: 아티팩트는 유튜브 그림을 못 불러와서 파일로 같이 올려요 → 게시할 때 assets/playlist/ 아래로.
-    const coverSrc = join(dirname(join(root, manifest.output)), 'assets', 'playlist'), covers = readdirSync(coverSrc).filter(n => /^NTE_img_AlbumCover_[a-z0-9-]+\.jpg$/.test(n));
+    const coverSrc = join(dirname(join(root, manifest.output)), 'assets', 'playlist'), covers = readdirSync(coverSrc).filter(n => /^NTE_img_AlbumCover_[a-z0-9-]+\.(?:jpg|webp)$/.test(n));
     mkdirSync(join(preDir, 'playlist'), { recursive: true });
     for (const n of covers) writeFileSync(join(preDir, 'playlist', n), readFileSync(join(coverSrc, n)));
     console.log('만듦: dist/artifact-data/assets/playlist (앨범 표지 ' + covers.length + '개)');
