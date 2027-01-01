@@ -684,6 +684,7 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
 /* 나만의 조합 SEASON2 */
 #site-main #customParty-view .arc-head{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #site-main #customParty-view .arc-sub{margin-bottom:14px}
+#cp-box{container-type:inline-size}
 #cp-box .cp-strip{display:flex;justify-content:space-between;align-items:start;margin:16px 0;gap:12px}
 #cp-box .cp-strip a,#cp-box summary{font-size:14px;font-weight:850;cursor:pointer;color:var(--arc-soft);white-space:nowrap}
 #cp-box .cp-strip a{border-bottom:3px solid var(--arc-focus);color:var(--arc-focus);padding:0 2px 7px;text-decoration:none}
@@ -691,7 +692,7 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
 #cp-box .cp-hero{isolation:isolate;position:relative;overflow:hidden;border-radius:20px;padding:clamp(24px,3.5vw,46px);background:linear-gradient(108deg,#172037 4%,#292f54 40%,#655dab 73%,#92ccdf 108%);color:white}
 #cp-box .cp-hero:before,#cp-box .cp-hero:after{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
 #cp-box .cp-hero:before{background:radial-gradient(#f0f9ff50 1px,transparent 1.4px) 0 0/8px 8px,repeating-linear-gradient(119deg,transparent 0 80px,#c2d5ff40 81px 82px);mask-image:linear-gradient(110deg,transparent 28%,#000)}
-#cp-box .cp-hero:after{background:linear-gradient(90deg,#182139aa,transparent 63%),url("assets/NTE_img_CharacterThumb_앨리.webp") right -36px top -12px/34% auto no-repeat,url("assets/NTE_img_CharacterThumb_니샤.webp") right 28% top -24px/36% auto no-repeat}
+#cp-box .cp-hero:after{background:linear-gradient(90deg,#182139aa,transparent 63%),url("assets/NTE_img_CharacterThumb_앨리.webp") right -2.7cqw top -1.2cqw/32% auto no-repeat,url("assets/NTE_img_CharacterThumb_니샤.webp") right 29% top -2.15cqw/34% auto no-repeat}
 #cp-box .cp-hero i{font:italic 900 12px Arial;letter-spacing:.15em;color:#b7f0f5;border-left:6px double #ff819e;padding-left:9px}
 #site-main #cp-box .cp-hero h2{margin:12px 0 8px;background:none;display:block;font-size:clamp(28px,3.5vw,48px);letter-spacing:-.06em;font-weight:950;line-height:1.12;color:white;padding:0;border:none}
 #cp-box .cp-hero em{font-family:Arial;color:#a0e9ee}
@@ -732,7 +733,7 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
 #cp-box .cp-face .ark-ic{width:100%;height:100%;object-fit:contain}
 #cp-box .pt-ft{flex-wrap:wrap}
 #cp-box .pt-vt[data-v="up"]{color:var(--arc-hot)}
-#cp-box .cp-kinds{display:grid;grid-template-columns:1fr 1fr 1.5fr;background:var(--arc-deep);border-radius:12px;padding:5px;margin:6px 0}
+#cp-box .cp-kinds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:var(--arc-deep);border-radius:12px;padding:5px;margin:6px 0}
 #cp-box .cp-kinds label{padding:10px 2px;font-size:14px;font-weight:800;text-align:center;cursor:pointer;border-radius:9px;color:var(--arc-soft)}
 #cp-box .cp-kinds label:has(:checked){background:color-mix(in srgb,var(--arc-focus) 12%,transparent);box-shadow:inset 0 0 0 1px var(--arc-focus);color:var(--arc-focus)}
 #cp-box .cp-kinds label:focus-within{outline:2px solid var(--arc-focus)}
@@ -744,7 +745,7 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
 #cp-box .bd-yf input{width:100%;min-width:0}
 @media(max-width:760px){
  #cp-box .cp-hero{padding:18px 15px}
- #cp-box .cp-hero:after{background-size:100%,47%,50%;background-position:0 0,right -7vw top 4px,right 28% top 7px;mask-image:linear-gradient(to top,transparent 2%,black 35%)}
+ #cp-box .cp-hero:after{background-size:100%,min(40%,220px),min(42%,232px);background-position:0 0,right -3vw top 6px,right min(30%,145px) top 6px;mask-image:linear-gradient(to top,transparent 0%,black 24%)}
  #site-main #cp-box .cp-hero h2{font-size:25px}
  #cp-box .cp-hero em{display:block}
  #cp-box .cp-hero p{display:none}
@@ -774,3 +775,20 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
 #cp-flt [data-f="pick"]{--symbol:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M2 6l5 4 5-7 5 7 5-4-3 11H5zM5 21h14' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'/%3E%3C/svg%3E")}
 @media(max-width:480px){#cp-box #cp-flt button:before{width:14px;height:14px}}
 @media(max-width:370px){#cp-box #cp-flt button:before{display:none}}
+@media(min-width:761px){
+ #cp-box .cp-hero{box-sizing:border-box;padding:3.6cqw;min-height:28.6cqw}
+ #cp-box .cp-hero i{font-size:clamp(11px,1.45cqw,17px)}
+ #site-main #cp-box .cp-hero h2{font-size:3.6cqw;margin:1.8cqw 0 1.25cqw}
+ #cp-box .cp-hero p{font-size:clamp(13px,1.72cqw,20px);line-height:1.5;max-width:52%}
+ #site-main #cp-box .pt-tb2{margin-top:2.9cqw;gap:1.5cqw}
+ #site-main #cp-box #cp-new{font-size:2cqw;padding:0 2.65cqw;height:6.2cqw;border-radius:1.2cqw}
+ #site-main #cp-box #cp-refresh{width:4cqw;height:4cqw}
+}
+@media(max-width:420px){
+ #cp-box .cp-hero{padding:16px 12px}
+ #cp-box .cp-hero i{font-size:clamp(9px,3cqw,11px);letter-spacing:.09em}
+ #site-main #cp-box .cp-hero h2{font-size:clamp(19px,7.2cqw,25px)}
+ #site-main #cp-box #cp-new{font-size:clamp(12px,4cqw,14px);padding:9px 10px}
+ #site-main #cp-box .pt-tb2{gap:6px}
+ #cp-box .cp-kinds label{font-size:clamp(10px,3.45cqw,12px);letter-spacing:-.05em}
+}

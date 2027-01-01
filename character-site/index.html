@@ -2852,7 +2852,7 @@ body.sheet-open { overflow: hidden; }
   #site-header .nt-tools { gap: 8px; }
 }
 @media (prefers-reduced-motion: reduce) { .nt-sheet { animation: none; } #site-header .nt-nav a, #site-header .nt-round, .nt-sheet a { transition: none; } }
-</style><link rel="stylesheet" href="archive.css?v=e2e29f22b2d2"><style>
+</style><link rel="stylesheet" href="archive.css?v=785320bce1cc"><style>
 /* 건의사항도 공통 아카이브 테마를 사용한다. */
 #feedback-sheet {
   --fb-pad: clamp(16px, 4vw, 24px);
@@ -7526,7 +7526,8 @@ function statIcHtml(label) {
     return Array.from(new Set(own.concat(Object.keys(ARKT)))).filter(function(n){ return ARKT[n] === c.ark; });
   }
   var CP_SLOTS = 4, CP_RN = 12, CP_DS = 600;
-  function cpCopt(sel) { return '<option value="">캐릭터 선택</option>' + store.map(function (c) { return '<option value="' + esc(c.id) + '"' + (c.id === sel ? ' selected' : '') + '>' + esc(c.name || c.id) + '</option>'; }).join(''); }
+  function cpEligible(c) { return c.version === '최초 출시' || /^1\./.test(c.version); }
+  function cpCopt(sel) { return '<option value="">캐릭터 선택</option>' + store.filter(cpEligible).map(function (c) { return '<option value="' + esc(c.id) + '"' + (c.id === sel ? ' selected' : '') + '>' + esc(c.name || c.id) + '</option>'; }).join(''); }
   function cpParse(o) {
     if (!Array.isArray(o.m) || o.m.length !== CP_SLOTS) return null;
     var m = [], used = {}, i, s;
@@ -7570,6 +7571,7 @@ function statIcHtml(label) {
       c = o.m[i][0];
       if (!c) return (i + 1) + '번째 칸의 캐릭터를 골라 주세요.';
       if (!CAT.byId[c]) return '지금 고를 수 없는 캐릭터가 들어 있어요. 캐릭터 목록을 다시 불러온 뒤 시도해 주세요.';
+      if (!cpEligible(CAT.byId[c])) return '이번 대회에는 최초 출시와 1.x 버전 캐릭터만 참여할 수 있어요.';
       if (used[c]) return '같은 캐릭터를 두 번 넣을 수 없어요.';
       used[c] = 1;
     }
@@ -7593,7 +7595,7 @@ function statIcHtml(label) {
       return '<fieldset class="pt-sl"><legend>'+(i+1)+'번째 캐릭터</legend>'+
         sel('c','캐릭터',cpCopt(s[0]))+sel('d','돌파',cpOptions([0,1,2,3,4,5,6],a[0],'돌파'))+
         '<span class="cp-type">'+(c ? (c.ark ? esc(c.ark)+' 아크 · '+arks.length+'종' : '아크 속성 미공개') : '아크')+'</span>'+
-        sel('ark','아크',arks.length ? cpOptions([''].concat(arks),a[1],'') : '<option>'+(c?'속성 정보 없음':'캐릭터를 먼저 선택')+'</option>',!arks.length)+sel('mix','믹싱',cpOptions([1,2,3,4,5],a[2],'믹싱'),!a[1])+
+        sel('ark','아크',arks.length ? cpOptions([''].concat(arks),a[1],'') : '<option>'+(c?'속성 정보 없음':'캐릭터를 먼저 선택')+'</option>',!arks.length)+sel('mix','믹싱 강도',cpOptions([1,2,3,4,5],a[2],'티어 믹싱 강도'),!a[1])+
         '<input class="pt-in" data-f="r" data-s="'+i+'" maxlength="'+CP_RN+'" placeholder="역할 (선택)" value="'+esc(s[1])+'" aria-label="'+(i+1)+'번째 역할"></fieldset>';
     }).join('')+'</div>';
   }
@@ -7614,7 +7616,7 @@ function statIcHtml(label) {
     return '<ul class="cp-team">'+p.m.map(function(s,i) {
       var a=p.gear && p.gear[i];
       return '<li><div class="cp-face">'+ptAv(s[0])+(a && a[1] ? arkIcon(a[1]) : '')+'</div><b>'+esc(ptNm(s[0]))+'</b>'+
-        (a?'<small>'+a[0]+'돌파'+(a[1]?' · '+a[2]+'믹싱':'')+'</small><small>'+esc(a[1]||'미장착')+'</small>':'')+
+        (a?'<small>'+a[0]+'돌파'+(a[1]?'<br>'+a[2]+'티어 믹싱 강도':'')+'</small><small>'+esc(a[1]||'미장착')+'</small>':'')+
         (s[1]?'<small class="pt-lv">'+esc(s[1])+'</small>':'')+'</li>';
     }).join('')+'</ul>';
   }
@@ -7646,7 +7648,7 @@ function statIcHtml(label) {
   }
   var CUSTOMPARTY = bdDefine({
     id: 'customParty', key: 'cp', hash: 'customParty', view: 'customParty-view', box: 'cp-box', title: '나만의 조합', ds: CP_DS, catDep: true,
-    lead: '캐릭터 4명과 돌파, 아크, 믹싱을 등록하세요. 영상별 YouTube 좋아요는 작성자가 입력하며, 두 영상 중 높은 수로 정렬합니다. 일반과 논리의 인형극은 좋아요, 예능용은 재밌어요로 투표해요.',
+    lead: '캐릭터 4명과 돌파, 아크, 믹싱 강도를 등록하세요. 영상별 YouTube 좋아요는 작성자가 입력하며, 두 영상 중 높은 수로 정렬합니다. 일반과 논리의 인형극은 좋아요, 예능용은 재밌어요로 투표해요.',
     newBtn: '조합 올리기', newTitle: '내 조합 올리기', editTitle: '내 조합 수정', tiPh: '예: 전속성 밸런스 조합', dsLabel: '설명 · 운용법', dsPh: '어떤 상황에 쓰는 조합인지, 운용 순서나 콤보, 주의할 점을 적어 주세요.',
     jail: '추천이 낮아 가려진 조합이에요. 눌러서 보기', empty: '아직 올라온 조합이 없어요. 첫 조합을 올려 보세요!', emptyFilter: '조건에 맞는 조합이 없어요.',
     flt: [{ k:'all', t:'전체' }].concat(Object.keys(CP_KINDS).map(function(k) {
@@ -7654,7 +7656,11 @@ function statIcHtml(label) {
     })),
     xs:[{k:'yt',t:'YouTube 좋아요순',cmp:function(a,b){return cpScore(b)-cpScore(a);}}],
     init:cpInit, update:cpUpdate, cover:cpCover, positiveOnly:true,
-    match:function(B,x){return !B.S.who || x.p.m.some(function(s){return s[0]===B.S.who;});},
+    match:function(B,x){
+      // 원본을 보존하고 이 글만 대회 목록과 집계에서 제외한다.
+      if (x.r.it.i === 'mxyv5ex3cxn5') return false;
+      return !B.S.who || x.p.m.some(function(s){return s[0]===B.S.who;});
+    },
     reaction:function(p){return p.kind==='f'?'재밌어요':'좋아요';},
     videoField:function(o,i){return '<input class="pt-in" data-f="likes" data-o="'+i+'" inputmode="numeric" maxlength="9" placeholder="YouTube 좋아요 (직접 입력)" aria-label="영상 '+(i+1)+' YouTube 좋아요 수" value="'+esc(o.likes[i])+'">';},
     parse: cpParse, pack: cpPack, check: cpCheck, blank: cpBlank, form: cpForm, input: cpInput, body: cpBody

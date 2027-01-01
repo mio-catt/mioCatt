@@ -199,7 +199,7 @@ test('핑크퍼스 입력·분류별 보기: 칸마다 캐릭터·역할이 들�
 });
 
 test('나만의 조합 글: 저장·복원·입력 확인(정확히 4명, 중복·미입력·없는 캐릭터는 거부)', () => {
-  const store4 = [1, 2, 3, 4].map(n => ({ id: 'p0' + n, name: '캐릭터' + n }));
+  const store4 = [1, 2, 3, 4].map(n => ({ id: 'p0' + n, name: '캐릭터' + n, version: '최초 출시' }));
   const CAT4 = { byId: Object.fromEntries(store4.map(c => [c.id, c])) };
   const c = load({ store: store4, CAT: CAT4 }), B = c.CUSTOMPARTY, o = c.bdBlank(B, null);
   assert.equal(o.m.length, 4, '캐릭터 칸은 4개');
@@ -470,7 +470,7 @@ test('핑크퍼스 분류 칩: 4인 파티/1~3인 + 영상 있음 + 10분 이내
 });
 
 test('대회 SEASON2 · 니샤와 앨리는 같은 부문, 영상별 수치는 사이트 투표와 분리', () => {
-  const store = ['니샤','앨리','링코','민트','신쿠','구원'].map((name,i)=>({id:'c'+i,name,ark:i%2?'결합':'고체'}));
+  const store = ['니샤','앨리','링코','민트','신쿠','구원'].map((name,i)=>({id:'c'+i,name,version:'1.6',ark:i%2?'결합':'고체'}));
   const CAT = {byId:Object.fromEntries(store.map(c=>[c.id,c]))};
   const c=load({store,CAT,ptNm:id=>CAT.byId[id].name,ARKT:{별:'결합',달:'고체',해:'고체'},arkIcon:()=>''});
   const B=c.CUSTOMPARTY;
@@ -484,6 +484,13 @@ test('대회 SEASON2 · 니샤와 앨리는 같은 부문, 영상별 수치는 �
     assert.equal(!!c.bdParse(B,JSON.stringify(c.bdPack(B,o))),allowed);
   }
   o.m=[0,1,2,3].map(i=>['c'+i,'']);
+  for (const version of ['2.0','2.n','3.0']) {
+    store[3].version=version;
+    assert.doesNotMatch(c.cpCopt(''),/민트/);
+    assert.match(B.check(o),/1\.x/);
+  }
+  store[3].version='최초 출시';
+  assert.match(c.cpCopt(''),/민트/);
   o.gear[0]=[6,'별',5];
   assert.match(B.check(o),/속성/);
   o.gear[0][1]='달';
