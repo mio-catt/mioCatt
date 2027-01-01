@@ -114,10 +114,13 @@ const clean = it => ({ i: it.i, k: it.k, t: it.t, v: it.v, d: it.d, e: it.e, u: 
 const sid = u => u.slice(0, 12); // 좋아요·싫어요 표시용 짧은 번호
 
 // ── 쓰기 규칙: 구형(/c/…)과 새 API(/api/v1/…)가 같은 함수를 부릅니다(저장 규칙의 단일 정본) ──
+const SEASON2_END = Date.parse('2027-02-03T00:00:00+09:00');
+const contestClosed = (cid, now) => cid === 'customParty' && now >= SEASON2_END;
 const REV = it => it.r || 1; // 수정 번호(리비전). 예전 글은 필드가 없으니 1
 function applyAdd(list, cid, now, u, it, pm) { // it: {i, v, d, p?}  pm: 파티 슬롯 정보(선택)
   const same = list.find(x => x.i === it.i); // 같은 작업 ID 의 재전송: 내용이 같으면 이미 저장된 것으로 보고 성공(중복 글 방지), 다르면 충돌
   if (same) return same.u === u && same.v === it.v && same.d === it.d ? { items: list, item: same, replayed: true } : { error: 'dup', status: 409 };
+  if (!it.p && contestClosed(cid, now)) return { error: 'closed', status: 403 };
   if (list.length >= MAX_ITEMS) return { error: 'full', status: 507 };
   const recent = list.find(x => x.u === u && now - x.t < MIN_GAP_MS);
   if (recent) return { error: 'too_fast', status: 429, wait: MIN_GAP_MS - (now - recent.t) };
@@ -136,7 +139,9 @@ function applyEdit(list, cid, id, u, v, d, rev, pm) { // rev: 보던 시점의 �
   if (list[ix].u !== u) return { error: 'not_yours', status: 403 };
   if (list[ix].g) return { error: 'gone', status: 404 };
   if (rev !== undefined && rev !== REV(list[ix])) return { error: 'rev', status: 409, currentRev: REV(list[ix]) };
-  const o = { ...list[ix], v, d, e: Date.now(), r: REV(list[ix]) + 1 };
+  const now = Date.now();
+  if (!list[ix].p && contestClosed(cid, now)) return { error: 'closed', status: 403 };
+  const o = { ...list[ix], v, d, e: now, r: REV(list[ix]) + 1 };
   if (pm) o.pm = pm; else delete o.pm; // 본문이 바뀌었는데 슬롯 정보를 안 주면 검색에서 빼서 낡은 정보가 남지 않게 함
   list[ix] = o; return { items: list, item: o };
 }

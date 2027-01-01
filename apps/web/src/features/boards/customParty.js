@@ -1,4 +1,4 @@
-  // 기존 4인 조합(m)은 유지하고 시즌, 부문, 장비, 영상별 작성자 입력 수치를 함께 저장한다.
+  // 기존 4인 조합(m)은 유지하고 시즌, 부문, 장비를 함께 저장한다.
   var CP_KINDS = {g:'일반', f:'예능용', pick:'논리의 인형극'};
   var CP_SUB = {g:'네 명의 개성, 하나의 완벽한 조합.', f:'클리어는 몰라도, 웃음은 확실하게.', pick:'모든 조각이 맞춰지면, 무대가 시작된다.'};
   function cpSpecial(m) { return m.some(function (s) { return ['니샤','앨리'].includes(ptNm(s[0])); }); }
@@ -25,8 +25,7 @@
     if (!Array.isArray(o.gear) || o.gear.length !== 4 || !o.gear.every(function (a) {
       return Array.isArray(a) && a.length === 3 && bdInt(a[0],0,6) && bdStr(a[1],80) && bdInt(a[2],1,5);
     })) return null;
-    if (!Array.isArray(o.likes) || o.likes.length !== (o.y || []).length || !o.likes.every(function (n) { return n === null || bdInt(n,0,999999999); })) return null;
-    return {m:m, kind:o.kind, season:2, gear:o.gear, likes:o.likes};
+    return {m:m, kind:o.kind, season:2, gear:o.gear};
   }
   // 입력하는 동안(아직 다 채우지 않았거나 중복이 있어도) 용량 표시가 깨지지 않도록 빈 칸·중복 캐릭터는 조용히 빼고 계산해요(실제 저장은 check 가 막음).
   function cpPack(o) {
@@ -35,9 +34,7 @@
       if (!s[0] || used[s[0]]) return; used[s[0]] = 1;
       var r = s[1].trim(); m.push(r ? [s[0], r.slice(0, CP_RN)] : [s[0]]);
     });
-    var likes = [];
-    o.y.forEach(function (v,i) { if (bdYid(v.u)) likes.push(o.likes[i] === '' ? null : +o.likes[i]); });
-    return {m:m, kind:o.kind, season:2, gear:o.gear, likes:likes};
+    return {m:m, kind:o.kind, season:2, gear:o.gear};
   }
   function cpBlank(p) {
     var m = [], i;
@@ -45,8 +42,7 @@
     else for (i = 0; i < CP_SLOTS; i++) m.push(['', '']);
     var k = CUSTOMPARTY.S.flt;
     return {m:m, kind:p ? p.kind : k === 'all' ? 'g' : k,
-      gear:m.map(function (_,i) { return p && p.gear ? p.gear[i].slice() : [0,'',1]; }),
-      likes:[0,1].map(function (i) { return p && p.likes && p.likes[i] != null ? String(p.likes[i]) : ''; })};
+      gear:m.map(function (_,i) { return p && p.gear ? p.gear[i].slice() : [0,'',1]; })};
   }
   function cpCheck(o) {
     var used = {}, i, c;
@@ -60,7 +56,7 @@
     }
     if (o.gear.some(function (a,i) { return a[1] && !cpArks(o.m[i][0]).includes(a[1]); })) return '캐릭터 속성에 맞는 아크를 선택해 주세요.';
     if (o.kind === 'pick' && !cpSpecial(o.m)) return '니샤와 앨리 중 한 명 이상을 넣어 주세요.';
-    if (o.likes.some(function (n,i) { return n !== '' && (!bdYid(o.y[i].u) || !/^\d{1,9}$/.test(n)); })) return '영상 링크를 확인하고 YouTube 좋아요는 9자리 이하 숫자로 적어 주세요.';
+    if (o.y.length > 1 || (o.y[0].u.match(/(?:youtu\.be|youtube\.com)\//gi)||[]).length > 1) return '영상 링크는 1개만 등록할 수 있어요.';
     return '';
   }
   function cpOptions(list, value, suffix) {
@@ -85,7 +81,6 @@
   function cpInput(o,t) {
     var f=t.getAttribute('data-f'), i=+t.getAttribute('data-s'), s=o.m[i], a=o.gear[i];
     if (f==='kind') { o.kind=t.value; return 2; }
-    if (f==='likes') { o.likes[+t.getAttribute('data-o')]=t.value; return 1; }
     if (!s) return 0;
     if (f==='c') { s[0]=t.value; o.gear[i]=[0,'',1]; return 2; }
     if (f==='r') s[1]=t.value;
@@ -106,19 +101,29 @@
   function cpCover(p) {
     var v=p.y[0];
     return (v ? '<button type="button" class="cp-video" data-act="yt" data-id="'+v[0]+'" data-t="'+esc(p.ti)+'" aria-label="'+esc(p.ti)+' 영상 보기"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/'+v[0]+'/hqdefault.jpg"><span>▶</span></button>' : '')+
-      '<div class="cp-label"><strong>'+CP_KINDS[p.kind]+'</strong>'+(p.likes||[]).map(function(n,i){
-        return n==null?'':'<small>YouTube'+(p.y.length>1?' '+(i+1):'')+' 좋아요 '+n.toLocaleString('ko-KR')+' (작성자 입력)</small>';
-      }).join('')+'</div>';
+      '<div class="cp-label"><strong>'+CP_KINDS[p.kind]+'</strong></div>';
   }
-  function cpScore(p) { return Math.max(-1,...(p.likes||[]).filter(function(n){return n!=null;})); }
+  var CP_END = Date.parse('2027-02-03T00:00:00+09:00');
+  function cpDeadline(B) {
+    var left=CP_END-Date.now();
+    if (left>0) { setTimeout(function(){cpDeadline(B);}, Math.min(left,86400000)); return; }
+    var b=$('cp-new');
+    b.disabled=true;
+    b.textContent='접수 마감';
+    B.empty='접수가 마감되었어요.';
+    var go=$('cp-go');
+    if (go) { go.disabled=true; bdMsg(B,'시즌 2 접수가 마감되었어요.'); }
+    bdList(B);
+  }
   function cpInit(B,box) {
     var bar=$('cp-srt'), lead=box.querySelector('.pt-lead'), actions=box.querySelector('.pt-tb2');
     bar.innerHTML='<select class="pt-sel" id="cp-who" aria-label="캐릭터 필터"></select>'+
-      '<select class="pt-sel" id="cp-order" aria-label="정렬"><option data-s="up" value="up">인기순</option><option value="old">업로드 순 (오래된순)</option><option value="new">업로드 역순 (최신순)</option><option value="yt">YouTube 좋아요순</option></select>';
+      '<select class="pt-sel" id="cp-order" aria-label="정렬"><option data-s="up" value="up">인기순</option><option value="old">업로드 순 (오래된순)</option><option value="new">업로드 역순 (최신순)</option></select>';
     lead.outerHTML='<div class="cp-strip"><a aria-current="page" href="#나만의-조합">SEASON 2</a><details><summary>참여 방법</summary>'+lead.outerHTML+'</details></div>'+
       '<div class="cp-hero"><i>PARTY SHOWCASE</i><h2>나만의 조합 <em>SEASON2</em></h2><p>나만의 4인 조합을 공유하고 마음에 드는 팀에 투표하세요.</p></div>';
     box.querySelector('.cp-hero').appendChild(actions);
     bar.parentNode.insertAdjacentHTML('afterend','<div id="cp-sub" aria-live="polite"></div>');
+    cpDeadline(B);
     bar.onchange=function(){ B.S.sort=$('cp-order').value; B.S.who=$('cp-who').value; B.S.shown=BD_PAGE; bdList(B); };
   }
   function cpUpdate(B,order) {
@@ -131,20 +136,19 @@
   }
   var CUSTOMPARTY = bdDefine({
     id: 'customParty', key: 'cp', hash: 'customParty', view: 'customParty-view', box: 'cp-box', title: '나만의 조합', ds: CP_DS, catDep: true,
-    lead: '캐릭터 4명과 돌파, 아크, 믹싱 강도를 등록하세요. 영상별 YouTube 좋아요는 작성자가 입력하며, 두 영상 중 높은 수로 정렬합니다. 일반과 논리의 인형극은 좋아요, 예능용은 재밌어요로 투표해요.',
+    lead: '접수 마감은 2027년 2월 3일 00:00(한국 시간)입니다. 마감 시각 전에 등록된 조합만 집계합니다. 캐릭터 4명과 돌파, 아크, 믹싱 강도를 등록하세요. 인기순은 이곳에서 받은 투표 수로 정해요. 일반과 논리의 인형극은 좋아요, 예능용은 재밌어요로 투표해요.',
     newBtn: '조합 올리기', newTitle: '내 조합 올리기', editTitle: '내 조합 수정', tiPh: '예: 전속성 밸런스 조합', dsLabel: '설명 · 운용법', dsPh: '어떤 상황에 쓰는 조합인지, 운용 순서나 콤보, 주의할 점을 적어 주세요.',
     jail: '추천이 낮아 가려진 조합이에요. 눌러서 보기', empty: '아직 올라온 조합이 없어요. 첫 조합을 올려 보세요!', emptyFilter: '조건에 맞는 조합이 없어요.',
     flt: [{ k:'all', t:'전체' }].concat(Object.keys(CP_KINDS).map(function(k) {
       return {k:k,t:CP_KINDS[k],f:function(p){return p.kind===k;}};
     })),
-    xs:[{k:'yt',t:'YouTube 좋아요순',cmp:function(a,b){return cpScore(b)-cpScore(a);}}],
+    maxVideos:1, closed:function(){return Date.now()>=CP_END;},
     init:cpInit, update:cpUpdate, cover:cpCover, positiveOnly:true,
     match:function(B,x){
       // 원본을 보존하고 이 글만 대회 목록과 집계에서 제외한다.
-      if (x.r.it.i === 'mxyv5ex3cxn5') return false;
+      if (!(x.r.it.t>0 && x.r.it.t<CP_END) || x.r.it.i === 'mxyv5ex3cxn5') return false;
       return !B.S.who || x.p.m.some(function(s){return s[0]===B.S.who;});
     },
     reaction:function(p){return p.kind==='f'?'재밌어요':'좋아요';},
-    videoField:function(o,i){return '<input class="pt-in" data-f="likes" data-o="'+i+'" inputmode="numeric" maxlength="9" placeholder="YouTube 좋아요 (직접 입력)" aria-label="영상 '+(i+1)+' YouTube 좋아요 수" value="'+esc(o.likes[i])+'">';},
     parse: cpParse, pack: cpPack, check: cpCheck, blank: cpBlank, form: cpForm, input: cpInput, body: cpBody
   });

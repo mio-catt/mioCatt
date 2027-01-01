@@ -350,3 +350,22 @@ test('관리자 삭제 로그·응답에 표식·ADMIN_HASH 가 나오지 않고
   assert.ok(!all.includes(ADMTOK) && !all.includes(ADMHASH) && !all.includes(KEY3), '표식·해시·열쇠가 응답·로그에 없어요');
   assert.ok(JSON.parse(bodies[2]).features.includes('admin-delete'));
 });
+
+test('시즌 2 접수 마감은 서버 시간 기준이며 답글과 다른 게시판에는 적용하지 않는다', async () => {
+  const st=mockGitHub(), cid='customParty', end=Date.parse('2027-02-02T15:00:00Z');
+  const original=Date.now;
+  let now=end-1;
+  Date.now=()=>now;
+  try {
+    assert.equal((await post(cid,item('early'))).status,200);
+    assert.equal(stored(st,cid)[0].t,end-1);
+    now=end;
+    const late=await post(cid,item('late',{t:end-1}),KEY2);
+    assert.equal(late.status,403);
+    assert.equal((await late.json()).error,'closed');
+    assert.equal((await call('PUT','/c/customParty/early',{k:KEY,...item('early')})).status,403);
+    assert.equal(puts(st),1);
+    assert.equal((await post(cid,item('reply',{p:'early'}),KEY2)).status,200);
+    assert.equal((await post(nid(),item('ok'))).status,200);
+  } finally { Date.now=original; }
+});

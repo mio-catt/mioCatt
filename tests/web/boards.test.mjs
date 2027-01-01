@@ -469,14 +469,16 @@ test('핑크퍼스 분류 칩: 4인 파티/1~3인 + 영상 있음 + 10분 이내
   await r.click('fast'); await r.click('vid'); await r.click('full'); await r.click('few'); await r.click('all'); assert.deepEqual(r.shown(), ['a', 'e'], '영상 있음 + 10분 이내(전체 중)');
 });
 
-test('대회 SEASON2 · 니샤와 앨리는 같은 부문, 영상별 수치는 사이트 투표와 분리', () => {
+test('대회 SEASON2 · 니샤와 앨리는 같은 부문, 영상 한 개와 사이트 투표만 사용', () => {
   const store = ['니샤','앨리','링코','민트','신쿠','구원'].map((name,i)=>({id:'c'+i,name,version:'1.6',ark:i%2?'결합':'고체'}));
   const CAT = {byId:Object.fromEntries(store.map(c=>[c.id,c]))};
   const c=load({store,CAT,ptNm:id=>CAT.byId[id].name,ARKT:{별:'결합',달:'고체',해:'고체'},arkIcon:()=>''});
   const B=c.CUSTOMPARTY;
   B.S.flt='pick';
   const o=c.bdBlank(B,null);
-  o.ti='무대';o.y[1].u='https://youtu.be/abcdefghijk';o.likes[1]='0';
+  assert.equal(o.y.length,1);
+  assert.equal(c.bdBlank(c.PLAY,null).y.length,2);
+  o.ti='무대';o.y[0].u='https://youtu.be/abcdefghijk';
   for(const ids of [[0,1,2,3],[0,2,3,4],[1,2,3,4],[2,3,4,5]]){
     o.m=ids.map(i=>['c'+i,'']);
     const allowed=ids[0]<2;
@@ -497,16 +499,21 @@ test('대회 SEASON2 · 니샤와 앨리는 같은 부문, 영상별 수치는 �
   assert.equal(B.check(o),'');
   assert.deepEqual(plain(c.cpArks('c0')),['달','해']);
   const p=c.bdParse(B,JSON.stringify(c.bdPack(B,o)));
-  assert.deepEqual(plain(p.likes),[0]);
+  assert.equal(p.y.length,1);
+  assert.equal(c.bdBlank(B,p).y.length,1);
+  assert.equal(B.xs.length,0);
+  assert.equal('likes' in c.bdPack(B,o),false);
+  const old=c.bdParse(B,JSON.stringify({...c.bdPack(B,o),likes:[400,500],y:[['abcdefghijk'],['12345678901']]}));
+  assert.equal(old.y.length,1);
+  assert.equal('likes' in old,false);
+  assert.match(B.check({...o,y:[...o.y,...o.y]}),/1개/);
+  assert.match(B.check({...o,y:[{u:o.y[0].u+' https://youtu.be/12345678901'}]}),/1개/);
   assert.deepEqual(plain(p.gear[0]),[6,'달',5]);
-  assert.equal(c.cpScore(p),0);
-  assert.equal(c.cpScore({likes:[null,45]}),45);
-  assert.equal(c.cpScore({likes:[null]}),-1);
   for(const kind of ['g','pick','f']){
     p.kind=kind;
     const html=c.bdPostHtml(B,{p,r:{it:{i:'post',t:1,dn:['x']},u:'other'}},0,[],{});
     assert.ok(html.includes(kind==='f'?'재밌어요':'좋아요'));
-    assert.match(html,/작성자 입력/);
+    assert.doesNotMatch(html,/작성자 입력|YouTube 좋아요/);
     assert.doesNotMatch(html,/비추천|싫어요|data-v="down"/);
   }
 });
@@ -520,4 +527,19 @@ test('대회 아크 드롭다운은 전체 아크를 캐릭터 속성별로 제�
     const expected=Object.keys(ARKT).filter(n=>ARKT[n]===ch.ark);
     assert.deepEqual(plain(c.cpArks('t'+i)).sort(),expected.sort(),ch.name);
   });
+});
+
+test('시즌 2 마감 시각부터 접수와 집계 제외 (KST)', () => {
+  const end = Date.parse('2027-02-02T15:00:00Z');
+  let now = end - 1;
+  const c = load({ Date:class extends Date { static now(){return now;} } }), B=c.CUSTOMPARTY;
+  const counted=t=>B.match(B,{r:{it:{t,i:'abc'}}});
+  assert.equal(B.closed(),false);
+  now++;
+  assert.equal(B.closed(),true);
+  assert.equal(counted(end-1),true);
+  assert.equal(counted(end),false);
+  assert.equal(counted(end+1),false);
+  assert.equal(counted(undefined),false);
+  assert.equal(c.PLAY.closed,undefined);
 });
