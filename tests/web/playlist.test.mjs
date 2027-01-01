@@ -78,7 +78,6 @@ test('게임 속 음반(Tayge Tayge Rhythm): 사이트에서는 틀지 않고 �
     assert.equal(c.plsQueue([r]).length, 0); assert.ok(!c.plsQueue(all).some(t => t.key === r.tr[0].key));
     assert.ok(html.includes('href="https://www.youtube.com/watch?v=uGa6PgNkOcg"')); assert.match(html, /5:51/); assert.match(html, /팬 업로드/);
     assert.doesNotMatch(html, /data-pls="(play|mv|rel|shuffle)"|준비 중|i\.ytimg\.com|releaseVideo/);
-    assert.equal((html.match(/class="pls-disc"/g) || []).length, 2, '배경이 투명한 음반 표지');
     assert.deepEqual(names(c.plsFilter(all, { ...base, q: '타기도' }, [])), ['Tayge Tayge Rhythm']); assert.deepEqual(names(c.plsFilter(all, { ...base, kind: 'game' }, [])), ['Tayge Tayge Rhythm']);
   }
 });
@@ -121,7 +120,7 @@ test('앨범 표지: 사이트와 아티팩트가 같은 파일을 쓰고, 아�
   const files = new Set(readdirSync(new URL('../../character-site/assets/playlist/', import.meta.url)));
   for (const c of [load(), load(true)]) for (const r of c.plsReleases(c.window.NTE_SONGS, CHARS)) {
     const src = c.plsCover(r);
-    assert.equal(src, 'assets/playlist/NTE_img_AlbumCover_' + r.id + (r.disc ? '.webp' : '.jpg')); assert.ok(files.has(src.split('/').pop()), r.id + ' 표지 파일');
+    assert.equal(src, 'assets/playlist/NTE_img_AlbumCover_' + r.id + '.jpg'); assert.ok(files.has(src.split('/').pop()), r.id + ' 표지 파일');
   }
   const a = load(true);
   for (const r of a.plsReleases(a.window.NTE_SONGS, CHARS)) assert.ok(!a.plsRelHtml(r, []).includes('i.ytimg.com'), r.id);

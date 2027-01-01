@@ -26,7 +26,7 @@
         if (y) known[y] = 1; if (mv) known[mv] = 1;
         return { key: y || mv || r.id + '.' + (i + 1), t: t.t, a: t.a || '', s: +t.s || 0, y: y, mv: mv, ln: ytIdOf(t.ln), sp: /^[A-Za-z0-9]{22}$/.test(t.sp || '') ? t.sp : '', inst: !!t.i };
       });
-      return { id: r.id, kind: PLS_KIND[r.k] ? r.k : 'ep', t: r.t, ko: r.ko || '', d: r.d || '', n: r.n || '', disc: !!r.disc, tr: tr, who: whoOf(tr.reduce(function (l, t) { return l.concat(t.y, t.mv); }, []).filter(Boolean)) };
+      return { id: r.id, kind: PLS_KIND[r.k] ? r.k : 'ep', t: r.t, ko: r.ko || '', d: r.d || '', n: r.n || '', tr: tr, who: whoOf(tr.reduce(function (l, t) { return l.concat(t.y, t.mv); }, []).filter(Boolean)) };
     });
     var extra = {};
     chars.forEach(function (c) {
@@ -48,7 +48,7 @@
     var out = rels.filter(function (r) { return st.kind === 'all' || r.kind === st.kind; }).map(function (r) {
       var head = q && plsNorm([r.t, r.ko, PLS_KIND[r.kind]].join(' ') + ' ' + r.who.map(function (c) { return c.name; }).join(' ')).indexOf(q) >= 0;
       var tr = r.tr.filter(function (t) { return (st.inst || !t.inst) && (!st.like || likes.indexOf(t.key) >= 0) && (!q || head || plsNorm(t.t + ' ' + t.a).indexOf(q) >= 0); });
-      return { id: r.id, kind: r.kind, t: r.t, ko: r.ko, d: r.d, n: r.n, disc: r.disc, who: r.who, tr: tr };
+      return { id: r.id, kind: r.kind, t: r.t, ko: r.ko, d: r.d, n: r.n, who: r.who, tr: tr };
     }).filter(function (r) { return r.tr.length; });
     var sign = st.sort === 'old' ? 1 : -1;
     return out.map(function (r, i) { return [r, i]; }).sort(function (a, b) {   // 날짜를 모르는 새 곡은 가장 최신으로 봐요. 같은 날은 적힌 순서 그대로
@@ -113,13 +113,13 @@
   function plsCover(r) {
     // 앨범 표지 파일은 사이트·아티팩트가 같은 이름으로 읽어요(아티팩트에는 dist/artifact-data/assets/playlist 를 같이 올려요). 표지가 없는 새 발매만 유튜브 그림을 써요
     if (Object.prototype.hasOwnProperty.call(PLS_TONES,r.id))
-      return 'assets/playlist/NTE_img_AlbumCover_' + r.id + (r.disc ? '.webp' : '.jpg');
+      return 'assets/playlist/NTE_img_AlbumCover_' + r.id + '.jpg';
     var t = r.tr.find(function(x){return x.y || x.mv;});
     return t ? 'https://i.ytimg.com/vi/' + (t.y || t.mv) + '/hqdefault.jpg' : '';
   }
   function plsImage(r) {
     var src = plsCover(r);
-    return src ? '<img' + (r.disc ? ' class="pls-disc"' : '') + ' loading="lazy" decoding="async" alt="" src="' + esc(src) + '">' : '';
+    return src ? '<img loading="lazy" decoding="async" alt="" src="' + esc(src) + '">' : '';
   }
   function plsNames(r) {
     return r.kind === 'ep' && r.who.length ? r.who.map(function(c){return c.name;}).join(' · ') : r.tr[0].a || 'NTE10AM';

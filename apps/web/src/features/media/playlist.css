@@ -301,7 +301,4 @@ body.has-player #pls-box .pls-open{display:none}
  #pls-box .pls-side{top:auto}
  #pls-box .pls-card b{font-size:12px}
 }
-/* 배경이 투명한 둥근 음반 표지(songs.js 의 disc): 칸의 바탕·그림자·모서리를 없애고 음반 모양에만 그림자를 줘요 */
-#pls-box :is(.pls-card>span,.pls-cover,.release .cover,.pls-sq):has(>.pls-disc){background:none;box-shadow:none;border-radius:50%;overflow:visible}
-#pls-box :is(.pls-card>span,.release .cover)>.pls-disc{filter:drop-shadow(0 6px 11px #0a142c3d)}
 #pls-box :is(.pls-acts button,.pls-open):disabled{opacity:.42;cursor:default}
