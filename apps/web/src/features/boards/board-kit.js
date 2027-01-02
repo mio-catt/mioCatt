@@ -99,17 +99,20 @@
     var ds = x.p.ds, long = ds.length > 180 || ds.split('\n').length > 5, ex = S.more[id];
     var ks = kids.filter(function (k) { return k.it.g !== 1; }), nk = kids.filter(function (k) { return !k.it.g; }).length, o = S.open[id]; // 관리자가 지운 댓글(g:2)은 '수감된 댓글입니다.'로 남기고, 개수에는 세지 않음
     if (dn.length >= 10 && !S.jail[id]) return '<li class="pt-post pt-jailed" data-i="' + esc(id) + '"><button type="button" class="pt-jail" data-act="jail" data-i="' + esc(id) + '">' + esc(B.jail) + '</button></li>';
-    var h = '<li class="pt-post' + (mine ? ' mine' : '') + (dn.length >= 10 ? ' pt-opened' : '') + '" data-i="' + esc(id) + '">' + (B.cover ? B.cover(x.p,it) : '') + '<div class="pt-hd"><h3>' + (rank ? '<span class="pt-top">추천 TOP ' + rank + '</span>' : '') + esc(x.p.ti) + '</h3>' + (B.badge ? B.badge(x.p) : '') + '</div>' +
+    var h = '<li class="pt-post' + (mine ? ' mine' : '') + (dn.length >= 10 ? ' pt-opened' : '') + '" data-i="' + esc(id) + '">';
+    var cover = B.cover ? B.cover(x.p,it) : '';
+    var body = '<div class="pt-hd"><h3>' + (rank ? '<span class="pt-top">추천 TOP ' + rank + '</span>' : '') + esc(x.p.ti) + '</h3>' + (B.badge ? B.badge(x.p) : '') + '</div>' +
       '<p class="pt-by"><b>' + esc(cmNick(x.r.u)) + '</b>' + (mine ? '<em>나</em>' : '') + '<time>' + esc(cmTime(it)) + '</time></p>' +
       B.body(x.p) + bdVids(x.p) +
-      (ds ? '<p class="pt-ds' + (long && !ex ? ' clamp' : '') + '">' + esc(ds) + '</p>' + (long ? '<button type="button" class="pt-lk" data-act="mo" data-i="' + esc(id) + '">' + (ex ? '접기' : '더 보기') + '</button>' : '') : '') +
-      '<div class="pt-ft">' + (gh ? (B.positiveOnly ? ['up'] : ['up','down']).map(function (d) {
+      (ds ? '<p class="pt-ds' + (long && !ex ? ' clamp' : '') + '">' + esc(ds) + '</p>' + (long ? '<button type="button" class="pt-lk" data-act="mo" aria-expanded="' + !!ex + '" data-i="' + esc(id) + '">' + (ex ? '접기' : '더 보기') + '</button>' : '') : '');
+    var foot = '<div class="pt-ft">' + (gh ? (B.positiveOnly ? ['up'] : ['up','down']).map(function (d) {
         var on = d === 'up' ? my : myd, n = d === 'up' ? up.length : dn.length;
         return '<button type="button" class="pt-vt' + (d === 'down' ? ' dn' : '') + (on ? ' on' : '') + '" data-act="vote" data-v="' + d + '" data-i="' + esc(id) + '" data-why="' + (mine ? 'mine' : canW ? '' : 'off') + '"' + (mine || !canW ? ' aria-disabled="true"' : '') + ' aria-pressed="' + on + '">' + vtIc(d) + ' ' + (d === 'up' ? (B.reaction ? B.reaction(x.p) : '추천') : '비추천') + ' ' + n + '</button>';
       }).join('') : '') +
       (dn.length >= 10 ? '<button type="button" class="pt-lk" data-act="jail" data-i="' + esc(id) + '">다시 가리기</button>' : '') + '<button type="button" class="pt-ct' + (o ? ' on' : '') + '" data-act="rp" data-i="' + esc(id) + '">댓글 ' + nk + '</button>' +
       '<a class="pt-lk bd-perm" href="' + esc(rtHash(B.hash, id)) + '">링크</a>' +
-      (mine ? (B.closed && B.closed() ? '' : '<button type="button" class="pt-lk" data-act="edit" data-i="' + esc(id) + '">수정</button>') + '<button type="button" class="pt-lk pt-del" data-act="del" data-u="' + esc(x.r.u) + '" data-i="' + esc(id) + '">삭제</button>' : cmAdm() ? '<button type="button" class="pt-lk pt-del pt-adm" data-act="del" data-adm="1" data-t="관리자 삭제" data-u="' + esc(x.r.u) + '" data-i="' + esc(id) + '" title="관리자 전용">관리자 삭제</button>' : '') + '</div>';
+      (mine ? (B.closed && B.closed() ? '' : '<button type="button" class="pt-lk" data-act="edit" data-i="' + esc(id) + '">수정</button>') + '<button type="button" class="pt-lk pt-del" data-act="del" data-u="' + esc(x.r.u) + '" data-i="' + esc(id) + '">삭제</button>' : cmAdm() ? '<button type="button" class="pt-lk pt-del pt-adm" data-act="del" data-adm="1" data-t="관리자 삭제" data-u="' + esc(x.r.u) + '" data-i="' + esc(id) + '" title="관리자 전용">관리자 삭제</button>' : '');
+    h += B.detail ? B.detail(cover,body,foot,x.p) : cover+body+foot+'</div>';
     if (o) {
       h += '<div class="pt-rpw"><ul class="pt-rps">' + ks.map(function (k) {
         var km = CM.uid && k.u === CM.uid;
@@ -162,7 +165,8 @@
         if (tok !== S.tok) return;
         var T = {}; need.forEach(function (kk, i) { T[kk.it.i] = rt[i]; });
         var keep = document.activeElement && document.activeElement.classList && document.activeElement.classList.contains('pt-rta') && box.contains(document.activeElement) ? document.activeElement.getAttribute('data-i') : null;
-        box.innerHTML = cmMergeTombs(vis, showT, SO, list.length <= S.shown).map(function (x, i) { return x.gone ? cmTombHtml(x) : bdPostHtml(B, x, SO === 'up' && (x.r.it.up || []).length > 0 && i < 3 ? i + 1 : 0, kids[x.r.it.i] || [], T); }).join('');
+        var html = cmMergeTombs(vis, showT, SO, list.length <= S.shown).map(function (x, i) { return x.gone ? cmTombHtml(x) : bdPostHtml(B, x, SO === 'up' && (x.r.it.up || []).length > 0 && i < 3 ? i + 1 : 0, kids[x.r.it.i] || [], T); }).join('');
+        if (B.draw) B.draw(box,html); else box.innerHTML=html;
         if (S.focus && S.fdone !== S.focus) { var fe = box.querySelector('.pt-post[data-i="' + S.focus + '"]'); if (fe) { S.fdone = S.focus; fe.classList.add('pt-hit'); fe.setAttribute('tabindex', '-1'); fe.scrollIntoView({ block: 'center' }); try { fe.focus({ preventScroll: true }); } catch (e) {} } } else if (S.focus && S.fdone === S.focus) { var fh = box.querySelector('.pt-post[data-i="' + S.focus + '"]'); if (fh) fh.classList.add('pt-hit'); } // 늦게 도착한 새 목록으로 다시 그려도 강조는 유지(스크롤·포커스는 한 번만)
         if (keep) { var ta = box.querySelector('.pt-rta[data-i="' + keep + '"]'); if (ta) { ta.focus(); ta.setSelectionRange(ta.value.length, ta.value.length); } }
       });
@@ -278,7 +282,12 @@
           cmOpen(r.it).then(function (t) { if (ft !== S.ftok) return; var p = bdParse(B, t); if (!p) return; if (B.closed && B.closed()) return; if (r.it.clip) p.y=[]; S.comp = bdBlank(B, p); S.comp.id = id; S.comp.clip=r.it.clip; bdCompShow(B); var c = $(k + '-comp'); if (c) c.scrollIntoView({ block: 'start' }); });
           return;
         case 'jail': S.jail[id] = !S.jail[id]; bdList(B); return;
-        case 'mo': S.more[id] = !S.more[id]; bdList(B); return;
+        case 'mo':
+          var expanded = S.more[id] = !S.more[id];
+          a.previousElementSibling.classList.toggle('clamp', !expanded);
+          a.setAttribute('aria-expanded', String(expanded));
+          a.textContent = expanded ? '접기' : '더 보기';
+          return;
         case 'rp': S.open[id] = !S.open[id]; bdList(B); return;
         case 'vote':
           if (a.getAttribute('aria-disabled') === 'true') { cmFlash(a, a.getAttribute('data-why') === 'mine' ? '내 글에는 투표할 수 없어요.' : '지금은 투표할 수 없어요.'); return; }

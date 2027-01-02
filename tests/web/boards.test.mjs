@@ -571,3 +571,30 @@ test('시즌 2 플레이 영상은 탭별 입력을 유지하고 선택한 방�
   edit.source='file';
   assert.equal(B.activeMedia(edit).clip,'existing');
 });
+
+test('시즌 2 조합 상세는 기존 영상 하나를 공유하고 설명 토글은 목록을 교체하지 않는다', () => {
+  let onClick;
+  const box = { addEventListener(type,fn) { if (type==='click') onClick=fn; } };
+  const c=load({CM_API:'https://example.test', $:id=>id==='cp-box'?box:null});
+  const B=c.CUSTOMPARTY;
+  const p={kind:'g',season:2,ti:'조합 제목',ds:'긴 설명'.repeat(60),m:[],y:[]};
+  const html=c.bdPostHtml(B,{p,r:{it:{i:'sample',clip:'test',t:1},u:'other'}},0,[],{});
+  assert.equal((html.match(/<video /g)||[]).length,1);
+  assert.match(html,/<dialog[^>]*조합 상세[\s\S]+<video [\s\S]+class="cp-open"[\s\S]+data-act="vote"[\s\S]+<\/dialog>/);
+  assert.doesNotMatch(html,/data-v="down"/);
+  c.bdList=()=>assert.fail('설명 토글은 플레이어가 있는 목록을 다시 그리면 안 됨');
+  let clamped=true, expanded;
+  const btn={
+    closest:()=>btn,
+    getAttribute:n=>({'data-act':'mo','data-i':'sample'})[n],
+    setAttribute(n,v){if(n==='aria-expanded') expanded=v;},
+    previousElementSibling:{classList:{toggle(n,v){if(n==='clamp') clamped=v;}}}
+  };
+  for (const show of [true,false]) {
+    onClick({target:btn});
+    assert.equal(clamped,!show);
+    assert.equal(B.S.more.sample,show);
+    assert.equal(expanded,String(show));
+    assert.equal(btn.textContent,show?'접기':'더 보기');
+  }
+});

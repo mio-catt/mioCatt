@@ -809,3 +809,49 @@ html[data-theme=dark] body{background:radial-gradient(ellipse 58% 850px at 0 0,#
 
 #cp-box .pt-post video{display:block;width:100%;aspect-ratio:16/9;background:#10121c;border-radius:12px;margin-bottom:12px}
 #cp-new:disabled,#cp-go:disabled{opacity:.7;cursor:default}
+
+/* 나만의 조합 · 카드와 상세창은 같은 영상과 투표 버튼을 사용한다. */
+#cp-list .cp-detail:not([open]),#cp-list .cp-detail:not([open]) :is(.cp-scroll,.cp-info){display:contents;color:inherit}
+#cp-list .cp-detail:not([open]) :is(.cp-title,.cp-close,.cp-label em){display:none}
+#cp-list .cp-open,#cp-list .cp-close{
+ display:inline-flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;
+ border:1px solid var(--arc-stroke);border-radius:9px;background:var(--arc-raised);color:var(--arc-ink);font:inherit;font-weight:800;padding:7px 12px
+}
+#cp-list .cp-open{color:var(--arc-focus);border-color:color-mix(in srgb,var(--arc-focus) 35%,var(--arc-stroke));background:color-mix(in srgb,var(--arc-focus) 9%,var(--arc-panel))}
+#cp-list .cp-open:after{content:"";width:6px;height:6px;border:solid currentColor;border-width:1.5px 1.5px 0 0;transform:rotate(45deg);margin-right:2px}
+#cp-list :is(.cp-open,.cp-close):hover{border-color:var(--arc-focus);color:var(--arc-focus)}
+html:has(.cp-detail[open]){overflow:hidden;scrollbar-gutter:stable}
+#cp-list .cp-detail[open]{
+ --pad:clamp(15px,3vw,25px);position:fixed;inset:0;margin:auto;box-sizing:border-box;
+ display:flex;flex-direction:column;width:min(680px,94vw);max-width:none;max-height:92vh;max-height:92dvh;
+ background:var(--arc-panel);color:var(--arc-ink);padding:0;overflow:hidden;
+ border:1px solid var(--arc-stroke);border-radius:19px;box-shadow:0 20px 80px #05081366
+}
+#cp-list .cp-detail::backdrop{background:#070917a8;backdrop-filter:blur(5px)}
+#cp-list .cp-title{display:flex;align-items:center;justify-content:space-between;padding:14px var(--pad);border-bottom:1px solid var(--arc-stroke)}
+#cp-list .cp-title strong{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:950;letter-spacing:-.04em;transform:skew(-10deg)}
+#cp-list .cp-title strong:before{content:"";width:23px;height:15px;transform:skew(-20deg);background:linear-gradient(90deg,#ea819c 0 20%,transparent 20% 40%,var(--arc-soft) 40% 60%,transparent 60% 80%,#ea819c 80%)}
+#cp-list .cp-title .cp-close{width:36px;height:36px;padding:0;font:24px/1 Arial,sans-serif}
+#cp-list .cp-detail[open] .cp-scroll{overflow:auto;overscroll-behavior:contain;min-height:0;scrollbar-color:var(--arc-soft) transparent;scrollbar-width:thin}
+#cp-box #cp-list .cp-detail[open] :is(video,.cp-video){display:block;width:100%;margin:0;border-radius:0;max-height:46vh;max-height:46dvh;object-fit:contain}
+#cp-list .cp-detail[open] .cp-info{display:flex;flex-direction:column;padding:20px var(--pad) var(--pad);gap:10px}
+#cp-list .cp-detail[open] .cp-label{margin:0;justify-content:flex-start;gap:10px}
+#cp-list .cp-detail[open] .cp-label strong{padding:5px 9px;border-radius:7px;background:color-mix(in srgb,var(--arc-focus) 15%,transparent)}
+#cp-list .cp-label em{font-weight:850;color:var(--arc-soft)}
+#site-main #cp-list .cp-detail[open] .pt-hd h3{font-size:clamp(19px,3.3vw,24px);line-height:1.35}
+#site-main #cp-list .cp-detail[open] :is(.pt-by,.pt-ds){margin:0}
+#cp-list .cp-detail[open] .pt-ds{max-height:none;overflow:visible;mask-image:none}
+#cp-box .cp-detail[open] .cp-team{order:2;gap:clamp(5px,1.3vw,12px);margin:10px 0 0}
+#cp-box .cp-detail[open] .cp-team:before{content:'파티 구성';grid-column:1/-1;text-align:left;font-weight:850;color:var(--arc-ink);font-size:17px}
+#cp-box .cp-detail[open] .cp-team small{font-size:clamp(11px,1.6vw,13px)}
+#site-main #cp-box .cp-detail[open] .pt-ft{flex:none;margin:0;padding:14px var(--pad);justify-content:space-between}
+#cp-list .cp-detail[open] .pt-ft .cp-close{margin-left:auto;font-size:14px;padding:10px 16px}
+#site-main #cp-list .cp-detail[open] .pt-vt{font-size:15px;border:0;background:none;color:var(--arc-hot);padding:7px 0}
+#site-main #cp-list .cp-detail[open] :is(.cp-open,[data-act="mo"]),#site-main #cp-list .cp-detail[open] .pt-ft>:not(.pt-vt,.cp-close,.cm-vmsg){display:none}
+@media(max-width:520px){
+ #cp-list .cp-detail[open]{width:calc(100% - 20px);max-height:95dvh;border-radius:15px}
+ #cp-list .cp-title{padding-block:10px}
+ #cp-list .cp-title strong{font-size:18px}
+ #cp-list .cp-detail[open] .cp-info{padding-block:14px}
+ #site-main #cp-box .cp-detail[open] .pt-ft{padding-block:9px}
+}

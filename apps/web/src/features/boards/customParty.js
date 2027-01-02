@@ -129,8 +129,65 @@
   }
   function cpCover(p,it) {
     var v=p.y[0];
-    return (it && it.clip ? '<video controls playsinline preload="none" aria-label="'+esc(p.ti)+'" src="'+esc(CM_API.replace(/\/+$/,'')+'/c/customParty/'+it.i+'/'+it.clip)+'"></video>' : v ? '<button type="button" class="cp-video" data-act="yt" data-id="'+v[0]+'" data-t="'+esc(p.ti)+'" aria-label="'+esc(p.ti)+' 영상 보기"><img loading="lazy" alt="" onerror="this.remove()" src="https://i.ytimg.com/vi/'+v[0]+'/hqdefault.jpg"><span>▶</span></button>' : '')+
-      '<div class="cp-label"><strong>'+CP_KINDS[p.kind]+'</strong></div>';
+    return (it && it.clip ? '<video controls playsinline preload="none" aria-label="'+esc(p.ti)+'" src="'+esc(CM_API.replace(/\/+$/,'')+'/c/customParty/'+it.i+'/'+it.clip)+'"></video>' : v ? '<button type="button" class="cp-video" data-act="yt" data-id="'+v[0]+'" data-t="'+esc(p.ti)+'" aria-label="'+esc(p.ti)+' 영상 보기"><img loading="lazy" alt="" onerror="this.remove()" src="https://i.ytimg.com/vi/'+v[0]+'/hqdefault.jpg"><span>▶</span></button>' : '');
+  }
+  function cpDetail(cover,body,foot,p) {
+    return '<dialog class="cp-detail" aria-label="조합 상세">'+
+      '<div class="cp-title"><strong>조합 상세</strong><button type="button" class="cp-close" aria-label="조합 상세 닫기">×</button></div>'+
+      '<div class="cp-scroll">'+cover+'<div class="cp-info"><div class="cp-label"><strong>'+CP_KINDS[p.kind]+'</strong>'+
+      (p.season?'<em>SEASON '+p.season+'</em>':'')+'<button type="button" class="cp-open" aria-haspopup="dialog">조합 상세</button></div>'+body+'</div></div>'+foot+'<button type="button" class="cp-close">닫기</button></div></dialog>';
+  }
+  function cpBindDetails(box) {
+    box.addEventListener('click',function(e){
+      var d=e.target.closest('dialog.cp-detail');
+      if(!d) return;
+      if(e.target.closest('.cp-open')) {
+        var card=d.parentNode;
+        card.style.minHeight=card.offsetHeight+'px';
+        d.onclose=function(){
+          card.style.minHeight='';
+          if (!d.open && document.activeElement===document.body) d.querySelector('.cp-open').focus({preventScroll:true});
+        };
+        d.showModal();
+        d.querySelector('.cp-scroll').scrollTop=0;
+      } else if(d.open && (e.target===d || e.target.closest('.cp-close,[data-act="yt"]'))) d.close();
+    },true);
+    window.addEventListener('hashchange',function(){
+      var open=box.querySelector('.cp-detail[open]');
+      if(open) open.close();
+    });
+  }
+  // 같은 글의 영상은 DOM에서 떼지 않고, 순위와 댓글 등 변경된 부분만 갱신한다.
+  function cpDraw(box,html) {
+    var t=document.createElement('template'), old=new Map();
+    t.innerHTML=html;
+    Array.from(box.children).forEach(function(li){if(li.dataset.i) old.set(li.dataset.i,li);});
+    var rows=Array.from(t.content.children).map(function(next){
+      var li=old.get(next.dataset.i);
+      if(!li || !li.querySelector('.cp-detail') || !next.querySelector('.cp-detail')) return next;
+      var v=li.querySelector('video'), nv=next.querySelector('video');
+      if((v && v.src)!==(nv && nv.src)) return next;
+      var yt=li.querySelector('.cp-video'), nextYt=next.querySelector('.cp-video');
+      if(yt ? !yt.isEqualNode(nextYt) : nextYt) return next;
+      if (v) v.setAttribute('aria-label',nv.getAttribute('aria-label'));
+      li.className=next.className;
+      ['.cp-info','.pt-ft','.pt-rpw'].forEach(function(sel){
+        var a=li.querySelector(sel), b=next.querySelector(sel);
+        if(a && !b) a.remove();
+        else if(!a && b) li.appendChild(b);
+        else if(a && !a.isEqualNode(b)) a.replaceWith(b);
+      });
+      return li;
+    });
+    var kept=new Set(rows);
+    Array.from(box.children).forEach(function(li){if(!kept.has(li)) li.remove();});
+    rows.forEach(function(li,i){
+      var ref=box.children[i] || null;
+      if(li!==ref) {
+        if(li.parentNode===box && box.moveBefore) box.moveBefore(li,ref);
+        else box.insertBefore(li,ref);
+      }
+    });
   }
   var CP_END = Date.parse('2027-02-03T00:00:00+09:00');
   function cpDeadline(B) {
@@ -145,6 +202,7 @@
     bdList(B);
   }
   function cpInit(B,box) {
+    cpBindDetails(box);
     var bar=$('cp-srt'), lead=box.querySelector('.pt-lead'), actions=box.querySelector('.pt-tb2');
     bar.innerHTML='<select class="pt-sel" id="cp-who" aria-label="캐릭터 필터"></select>'+
       '<select class="pt-sel" id="cp-order" aria-label="정렬"><option data-s="up" value="up">인기순</option><option value="old">업로드 순 (오래된순)</option><option value="new">업로드 역순 (최신순)</option></select>';
@@ -178,7 +236,7 @@
     })),
     videoForm:cpVideoForm, activeMedia:cpActive,
     maxVideos:1, closed:function(){return Date.now()>=CP_END;},
-    init:cpInit, update:cpUpdate, cover:cpCover, positiveOnly:true,
+    init:cpInit, update:cpUpdate, cover:cpCover, detail:cpDetail, draw:cpDraw, positiveOnly:true,
     match:function(B,x){
       // 원본을 보존하고 이 글만 대회 목록과 집계에서 제외한다.
       if (!(x.r.it.t>0 && x.r.it.t<CP_END) || x.r.it.i === 'mxyv5ex3cxn5') return false;
