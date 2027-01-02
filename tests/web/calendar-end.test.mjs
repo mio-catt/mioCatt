@@ -192,3 +192,11 @@ test('배너에 나오는 이벤트가 캘린더 그림을 쓰면 배너 초점(
   assert.deepEqual(cal.map(k => k.split('@')[0]).filter(n => e.has(n) && !c.BN_EVP[n]), []);
 });
 
+
+test('홈 대회 배너가 한 번만 표시되고 나만의 조합 게시판으로 바로 연결된다', () => {
+  const items = at('2027-01-03 12:00').bnItems();
+  const contests = items.filter(x => x.contest);
+  assert.equal(contests.length, 1);
+  assert.equal(contests[0].href, '#customParty');
+  assert.equal(items.find(x => !x.hero), contests[0]);
+});

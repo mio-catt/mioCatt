@@ -74,3 +74,58 @@
 @keyframes bnRingR { 0% { box-shadow: 0 0 0 0 rgba(255,60,70,.8); } 70%, 100% { box-shadow: 0 0 0 11px rgba(255,60,70,0); } }
 @keyframes bnLamp { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
 @media (prefers-reduced-motion: reduce) { .bn.bn-spot::after, .bn-hero.bn-ph-today::after, .bn-hero.bn-ph-live::after, .bn-slide .bn-dd.bn-today, .bn-slide .bn-dd.bn-onair, .bn-lamp, .bn-slide.bn-ph-today .bn-cta, .bn-slide.bn-ph-live .bn-cta { animation: none; } .bn.bn-spot::after { opacity: .8; } .bn-hero.bn-ph-today::after, .bn-hero.bn-ph-live::after { display: none; } }
+
+/* 나만의 조합 SEASON2 */
+.bn-slide.bn-contest {
+  overflow:hidden; container-type:inline-size; padding:0;
+  background:linear-gradient(112deg,#121529 2%,#262949 39%,#514e94 69%,#967198);
+}
+.bn-contest::before {
+  content:""; position:absolute; inset:0; z-index:-2;
+  background:radial-gradient(circle at 75% 38%,#cbd6ff70,transparent 31%),
+    radial-gradient(#f3efff45 1px,transparent 1.4px) 0 0/7px 7px,
+    linear-gradient(113deg,transparent 47%,#acacf868 47% 47.4%,transparent 47.4% 48%,#8376da77 48% 69%,#ffd3df55 69% 70%,#ffafcd44 70% 88%,transparent 88%);
+  mask-image:linear-gradient(90deg,transparent 22%,black 70%);
+}
+.bn-contest::after {
+  inset:auto 0 0; width:auto; height:36px; clip-path:none; z-index:0;
+  background:linear-gradient(transparent,#11132ae8 90%);
+}
+.bn-duo {
+  position:absolute; inset:0; z-index:-1; container-type:size;
+  mask-image:linear-gradient(90deg,transparent 44%,black 57%);
+  filter:drop-shadow(2px 2px 4px #0b0d244f);
+}
+.bn-duo::before,.bn-duo::after {
+  content:""; position:absolute; height:100%; top:0;
+  width:min(31%,174cqh); background:no-repeat center top/100% auto;
+}
+.bn-duo::before { right:22%; background-image:url("assets/NTE_img_CharacterThumb_니샤.webp"); }
+.bn-duo::after { right:0; background-image:url("assets/NTE_img_CharacterThumb_앨리.webp"); }
+.bn-invite { display:flex; flex-direction:column; align-items:flex-start; gap:10px; margin:12px 0 22px max(58px,7cqw); color:#fff; }
+.bn-cup,.bn-join { display:inline-flex; align-items:center; gap:8px; }
+.bn-cup { color:#c0f2f6; font:italic 900 11px Arial,sans-serif; letter-spacing:.15em; }
+.bn-cup svg { color:#ff91ac; }
+.bn-invite strong { font-size:clamp(21px,4.2cqw,39px); font-weight:950; line-height:1.1; letter-spacing:-.055em; }
+.bn-invite em { display:inline-block; color:#a9ecf2; font-family:Arial,sans-serif; font-weight:1000; letter-spacing:-.05em; }
+.bn-join { background:#baf1f3; color:#182139; border-radius:8px; font-size:13px; font-weight:850; padding:7px 14px; line-height:1.4; }
+.bn-contest:is(:hover,:focus-visible) .bn-join { background:#fff; }
+@media(max-width:699px) { .bn-invite { margin-left:5cqw; } }
+@container (max-width:510px) {
+  .bn-invite { gap:6px; }
+  .bn-cup { font-size:clamp(8px,2.35cqw,11px); gap:5px; letter-spacing:.08em; }
+  .bn-cup svg { width:15px; }
+  .bn-invite strong { font-size:clamp(19px,6.5cqw,28px); }
+  .bn-invite em { display:block; }
+  .bn-join { padding:5px 9px; font-size:12px; gap:5px; }
+  .bn-duo { mask-image:linear-gradient(90deg,transparent 33%,black 50%); }
+  .bn-duo::before,.bn-duo::after { width:43%; }
+  .bn-duo::before { right:23%; }
+  .bn-duo::after { right:-7%; }
+}
+@container (max-width:325px) {
+  .bn-invite { margin-left:4cqw; }
+  .bn-join { font-size:11px; padding-inline:7px; }
+  .bn-duo { mask-image:linear-gradient(90deg,transparent 36%,black 51%); }
+  .bn-duo::before,.bn-duo::after { top:6%; }
+}

@@ -16,6 +16,8 @@
       else if (ph === 'ended') { when = '<b>다시보기</b>'; tag = '다시보기 · ' + tag; cta = b.ctaReplay || '다시보기'; if (b.replay) href = b.replay; }
       out.push({ k: b.hero ? -1 : 3, tag: tag, title: b.title, sub: b.sub || '', when: when, href: href, cta: cta, hero: !!b.hero && bnImg(b.img) !== '', img: b.hero ? bnImg(b.img) : '', ph: ph, st: air ? air.st : 0, time: b.time || '' });
     });
+    // 공식 방송 우선순위를 유지하고, 일반 일정 앞에서 대회로 바로 이동한다.
+    out.push({ k: -0.5, contest: true, title: '나만의 조합 SEASON2', href: rtHash('customParty') });
     var ver = Object.keys(CALD).sort();
     ver.forEach(function (v) {
       CALD[v].ev.forEach(function (x) {
@@ -152,6 +154,13 @@
     if (x.ph === 'today') return '<span class="bn-dd bn-today" aria-hidden="true">오늘 ' + esc(x.time) + '</span><span class="bn-cd" data-st="' + (+x.st || 0) + '" aria-hidden="true">' + esc(bnCount((+x.st || 0) - Date.now())) + '</span>';
     return '<span class="bn-dd" aria-hidden="true">' + esc(String(x.when).replace(/<[^>]+>/g, '')) + '</span>';
   }
+  function bnContestSlide(x) {
+    return '<a class="bn-slide bn-contest" href="' + esc(x.href) + '" aria-label="' + esc(x.title) + ' 대회 바로가기">' +
+      '<span class="bn-duo" aria-hidden="true"></span>' +
+      '<span class="bn-invite"><span class="bn-cup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v6m-5 0h10"/></svg>PARTY SHOWCASE</span>' +
+      '<strong>나만의 조합 <em>SEASON2</em></strong>' +
+      '<span class="bn-join">대회 바로가기 <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></span></span></a>';
+  }
   function bnRender() {
     var bx = $('banner'); if (!bx) return;
     var items = bnItems(), sig = bnToday() + '|' + store.length + '|' + items.map(function (x) { return [x.title, x.when, x.tag, x.sub, x.href, x.cta, x.ph, bnKey(x.img), bnKey(x.evBg), bnKey(x.bg && x.bg.src), bnKey(x.art && (x.art.listImage || x.art.image)), bnKey(x.arkIcon)].join('\u0001'); }).join('~');
@@ -163,6 +172,7 @@
     bx.setAttribute('role', 'region'); bx.setAttribute('aria-roledescription', '캐러셀'); bx.setAttribute('aria-label', '소식 배너'); bx.classList.toggle('paused', bnUserPause);
     var multi = items.length > 1;
     bx.innerHTML = '<div class="bn-track" tabindex="0" aria-live="off">' + items.map(function (x, i) {
+      if (x.contest) return bnContestSlide(x);
       var art = x.bg ? '<img class="bn-char bn-art2" decoding="async" src="' + esc(x.bg.src) + '" alt="" style="object-position:' + esc(x.bg.pos) + '">' : x.art ? (function () { var src = x.art.listImage || x.art.image; return /^(\/_blob\/|assets\/|data:image\/)/.test(src || '') ? '<img class="bn-char" decoding="async" src="' + esc(src) + '" alt="">' : ''; })() : '';
       var evImg = x.evBg ? '<img class="bn-char bn-evbg' + (BN_EVP[x.evKey] && BN_EVP[x.evKey].whole ? ' bn-evw' : '') + '" decoding="async" src="' + esc(x.evBg) + '" alt="" style="' + (BN_EVP[x.evKey] ? '--fx:' + BN_EVP[x.evKey].fx + ';--w:' + BN_EVP[x.evKey].w + (BN_EVP[x.evKey].xm ? ';--xtm:' + BN_EVP[x.evKey].xm : '') + (BN_EVP[x.evKey].mk ? ';--mk:' + BN_EVP[x.evKey].mk + '%' : '') + (BN_EVP[x.evKey].mt ? ';--mt:' + BN_EVP[x.evKey].mt + '%' : '') + (BN_EVP[x.evKey].dm ? ';--dm:' + BN_EVP[x.evKey].dm : '') + ';object-position:50% ' + Math.round(BN_EVP[x.evKey].fy * 100) + '%' : '') + '">' : '', ext = /^https:\/\//.test(x.href), arkImg = x.arkIcon ? '<span class="bn-arkw" aria-hidden="true"><img class="bn-ark" src="' + esc(x.arkIcon) + '" alt="" decoding="async"></span>' : '';
       return '<a class="bn-slide bn-t' + (x.hot ? 'h' : (x.k < 0 ? 3 : x.k)) + (x.hot ? ' bn-hot' : '') + (x.hero ? ' bn-hero' + (x.ph && x.ph !== 'pre' ? ' bn-ph-' + x.ph : '') : '') + (x.bg ? ' bn-bgart' : '') + (x.arkIcon ? ' bn-arkb ' + esc(x.theme || '') : '') + (x.evBg ? ' bn-evb' : '') + '" href="' + esc(x.href) + '"' + (x.calTarget ? ' data-cal-target="' + x.calTarget + '"' : '') + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '><span class="bn-txt"><span class="bn-tag">' + (x.hot ? '<i class="bn-bolt" aria-hidden="true">!</i>' : '') + esc(x.tag) + '</span><h3 class="bn-title">' + esc(x.title) + '</h3><p class="bn-sub">' + bnSubHtml(x) + '</p></span>' + art + evImg + arkImg + (x.hero ? bnChip(x) : '') + (x.cta ? '<span class="bn-cta"><svg class="bn-yt" viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><rect width="28" height="20" rx="6"></rect><path d="M11.3 5.6v8.8L19 10z"></path></svg><span>' + esc(x.cta) + '</span></span>' : '') + (x.hero ? '<img class="bn-bg" src="' + esc(x.img) + '" alt="" decoding="async">' : '') + '</a>';

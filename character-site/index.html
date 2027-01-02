@@ -1230,6 +1230,61 @@ input, select, textarea { font-size: max(16px, 1em); }
 @keyframes bnRingR { 0% { box-shadow: 0 0 0 0 rgba(255,60,70,.8); } 70%, 100% { box-shadow: 0 0 0 11px rgba(255,60,70,0); } }
 @keyframes bnLamp { 0%, 100% { opacity: 1; } 50% { opacity: .25; } }
 @media (prefers-reduced-motion: reduce) { .bn.bn-spot::after, .bn-hero.bn-ph-today::after, .bn-hero.bn-ph-live::after, .bn-slide .bn-dd.bn-today, .bn-slide .bn-dd.bn-onair, .bn-lamp, .bn-slide.bn-ph-today .bn-cta, .bn-slide.bn-ph-live .bn-cta { animation: none; } .bn.bn-spot::after { opacity: .8; } .bn-hero.bn-ph-today::after, .bn-hero.bn-ph-live::after { display: none; } }
+
+/* 나만의 조합 SEASON2 */
+.bn-slide.bn-contest {
+  overflow:hidden; container-type:inline-size; padding:0;
+  background:linear-gradient(112deg,#121529 2%,#262949 39%,#514e94 69%,#967198);
+}
+.bn-contest::before {
+  content:""; position:absolute; inset:0; z-index:-2;
+  background:radial-gradient(circle at 75% 38%,#cbd6ff70,transparent 31%),
+    radial-gradient(#f3efff45 1px,transparent 1.4px) 0 0/7px 7px,
+    linear-gradient(113deg,transparent 47%,#acacf868 47% 47.4%,transparent 47.4% 48%,#8376da77 48% 69%,#ffd3df55 69% 70%,#ffafcd44 70% 88%,transparent 88%);
+  mask-image:linear-gradient(90deg,transparent 22%,black 70%);
+}
+.bn-contest::after {
+  inset:auto 0 0; width:auto; height:36px; clip-path:none; z-index:0;
+  background:linear-gradient(transparent,#11132ae8 90%);
+}
+.bn-duo {
+  position:absolute; inset:0; z-index:-1; container-type:size;
+  mask-image:linear-gradient(90deg,transparent 44%,black 57%);
+  filter:drop-shadow(2px 2px 4px #0b0d244f);
+}
+.bn-duo::before,.bn-duo::after {
+  content:""; position:absolute; height:100%; top:0;
+  width:min(31%,174cqh); background:no-repeat center top/100% auto;
+}
+.bn-duo::before { right:22%; background-image:url("assets/NTE_img_CharacterThumb_니샤.webp"); }
+.bn-duo::after { right:0; background-image:url("assets/NTE_img_CharacterThumb_앨리.webp"); }
+.bn-invite { display:flex; flex-direction:column; align-items:flex-start; gap:10px; margin:12px 0 22px max(58px,7cqw); color:#fff; }
+.bn-cup,.bn-join { display:inline-flex; align-items:center; gap:8px; }
+.bn-cup { color:#c0f2f6; font:italic 900 11px Arial,sans-serif; letter-spacing:.15em; }
+.bn-cup svg { color:#ff91ac; }
+.bn-invite strong { font-size:clamp(21px,4.2cqw,39px); font-weight:950; line-height:1.1; letter-spacing:-.055em; }
+.bn-invite em { display:inline-block; color:#a9ecf2; font-family:Arial,sans-serif; font-weight:1000; letter-spacing:-.05em; }
+.bn-join { background:#baf1f3; color:#182139; border-radius:8px; font-size:13px; font-weight:850; padding:7px 14px; line-height:1.4; }
+.bn-contest:is(:hover,:focus-visible) .bn-join { background:#fff; }
+@media(max-width:699px) { .bn-invite { margin-left:5cqw; } }
+@container (max-width:510px) {
+  .bn-invite { gap:6px; }
+  .bn-cup { font-size:clamp(8px,2.35cqw,11px); gap:5px; letter-spacing:.08em; }
+  .bn-cup svg { width:15px; }
+  .bn-invite strong { font-size:clamp(19px,6.5cqw,28px); }
+  .bn-invite em { display:block; }
+  .bn-join { padding:5px 9px; font-size:12px; gap:5px; }
+  .bn-duo { mask-image:linear-gradient(90deg,transparent 33%,black 50%); }
+  .bn-duo::before,.bn-duo::after { width:43%; }
+  .bn-duo::before { right:23%; }
+  .bn-duo::after { right:-7%; }
+}
+@container (max-width:325px) {
+  .bn-invite { margin-left:4cqw; }
+  .bn-join { font-size:11px; padding-inline:7px; }
+  .bn-duo { mask-image:linear-gradient(90deg,transparent 36%,black 51%); }
+  .bn-duo::before,.bn-duo::after { top:6%; }
+}
 /* 카드 → 상세 확대 전환 */
 .zoom-ghost { position: fixed; z-index: 9999; margin: 0; overflow: hidden; border-radius: 12px; pointer-events: none; transform-origin: center center; will-change: transform, opacity; background: var(--bg); }
 .zoom-ghost > * { pointer-events: none; margin: 0 !important; width: 100% !important; height: 100% !important; }
@@ -13152,6 +13207,8 @@ mobile.addEventListener('change',hint);hint();render();
       else if (ph === 'ended') { when = '<b>다시보기</b>'; tag = '다시보기 · ' + tag; cta = b.ctaReplay || '다시보기'; if (b.replay) href = b.replay; }
       out.push({ k: b.hero ? -1 : 3, tag: tag, title: b.title, sub: b.sub || '', when: when, href: href, cta: cta, hero: !!b.hero && bnImg(b.img) !== '', img: b.hero ? bnImg(b.img) : '', ph: ph, st: air ? air.st : 0, time: b.time || '' });
     });
+    // 공식 방송 우선순위를 유지하고, 일반 일정 앞에서 대회로 바로 이동한다.
+    out.push({ k: -0.5, contest: true, title: '나만의 조합 SEASON2', href: rtHash('customParty') });
     var ver = Object.keys(CALD).sort();
     ver.forEach(function (v) {
       CALD[v].ev.forEach(function (x) {
@@ -13288,6 +13345,13 @@ mobile.addEventListener('change',hint);hint();render();
     if (x.ph === 'today') return '<span class="bn-dd bn-today" aria-hidden="true">오늘 ' + esc(x.time) + '</span><span class="bn-cd" data-st="' + (+x.st || 0) + '" aria-hidden="true">' + esc(bnCount((+x.st || 0) - Date.now())) + '</span>';
     return '<span class="bn-dd" aria-hidden="true">' + esc(String(x.when).replace(/<[^>]+>/g, '')) + '</span>';
   }
+  function bnContestSlide(x) {
+    return '<a class="bn-slide bn-contest" href="' + esc(x.href) + '" aria-label="' + esc(x.title) + ' 대회 바로가기">' +
+      '<span class="bn-duo" aria-hidden="true"></span>' +
+      '<span class="bn-invite"><span class="bn-cup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v6a6 6 0 0 1-12 0zM6 5H2q0 7 5 7m11-7h4q0 7-5 7m-5 3v6m-5 0h10"/></svg>PARTY SHOWCASE</span>' +
+      '<strong>나만의 조합 <em>SEASON2</em></strong>' +
+      '<span class="bn-join">대회 바로가기 <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 10h15m-6-6 6 6-6 6"/></svg></span></span></a>';
+  }
   function bnRender() {
     var bx = $('banner'); if (!bx) return;
     var items = bnItems(), sig = bnToday() + '|' + store.length + '|' + items.map(function (x) { return [x.title, x.when, x.tag, x.sub, x.href, x.cta, x.ph, bnKey(x.img), bnKey(x.evBg), bnKey(x.bg && x.bg.src), bnKey(x.art && (x.art.listImage || x.art.image)), bnKey(x.arkIcon)].join('\u0001'); }).join('~');
@@ -13299,6 +13363,7 @@ mobile.addEventListener('change',hint);hint();render();
     bx.setAttribute('role', 'region'); bx.setAttribute('aria-roledescription', '캐러셀'); bx.setAttribute('aria-label', '소식 배너'); bx.classList.toggle('paused', bnUserPause);
     var multi = items.length > 1;
     bx.innerHTML = '<div class="bn-track" tabindex="0" aria-live="off">' + items.map(function (x, i) {
+      if (x.contest) return bnContestSlide(x);
       var art = x.bg ? '<img class="bn-char bn-art2" decoding="async" src="' + esc(x.bg.src) + '" alt="" style="object-position:' + esc(x.bg.pos) + '">' : x.art ? (function () { var src = x.art.listImage || x.art.image; return /^(\/_blob\/|assets\/|data:image\/)/.test(src || '') ? '<img class="bn-char" decoding="async" src="' + esc(src) + '" alt="">' : ''; })() : '';
       var evImg = x.evBg ? '<img class="bn-char bn-evbg' + (BN_EVP[x.evKey] && BN_EVP[x.evKey].whole ? ' bn-evw' : '') + '" decoding="async" src="' + esc(x.evBg) + '" alt="" style="' + (BN_EVP[x.evKey] ? '--fx:' + BN_EVP[x.evKey].fx + ';--w:' + BN_EVP[x.evKey].w + (BN_EVP[x.evKey].xm ? ';--xtm:' + BN_EVP[x.evKey].xm : '') + (BN_EVP[x.evKey].mk ? ';--mk:' + BN_EVP[x.evKey].mk + '%' : '') + (BN_EVP[x.evKey].mt ? ';--mt:' + BN_EVP[x.evKey].mt + '%' : '') + (BN_EVP[x.evKey].dm ? ';--dm:' + BN_EVP[x.evKey].dm : '') + ';object-position:50% ' + Math.round(BN_EVP[x.evKey].fy * 100) + '%' : '') + '">' : '', ext = /^https:\/\//.test(x.href), arkImg = x.arkIcon ? '<span class="bn-arkw" aria-hidden="true"><img class="bn-ark" src="' + esc(x.arkIcon) + '" alt="" decoding="async"></span>' : '';
       return '<a class="bn-slide bn-t' + (x.hot ? 'h' : (x.k < 0 ? 3 : x.k)) + (x.hot ? ' bn-hot' : '') + (x.hero ? ' bn-hero' + (x.ph && x.ph !== 'pre' ? ' bn-ph-' + x.ph : '') : '') + (x.bg ? ' bn-bgart' : '') + (x.arkIcon ? ' bn-arkb ' + esc(x.theme || '') : '') + (x.evBg ? ' bn-evb' : '') + '" href="' + esc(x.href) + '"' + (x.calTarget ? ' data-cal-target="' + x.calTarget + '"' : '') + (ext ? ' target="_blank" rel="noopener noreferrer"' : '') + '><span class="bn-txt"><span class="bn-tag">' + (x.hot ? '<i class="bn-bolt" aria-hidden="true">!</i>' : '') + esc(x.tag) + '</span><h3 class="bn-title">' + esc(x.title) + '</h3><p class="bn-sub">' + bnSubHtml(x) + '</p></span>' + art + evImg + arkImg + (x.hero ? bnChip(x) : '') + (x.cta ? '<span class="bn-cta"><svg class="bn-yt" viewBox="0 0 28 20" width="28" height="20" aria-hidden="true"><rect width="28" height="20" rx="6"></rect><path d="M11.3 5.6v8.8L19 10z"></path></svg><span>' + esc(x.cta) + '</span></span>' : '') + (x.hero ? '<img class="bn-bg" src="' + esc(x.img) + '" alt="" decoding="async">' : '') + '</a>';
