@@ -129,3 +129,17 @@
   .bn-duo { mask-image:linear-gradient(90deg,transparent 36%,black 51%); }
   .bn-duo::before,.bn-duo::after { top:6%; }
 }
+
+/* 앨리 전신은 높이에 맞추고 원화 왼쪽 아래의 이름 장식은 배너에서만 가린다. */
+.bn-bgart img.bn-whole {
+  width:auto; max-width:none; height:100%; top:0; right:0;
+  mask-image:linear-gradient(90deg,transparent 31%,#000 44%),
+    radial-gradient(ellipse 50% 56% at 49% 0%,#000 20%,transparent);
+}
+@media (max-width:767px) {
+  .bn-bgart img.bn-whole { transform:translateX(max(0px, 50% - 22vw)); }
+  .bn-bgart:has(.bn-whole) .bn-txt { max-width:56%; }
+}
+@media (max-width:350px) {
+  .bn-bgart img.bn-whole { transform:translateX(max(0px, 50% - 26vw)); }
+}
