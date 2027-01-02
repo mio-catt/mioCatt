@@ -176,7 +176,7 @@ body.dim #filters { position: relative; z-index: 35; }
 .sort-row .sort-lb { margin-right: 4px; color: var(--muted); font-size: .82rem; }
 .sort-row .chip { font-size: .82rem; padding: 6px 18px; }
 @media (max-width: 720px) { .count-row { margin: -4px 0 10px; } .sort-row .chip { padding: 6px 14px; } }
-</style><link rel="stylesheet" href="calendar.css?v=5c3d2279bb90"><style>
+</style><link rel="stylesheet" href="calendar.css?v=09599d53f325"><style>
 /* 홈 */
 .home { min-height: 100vh; min-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px));
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 28px; padding: 24px; text-align: center; position: relative; overflow: hidden; }
@@ -1286,11 +1286,10 @@ input, select, textarea { font-size: max(16px, 1em); }
   .bn-duo::before,.bn-duo::after { top:6%; }
 }
 
-/* 앨리 전신은 높이에 맞추고 원화 왼쪽 아래의 이름 장식은 배너에서만 가린다. */
+/* 앨리 전신은 비율을 유지하며 배너 높이에 맞춘다. */
 .bn-bgart img.bn-whole {
   width:auto; max-width:none; height:100%; top:0; right:0;
-  mask-image:linear-gradient(90deg,transparent 31%,#000 44%),
-    radial-gradient(ellipse 50% 56% at 49% 0%,#000 20%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 38%);
 }
 @media (max-width:767px) {
   .bn-bgart img.bn-whole { transform:translateX(max(0px, 50% - 22vw)); }
@@ -10093,9 +10092,10 @@ var CAL_GUIDE_INFO = {
   function calPickup(x) {
     // 캐릭터는 얼굴 확대 그림(BN_CALH), 아크는 기본 아크 그림 + 픽업 그림의 배경색(BN_CALB)
     var face = BN_CALH[x.n], art = face || (x.arc ? ARKI[x.arc[0]] : calArt(x, false)), el = x.ch && x.ch.element, tone = BN_CALB[x.n];
+    var poster = face && face === BN_CAL[calArtKey(x)];
     var image = art ? '<img alt="" src="' + esc(art) + '">' : iconSvg(el);
     if (x.arc) image = '<span class="sc-arcbox">' + image + '</span>';
-    return '<button type="button" class="sc-hero' + (x.arc ? ' sc-arc' + (x.arc[0].length > 8 ? ' sc-long' : '') : face ? ' sc-close' : art ? '' : ' sc-phase') + '" data-cevent="' + x.id + '" data-element="' + esc(el || '') + '"' +
+    return '<button type="button" class="sc-hero' + (x.arc ? ' sc-arc' + (x.arc[0].length > 8 ? ' sc-long' : '') : poster ? ' sc-close sc-poster' : face ? ' sc-close' : art ? '' : ' sc-phase') + '" data-cevent="' + x.id + '" data-element="' + esc(el || '') + '"' +
       (tone ? ' style="--base:' + tone[0] + ';--mid:' + tone[1] + ';--edge:' + tone[2] + '"' : '') + '>' +
       image + '<em>' + (x.arc ? 'ARC ' : '') + 'PICK UP</em><b>' + esc(x.who || x.title) + '</b><small>' + esc(x.title) + '</small>' +
       '<span class="sc-badge">' + (x.note ? esc(x.note) + ' · ' + calSpan(x) : calStatus(x)) + '</span></button>';
@@ -13191,11 +13191,14 @@ mobile.addEventListener('change',hint);hint();render();
     '일로이': { src: 'assets/inline/NTE_img_BannerBg_일로이.webp', pos: '50% 22%', arc: '꿈의 문 특간', theme: 'bn-th-iroi' },
     '니샤': { src: 'assets/inline/NTE_img_BannerBg_니샤.webp', pos: '50% 20%', arc: '종반 특간', theme: 'bn-th-nisha' },
     '잔홍': { src: 'assets/inline/NTE_img_BannerBg_잔홍.webp', pos: '75% 6%', arc: '미혹 특간', theme: 'bn-th-zankou' },
-    '앨리': { src: 'assets/inline/NTE_img_BannerBg_앨리.jpg', pos: '50% 50%', whole: true, arc: '꽃잎 특간', theme: 'bn-th-ellie' }
+    '앨리': { src: 'assets/inline/NTE_img_BannerBg_앨리.webp', pos: '50% 50%', whole: true, arc: '꽃잎 특간', theme: 'bn-th-ellie' }
   };
   // 앨리 전용 캘린더 그림이 등록되기 전까지만 홈 배너 원본을 빌린다.
   var elliePickup = '인형에 관한 역설 (앨리)';
-  if (!BN_CAL[elliePickup]) BN_CAL[elliePickup] = BN_BG['앨리'].src;
+  if (!BN_CAL[elliePickup]) {
+    BN_CAL[elliePickup] = BN_BG['앨리'].src;
+    BN_CALH[elliePickup] = BN_CAL[elliePickup];
+  }
   // 소식 배너의 칸 이동 계산(DOM 없음: 입력 → 출력만).
   // 트랙은 [끝 복제][1..n][처음 복제] 라서 화면 위치(q)는 0=끝 복제, 1..n=진짜 칸, n+1=처음 복제예요.
   // 움직임은 '끝없이 이어지는 위치(u)'로 계산하고, 그릴 때만 한 바퀴(n칸) 안으로 접어요. 한 바퀴 옮겨도 화면은 똑같아서

@@ -272,3 +272,9 @@
 :root[data-theme=light] :is(.sc-two,.sc-timeline) .sc-filters .sc-on,
 :root[data-theme=light] .sc-tiny.sc-chosen:not(.sc-current) i {background:var(--light-mint);color:var(--light-active)}
 :root[data-theme=light] .sc-hero:not(.sc-phase) .sc-badge {background:var(--light-mint);color:var(--light-text)}
+
+/* 카드용 확대 컷 대신 픽업 원화 전체를 공유할 때는 얼굴에 맞춘다. */
+.sc-two .sc-hero.sc-poster img{aspect-ratio:16/9;height:178%;transform:translateX(-50%);mask-image:linear-gradient(90deg,transparent 25%,#000 44%)}
+@container(max-width:520px){
+ .sc-two .sc-hero.sc-poster img{left:76%;height:155%;mask-image:linear-gradient(90deg,transparent 37%,#000 46%)}
+}
