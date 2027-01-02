@@ -84,7 +84,8 @@
 .pt-ds.clamp { max-height: 6.6em; overflow: hidden; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
 .pt-ft { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
 .pt-vt, .pt-ct { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); background: var(--surface2); color: var(--ink); border-radius: 999px; padding: 4px 14px; font: inherit; font-size: .84rem; font-weight: 700; cursor: pointer; }
-.pt-vt.on { background: var(--accent); border-color: var(--accent); color: #04121a; }
+.pt-vt.on { background: var(--accent); border-color: var(--accent); color: #0b3a41; } /* 눌린 글자는 배경과 같은 계열: 어두운 화면은 짙은 청록, 밝은 화면은 연한 민트 */
+:root[data-theme=light] .pt-vt.on:not(.dn) { color: #ecf7f2; }
 .pt-vt[aria-disabled="true"] { opacity: .5; cursor: not-allowed; } .pt-vt.busy { opacity: .6; cursor: progress; }
 .pt-ct.on { border-color: var(--accent); color: var(--accent); }
 .pt-ft .cm-vmsg { color: #ff9b94; }
@@ -97,7 +98,7 @@
 .pt-view .cm-go { background: var(--accent); color: #04121a; } .pt-view .cm-go:disabled { opacity: .5; }
 .pt-jail { display: block; width: 100%; border: 0; background: none; color: var(--muted); font: inherit; font-size: .92rem; padding: 14px 8px; cursor: pointer; text-align: center; } .pt-jail:hover { color: var(--ink); text-decoration: underline; }
 .pt-jailed { background: var(--surface2); border-style: dashed; padding: 0; }
-.pt-vt.dn.on { background: #7a2e3a; border-color: #7a2e3a; color: #fff; }
+.pt-vt.dn.on { background: #7a2e3a; border-color: #7a2e3a; color: #ffe6eb; }
 .pt-sum { margin: 0 0 12px; font-size: .88rem; color: var(--muted); } .pt-sum b { color: var(--ink); }
 .pt-n { margin-left: 6px; font-size: .78rem; opacity: .7; font-variant-numeric: tabular-nums; }
 .pt-more { display: block; margin: 16px auto 0; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 8px 22px; font: inherit; cursor: pointer; }
